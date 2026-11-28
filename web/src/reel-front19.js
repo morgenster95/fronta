@@ -1,3 +1,4 @@
+// Úvodní záběr pod titulkem = malovaná noc u sudu s ohněm (pravidlo uživatele: pozadí pod titulkem dne je každý den jiné).
 // Day reel Day 19 (28. 11. 2026, noviny 28. 11. 13:00 UTC; /?reel=front19&vacant=700, jen vývojový server), na výšku, ~90 s.
 // Hrdina: Silas Zeaglermkt (zeaglermkt, Hegemonie, medik, Officers' Mess, collie Maggie) podle deníku: raid se lopatou (Den 10), dopisy nahlas a hvězdy,
 // kolie z země nikoho (Den 18), batoh kamaráda. Pak patroni z novin, ztráty, nemocnice, závod, počty, výzva.
@@ -57,7 +58,7 @@ export async function startDay19Reel({ cam, map, soldiers, tex, anims }) {
   const defC = fC[Math.floor(fC.length * 0.5)] || soldiers.find((s) => s.faction === 1);
   const site = window.__front?.hospitals?.sites?.filter((s) => s.faction === 0).sort((a, b) => b.beds.length - a.beds.length)[0];
   const K = [[0, hp.x, hp.y - 30, 3.6, 'cut']];
-  K.push([tt.raid, defC.x, defC.y - 10, 4.0, 'cut'], [tt.letters - 0.01, defC.x, defC.y - 10, 4.2]);
+  K.push([tt.raid, defC.x, defC.y - 10, 4.0, 'cut'], [tt.dog - 0.01, defC.x, defC.y - 10, 4.2]);
   K.push([tt.dog, hp.x, hp.y - 14, 4.2, 'cut'], [tt.thanks - 0.01, hp.x, hp.y - 14, 4.4]);
   K.push([tt.thanks, hp.x, hp.y - 20, 3.0, 'cut'], [tt.fell - 0.01, hp.x, hp.y - 20, 3.4]);
   if (site) K.push([tt.fell, site.x - 70, site.y - 10, 3.3, 'cut'], [tt.army - 0.01, site.x + 70, site.y - 10, 3.3]);
@@ -66,11 +67,11 @@ export async function startDay19Reel({ cam, map, soldiers, tex, anims }) {
   if (fH.length) { const [a, b] = pan(fH); K.push([tt.army, a.x, a.y - 60, 1.6, 'cut'], [tt.army + 3.0, b.x, b.y - 60, 1.6]); }
   if (fC.length) { const [a, b] = pan(fC); K.push([tt.army + 3.0, a.x, a.y - 60, 1.6, 'cut'], [tt.cta - 0.01, b.x, b.y - 60, 1.6]); }
   K.push([tt.cta, hRef.x, fy + 20, 2.0, 'cut'], [END, hRef.x + 60, fy + 30, 2.1]);
-  const spots = [[0, tt.raid, hero, 4.2, 44], [tt.dog, tt.thanks, hero, 4.4, 14]].filter((x) => x[2]);
+  const spots = [[tt.dog, tt.thanks, hero, 4.4, 14]].filter((x) => x[2]);
   const spotAt = (t) => spots.find(([a, b]) => t >= a && t < b);
   const camAt = camPath(K.sort((p, q) => p[0] - q[0]));
   const sub = subtitles(vo);
-  const fx = transitions([[tt.raid, 'black', 0.4], [tt.letters, 'black', 0.4], [tt.dog, 'black', 0.4], [tt.thanks, 'flash'], [tt.fell, 'black', 0.4], [tt.race, 'whip'], [tt.army, 'whip'], [tt.cta, 'black', 0.4]].sort((x, y) => x[0] - y[0]));
+  const fx = transitions([[tt.raid, 'black', 0.4], [tt.dog, 'black', 0.4], [tt.thanks, 'flash'], [tt.fell, 'black', 0.4], [tt.race, 'whip'], [tt.army, 'whip'], [tt.cta, 'black', 0.4]].sort((x, y) => x[0] - y[0]));
   const SFX = [[tt.day, 'drum', 0], [tt.raid + 2.4, 'drum', 0], [tt.raid + 3.4, 'drum', 0], [tt.dog + 3.0, 'drum', 0], [tt.thanks, 'drum', 0], [tt.fell, 'drum', 0], [tt.cta, 'drum', 0], [END - 1.3, 'end', 0]];
 
   document.body.classList.add('reel');
@@ -83,7 +84,6 @@ export async function startDay19Reel({ cam, map, soldiers, tex, anims }) {
     <div id="f19-fell" class="f19-panel"><div class="t">DAY ${D.label} · CASUALTIES</div><div class="row"><span>HEGEMONY</span><b class="r">${D.fell[0]} FELL</b></div><div class="row"><span>CONCORD</span><b class="r">${D.fell[1]} FELL</b></div><div class="note">rifles and machine guns</div></div>
     <div id="f19-hosp" class="f19-panel"><div class="t">DIED WAITING FOR CARE</div><div class="row"><span>YESTERDAY</span><b class="r">${D.nocareYesterday[0] + D.nocareYesterday[1]}</b></div><div class="row"><span>TODAY</span><b class="g">${D.nocare[0] + D.nocare[1]}</b></div><div class="note">38 beds in each hospital</div></div>
     <div id="f19-race" class="f19-panel"><div class="t">THE RACE FOR THE BONE QUARRY</div><div class="row"><span>HEGEMONY</span><b>${D.race[0]}</b></div><div class="row"><span>CONCORD</span><b>${D.race[1]}</b></div><div class="note">300 wins the heights</div></div>
-    <div id="f19-hero" class="f19-tag">★ ${D.hero.name.toUpperCase()}<small>${D.hero.note}</small></div>
     <div id="f19-raider" class="f19-tag">${D.hero.name.toUpperCase()}<small>Day 10 · the canal</small></div>
     <div id="f19-maggie" class="f19-tag">MAGGIE<small>chose Silas</small></div>
     <div id="f19-cap"></div>
@@ -104,7 +104,7 @@ export async function startDay19Reel({ cam, map, soldiers, tex, anims }) {
   const sc = await makeFront19Scenes(tex, anims);
   sc.canvas.id = 'f19-art'; root.prepend(sc.canvas);
   // raid: Silas (Hegemonie) skočí do zákopu Concordu, obránce dostane lopatou a padne, Silas odejde (rychle: „over in seconds“)
-  if (defC) fight.scene({ at: tt.raid + 0.6, defender: defC, side: 0, end: tt.letters, win: 'hurt' });
+  if (defC) fight.scene({ at: tt.raid + 0.6, defender: defC, side: 0, end: tt.dog, win: 'hurt' });
   // Maggie: sprite psa ze hry (props/dog_collie_sit.png) sedí vlevo od Silase na volném místě (herní pes bývá zakrytý parapetem, proto ho v záběru skryjeme)
   const dogImg = await loadImage('/assets/props/dog_collie_sit.png').catch(() => null);
   if (dogImg && hero) { const dc = document.createElement('canvas'); dc.width = dogImg.width; dc.height = dogImg.height; dc.getContext('2d').drawImage(dogImg, 0, 0); fight.prop({ canvas: dc, from: 0, to: tt.thanks, pos: () => [hp.x - 15, hp.y + 3 - dc.height / 2] }); }
@@ -130,7 +130,7 @@ export async function startDay19Reel({ cam, map, soldiers, tex, anims }) {
     hide(fr?.orderFx?.flash);
   };
 
-  const CAPS = [[tt.raid, tt.letters, 'DAY 10 · BLACKWATER CANAL', 'a shovel and a knife'], [tt.letters, tt.dog, 'NIGHT', 'letters for the men with none']];
+  const CAPS = [[tt.raid, tt.dog, 'DAY 10 · BLACKWATER CANAL', 'a shovel and a knife']];
 
   function frame(t) {
     const f = fx(t);
@@ -140,16 +140,15 @@ export async function startDay19Reel({ cam, map, soldiers, tex, anims }) {
     cam.set(x, y, z * (1 + 0.05 * f.punch));
     for (const q of soldiers) if (q.sprite && q.vacant && q.sprite.alpha < 1) q.sprite.alpha = 1; // žádní duchové
     fight.update(t);
-    const film0 = t >= tt.letters && t < tt.dog ? ['brazier', t - tt.letters] : null;
+    const film0 = t < tt.raid ? ['brazier', t] : null;
     if (film0) sc.draw(film0[0], film0[1]);
     show('#f19-art', film0 ? 1 : 0);
     paint({ ...f, black: Math.max(f.black, t > END - 0.6 ? clamp01((t - END + 0.6) / 0.5) : 0) }, 0);
-    day(t, { n: D.label, sub: 'THE MEDIC AND HIS COLLIE', from: 0.2, to: tt.raid - 0.1, subAt: 1.0 });
+    day(t, { n: D.label, sub: 'THE MEDIC WHO READS LETTERS', from: 0.2, to: tt.raid - 0.1, subAt: 1.0 });
     const cap = CAPS.find(([a, b]) => t >= a + 0.2 && t < b - 0.2);
     const capEl = $('#f19-cap');
     if (cap) { if (capEl.dataset.text !== cap[2]) { capEl.dataset.text = cap[2]; capEl.innerHTML = `${cap[2]}<small>${cap[3]}</small>`; } capEl.style.opacity = win(t, cap[0] + 0.2, cap[1] - 0.2, 0.3); } else capEl.style.opacity = 0;
-    tagAt($('#f19-hero'), { x: hp.x, y: hp.y + 10 }, cam, t < tt.raid ? win(t, 0.0, tt.raid - 0.05, 0.12) : 0, 0); // pod hrdinou (střed obrazu zabírá titulek dne)
-    if (defC) tagAt($('#f19-raider'), { x: defC.x + 13, y: defC.y - 34 }, cam, t >= tt.raid + 0.8 && t < tt.letters - 0.4 ? 0.95 : 0, 0);
+    if (defC) tagAt($('#f19-raider'), { x: defC.x + 13, y: defC.y - 34 }, cam, t >= tt.raid + 0.8 && t < tt.dog - 0.4 ? 0.95 : 0, 0);
     tagAt($('#f19-maggie'), { x: hp.x - 15, y: hp.y - 24 }, cam, t >= tt.dog + 2.5 && t < tt.thanks - 0.2 ? 0.95 : 0, 0);
     slam($('#f19-collie'), t, tt.dog + 0.4, tt.dog + 6.5, 1.25, -2);
     slam($('#f19-thanks'), t, tt.thanks + 0.3, tt.fell - 0.3, 1.25, -2);
@@ -168,7 +167,7 @@ export async function startDay19Reel({ cam, map, soldiers, tex, anims }) {
     bigEl.style.opacity = logo ? Math.min(1, (t - END + 1.3) / 0.3) : 0;
     if (logo && !bigEl.dataset.on) { bigEl.dataset.on = 1; bigEl.className = 'logo'; bigEl.innerHTML = '<span>MUD <i>&amp;</i> IRON</span><span>@mudandiron · mudandiron.app</span>'; }
     const s = sub(t), subEl = $('#rd-sub');
-    if (s && !logo && t >= tt.raid) {
+    if (s && !logo && t >= 0.3) {
       subEl.style.opacity = 1;
       const top = film0 ? '7%' : null;
       subEl.style.top = top || 'auto'; subEl.style.bottom = top ? 'auto' : '11%';
