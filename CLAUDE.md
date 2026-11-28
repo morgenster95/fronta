@@ -4,6 +4,10 @@ Tenhle soubor čte Claude Code i v cloudu (aplikace Claude v mobilu, claude.ai/c
 Proto tu je všechno, co je potřeba k práci. Podrobnosti: `docs/STATUS.md` (co je teď ve hře), `docs/BATTLE.md` a `docs/COMBAT_ROLES.md` (boj), `docs/ONBOARDING.md` (rekruti a provoz),
 `docs/SCHEDULE.md` (rytmus dne), `docs/MAP_MISSIONS.md` (výpravy, vypnuté), **`docs/MECHANICS.md` (deník domluvených mechanik)**. `docs/DESIGN.md` je původní návrh, neaktualizuje se.
 
+## 28. 11.: STORM PLATOON (NÁVRH, čeká na souhlas) A VŮDCI STRAN
+- **Storm Platoon (`docs/MECHANICS.md` 2026-11-28):** elitní četa za **3 noční raidy** konkrétního vojáka (ne přihláškou, nepřenáší se na nástupce), nášivky pro obě strany `docs/mockups/storm_patch*.png`, sneak peek `marketing/promo/patreon/post_storm_1920x1080.jpg`. Nic z toho zatím není v kódu.
+- **Vůdci stran (uživatel 28. 11.):** vygenerovat obličeje, příběhy a začlenit je do příběhů (lore `docs/LORE.md`, vůdci `docs/LEADERS.md`, portréty `art/leaders/`). Maršál Orsolt Vane (Hegemonie), velitelka Ilsa Kereth (Concord), korespondent Tomas Wray (neutrální).
+
 ## 24. 11.: ROLE G3 (NASAZENO, od novin 24. 11.)
 - Puškař 3 výstřely (40/40/20 lehce/těžce/kriticky), kulomet 2 (dál potlačuje), těžký zásah zabije na místě 0,4; silnější poručík, kuchař (ulehčí medikům u lehce raněných), kaplan (i těžce ranění), spojař (protipalba na střelce). Drát: výhoda ženista, raid: velmi nebezpečný, výhoda puškař. Bez postihu za přeplnění, péče beze změny. Odhad ~190 padlých denně za obě strany (dřív ~100). Detail `docs/MECHANICS.md` 2026-11-24. Nápad čeká: průzkum SCOUT pro odstřelovače, lehce raněný střílí napůl.
 

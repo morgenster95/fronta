@@ -664,3 +664,11 @@ Uživatel: „hodně raněných, dává smysl hlasování, které přidá nemocn
 
 ## 2026-11-27 · Kontrola nových textů (NASAZENO)
 - Projito všech 474 textů z 26. 11.: opraveno 14 vět se špatným zájmenem (osoba, o které věta mluví, není voják; např. „showed {him}“ u nováčka, „{his} chest“ u pacienta, „{bs} would swap“), 4 věty o několika dnech na nosítkách (těžce raněný se teď rozhodne za den) a 1 nelogická věta v dopisech. Text t007 (šperk „shapes… posts“) smazán na pokyn uživatele (hodnocení ✗).
+
+## 2026-11-28 · STORM PLATOON (Stormtroopers): elitní četa za 3 noční raidy (NÁVRH, čeká na souhlas)
+- **Podnět:** hráč napsal, že by chtěl z ženistů sestavit malou experimentální četu: výcvik v granátech a bajonetech, šokové útoky a raidy (28. 11.). Uživatel: líbí se, **četu nedostane jen tak někdo**, získá ji **konkrétní voják po 3 nočních raidech**, ne přihláškou; vizuálně nášivka čety pro obě strany; zpráva pro Patreon (sneak peek).
+- **Pravidlo (návrh):** hra už počítá `s.raids` (engine/battle.js) a po 3 raidech dává medaili `raider`. Storm Platoon by byla **navazující čestná příslušnost** téhož vojáka: titul „Stormtrooper“ + nášivka na jeho kartě a v albu rodu; **osobní, na nástupce se nepřenáší** (nástupce si ji musí zasloužit sám, odznak „Stormtrooper of the House“ v albu rodu zůstává jako historie).
+- **Účinek (návrh, mírný):** v dalších nočních raidech +10 % šance vyhrát souboj (granáty u ženisty, bajonet u puškaře), vyšší riziko na cestě zpět; zabití se počítají do závodu o kótu. Žádný vlastní sprite, jen nášivka (karta, album, noviny).
+- **Nášivka:** pixelový štít 24×28, Hegemonie ocel + rez, Concord oliva + zlatá hvězda, uprostřed granát a zkřížené bajonety (`docs/mockups/storm_patch.png`, `storm_patch_hegemony.png`, `storm_patch_concord.png`). Historický vzor: jednotky Stoßtruppen z roku 1917 (granáty, bajonety, příkopové kyje), ve skutečnosti nosily i rukávové odznaky; naši nášivku jsme vymysleli bez kopírování skutečných odznaků.
+- **Stav dat (28. 11.):** 240 vojáků má 1 raid, 29 má 2 (z toho 6 ženistů), nikdo ještě 3. První členové budou po příštím nočním raidu.
+- **Sneak peek pro Patreon:** `marketing/promo/patreon/post_storm_1920x1080.jpg` (`marketing/make_patreon_storm.py`).
