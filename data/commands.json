@@ -861,5 +861,41 @@
     "cmd": "support",
     "handle": "matt.thatoneguy",
     "_note": "Patreon War Bonds (2026-11-28): stužka"
+  },
+  {
+    "id": "support-zeaglermkt-20261128",
+    "cmd": "support",
+    "handle": "zeaglermkt",
+    "_note": "Patreon Officers' Mess (2026-11-28): stužka"
+  },
+  {
+    "id": "star-zeaglermkt-20261128",
+    "cmd": "star",
+    "handle": "zeaglermkt",
+    "_note": "Patreon Officers' Mess (2026-11-28): hvězda"
+  },
+  {
+    "id": "dog-zeaglermkt-20261128",
+    "cmd": "dog",
+    "handle": "zeaglermkt",
+    "_note": "Patreon Officers' Mess (2026-11-28): Trench Dog, plemeno a jméno losuje hra"
+  },
+  {
+    "id": "support-mszertao-20261128",
+    "cmd": "support",
+    "handle": "mszertao",
+    "_note": "Patreon Officers' Mess (2026-11-28): stužka"
+  },
+  {
+    "id": "star-mszertao-20261128",
+    "cmd": "star",
+    "handle": "mszertao",
+    "_note": "Patreon Officers' Mess (2026-11-28): hvězda"
+  },
+  {
+    "id": "dog-mszertao-20261128",
+    "cmd": "dog",
+    "handle": "mszertao",
+    "_note": "Patreon Officers' Mess (2026-11-28): Trench Dog, plemeno a jméno losuje hra"
   }
 ]
