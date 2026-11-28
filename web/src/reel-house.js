@@ -1,4 +1,4 @@
-// Day reel Day 19 (28. 11. 2026, noviny 28. 11. 13:00 UTC; /?reel=front19&vacant=700, jen vývojový server), na výšku, ~100 s.
+// Příběhový reel „The House of Acquillae“ (28. 11. 2026; /?reel=house&vacant=700, jen vývojový server), na výšku, ~75 s. NENÍ Day reel (ten bude později, uživatel 28. 11.).
 // Uživatel 28. 11.: pěkný příběh kohokoliv, kdo má dobrý. Hrdina: rod Acquillae (vis.acquillae, Hegemonie, medik, 6. generace, War Bonds, pes Toby): šest mužů na jednom stanovišti S-F10 za 18 dní.
 // Příběh: úvod u stanoviště → nádraží (Edmund a stuha) → pět padlých na mapě → jeho komentář (box) → zemljanka (pes Toby) → dnes (zranění, stužka) → ztráty, nemocnice, závod, počty, výzva.
 import { CSS as BASE } from './reel-day1.js';
@@ -10,10 +10,10 @@ import { loadImage } from './assets.js';
 import tableSrc from '../../art/cine/prop_recruit_table.png';
 import lanternSrc from '../../art/cine/prop_lantern_post.png';
 import cratesSrc from '../../art/cine/prop_ammo_crates.png';
-import script from '../../marketing/reels/front19.script.json';
-import D from '../../marketing/reels/front19.data.json';
+import script from '../../marketing/reels/house.script.json';
+import D from '../../marketing/reels/house.data.json';
 
-const files = import.meta.glob('../../marketing/reels/front19.vo.json', { eager: true, import: 'default' });
+const files = import.meta.glob('../../marketing/reels/house.vo.json', { eager: true, import: 'default' });
 
 const CSS = `${BASE}${FX_CSS}
 #f19-art { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; object-fit: cover; opacity: 0; }
@@ -26,6 +26,8 @@ const CSS = `${BASE}${FX_CSS}
 .f19-tag { position: absolute; transform: translate(-50%, -100%); font-family: 'Silkscreen', monospace; font-size: 22px; max-width: 480px; text-align: center; padding: 6px 12px; background: rgba(14,13,12,0.92); border: 3px solid #c8553d; color: #e3d9c3; opacity: 0; }
 .f19-tag small { display: block; font-family: 'VT323', monospace; font-size: 26px; color: #c9b99a; }
 #f19-hero { transform: translate(-50%, 0); } #f19-friend { border-color: #c9c26a; }
+#f19-title { position: absolute; left: 0; right: 0; top: 41%; padding: 18px 0 22px; background: rgba(14,13,12,0.82); text-align: center; font-family: 'Silkscreen', monospace; color: #e3d9c3; text-shadow: 5px 5px 0 #0e0d0c; opacity: 0; }
+#f19-title .k { font-size: 30px; letter-spacing: 0.14em; color: #c9b99a; } #f19-title b { display: block; font-size: 84px; font-weight: 400; color: #c9c26a; line-height: 1.05; } #f19-title .p { font-size: 20px; color: #d98f3f; margin-top: 8px; letter-spacing: 0.02em; }
 #f19-cap { position: absolute; left: 0; right: 0; top: 17%; text-align: center; font-family: 'Silkscreen', monospace; font-size: 28px; letter-spacing: 0.1em; color: #e3d9c3; text-shadow: 4px 4px 0 #0e0d0c; opacity: 0; }
 #f19-cap small { display: block; font-family: 'VT323', monospace; font-size: 34px; letter-spacing: 0.04em; color: #d98f3f; }
 .f19-card { position: absolute; left: 7%; right: 7%; background: rgba(14,13,12,0.94); border: 4px solid #d98f3f; padding: 14px 18px; opacity: 0; text-align: center; }
@@ -48,8 +50,8 @@ const CSS = `${BASE}${FX_CSS}
 #f19-cta .url { font-family: 'Silkscreen', monospace; font-size: 24px; color: #e3d9c3; margin-top: 10px; border-top: 2px solid #524a3f; padding-top: 10px; }
 `;
 
-export async function startDay19Reel({ cam, map, soldiers, tex, anims }) {
-  let vo = files['../../marketing/reels/front19.vo.json'];
+export async function startHouseReel({ cam, map, soldiers, tex, anims }) {
+  let vo = files['../../marketing/reels/house.vo.json'];
   if (!vo) {
     let c = 0;
     vo = { lines: script.lines.map(([at, text, id]) => { const s = Math.max(at, c), d = text.length / 15 + 0.2; c = s + d + 0.25; return [s, d, text, id]; }) };
@@ -92,7 +94,8 @@ export async function startDay19Reel({ cam, map, soldiers, tex, anims }) {
     <div id="f19-fell" class="f19-panel"><div class="t">DAY ${D.label} · CASUALTIES</div><div class="row"><span>HEGEMONY</span><b class="r">${D.fell[0]} FELL</b></div><div class="row"><span>CONCORD</span><b class="r">${D.fell[1]} FELL</b></div><div class="note">${D.fellNote || 'rifles and machine guns'}</div></div>
     <div id="f19-hosp" class="f19-panel"><div class="t">DIED WAITING FOR CARE</div><div class="row"><span>YESTERDAY</span><b class="r">${D.nocareYesterday[0] + D.nocareYesterday[1]}</b></div><div class="row"><span>TODAY</span><b class="g">${D.nocare[0] + D.nocare[1]}</b></div><div class="note">${D.hospNote || 'the hospitals are holding'}</div></div>
     <div id="f19-race" class="f19-panel"><div class="t">THE RACE FOR THE BONE QUARRY</div><div class="row"><span>HEGEMONY</span><b>${D.race[0]}</b></div><div class="row"><span>CONCORD</span><b>${D.race[1]}</b></div><div class="note">300 wins the heights</div></div>
-    ${hero ? `<div id="f19-post" class="f19-tag">POST ${D.hero.sector}<small>six men in eighteen days</small></div>` : ''}
+    ${hero ? `<div id="f19-post" class="f19-tag">POST ${D.hero.sector}</div>` : ''}
+    <div id="f19-title"><div class="k">THE HOUSE OF</div><b>ACQUILLAE</b><div class="p">six men · one post · eighteen days</div></div>
     <div id="f19-cap"></div>
     <div id="f19-five"><div class="t">THE POST AT ${D.hero.sector}</div>${D.five.map((r) => `<div class="r"><span><b>✝</b>${r[0]}</span><i>${r[1]} · ${r[2]}</i></div>`).join('')}</div>
     <div id="f19-comment"><div class="av">${C2.handle[0].toUpperCase()}</div><div><div class="nm">${C2.handle}<small>${C2.faction}</small></div><div class="tx">“${C2.text}”</div><div class="lk">♥ ${C2.likes}</div></div></div>
@@ -105,7 +108,7 @@ export async function startDay19Reel({ cam, map, soldiers, tex, anims }) {
   `;
   document.body.appendChild(root);
   const paint = fxLayers(root);
-  const day = dayTitle(root);
+  const title = (t) => { const el = $('#f19-title'); el.style.opacity = t < 0.1 ? 0 : win(t, 0.2, tt.depot - 0.1, 0.4); };
   const $ = (s) => root.querySelector(s);
   const show = (sel, o) => { const el = $(sel); if (el) el.style.opacity = o; };
   const fight = await makeFight({ anims, soldiers, tex });
@@ -147,7 +150,7 @@ export async function startDay19Reel({ cam, map, soldiers, tex, anims }) {
     if (film0) sc.draw(film0[0], film0[1]);
     show('#f19-art', film0 ? 1 : 0);
     paint({ ...f, black: Math.max(f.black, t > END - 0.6 ? clamp01((t - END + 0.6) / 0.5) : 0) }, 0);
-    day(t, { n: D.label, sub: 'THE HOUSE OF ACQUILLAE', from: 0.2, to: tt.depot - 0.1, subAt: 1.0 });
+    title(t);
     const cap = CAPS.find(([a, b]) => t >= a + 0.2 && t < b - 0.2);
     const capEl = $('#f19-cap');
     if (cap) { if (capEl.dataset.text !== cap[2]) { capEl.dataset.text = cap[2]; capEl.innerHTML = `${cap[2]}<small>${cap[3]}</small>`; } capEl.style.opacity = win(t, cap[0] + 0.2, cap[1] - 0.2, 0.3); } else capEl.style.opacity = 0;
