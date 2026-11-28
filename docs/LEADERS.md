@@ -22,3 +22,8 @@ Portréty z PixelLabu (arch `art/cine/leaders_sheet.png`, 6 generací, zbývá ~
 
 ## Co zbývá rozhodnout
 Která z dvojic tváří (Vane A/B, Kereth A/B), jména sekundárních postav (Roth, Brann, Ellis), jak často mají vůdci mluvit a zda mají mít herní důsledky (viz tabulka v `docs/LORE.md` bod 6).
+
+## Druhé kolo (28. 11., podle přání uživatele)
+- **Hegemonie – maršál Vane:** uživateli se líbil vousatý; druhý arch `art/cine/leaders_sheet2.png` (řada 1) ho dává vážnějšího a se **jizvou** (4 varianty `art/leaders/vane2_a..d.png`, jizvy dokresleny kódem, `docs/mockups/leaders_marshal_scars.png`).
+- **Concord – politik, ne voják:** řada 2 archu (`art/leaders/pol_a..d.png`): drdol a brýle s hvězdovou broží, muž s vousem a šerpou olivová–žlutá, stará žena s krajkou a olivovým šálem, mladý muž v obleku. Ilsa Kereth jako bývalá učitelka zvolená svazem sedí na `pol_a`.
+- Nášivky Storm Platoon: 4 návrhy na stranu, symetrické a vystředěné kódem (`tools/make-storm-patches.py`, `docs/mockups/storm_patch_variants.png`, `docs/mockups/storm/*.png`).
