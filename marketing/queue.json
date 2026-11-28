@@ -1563,16 +1563,6 @@
       "_note": "Day reel Day 19: Karel Pavla a Widow (schváleno uživatelem 28. 11., nasadit hned)."
     },
     {
-      "id": "reel-house",
-      "type": "reel",
-      "files": [
-        "reel_house.mp4"
-      ],
-      "publishAt": "2026-11-28T21:31:00Z",
-      "caption": "THE HOUSE OF ACQUILLAE\n\nSix men have held the same post at S-F10 in eighteen days. The first, Edmund, was once told by a teacher in Halden that he would amount to nothing. A direct hit took him on Day 4. Then Isidor, who died waiting for a bed. Roland. Pavel. Casimir. Five times, the House sent another.\n\nThe player behind them wrote in the first week of the war: \"fresh troops will always be ready.\" Today Ulrich holds the post, and Toby, the dog who waited at the empty bunk, sits at his side.\n\nPick a side: comment HEGEMONY or CONCORD under any post and your soldier joins the war.\n\n+38 soldiers yesterday. 2,424 now hold the front: 1,147 Hegemony · 1,277 Concord.\n\n#pixelart #indiegame #ww1 #gamedev",
-      "_note": "Příběhový reel The House of Acquillae (schváleno uživatelem 28. 11.)."
-    },
-    {
       "id": "story-reel-front19",
       "type": "story",
       "files": [
@@ -1581,16 +1571,6 @@
       "caption": "",
       "publishAt": "2026-11-28T19:37:00Z",
       "_note": "Story k položce reel-front19 (pravidlo: ke každé novince i story). "
-    },
-    {
-      "id": "story-reel-house",
-      "type": "story",
-      "files": [
-        "story_reel-house.jpg"
-      ],
-      "caption": "",
-      "publishAt": "2026-11-28T21:41:00Z",
-      "_note": "Story k položce reel-house (pravidlo: ke každé novince i story). "
     }
   ]
 }
