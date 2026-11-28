@@ -1,0 +1,66 @@
+{
+ "seconds": 90,
+ "auto": true,
+ "drums": [
+  "day",
+  [],
+  "cta"
+ ],
+ "lines": [
+  [
+   0.3,
+   "Day nineteen. Meet Silas Zeaglermkt, a medic of the Hegemony, and his collie, Maggie.",
+   "day"
+  ],
+  [
+   0,
+   "On Day ten, Silas went over the parapet with a shovel and a knife. No rifles. It was over in seconds. That week the Blackwater Canal fell to the Hegemony.",
+   "raid"
+  ],
+  [
+   0,
+   "At night he reads letters aloud. Not his own. The letters for the men who never get any. And he writes to his five brothers about the stars.",
+   "letters"
+  ],
+  [
+   0,
+   "On Day eighteen, a border collie wandered in from no man's land at dawn, wet and hungry. It chose Silas. He named her Maggie.",
+   "dog"
+  ],
+  [
+   0,
+   "The same day he bought War Bonds, and the Officers' Mess welcomed him. Today he carried a friend's pack for half a mile, and never said a word. The friend noticed.",
+   "today"
+  ],
+  [
+   0,
+   "The front thanks Silas, Konrad Thatoneguy and Gustav Mszertao for their War Bonds.",
+   "thanks"
+  ],
+  [
+   0,
+   "Eighty-two Hegemony soldiers fell. Eighty-three from Concord, nearly all to rifles and machine guns.",
+   "fell"
+  ],
+  [
+   0,
+   "For the first time, nobody died waiting for care. Yesterday it was seven. Both hospitals have thirty-eight beds.",
+   "hosp"
+  ],
+  [
+   0,
+   "At the Bone Quarry, Hegemony leads, two hundred and forty to two hundred and seven. Sixty more wins the heights.",
+   "race"
+  ],
+  [
+   0,
+   "Thirty-eight new soldiers came up the line yesterday. Two thousand four hundred and twenty-four hold it now.",
+   "army"
+  ],
+  [
+   0,
+   "Pick a side. Comment HEGEMONY or CONCORD, and your soldier joins the war.",
+   "cta"
+  ]
+ ]
+}

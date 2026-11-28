@@ -245,6 +245,14 @@ export function startReel({ name, app, cam, life, map, theme, soldiers, ui, tick
       window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
     });
   }
+  if (name === 'front19') {
+    // Day reel Day 19 (28. 11.): Silas Zeaglermkt, medik s kolií Maggie, raid se lopatou, dopisy nahlas (reel-front19.js)
+    return import('./reel-front19.js').then(async ({ startDay19Reel }) => {
+      await startDay19Reel({ cam, life, map, theme, soldiers, tex, anims });
+      const frame = window.__reel.frame;
+      window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
+    });
+  }
   if (name === 'house') {
     // Příběhový reel rodu Acquillae (28. 11.): šest mužů na jednom stanovišti, komentář hráče (reel-house.js)
     return import('./reel-house.js').then(async ({ startHouseReel }) => {
