@@ -136,7 +136,9 @@ export function createLife({ world, actorLayer, theme, anims, tex, map, dirs, fx
     const hold = rnd(350, 900);
     s.action = { t0: now, fireAt: hold, end: hold + rnd(250, 600), fired: false };
   }
+  const hiddenInReel = (s) => !!(s?.sprite && s.sprite.visible === false); // reel: voják skrytý reflektorem/hercem nesmí střílet (zůstávaly by záblesky bez střelce)
   function muzzle(s) {
+    if (hiddenInReel(s)) return;
     // ústí hlavně je změřené ze snímku zamíření (aims[key][dir].mx/my, vůči patě)
     const x = s.x + s.aim.mx, y = s.y + s.aim.my;
     particles.push({ kind: 'flash', x, y, life: 70, max: 70, back: s.slot.d === 4 });
@@ -154,7 +156,7 @@ export function createLife({ world, actorLayer, theme, anims, tex, map, dirs, fx
   // vzdálený výstřel z linie (bez postavy, pro pocit živé fronty)
   let shooters = []; // skuteční vojáci (jen ti smí střílet, i zdálky)
   function distantShot(view) {
-    const pool = shooters.filter((s) => !s.wounded && !s.onWire && s.x > view.x0 && s.x < view.x1 && s.y > view.y0 && s.y < view.y1);
+    const pool = shooters.filter((s) => !s.wounded && !s.onWire && !hiddenInReel(s) && s.x > view.x0 && s.x < view.x1 && s.y > view.y0 && s.y < view.y1);
     if (!pool.length) return;
     const s = pool[Math.floor(Math.random() * pool.length)];
     const f = s.faction;
@@ -167,7 +169,7 @@ export function createLife({ world, actorLayer, theme, anims, tex, map, dirs, fx
   // kulometná dávka z hnízda: série záblesků z ústí hlavně kulometu na trojnožce, zbraň se při výstřelech chvěje
   let nests = [];
   function burst(view, now) {
-    const pool = nests.filter((n) => n.gun.x > view.x0 && n.gun.x < view.x1 && n.gun.y > view.y0 && n.gun.y < view.y1 && !n.gunner.wounded);
+    const pool = nests.filter((n) => n.gun.x > view.x0 && n.gun.x < view.x1 && n.gun.y > view.y0 && n.gun.y < view.y1 && !n.gunner.wounded && !hiddenInReel(n.gunner));
     if (!pool.length) return;
     const n = pool[Math.floor(Math.random() * pool.length)];
     const shots = 8 + Math.floor(Math.random() * 8);

@@ -114,14 +114,14 @@ export async function startDay19Reel({ cam, map, soldiers, tex, anims }) {
     // 2) Den 13: Karel (herec na jeho místě, skutečný se schová) dvakrát vystřelí na sever, protivník Hegemonie přes drát se zvedne a padne; jeden člověk, žádní další
     fight.puppet({ x: H.x, y: H.y, from: tS, to: tC, keys: [{ t0: tS, key: 'concord_sniper', dir: 'north' }, { t0: tS + 1.0, key: 'concord_sniper', anim: 'fire', dir: 'north', fps: 7, loop: true }, { t0: tS + 3.6, key: 'concord_sniper', dir: 'north' }], hide: hero });
     fight.puppet({ x: H.x + 8, y: H.y - 96, from: tS + 0.6, to: tC, keys: [{ t0: tS + 0.6, key: 'hegemony', dir: 'south' }, { t0: tS + 2.4, key: 'hegemony', anim: 'die', dir: 'south', fps: 8 }] });
-    // 3) Den 16: noční raid, Karla nesou na nosítkách dva medici Concordu po zákopu na východ (nosítka = dvě tyče a plachta, 2,2 m = 38 px)
-    const stretch = cvs(40, 8, (g) => { g.fillStyle = '#0e0d0c'; g.fillRect(0, 1, 40, 2); g.fillRect(0, 6, 40, 2); g.fillStyle = '#524a3f'; g.fillRect(1, 1, 38, 1); g.fillRect(1, 6, 38, 1); g.fillStyle = '#6f7148'; g.fillRect(2, 2, 36, 4); g.fillStyle = '#52543a'; g.fillRect(2, 3, 36, 1); });
-    const x0 = H.x - 20, x1 = H.x + 60, y0 = H.y + 12, dur = 6.0;
-    const mv = (k, extra = {}) => ({ t0: tC + 0.6, key: k, anim: 'walk', dir: 'east', fps: 6, loop: true, move: [x1, y0, dur], ...extra });
-    fight.puppet({ x: x0 - 24, y: y0, from: tC, to: tB, keys: [{ t0: tC, key: 'concord_medic', dir: 'east' }, mv('concord_medic', { move: [x1 - 24, y0, dur] })] });
-    fight.puppet({ x: x0 + 24, y: y0, from: tC, to: tB, keys: [{ t0: tC, key: 'concord_medic', dir: 'east' }, mv('concord_medic', { move: [x1 + 24, y0, dur] })] });
-    fight.puppet({ x: x0, y: y0 - 5, from: tC, to: tB, keys: [{ t0: tC, key: 'concord', anim: 'lying-wounded', dir: 'east', fps: 1 }, { t0: tC + 0.6, key: 'concord', anim: 'lying-wounded', dir: 'east', fps: 1, move: [x1, y0 - 5, dur] }], hide: hero });
-    fight.prop({ canvas: stretch, from: tC, to: tB, pos: (t) => { const u = Math.max(0, Math.min(1, (t - tC - 0.6) / dur)); return [x0 + (x1 - x0) * u, y0 + 1]; } });
+    // 3) Den 16: noční raid, Karla nesou dva medici Concordu: stojí na koncích nosítek, drží je ve výši rukou (~13 px nad nohama), Karel leží na plachtě; projdou 22 px a zastaví
+    //    (nosítka = dvě tyče a plachta, 2,2 m = 40 px; po dojití se přepne z chůze na stání, žádná chůze na místě)
+    const stretch = cvs(40, 6, (g) => { g.fillStyle = '#0e0d0c'; g.fillRect(0, 0, 40, 6); g.fillStyle = '#6b6152'; g.fillRect(0, 1, 40, 1); g.fillRect(0, 4, 40, 1); g.fillStyle = '#6f7148'; g.fillRect(2, 1, 36, 4); g.fillStyle = '#52543a'; g.fillRect(2, 3, 36, 1); });
+    const bx = H.x - 6, by = H.y + 6, walk = 3.2, t0 = tC + 0.8, mvx = 22, hand = 13;
+    const bearer = (dx) => fight.puppet({ x: bx + dx, y: by, from: tC, to: tB, keys: [{ t0: tC, key: 'concord_medic', dir: 'east' }, { t0, key: 'concord_medic', anim: 'walk', dir: 'east', fps: 6, loop: true, move: [bx + dx + mvx, by, walk] }, { t0: t0 + walk, key: 'concord_medic', dir: 'east' }] });
+    bearer(-24); bearer(24);
+    fight.puppet({ x: bx, y: by - hand + 2, from: tC, to: tB, keys: [{ t0: tC, key: 'concord', anim: 'lying-wounded', dir: 'east', fps: 1, move: [bx, by - hand + 2, 0.01] }, { t0, key: 'concord', anim: 'lying-wounded', dir: 'east', fps: 1, move: [bx + mvx, by - hand + 2, walk] }], hide: hero });
+    fight.prop({ canvas: stretch, from: tC, to: tB, pos: (t) => { const u = Math.max(0, Math.min(1, (t - t0) / walk)); return [bx + mvx * u, by - hand + 1]; } });
     // 4) Den 17: Karel jde po zákopu zpátky na vlastních nohou (pomalu), u svého místa zastaví
     fight.puppet({ x: H.x - 50, y: H.y, from: tB, to: tt.hide, keys: [{ t0: tB, key: 'concord', anim: 'walk', dir: 'east', fps: 4, loop: true, move: [H.x, H.y, 5.5] }, { t0: tB + 5.5, key: 'concord', dir: 'north' }], hide: hero });
   }
