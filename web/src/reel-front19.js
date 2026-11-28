@@ -58,6 +58,7 @@ export async function startDay19Reel({ cam, map, soldiers, tex, anims }) {
   const C = cues(vo);
   const END = vo.seconds;
   const tt = Object.fromEntries(script.lines.map((l) => [l[2], C.at(l[2])]));
+  tt.fell ??= tt.army; tt.hosp ??= tt.army; tt.race ??= tt.army; // verze jen s příběhem: panely ztrát/nemocnic/závodu se nezobrazí, bonds pokračuje do počtů
   const front = (f) => soldiers.filter((s) => s.faction === f && s.slot?.line === 'front' && !s.vacant).sort((a, b) => a.x - b.x);
   const fH = front(0), fC = front(1);
   const hRef = fH[Math.floor(fH.length * 0.55)] || soldiers[0];
@@ -68,9 +69,7 @@ export async function startDay19Reel({ cam, map, soldiers, tex, anims }) {
   const post = hero?.slot && hero.slot.x ? { x: hero.slot.x, y: hero.slot.y } : hp; // stanoviště S-F10 na frontě (kde stáli všichni z rodu)
   const site = window.__front?.hospitals?.sites?.filter((s) => s.faction === 0).sort((a, b) => b.beds.length - a.beds.length)[0];
   const K = [[0, post.x, post.y - 30, 3.6, 'cut']];
-  K.push([tt.five, post.x, post.y - 40, 3.2, 'cut'], [tt.dog - 0.01, post.x, post.y - 40, 4.0], [tt.bonds, post.x, post.y - 40, 3.4, 'cut'], [tt.fell - 0.01, post.x, post.y - 40, 3.9]);
-  if (site) K.push([tt.fell - 0.01, site.x - 70, site.y - 10, 3.3, 'cut'], [tt.army - 0.01, site.x + 70, site.y - 10, 3.3]);
-  else K.push([tt.fell, hRef.x, hRef.y, 1.4, 'cut'], [tt.army - 0.01, hRef.x, hRef.y, 1.4]);
+  K.push([tt.five, post.x, post.y - 40, 3.2, 'cut'], [tt.dog - 0.01, post.x, post.y - 40, 4.0], [tt.bonds, post.x, post.y - 40, 3.4, 'cut'], [tt.army - 0.01, post.x, post.y - 40, 3.9]);
   const pan = (l) => [l[Math.floor(l.length * 0.18)] || l[0], l[Math.floor(l.length * 0.82)] || l.at(-1)];
   if (fH.length) { const [a, b] = pan(fH); K.push([tt.army, a.x, a.y - 60, 1.6, 'cut'], [tt.army + 3.0, b.x, b.y - 60, 1.6]); }
   if (fC.length) { const [a, b] = pan(fC); K.push([tt.army + 3.0, a.x, a.y - 60, 1.6, 'cut'], [tt.cta - 0.01, b.x, b.y - 60, 1.6]); }
@@ -79,7 +78,7 @@ export async function startDay19Reel({ cam, map, soldiers, tex, anims }) {
   const spotAt = (t) => spots.find(([a, b]) => t >= a && t < b);
   const camAt = camPath(K.sort((p, q) => p[0] - q[0]));
   const sub = subtitles(vo);
-  const fx = transitions([[tt.depot, 'black', 0.4], [tt.five, 'whip'], [tt.dog, 'black', 0.4], [tt.bonds, 'flash'], [tt.fell, 'black', 0.4], [tt.race, 'whip'], [tt.army, 'whip'], [tt.cta, 'black', 0.4]].sort((x, y) => x[0] - y[0]));
+  const fx = transitions([[tt.depot, 'black', 0.4], [tt.five, 'whip'], [tt.dog, 'black', 0.4], [tt.bonds, 'flash'], [tt.army, 'whip'], [tt.cta, 'black', 0.4]].sort((x, y) => x[0] - y[0]));
   const SFX = [[tt.day, 'drum', 0], [tt.five + 1.2, 'drum', 0], [tt.five + 3.4, 'drum', 0], [tt.five + 5.6, 'drum', 0], [tt.comment + 2.0, 'drum', 0], [tt.bonds, 'drum', 0], [tt.fell, 'drum', 0], [tt.cta, 'drum', 0], [END - 1.3, 'end', 0]];
 
   document.body.classList.add('reel');

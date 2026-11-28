@@ -1,5 +1,5 @@
 {
- "_": "Day reel Day 19 – noviny 28. 11. 13:00 UTC (state.day 20); hrdina = vis.acquillae (Ulrich Acquillae, Hegemonie, medik, 6. generace rodu Acquillae, War Bonds, pes Toby), PŘEDBĚŽNÁ čísla z Day 18, po novinách přepsat",
+ "_": "Day reel Day 19 – noviny 28. 11. 13:00 UTC (state.day 20); hrdina = vis.acquillae (Ulrich Acquillae, Hegemonie, medik, 6. generace rodu Acquillae, War Bonds, pes Toby), PŘEDBĚŽNÁ čísla z Day 18, po novinách přepsat | 28.11. 12:00 UTC: verze jen s příběhem (bez ztrát/nemocnic/závodu, ty by byly ze včerejších novin), čísla armády živá, přírůstek 27. 11. z gitu",
  "label": 19,
  "fell": [
   74,
@@ -15,12 +15,12 @@
   43
  ],
  "joined": [
-  33,
-  14
+  19,
+  19
  ],
  "army": [
-  1133,
-  1255
+  1147,
+  1277
  ],
  "race": [
   226,
@@ -65,5 +65,6 @@
   "faction": "Hegemony",
   "likes": 22,
   "text": "Hegemony should establish an in-depth defense system to disperse the troops and actively counter-attack... Even if they take ground, fresh troops will always be ready to route them."
- }
+ },
+ "storyOnly": true
 }
