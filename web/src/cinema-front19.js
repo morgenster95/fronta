@@ -75,8 +75,10 @@ export async function makeFront19Scenes(tex = {}, anims = {}) {
       for (let x = 0; x < W; x++) { const h = 3 + Math.floor(3 * hash(x >> 3, 6, 9)); for (let y = 76 - h; y < 80; y++) px(P.dusk, x, y); } // vzdálený obzor
       // zničený statek vpravo: zdi, rozbitá sedlová střecha, okno (odtud se střílí)
       px(P.ink, 54, 56, 32, 24); px(P.mud1, 55, 57, 30, 23); for (let y = 57; y < 80; y++) for (let x = 55; x < 85; x++) if (hash(x, y >> 1, 12) < 0.22) px(P.mud2, x, y);
-      for (let k = 0; k < 16; k++) { px(P.ink, 54 + k, 55 - k, 1, 2); px(P.ink, 85 - k, 55 - k, 1, 2); if (k < 12) { px(P.mud0, 55 + k, 56 - k, 1, 1); px(P.mud0, 84 - k, 56 - k, 1, 1); } } // sedlová střecha, vpravo odlomená
-      for (let k = 0; k < 7; k++) px(P.sky || P.dusk, 78 + k, 48 + k, 1, 1);
+      // sedlová střecha: vyplněná trojúhelníková plocha (taškové řady, tmavé spáry), obrys, prasklina vpravo; žádná průhlednost
+      for (let r = 0; r < 16; r++) { const y = 55 - r, xl = 54 + r, xr = 85 - r; for (let x = xl; x <= xr; x++) { const row = (y >> 1) & 1, tile = ((x + row * 2) % 4) === 0; px(tile ? P.ink : (hash(x, y, 4) < 0.35 ? P.rust2 : P.rust), x, y); } px(P.ink, xl, y, 1, 1); px(P.ink, xr, y, 1, 1); }
+      px(P.ink, 69, 39, 2, 1); px(P.ink, 54, 56, 32, 1);
+      px(P.mud0, 76, 49, 3, 2); px(P.ink, 77, 48, 2, 1);                                                                 // díra od granátu v pravé straně střechy (tmavá, ne průhledná)
       px(P.ink, 68, 64, 7, 8); px(P.dark, 69, 65, 5, 6); px(P.ink, 71, 65, 1, 6);                                // okno
       field(80, 112, [P.mud1, P.mud2, P.sand, P.pale], (x, y) => 0.2 + 0.55 * ((y - 80) / 32) + 0.15 * hash(x >> 1, y >> 1, 21)); // zmrzlá země
       for (let k = 0; k < 40; k++) px(P.white, Math.floor(hash(k, 3, 8) * W), 82 + Math.floor(hash(k, 4, 8) * 28));
