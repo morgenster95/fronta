@@ -1,5 +1,5 @@
 {
- "_": "Day reel Day 19 – noviny 28. 11. 13:00 UTC (state.day 20); hrdina = Silas Zeaglermkt (zeaglermkt, Hegemonie, medik, Officers' Mess, collie Maggie), deník z data/state-records; patroni z novin: matt.thatoneguy, zeaglermkt, mszertao",
+ "_": "Day reel Day 19 – noviny 28. 11. 13:00 UTC (state.day 20); hrdina = Karel Pavla (pavla.9_, Concord, odstřelovač, dobrovolník č. 68, First Wave), deník z data/state-records; patroni z novin (jen krátké poděkování): matt.thatoneguy, zeaglermkt, mszertao",
  "label": 19,
  "fell": [
   82,
@@ -27,10 +27,9 @@
   207
  ],
  "hero": {
-  "handle": "zeaglermkt",
-  "name": "Silas Zeaglermkt",
-  "note": "Hegemony medic · Officers' Mess",
-  "dog": "Maggie"
+  "handle": "pavla.9_",
+  "name": "Karel Pavla",
+  "note": "Concord sniper · volunteer 68"
  },
  "patrons": [
   "Konrad Thatoneguy",
