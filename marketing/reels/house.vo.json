@@ -1,0 +1,54 @@
+{
+ "seconds": 72.4,
+ "voice": "en-GB-RyanNeural",
+ "lines": [
+  [
+   0.3,
+   4.62,
+   "This is the House of Acquillae. Six men have held the same post in eighteen days.",
+   "day"
+  ],
+  [
+   5.17,
+   9.88,
+   "The first was Edmund. A teacher in Halden once told him he would amount to nothing. At the station, the quartermaster pinned a ribbon on his coat and said: don't let the mud have it.",
+   "depot"
+  ],
+  [
+   15.3,
+   14.33,
+   "On Day four, a direct hit took Edmund. Then Isidor, who died waiting for a bed. Roland, shot in the neck. Pavel, on a stretcher by the aid post wall. Casimir, outside a hospital with no room.",
+   "five"
+  ],
+  [
+   29.88,
+   7.15,
+   "Five men. Five times, the family sent another. The player behind them wrote this in the first week of the war.",
+   "comment"
+  ],
+  [
+   37.28,
+   16.01,
+   "Toby, the dog, did not eat for two days after Casimir fell. On the third day, he walked up to the new man and sat down. That man is Ulrich. A bullet grazed his ribs last night. He found the hole in his coat first, and the wound second.",
+   "dog"
+  ],
+  [
+   53.54,
+   4.38,
+   "He bought War Bonds for the front. The post at S F ten is still held.",
+   "bonds"
+  ],
+  [
+   58.17,
+   5.76,
+   "Thirty-eight new soldiers came up the line yesterday. Two thousand four hundred and twenty-four hold it now.",
+   "army"
+  ],
+  [
+   64.18,
+   4.8,
+   "Pick a side. Comment HEGEMONY or CONCORD, and your soldier joins the war.",
+   "cta"
+  ]
+ ]
+}
