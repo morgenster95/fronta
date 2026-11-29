@@ -17,9 +17,15 @@ for i, fn in enumerate(["vane.png", "kerth_hale.png"]):
     im.paste(p, (x, 41), p)
 text(8, 106, "MARSHAL", font(8, True), P["pale"]); text(8, 115, "VON", font(8, True), P["white"]); text(8, 124, "BRANDT", font(8, True), P["white"]); text(8, 134, "HEGEMONY", font(8), P["pale"])
 text(60, 106, "CHAIRMAN", font(8, True), P["pale"]); text(60, 115, "HALE", font(8, True), P["white"]); text(60, 134, "CONCORD", font(8), P["gold"])
-for i, s in enumerate(["The men who", "sign the orders", "", "News from the world", "in the Gazette", "", "Soon"]):
+for i, s in enumerate(["The men who", "sign the orders", "", "News from the world", "in the Gazette"]):
     text(120, 44 + i * 10, s, font(8), P["white"] if i in (0, 1, 3, 4) else P["gold"])
-text(124, 140, "MUD AND IRON", font(8, True), P["gold"])
+for i, fn in enumerate(["hegemony_e.png", "concord_e.png"]):
+    q = Image.open(os.path.join(HERE, "..", "docs", "mockups", "storm", fn)).convert("RGBA")
+    im.paste(q, (120 + i * 32, 96), q)
+text(120, 126, "STORM PLATOON", font(8, True), P["white"])
+text(120, 135, "Earned in the night raids", font(8), P["pale"])
+
+#, font(8, True), P["gold"])
 big = up(im, 7)
 canvas = Image.new("RGB", (1920, 1080), P["dark"])
 canvas.paste(big, ((1920 - big.width) // 2, (1080 - big.height) // 2))
