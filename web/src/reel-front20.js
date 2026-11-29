@@ -97,9 +97,19 @@ export async function startDay20Reel({ cam, map, theme, soldiers, tex, anims }) 
   const dive0 = tF + 2.4, hitT = dive0 + 2.6, gyI = noMan, gxI = P0.x + P0.dir * 56;
   const diveAt = (t) => { const u = Math.min(1, Math.max(0, (t - dive0) / 2.6)); return [P0.x + P0.dir * 56 * u, P0.y + (gyI - P0.y) * u * u]; };
   fight.prop({ canvas: planeC(P0.dir), from: dive0, to: hitT, pos: diveAt });
-  fight.prop({ canvas: planeC(P0.dir, true), from: hitT + 0.5, to: tt.leader + 1, pos: () => [gxI, gyI] }); // trosky až pod výbuchem
+  fight.prop({ canvas: planeC(P0.dir, true), from: hitT + 0.6, to: tt.leader + 1, pos: () => [gxI, gyI - 6] }); // trosky až pod výbuchem (nižší zIndex)
   for (let i = 0; i < 6; i++) fight.prop({ canvas: tracer, from: tF + 0.6, to: dive0 + 1.2, pos: (t) => { const k = ((t - tF - 0.6 + i * 0.25) % 0.9) / 0.9; const [px, py] = t < dive0 ? [P0.x - P0.dir * 8, P0.y] : diveAt(t); const gx2 = P0.x - 70 + i * 24; return [gx2 + (px - gx2) * k, (P0.y + 100) + (py - (P0.y + 100)) * k]; } });
-  [[12, '#e3d9c3', 0, 0.18], [24, '#d98f3f', 0.1, 0.25], [36, '#a85a36', 0.22, 0.3], [44, '#7e3b2a', 0.36, 0.3], [40, '#3d3730', 0.55, 0.5]].forEach(([r, col, d, len]) => fight.prop({ canvas: blob(r, col), from: hitT + d, to: hitT + d + len, pos: () => [gxI, gyI - 8] }));
+  // výbuch: nepravidelný ohnivý mrak (bílé jádro, žlutá, oranžová, rudý okraj, kouř) v pěti fázích, nad troskami
+  const H32 = (x, y, k) => { let n = (x * 374761393 + y * 668265263 + k * 1013) | 0; n = Math.imul(n ^ (n >>> 13), 1274126177); return ((n ^ (n >>> 16)) >>> 0) / 4294967296; };
+  const boomC = (r, k) => mk(r * 2 + 4, r * 2 + 4, (g) => {
+    for (let y = -r - 2; y <= r + 2; y++) for (let x = -r - 2; x <= r + 2; x++) {
+      const d = Math.hypot(x, y * 1.15) / r + (H32(x, y, k) - 0.5) * 0.35;
+      if (d > 1) continue;
+      const col = k >= 4 ? (d < 0.6 ? '#3d3730' : '#2b2722') : d < 0.25 - k * 0.05 ? '#e3d9c3' : d < 0.45 ? '#e8d27a' : d < 0.68 ? '#d98f3f' : d < 0.86 ? '#a85a36' : '#5c2a22';
+      g.fillStyle = col; g.fillRect(x + r + 2, y + r + 2, 1, 1);
+    }
+  });
+  [[10, 0, 0, 0.14], [18, 1, 0.12, 0.18], [26, 2, 0.28, 0.22], [32, 3, 0.48, 0.3], [30, 4, 0.74, 0.6]].forEach(([r, k, d, len]) => fight.prop({ canvas: boomC(r, k), from: hitT + d, to: hitT + d + len, pos: () => [gxI, gyI + 4] })); // zIndex nad troskami
   for (let i = 0; i < 6; i++) fight.prop({ canvas: blob(2 + (i % 3), i % 2 ? '#d98f3f' : '#a85a36'), from: hitT + 0.7, to: tt.leader, pos: (t) => [gxI - 24 + i * 9, gyI - 4 - ((t * 6 + i * 3) % 6)] }); // oheň na troskách
   for (let i = 0; i < 5; i++) fight.prop({ canvas: blob(5 + (i % 3), i % 2 ? '#524a3f' : '#1c1a17'), from: dive0 + 0.4, to: tt.leader, pos: (t) => { const k = (t - dive0 - 0.4 + i * 0.6) % 3; const [px, py] = t < hitT ? diveAt(t) : [gxI, gyI]; return [px - P0.dir * 6 * k + i * 2, py - 4 - k * 10]; } });
   // ---- kamera ----
