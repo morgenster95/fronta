@@ -50,19 +50,100 @@ export async function startDay20Reel({ cam, map, soldiers, tex, anims }) {
   const front = (f) => soldiers.filter((s) => s.faction === f && s.slot?.line === 'front' && !s.vacant).sort((a, b) => a.x - b.x);
   const fH = front(0), fC = front(1);
   const cRef = fC[Math.floor(fC.length * 0.5)] || soldiers[0];
+  const hRef = fH[Math.floor(fH.length * 0.5)] || soldiers[0];
+  const fy = fH.length ? Math.max(...fH.map((q) => q.y)) : cRef.y;
   const hero = soldiers.find((s) => s.handle === D.hero.handle && s.sprite);
   const posOf = (q) => (q?.sprite ? { x: q.sprite.x, y: q.sprite.y } : q);
-  const hp = hero ? posOf(hero) : { x: cRef.x, y: cRef.y };
-  const fy = fH.length ? Math.max(...fH.map((q) => q.y)) : cRef.y;
-  // letadlo Concordu přelétá nad frontou v čase „scout“ a „fall“ (placeAt: kde bude v daném čase)
+  const H = hero ? posOf(hero) : { x: cRef.x, y: cRef.y };
   const planes = window.__front?.planeFx;
-  const pl = (t, x) => planes?.placeAt?.(1, t, x);
-  pl(tt.scout + 1.5, hp.x);
-  const K = [[0, hp.x, hp.y - 30, 3.2, 'cut']];
-  for (const id of ['arrive', 'lot', 'hand', 'harmonica', 'card']) K.push([tt[id], hp.x, hp.y - 20, 3.6, 'cut']);
-  K.push([tt.scout, hp.x, hp.y - 70, 1.9, 'cut'], [tt.hand - 0.01, hp.x + 60, hp.y - 70, 1.9]);
-  K.push([tt.fall, hp.x, hp.y - 70, 1.9, 'cut'], [tt.leader - 0.01, hp.x - 40, hp.y - 60, 1.9]);
-  K.push([tt.brother, hp.x, hp.y - 14, 3.8, 'cut'], [tt.thanks - 0.01, hp.x, hp.y - 14, 4.2]);
+  const plane = planes?.planes?.find((p) => p.f === 1);
+  const tF = tt.fall;
+  planes?.placeAt?.(1, tt.scout + 1.0, H.x);
+  const sky1 = [tt.scout + 0.2, tt.scout + 6.2];
+  planes?.placeAt?.(1, tF + 1.0, hRef.x);
+  const sky2 = [tF, tF + 2.4];
+  const P0 = planes?.poseOf?.(1, (tF + 2.4) * 1000) || { x: hRef.x, y: hRef.y - 60, dir: 1 };
+
+  const mk = (w, h, fn) => { const c = document.createElement('canvas'); c.width = w; c.height = h; fn(c.getContext('2d')); return c; };
+  const rect = (g, col, x, y, w, h) => { g.fillStyle = col; g.fillRect(x, y, w, h); };
+  const img = await new Promise((res) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = `/assets/props/plane_con_${plane?.variant ?? 0}_pilot.png`; });
+  const planeC = (flip, dark) => mk(96, 96, (g) => { if (!img) return; if (dark) g.filter = 'brightness(0.32)'; if (flip < 0) { g.translate(96, 0); g.scale(-1, 1); } g.drawImage(img, 0, 0); });
+  const mug = mk(4, 5, (g) => { rect(g, '#0e0d0c', 0, 0, 4, 5); rect(g, '#a39782', 1, 1, 2, 3); });
+  const paper = mk(6, 8, (g) => { rect(g, '#0e0d0c', 0, 0, 6, 8); rect(g, '#e3d9c3', 1, 1, 4, 6); rect(g, '#7e3b2a', 2, 3, 2, 1); });
+  const harm = mk(8, 3, (g) => { rect(g, '#0e0d0c', 0, 0, 8, 3); rect(g, '#8a9295', 1, 1, 6, 1); });
+  const heart = mk(7, 9, (g) => { rect(g, '#0e0d0c', 0, 0, 7, 9); rect(g, '#e3d9c3', 1, 1, 5, 7); for (const [x, y, w] of [[2, 3, 1], [4, 3, 1], [2, 4, 3], [3, 5, 1]]) rect(g, '#a33b2b', x, y, w, 1); });
+  const watch = mk(6, 6, (g) => { rect(g, '#0e0d0c', 1, 0, 4, 6); rect(g, '#0e0d0c', 0, 1, 6, 4); rect(g, '#d98f3f', 1, 1, 4, 4); rect(g, '#e3d9c3', 2, 2, 2, 2); });
+  const helmet = mk(10, 6, (g) => { rect(g, '#0e0d0c', 0, 2, 10, 4); rect(g, '#0e0d0c', 2, 0, 6, 2); rect(g, '#6f7148', 1, 3, 8, 2); rect(g, '#6f7148', 3, 1, 4, 2); });
+  const tracer = mk(1, 6, (g) => rect(g, '#e8d27a', 0, 0, 1, 6));
+  const spark = mk(9, 9, (g) => { rect(g, '#d98f3f', 3, 0, 3, 9); rect(g, '#d98f3f', 0, 3, 9, 3); rect(g, '#e3d9c3', 3, 3, 3, 3); });
+  const blob = (r, col) => mk(r * 2, r * 2, (g) => { rect(g, col, r / 2, 0, r, r * 2); rect(g, col, 0, r / 2, r * 2, r); });
+
+  const fight = await makeFight({ anims, soldiers, tex });
+  const sc = await makeLeaderScenes(tex, anims);
+
+  // ---- scény na mapě (herci ze hry; Concord střílí na sever, strana nepřítele je nahoře) ----
+  const kC = 'concord';
+  const st = (x, y, from, to, key, dir, extra = {}) => fight.puppet({ x, y, from, to, keys: [{ t0: from, key, dir, ...extra }] });
+  // 1) Den 8: Nils přichází zezadu po zákopu, sousedé na něj koukají (jeden kouří, druhý jí)
+  const tA = tt.arrive, walkA = 5.4;
+  const nilsA = (t) => { const u = Math.min(1, Math.max(0, (t - tA - 0.4) / walkA)); return [H.x, H.y + 70 - 64 * u]; };
+  fight.puppet({ x: H.x, y: H.y + 70, from: tA, to: tt.lot, keys: [{ t0: tA, key: kC, dir: 'north' }, { t0: tA + 0.4, key: kC, anim: 'walk', dir: 'north', fps: 6, loop: true, move: [H.x, H.y + 6, walkA] }, { t0: tA + 0.4 + walkA, key: kC, dir: 'north' }], hide: hero });
+  fight.puppet({ x: H.x - 30, y: H.y + 8, from: tA, to: tt.lot, keys: [{ t0: tA, key: kC, anim: 'smoke', dir: 'north', fps: 3, loop: true }] });
+  fight.puppet({ x: H.x + 30, y: H.y + 8, from: tA, to: tt.lot, keys: [{ t0: tA, key: kC, anim: 'eat', dir: 'north', fps: 3, loop: true }] });
+  // 2) Den 9: los. Pět mužů v řadě, důstojník s papírkem; Nils vystoupí a zasalutuje
+  const tL = tt.lot;
+  const xs = [-48, -24, 0, 24, 48];
+  xs.forEach((dx, i) => {
+    if (i === 2) fight.puppet({ x: H.x, y: H.y + 6, from: tL, to: tt.scout, keys: [{ t0: tL, key: kC, dir: 'north' }, { t0: tL + 3.0, key: kC, anim: 'walk', dir: 'north', fps: 6, loop: true, move: [H.x, H.y - 8, 1.4] }, { t0: tL + 4.4, key: kC, anim: 'salute', dir: 'north', fps: 4, loop: true }], hide: hero });
+    else st(H.x + dx, H.y + 6, tL, tt.scout, kC, 'north');
+  });
+  st(H.x, H.y - 26, tL, tt.scout, 'concord_officer', 'south');
+  fight.prop({ canvas: paper, from: tL, to: tt.scout, pos: (t) => [H.x + 6, H.y - 20 - (t > tL + 2.4 && t < tL + 3.0 ? (t - tL - 2.4) * 8 : 0)] });
+  // 3) Zvědové: letadlo nad nepřátelskou frontou (skutečné, kamera ho sleduje), pak salva Concordu na sever
+  const volley = tt.scout + 6.6;
+  for (let i = 0; i < 5; i++) fight.puppet({ x: H.x - 44 + i * 22, y: H.y + 4, from: volley, to: tt.hand, keys: [{ t0: volley, key: kC, dir: 'north' }, { t0: volley + 0.2 + i * 0.18, key: kC, anim: 'fire', dir: 'north', fps: 6, loop: true }] });
+  // 4) Den 12: hrnek jde po zákopu, kulka zasáhne Nilsovu ruku, medik ho obváže
+  const tH = tt.hand, hit = tH + 4.2;
+  st(H.x - 22, H.y + 4, tH, tt.harmonica, kC, 'east');
+  st(H.x + 22, H.y + 4, tH, tt.harmonica, kC, 'east');
+  fight.puppet({ x: H.x, y: H.y + 4, from: tH, to: tt.harmonica, keys: [{ t0: tH, key: kC, dir: 'east' }, { t0: hit, key: kC, anim: 'duck', dir: 'east', fps: 6 }, { t0: hit + 1.2, key: kC, dir: 'east' }], hide: hero });
+  fight.prop({ canvas: mug, from: tH + 0.6, to: tt.harmonica, pos: (t) => { const u = Math.min(1, Math.max(0, (t - tH - 1.0) / 5)); return [H.x - 20 + 40 * u, H.y - 6]; } });
+  fight.prop({ canvas: spark, from: hit - 0.05, to: hit + 0.35, pos: () => [H.x + 4, H.y - 4] });
+  fight.puppet({ x: H.x + 70, y: H.y + 6, from: hit + 1.6, to: tt.harmonica, keys: [{ t0: hit + 1.6, key: 'concord_medic', dir: 'west' }, { t0: hit + 1.6, key: 'concord_medic', anim: 'walk', dir: 'west', fps: 6, loop: true, move: [H.x + 18, H.y + 6, 2.2] }, { t0: hit + 3.8, key: 'concord_medic', anim: 'bandage', dir: 'west', fps: 3, loop: true }] });
+  // 5) Den 15: Nils se plazí do země nikoho pro harmoniku a zpět
+  const tM = tt.harmonica, back = tM + 3.6;
+  fight.puppet({ x: H.x, y: H.y, from: tM, to: tt.card, keys: [{ t0: tM, key: kC, dir: 'north' }, { t0: tM + 0.3, key: kC, anim: 'crawl', dir: 'north', fps: 7, loop: true, move: [H.x, H.y - 46, 2.6] }, { t0: tM + 2.9, key: kC, anim: 'prone', dir: 'north', fps: 1 }, { t0: back, key: kC, anim: 'crawl', dir: 'south', fps: 7, loop: true, move: [H.x, H.y, 2.6] }, { t0: back + 2.7, key: kC, dir: 'north' }], hide: hero });
+  fight.prop({ canvas: harm, from: tM + 2.9, to: tt.card, pos: (t) => (t < back ? [H.x + 8, H.y - 46] : [H.x + 4, H.y - 6 - 40 * Math.max(0, 1 - (t - back) / 2.6)]) });
+  // 6) Kartička Seaside: letadlo stojí za frontou, mechanik krčí rameny, Nils kartu drží
+  const tCd = tt.card, gx = H.x, gy = H.y + 118;
+  fight.prop({ canvas: planeC(1), from: tCd, to: tF, pos: () => [gx + 38, gy - 40] });
+  st(gx - 20, gy + 8, tCd, tF, 'concord_pilot', 'east');
+  fight.puppet({ x: gx + 8, y: gy + 8, from: tCd, to: tF, keys: [{ t0: tCd, key: kC, anim: 'work', dir: 'west', fps: 4, loop: true }, { t0: tCd + 4.2, key: kC, anim: 'wave', dir: 'west', fps: 3, loop: true }] });
+  fight.prop({ canvas: heart, from: tCd + 1.0, to: tF, pos: (t) => [gx - 12, gy - 6 + Math.sin(t * 2) * 1] });
+  // 7) Pád: skutečné letadlo nad nepřítelem, palba ze země (stopovky), pak střemhlav, výbuch, trosky a kouř
+  const dive0 = tF + 2.4, hitT = dive0 + 2.6, gyI = P0.y + 78, gxI = P0.x + P0.dir * 56;
+  const diveAt = (t) => { const u = Math.min(1, Math.max(0, (t - dive0) / 2.6)); return [P0.x + P0.dir * 56 * u, P0.y + 78 * u * u]; };
+  fight.prop({ canvas: planeC(P0.dir), from: dive0, to: hitT, pos: diveAt });
+  fight.prop({ canvas: planeC(P0.dir, true), from: hitT, to: tt.leader + 1, pos: () => [gxI, gyI] });
+  for (let i = 0; i < 6; i++) fight.prop({ canvas: tracer, from: tF + 0.6, to: dive0 + 1.2, pos: (t) => { const k = ((t - tF - 0.6 + i * 0.25) % 0.9) / 0.9; const [px, py] = t < dive0 ? [P0.x - P0.dir * 8, P0.y] : diveAt(t); const gx2 = P0.x - 70 + i * 24; return [gx2 + (px - gx2) * k, (P0.y + 100) + (py - (P0.y + 100)) * k]; } });
+  [[8, '#e3d9c3', 0], [16, '#d98f3f', 0.12], [24, '#a33b2b', 0.26]].forEach(([r, col, d]) => fight.prop({ canvas: blob(r, col), from: hitT + d, to: hitT + d + 0.16, pos: () => [gxI, gyI - 6] }));
+  for (let i = 0; i < 5; i++) fight.prop({ canvas: blob(5 + (i % 3), i % 2 ? '#524a3f' : '#1c1a17'), from: dive0 + 0.4, to: tt.leader, pos: (t) => { const k = (t - dive0 - 0.4 + i * 0.6) % 3; const [px, py] = t < hitT ? diveAt(t) : [gxI, gyI]; return [px - P0.dir * 6 * k + i * 2, py - 4 - k * 10]; } });
+  // 8) Tobias položí kapesní hodinky vedle pryčny
+  const tBr = tt.brother;
+  fight.puppet({ x: H.x - 10, y: H.y + 6, from: tBr, to: tt.thanks, keys: [{ t0: tBr, key: kC, dir: 'east' }, { t0: tBr + 1.4, key: kC, anim: 'kneel', dir: 'east', fps: 3 }] });
+  fight.prop({ canvas: watch, from: tBr + 2.6, to: tt.thanks, pos: () => [H.x + 2, H.y + 10] });
+  fight.prop({ canvas: helmet, from: tBr, to: tt.thanks, pos: () => [H.x + 14, H.y + 10] });
+
+  // ---- kamera ----
+  const K = [[0, H.x, H.y + 30, 3.4, 'cut']];
+  const cutAt = (t0, x, y, z, x1 = x, y1 = y) => K.push([t0, x, y, z, 'cut'], [t0 + 0.9, x1, y1, z]);
+  K.push([tA, H.x, H.y + 36, 3.6, 'cut'], [tA + 6, H.x, H.y + 10, 3.6]);
+  K.push([tL, H.x, H.y - 8, 3.6, 'cut']);
+  K.push([sky1[1], H.x, H.y - 16, 3.2, 'cut']);
+  K.push([tH, H.x, H.y - 12, 4.6, 'cut']);
+  K.push([tM, H.x, H.y - 20, 3.6, 'cut'], [tM + 5.4, H.x, H.y - 20, 3.6]);
+  K.push([tCd, gx + 6, gy - 22, 3.2, 'cut']);
+  K.push([tt.brother, H.x, H.y - 6, 5.0, 'cut']);
   K.push([tt.thanks, cRef.x, cRef.y, 1.6, 'cut'], [tt.army - 0.01, cRef.x + 60, cRef.y, 1.6]);
   const pan = (l) => [l[Math.floor(l.length * 0.18)] || l[0], l[Math.floor(l.length * 0.82)] || l.at(-1)];
   if (fH.length) { const [a, b] = pan(fH); K.push([tt.army, a.x, a.y - 60, 1.6, 'cut'], [tt.army + 3.0, b.x, b.y - 60, 1.6]); }
@@ -70,17 +151,18 @@ export async function startDay20Reel({ cam, map, soldiers, tex, anims }) {
   K.push([tt.cta, cRef.x, fy + 20, 2.0, 'cut'], [END, cRef.x + 60, fy + 30, 2.1]);
   const camAt = camPath(K.sort((p, q) => p[0] - q[0]));
   const sub = subtitles(vo);
-  const fx = transitions([[tt.lot, 'black', 0.4], [tt.scout, 'whip'], [tt.hand, 'black', 0.4], [tt.harmonica, 'black', 0.4], [tt.card, 'black', 0.4], [tt.fall, 'flash'], [tt.leader, 'black', 0.4], [tt.marshal, 'black', 0.4], [tt.brother, 'black', 0.4], [tt.thanks, 'flash'], [tt.fell, 'black', 0.4], [tt.race, 'whip'], [tt.army, 'whip'], [tt.cta, 'black', 0.4]].sort((x, y) => x[0] - y[0]));
-  const SFX = [[tt.day, 'drum', 0], [tt.lot, 'drum', 0], [tt.fall, 'drum', 0], [tt.thanks, 'drum', 0], [tt.fell, 'drum', 0], [tt.cta, 'drum', 0], [END - 1.3, 'end', 0]];
+  const fx = transitions([[tA, 'black', 0.4], [tL, 'black', 0.4], [tt.scout, 'whip'], [sky1[1], 'whip'], [tH, 'black', 0.4], [tM, 'black', 0.4], [tCd, 'black', 0.4], [tF, 'flash'], [tt.leader, 'black', 0.4], [tt.marshal, 'black', 0.4], [tt.brother, 'black', 0.4], [tt.thanks, 'flash'], [tt.fell, 'black', 0.4], [tt.race, 'whip'], [tt.army, 'whip'], [tt.cta, 'black', 0.4]].sort((x, y) => x[0] - y[0]));
+  const SFX = [[tt.day, 'drum', 0], [tL, 'drum', 0], [hit, 'drum', 0], [dive0, 'drum', 0], [hitT, 'drum', 0], [tt.thanks, 'drum', 0], [tt.fell, 'drum', 0], [tt.cta, 'drum', 0], [END - 1.3, 'end', 0]];
 
   document.body.classList.add('reel');
   const style = document.createElement('style');
   style.textContent = CSS + `
+#f20-leader .b, #f20-marshal .b { display: none; } #f20-leader, #f20-marshal { padding: 8px 12px; }
 #f20-art { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; object-fit: cover; opacity: 0; }`;
   document.head.appendChild(style);
   const root = document.createElement('div');
-  root.id = 'rd';
   const card = (id, k, b, n, top = '8%') => `<div id="f20-${id}" class="f20-card" style="top:${top}"><div class="k">${k}</div><div class="b">${b}</div>${n ? `<div class="n">${n}</div>` : ''}</div>`;
+  root.id = 'rd';
   root.innerHTML = `
     <div id="f20-fell" class="f20-panel"><div class="t">DAY ${D.label} · CASUALTIES</div><div class="row"><span>HEGEMONY</span><b class="r">${D.fell[0]} FELL</b></div><div class="row"><span>CONCORD</span><b class="r">${D.fell[1]} FELL</b></div><div class="note">rifles and machine guns</div></div>
     <div id="f20-hosp" class="f20-panel"><div class="t">BOTH HOSPITALS FULL</div><div class="row"><span>BEDS EACH</span><b class="g">${D.beds}</b></div><div class="row"><span>ON STRETCHERS</span><b class="r">${D.stretchers[0] + D.stretchers[1]}</b></div><div class="note">fifteen men wait outside</div></div>
@@ -105,51 +187,41 @@ export async function startDay20Reel({ cam, map, soldiers, tex, anims }) {
     <div id="rd-sub"></div>
   `;
   document.body.appendChild(root);
+  sc.canvas.id = 'f20-art'; root.prepend(sc.canvas);
   const paint = fxLayers(root);
   const day = dayTitle(root);
   const $ = (s) => root.querySelector(s);
   const show = (sel, o) => { const el = $(sel); if (el) el.style.opacity = o; };
-  const fight = await makeFight({ anims, soldiers, tex });
-  const sc = await makeLeaderScenes(tex, anims);
-  const img = await new Promise((res) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = '/assets/props/plane_con_0_pilot.png'; });
-  const mk = (w, h, fn) => { const c = document.createElement('canvas'); c.width = w; c.height = h; fn(c.getContext('2d')); return c; };
-  const planeC = mk(96, 96, (g) => { if (img) g.drawImage(img, 0, 0); });
-  const puff = (r, col) => mk(r * 2, r * 2, (g) => { g.fillStyle = col; g.fillRect(r / 2, 0, r, r * 2); g.fillRect(0, r / 2, r * 2, r); });
-  const cx = cRef.x, cy = cRef.y - 20, tF = tt.fall;
-  const dive = (t) => { const u = Math.min(1, Math.max(0, (t - tF - 0.6) / 4)); return [cx - 70 + 80 * u, cy - 100 + 98 * u * u]; };
-  fight.prop({ canvas: planeC, from: tF, to: tt.leader, pos: (t) => dive(t) });
-  for (let i = 0; i < 4; i++) fight.prop({ canvas: puff(5 + i, i % 2 ? '#524a3f' : '#2b2824'), from: tF + 2.2, to: tt.leader, pos: (t) => { const [x, y] = dive(t); const k = (t - tF - 2.2 + i * 0.5) % 2.5; return [x + 8 + i * 3 + k * 2, y - 4 - k * 9]; } });
-  sc.canvas.id = 'f20-art'; root.prepend(sc.canvas);
 
-  // reflektor: Nils musí být celý vidět (jen scény na zemi)
+  // reflektor: hrdina i jeho okolí je celé vidět (skutečné sousedy schovat, letadla jen na nebi)
   let hidden = [];
-  const spots = [[tt.arrive, tt.scout], [tt.hand, tt.fall], [tt.brother, tt.thanks]];
-  const spotOn = (t) => spots.some(([a, b]) => t >= a && t < b);
+  const spots = [[tA, tt.scout, H, 100, -50, 100], [tL, tt.scout, H, 100, -50, 60], [volley, tt.hand, H, 100, -50, 60], [tH, tt.harmonica, H, 100, -50, 60], [tM, tCd, H, 100, -70, 60], [tt.brother, tt.thanks, H, 100, -50, 60]];
   window.__reelPost = (t) => {
     for (const o of hidden) o.visible = true;
     hidden = [];
     const hide = (o) => { if (o && o.visible) { o.visible = false; hidden.push(o); } };
-    const inSky = t >= tt.scout && t < tt.hand || t >= tt.fall && t < tt.leader;
-    if (!inSky) for (const p of window.__front?.planeFx?.planes || []) { hide(p.body); hide(p.shadow); }
-    if (!hero || !spotOn(t)) return;
-    const P = posOf(hero);
+    const sky = (t >= sky1[0] && t < sky1[1]) || (t >= sky2[0] && t < sky2[1]);
+    if (!sky) for (const p of planes?.planes || []) { hide(p.body); hide(p.shadow); }
+    const S = spots.find(([a, b]) => t >= a && t < b);
+    if (!S) return;
+    const [, , P, RX, dyA, dyB] = S;
     for (const q of soldiers) {
-      if (q === hero || !q.sprite) continue;
+      if (!q.sprite || q === hero) continue;
       const Q = posOf(q), dx = Q.x - P.x, dy = Q.y - P.y;
-      if (Math.abs(dx) < 30 && dy > -44 && dy < 36) { hide(q.sprite); hide(q.dogSprite); }
+      if (Math.abs(dx) < RX && dy > dyA && dy < dyB) { hide(q.sprite); hide(q.dogSprite); }
     }
     const fr = window.__front;
-    for (const pb of fr?.orderFx?.pillboxes || []) if (Math.abs(pb.s.x - P.x) < 60 && Math.abs(pb.s.y - P.y) < 60) { hide(pb.s); hide(pb.fl); }
+    for (const pb of fr?.orderFx?.pillboxes || []) if (Math.abs(pb.s.x - P.x) < 90 && Math.abs(pb.s.y - P.y) < 90) { hide(pb.s); hide(pb.fl); }
     hide(fr?.orderFx?.flash);
   };
 
-  const CAPS = [[tt.arrive, tt.lot, 'DAY 8', 'a new face'], [tt.lot, tt.scout, 'DAY 9', 'the lot'], [tt.hand, tt.harmonica, 'DAY 12', 'the hand'], [tt.harmonica, tt.card, 'DAY 15', 'the harmonica']];
-
+  const CAPS = [[tA, tL, 'DAY 8', 'sector ' + D.hero.sector], [tL, tt.scout, 'DAY 9', 'the lot'], [tH, tM, 'DAY 12', 'the hand'], [tM, tCd, 'DAY 15', 'no man\'s land']];
   function frame(t) {
     const f = fx(t);
     let [x, y, z] = camAt(t);
-    if (t >= tt.scout + 0.2 && t < tt.hand && planes?.poseOf) { const P = planes.poseOf(1, t * 1000); if (P) { x = P.x; y = P.y + 10; z = 2.4; } }
-    if (t >= tt.fall && t < tt.leader) { const [px, py] = dive(t); x = px + 10; y = py + 30; z = 2.2; }
+    if (planes?.poseOf && t >= sky1[0] && t < sky1[1]) { const P = planes.poseOf(1, t * 1000); if (P) { x = P.x; y = P.y + 6; z = 2.5; } }
+    if (t >= tF && t < dive0 && planes?.poseOf) { const P = planes.poseOf(1, t * 1000); if (P) { x = P.x; y = P.y + 6; z = 2.4; } }
+    if (t >= dive0 && t < tt.leader) { const [px, py] = t < hitT ? diveAt(t) : [gxI, gyI]; x = px; y = py + (t < hitT ? 14 : -4); z = 2.8; }
     cam.set(x, y, z * (1 + 0.05 * f.punch));
     for (const q of soldiers) if (q.sprite && q.vacant && q.sprite.alpha < 1) q.sprite.alpha = 1; // žádní duchové
     fight.update(t);
@@ -159,10 +231,12 @@ export async function startDay20Reel({ cam, map, soldiers, tex, anims }) {
     const capEl = $('#f20-cap');
     capEl.style.top = '17%';
     if (cap) { if (capEl.dataset.text !== cap[2]) { capEl.dataset.text = cap[2]; capEl.innerHTML = `${cap[2]}<small>${cap[3]}</small>`; } capEl.style.opacity = win(t, cap[0] + 0.2, cap[1] - 0.2, 0.3); } else capEl.style.opacity = 0;
-    tagAt($('#f20-nils'), { x: hp.x, y: hp.y + 40 }, cam, hero && ((t >= tt.arrive + 0.3 && t < tt.scout) || (t >= tt.brother && t < tt.thanks - 0.2)) ? 0.95 : 0, 0);
+    // jmenovka Nilse sleduje herce (pod ním, ať nezakrývá titulky)
+    const np = t < tL ? nilsA(t) : t < tt.scout ? [H.x, H.y + 6] : t >= tH && t < tM ? [H.x, H.y + 4] : t >= tM && t < tCd ? [H.x, H.y + 6] : t >= tCd && t < tF ? [gx - 20, gy + 8] : null;
+    tagAt($('#f20-nils'), { x: np ? np[0] : H.x, y: (np ? np[1] : H.y) + 34 }, cam, np && t >= tA + 0.3 && t < tF ? 0.95 : 0, 0);
     const T = (id, a, b) => slam($('#f20-' + id), t, a + 0.3, b - 0.3, 1.25, -2);
-    T('arrive', tt.arrive, tt.lot); T('lot', tt.lot, tt.scout); T('scout', tt.scout, tt.hand); T('hand', tt.hand, tt.harmonica);
-    T('harm', tt.harmonica, tt.card); T('sweet', tt.card, tt.fall); T('fall', tt.fall, tt.leader); T('leader', tt.leader, tt.marshal); T('marshal', tt.marshal, tt.brother); T('brother', tt.brother, tt.thanks);
+    T('arrive', tA, tL); T('lot', tL, tt.scout); T('scout', tt.scout, tt.hand); T('hand', tH, tM);
+    T('harm', tM, tCd); T('sweet', tCd, tF); T('fall', tF, tt.leader); T('leader', tt.leader, tt.marshal); T('marshal', tt.marshal, tt.brother); T('brother', tt.brother, tt.thanks);
     const office = t >= tt.leader && t < tt.marshal ? ['conHall', t - tt.leader] : t >= tt.marshal && t < tt.brother ? ['hegHQ', t - tt.marshal] : null;
     if (office) sc.draw(office[0], office[1]);
     show('#f20-art', office ? 1 : 0);
