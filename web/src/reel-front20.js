@@ -5,6 +5,7 @@
 import { CSS as BASE } from './reel-day1.js';
 import { FX_CSS, cues, camPath, subtitles, transitions, fxLayers, slam, clamp01, win, easeOut, tagAt, dayTitle } from './reel-kit.js';
 import { makeFight } from './fight-fx.js';
+import { shareCard } from './share.js';
 import { makeLeaderScenes } from './cinema-leaders.js';
 import { makeFront20Scenes } from './cinema-front20.js';
 import script from '../../marketing/reels/front20.script.json';
@@ -13,7 +14,11 @@ import D from '../../marketing/reels/front20.data.json';
 const files = import.meta.glob('../../marketing/reels/front20.vo.json', { eager: true, import: 'default' });
 
 const CSS = `${BASE}${FX_CSS}
-#f20-leader .b, #f20-marshal .b { display: none; } #f20-leader, #f20-marshal { padding: 8px 12px; }
+.f20-lead { position: absolute; left: 5%; right: 5%; top: 2%; display: flex; gap: 16px; align-items: center; background: rgba(14,13,12,0.94); border: 4px solid #d98f3f; padding: 12px 14px; opacity: 0; }
+.f20-lead img { width: 132px; height: 186px; image-rendering: pixelated; border: 3px solid #524a3f; flex: none; }
+.f20-lead .k { font-family: 'Silkscreen', monospace; font-size: 18px; color: #d98f3f; letter-spacing: 0.06em; } .f20-lead .nm { font-family: 'Silkscreen', monospace; font-size: 34px; color: #e3d9c3; line-height: 1.05; margin: 6px 0; } .f20-lead .q { font-family: 'VT323', monospace; font-size: 30px; color: #c9b99a; }
+.f20-sc { position: absolute; right: 4%; top: 15%; width: 46%; image-rendering: auto; border: 4px solid #d98f3f; opacity: 0; box-shadow: 8px 8px 0 #0e0d0c; }
+#f20-thanks { top: 2% !important; padding: 8px 12px; } #f20-thanks .b { font-size: 28px; }
 #f20-art2, #f20-art { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; object-fit: cover; opacity: 0; }
 .f20-panel { position: absolute; left: 7%; right: 7%; background: rgba(14,13,12,0.93); border: 3px solid #524a3f; padding: 14px 16px; opacity: 0; }
 .f20-panel .t { font-family: 'Silkscreen', monospace; font-size: 20px; color: #d98f3f; text-align: center; letter-spacing: 0.08em; margin-bottom: 8px; }
@@ -38,7 +43,7 @@ const CSS = `${BASE}${FX_CSS}
 #f20-cta .url { font-family: 'Silkscreen', monospace; font-size: 24px; color: #e3d9c3; margin-top: 10px; border-top: 2px solid #524a3f; padding-top: 10px; }
 `;
 
-export async function startDay20Reel({ cam, map, soldiers, tex, anims }) {
+export async function startDay20Reel({ cam, map, theme, soldiers, tex, anims }) {
   let vo = files['../../marketing/reels/front20.vo.json'];
   if (!vo) {
     let c = 0;
@@ -87,31 +92,46 @@ export async function startDay20Reel({ cam, map, soldiers, tex, anims }) {
   const st = (x, y, from, to, key, dir, extra = {}) => fight.puppet({ x, y, from, to, keys: [{ t0: from, key, dir, ...extra }] });
   const tA = tt.lot, tH = tt.card, tM = tt.card, hit = tt.card;
   // 7) Pád: skutečné letadlo nad nepřítelem, palba ze země (stopovky), pak střemhlav, výbuch, trosky a kouř
-  const dive0 = tF + 2.4, hitT = dive0 + 2.6, gyI = P0.y + 78, gxI = P0.x + P0.dir * 56;
-  const diveAt = (t) => { const u = Math.min(1, Math.max(0, (t - dive0) / 2.6)); return [P0.x + P0.dir * 56 * u, P0.y + 78 * u * u]; };
+  const avgY = (l) => (l.length ? l.reduce((a, q) => a + q.y, 0) / l.length : H.y);
+  const noMan = Math.round((avgY(fH) + avgY(fC)) / 2);                                  // dopad do země nikoho (mezi linie, nic ho nepřekryje)
+  const dive0 = tF + 2.4, hitT = dive0 + 2.6, gyI = noMan, gxI = P0.x + P0.dir * 56;
+  const diveAt = (t) => { const u = Math.min(1, Math.max(0, (t - dive0) / 2.6)); return [P0.x + P0.dir * 56 * u, P0.y + (gyI - P0.y) * u * u]; };
   fight.prop({ canvas: planeC(P0.dir), from: dive0, to: hitT, pos: diveAt });
-  fight.prop({ canvas: planeC(P0.dir, true), from: hitT, to: tt.leader + 1, pos: () => [gxI, gyI] });
+  fight.prop({ canvas: planeC(P0.dir, true), from: hitT + 0.5, to: tt.leader + 1, pos: () => [gxI, gyI] }); // trosky až pod výbuchem
   for (let i = 0; i < 6; i++) fight.prop({ canvas: tracer, from: tF + 0.6, to: dive0 + 1.2, pos: (t) => { const k = ((t - tF - 0.6 + i * 0.25) % 0.9) / 0.9; const [px, py] = t < dive0 ? [P0.x - P0.dir * 8, P0.y] : diveAt(t); const gx2 = P0.x - 70 + i * 24; return [gx2 + (px - gx2) * k, (P0.y + 100) + (py - (P0.y + 100)) * k]; } });
-  [[8, '#e3d9c3', 0], [16, '#d98f3f', 0.12], [24, '#a33b2b', 0.26]].forEach(([r, col, d]) => fight.prop({ canvas: blob(r, col), from: hitT + d, to: hitT + d + 0.16, pos: () => [gxI, gyI - 6] }));
+  [[12, '#e3d9c3', 0, 0.18], [24, '#d98f3f', 0.1, 0.25], [36, '#a85a36', 0.22, 0.3], [44, '#7e3b2a', 0.36, 0.3], [40, '#3d3730', 0.55, 0.5]].forEach(([r, col, d, len]) => fight.prop({ canvas: blob(r, col), from: hitT + d, to: hitT + d + len, pos: () => [gxI, gyI - 8] }));
+  for (let i = 0; i < 6; i++) fight.prop({ canvas: blob(2 + (i % 3), i % 2 ? '#d98f3f' : '#a85a36'), from: hitT + 0.7, to: tt.leader, pos: (t) => [gxI - 24 + i * 9, gyI - 4 - ((t * 6 + i * 3) % 6)] }); // oheň na troskách
   for (let i = 0; i < 5; i++) fight.prop({ canvas: blob(5 + (i % 3), i % 2 ? '#524a3f' : '#1c1a17'), from: dive0 + 0.4, to: tt.leader, pos: (t) => { const k = (t - dive0 - 0.4 + i * 0.6) % 3; const [px, py] = t < hitT ? diveAt(t) : [gxI, gyI]; return [px - P0.dir * 6 * k + i * 2, py - 4 - k * 10]; } });
   // ---- kamera ----
   const K = [[0, H.x, H.y + 30, 3.4, 'cut']];
   const cutAt = (t0, x, y, z, x1 = x, y1 = y) => K.push([t0, x, y, z, 'cut'], [t0 + 0.9, x1, y1, z]);
-  K.push([tt.thanks, cRef.x, cRef.y, 1.6, 'cut'], [tt.army - 0.01, cRef.x + 60, cRef.y, 1.6]);
   const pan = (l) => [l[Math.floor(l.length * 0.18)] || l[0], l[Math.floor(l.length * 0.82)] || l.at(-1)];
+  // patroni: každý svůj záběr (skutečný voják, reflektor) + jeho sdílecí karta
+  const pats = (D.patronHandles || []).map((h) => soldiers.find((q) => q.handle === h && q.sprite)).filter(Boolean);
+  const pw = (tt.fell - tt.thanks) / Math.max(1, pats.length);
+  pats.forEach((q, i) => { const p = posOf(q); K.push([tt.thanks + i * pw, p.x + 20, p.y - 10, 3.8, 'cut'], [tt.thanks + (i + 1) * pw - 0.01, p.x + 24, p.y - 12, 4.0]); });
+  if (!pats.length) K.push([tt.thanks, cRef.x, cRef.y, 2.0, 'cut']);
+  if (fC.length) { const [a, b] = pan(fC); K.push([tt.fell, a.x, a.y - 20, 2.4, 'cut'], [tt.hosp - 0.01, b.x, b.y - 20, 2.4]); }
+  const site = window.__front?.hospitals?.sites?.filter((q) => q.faction === 1).sort((a, b) => b.beds.length - a.beds.length)[0];
+  if (site) K.push([tt.hosp, site.x, site.y - 10, 2.0, 'cut'], [tt.race - 0.01, site.x + 20, site.y - 10, 3.0]);
+  if (fH.length) { const [a, b] = pan(fH); K.push([tt.race, b.x, b.y - 30, 2.0, 'cut'], [tt.army - 0.01, a.x, a.y - 30, 2.0]); }
   if (fH.length) { const [a, b] = pan(fH); K.push([tt.army, a.x, a.y - 60, 1.6, 'cut'], [tt.army + 3.0, b.x, b.y - 60, 1.6]); }
   if (fC.length) { const [a, b] = pan(fC); K.push([tt.army + 3.0, a.x, a.y - 60, 1.6, 'cut'], [tt.cta - 0.01, b.x, b.y - 60, 1.6]); }
   K.push([tt.cta, cRef.x, fy + 20, 2.0, 'cut'], [END, cRef.x + 60, fy + 30, 2.1]);
   const camAt = camPath(K.sort((p, q) => p[0] - q[0]));
   const scoutFlight = tt.scout + 5.4;
   const sub = subtitles(vo);
-  const fx = transitions([[tL, 'black', 0.4], [tt.scout, 'black', 0.4], [scoutFlight, 'whip'], [tCd, 'black', 0.4], [tF, 'flash'], [tt.leader, 'black', 0.4], [tt.marshal, 'black', 0.4], [tt.brother, 'black', 0.4], [tt.thanks, 'flash'], [tt.fell, 'black', 0.4], [tt.race, 'whip'], [tt.army, 'whip'], [tt.cta, 'black', 0.4]].sort((x, y) => x[0] - y[0]));
+  const fx = transitions([[tL, 'black', 0.4], [tt.scout, 'black', 0.4], [scoutFlight, 'whip'], [tCd, 'black', 0.4], [tF, 'flash'], [tt.leader, 'black', 0.4], [tt.marshal, 'black', 0.4], [tt.brother, 'black', 0.4], [tt.thanks, 'flash'], ...pats.slice(1).map((q, i) => [tt.thanks + (i + 1) * pw, 'whip']), [tt.hosp, 'whip'], [tt.fell, 'black', 0.4], [tt.race, 'whip'], [tt.army, 'whip'], [tt.cta, 'black', 0.4]].sort((x, y) => x[0] - y[0]));
   const SFX = [[tt.day, 'drum', 0], [tL, 'drum', 0], [dive0, 'drum', 0], [hitT, 'drum', 0], [tt.thanks, 'drum', 0], [tt.fell, 'drum', 0], [tt.cta, 'drum', 0], [END - 1.3, 'end', 0]];
 
   document.body.classList.add('reel');
   const style = document.createElement('style');
   style.textContent = CSS + `
-#f20-leader .b, #f20-marshal .b { display: none; } #f20-leader, #f20-marshal { padding: 8px 12px; }
+.f20-lead { position: absolute; left: 5%; right: 5%; top: 2%; display: flex; gap: 16px; align-items: center; background: rgba(14,13,12,0.94); border: 4px solid #d98f3f; padding: 12px 14px; opacity: 0; }
+.f20-lead img { width: 132px; height: 186px; image-rendering: pixelated; border: 3px solid #524a3f; flex: none; }
+.f20-lead .k { font-family: 'Silkscreen', monospace; font-size: 18px; color: #d98f3f; letter-spacing: 0.06em; } .f20-lead .nm { font-family: 'Silkscreen', monospace; font-size: 34px; color: #e3d9c3; line-height: 1.05; margin: 6px 0; } .f20-lead .q { font-family: 'VT323', monospace; font-size: 30px; color: #c9b99a; }
+.f20-sc { position: absolute; right: 4%; top: 15%; width: 46%; image-rendering: auto; border: 4px solid #d98f3f; opacity: 0; box-shadow: 8px 8px 0 #0e0d0c; }
+#f20-thanks { top: 2% !important; padding: 8px 12px; } #f20-thanks .b { font-size: 28px; }
 #f20-art { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; object-fit: cover; opacity: 0; }`;
   document.head.appendChild(style);
   const root = document.createElement('div');
@@ -125,12 +145,12 @@ export async function startDay20Reel({ cam, map, soldiers, tex, anims }) {
     <div id="f20-cap"></div>
     ${card('lot', 'DAY 9 · THE LOT', 'One name drawn.<br>Nils flies for Concord.', '★ CONCORD PILOT')}
     ${card('scout', 'EYES IN THE SKY', 'The riflemen shot better<br>because of his flights.', D.hero.scout)}
-    ${card('sweet', 'A SWEETHEART CARD', 'Behind the compass.<br>“Seaside.”', 'THE MECHANIC SWORE HE NEVER SAW IT', '40%')}
+    ${card('sweet', 'A SWEETHEART CARD', 'Behind the compass.<br>“Seaside.”', 'THE MECHANIC SWORE HE NEVER SAW IT', '59%')}
     ${card('fall', 'DAY 20 · PLANE DOWN', 'Hit from the ground.<br>Gone behind the lines.', 'NILS DID NOT GET OUT', '10%')}
-    ${card('leader', 'PRESIDENT ELIAS HALE · CONCORD', '', '', '0.8%')}
-    ${card('marshal', 'MARSHAL LUDWIG VON BRANDT · HEGEMONY', '', '', '0.8%')}
+    <div id="f20-leader" class="f20-lead"><img src="/assets/leaders/hale.png" alt=""><div><div class="k">PRESIDENT OF THE CONCORD</div><div class="nm">ELIAS HALE</div><div class="q">“${D.leader.title}.”</div></div></div>
+    <div id="f20-marshal" class="f20-lead"><img src="/assets/leaders/vane.png" alt=""><div><div class="k">MARSHAL OF THE HEGEMONY</div><div class="nm">LUDWIG VON BRANDT</div><div class="q">Read the report. Said nothing.</div></div></div>
     ${card('brother', 'AT ' + D.hero.sector, 'Tobias put the pocket watch<br>beside the bunk.', 'TOBIAS TAKES THE POST')}
-    <div id="f20-thanks" class="f20-card" style="top:8%"><div class="k">THE FRONT THANKS</div><div class="b">${D.patrons.join(' · ')}</div><div class="n">★ WAR BONDS · THE FRONT REMEMBERS WHO KEPT IT FED</div></div>
+    <div id="f20-thanks" class="f20-card" style="top:2%"><div class="k">THE FRONT THANKS</div><div class="b">★ WAR BONDS ★</div></div>
     <div id="f20-big"><div class="k">ON THE FRONT NOW</div><b>0</b><div class="p">+${D.joined[0] + D.joined[1]} yesterday</div></div>
     <div id="f20-side"><span></span></div>
     <div id="f20-cta"><div class="big">PICK A SIDE<br>HEGEMONY or CONCORD</div><div class="sm">comment it on any post<br>new recruits may draw the sky</div><div class="url">mudandiron.app</div></div>
@@ -140,6 +160,14 @@ export async function startDay20Reel({ cam, map, soldiers, tex, anims }) {
   document.body.appendChild(root);
   sc.canvas.id = 'f20-art'; root.prepend(sc.canvas);
   c20.canvas.id = 'f20-art2'; root.prepend(c20.canvas);
+  const scs = [];
+  for (const q of pats) {
+    try {
+      const blob = await shareCard({ s: q, rec: null, theme, tex: q.tex ?? tex[theme.factions[q.faction].sprite] });
+      const im = document.createElement('img'); im.className = 'f20-sc'; im.src = URL.createObjectURL(blob); root.appendChild(im); scs.push(im);
+      await new Promise((r) => { if (im.complete) r(); else { im.onload = r; im.onerror = r; } });
+    } catch (e) { console.warn('share card', q.handle, e); scs.push(null); }
+  }
   const paint = fxLayers(root);
   const day = dayTitle(root);
   const $ = (s) => root.querySelector(s);
@@ -147,7 +175,7 @@ export async function startDay20Reel({ cam, map, soldiers, tex, anims }) {
 
   // reflektor: hrdina i jeho okolí je celé vidět (skutečné sousedy schovat, letadla jen na nebi)
   let hidden = [];
-  const spots = [];
+  const spots = pats.map((q, i) => [tt.thanks + i * pw, tt.thanks + (i + 1) * pw, posOf(q), 30, -44, 34]);
   window.__reelPost = (t) => {
     for (const o of hidden) o.visible = true;
     hidden = [];
@@ -158,7 +186,7 @@ export async function startDay20Reel({ cam, map, soldiers, tex, anims }) {
     if (!S) return;
     const [, , P, RX, dyA, dyB] = S;
     for (const q of soldiers) {
-      if (!q.sprite || q === hero) continue;
+      if (!q.sprite || q === hero || pats.includes(q)) continue;
       const Q = posOf(q), dx = Q.x - P.x, dy = Q.y - P.y;
       if (Math.abs(dx) < RX && dy > dyA && dy < dyB) { hide(q.sprite); hide(q.dogSprite); }
     }
@@ -167,7 +195,7 @@ export async function startDay20Reel({ cam, map, soldiers, tex, anims }) {
     hide(fr?.orderFx?.flash);
   };
 
-  const CAPS = [[tL, tt.scout, 'DAY 9', 'the lot'], [tt.scout, tCd, 'DAYS 9 TO 19', 'flights over the enemy'], [tCd, tF, 'DAY 17', 'behind the compass'], [tt.brother, tt.thanks, 'DAY 20', 'sector ' + D.hero.sector]];
+  const CAPS = [[tL, tt.scout, 'DAY 9', 'the lot'], [tt.scout, tCd, 'DAYS 9 TO 19', 'flights over the enemy'], [tt.brother, tt.thanks, 'DAY 20', 'sector ' + D.hero.sector]];
   function frame(t) {
     const f = fx(t);
     let [x, y, z] = camAt(t);
@@ -194,6 +222,7 @@ export async function startDay20Reel({ cam, map, soldiers, tex, anims }) {
     show('#f20-art', office ? 1 : 0);
     show('#f20-art2', drawn ? 1 : 0);
     slam($('#f20-thanks'), t, tt.thanks + 0.3, tt.fell - 0.3, 1.25, -2);
+    scs.forEach((im, i) => { if (im) slam(im, t, tt.thanks + i * pw + 0.25, tt.thanks + (i + 1) * pw - 0.1, 1.2, 2); });
     slam($('#f20-fell'), t, tt.fell + 0.4, tt.hosp - 0.05, 1.3, -2);
     slam($('#f20-hosp'), t, tt.hosp + 0.4, tt.race - 0.05, 1.3, -2);
     slam($('#f20-race'), t, tt.race + 0.4, tt.army - 0.05, 1.3, -2);

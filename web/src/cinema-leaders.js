@@ -114,9 +114,10 @@ export async function makeLeaderScenes(tex = {}, anims = {}) {
       for (let y = 78; y < 106; y++) for (let x = 0; x < W; x++) px((y === 78) ? P.mud3 : (x % 8 === 0 ? P.ink : (y > 90 ? P.mud1 : P.mud0)), x, y);
       px(P.ink, 0, 106, W, 2);
       floorPlanks(108, P.mud1, P.mud2, P.mud0, 61);
-      px(P.ink, 33, 12, 24, 52); px(P.navy, 34, 13, 22, 50); for (let k = 0; k < 14; k++) px(P.pale, 36 + Math.floor(hash(k, 1, 8) * 18), 15 + Math.floor(hash(k, 2, 8) * 40), 1, 1);
-      skyline(34, 13, 22, 50, 3, P.gold); px(P.yellow, 38, 22, 1, 1); for (let k = 0; k < 3; k++) px(P.fire, 40 + k * 6, 40 - (k % 2) * 3, 2, 1);
-      px(P.ink, 44, 13, 1, 50); px(P.ink, 34, 38, 22, 1); px(P.mud3, 33, 64, 24, 2); glow(45, 40, 34, 0.12 + 0.02 * Math.sin(t * 1.3), '150,170,220');
+      // znak Hegemonie na zdi (ocelový štít s rezavým pruhem), žádné okno
+      px(P.ink, 35, 18, 20, 26); px(P.steel, 36, 19, 18, 22); px(P.grey, 36, 19, 18, 1); px(P.rust, 43, 19, 4, 22);
+      for (let k = 0; k < 8; k++) { px(P.ink, 36 + k, 41 + k, 18 - 2 * k, 1); px(P.steel, 37 + k, 41 + k, 16 - 2 * k, 1); }
+      px(P.rust, 44, 41, 2, 7); glow(45, 32, 26, 0.10, '200,200,210');
       g.drawImage(R.map, 8, 26); g.drawImage(R.portrait, 68, 30);
       // pruh vlajky + kamna + police (zadní věci stojí na linii podlahy)
       put(R.shelfH, 74, 108); put(R.stove, 14, 112);
@@ -136,12 +137,12 @@ export async function makeLeaderScenes(tex = {}, anims = {}) {
       for (let y = 80; y < 106; y++) for (let x = 0; x < W; x++) px(y === 80 ? P.olive3 : (x % 8 === 0 ? P.ink : (y > 92 ? P.mud1 : P.mud0)), x, y);
       px(P.ink, 0, 106, W, 2);
       floorPlanks(108, P.mud2, P.mud1, P.mud3, 71);
-      px(P.ink, 31, 8, 28, 62); px(P.water, 32, 9, 26, 60); field(9, 69, [P.water, P.dusk, P.pale], (x, y) => 0.1 + 0.55 * ((69 - y) / 60) * (0.8 + 0.2 * hash(x, y, 4)));
-      skyline(32, 9, 26, 60, 9, P.yellow); px(P.pale, 36, 16, 3, 3); px(P.dusk, 37, 16, 1, 3); // měsíc
-      px(P.ink, 46, 24, 7, 1); px(P.ink, 48, 22, 3, 1); px(P.ink, 47, 25, 1, 1); px(P.ink, 52, 25, 1, 1); // Concord letadlo nad městem
-      px(P.ink, 44, 9, 2, 60); px(P.ink, 32, 36, 26, 2); px(P.mud3, 30, 70, 30, 2);
-      for (const [cx2, dir] of [[31, 1], [59, -1]]) for (let y = 9; y < 70; y++) { const w = 4 + Math.floor(2 * Math.sin(y / 5)); px(y % 5 ? P.rust : P.rust2, cx2 - (dir > 0 ? 0 : w), y, w, 1); }
-      glow(45, 40, 36, 0.14, '180,200,230');
+      // znak Concordu na zdi (žlutá hvězda v olivovém kruhu), po stranách sametové závěsy; žádné okno
+      for (let y = -12; y <= 12; y++) { const w = Math.round(Math.sqrt(144 - y * y)); px(P.ink, 45 - w - 1, 34 + y, 2 * w + 2, 1); px(P.olive, 45 - w, 34 + y, 2 * w, 1); }
+      const star = [[0,-8,1],[0,-7,1],[-1,-6,3],[-1,-5,3],[-8,-3,17],[-6,-2,13],[-4,-1,9],[-3,0,7],[-3,1,7],[-4,2,9],[-4,3,3],[2,3,3],[-5,4,2],[4,4,2]];
+      for (const [x, y, w] of star) px(P.yellow, 45 + x, 34 + y, w, 1);
+      for (const [cx2, dir] of [[24, 1], [66, -1]]) for (let y = 8; y < 76; y++) { const w = 5 + Math.floor(2 * Math.sin(y / 5)); px(y % 5 ? P.rust : P.rust2, cx2 - (dir > 0 ? 0 : w), y, w, 1); }
+      glow(45, 34, 30, 0.12, '220,220,160');
       put(R.shelfC, 14, 108); put(R.shelfC, 76, 108); put(R.globe, 61, 114); put(R.fern, 82, 122);
       rug(18, 124, 72, 154, P.olive2, P.mud3);
       put(S.hale, 45, 126); put(R.deskC, 45, 134);

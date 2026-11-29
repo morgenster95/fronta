@@ -28,7 +28,7 @@ export async function makeFront20Scenes(tex = {}, anims = {}) {
   const put = (c, cx, foot, flip = false) => { if (!c) return; const x = Math.round(cx - c.width / 2), y = Math.round(foot - footOf(c)); if (flip) { g.save(); g.translate(x + c.width, y); g.scale(-1, 1); g.drawImage(c, 0, 0); g.restore(); } else g.drawImage(c, x, y); };
   const at = (arr, t, fps) => (arr?.length ? arr[Math.floor(t * fps) % arr.length] : null);
   const planeImg = { a: await loadAny('/assets/props/plane_con_0.png'), b: await loadAny('/assets/props/plane_con_0_pilot.png') };
-  const R = { bunk: await loadAny(bunkSrc), crate: await loadAny(crateSrc), barrel: await loadAny(barrelSrc), lamp: await loadAny(lampSrc) };
+  const R = { card: await loadAny('/assets/cards/card_06.png'), bunk: await loadAny(bunkSrc), crate: await loadAny(crateSrc), barrel: await loadAny(barrelSrc), lamp: await loadAny(lampSrc) };
   const N = { walkN: A('concord', 'walk', 'north'), salute: A('concord', 'salute', 'north'), work: A('concord', 'work', 'west'), workE: A('concord', 'work', 'east'), kneel: A('concord', 'kneel', 'east'), pilotWalk: A('concord_pilot', 'walk', 'east'), crawl: A('concord', 'crawl', 'east') };
   const stand = (k, d) => S(k, d) || S('concord', d);
   const tiny = (k, d) => S(k, d);
@@ -40,14 +40,14 @@ export async function makeFront20Scenes(tex = {}, anims = {}) {
       field(0, 0, W, 104, [P.mud0, P.mud1, P.mud0], (x, y) => 0.22 + 0.28 * ((x % 9) < 1 ? 0 : 1) * hash(x / 9 | 0, y >> 3, 51) + 0.08 * hash(x >> 1, y >> 1, 3));
       for (let x = 0; x < W; x += 9) px(P.ink, x, 0, 1, 104);
       px(P.mud3, 0, 14, W, 2); px(P.ink, 0, 16, W, 1);                               // trám pod střechou
-      // okno vlevo: večerní obloha, střechy boud a ocas letadla na letišti venku
-      px(P.ink, 6, 24, 24, 30); field(7, 25, 29, 53, [P.navy, P.dusk, P.rust2], (x, y) => (y - 25) / 28 * 0.8 + 0.1);
-      for (let k = 0; k < 6; k++) px(P.pale, 9 + Math.floor(hash(k, 2, 4) * 18), 26 + Math.floor(hash(k, 3, 4) * 10), 1, 1);
-      px(P.ink, 7, 44, 22, 9); px(P.dark, 9, 41, 8, 3); px(P.dark, 20, 39, 6, 5); px(P.gold, 22, 42, 1, 1); px(P.ink, 11, 36, 1, 9); px(P.ink, 11, 37, 5, 1); px(P.ink, 13, 35, 1, 3); // letiště: hangár, ocas, stožár
-      px(P.ink, 17, 24, 1, 30); px(P.ink, 6, 38, 24, 1); px(P.mud3, 5, 54, 26, 2);
+      // stojan s puškami vlevo a lucerna na háku (žádné okno)
+      for (let k = 0; k < 4; k++) { px(P.ink, 8 + k * 5, 30, 2, 26); px(P.mud3, 8 + k * 5, 30, 1, 22); px(P.steel, 8 + k * 5, 28, 1, 3); }
+      px(P.ink, 6, 54, 22, 3); px(P.mud2, 6, 54, 22, 1); px(P.ink, 6, 36, 22, 2);
       // plakát: letadlo hledá piloty
       px(P.ink, 58, 22, 22, 28); px(P.pale, 59, 23, 20, 26); px(P.rust, 61, 25, 16, 3); px(P.ink, 63, 33, 12, 1); px(P.ink, 66, 31, 1, 5); px(P.ink, 63, 35, 12, 1); px(P.ink, 66, 40, 6, 1); px(P.ink, 61, 44, 16, 1); px(P.ink, 61, 46, 16, 1);
       floorPlanks(104, P.mud2, P.mud1, P.mud3, 61);
+      // důstojník stojí ZA stolem (nohy schová deska)
+      put(S('concord_officer', 'south') || stand('concord', 'south'), 45, 84);
       // stůl s kloboukem a losy, lampa
       px(P.ink, 22, 70, 46, 3); px(P.mud3, 22, 71, 46, 2); px(P.ink, 22, 73, 46, 18); px(P.mud1, 23, 74, 44, 16); px(P.mud2, 23, 74, 44, 1); px(P.ink, 24, 91, 3, 8); px(P.ink, 63, 91, 3, 8);
       px(P.ink, 38, 66, 14, 5); px(P.mud1, 39, 67, 12, 3); px(P.ink, 40, 64, 10, 2);                   // klobouk s losy
@@ -55,7 +55,6 @@ export async function makeFront20Scenes(tex = {}, anims = {}) {
       for (let k = 0; k < 4; k++) px(P.white, 40 + k * 3, 63 - (k === 2 ? Math.round(6 * lift) : 0), 2, 3);
       if (R.lamp) g.drawImage(R.lamp, 27, 62);
       glow(30, 66, 26, 0.34 + 0.04 * Math.sin(t * 11), '250,200,110');
-      put(S('concord_officer', 'south') || stand('concord', 'south'), 45, 78);
       // řada mužů zády k nám, Nils uprostřed vystoupí a zasalutuje
       const back = S('concord', 'north');
       const walkT = clamp((t - 3.0) / 1.6);
@@ -90,17 +89,17 @@ export async function makeFront20Scenes(tex = {}, anims = {}) {
       // plánek letadla: mechanik točí vrtulí, Nils přijde, nastoupí; po 3,2 s se letadlo rozjede doprava a vzlétne
       const board = 2.0, roll = 2.4;
       const u = clamp((t - roll) / 2.8);
-      const px0 = 54 + 120 * u * u, py0 = 160 - 52 * clamp((u - 0.3) / 0.7);
-      g.fillStyle = 'rgba(0,0,0,0.28)'; g.beginPath(); g.ellipse(px0 + 14, 188 - 4 * clamp(u), 40 * (1 - 0.4 * u), 8 * (1 - 0.5 * u), 0, 0, Math.PI * 2); g.fill();
+      const px0 = 54 + 120 * u * u, py0 = 172 - 52 * clamp((u - 0.3) / 0.7);
+      g.fillStyle = 'rgba(0,0,0,0.28)'; g.beginPath(); g.ellipse(px0 + 8, 214, 40 * (1 - 0.4 * u), 7 * (1 - 0.5 * u), 0, 0, Math.PI * 2); g.fill();
       const pimg = t < board ? planeImg.a : planeImg.b;
-      if (pimg) g.drawImage(pimg, Math.round(px0 - 40), Math.round(py0 - 30));
+      if (pimg) g.drawImage(pimg, Math.round(px0 - 40), Math.round(py0 - 48));
       if (t < board) {
         const mech = at(N.workE, t, 4);
-        put(mech || stand('concord', 'east'), 80, 176);
-        const nx = -14 + 66 * clamp(t / board);
-        put(at(N.pilotWalk, t, 6) || S('concord_pilot', 'east'), nx, 182);
+        put(stand('concord', 'west'), 118, 232);                      // mechanik stojí před letadlem u motoru, ne na něm
+        const nx = -14 + 60 * clamp(t / board);
+        put(at(N.pilotWalk, t, 6) || S('concord_pilot', 'east'), nx, 234);
       }
-      if (t > roll && t < roll + 1.6) put(stand('concord', 'east'), 80, 176); // mechanik mává za letadlem
+      if (t >= board) put(stand('concord', 'west'), 118, 232); // mechanik zůstane stát
       if (t >= board && t < roll) for (let k = 0; k < 4; k++) px(P.grey, px0 - 42 + k * 2 + Math.floor(t * 12 + k) % 3, 150 + (k % 2) * 4, 1, 1);
       for (let k = 0; k < 60; k++) { const rx = Math.floor(hash(k, Math.floor(t * 9), 12) * W), ry = Math.floor(hash(k, Math.floor(t * 9) + 7, 14) * H); px('rgba(160,175,190,0.55)', rx, ry, 1, 3); }
       vignette(0.5);
@@ -137,12 +136,10 @@ export async function makeFront20Scenes(tex = {}, anims = {}) {
       field(0, 0, W, 108, [P.dark, P.mud0, P.dark], (x, y) => 0.25 + 0.3 * ((x % 7) < 1 ? 0 : 1) * hash(x / 7 | 0, y >> 4, 71) + 0.06 * hash(x >> 1, y >> 1, 7));
       for (let x = 0; x < W; x += 7) px(P.ink, x, 0, 1, 108);
       for (let k = 0; k < 3; k++) px(P.mud3, 0, 6 + k * 26, W, 2);       // trámy
-      // velká vrata vpravo pootevřená: venku déšť a letiště se rukávem
-      px(P.ink, 50, 20, 34, 80); field(51, 21, 83, 99, [P.navy, P.dusk, P.rust2], (x, y) => ((y - 21) / 78) * 0.85 + 0.05);
-      for (let x = 51; x < 83; x++) { const h = 6 + Math.floor(hash(x >> 2, 2, 5) * 6); px(P.ink, x, 90 - h, 1, h + 9); }
-      px(P.ink, 77, 70, 1, 22); px(P.white, 72, 70, 5, 2); px(P.rust, 70, 72, 3, 2);
-      for (let k = 0; k < 30; k++) px('rgba(160,175,190,0.5)', 51 + Math.floor(hash(k, Math.floor(t * 8), 3) * 32), 21 + Math.floor(hash(k, Math.floor(t * 8) + 5, 3) * 78), 1, 3);
-      px(P.mud3, 49, 18, 36, 3); px(P.mud2, 46, 20, 4, 82); px(P.mud2, 84, 20, 4, 82);
+      // na zdi vpravo dřevěná vrtule a kolo letadla (žádná vrata ani okno)
+      for (let k = 0; k < 30; k++) { px(P.ink, 54 + k, 40 + Math.round(k * 0.55), 2, 3); px(P.mud3, 54 + k, 40 + Math.round(k * 0.55), 2, 1); }
+      px(P.ink, 66, 46, 6, 6); px(P.mud2, 67, 47, 4, 4);
+      px(P.ink, 70, 72, 14, 14); px(P.dark, 72, 74, 10, 10); px(P.steel, 75, 77, 4, 4);
       floorPlanks(108, P.mud1, P.mud0, P.mud2, 77);
       // dílenský stůl, motor na stojanu, plechovky oleje, lucerna
       px(P.ink, 4, 80, 38, 3); px(P.mud3, 4, 81, 38, 2); px(P.ink, 5, 83, 36, 22); px(P.mud1, 6, 84, 34, 20); px(P.ink, 6, 105, 3, 5); px(P.ink, 37, 105, 3, 5);
@@ -153,18 +150,9 @@ export async function makeFront20Scenes(tex = {}, anims = {}) {
       // mechanik u motoru (pracuje), Nils s kartičkou
       put(stand('concord', 'east'), 20, 132);
       put(S('concord_pilot', 'south') || stand('concord', 'south'), 54, 140);
-      // kartička: najde se za kompasem a zvětší se nahoře
+      // kartička ze hry (assets/cards/card_06.png = Seaside, 54×87): najde se za kompasem a ukáže se zblízka
       const k = clamp((t - 1.0) / 0.8);
-      if (k > 0) {
-        const cw = 34, ch = 44, cx = 28 + (1 - k) * 4, cy = 6 + (1 - k) * 80;
-        px(P.ink, cx - 2, cy - 2, cw + 4, ch + 4); px(P.white, cx, cy, cw, ch);
-        field(cx + 2, cy + 2, cx + cw - 2, cy + 26, [P.pale, P.water, P.steel], (x, y) => 0.15 + 0.7 * ((y - cy - 2) / 24));
-        px(P.gold, cx + 22, cy + 5, 6, 6); px(P.yellow, cx + 23, cy + 6, 4, 4);
-        for (let x = cx + 2; x < cx + cw - 2; x++) px(P.white, x, cy + 18 + Math.round(Math.sin((x + t * 6) / 3) * 1), 1, 1);
-        px(P.mud2, cx + 6, cy + 14, 14, 2); for (let q = 0; q < 4; q++) px(P.mud2, cx + 7 + q * 4, cy + 16, 1, 6);
-        px(P.mud2, cx + 2, cy + 26, cw - 4, 1); px(P.ink, cx + 6, cy + 30, cw - 12, 1); px(P.ink, cx + 6, cy + 33, cw - 14, 1);
-        for (const [hx, hy, hw] of [[2, 0, 2], [5, 0, 2], [1, 1, 8], [2, 2, 6], [3, 3, 4], [4, 4, 2]]) px(P.rust, cx + 13 + hx, cy + 36 + hy, hw, 1);
-      }
+      if (k > 0 && R.card) { const cx = 18, cy = Math.round(4 + (1 - k) * 60); px(P.ink, cx - 1, cy - 1, 56, 89); g.drawImage(R.card, cx, cy); }
       vignette(0.55);
       g.fillStyle = 'rgba(70,40,20,0.06)'; g.fillRect(0, 0, W, H);
     },
@@ -175,10 +163,9 @@ export async function makeFront20Scenes(tex = {}, anims = {}) {
       for (let y = 0; y < 110; y += 8) px(P.mud2, 0, y, W, 1);                      // kulatiny ve zdi
       for (let x = 8; x < W; x += 24) px(P.mud3, x, 0, 3, 110);                     // stojky
       px(P.mud3, 0, 0, W, 4);                                                        // trám
-      // vchod vpravo: sníh a světlo zákopu venku, padají vločky
-      px(P.ink, 62, 24, 22, 60); field(63, 25, 83, 83, [P.water, P.steel, P.pale], (x, y) => 0.15 + 0.5 * ((y - 25) / 58));
-      for (let k = 0; k < 18; k++) px(P.white, 63 + Math.floor(hash(k, 3, 2) * 20), 25 + ((Math.floor(hash(k, 4, 2) * 58) + Math.floor(t * 12 + k * 3)) % 58), 1, 1);
-      px(P.ink, 63, 66, 20, 17); px(P.mud3, 63, 66, 20, 2); px(P.ink, 70, 56, 1, 11);     // okraj sněhu a dřevěný sloupek zákopu
+      // na zdi vpravo puška na kolících a kabát na háku (žádný vchod ani okno)
+      px(P.ink, 64, 40, 2, 2); px(P.ink, 80, 40, 2, 2); px(P.ink, 62, 42, 22, 2); px(P.mud3, 62, 42, 22, 1); px(P.steel, 80, 42, 4, 1);
+      px(P.ink, 70, 56, 2, 2); px(P.ink, 66, 58, 12, 26); px(P.olive2, 67, 59, 10, 24); px(P.olive, 68, 59, 3, 24); px(P.ink, 71, 62, 1, 20);
       floorPlanks(110, P.mud1, P.mud0, P.mud2, 91);
       if (R.bunk) { g.drawImage(R.bunk, 4, 82); }
       if (R.crate) g.drawImage(R.crate, 40, 98);
