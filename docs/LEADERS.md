@@ -27,3 +27,8 @@ Která z dvojic tváří (Vane A/B, Kereth A/B), jména sekundárních postav (R
 - **Hegemonie – maršál Vane:** uživateli se líbil vousatý; druhý arch `art/cine/leaders_sheet2.png` (řada 1) ho dává vážnějšího a se **jizvou** (4 varianty `art/leaders/vane2_a..d.png`, jizvy dokresleny kódem, `docs/mockups/leaders_marshal_scars.png`).
 - **Concord – politik, ne voják:** řada 2 archu (`art/leaders/pol_a..d.png`): drdol a brýle s hvězdovou broží, muž s vousem a šerpou olivová–žlutá, stará žena s krajkou a olivovým šálem, mladý muž v obleku. Ilsa Kereth jako bývalá učitelka zvolená svazem sedí na `pol_a`.
 - Nášivky Storm Platoon: 4 návrhy na stranu, symetrické a vystředěné kódem (`tools/make-storm-patches.py`, `docs/mockups/storm_patch_variants.png`, `docs/mockups/storm/*.png`).
+
+## Třetí kolo (29. 11.): měřítko jako sběratelské karty
+- Uživatel: obrázky vůdců musí mít **stejnou velikost pixelu jako sběratelské karty**. Obojí vzniká na archu 208×140 s buňkou 52×70; karta má obraz 44×62 (`docs/mockups/cards/cut_sheet.py --inner 44x62`). Portréty vůdců proto ořezávám na **44×62**, přebarvuji do Trench-24 a pleť na `#db9b71` jako u karet. Hotové: `art/leaders/final/*.png`, srovnání `docs/mockups/leaders_vs_card_scale.png`.
+- **Concord:** vybrán druhý muž zleva z druhého kola (`pol_b`): politik s brýlemi, vousem a šerpou.
+- **Hegemonie:** maršál **bez jizvy, s vlasy, přísný**: osm variant `art/leaders/final/vane3_a..h.png` (arch `art/cine/leaders_sheet3.png`, styl podle `card_sheet_style.png`), přehled `docs/mockups/leaders_marshals_no_scar.png`.
