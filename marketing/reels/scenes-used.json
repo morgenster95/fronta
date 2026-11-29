@@ -1,146 +1,154 @@
 {
-  "_": "Evidence filmových scén (pravidlo uživatele 23. 11.: NOVÉ, NIC NEPOUŽÍVÁME VÍCKRÁT). Každá kreslená scéna a každý obraz pozadí smí být v reelu jen jednou. Před výrobou zkontroluj, že scéna tu není; po schválení videa ji sem zapiš. Záběry přímo ve hře (mapa, počty, přejezdy po linii, panely) se nepočítají.",
-  "used": {
-    "cinema.js": [
-      "nightshell",
-      "flare",
-      "church",
-      "aidpost",
-      "letter",
-      "grim",
-      "canal",
-      "dawnwire"
-    ],
-    "cinema-race.js": [
-      "march",
-      "guns",
-      "shelter",
-      "ribbon",
-      "counter",
-      "graves",
-      "heir",
-      "lineage"
-    ],
-    "cinema-stories.js": [
-      "song",
-      "chess",
-      "initials"
-    ],
-    "cinema-pillbox.js": [
-      "hq",
-      "guns",
-      "boom"
-    ],
-    "cinema-day8.js": [
-      "tea",
-      "rifle"
-    ],
-    "cinema-wire.js": [
-      "flarewire",
-      "factory",
-      "tree",
-      "nml",
-      "stake"
-    ],
-    "cinema-pilot.js": [
-      "field",
-      "archie"
-    ],
-    "cine-vert.js": [
-      "ward",
-      "trench"
-    ],
-    "cine-dogs.js": [
-      "arrive",
-      "breed",
-      "lineup",
-      "diary",
-      "family"
-    ],
-    "cine-trench.js": [
-      "duelA",
-      "duelB",
-      "mg",
-      "sick",
-      "runner",
-      "battery",
-      "ward",
-      "order",
-      "picket",
-      "trenchwounded",
-      "crater",
-      "shelled",
-      "wire"
-    ],
-    "art/cine (pozadí)": [
-      "cine_tea",
-      "cine_rifle",
-      "cine_raid_trench",
-      "cine_raid_flare",
-      "props/mood.png",
-      "d14_wirenight",
-      "d14_trenchnight",
-      "d14_aidstation",
-      "d14_graves",
-      "d14_road (nepoužité, jiné měřítko)"
-    ],
-    "cinema-d14.js (Day 14, 23. 11.)": [
-      "wirenight",
-      "raid",
-      "aid",
-      "graves",
-      "road"
-    ],
-    "cinema-art.js": [
-      "lantern",
-      "medic",
-      "vigil"
-    ],
-    "cinema-d15.js (Day 15, 24. 11.)": [
-      "storm",
-      "letters",
-      "over",
-      "find"
-    ],
-    "cinema-cards.js (reel kartičky, 25. 11.)": [
-      "loot",
-      "wire",
-      "letter"
-    ],
-    "cinema-d16.js (Day 16, 25. 11.)": [
-      "rainback",
-      "mudward",
-      "hospital",
-      "tanks"
-    ],
-    "cinema-d17.js (Day 17, 26. 11.)": [
-      "signing (nábor, cihlové nádvoří)",
-      "ward (lazaret, lůžka jako ve hře)",
-      "office (kancelář, povýšení)"
-    ],
-    "mapa (Day 17, fight-fx): raid Den 11 a střelba Den 17 na skutečné frontě; úvodní záběr = hrdina": [],
-    "cinema-d18.js (Day 18, 27. 11.)": [
-      "pasture (pastvina nad Port Abel, ovce, hůl)",
-      "farm (statek, kráva, děravá střecha)"
-    ],
-    "mapa (Day 18, fight-fx)": [
-      "příchod Karla Hiera do mezery u V-F11 (Den 10)",
-      "zázemí: pásku kaplana dostane od důstojníka (Den 16)",
-      "raid u V-F11: lopata, raider odejde, helma (Den 17)",
-      "lůžko, stužka a pes Sparky u lůžka (Den 18)"
-    ],
-    "cinema-front19.js (Day 19, 28. 11.)": [
-      "widow (úsvit, zničený statek, tři helmy na tyčích, Karel Pavla sleduje okno; úvodní záběr pod titulkem)"
-    ],
-    "cinema-d19.js (reel House of Acquillae, 28. 11.)": [
-      "station (nádraží v Haldenu, Edmund a stuha)",
-      "bunk (zemljanka, pes Toby a Ulrich)"
-    ],
-    "mapa (Day 19, fight-fx)": [
-      "Karel Pavla střílí a protivník padá (Den 13)",
-      "nosítka s raněným Karlem nesou dva medici (Den 16)",
-      "Karel jde zpět po zákopu a čte dopis s kresbou (Den 17)",
-      "nová skrýš (dnes)"
-    ]
-  }
+ "_": "Evidence filmových scén (pravidlo uživatele 23. 11.: NOVÉ, NIC NEPOUŽÍVÁME VÍCKRÁT). Každá kreslená scéna a každý obraz pozadí smí být v reelu jen jednou. Před výrobou zkontroluj, že scéna tu není; po schválení videa ji sem zapiš. Záběry přímo ve hře (mapa, počty, přejezdy po linii, panely) se nepočítají.",
+ "used": {
+  "cinema.js": [
+   "nightshell",
+   "flare",
+   "church",
+   "aidpost",
+   "letter",
+   "grim",
+   "canal",
+   "dawnwire"
+  ],
+  "cinema-race.js": [
+   "march",
+   "guns",
+   "shelter",
+   "ribbon",
+   "counter",
+   "graves",
+   "heir",
+   "lineage"
+  ],
+  "cinema-stories.js": [
+   "song",
+   "chess",
+   "initials"
+  ],
+  "cinema-pillbox.js": [
+   "hq",
+   "guns",
+   "boom"
+  ],
+  "cinema-day8.js": [
+   "tea",
+   "rifle"
+  ],
+  "cinema-wire.js": [
+   "flarewire",
+   "factory",
+   "tree",
+   "nml",
+   "stake"
+  ],
+  "cinema-pilot.js": [
+   "field",
+   "archie"
+  ],
+  "cine-vert.js": [
+   "ward",
+   "trench"
+  ],
+  "cine-dogs.js": [
+   "arrive",
+   "breed",
+   "lineup",
+   "diary",
+   "family"
+  ],
+  "cine-trench.js": [
+   "duelA",
+   "duelB",
+   "mg",
+   "sick",
+   "runner",
+   "battery",
+   "ward",
+   "order",
+   "picket",
+   "trenchwounded",
+   "crater",
+   "shelled",
+   "wire"
+  ],
+  "art/cine (pozadí)": [
+   "cine_tea",
+   "cine_rifle",
+   "cine_raid_trench",
+   "cine_raid_flare",
+   "props/mood.png",
+   "d14_wirenight",
+   "d14_trenchnight",
+   "d14_aidstation",
+   "d14_graves",
+   "d14_road (nepoužité, jiné měřítko)"
+  ],
+  "cinema-d14.js (Day 14, 23. 11.)": [
+   "wirenight",
+   "raid",
+   "aid",
+   "graves",
+   "road"
+  ],
+  "cinema-art.js": [
+   "lantern",
+   "medic",
+   "vigil"
+  ],
+  "cinema-d15.js (Day 15, 24. 11.)": [
+   "storm",
+   "letters",
+   "over",
+   "find"
+  ],
+  "cinema-cards.js (reel kartičky, 25. 11.)": [
+   "loot",
+   "wire",
+   "letter"
+  ],
+  "cinema-d16.js (Day 16, 25. 11.)": [
+   "rainback",
+   "mudward",
+   "hospital",
+   "tanks"
+  ],
+  "cinema-d17.js (Day 17, 26. 11.)": [
+   "signing (nábor, cihlové nádvoří)",
+   "ward (lazaret, lůžka jako ve hře)",
+   "office (kancelář, povýšení)"
+  ],
+  "mapa (Day 17, fight-fx): raid Den 11 a střelba Den 17 na skutečné frontě; úvodní záběr = hrdina": [],
+  "cinema-d18.js (Day 18, 27. 11.)": [
+   "pasture (pastvina nad Port Abel, ovce, hůl)",
+   "farm (statek, kráva, děravá střecha)"
+  ],
+  "mapa (Day 18, fight-fx)": [
+   "příchod Karla Hiera do mezery u V-F11 (Den 10)",
+   "zázemí: pásku kaplana dostane od důstojníka (Den 16)",
+   "raid u V-F11: lopata, raider odejde, helma (Den 17)",
+   "lůžko, stužka a pes Sparky u lůžka (Den 18)"
+  ],
+  "cinema-front19.js (Day 19, 28. 11.)": [
+   "widow (úsvit, zničený statek, tři helmy na tyčích, Karel Pavla sleduje okno; úvodní záběr pod titulkem)"
+  ],
+  "cinema-d19.js (reel House of Acquillae, 28. 11.)": [
+   "station (nádraží v Haldenu, Edmund a stuha)",
+   "bunk (zemljanka, pes Toby a Ulrich)"
+  ],
+  "mapa (Day 19, fight-fx)": [
+   "Karel Pavla střílí a protivník padá (Den 13)",
+   "nosítka s raněným Karlem nesou dva medici (Den 16)",
+   "Karel jde zpět po zákopu a čte dopis s kresbou (Den 17)",
+   "nová skrýš (dnes)"
+  ],
+  "front20": [
+   "lotRoom (náborová bouda, los)",
+   "airfield (letiště, vzlet za deště)",
+   "flight (let shora nad nepřátelskou frontou)",
+   "hangar (dílna, kartička Seaside)",
+   "dugout (kryt, hodinky)",
+   "crash on map (pád do země nikoho, výbuch)"
+  ]
+ }
 }
