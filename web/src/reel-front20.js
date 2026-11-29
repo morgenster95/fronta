@@ -12,6 +12,7 @@ import D from '../../marketing/reels/front20.data.json';
 const files = import.meta.glob('../../marketing/reels/front20.vo.json', { eager: true, import: 'default' });
 
 const CSS = `${BASE}${FX_CSS}
+#f20-leader .b, #f20-marshal .b { display: none; } #f20-leader, #f20-marshal { padding: 8px 12px; }
 #f20-art { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; object-fit: cover; opacity: 0; }
 .f20-panel { position: absolute; left: 7%; right: 7%; background: rgba(14,13,12,0.93); border: 3px solid #524a3f; padding: 14px 16px; opacity: 0; }
 .f20-panel .t { font-family: 'Silkscreen', monospace; font-size: 20px; color: #d98f3f; text-align: center; letter-spacing: 0.08em; margin-bottom: 8px; }
@@ -93,8 +94,8 @@ export async function startDay20Reel({ cam, map, soldiers, tex, anims }) {
     ${card('harm', 'DAY 15 · NO MAN\'S LAND', 'An enemy harmonica.<br>He learned their songs.', '')}
     ${card('sweet', 'A SWEETHEART CARD', 'Behind the compass.<br>“Seaside.”', 'THE MECHANIC SWORE HE NEVER SAW IT')}
     ${card('fall', 'DAY 20 · PLANE DOWN', 'Hit from the ground.<br>Gone behind the lines.', 'NILS DID NOT GET OUT', '10%')}
-    ${card('leader', 'PRESIDENT ELIAS HALE · CONCORD', D.leader.title.toUpperCase(), '', '6%')}
-    ${card('marshal', 'MARSHAL LUDWIG VON BRANDT · HEGEMONY', 'Said nothing.', '', '6%')}
+    ${card('leader', 'PRESIDENT ELIAS HALE · CONCORD', '', '', '0.8%')}
+    ${card('marshal', 'MARSHAL LUDWIG VON BRANDT · HEGEMONY', '', '', '0.8%')}
     ${card('brother', 'AT ' + D.hero.sector, 'Tobias put the pocket watch<br>beside the bunk.', 'TOBIAS TAKES THE POST')}
     <div id="f20-thanks" class="f20-card" style="top:8%"><div class="k">THE FRONT THANKS</div><div class="b">${D.patrons.join(' · ')}</div><div class="n">★ WAR BONDS · THE FRONT REMEMBERS WHO KEPT IT FED</div></div>
     <div id="f20-big"><div class="k">ON THE FRONT NOW</div><b>0</b><div class="p">+${D.joined[0] + D.joined[1]} yesterday</div></div>
