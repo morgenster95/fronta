@@ -8,7 +8,7 @@
 import { off } from './cinema.js';
 import { P, hash, by, clamp, sprite, loadAny } from './cinema-leaders.js';
 import bunkSrc from '../../art/cine/prop_bunk.png';
-import crateSrc from '../../art/cine/prop_ammo_crates.png';   // hromada beden 1,3 m = 22×18 px (tools/fit-props.py)
+import crateSrc from '../../art/cine/prop_crates_s.png';   // původní bedny zmenšené na 30 px (1,7 m), režim mode bez rozmazání
 import barrelSrc from '../../art/cine/prop_barrels.png';
 import lampSrc from '../../art/cine/prop_oillamp.png';
 
@@ -181,7 +181,7 @@ export async function makeFront20Scenes(tex = {}, anims = {}) {
       px(P.ink, 63, 66, 20, 17); px(P.mud3, 63, 66, 20, 2); px(P.ink, 70, 56, 1, 11);     // okraj sněhu a dřevěný sloupek zákopu
       floorPlanks(110, P.mud1, P.mud0, P.mud2, 91);
       if (R.bunk) { g.drawImage(R.bunk, 4, 82); }
-      if (R.crate) g.drawImage(R.crate, 44, 93);   // zmenšená rekvizita ze hry, skutečná velikost
+      if (R.crate) g.drawImage(R.crate, 44, 111 - R.crate.height);   // zmenšená rekvizita ze hry, skutečná velikost
       // svíčka a hodinky na bedně
       const fl = 1 + Math.sin(t * 13) * 0.5;
       px(P.pale, 53, 88, 2, 5); px(P.gold, 53, 86, 1, 2); glow(53, 88, 34, 0.34 + 0.05 * fl, '250,200,110');
