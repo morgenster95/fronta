@@ -181,12 +181,14 @@ export async function makeFront20Scenes(tex = {}, anims = {}) {
       px(P.ink, 63, 66, 20, 17); px(P.mud3, 63, 66, 20, 2); px(P.ink, 70, 56, 1, 11);     // okraj sněhu a dřevěný sloupek zákopu
       floorPlanks(110, P.mud1, P.mud0, P.mud2, 91);
       if (R.bunk) { g.drawImage(R.bunk, 4, 82); }
-      if (R.crate) { g.drawImage(R.crate, 40, 98); }
+      // bedna 0,7×0,5 m = 12×9 px, na ní svíčka a hodinky; vedle menší (nakreslené v kódu, ne z velkého propu)
+      px(P.ink, 44, 100, 14, 11); px(P.mud3, 45, 101, 12, 9); px(P.mud2, 45, 105, 12, 1); px(P.ink, 50, 101, 1, 9); px(P.sand, 45, 101, 12, 1);
+      px(P.ink, 59, 105, 10, 6); px(P.mud2, 60, 106, 8, 4); px(P.mud3, 60, 106, 8, 1);
       // svíčka a hodinky na bedně
       const fl = 1 + Math.sin(t * 13) * 0.5;
-      px(P.pale, 52, 94, 3, 6); px(P.gold, 53, 91, 1, 3); glow(53, 92, 34, 0.34 + 0.05 * fl, '250,200,110');
+      px(P.pale, 52, 95, 2, 5); px(P.gold, 52, 93, 1, 2); glow(52, 94, 34, 0.34 + 0.05 * fl, '250,200,110');
       const wt = clamp((t - 2.6) / 0.6);
-      if (wt > 0) { px(P.gold, 44 - Math.round((1 - wt) * 6), 96 - Math.round((1 - wt) * 14), 4, 4); px(P.white, 45 - Math.round((1 - wt) * 6), 97 - Math.round((1 - wt) * 14), 2, 2); px(P.mud3, 42 - Math.round((1 - wt) * 6), 98 - Math.round((1 - wt) * 14), 2, 1); }
+      if (wt > 0) { px(P.gold, 46 - Math.round((1 - wt) * 6), 98 - Math.round((1 - wt) * 14), 3, 3); px(P.white, 47 - Math.round((1 - wt) * 6), 99 - Math.round((1 - wt) * 14), 1, 1); }
       px(P.olive, 8, 76, 10, 5); px(P.ink, 8, 76, 10, 1); px(P.olive2, 9, 78, 8, 2);   // Nilsova přilba na pryčně
       put(at(N.kneel, t * 0.6 > 1 ? 0 : t, 5) || stand('concord', 'east'), 26, 132);
       // pokles postavy: Tobias klečí u bedny
