@@ -398,6 +398,14 @@ async function main() {
           : `@${res.handle} Vote counted: ${res.kw} for ${side}. Orders are read out in the next Trench Gazette (13:00 UTC). Your last comment counts.`;
         if (process.env.IG_REPLY === '1' && !process.env.DRY_RUN) await replyOnce(c, text).catch((e) => console.warn(e.message));
       }
+      if (res.type === 'already') {
+        const s = res.soldier, side = theme.factions[s.faction].name;
+        console.log(`↩ už na frontě @${s.handle} (${side}${res.otherSide ? ', heslo druhé strany' : ''})`);
+        const site = (process.env.SITE_URL || 'https://mudandiron.app').replace(/\/$/, '');
+        const who = s.status === 'fallen' ? `Your family holds sector ${s.sector} for ${side}` : `You're already on the front: ${theme.ranks[s.rank]} ${s.name}, ${side}, sector ${s.sector}`;
+        const text = `@${s.handle} ${who}.${res.otherSide ? ' Soldiers don\'t change sides by comment.' : ''} Your card: ${site}/?s=${encodeURIComponent(s.handle)}`;
+        if (process.env.IG_REPLY === '1' && !process.env.DRY_RUN) await replyOnce(c, text).catch((e) => console.warn(e.message));
+      }
       if (res.type === 'enlist') {
         enlisted++;
         if (res.vote) console.log(`☑ hlas @${res.soldier.handle}: ${res.vote.kw} (při narukování)`);

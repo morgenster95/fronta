@@ -22,7 +22,11 @@ test('komentář s klíčovým slovem narukuje, podruhé ne', () => {
   assert.equal(r.soldier.faction, 1);
   assert.equal(r.soldier.family, 'Novak');
   assert.ok(r.soldier.record[0][1].length > 20);
-  assert.equal(applyComment(s, { id: 'c2', userId: 'u1', username: 'jan.novak', text: 'HEGEMONY' }, theme, story, map), null);
+  const again = applyComment(s, { id: 'c2', userId: 'u1', username: 'jan.novak', text: 'HEGEMONY' }, theme, story, map);
+  assert.equal(again.type, 'already'); // už má vojáka: jen odpověď, kde je (strana se nemění), žádný nový voják
+  assert.equal(again.otherSide, true);
+  assert.equal(s.soldiers.length, 1);
+  assert.equal(applyComment(s, { id: 'c3', userId: 'u1', username: 'jan.novak', text: 'CONCORD' }, theme, story, map), null); // nejvýš jedna odpověď denně
   assert.equal(applyComment(s, { id: 'c1', userId: 'u1', username: 'jan.novak', text: 'concord' }, theme, story, map), null);
 });
 
