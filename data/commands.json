@@ -897,5 +897,53 @@
     "cmd": "dog",
     "handle": "mszertao",
     "_note": "Patreon Officers' Mess (2026-11-28): Trench Dog, plemeno a jméno losuje hra"
+  },
+  {
+    "id": "support-iron__from__ice_-20261129",
+    "cmd": "support",
+    "handle": "iron__from__ice_",
+    "_note": "Patreon Officers' Mess (2026-11-29): Walter Ice, nalezen přes Google účet (e-mail se nezapisuje)"
+  },
+  {
+    "id": "star-iron__from__ice_-20261129",
+    "cmd": "star",
+    "handle": "iron__from__ice_",
+    "_note": "Patreon Officers' Mess (2026-11-29): Walter Ice, nalezen přes Google účet (e-mail se nezapisuje)"
+  },
+  {
+    "id": "dog-iron__from__ice_-20261129",
+    "cmd": "dog",
+    "handle": "iron__from__ice_",
+    "_note": "Patreon Officers' Mess (2026-11-29): Walter Ice, nalezen přes Google účet (e-mail se nezapisuje)"
+  },
+  {
+    "id": "support-daytripper__47-20261129",
+    "cmd": "support",
+    "handle": "daytripper__47",
+    "_note": "Patreon Officers' Mess (2026-11-29)"
+  },
+  {
+    "id": "star-daytripper__47-20261129",
+    "cmd": "star",
+    "handle": "daytripper__47",
+    "_note": "Patreon Officers' Mess (2026-11-29)"
+  },
+  {
+    "id": "dog-daytripper__47-20261129",
+    "cmd": "dog",
+    "handle": "daytripper__47",
+    "_note": "Patreon Officers' Mess (2026-11-29)"
+  },
+  {
+    "id": "support-a_k_biwott-20261129",
+    "cmd": "support",
+    "handle": "a_k_biwott",
+    "_note": "Patreon Field Post (2026-11-29): stužka + pes"
+  },
+  {
+    "id": "dog-a_k_biwott-20261129",
+    "cmd": "dog",
+    "handle": "a_k_biwott",
+    "_note": "Patreon Field Post (2026-11-29): stužka + pes"
   }
 ]
