@@ -168,3 +168,4 @@ export async function makeLeaderScenes(tex = {}, anims = {}) {
   };
   return { canvas, draw(name, t) { g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.imageSmoothingEnabled = false; scenes[name]?.(Math.max(0, t)); } };
 }
+export { P, hash, by, clamp, sprite, tinted, footOf, loadAny };
