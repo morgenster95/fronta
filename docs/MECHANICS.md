@@ -672,3 +672,6 @@ Uživatel: „hodně raněných, dává smysl hlasování, které přidá nemocn
 - **Nášivka:** pixelový štít 24×28, Hegemonie ocel + rez, Concord oliva + zlatá hvězda, uprostřed granát a zkřížené bajonety (`docs/mockups/storm_patch.png`, `storm_patch_hegemony.png`, `storm_patch_concord.png`). Historický vzor: jednotky Stoßtruppen z roku 1917 (granáty, bajonety, příkopové kyje), ve skutečnosti nosily i rukávové odznaky; naši nášivku jsme vymysleli bez kopírování skutečných odznaků.
 - **Stav dat (28. 11.):** 240 vojáků má 1 raid, 29 má 2 (z toho 6 ženistů), nikdo ještě 3. První členové budou po příštím nočním raidu.
 - **Sneak peek pro Patreon:** `marketing/promo/patreon/post_storm_1920x1080.jpg` (`marketing/make_patreon_storm.py`).
+
+### 2026-11-29: Storm Platoon, nášivky vybrány (NÁVRH, v kódu nic)
+Uživatel vybral motivy **Hegemonie C** (blesk) a **Concord D** (hvězda), oba v tvaru natočeného čtverce (diamant). Hotové: `docs/mockups/storm/hegemony_e.png`, `concord_e.png`, náhled `docs/mockups/storm_patches_final.png` (`tools/make-storm-patches.py`).

@@ -127,15 +127,23 @@ def c_c():
 def c_d():
     im=new(); circle(im,13,11,C['ink'],C['yellow'],C['olive']); laurel(im,13,8,C['gold'],C['olive4']); star(im,13,C['white'])
     return im
-variants={'hegemony':[h_a,h_b,h_c,h_d],'concord':[c_a,c_b,c_c,c_d]}
+def h_cd():
+    im=new(); diamond(im,13,12,C['ink'],C['fire'],C['steel3']); bolt(im,13,C['white'],C['ink'])
+    return im
+def c_dd():
+    im=new(); diamond(im,13,12,C['ink'],C['yellow'],C['olive']); star(im,13,C['white'])
+    for x,y in [(CX-6,13),(CX+6,13),(CX,7),(CX,20)]: px(im,x,y,C['gold'])
+    for x,y in [(CX-5,10),(CX+5,10),(CX-5,16),(CX+5,16)]: px(im,x,y,C['olive4'])
+    return im
+variants={'hegemony':[h_a,h_b,h_c,h_d,h_cd],'concord':[c_a,c_b,c_c,c_d,c_dd]}
 os.makedirs('docs/mockups/storm',exist_ok=True)
 sc=10; pad=24
-sheet=Image.new('RGB',(pad+4*(W*sc+pad),2*(H*sc+60)+pad),C['dark']); d=ImageDraw.Draw(sheet)
+sheet=Image.new('RGB',(pad+5*(W*sc+pad),2*(H*sc+60)+pad),C['dark']); d=ImageDraw.Draw(sheet)
 for r,(side,fs) in enumerate(variants.items()):
     for i,f in enumerate(fs):
         im=f(); flip=im.transpose(Image.FLIP_LEFT_RIGHT)
         if im.tobytes()!=flip.tobytes(): print('NESYMETRICKÉ',side,i)
-        im.save(f'docs/mockups/storm/{side}_{"abcd"[i]}.png')
+        im.save(f'docs/mockups/storm/{side}_{"abcde"[i]}.png')
         big=im.resize((W*sc,H*sc),Image.NEAREST); sheet.paste(big,(pad+i*(W*sc+pad),pad+r*(H*sc+60)),big)
-        d.text((pad+i*(W*sc+pad),pad+r*(H*sc+60)+H*sc+8),f'{side.upper()} {"ABCD"[i]}',fill=C['white'])
+        d.text((pad+i*(W*sc+pad),pad+r*(H*sc+60)+H*sc+8),f'{side.upper()} {"ABCDE"[i]}',fill=C['white'])
 sheet.save('docs/mockups/storm_patch_variants.png'); print('ok')
