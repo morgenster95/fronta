@@ -106,15 +106,15 @@ export async function makeLeaderScenes(tex = {}, anims = {}) {
       px(P.ink, 44, 13, 1, 50); px(P.ink, 34, 38, 22, 1); px(P.mud3, 33, 64, 24, 2); glow(45, 40, 34, 0.12 + 0.02 * Math.sin(t * 1.3), '150,170,220');
       g.drawImage(R.map, 8, 26); g.drawImage(R.portrait, 68, 30);
       // pruh vlajky + kamna + police (zadní věci stojí na linii podlahy)
-      put(R.shelfH, 74, 108); put(R.stove, 14, 112); put(R.flagH, 31, 112);
+      put(R.shelfH, 74, 108); put(R.stove, 14, 112);
       glow(14, 104, 22 + 2 * Math.sin(t * 9), 0.22 + 0.04 * Math.sin(t * 11), '217,120,50');
       // koberec a stůl: maršál stojí za stolem
       rug(18, 124, 72, 154, P.rust2, P.mud3);
       put(S.vane, 45, 126); put(R.deskH, 45, 134);
       put(R.lampH, 36, 118 + 1); glow(36, 114, 20, 0.34 + 0.04 * Math.sin(t * 13), '250,200,110');
       // strážní: dva stojí v popředí po stranách, nehybně
+      courier(t, S.hWalk, S.hStand, S.hBack, 150, 4.2, -8, 32);
       put(S.hGuard, 9, 157); put(S.hGuard, 81, 157, true);
-      courier(t, S.hWalk, S.hStand, S.hBack, 150, 4.2, -8, 24);
       vignette(0.55);
       g.fillStyle = 'rgba(70,60,50,0.05)'; g.fillRect(0, 0, W, H);
     },
@@ -128,13 +128,13 @@ export async function makeLeaderScenes(tex = {}, anims = {}) {
       px(P.ink, 44, 9, 2, 60); px(P.ink, 32, 36, 26, 2); px(P.mud3, 30, 70, 30, 2);
       for (const [cx2, dir] of [[31, 1], [59, -1]]) for (let y = 9; y < 70; y++) { const w = 4 + Math.floor(2 * Math.sin(y / 5)); px(y % 5 ? P.rust : P.rust2, cx2 - (dir > 0 ? 0 : w), y, w, 1); }
       glow(45, 40, 36, 0.14, '180,200,230');
-      put(R.shelfC, 14, 108); put(R.shelfC, 76, 108); put(R.flagC, 27, 112); put(R.globe, 61, 114); put(R.fern, 82, 122);
+      put(R.shelfC, 14, 108); put(R.shelfC, 76, 108); put(R.globe, 61, 114); put(R.fern, 82, 122);
       rug(18, 124, 72, 154, P.olive2, P.mud3);
       put(S.hale, 45, 126); put(R.deskC, 45, 134);
       put(R.lampC, 55, 119); glow(55, 114, 20, 0.34 + 0.04 * Math.sin(t * 12), '220,230,150');
       put(R.ballot, 74, 150);
+      courier(t, S.cWalk, S.cStand, S.cBack, 150, 4.2, -8, 32);
       put(S.cGuard, 9, 157); put(S.cGuard, 81, 157, true);
-      courier(t, S.cWalk, S.cStand, S.cBack, 150, 4.2, -8, 26);
       vignette(0.5);
       g.fillStyle = 'rgba(60,70,40,0.05)'; g.fillRect(0, 0, W, H);
     },

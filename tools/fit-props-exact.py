@@ -6,8 +6,10 @@ from collections import Counter
 from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # název: (strana, cílová velikost v px)
-KEY = {'desk_heg': ('w', 29), 'desk_con': ('w', 29), 'wallmap': ('w', 19), 'stove': ('h', 24), 'flag_heg': ('h', 41), 'flag_con': ('h', 41), 'shelf_heg': ('h', 34), 'shelf_con': ('h', 34),
+KEY = {'desk_heg': ('w', 29), 'desk_con': ('w', 29), 'wallmap': ('w', 19), 'stove': ('h', 24), 'flag_heg': ('h', 41), 'flag_con': ('h', 41), 'shelf_heg': ('h', 34), 'shelf_con': ('h', 34),  # shelf_con se kreslí v kódu (marketing/props_mock.py), ne z PixelLabu
        'oillamp': ('h', 8), 'portrait_gen': ('h', 12), 'armchair_heg': ('w', 15), 'armchair_con': ('w', 15), 'globe': ('h', 17), 'ballotbox': ('w', 9), 'fern': ('h', 17), 'desklamp': ('h', 8)}
+# stoly: dolní řady (nohy) se ořežou, ať stůl nevychází 1,45 m vysoký (skutečně ~0,75–1,0 m vč. desky při pohledu shora)
+CROP = {'desk_heg': 5, 'desk_con': 8}
 def down(im, tw, th):
     sw, sh = im.size; out = Image.new('RGBA', (tw, th), (0, 0, 0, 0)); po = out.load(); ps = im.load()
     for y in range(th):
@@ -27,7 +29,9 @@ def down(im, tw, th):
     return out
 if __name__ == '__main__':
     for n, (side, size) in KEY.items():
+        if n == 'shelf_con': continue
         im = Image.open(os.path.join(ROOT, 'art', 'cine', 'exact', f'prop_{n}.png')).convert('RGBA')
+        if n in CROP: im = im.crop((0, 0, im.width, im.height - CROP[n]))
         k = size / (im.width if side == 'w' else im.height)
         tw, th = max(1, round(im.width * k)), max(1, round(im.height * k))
         out = down(im, tw, th) if k < 0.97 else im

@@ -4501,237 +4501,356 @@
     },
     "kickers": [
       "Nobody asked the soldiers. Nobody ever does.",
-      "The war goes on. So does the soup.",
-      "In both capitals the clocks agree on the hour. Nothing else.",
-      "Prices rose in the capital. So did the mood. Not for the same people.",
-      "Both newspapers agreed on the headline. It was the first time.",
-      "A cat was seen walking through the ministry. Nobody stopped it.",
-      "Letters to the front are heavier than letters from it.",
-      "The weather in the capital is fine. It will not last.",
-      "Tomorrow will be the same, only later.",
-      "Our correspondent was offered a medal and asked for tea instead.",
-      "Somewhere a clerk is still copying the order. He has reached page nine.",
+      "The war does not read the headlines.",
       "The trains ran on time. The news did not.",
-      "A band played in the square. Nobody knew the tune.",
+      "In both capitals the clocks agree on the hour. Nothing else.",
       "Bread is still bread, whoever signs the order.",
       "The telegraph office worked all night. So did the soldiers.",
-      "Our correspondent wrote this standing up."
+      "Letters to the front are heavier than letters from it.",
+      "Tomorrow will be the same, only later.",
+      "Somewhere a clerk is still copying the order. He has reached page nine.",
+      "Our correspondent wrote this standing up.",
+      "The censors passed this report without changes. That worries our correspondent.",
+      "Prices rose in the capital. So did the mood. Not for the same people.",
+      "What the papers print and what the front knows are two different lengths.",
+      "Tonight the lamps stay lit in both capitals.",
+      "Nobody expects a quiet day to stay quiet.",
+      "A band played in the square. Nobody knew the tune."
     ],
     "topics": {
       "hillWin": {
         "vane": {
           "h": [
-            "The marshal took the ridge",
-            "A pin on the map",
-            "Held, as ordered",
-            "The short list grows",
-            "Good, said the marshal",
-            "Boots for {hill}",
-            "The ridge is in order",
-            "Dry, as ordered",
-            "One victory is a rumor",
-            "Dawn at the ridge"
+            "Ink on the map",
+            "Dig in",
+            "A door, not a prize",
+            "Rations, not praise",
+            "Held, not admired"
           ],
           "t": [
-            "Marshal von Brandt received the news of {hill} standing up. Then he sat down. That is how the staff knew he was pleased.",
-            "The marshal has ordered {hill} held. He did not say for how long. Nobody asked.",
-            "Marshal von Brandt wired the capital: \"{hill} is ours. Send boots.\"",
-            "At headquarters the marshal marked {hill} on his map with a small black pin. It is the only pin he owns.",
-            "Marshal von Brandt thanked the men of {hill} in one word. Sources say the word was \"Good.\"",
-            "The marshal has added {hill} to his list of ridges. It is the short list, the ridges he took back.",
-            "Marshal von Brandt read the report from {hill} twice. Then he asked whether the men had eaten.",
-            "The marshal is said to have smiled at the news from {hill}. Headquarters says it was the light.",
-            "Marshal von Brandt has ordered a new flag for {hill}. It is the same flag, only cleaner.",
-            "The staff at headquarters stood when {hill} was reported. The marshal told them to sit. They stayed standing.",
-            "Marshal von Brandt walked to the map room, looked at {hill}, and said: \"Again.\" The staff are not sure what he meant.",
-            "The marshal sent one telegram about {hill}. It had four words. Two of them were \"hold\".",
-            "The marshal inspected the new line at {hill} with a ruler. He measured the trench twice and found it acceptable.",
-            "Marshal von Brandt has banned all celebration at {hill}. \"The ridge is not finished,\" he said.",
-            "At headquarters a major reported {hill} taken. The marshal asked: \"Is it dry?\" It was not. He nodded.",
-            "The marshal sent a single case of cigars to {hill}. He does not smoke. He said it was efficient.",
-            "Marshal von Brandt has named {hill} a point of honor. Several majors asked what that means. They were told to dig.",
-            "The marshal read the roll of those who took {hill} aloud. It took forty minutes. He did not sit.",
-            "Marshal von Brandt had a map of {hill} drawn on a wall. He drew the first line himself, then stepped back and corrected it.",
-            "The marshal will visit {hill} at dawn. The cooks have been told to make the soup hotter than usual.",
-            "A telegram from the marshal reached {hill}: \"One victory is a rumor. Two is a habit.\"",
-            "Marshal von Brandt called {hill} \"a good start\" and returned to his desk. The staff took it as the highest praise.",
-            "At headquarters the clock stopped for a moment when {hill} fell to us. The marshal said it was the clock's mistake.",
-            "Marshal von Brandt has asked for the names of every soldier who reached {hill} first. He will remember them. He says he forgets nothing."
+            "Marshal von Brandt ordered {hill} fortified before the dead were counted. Three battalions march tonight.",
+            "At headquarters {hill} was marked on the map in black ink. The marshal said: ink does not wash out, and neither does ground we hold.",
+            "The marshal has ordered every man who took {hill} to be named in the regimental book, and every man who left it to be named in another.",
+            "Marshal von Brandt wired the capital that {hill} is held and asked for shells, not praise.",
+            "The marshal has forbidden any celebration at {hill}. He says the enemy counts the cheering and finds the weak spot.",
+            "Marshal von Brandt called {hill} \"a door.\" He has ordered the line behind it doubled before the enemy finds the key.",
+            "Engineers were ordered to {hill} within the hour. The marshal wants the trenches turned to face the other way by dawn.",
+            "The marshal sent the officers at {hill} one order: count your ammunition and report. He wants the ridge held, not admired.",
+            "Marshal von Brandt told the capital that {hill} proves the Hegemony cannot be pushed. The newspapers printed it on the front page by noon.",
+            "Marshal von Brandt has promised the men of {hill} that nobody will relieve them until the position is deep enough to stop a shell. The men have started digging.",
+            "The marshal has ordered the guns that took {hill} moved forward tonight, so the enemy cannot return before the roads dry.",
+            "Marshal von Brandt rewarded the first company on {hill} with double rations for three days. He wrote the order himself and signed it twice."
           ]
         },
         "hale": {
           "h": [
-            "Bells for the ridge",
-            "Patience pays",
-            "A letter from the president",
-            "The league applauds",
-            "Farmers, teachers, bakers",
-            "A longer speech",
-            "Apples for the ridge",
-            "The chair gave way",
-            "A holiday, tomorrow",
-            "Letters before dinner"
+            "Bread before medals",
+            "The count comes first",
+            "Letters, not posters",
+            "No parade yet",
+            "Do not waste this"
           ],
           "t": [
-            "President Hale told the league that {hill} proves the war can be won with patience. The league applauded for a full minute.",
-            "In the capital the bells rang for {hill}. President Hale asked them to stop after an hour. They did not.",
-            "President Hale sent a telegram to {hill}: \"Well done. Please keep the telegram.\"",
-            "The president says {hill} was won by farmers, teachers and bakers. He listed their trades twice.",
-            "President Hale promised every soldier at {hill} a letter from him. He has started writing them by hand.",
-            "President Hale read the news from {hill} aloud to the council. Then he read it again, slower, for the newspapers.",
-            "President Hale put down his spoon when {hill} was reported. \"We will need a longer speech,\" he said.",
-            "The league held an extra meeting about {hill}. It lasted three hours. The decision was to be pleased.",
-            "President Hale has asked every town to send a loaf of bread to the men of {hill}. Some towns sent two.",
-            "President Hale wrote one line to {hill}: \"The league remembers who stood there.\" Then he signed it twice.",
-            "At the league hall they hung a map of {hill} on the wall. President Hale asked for a smaller map, and a larger chair.",
-            "The president told a crowd that {hill} was not a victory. \"It is a good beginning,\" he said. The crowd chose to call it a victory.",
-            "President Hale stood on a chair in the league hall to announce {hill}. The chair did not hold. The cheering did.",
-            "The president told the crowd that {hill} was won by people who had never wanted a war. The crowd agreed loudly.",
-            "President Hale ordered a feast for the soldiers of {hill}. The cooks asked how many. \"All of them,\" he said.",
-            "President Hale has asked a painter to make a picture of {hill}. The painter asked what it looks like. Nobody could say.",
-            "The league voted to send the men of {hill} a barrel of apples. It passed unanimously. Apples are not a controversy.",
-            "President Hale told reporters that {hill} would be remembered. \"By whom?\" one asked. \"By everyone who was there,\" he said.",
-            "At the league hall they sang for {hill}. President Hale sang too, a little off tune, and was not corrected.",
-            "President Hale wrote to the mothers of the men at {hill}. He wrote a hundred letters before dinner and then wrote more.",
-            "President Hale has proposed a holiday for {hill}. The league argued about the date. It will be tomorrow.",
-            "The president says {hill} belongs to the voters of Concord. The soldiers have asked whether the voters can come and hold it.",
-            "President Hale has promised that the heroes of {hill} will not wait for their medals. They will receive them in a week.",
-            "After the news of {hill} President Hale asked for silence, then asked for tea, then asked for the maps again."
+            "President Hale told the league that {hill} was taken with fewer dead than anyone feared. He asked the generals to keep it that way.",
+            "The league voted to send bread and blankets to {hill} before any medals. President Hale said medals can wait. Boots cannot.",
+            "President Hale read the casualty figures for {hill} aloud before the victory telegram. \"In that order,\" he told the league.",
+            "Bells rang in the capital for {hill}. President Hale asked the churches to ring them again for the men who did not come back.",
+            "President Hale promised that the families of the soldiers at {hill} will hear the news from a letter, not a poster.",
+            "The president told reporters that {hill} proves a free army fights as hard as a driven one. He asked them to print the second half too: \"and wants to go home.\"",
+            "The league will debate what to do with {hill} after the war. President Hale proposed a vote of the men who held it.",
+            "President Hale sent a long telegram to {hill} and a short one to the generals. The short one said: \"Do not waste this.\"",
+            "President Hale has ordered a hospital train to {hill} before the ammunition trucks. The generals objected. The president repeated the order.",
+            "President Hale told a crowd outside the league hall that {hill} was won by farmers and bakers who never wanted a war. The crowd answered with the names of their sons.",
+            "The league voted unanimously to thank the men of {hill}. It also voted, less quickly, to ask what the victory will cost next week.",
+            "President Hale refused a victory parade for {hill}. \"We march when the war is over,\" he said, \"and not before.\""
           ]
         }
       },
       "hillLose": {
         "vane": {
           "h": [
-            "The ridge was never important",
-            "Take it back",
-            "A pencil and a map",
-            "One line long",
-            "Three days",
-            "A short order"
+            "Report at dawn",
+            "A debt",
+            "Before the snow"
           ],
           "t": [
-            "Marshal von Brandt lost {hill} this week. He has asked for a pencil and a map. The staff left quickly.",
-            "The marshal says {hill} was never important. He said so eleven times.",
-            "Marshal von Brandt has ordered {hill} taken back. The order is one line long.",
-            "The marshal stood at the map for an hour after {hill} fell. Then he asked for his coat.",
-            "Marshal von Brandt has had {hill} removed from his list of ridges. It will be added again.",
-            "At headquarters nobody mentions {hill}. The marshal mentions it every few minutes.",
-            "Marshal von Brandt called the loss of {hill} \"a lesson.\" He did not say who was to learn it.",
-            "Marshal von Brandt said nothing about {hill}. The staff said nothing for him.",
-            "The marshal has ordered {hill} retaken within three days. He did not say who would take it.",
-            "At headquarters a major reported the fall of {hill}. The marshal asked him to repeat it. The major did, quieter.",
-            "Marshal von Brandt wrote a long order about {hill}. Then he tore it up and wrote a short one.",
-            "The marshal says {hill} will be remembered. He did not say by whom, or how kindly.",
-            "Marshal von Brandt has moved his chair closer to the map. The staff understand what that means."
+            "Marshal von Brandt has ordered the officers who lost {hill} to report to him at dawn. The staff do not expect them to be promoted.",
+            "The marshal told the capital that {hill} will be retaken within three days. He did not say with what.",
+            "Marshal von Brandt has ordered every reserve battalion toward {hill}. All leave on those trains has been cancelled.",
+            "The marshal has forbidden the word \"retreat\" in orders about {hill}. The word \"withdrawal\" is forbidden too.",
+            "At headquarters the marshal studied the map of {hill} for an hour without speaking. Then he asked for the casualty list of the units that held it.",
+            "Marshal von Brandt called the loss of {hill} \"a debt.\" He has ordered the debt collected before the first snow.",
+            "The marshal has ordered new maps of {hill} drawn from the enemy side. The surveyors are to go at night."
           ]
         },
         "hale": {
           "h": [
-            "A temporary arrangement",
-            "Calm, loudly",
-            "Who expected it",
-            "The league is patient",
-            "A brave loss",
-            "The league is patient"
+            "An inquiry",
+            "Trains for the families",
+            "A vote by Friday"
           ],
           "t": [
-            "President Hale told the league that the loss of {hill} is \"a temporary arrangement.\"",
-            "The president says {hill} was expected to fall. Newspapers are asking who expected it.",
-            "President Hale has called for calm over {hill}. He called it loudly.",
-            "President Hale spoke for an hour about {hill}. He did not say whether it was lost.",
-            "The league asked President Hale what happens next at {hill}. \"We shall see,\" he said. They are looking.",
-            "President Hale called the fall of {hill} \"a setback.\" The newspapers called it other things.",
-            "President Hale has sent blankets to the men near {hill} and a very long letter to the generals.",
-            "President Hale told the league that {hill} was lost bravely. The league wondered what a brave loss looks like.",
-            "President Hale asked the generals why {hill} fell. He asked once, politely. He is waiting for an answer.",
-            "President Hale has promised the families near {hill} that help is coming. He has not yet said whose.",
-            "The president read a poem about {hill} to the league. It was short and sad. The league asked for a longer, braver one.",
-            "The league debated {hill} for six hours. They agreed it was a pity and went home.",
-            "President Hale says the fall of {hill} will not change the course of the war. The newspapers have asked which course."
+            "President Hale told the league that {hill} is lost and that he will not pretend otherwise. The newspapers noted the honesty, and the date.",
+            "President Hale has ordered an inquiry into the loss of {hill}. The generals have been asked to answer in writing.",
+            "President Hale visited the wounded who came back from {hill} and stood a long time at each bed.",
+            "The president has told the families near {hill} that they may leave their homes. The league will pay for the trains.",
+            "President Hale promised the league that {hill} will be retaken only if the men can do it. He will not order a hopeless attack.",
+            "The opposition in the league called for President Hale to resign over {hill}. He thanked them for their opinion and asked for a vote at the end of the week."
           ]
         }
       },
       "bad": {
         "vane": {
           "h": [
-            "The lists",
-            "The marshal stood",
-            "No dinner tonight",
-            "Every name",
-            "The line, after the guns",
-            "The marshal read all of them",
-            "No orders tonight"
+            "The name, not the number",
+            "A reckoning",
+            "The trains leave on time",
+            "Three days of silence"
           ],
           "t": [
-            "The marshal read the casualty list standing. He read all of it.",
-            "Marshal von Brandt cancelled dinner. He gave no reason. He did not need to.",
-            "The marshal ordered the flags lowered, then raised, then stood very still.",
-            "Marshal von Brandt asked for the lists in alphabetical order, so that nobody would be skipped.",
-            "Marshal von Brandt walked the line after the shelling. He said nothing. The men stood straighter anyway.",
-            "At headquarters the marshal asked how many. Then he asked how many again, and wrote the number down himself.",
-            "Marshal von Brandt did not give an order today. He sat with the lists until the lamps burned low.",
-            "The marshal signed {fallen} letters to families with his own hand. The staff offered to help. He said no.",
-            "Marshal von Brandt stopped writing orders when the lists arrived. He sat and read until the lamp ran dry.",
-            "The marshal asked the doctors how many could still stand. He wrote the number on his cuff.",
-            "Marshal von Brandt asked to be left alone. Headquarters was quiet until midnight.",
-            "The marshal took his cap off during the roll call of the dead. Several majors noticed and took theirs off too.",
-            "Marshal von Brandt ordered the bread to be shared out first at the front tonight. It is the only order the staff did not question.",
-            "The marshal read every name aloud to himself. {fallen} names, one by one. It took the night.",
-            "At headquarters nobody spoke after the report. The marshal said: \"Continue.\" It is not clear what he meant.",
-            "The marshal walked the empty trench at dawn, alone. Nobody has asked what he said."
+            "The marshal read all {fallen} names aloud, alone, at headquarters. He does not allow anyone to say the number. He says the number is for the enemy.",
+            "Marshal von Brandt has ordered the dead buried before the next dawn, and the roll called twice over each grave.",
+            "The marshal has ordered every officer to write to the families of the dead in his own hand. No printed letters will leave headquarters.",
+            "Marshal von Brandt has demanded a reckoning of the day. He wants to know where the losses came from, and who gave the order.",
+            "Marshal von Brandt told the staff that the dead will not be wasted, and that the staff will be judged by it.",
+            "At headquarters the marshal stopped all celebration in the capital for three days. The theaters are closed.",
+            "The marshal walked the line after the losses. He spoke to no one, but stopped at each aid post and read the board.",
+            "Marshal von Brandt has ordered replacements to the front tonight. The trains will leave on time."
           ]
         },
         "hale": {
           "h": [
-            "One bell for each",
-            "The president sat with the lists",
-            "A hard day",
-            "Blankets, not flags",
-            "The league was quiet",
-            "No good news",
-            "The wounded trains"
+            "The names, not only the number",
+            "An answer in public",
+            "Stretchers at the station",
+            "A fund for the families"
           ],
           "t": [
-            "President Hale spoke for ten minutes about the fallen. The newspaper men stopped writing after the third.",
-            "President Hale asked every town to ring one bell for each soldier lost. Some towns ran out of bells.",
-            "The president gave no speech today. He sat with the lists. The league understood.",
-            "\"I will not say the war is anything but hard,\" President Hale told reporters.",
-            "President Hale has asked the league to send blankets, not flags.",
-            "The league hall was silent when the lists arrived. President Hale read the first page. Then he read the rest.",
-            "President Hale canceled the evening's celebration. He says there is nothing to celebrate and a great deal to do.",
-            "President Hale wrote to the families of the fallen. He wrote every letter himself and says he will write more.",
-            "President Hale asked the league to stand for one minute. It lasted much longer. Nobody sat down.",
-            "President Hale wrote a speech for the fallen and then did not read it. \"They deserve more than a speech,\" he said.",
-            "The president went to the station to meet the wounded trains. He stayed until the last one left.",
-            "President Hale asked every printer in the capital to print the lists in large letters, so that nobody would have to ask.",
-            "The president told the league he had no good news. He said it twice and sat down.",
-            "President Hale put out his lamp early. \"I cannot read any more tonight,\" he said.",
-            "The president has asked the churches to stay open all night. They have.",
-            "President Hale cried at the league hall, quietly, and asked the reporters to look away. Most did."
+            "President Hale ordered the capital's flags lowered for the {fallen} dead and the league hall dark for one night.",
+            "President Hale told the league that the losses of the day were too high, and that he will ask the generals to explain them in public.",
+            "The president asked every newspaper in the capital to print the names, not only the number. Most agreed.",
+            "President Hale has ordered extra hospital trains into the capital tonight. The railway workers volunteered to stay through the night.",
+            "President Hale asked the league whether the war can be justified by a day like this one. The league did not vote. It sat in silence for a minute.",
+            "The president visited the station where the wounded arrive and carried a stretcher for twenty steps. The medics asked him to stay out of the way. He did, and watched.",
+            "President Hale has written to the families of the fallen, one by one, and says he will keep writing until he has answered each.",
+            "The league has opened a public fund for the families of the dead. President Hale put in a month of his own pay."
           ]
         },
         "wray": {
           "h": [
-            "The lists reach the capital",
-            "A quiet street",
-            "Black armbands",
-            "Lists and ribbons",
-            "A free loaf"
+            "Names in notebooks",
+            "Forty-one armbands",
+            "The censors agree"
           ],
           "t": [
-            "Our correspondent was in the capital when the lists arrived. The street went quiet. It was the loudest day he has known.",
-            "Wray counted the black armbands on one tram. He stopped at forty.",
-            "At the station today nobody sold newspapers. People took them from the pile and left the coins.",
-            "Wray watched a clerk copy the casualty list. The clerk stopped twice to wipe his glasses.",
-            "A woman at the post office asked if the lists were out yet. Wray said they were. She asked for a stamp.",
-            "Our correspondent writes that the church bells in the capital rang for a long time and nobody asked why.",
-            "Wray stood outside the telegraph office when the numbers came. People read them and walked away without a word.",
-            "Our correspondent watched a girl pin a black ribbon on her coat. She was not crying. She was careful.",
-            "Wray visited a church. All the candles were lit. Nobody was praying aloud.",
-            "Our correspondent bought bread in the capital. The baker gave it to him free and asked him to tell the truth.",
-            "Wray heard a woman say, on a tram, that her husband was among the lists. The tram stayed silent all the way to the end of the line.",
-            "Our correspondent writes that in the capital today the music in the cafes stopped at noon and did not start again."
+            "Wray stood in the capital square when the lists were posted. Nobody read them aloud. People copied the names into notebooks.",
+            "Our correspondent counted the black armbands on a tram: forty-one. The tram ran on time.",
+            "A woman at the telegraph office asked whether her son's name was on the list. The clerk said he could not tell her. He was crying.",
+            "Wray saw the coffins arrive at the station: wooden, plain, stacked on a goods wagon under a tarpaulin. Nobody photographed them.",
+            "In both capitals the censors passed the same sentence today: \"Losses were heavy.\" Wray says it is the only truth they agree on.",
+            "Wray walked past a church where the doors stayed open all night. No priest was inside. The candles were lit by strangers."
+          ]
+        }
+      },
+      "hospital": {
+        "vane": {
+          "h": [
+            "Wounded first",
+            "Beds before guns",
+            "A roof for the ward"
+          ],
+          "t": [
+            "Marshal von Brandt visited an aid post and asked a medic how many men he could save with another bed. The medic said ten. The marshal ordered twenty beds.",
+            "The marshal has ordered the road to the aid posts cleared of everything else: guns, carts, officers' cars. The wounded go first.",
+            "Marshal von Brandt told the medics that a soldier saved is a soldier returned. He wants to see the number returned, not the number treated.",
+            "The marshal has ordered the new dugouts reinforced against shells. He tested the roof himself with a mallet.",
+            "Marshal von Brandt has demanded more stretcher bearers from every regiment. The regiments sent their worst-behaved men. The marshal sent them back.",
+            "At headquarters the marshal approved a plan to move the aid posts back from the line. The cost is an hour of care. The gain is a roof."
+          ]
+        },
+        "hale": {
+          "h": [
+            "The price of an army",
+            "Wounded of both sides",
+            "Two thousand nurses"
+          ],
+          "t": [
+            "President Hale told the league that money for hospitals is not charity. \"It is the price of an army that believes it will be carried home,\" he said.",
+            "The league voted a fund for bandages, beds and nurses. President Hale asked the vote to be recorded by name.",
+            "President Hale visited a ward and asked a wounded man what he needed. \"My sergeant,\" the man said. The president wrote it down.",
+            "President Hale has offered to treat wounded prisoners in the league's hospitals. The Hegemony has not replied.",
+            "President Hale called for volunteer nurses from every town. Two thousand women signed in three days.",
+            "President Hale has ordered a hospital train painted white with a red cross, so that nobody can say they did not see it."
+          ]
+        },
+        "wray": {
+          "h": [
+            "Paper bandages",
+            "Nineteen beds, forty stretchers"
+          ],
+          "t": [
+            "Wray visited an aid post. The medics were out of bandages and used paper. He asked if he could help. They gave him a bucket.",
+            "Our correspondent saw a medic carry two men at once, one on each shoulder. He asked why. \"Because there was no third bearer,\" the medic said.",
+            "Wray counted the beds in a field hospital: nineteen. He counted the stretchers outside: forty.",
+            "A wounded soldier told Wray the hardest part is not the pain but the waiting for his name to be called.",
+            "In a hospital train Wray found a doctor asleep on his feet, one hand on a patient's pulse."
+          ]
+        }
+      },
+      "raid": {
+        "vane": {
+          "h": [
+            "The knife",
+            "Silence for the raiders",
+            "A plan to return"
+          ],
+          "t": [
+            "Marshal von Brandt received the raiders' report standing. He asked how many were lost, then how many of the enemy's machine guns the raiders had located.",
+            "The marshal has ordered the night raiders fed and left alone for two days. He says a man who has been across the wire has earned silence.",
+            "Marshal von Brandt called the raiders \"the knife.\" He has ordered the lightning patch stitched for the ones who return.",
+            "The marshal asked the raiders what the enemy does in his trench at night. The answer is secret. Headquarters has doubled its guards.",
+            "Marshal von Brandt has demanded that no raid cross the wire without a plan to return. He says courage is not an excuse.",
+            "The marshal has ordered every raider's name sealed in the headquarters safe. He says some names are worth more to the enemy than a company."
+          ]
+        },
+        "hale": {
+          "h": [
+            "Before, not after",
+            "Brave and tired",
+            "The star patch"
+          ],
+          "t": [
+            "President Hale told the league that the night raiders work for all of us and are thanked by none. He asked the league to stand.",
+            "The president has ordered the raiders' families notified before the raid, not after. He says nobody should learn from a stranger.",
+            "President Hale wrote to the raiders: \"I cannot order you to be careful. I ask it.\" The letter was read aloud in the dugout.",
+            "President Hale has demanded the raiders be fed hot soup and rested a full day. The generals agreed, with some reluctance.",
+            "The league heard a report on the raid in closed session. President Hale came out afterward and said only: \"They are very brave and very tired.\"",
+            "President Hale has ordered the star patch sewn for those who go out three times. He says courage deserves to be seen."
+          ]
+        },
+        "wray": {
+          "h": [
+            "Three times",
+            "The minute after"
+          ],
+          "t": [
+            "Wray spoke with a raider who has crossed the wire three times. He says the first time you fear the enemy, the second the dark, the third yourself.",
+            "Our correspondent saw raiders blacken their faces with boot polish and burnt cork. They asked him not to describe the smell.",
+            "Wray heard a raider say that the quietest part of a raid is the minute after you decide to go. Nobody talks about it.",
+            "A raider told Wray he counts steps. \"To the wire, forty. Back, I do not count.\"",
+            "A raider asked Wray to carry a letter to his sister. Wray agreed. The letter is only two lines."
+          ]
+        }
+      },
+      "pilot": {
+        "vane": {
+          "h": [
+            "Where the machine guns sleep",
+            "The army's eyes"
+          ],
+          "t": [
+            "The marshal has ordered the enemy trenches photographed from the air every morning. He wants to know where the machine guns sleep.",
+            "Marshal von Brandt told the pilots they are the army's eyes, and that an eye that closes is replaced at once.",
+            "The marshal has demanded that every pilot learn to land in a field, in fog, with the engine off. Those who cannot will not fly.",
+            "Marshal von Brandt has ordered the guns to hold fire when a friendly plane passes. Several gunners have already been disciplined for forgetting."
+          ]
+        },
+        "hale": {
+          "h": [
+            "Eyes are cheaper than graves",
+            "Scrap for the wings"
+          ],
+          "t": [
+            "President Hale told the league that an aeroplane costs more than a hospital and that he has voted for six more. \"Eyes are cheaper than graves,\" he said.",
+            "The president has asked every school in the league to collect scrap metal for aeroplanes. The children brought a cannon barrel.",
+            "President Hale has ordered a list of every pilot who did not return, with the name of the field where he last landed.",
+            "President Hale met the pilots and asked each one what he fears. Every one said the same: not the shells, but the fall."
+          ]
+        },
+        "wray": {
+          "h": [
+            "A blackboard for a wing"
+          ],
+          "t": [
+            "Wray watched a plane come home with one wing patched with a blackboard. Metal is short on both sides of the line.",
+            "Our correspondent asked a pilot how he knows which trench is which from above. \"I do not,\" he said. \"I look for the smoke.\"",
+            "Wray saw a crowd in a village street stop to watch an aeroplane pass. Nobody waved. They counted its wings."
+          ]
+        }
+      },
+      "guns": {
+        "vane": {
+          "h": [
+            "Fire when they sleep",
+            "A promise to the infantry"
+          ],
+          "t": [
+            "Marshal von Brandt has ordered the guns to fire in the hours when the enemy sleeps. He says exhaustion is a weapon.",
+            "The marshal has approved a mine under the enemy line. The engineers were told the exact hour of silence they must keep.",
+            "Marshal von Brandt told the gunners that every shell is a promise to the infantry. The infantry have started counting.",
+            "The marshal has demanded a report on the shells that did not explode. He suspects sabotage at the factory.",
+            "At headquarters the marshal moved a pin on the map to mark the new gun position. The pin was black, and so was the order."
+          ]
+        },
+        "hale": {
+          "h": [
+            "The shell shortage",
+            "What is under our soldiers"
+          ],
+          "t": [
+            "President Hale told the league that the shell shortage is worse than the generals say. He has opened the factory books to the press.",
+            "The league voted money for more guns, and for the crews' bread. President Hale asked that both be voted on the same day.",
+            "President Hale has ordered an inspection of the mines under the front. He wants to know what is being dug under his own soldiers.",
+            "The president asked how many civilians live within range of the new guns. The generals could not say. He told them to find out.",
+            "President Hale has asked the factories to run a night shift. The unions agreed on condition that the soldiers' pay is raised too."
+          ]
+        },
+        "wray": {
+          "h": [
+            "Women loading shells",
+            "The watchmaker's list"
+          ],
+          "t": [
+            "Wray heard the guns from the capital last night. The windows rattled, and a woman nearby began to count the seconds between flashes.",
+            "Our correspondent watched a shell convoy leave a factory. Women loaded the trucks. Nobody sang.",
+            "Wray visited a gun pit. The crew sleeps in shifts, and the one awake is always the one nearest the gun.",
+            "A watchmaker in the capital told Wray his clocks lose a second every time the guns fire. He has begun to keep a list.",
+            "Wray found a child collecting spent shell casings near the station. He asked what they are for. \"To sell,\" she said."
+          ]
+        }
+      },
+      "thanks": {
+        "vane": {
+          "h": [
+            "The second line"
+          ],
+          "t": [
+            "Marshal von Brandt has noted the friends of the front in his daily report. He did not thank them. He recorded what they gave.",
+            "The marshal has ordered every parcel from the home front delivered to the line before any other post.",
+            "Marshal von Brandt says the home front is the second line. He has asked it to hold.",
+            "The marshal has ordered the friends of the front to be given the best bread. They did not ask. He insisted."
+          ]
+        },
+        "hale": {
+          "h": [
+            "Bullets and bread"
+          ],
+          "t": [
+            "President Hale thanked the friends of the front in a short speech. \"You are the reason it can keep going,\" he said.",
+            "The president told the league that the war is fought with bullets and with bread, and that the bread is given by people who will never be named.",
+            "President Hale has written to every friend of the front personally. The league clerk counted three hundred letters before noon.",
+            "President Hale asked the crowd outside the league hall to give a little more this week, even if it is only attention."
+          ]
+        },
+        "wray": {
+          "h": [
+            "A coin on a bench"
+          ],
+          "t": [
+            "Wray saw a woman hand a coin to a stranger and say it was for the soldiers. The stranger was a soldier. He refused it. She left it on the bench.",
+            "Our correspondent met a baker who sends one loaf a week to the front. \"It is not for the war,\" he said. \"It is for the man who eats it.\"",
+            "Wray found a drawer full of letters from people who want to help the front. None asked for anything.",
+            "Wray watched a queue at a collection box in the capital. The line was longer than the one for bread."
           ]
         }
       },
@@ -4739,26 +4858,22 @@
         "rain": {
           "vane": {
             "h": [
-              "Rain at headquarters",
-              "The marshal and the mud"
+              "Pumps at the line"
             ],
             "t": [
-              "The marshal ordered the rain to stop. It continued.",
-              "Marshal von Brandt inspected the mud personally. He is reported to be displeased with it.",
-              "Marshal von Brandt says the rain is the enemy's problem. The rain has not been told.",
-              "The marshal walked the line in the rain without a coat. The staff followed in theirs, a little embarrassed."
+              "Marshal von Brandt has ordered the rain treated as part of the enemy's line. Pumps are to be manned like machine-gun posts.",
+              "The marshal ordered every trench drained before the evening roll call. Officers who find mud on the duckboards will explain it to him.",
+              "Marshal von Brandt told the staff that the rain takes no side, and that wet powder does."
             ]
           },
           "hale": {
             "h": [
-              "Good for the crops",
-              "The president and the rain"
+              "Mud decides"
             ],
             "t": [
-              "The president praised the rain: \"It is good for the crops.\" The soldiers did not cheer.",
-              "President Hale has asked every town for dry socks. The first parcels left this morning.",
-              "President Hale says the rain falls equally on both armies. The newspapers called it a fair remark.",
-              "President Hale asked the league to be patient with the rain. The rain is not in the league."
+              "President Hale asked the league for dry socks, boots and pumps. He says the war will be decided in the mud before it is decided on a map.",
+              "The president told the league that the farmers in the lowlands are losing their harvest to the same rain that floods the trenches.",
+              "President Hale sent a message to the front: the rain is the enemy of both armies, and he hopes it makes both think about home."
             ]
           },
           "wray": {
@@ -4766,31 +4881,31 @@
               "Rain in the capital"
             ],
             "t": [
-              "Wray writes that the mud in the capital is only a street deep. At the front it is a different measurement.",
-              "Our correspondent sat out the rain in a cafe. Everyone there was sure the other side had ordered it.",
-              "It rained on both capitals today. Both governments claimed credit."
+              "Wray writes that the rain in the capital fills the gutters, and the rain at the front fills the graves.",
+              "Our correspondent saw refugees on a road stand under one tarpaulin. Nobody asked which side anyone was on.",
+              "Wray says the capital's umbrellas are all black. At the front they would be a target."
             ]
           }
         },
         "fog": {
           "vane": {
             "h": [
-              "Fog is no excuse"
+              "Double watch"
             ],
             "t": [
-              "Fog covers the front. The marshal sent word that fog is not an excuse. The fog sent no reply.",
-              "Marshal von Brandt says a good soldier can see in fog. He was asked how. He did not answer.",
-              "The marshal has ordered the fog to be reported hourly. The staff are looking for it."
+              "The marshal has doubled the watch in the fog. He says the enemy likes to arrive when the eyes are weakest.",
+              "Marshal von Brandt ordered every sentry to call out the hour. A silent sentry in fog is a dead one.",
+              "The marshal warned the staff that fog hides the enemy, and the mistakes of the Hegemony, alike."
             ]
           },
           "hale": {
             "h": [
-              "Fog over the league"
+              "Bells on the roads"
             ],
             "t": [
-              "President Hale says the fog is a good time to think. The generals are thinking about something else.",
-              "President Hale got lost in the fog on the way to the league hall. He arrived in time and with a better speech.",
-              "The president told the league the fog will lift. So far he has been right every time."
+              "President Hale asked the generals to hold their fire in the fog until they can see what they are shooting at.",
+              "The president told the league that fog is the soldiers' friend and the generals' enemy.",
+              "President Hale ordered bells to be rung on the roads behind the line so that lost soldiers can find their way back."
             ]
           },
           "wray": {
@@ -4798,31 +4913,31 @@
               "A grey morning"
             ],
             "t": [
-              "Wray writes that the fog came into the capital too. Trams ran by sound.",
-              "Our correspondent could not see the border today. He crossed it anyway and says he may have gone twice."
+              "Wray writes that the fog came into the capital too, and the trams ran by sound.",
+              "Our correspondent crossed a bridge in fog and could not tell which side of the river he reached.",
+              "Wray heard a sentry challenge a shadow in the fog. The shadow was a horse."
             ]
           }
         },
         "frost": {
           "vane": {
             "h": [
-              "Cold orders"
+              "Stoves after dark"
             ],
             "t": [
-              "Marshal von Brandt says the cold is good for discipline. The soldiers say it is good for nothing.",
-              "The marshal issued an order that the frost is to be ignored. The frost has not complied.",
-              "Marshal von Brandt inspected the line in the frost. His beard is said to have frozen at the edges."
+              "Marshal von Brandt ordered the stoves lit only after dark so the enemy cannot see the smoke. The men have begun to count their fingers.",
+              "The marshal has ordered sentries relieved every hour. Frostbite is not a wound, he says. It is a failure of discipline.",
+              "Marshal von Brandt told the capital to send warm coats before more guns."
             ]
           },
           "hale": {
             "h": [
-              "Warm socks",
-              "The president and the frost"
+              "Coats and blankets"
             ],
             "t": [
-              "President Hale asked every town for warm socks. The first parcels left this morning.",
-              "President Hale told the league the snow falls equally on both armies. The newspapers called it a fair remark.",
-              "The president has asked the league to send gloves. He has asked twice and sent a pair of his own."
+              "President Hale asked every town in the league for coats, gloves and blankets. The first trains leave tonight.",
+              "The president warned the league that more men will die of cold this winter than of shells unless the supply trains keep running.",
+              "President Hale ordered the league hall's own coal sent to the hospitals. The league sat in its coats."
             ]
           },
           "wray": {
@@ -4830,30 +4945,31 @@
               "Cold in the capital"
             ],
             "t": [
-              "Wray reports that the water in the capital froze in the fountains. The pigeons stood on it and looked unimpressed.",
-              "Our correspondent writes that every stove in the capital is lit. The newspapers burn well."
+              "Wray writes that the water in the capital's fountains has frozen. The pigeons stand on it and look unimpressed.",
+              "Our correspondent watched soldiers warm their hands over a single candle, one after another, without a word.",
+              "Wray says the cold in the capital is a rumor. At the front it is a fact."
             ]
           }
         },
         "storm": {
           "vane": {
             "h": [
-              "Storm orders"
+              "Hold until it passes"
             ],
             "t": [
-              "Marshal von Brandt ordered the storm to be held. It was not held.",
-              "The marshal says the guns will speak when the storm stops. The staff wrote this down and underlined it.",
-              "Marshal von Brandt watched the storm from a window. He did not move for a long time."
+              "The marshal has ordered all movement stopped until the storm passes and all guard posts doubled. Storms are when the enemy tests a line.",
+              "Marshal von Brandt told the staff that a storm grounds aeroplanes and buries signals, and that discipline must do the work of both.",
+              "The marshal ordered the signal lamps trimmed and the telephone lines walked. He wants to hear from every post by midnight."
             ]
           },
           "hale": {
             "h": [
-              "The league and the storm"
+              "A night of cover"
             ],
             "t": [
-              "The president has asked the league to be patient with the storm. The storm is not in the league.",
-              "President Hale told reporters the storm will pass. It was not clear whether he meant the weather.",
-              "President Hale cancelled a speech because of the storm. The newspapers printed it anyway."
+              "President Hale told the league that the storm will cover the soldiers' mistakes for a night and reveal them in the morning.",
+              "The president has ordered the hospitals to lock their doors against the wind and open them to the wounded.",
+              "President Hale cancelled the evening session of the league because of the storm. Many roofs in the capital lost their tiles."
             ]
           },
           "wray": {
@@ -4861,28 +4977,29 @@
               "Thunder over the capital"
             ],
             "t": [
-              "Wray writes that the storm broke over the capital at noon and over the front a little later. Nobody could tell the difference.",
-              "Our correspondent sat through the storm in a station. A man next to him said the war had started in weather like this."
+              "Wray writes that thunder in the capital sounds like the guns. People look up, and then at each other.",
+              "Our correspondent sat through the storm in a station. A soldier beside him said every storm is a bombardment you can forgive.",
+              "Wray saw a chimney fall in the old town. Nobody was hurt. Everybody had expected worse."
             ]
           }
         },
         "wind": {
           "vane": {
             "h": [
-              "Wind"
+              "The wind turns"
             ],
             "t": [
-              "Marshal von Brandt says the wind has taken a side. He did not say which.",
-              "The marshal's cap blew off during an inspection. A major caught it. The major was thanked, once."
+              "Marshal von Brandt has ordered the gas officers to check the wind every hour. He says a shift of five degrees can decide a battle.",
+              "The marshal warned the staff that the wind carries smoke and sound, and therefore the enemy's guesses."
             ]
           },
           "hale": {
             "h": [
-              "A good wind"
+              "Masks ready"
             ],
             "t": [
-              "President Hale says the wind is a good wind. He did not say for whom.",
-              "The wind took the flag off the league hall. President Hale asked for it back and for a larger flagpole."
+              "President Hale asked the league to keep the ban on gas. He said the wind has no politics, and the gas has no mercy.",
+              "The president ordered every hospital to keep masks ready for the day the wind turns."
             ]
           },
           "wray": {
@@ -4890,401 +5007,102 @@
               "Wind in the capital"
             ],
             "t": [
-              "Wray writes that every hat in the capital left its owner today. Several were seen near the front.",
-              "Our correspondent tried to read a newspaper in the wind. It was one of the better editions."
+              "Wray says the wind in the capital carries coal smoke and rumor. At the front it carries other things.",
+              "Our correspondent saw a flag tear in the wind over the war office. Nobody replaced it for an hour."
             ]
           }
         },
         "clear": {
           "vane": {
             "h": [
-              "A clear day"
+              "A day of fire"
             ],
             "t": [
-              "The marshal says a clear day is a good day for work. He is not sure what work.",
-              "Marshal von Brandt stood in the sun for one minute. It is a record."
+              "Marshal von Brandt says a clear day is a day of fire. He has ordered the observers to watch the enemy's smoke.",
+              "The marshal has ordered the artillery to use the clear weather to fix its range."
             ]
           },
           "hale": {
             "h": [
-              "A fine day"
+              "The front looks close"
             ],
             "t": [
-              "President Hale says the weather is fine, and that it is the only fine thing he has to report.",
-              "The president opened a window in the league hall. The league was surprised."
+              "President Hale said that a clear day is a good day to count what has been lost, and to ask whether it was worth it.",
+              "The president told the league that on clear days the front looks close, and that this is a lie."
             ]
           },
           "wray": {
             "h": [
-              "Sun over the capital"
+              "Blue sky"
             ],
             "t": [
-              "Wray writes that the sun came out over both capitals. Both governments called it a good sign.",
-              "Our correspondent reports a clear day in the capital. Everyone looked tired in good light."
+              "Wray writes that the sky over the capital was blue today, and everyone looked at it as if it might be taken away.",
+              "Our correspondent noticed that on clear days people write more letters."
             ]
           }
-        }
-      },
-      "hospital": {
-        "vane": {
-          "h": [
-            "Acceptable",
-            "The marshal and the stretchers",
-            "A new roof",
-            "Wounded first",
-            "Three steps back"
-          ],
-          "t": [
-            "The marshal has approved new hospital beds. He inspected them for ninety seconds and called them \"acceptable.\" Medics say that is a medal.",
-            "Marshal von Brandt ordered more stretchers. The order arrived before the stretchers.",
-            "The marshal inspected the new dugouts. He knocked on the roof twice, then went inside.",
-            "Marshal von Brandt visited the aid post. He asked a medic what was needed. The medic said everything. The marshal wrote it down.",
-            "The marshal read a medical report from start to end. It is said to be the first book he has finished this year.",
-            "Marshal von Brandt has ordered the medics to be fed first. The cooks asked for that in writing and got it.",
-            "Marshal von Brandt visited a ward and asked a wounded man how he was. \"Alive, sir,\" said the man. The marshal said: \"Good.\"",
-            "The marshal ordered the aid posts to be moved back from the trench, three steps. The staff measured. It was four.",
-            "Marshal von Brandt has promised the medics anything but time. He says time is not his to give.",
-            "The marshal asked for a list of what the aid posts need. It was long. He read all of it and signed.",
-            "Marshal von Brandt has issued an order: the wounded come first on the road. The generals' cars go second.",
-            "At the new dugout the marshal found a medic asleep on his feet. He did not wake him. He took his place at the door for a minute."
-          ]
-        },
-        "hale": {
-          "h": [
-            "Cutting the bandage",
-            "The league pays",
-            "Beds and fewer speeches",
-            "Peeling potatoes",
-            "Clean sheets"
-          ],
-          "t": [
-            "President Hale opened the new hospital by cutting a bandage instead of a ribbon.",
-            "The president thanked the nurses of the league. He promised them more beds and fewer speeches.",
-            "President Hale asked the league to pay for another dugout. The league paid for two. He is thinking about it.",
-            "President Hale visited an aid post and carried a stretcher for ten steps. The press took a picture. The medics asked for the stretcher back.",
-            "President Hale asked a nurse what she needed. \"Sleep,\" she said. He is looking into it.",
-            "The league has voted money for bandages. It was the shortest meeting of the year.",
-            "President Hale visited the new beds and asked each patient his name. He remembered all of them afterwards.",
-            "The president announced a collection for bandages. The league collected enough for a year and asked what else was needed.",
-            "President Hale sat in the hospital kitchen and peeled potatoes for an hour. The cooks said he was slow.",
-            "President Hale told the league that doctors are the army's other army. The league agreed, then forgot to vote money.",
-            "The president ordered a clean sheet for every bed in the capital's hospitals. The sheets arrived before the order.",
-            "President Hale thanked the nurses at the station. A nurse thanked him back and asked for more soap."
-          ]
-        },
-        "wray": {
-          "h": [
-            "A cup of tea at the aid post",
-            "What the hospital needs",
-            "A laugh in the ward"
-          ],
-          "t": [
-            "Wray visited an aid post. He says the best thing there was a cup of tea and a medic who did not look up.",
-            "Wray asked a medic what the hospital needs. \"Time,\" said the medic. Wray wrote it down and underlined it.",
-            "Our correspondent saw the new beds. They are narrow, clean and already full.",
-            "Wray was handed a bandage and told to hold it. He is still holding it.",
-            "In the capital they raised a toast to the medics. The medics were not there. They were busy.",
-            "Wray stood outside a ward and heard a man laugh. He wrote that down. It was the best news he had that day.",
-            "Our correspondent asked a surgeon how he sleeps. \"Standing up,\" said the surgeon.",
-            "Wray carried a tray to the ward at noon and was thanked twice. He felt it was too much for a tray.",
-            "At the aid post Wray saw a medic hand a soldier a cigarette and a hot cup in the same movement. He calls it the finest drill he has seen.",
-            "Our correspondent writes that the best-run place at the front is not the staff office. It is the aid post."
-          ]
-        }
-      },
-      "raid": {
-        "vane": {
-          "h": [
-            "The raiders came back",
-            "Extra soup",
-            "Names, please",
-            "The raiders' report",
-            "A button, kept"
-          ],
-          "t": [
-            "Marshal von Brandt read the raiders' report twice. Then he asked for the names of the three who came back first.",
-            "The marshal does not praise night raiders. He gave them extra soup.",
-            "Marshal von Brandt has ordered the lightning patch sewn for the raiders. The tailors were told to use good thread.",
-            "The marshal asked how the raiders crossed the wire. He listened to the whole answer, which is not like him.",
-            "Marshal von Brandt wrote two words on the raid report. They were \"Well done.\" The staff have framed it.",
-            "The marshal sent the raiders a crate of tea. It was the good tea. Somebody checked.",
-            "Marshal von Brandt asked the raiders how many came back. Then he asked how many went. He wrote both down.",
-            "The marshal does not like night raids. He signs every order for them.",
-            "Marshal von Brandt received a dirty envelope from the raiders. Inside was a button from the other side. He kept it.",
-            "The marshal sent word to the raiders: \"Do not be seen. Do not be heard. Do not be late.\" It is his whole speech.",
-            "Marshal von Brandt had the raiders fed before he read their report. This is a rule now.",
-            "The marshal asked how cold it was on the wire. \"Very,\" said the raiders. He nodded and ordered more blankets."
-          ]
-        },
-        "hale": {
-          "h": [
-            "The quiet part of a loud war",
-            "A short letter",
-            "Stars for the raiders",
-            "Gloves for the raiders",
-            "A conversation in the dark"
-          ],
-          "t": [
-            "President Hale calls the night raiders \"the quiet part of a loud war.\" He asked that their names stay off the posters.",
-            "The president thanked the raiders by letter. It was short. He wrote it himself.",
-            "In the capital the stitchers have been told to expect more orders for the star patch.",
-            "President Hale asked the league to light one lamp for every raider who crossed the wire. The league lit a great many lamps.",
-            "President Hale sent the raiders his own scarf. He says he has another. It is not true.",
-            "The president says courage at night is the hardest kind, because nobody is watching. He was watching, he added, in his way.",
-            "President Hale visited the raiders' dugout at dawn. They were asleep. He sat with them for an hour.",
-            "President Hale told the league that the raiders had no speech to give, only a story. He said it was a better one.",
-            "The president thanked the raiders in a letter signed by the whole league. It was fifty names long.",
-            "President Hale asked the raiders if they needed anything. \"Gloves,\" said one. The league has sent gloves.",
-            "President Hale says a night raid is a conversation in the dark. The generals say it is something else.",
-            "The league heard a report on the raid. Nobody asked questions. Everybody wanted to."
-          ]
-        },
-        "wray": {
-          "h": [
-            "Across the wire at night",
-            "Boots of two colors",
-            "Black, then bright"
-          ],
-          "t": [
-            "Wray asked a raider what it feels like to cross the wire at night. \"Cold,\" said the raider. Wray wrote it down.",
-            "Our correspondent was shown a raider's boots. They were a different color on each foot. Nobody explained.",
-            "A raider told Wray he counts the steps to the wire. The number was a secret. Wray guessed. He was off by ten.",
-            "Wray has been told the night raiders do not sing. He asked one to try. The raider said, \"Not tonight.\"",
-            "In a tavern near the station a man said he knew a raider. Everyone said they did.",
-            "Wray met a raider who said he could hear his own heartbeat on the wire. \"Was it loud?\" asked Wray. \"Louder than the guns,\" said the raider.",
-            "Our correspondent was given a raider's lucky stone. He was told to give it back by morning.",
-            "Wray asked a raider to describe the night. \"Black,\" said the raider. \"Then very bright. Then black again.\"",
-            "A raider told Wray he does not like being called brave. \"I was just the one who went,\" he said.",
-            "Wray saw a raider drink a cup of tea in three gulps and ask for another. The cook has put a second kettle on."
-          ]
-        }
-      },
-      "pilot": {
-        "vane": {
-          "h": [
-            "The marshal and the aeroplane",
-            "Six, please",
-            "The expensive eye"
-          ],
-          "t": [
-            "The marshal does not trust aeroplanes. He has now asked for six.",
-            "Marshal von Brandt watched the aeroplane land. He saluted the pilot, not the machine.",
-            "The marshal has ordered the pilots to report everything they see. They reported a great deal of mud.",
-            "Marshal von Brandt asked a pilot what the front looks like from above. \"Small, sir,\" said the pilot. The marshal nodded for a long time.",
-            "The marshal watched the aeroplane through binoculars until it was gone. He did not lower them for a while.",
-            "Marshal von Brandt has ordered the pilot to report the enemy's positions each morning. The pilot reported that the enemy was still there.",
-            "The marshal has asked for a medal for pilots. The staff asked what kind. \"Very small,\" he said. \"They fly.\"",
-            "The marshal says an aeroplane is just a very expensive eye. He has asked the cooks to feed it well."
-          ]
-        },
-        "hale": {
-          "h": [
-            "The president flies",
-            "The pilots",
-            "Wings for the people"
-          ],
-          "t": [
-            "President Hale took a short flight. He says he will not do it again. He says it twice a day.",
-            "The president praised the pilots as \"the only men in the war who can see all of it.\" They did not reply. They were busy.",
-            "President Hale has asked the league to pay for more aeroplanes and a better hat for the pilots.",
-            "President Hale waved at a passing aeroplane. The pilot waved back and nearly lost the wing.",
-            "President Hale watched the aeroplanes from the roof of the league hall. He waved. He is not sure they saw him.",
-            "The president has promised the pilots a hot meal and a warm bed whenever they land. They landed at a farm instead and were fed there.",
-            "President Hale told the league that wings belong to the people. The pilots asked when the people could come and fly them.",
-            "President Hale shook a pilot's hand and found it shaking. \"It is the engine,\" said the pilot. \"Of course,\" said the president."
-          ]
-        },
-        "wray": {
-          "h": [
-            "Wray stays on the ground",
-            "The war from above"
-          ],
-          "t": [
-            "Wray was offered a flight and said he preferred to be wrong from the ground.",
-            "Our correspondent watched the aeroplanes from a field. A cow beside him watched them too and had no opinion.",
-            "Wray asked a pilot if he is afraid. \"Only of landing,\" said the pilot.",
-            "Wray stood in a field where a plane had landed. The farmer asked for payment for the grass. The pilot paid.",
-            "Our correspondent asked a pilot what the war looks like from above. \"Quiet,\" said the pilot. \"It is not.\"",
-            "Wray watched a plane circle the capital once, slowly, as if it were saying goodbye.",
-            "A schoolboy asked Wray whether aeroplanes can fly to the end of the war. Wray said he would find out."
-          ]
         }
       },
       "quiet": {
         "vane": {
           "h": [
-            "Notes from headquarters",
-            "The marshal's day",
-            "An order about boots",
-            "A small rumor",
-            "Seven pins",
-            "The sports page",
-            "Soup, hotter"
+            "Boys of seventeen",
+            "Boots without soles",
+            "Rest is ammunition",
+            "The spies in the cafes"
           ],
           "t": [
-            "Marshal von Brandt walked the line in the rain. He nodded at one soldier. That soldier is now famous.",
-            "The marshal has issued a new rule: boots must be dry. No further details were given.",
-            "A rumor says the marshal laughed once. Headquarters denies it.",
-            "The marshal has asked for more forms. He does not ask for more men. He says men come by themselves.",
-            "Marshal von Brandt inspected the kitchens. He tasted the soup, said nothing, and asked for a second bowl.",
-            "The marshal has a new pen. He says it is the same pen. The staff are confused.",
-            "Marshal von Brandt received a letter from a soldier's mother. He answered it the same day, in his own hand.",
-            "Marshal von Brandt wound his watch twice today. The staff took note.",
-            "Headquarters reports that the marshal has not slept. Headquarters also reports that the marshal says this is not news.",
-            "The marshal asked for a map of the quiet sectors. He studied it. He seemed to find it suspicious.",
-            "Marshal von Brandt has asked for more map pins. A clerk found six. The marshal asked for seven.",
-            "The marshal read a newspaper at breakfast. He read the sports page first, which surprised the staff.",
-            "Marshal von Brandt tried the new soup recipe. \"Hotter,\" he said. The cooks went white.",
-            "The marshal has asked to be woken at five. Headquarters says he is already awake.",
-            "At headquarters a visitor asked the marshal what he does on a quiet day. \"I wait for the next one,\" he said.",
-            "Marshal von Brandt wrote a letter to his old school. He asked how the boys were doing. They are well.",
-            "The marshal walked the length of the front by car, silent, and returned at dusk. Nobody knows what he looked at.",
-            "Marshal von Brandt has had his boots polished for the third time this week. The bootblack is the only man not afraid of him.",
-            "Headquarters reports a fine day. The marshal reports nothing. This is the usual arrangement.",
-            "The marshal has taken up reading history. He says it is full of generals who were too slow."
+            "Marshal von Brandt has ordered a new census of the capital's boys of seventeen. He says the war will not end this year.",
+            "The marshal has ordered the newspapers to print only the reports he signs. Several editors have found other work.",
+            "Marshal von Brandt told the staff that rest is a form of ammunition, and that tired men lose a ridge faster than a shell.",
+            "The marshal inspected a depot and found boots without soles. The quartermaster has been replaced.",
+            "Marshal von Brandt has ordered the railways to prefer shells over passengers. The capital's trains are now an hour late.",
+            "The marshal has forbidden rumor in the ranks. He has also ordered that every rumor be reported to him, so he knows what the men fear.",
+            "Marshal von Brandt received a letter from a mother asking for her son's leave. He granted it and added the boy's name to a list of men he will not forget.",
+            "The marshal asked how many men can read and write. Fewer than he hoped. A school has been opened behind the line.",
+            "Marshal von Brandt has ordered the forests behind the front felled for timber. The villagers were told to leave.",
+            "The marshal warned the capital that the enemy has spies in the cafes. He wants the waiters watched."
           ]
         },
         "hale": {
           "h": [
-            "A letter from the president",
-            "The league votes",
-            "Bread",
-            "The president eats",
-            "The bench",
-            "A basket of eggs",
-            "The league argues"
+            "What each of us now believes",
+            "Open books",
+            "A vote for bread",
+            "Posted every morning"
           ],
           "t": [
-            "President Hale wrote to a soldier's mother. The letter is three pages. She has asked for a fourth.",
-            "The league voted on renaming the war. The vote was a tie. The war kept its name.",
-            "President Hale ate a soldier's ration and called it fine. The soldier asked for it back.",
-            "President Hale gave a speech about bread. It was received warmly. The bread was received more warmly.",
-            "President Hale wore the same hat for the third day. Reporters asked if it was a symbol. He said it was a hat.",
-            "The league hall ran out of chairs today. Several members stood up for a vote. They stayed up for the speech.",
-            "President Hale was seen reading a newspaper that criticized him. He underlined three sentences and wrote \"Fair.\"",
-            "President Hale asked the cooks of the capital for the recipe for army soup. They declined to give it.",
-            "The president visited a school. He asked the children what they wanted. \"Peace,\" said one. \"Cake,\" said another. He promised both.",
-            "President Hale lost an argument with a clock. He says the clock was right.",
-            "President Hale was asked what he does for fun. He said he reads the newspapers and disagrees with them.",
-            "The league debated a new flag for an hour and kept the old one.",
-            "President Hale lost his glasses in the league hall. They were on his head. A page found them in a minute.",
-            "President Hale has asked that a library be opened for the soldiers. The league voted a hundred books. Fifty are novels.",
-            "The president took a walk through the capital without guards. A baker offered him a bun. He accepted and paid double.",
-            "President Hale told a visiting delegation that Concord has three virtues: patience, bread and an argument. The delegation asked for more bread.",
-            "The president wrote a long poem and tore it up. He kept the last line, which was \"anyway.\"",
-            "President Hale was heard singing in the corridor of the league hall. The song was not a hymn. The corridor was cheered.",
-            "The league has voted to honor an unknown soldier with a bench. The bench is made of oak. Everyone is invited to sit.",
-            "President Hale sent a basket of eggs to the front. Fourteen arrived. He says that is a good ratio."
+            "President Hale told the league that the war has lasted longer than any of them promised. He asked each member to say what he now believes.",
+            "The league voted to open the records of every contract for boots, shells and bread. The press may read them.",
+            "President Hale met a delegation of mothers from the lowlands. They asked for the war to end. He did not promise it, and he did not refuse to listen.",
+            "The president has asked the factories to hire widows before anyone else. The league has voted to pay them a fair wage.",
+            "President Hale received a letter from a soldier criticizing the generals. He published it in the newspapers with his answer.",
+            "The league argued for a day over the bread ration. President Hale cast the deciding vote: more bread, fewer parades.",
+            "President Hale has ordered a school in every barracks town so that soldiers' children can keep learning.",
+            "The president told the league that a free country must not hide its losses. He asked for the front's figures to be posted every morning in the town squares.",
+            "President Hale refused to censor a newspaper that criticized him. \"If I am wrong,\" he said, \"I want to hear it before the enemy does.\"",
+            "President Hale visited a factory at night and worked a shift on the shell line. The workers say he is slow and kind."
           ]
         },
         "wray": {
           "h": [
-            "Notes from a correspondent",
-            "Overheard in the capital",
-            "Two capitals, one story",
-            "A question from a boy",
-            "The bad coffee",
-            "A toy coin",
-            "Pigeons and soldiers"
+            "Papers read upside down",
+            "The same day, reversed",
+            "Bread has doubled",
+            "The harder fight"
           ],
           "t": [
-            "Wray crossed the border by train. Both guards asked for his papers. Neither guard could read them.",
-            "Our correspondent reports that both capitals are sure they are winning. Each sent him a very nice letter about it.",
-            "Wray found a map of the war in a cafe. It was drawn on a napkin. Both sides agreed it was accurate.",
-            "A boy in the market asked Wray which side was better. Wray said he would think about it. He is still thinking.",
-            "Wray was asked in one capital if he was a spy. In the other capital he was asked the same. He was flattered twice.",
-            "Our correspondent has learned that the bread in both capitals tastes the same. He says this is the only thing they agree on.",
-            "Wray bought a newspaper from each capital. They described the same day in two languages and one mood.",
-            "A tailor in the capital told Wray that uniforms are all the same under the coat. Wray wrote that down too.",
-            "Wray met an old man who has lived through four wars and two governments. \"The soup is the same,\" he said.",
-            "Our correspondent spent an hour on a bench. Three people asked him the time. Two asked about the war.",
-            "Wray has been given a new pencil by a soldier's sister. It is red. He says it makes the news sound angrier.",
-            "At the station Wray saw a soldier saying goodbye. The platform was loud. The goodbye was not.",
-            "Wray has found a cafe where both sides' newspapers are read at the same table. Nobody fights. The coffee is very bad.",
-            "Our correspondent wrote this on the back of a menu. The menu was bad. The article is better.",
-            "Wray stayed a night in a village with no soldiers. The dog barked at him. He was glad of the company.",
-            "A porter in the capital told Wray he has carried bags for both armies. \"They weigh the same,\" he said.",
-            "Wray was handed a coin by a child. It was a toy coin. He kept it and says it is his best pay this month.",
-            "Our correspondent got a very bad haircut in the Concord capital. The barber told him it was a style of the front.",
-            "Wray tried to buy ink and got a lecture on the price of war. He bought the ink anyway.",
-            "A woman on the train asked Wray if the war will end soon. He said he would ask. She gave him her sandwich for the trouble.",
-            "Wray sat in the sun in a market square and counted the pigeons. There were more than soldiers.",
-            "Our correspondent was refused a hotel room, then offered a better one, then charged for both. This is the war's economy.",
-            "Wray watched two boys play at war with sticks. They stopped to argue over who had to be the enemy. Neither wanted to.",
-            "At a station buffet Wray was served soup by a man with a medal. The man said the soup was the harder fight."
-          ]
-        }
-      },
-      "guns": {
-        "vane": {
-          "h": [
-            "Guns and notebooks"
-          ],
-          "t": [
-            "Marshal von Brandt has approved the new works behind the line. He walked them with a notebook and found two faults.",
-            "The marshal has asked for the guns to be given names. He chose none. The gunners chose their own.",
-            "Marshal von Brandt says a good gun is a patient gun. The crews have been told to be patient too.",
-            "At headquarters the marshal examined a shell, set it down gently and said: \"Use it wisely.\"",
-            "The marshal asked the engineers how deep the new tunnel is. Then he asked how deep the old one was. He seemed to like the difference."
-          ]
-        },
-        "hale": {
-          "h": [
-            "Louder than the league"
-          ],
-          "t": [
-            "President Hale asked the league to pay for more shells. The league paid. He asked it to pay for fewer wars. The league did not answer.",
-            "President Hale visited a gun crew and shook all their hands. One gunner could not hear the thank you. He was thanked again, louder.",
-            "The president says the artillery is the loudest argument the army has. He would prefer a quieter one.",
-            "President Hale asked an engineer how a mine works. He listened to the answer and did not sleep well.",
-            "The league has voted money for bunkers. President Hale asked for them to be built before the speeches."
-          ]
-        },
-        "wray": {
-          "h": [
-            "The guns, heard from the capital"
-          ],
-          "t": [
-            "Wray heard the guns from the capital last night. The windows rattled. The cats did not move.",
-            "Our correspondent watched a convoy of shells go through town. The children counted them. They stopped at a hundred.",
-            "Wray asked a gunner what he thinks about while loading. \"The next one,\" said the gunner.",
-            "A watchmaker in the capital told Wray that every time the guns fire, his clocks lose a second. He keeps a list.",
-            "Wray visited a gun pit at noon. The crew were playing cards on a shell box. It was an ordinary day."
-          ]
-        }
-      },
-      "thanks": {
-        "vane": {
-          "h": [
-            "Friends of the front"
-          ],
-          "t": [
-            "The marshal says the front has friends at home. He did not say how he feels about it, and nobody asked.",
-            "Marshal von Brandt received a parcel from a friend of the front. He sent back one word: \"Received.\"",
-            "The marshal has asked that the friends of the front be given the best bread. They were. They did not ask.",
-            "Marshal von Brandt says supporters are the army's second line. He has never said it about anyone else."
-          ]
-        },
-        "hale": {
-          "h": [
-            "The friends of the league"
-          ],
-          "t": [
-            "President Hale thanked the friends of the front in a short speech. \"You make it possible for the soldiers to keep going,\" he said.",
-            "President Hale says the league was built by volunteers and will be saved by them. He asked the crowd to give a little more.",
-            "The president has written a letter to every friend of the front. It is the same letter, but it is signed by hand.",
-            "President Hale told a reporter that the best thing a person can give is attention. Money is a close second."
-          ]
-        },
-        "wray": {
-          "h": [
-            "Small kindnesses"
-          ],
-          "t": [
-            "Wray wrote down the names of the friends of the front. There were more than he expected and fewer than the front needs.",
-            "Our correspondent saw a woman hand a coin to a stranger and say it was for the soldiers. He saw it again the next day.",
-            "A baker in the capital sends one loaf a week to the front. He told Wray he is not a patriot. He is a baker.",
-            "Wray received a letter from a reader who wants to help the front. It was three lines long. It was the best letter of the week."
+            "Wray crossed the border by train. Both guards asked for his papers. Both read them upside down and let him through.",
+            "Our correspondent reports that both capitals are certain they are winning. Each has sent him a very polite letter about it.",
+            "Wray found a map of the war drawn on a napkin in a cafe. Officers of both sides had written on it. Their handwriting agreed.",
+            "A boy in the market asked Wray which side is better. Wray said he would think about it, and noticed that nobody around him was surprised.",
+            "Wray bought a newspaper from each capital. They described the same day in the same words, with the names reversed.",
+            "A porter at the station told Wray he has carried bags for both armies. \"They weigh the same,\" he said.",
+            "Wray saw a long queue at a bakery in the capital. The baker was out of flour. The queue stayed anyway.",
+            "Our correspondent noticed that the price of bread has doubled since the autumn. Nobody in the cafe mentioned it. Everybody paid.",
+            "Wray was stopped by a patrol that suspected him of being a spy. They asked for his pencil. They were relieved to find it was only a pencil.",
+            "At a station buffet Wray was served soup by a man with a medal. The man said the soup was the harder fight.",
+            "Wray saw two boys play at war with sticks. They stopped to argue over who had to be the enemy. Neither wanted to.",
+            "Wray spent a night in a village with no soldiers. The dog barked at him. He thanked it."
           ]
         }
       }
