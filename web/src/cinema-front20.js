@@ -152,7 +152,7 @@ export async function makeFront20Scenes(tex = {}, anims = {}) {
       if (R.lamp) g.drawImage(R.lamp, 40, 70);
       glow(41, 72, 30, 0.34 + 0.04 * Math.sin(t * 12), '250,200,110');
       // mechanik u motoru (pracuje), Nils s kartičkou
-      put(at(N.work, t, 4) || stand('concord', 'west'), 22, 128);
+      put(stand('concord', 'east'), 24, 128);
       put(S('concord_pilot', 'south') || stand('concord', 'south'), 54, 140);
       // kartička: najde se za kompasem a zvětší se nahoře
       const k = clamp((t - 1.0) / 0.8);

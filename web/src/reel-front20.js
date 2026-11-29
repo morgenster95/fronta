@@ -85,24 +85,7 @@ export async function startDay20Reel({ cam, map, soldiers, tex, anims }) {
   // ---- scény na mapě (herci ze hry; Concord střílí na sever, strana nepřítele je nahoře) ----
   const kC = 'concord';
   const st = (x, y, from, to, key, dir, extra = {}) => fight.puppet({ x, y, from, to, keys: [{ t0: from, key, dir, ...extra }] });
-  // 1) Den 8: Nils přichází zezadu po zákopu, sousedé na něj koukají (jeden kouří, druhý jí)
-  const tA = tt.arrive, walkA = 5.4;
-  const nilsA = (t) => { const u = Math.min(1, Math.max(0, (t - tA - 0.4) / walkA)); return [H.x, H.y + 70 - 64 * u]; };
-  fight.puppet({ x: H.x, y: H.y + 70, from: tA, to: tt.lot, keys: [{ t0: tA, key: kC, dir: 'north' }, { t0: tA + 0.4, key: kC, anim: 'walk', dir: 'north', fps: 6, loop: true, move: [H.x, H.y + 6, walkA] }, { t0: tA + 0.4 + walkA, key: kC, dir: 'north' }], hide: hero });
-  fight.puppet({ x: H.x - 30, y: H.y + 8, from: tA, to: tt.lot, keys: [{ t0: tA, key: kC, anim: 'smoke', dir: 'north', fps: 3, loop: true }] });
-  fight.puppet({ x: H.x + 30, y: H.y + 8, from: tA, to: tt.lot, keys: [{ t0: tA, key: kC, anim: 'eat', dir: 'north', fps: 3, loop: true }] });
-  // 4) Den 12: hrnek jde po zákopu, kulka zasáhne Nilsovu ruku, medik ho obváže
-  const tH = tt.hand, hit = tH + 4.2;
-  st(H.x - 22, H.y + 4, tH, tt.harmonica, kC, 'east');
-  st(H.x + 22, H.y + 4, tH, tt.harmonica, kC, 'east');
-  fight.puppet({ x: H.x, y: H.y + 4, from: tH, to: tt.harmonica, keys: [{ t0: tH, key: kC, dir: 'east' }, { t0: hit, key: kC, anim: 'duck', dir: 'east', fps: 6 }, { t0: hit + 1.2, key: kC, dir: 'east' }], hide: hero });
-  fight.prop({ canvas: mug, from: tH + 0.6, to: tt.harmonica, pos: (t) => { const u = Math.min(1, Math.max(0, (t - tH - 1.0) / 5)); return [H.x - 20 + 40 * u, H.y - 6]; } });
-  fight.prop({ canvas: spark, from: hit - 0.05, to: hit + 0.35, pos: () => [H.x + 4, H.y - 4] });
-  fight.puppet({ x: H.x + 70, y: H.y + 6, from: hit + 1.6, to: tt.harmonica, keys: [{ t0: hit + 1.6, key: 'concord_medic', dir: 'west' }, { t0: hit + 1.6, key: 'concord_medic', anim: 'walk', dir: 'west', fps: 6, loop: true, move: [H.x + 18, H.y + 6, 2.2] }, { t0: hit + 3.8, key: 'concord_medic', anim: 'bandage', dir: 'west', fps: 3, loop: true }] });
-  // 5) Den 15: Nils se plazí do země nikoho pro harmoniku a zpět
-  const tM = tt.harmonica, back = tM + 3.6;
-  fight.puppet({ x: H.x, y: H.y, from: tM, to: tt.card, keys: [{ t0: tM, key: kC, dir: 'north' }, { t0: tM + 0.3, key: kC, anim: 'crawl', dir: 'north', fps: 7, loop: true, move: [H.x, H.y - 46, 2.6] }, { t0: tM + 2.9, key: kC, anim: 'prone', dir: 'north', fps: 1 }, { t0: back, key: kC, anim: 'crawl', dir: 'south', fps: 7, loop: true, move: [H.x, H.y, 2.6] }, { t0: back + 2.7, key: kC, dir: 'north' }], hide: hero });
-  fight.prop({ canvas: harm, from: tM + 2.9, to: tt.card, pos: (t) => (t < back ? [H.x + 8, H.y - 46] : [H.x + 4, H.y - 6 - 40 * Math.max(0, 1 - (t - back) / 2.6)]) });
+  const tA = tt.lot, tH = tt.card, tM = tt.card, hit = tt.card;
   // 7) Pád: skutečné letadlo nad nepřítelem, palba ze země (stopovky), pak střemhlav, výbuch, trosky a kouř
   const dive0 = tF + 2.4, hitT = dive0 + 2.6, gyI = P0.y + 78, gxI = P0.x + P0.dir * 56;
   const diveAt = (t) => { const u = Math.min(1, Math.max(0, (t - dive0) / 2.6)); return [P0.x + P0.dir * 56 * u, P0.y + 78 * u * u]; };
@@ -114,9 +97,6 @@ export async function startDay20Reel({ cam, map, soldiers, tex, anims }) {
   // ---- kamera ----
   const K = [[0, H.x, H.y + 30, 3.4, 'cut']];
   const cutAt = (t0, x, y, z, x1 = x, y1 = y) => K.push([t0, x, y, z, 'cut'], [t0 + 0.9, x1, y1, z]);
-  K.push([tA, H.x, H.y + 36, 3.6, 'cut'], [tA + 6, H.x, H.y + 10, 3.6]);
-  K.push([tH, H.x, H.y - 12, 4.6, 'cut']);
-  K.push([tM, H.x, H.y - 20, 3.6, 'cut'], [tM + 5.4, H.x, H.y - 20, 3.6]);
   K.push([tt.thanks, cRef.x, cRef.y, 1.6, 'cut'], [tt.army - 0.01, cRef.x + 60, cRef.y, 1.6]);
   const pan = (l) => [l[Math.floor(l.length * 0.18)] || l[0], l[Math.floor(l.length * 0.82)] || l.at(-1)];
   if (fH.length) { const [a, b] = pan(fH); K.push([tt.army, a.x, a.y - 60, 1.6, 'cut'], [tt.army + 3.0, b.x, b.y - 60, 1.6]); }
@@ -125,8 +105,8 @@ export async function startDay20Reel({ cam, map, soldiers, tex, anims }) {
   const camAt = camPath(K.sort((p, q) => p[0] - q[0]));
   const scoutFlight = tt.scout + 5.4;
   const sub = subtitles(vo);
-  const fx = transitions([[tA, 'black', 0.4], [tL, 'black', 0.4], [tt.scout, 'black', 0.4], [scoutFlight, 'whip'], [tH, 'black', 0.4], [tM, 'black', 0.4], [tCd, 'black', 0.4], [tF, 'flash'], [tt.leader, 'black', 0.4], [tt.marshal, 'black', 0.4], [tt.brother, 'black', 0.4], [tt.thanks, 'flash'], [tt.fell, 'black', 0.4], [tt.race, 'whip'], [tt.army, 'whip'], [tt.cta, 'black', 0.4]].sort((x, y) => x[0] - y[0]));
-  const SFX = [[tt.day, 'drum', 0], [tL, 'drum', 0], [hit, 'drum', 0], [dive0, 'drum', 0], [hitT, 'drum', 0], [tt.thanks, 'drum', 0], [tt.fell, 'drum', 0], [tt.cta, 'drum', 0], [END - 1.3, 'end', 0]];
+  const fx = transitions([[tL, 'black', 0.4], [tt.scout, 'black', 0.4], [scoutFlight, 'whip'], [tCd, 'black', 0.4], [tF, 'flash'], [tt.leader, 'black', 0.4], [tt.marshal, 'black', 0.4], [tt.brother, 'black', 0.4], [tt.thanks, 'flash'], [tt.fell, 'black', 0.4], [tt.race, 'whip'], [tt.army, 'whip'], [tt.cta, 'black', 0.4]].sort((x, y) => x[0] - y[0]));
+  const SFX = [[tt.day, 'drum', 0], [tL, 'drum', 0], [dive0, 'drum', 0], [hitT, 'drum', 0], [tt.thanks, 'drum', 0], [tt.fell, 'drum', 0], [tt.cta, 'drum', 0], [END - 1.3, 'end', 0]];
 
   document.body.classList.add('reel');
   const style = document.createElement('style');
@@ -143,11 +123,8 @@ export async function startDay20Reel({ cam, map, soldiers, tex, anims }) {
     <div id="f20-race" class="f20-panel"><div class="t">THE RACE FOR THE BONE QUARRY</div><div class="row"><span>HEGEMONY</span><b>${D.race[0]}</b></div><div class="row"><span>CONCORD</span><b>${D.race[1]}</b></div><div class="note">300 wins the heights</div></div>
     <div id="f20-nils" class="f20-tag">NILS ANTONIOO<small>${D.hero.note}</small></div>
     <div id="f20-cap"></div>
-    ${card('arrive', 'DAY 8 · SECTOR ' + D.hero.sector, 'A sapper. A replacement.<br>Clean boots.', '')}
     ${card('lot', 'DAY 9 · THE LOT', 'One name drawn.<br>Nils flies for Concord.', '★ CONCORD PILOT')}
     ${card('scout', 'EYES IN THE SKY', 'The riflemen shot better<br>because of his flights.', D.hero.scout)}
-    ${card('hand', 'DAY 12 · A BULLET IN THE HAND', 'He did not spill a drop.', '★ RIBBON OF THE FIRST THOUSAND · NO. 527')}
-    ${card('harm', 'DAY 15 · NO MAN\'S LAND', 'An enemy harmonica.<br>He learned their songs.', '')}
     ${card('sweet', 'A SWEETHEART CARD', 'Behind the compass.<br>“Seaside.”', 'THE MECHANIC SWORE HE NEVER SAW IT')}
     ${card('fall', 'DAY 20 · PLANE DOWN', 'Hit from the ground.<br>Gone behind the lines.', 'NILS DID NOT GET OUT', '10%')}
     ${card('leader', 'PRESIDENT ELIAS HALE · CONCORD', '', '', '0.8%')}
@@ -170,7 +147,7 @@ export async function startDay20Reel({ cam, map, soldiers, tex, anims }) {
 
   // reflektor: hrdina i jeho okolí je celé vidět (skutečné sousedy schovat, letadla jen na nebi)
   let hidden = [];
-  const spots = [[tA, tL, H, 100, -50, 100], [tH, tM, H, 100, -50, 60], [tM, tCd, H, 100, -70, 60]];
+  const spots = [];
   window.__reelPost = (t) => {
     for (const o of hidden) o.visible = true;
     hidden = [];
@@ -190,7 +167,7 @@ export async function startDay20Reel({ cam, map, soldiers, tex, anims }) {
     hide(fr?.orderFx?.flash);
   };
 
-  const CAPS = [[tA, tL, 'DAY 8', 'sector ' + D.hero.sector], [tL, tt.scout, 'DAY 9', 'the lot'], [tt.scout, tt.hand, 'DAYS 9-20', 'flights over the enemy'], [tCd, tF, 'DAY 17', 'behind the compass'], [tt.brother, tt.thanks, 'DAY 20', 'sector ' + D.hero.sector], [tH, tM, 'DAY 12', 'the hand'], [tM, tCd, 'DAY 15', 'no man\'s land']];
+  const CAPS = [[tL, tt.scout, 'DAY 9', 'the lot'], [tt.scout, tCd, 'DAYS 9 TO 19', 'flights over the enemy'], [tCd, tF, 'DAY 17', 'behind the compass'], [tt.brother, tt.thanks, 'DAY 20', 'sector ' + D.hero.sector]];
   function frame(t) {
     const f = fx(t);
     let [x, y, z] = camAt(t);
@@ -200,18 +177,17 @@ export async function startDay20Reel({ cam, map, soldiers, tex, anims }) {
     for (const q of soldiers) if (q.sprite && q.vacant && q.sprite.alpha < 1) q.sprite.alpha = 1; // žádní duchové
     fight.update(t);
     paint({ ...f, black: Math.max(f.black, t > END - 0.6 ? clamp01((t - END + 0.6) / 0.5) : 0) }, 0);
-    day(t, { n: D.label, sub: 'THE LAST FLIGHT OF NILS', from: 0.2, to: tt.arrive - 0.1, subAt: 1.0 });
+    day(t, { n: D.label, sub: 'THE LAST FLIGHT OF NILS', from: 0.2, to: tt.lot - 0.1, subAt: 1.0 });
     const cap = CAPS.find(([a, b]) => t >= a + 0.2 && t < b - 0.2);
     const capEl = $('#f20-cap');
     capEl.style.top = '17%';
     if (cap) { if (capEl.dataset.text !== cap[2]) { capEl.dataset.text = cap[2]; capEl.innerHTML = `${cap[2]}<small>${cap[3]}</small>`; } capEl.style.opacity = win(t, cap[0] + 0.2, cap[1] - 0.2, 0.3); } else capEl.style.opacity = 0;
     // jmenovka Nilse sleduje herce (pod ním, ať nezakrývá titulky)
-    const np = t < tL ? nilsA(t) : t >= tH && t < tM ? [H.x, H.y + 4] : t >= tM && t < tCd ? [H.x, H.y + 6] : null;
-    tagAt($('#f20-nils'), { x: np ? np[0] : H.x, y: (np ? np[1] : H.y) + 34 }, cam, np && t >= tA + 0.3 && t < tCd ? 0.95 : 0, 0);
+    const np = null;
+    tagAt($('#f20-nils'), { x: H.x, y: H.y + 34 }, cam, 0, 0);
     const T = (id, a, b) => slam($('#f20-' + id), t, a + 0.3, b - 0.3, 1.25, -2);
-    T('arrive', tA, tL); T('lot', tL, tt.scout); T('scout', tt.scout, tt.hand); T('hand', tH, tM);
-    T('harm', tM, tCd); T('sweet', tCd, tF); T('fall', tF, tt.leader); T('leader', tt.leader, tt.marshal); T('marshal', tt.marshal, tt.brother); T('brother', tt.brother, tt.thanks);
-    const drawn = t >= tL && t < tt.scout ? ['lotRoom', t - tL] : t >= tt.scout && t < scoutFlight ? ['airfield', t - tt.scout] : t >= scoutFlight && t < tH ? ['flight', t - scoutFlight] : t >= tCd && t < tF ? ['hangar', t - tCd] : t >= tt.brother && t < tt.thanks ? ['dugout', t - tt.brother] : null;
+    T('lot', tL, tt.scout); T('scout', tt.scout, tCd); T('sweet', tCd, tF); T('fall', tF, tt.leader); T('leader', tt.leader, tt.marshal); T('marshal', tt.marshal, tt.brother); T('brother', tt.brother, tt.thanks);
+    const drawn = t >= tL && t < tt.scout ? ['lotRoom', t - tL] : t >= tt.scout && t < scoutFlight ? ['airfield', t - tt.scout] : t >= scoutFlight && t < tCd ? ['flight', t - scoutFlight] : t >= tCd && t < tF ? ['hangar', t - tCd] : t >= tt.brother && t < tt.thanks ? ['dugout', t - tt.brother] : null;
     const office = t >= tt.leader && t < tt.marshal ? ['conHall', t - tt.leader] : t >= tt.marshal && t < tt.brother ? ['hegHQ', t - tt.marshal] : null;
     if (office) sc.draw(office[0], office[1]);
     if (drawn) c20.draw(drawn[0], drawn[1]);
