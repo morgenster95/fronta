@@ -93,8 +93,8 @@ export async function startDay20Reel({ cam, map, soldiers, tex, anims }) {
     ${card('harm', 'DAY 15 · NO MAN\'S LAND', 'An enemy harmonica.<br>He learned their songs.', '')}
     ${card('sweet', 'A SWEETHEART CARD', 'Behind the compass.<br>“Seaside.”', 'THE MECHANIC SWORE HE NEVER SAW IT')}
     ${card('fall', 'DAY 20 · PLANE DOWN', 'Hit from the ground.<br>Gone behind the lines.', 'NILS DID NOT GET OUT', '10%')}
-    ${card('leader', 'PRESIDENT ELIAS HALE · CONCORD', D.leader.title.toUpperCase(), '', '34%')}
-    ${card('marshal', 'MARSHAL LUDWIG VON BRANDT · HEGEMONY', 'Said nothing.', '', '34%')}
+    ${card('leader', 'PRESIDENT ELIAS HALE · CONCORD', D.leader.title.toUpperCase(), '', '6%')}
+    ${card('marshal', 'MARSHAL LUDWIG VON BRANDT · HEGEMONY', 'Said nothing.', '', '6%')}
     ${card('brother', 'AT ' + D.hero.sector, 'Tobias put the pocket watch<br>beside the bunk.', 'TOBIAS TAKES THE POST')}
     <div id="f20-thanks" class="f20-card" style="top:8%"><div class="k">THE FRONT THANKS</div><div class="b">${D.patrons.join(' · ')}</div><div class="n">★ WAR BONDS · THE FRONT REMEMBERS WHO KEPT IT FED</div></div>
     <div id="f20-big"><div class="k">ON THE FRONT NOW</div><b>0</b><div class="p">+${D.joined[0] + D.joined[1]} yesterday</div></div>
@@ -182,7 +182,7 @@ export async function startDay20Reel({ cam, map, soldiers, tex, anims }) {
     if (logo && !bigEl.dataset.on) { bigEl.dataset.on = 1; bigEl.className = 'logo'; bigEl.innerHTML = '<span>MUD <i>&amp;</i> IRON</span><span>@mudandiron · mudandiron.app</span>'; }
     const s = sub(t), subEl = $('#rd-sub');
     if (s && !logo && t >= 0.3) {
-      subEl.style.opacity = 1; subEl.style.top = office ? '7%' : 'auto'; subEl.style.bottom = office ? 'auto' : '11%';
+      subEl.style.opacity = 1; subEl.style.top = office ? '46%' : 'auto'; subEl.style.bottom = office ? 'auto' : '11%';
       if (subEl.dataset.text !== s) { subEl.dataset.text = s; subEl.innerHTML = `<span>${s}</span>`; }
     } else subEl.style.opacity = 0;
   }
