@@ -1,0 +1,16 @@
+{
+ "seconds": 50,
+ "auto": true,
+ "drums": ["title", [], "cta"],
+ "lines": [
+  [0.3, "Behind every order, there is a name.", "title"],
+  [0, "In the Hegemony, it is Marshal Ludwig von Brandt.", "heg"],
+  [0, "A soldier of three wars. He reads every casualty list before breakfast.", "hegb"],
+  [0, "In Concord, it is President Elias Hale.", "con"],
+  [0, "Once a teacher, elected by the league. He never fired a rifle.", "conb"],
+  [0, "Now their words reach you.", "gaz"],
+  [0, "Every morning, the Trench Gazette brings news from the capitals.", "gaz2"],
+  [0, "When the front moves, the leaders answer.", "gaz3"],
+  [0, "Read it at thirteen hundred hours. Then pick a side.", "cta"]
+ ]
+}

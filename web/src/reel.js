@@ -253,6 +253,14 @@ export function startReel({ name, app, cam, life, map, theme, soldiers, ui, tick
       window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
     });
   }
+  if (name === 'leaders') {
+    // Reel o vůdcích stran a rubrice News from the world (29. 11.): kanceláře vůdců, Gazette (reel-leaders.js)
+    return import('./reel-leaders.js').then(async ({ startLeadersReel }) => {
+      await startLeadersReel({ cam, life, map, theme, soldiers, tex, anims });
+      const frame = window.__reel.frame;
+      window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
+    });
+  }
   if (name === 'house') {
     // Příběhový reel rodu Acquillae (28. 11.): šest mužů na jednom stanovišti, komentář hráče (reel-house.js)
     return import('./reel-house.js').then(async ({ startHouseReel }) => {
