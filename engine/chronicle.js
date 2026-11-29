@@ -49,24 +49,34 @@ export function writeChronicle(state, day, { theme, story, weather, events = [],
   }
 
   // nejzajímavější zápisy dne, každý hráč nejvýš jednou
-  const seen = new Set();
-  const top = events
+  // 29. 11. (uživatel: „stejná věta o padlém včera i dnes“): šablona, která byla v Gazette v posledních 8 vydáních, se vybírá jen když není z čeho
+  const recentTpl = new Set((state.chronicle || []).slice(-8).flatMap((c) => (c.blocks || []).flatMap((b) => b.tpls || [])));
+  const ranked = events
     .filter((e) => !e.raid) // výprava má vlastní článek
     .map((e, i) => ({ ...e, i, p: (PRIORITY[e.type] ?? 0) + (state.soldiers.find((s) => s.handle === e.handle)?.claimed ? 0.5 : 0) + rngFor(e.handle, day)() * 0.4 }))
-    .sort((a, b) => b.p - a.p || a.i - b.i)
-    .filter((e) => {
+    .sort((a, b) => b.p - a.p || a.i - b.i);
+  const top = [];
+  const seen = new Set();
+  const take = (fresh) => {
+    for (const e of ranked) {
+      if (top.length >= MAX_HIGHLIGHTS) return;
+      if (top.includes(e)) continue;
+      if (fresh && e.tpl && recentTpl.has(e.tpl)) continue;
       // každý hráč i každá šablona nejvýš jednou (ať se v jednom dni neopakuje stejná historka)
-      if (seen.has(e.handle) || (e.other && seen.has(e.other)) || (e.tpl && seen.has(e.tpl))) return false;
+      if (seen.has(e.handle) || (e.other && seen.has(e.other)) || (e.tpl && seen.has(e.tpl))) continue;
       seen.add(e.handle);
       if (e.tpl) seen.add(e.tpl);
       if (e.other) seen.add(e.other);
-      return true;
-    })
-    .slice(0, MAX_HIGHLIGHTS);
+      top.push(e);
+    }
+  };
+  take(true); take(false);
+  top.sort((a, b) => b.p - a.p || a.i - b.i);
   if (top.length) {
     blocks.push({
       h: 'From the service records',
       items: top.map((e) => `${e.text} (@${e.handle}${e.other ? `, @${e.other}` : ''})`),
+      tpls: top.map((e) => e.tpl).filter(Boolean),
     });
   }
 
