@@ -641,7 +641,7 @@ export function dailyTick(state, theme, story, ctx = {}) {
 // Žebříčky pro web (top N): nejdéle na frontě (živí), nejstarší rody, nejvíc vyznamenaní, přeživší (jizvy), medici (ošetření)
 export function leaderboards(state, theme, n = 20) {
   const live = state.soldiers.filter((s) => s.status !== 'fallen');
-  const row = (s, value) => ({ handle: s.handle, name: s.name, faction: s.faction, gen: s.generation || 1, value });
+  const row = (s, value) => ({ handle: s.handle, name: s.name, faction: s.faction, gen: s.generation || 1, role: s.archetype, value });
   // remíza: kdo narukoval dřív (pořadí narukování), ne abeceda; top n pro KAŽDOU stranu (web filtruje podle strany)
   const rank = (a, b) => (a.order ?? Infinity) - (b.order ?? Infinity) || a.handle.localeCompare(b.handle);
   const top = (list, fn) => {
@@ -660,6 +660,15 @@ export function leaderboards(state, theme, n = 20) {
     medics: top(live, (s) => s.treated || 0), // celoživotní počet ošetřených: drží se i po převelení na jinou roli (stejně jako zásahy a XP)
     marksmen: top(live, (s) => s.hits || 0), // zásahy nepřítele palbou (docs/COMBAT_ROLES.md)
     experienced: top(live, (s) => Math.round(s.xp || 0)),
+    // 29. 11. (uživatel: žebříček zabití a smrtí): zabití = nepřátelé zastřelení v tomto životě (od 29. 11. se zapisují i padlým do rodu),
+    // ztráty rodu = kolikrát padl voják rodu (nejvíc obětí); souhrny stran pro hlavičku žebříčku
+    kills: top(live, (s) => s.kills || 0),
+    houseKills: top(state.soldiers, (s) => (s.fallen || []).reduce((a, p) => a + (p.kills || 0), 0) + (s.kills || 0)),
+    deaths: top(state.soldiers, (s) => (s.fallen || []).length + (s.status === 'fallen' ? 1 : 0)),
+    totals: {
+      kills: (theme?.factions || [0, 1]).map((_, f) => state.soldiers.filter((s) => s.faction === f).reduce((a, s) => a + (s.kills || 0) + (s.fallen || []).reduce((b, p) => b + (p.kills || 0), 0), 0)),
+      deaths: (theme?.factions || [0, 1]).map((_, f) => state.soldiers.filter((s) => s.faction === f).reduce((a, s) => a + (s.fallen || []).length + (s.status === 'fallen' ? 1 : 0), 0)),
+    },
   };
 }
 

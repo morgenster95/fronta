@@ -268,35 +268,50 @@ export function initHouse({ theme, roster, soldiers, show, loadRecord, loadOlder
   }
 
   // ---------- žebříčky ----------
+  // 29. 11. (uživatel: lepší UX žebříčků, zabití a smrti): skupiny záložek, souhrn stran nahoře, sprite role a proužek hodnoty u každého řádku
   const BOARDS = [
-    ['longest', 'LONGEST ALIVE', 'Days at the front without dying. When a soldier falls, his heir starts again from Day 1.', (v) => (v === 1 ? 'Day 1' : `${v} days`)],
-    ['houses', 'OLDEST HOUSES', 'Days the whole house has spent at the front, every generation together.', (v) => `${v} days`],
-    ['decorated', 'MOST DECORATED', 'Medals and titles of the living.', (v) => `${v} honours`],
-    ['houseHonours', 'HOUSE HONOURS', 'Every medal and title the house has ever won.', (v) => `${v} honours`],
-    ['survivors', 'SURVIVORS', 'Came back from the most bad wounds.', (v) => `${v} scars`],
-    ['medics', 'MEDICS', 'Wounded men treated in the field.', (v) => `${v} patients`],
-    ['marksmen', 'MARKSMEN', 'Enemy soldiers hit across the wire.', (v) => `${v} hits`],
-    ['experienced', 'EXPERIENCE', 'Experience earned at the front: days survived, hits, wounded treated, wire repaired.', (v) => `${v} XP`],
+    ['kills', 'KILLS', 'combat', 'Enemy soldiers shot in this life. The deadliest rifles at the front right now.', (v) => `${v} kills`, 'kills'],
+    ['houseKills', 'HOUSE KILLS', 'combat', 'Enemy soldiers shot by the whole house, every generation together (counted from Day 21 for the fallen).', (v) => `${v} kills`, 'kills'],
+    ['marksmen', 'MARKSMEN', 'combat', 'Enemy soldiers hit across the wire.', (v) => `${v} hits`, null],
+    ['deaths', 'DEATHS', 'survival', 'Houses that have buried the most soldiers. Each fall counts once.', (v) => `${v} fallen`, 'deaths'],
+    ['longest', 'LONGEST ALIVE', 'survival', 'Days at the front without dying. When a soldier falls, his heir starts again from Day 1.', (v) => (v === 1 ? 'Day 1' : `${v} days`), null],
+    ['survivors', 'SURVIVORS', 'survival', 'Came back from the most bad wounds.', (v) => `${v} scars`, null],
+    ['houses', 'OLDEST HOUSES', 'houses', 'Days the whole house has spent at the front, every generation together.', (v) => `${v} days`, null],
+    ['houseHonours', 'HOUSE HONOURS', 'houses', 'Every medal and title the house has ever won.', (v) => `${v} honours`, null],
+    ['decorated', 'DECORATED', 'service', 'Medals and titles of the living.', (v) => `${v} honours`, null],
+    ['medics', 'MEDICS', 'service', 'Wounded men treated in the field.', (v) => `${v} patients`, null],
+    ['experienced', 'EXPERIENCE', 'service', 'Experience earned at the front: days survived, hits, wounded treated, wire repaired.', (v) => `${v} XP`, null],
   ];
+  const GROUPS = [['combat', 'COMBAT'], ['survival', 'SURVIVAL'], ['houses', 'HOUSES'], ['service', 'SERVICE']];
   let boardsData = null;
-  async function openBoards(tab = 'longest', side = 'all') {
+  async function openBoards(tab = 'kills', side = 'all') {
     show('boards');
     boardsData ??= await fetch('/data/boards.json', { cache: 'no-cache' }).then((r) => r.json()).catch(() => ({}));
-    const [, , desc, fmt] = BOARDS.find((b) => b[0] === tab);
+    if (!BOARDS.some((b) => b[0] === tab)) tab = 'kills';
+    const [, , group, desc, fmt, totalKey] = BOARDS.find((b) => b[0] === tab);
     const rows = (boardsData[tab] || []).filter((r) => side === 'all' || r.faction === Number(side)).slice(0, 20);
+    const max = Math.max(1, ...rows.map((r) => r.value));
     const me = store.get(ME);
     const meAt = rows.findIndex((r) => r.handle === me);
-    const pod = (r, cls, pl) => (r ? `<button type="button" class="pod ${cls}" data-h="${esc(r.handle)}"><img class="spr" src="${sprite(r.faction, soldiers.find((x) => x.handle === r.handle)?.archetype?.id)}" alt="">
+    const spr = (r) => sprite(r.faction, r.role || soldiers.find((x) => x.handle === r.handle)?.archetype?.id);
+    const tot = totalKey && boardsData.totals?.[totalKey];
+    const sum = tot ? tot[0] + tot[1] : 0;
+    const versus = tot ? `<div class="vs">${[0, 1].map((f) => `<div class="vs-side" style="--c:${fac(f).color}"><b>${tot[f]}</b><span>${esc(fac(f).name.replace('The ', '').toUpperCase())}</span></div>`).join('')}
+      <div class="vs-bar"><i style="width:${sum ? Math.round((tot[0] / sum) * 100) : 50}%;background:${fac(0).color}"></i><i style="width:${sum ? 100 - Math.round((tot[0] / sum) * 100) : 50}%;background:${fac(1).color}"></i></div></div>` : '';
+    const pod = (r, cls, pl) => (r ? `<button type="button" class="pod ${cls}" data-h="${esc(r.handle)}"><img class="spr" src="${spr(r)}" alt="">
       <span class="blk"><span class="pl">${pl}</span><span class="nm">${esc(r.name)}</span><span class="muted h">@${esc(r.handle)}</span><span class="val" style="color:${fac(r.faction).color}">${esc(fmt(r.value))}</span></span></button>` : '<div></div>');
     $('boards-body').innerHTML = `
-      <div class="tabs">${BOARDS.map(([k, l]) => `<button type="button" class="tab ${k === tab ? 'on' : ''}" data-t="${k}">${l}</button>`).join('')}</div>
+      <div class="groups">${GROUPS.map(([k, l]) => `<button type="button" class="grp ${k === group ? 'on' : ''}" data-g="${k}">${l}</button>`).join('')}</div>
+      <div class="tabs">${BOARDS.filter((b) => b[2] === group).map(([k, l]) => `<button type="button" class="tab ${k === tab ? 'on' : ''}" data-t="${k}">${l}</button>`).join('')}</div>
       <p class="board-desc">${esc(desc)}</p>
+      ${versus}
       <div class="chips">${[['all', 'ALL'], ['0', fac(0).name.replace('The ', '').toUpperCase()], ['1', fac(1).name.replace('The ', '').toUpperCase()]]
         .map(([k, l]) => `<button type="button" class="chip ${k === side ? 'on' : ''}" data-s="${k}">${esc(l)}</button>`).join('')}</div>
       ${rows.length ? `<div class="podium">${pod(rows[1], 'p2', '2')}${pod(rows[0], 'p1', '1')}${pod(rows[2], 'p3', '3')}</div>
-      <ol class="rows">${rows.slice(3).map((r, i) => `<li class="${r.handle === me ? 'me' : ''}" data-h="${esc(r.handle)}"><span class="n">${i + 4}</span><span><span class="dot" style="background:${fac(r.faction).color}"></span>${esc(r.name)} <span class="muted h">@${esc(r.handle)}</span></span><span class="v">${esc(fmt(r.value))}</span></li>`).join('')}</ol>` : '<p class="muted">Nobody here yet.</p>'}
+      <ol class="rows">${rows.slice(3).map((r, i) => `<li class="${r.handle === me ? 'me' : ''}" data-h="${esc(r.handle)}"><span class="n">${i + 4}</span><img class="rspr" src="${spr(r)}" alt=""><span class="who"><span class="nmx">${esc(r.name)} <span class="muted h">@${esc(r.handle)}</span></span><span class="bar"><i style="width:${Math.max(4, Math.round((r.value / max) * 100))}%;background:${fac(r.faction).color}"></i></span></span><span class="v">${esc(fmt(r.value))}</span></li>`).join('')}</ol>` : '<p class="muted">Nobody here yet. The first names will appear after the next edition.</p>'}
       ${me ? `<div class="you"><span><span class="sil">YOU${meAt >= 0 ? ` · #${meAt + 1}` : ''}</span> @${esc(me)}</span><span class="sil">${meAt >= 0 ? esc(fmt(rows[meAt].value)) : 'not in the top 20 yet'}</span></div>` : ''}
       <div class="actions"><button type="button" id="bd-honour">Roll of Honour</button></div>`;
+    for (const b of document.querySelectorAll('#boards-body .grp')) b.onclick = () => openBoards(BOARDS.find((x) => x[2] === b.dataset.g)[0], side);
     for (const b of document.querySelectorAll('#boards-body .tab')) b.onclick = () => openBoards(b.dataset.t, side);
     for (const b of document.querySelectorAll('#boards-body .chip')) b.onclick = () => openBoards(tab, b.dataset.s);
     for (const b of document.querySelectorAll('#boards-body [data-h]')) b.onclick = () => { const s = soldiers.find((x) => x.handle === b.dataset.h); if (s) openSoldier(s); };

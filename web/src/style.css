@@ -475,3 +475,19 @@ body.reel:not(.show-nav) .hosp-ptr { display: none; }
 #diary-list .paper .world p:first-child::first-letter { all: unset; }
 #diary-list .paper .wby { display: block; font-size: 12px; color: var(--ink-soft); }
 .camp-quote { display: block; font-style: italic; margin-top: 3px; color: #e3d9c3; quotes: '\201C' '\201D'; }
+/* žebříčky 29. 11.: skupiny, souhrn stran, proužky hodnot */
+#boards .groups { display: flex; gap: 6px; margin: 12px 0 0; flex-wrap: wrap; }
+#boards .grp { font-family: 'Silkscreen', monospace; font-size: 11px; padding: 7px 12px; background: #211f1b; color: var(--muted); border: 2px solid var(--line); }
+#boards .grp.on { background: var(--accent); color: #1c1a17; border-color: var(--accent); }
+#boards .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; margin: 10px 0 2px; }
+#boards .vs-side { display: flex; align-items: baseline; gap: 8px; border-left: 4px solid var(--c); padding-left: 8px; }
+#boards .vs-side b { font-family: 'Silkscreen', monospace; font-size: 22px; color: var(--c); font-weight: 400; }
+#boards .vs-side span { font-family: 'Silkscreen', monospace; font-size: 10px; color: var(--muted); }
+#boards .vs-bar { grid-column: 1 / -1; display: flex; height: 8px; border: 2px solid var(--line); }
+#boards .vs-bar i { display: block; height: 100%; }
+#boards .rows li { grid-template-columns: 26px 36px 1fr auto; }
+#boards .rows .rspr { width: 36px; height: 36px; image-rendering: pixelated; object-fit: contain; }
+#boards .rows .who { min-width: 0; display: grid; gap: 4px; }
+#boards .rows .nmx { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#boards .rows .bar { display: block; height: 6px; background: #2b2722; }
+#boards .rows .bar i { display: block; height: 100%; }
