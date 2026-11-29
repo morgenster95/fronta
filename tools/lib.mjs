@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { generateFront } from '../engine/mapgen.js';
 import { emptyState, buildPublic } from '../engine/roster.js';
+import { backfillQuotes } from '../engine/world.js';
 import { hashString } from '../engine/rng.js';
 import { execFileSync } from 'node:child_process';
 
@@ -101,6 +102,7 @@ export function buildDiary(state) {
 }
 
 export function writePublic(state, theme, outDir = path.join(ROOT, 'web', 'public', 'data')) {
+  backfillQuotes(state, theme, loadTheme().story); // citáty vůdců u dříve dobytých kót hned na mapě (29. 11.), ne až po dalším tahu
   const { roster, shards, older, valley, boards, honour } = buildPublic(state, theme);
   const diary = buildDiary(state);
   const latest = diary[0];
