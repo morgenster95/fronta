@@ -40,6 +40,10 @@ export function worldNews(state, theme, story, day, { weather, events = [], news
     topic = 'raid'; who = pick(rand, ['vane', 'hale', 'wray']);
   } else if (news.some((n) => n.kind === 'pilot' || n.kind === 'pilotDown')) {
     topic = 'pilot'; who = pick(rand, ['vane', 'hale', 'wray']);
+  } else if (news.some((n) => ['mine', 'gun', 'shells', 'observation'].includes(n.kind)) && rand() < 0.7) {
+    topic = 'guns'; who = pick(rand, ['vane', 'hale', 'wray']);
+  } else if (news.some((n) => n.kind === 'thanks') && rand() < 0.6) {
+    topic = 'thanks'; who = pick(rand, ['vane', 'hale', 'wray']);
   } else if (decided && /HOSPITAL|DUGOUT|DOCTOR|AMMO|PILLBOX/i.test(JSON.stringify([decided.winner, decided.winners]))) {
     topic = 'hospital'; who = pick(rand, ['vane', 'hale', 'wray']);
   } else if (weather && ['rain', 'fog', 'frost', 'storm', 'wind'].includes(weather.id) && rand() < 0.45) {
