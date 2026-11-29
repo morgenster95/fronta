@@ -170,12 +170,6 @@ export function applyComment(state, comment, theme, story, map) {
   // 17. 11. (uživatel): roli si hráč volí JEN při náboru (heslo strany + role v jednom komentáři, „CONCORD medic“).
   // Kdo už vojáka má, tomu komentář roli nemění a bot mlčí (otázka „what does a lieutenant do“ ani zmínka „the medic…“ nic nedělá);
   // změna role jen převelením z karty vojáka na webu.
-  // 29. 11. (uživatel: HEGEMONY/CONCORD bez odpovědi): kdo už vojáka má a napíše heslo strany znovu (např. pod nový reel),
-  // dostane jednu krátkou odpověď denně, kde jeho voják je (frakce se komentářem nemění).
-  if (parsed?.type === 'enlist' && existing && !raid && existing.alreadyDay !== state.day) {
-    existing.alreadyDay = state.day;
-    return { type: 'already', handle, soldier: existing, otherSide: parsed.faction !== existing.faction };
-  }
   if (!parsed || existing) {
     const role = null;
     if (raid && existing) return { type: 'volunteer', handle, soldier: existing, ...volunteer(state, theme, existing, 'comment'), roleWish: role };
