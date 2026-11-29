@@ -1,14 +1,47 @@
 {
  "_": "Day reel Day 20 – noviny 29. 11. 13:00 UTC (state.day 21); hrdina = Nils Antonioo (antonioo_sg, Concord, pilot, First Thousand č. 527), dnes sestřelen; nástupce bratr Tobias. Patroni z novin: iron__from__ice_, daytripper__47, a_k_biwott",
  "label": 20,
- "fell": [60, 74],
- "hit": [227, 240],
- "stretchers": [5, 10],
+ "fell": [
+  60,
+  74
+ ],
+ "hit": [
+  227,
+  240
+ ],
+ "stretchers": [
+  5,
+  10
+ ],
  "beds": 38,
- "joined": [7, 10],
- "army": [1155, 1287],
- "race": [248, 217],
- "hero": { "handle": "antonioo_sg", "name": "Nils Antonioo", "heir": "Tobias Antonioo", "sector": "R-S4", "note": "Concord pilot · First Thousand 527" },
- "leader": { "who": "hale", "title": "Wings need a field", "text": "President Hale has asked the generals to stop sending single planes over heavy machine-gun lines. The generals will answer in writing." },
- "patrons": ["Walter Ice", "Casimir Daytripper", "Edmund Biwott"]
+ "joined": [
+  7,
+  10
+ ],
+ "army": [
+  1155,
+  1287
+ ],
+ "race": [
+  248,
+  217
+ ],
+ "hero": {
+  "handle": "antonioo_sg",
+  "name": "Nils Antonioo",
+  "heir": "Tobias Antonioo",
+  "sector": "R-S4",
+  "note": "Concord pilot (drawn Day 9) · First Thousand 527",
+  "scout": "Pilot bonus: riflemen +12 % fire"
+ },
+ "leader": {
+  "who": "hale",
+  "title": "Wings need a field",
+  "text": "President Hale has asked the generals to stop sending single planes over heavy machine-gun lines. The generals will answer in writing."
+ },
+ "patrons": [
+  "Walter Ice",
+  "Casimir Daytripper",
+  "Edmund Biwott"
+ ]
 }
