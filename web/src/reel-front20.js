@@ -93,8 +93,8 @@ export async function startDay20Reel({ cam, map, soldiers, tex, anims }) {
     ${card('harm', 'DAY 15 · NO MAN\'S LAND', 'An enemy harmonica.<br>He learned their songs.', '')}
     ${card('sweet', 'A SWEETHEART CARD', 'Behind the compass.<br>“Seaside.”', 'THE MECHANIC SWORE HE NEVER SAW IT')}
     ${card('fall', 'DAY 20 · PLANE DOWN', 'Hit from the ground.<br>Gone behind the lines.', 'NILS DID NOT GET OUT', '10%')}
-    ${card('leader', 'PRESIDENT ELIAS HALE · CONCORD', D.leader.title.toUpperCase(), '', '60%')}
-    ${card('marshal', 'MARSHAL LUDWIG VON BRANDT · HEGEMONY', 'Said nothing.', '', '60%')}
+    ${card('leader', 'PRESIDENT ELIAS HALE · CONCORD', D.leader.title.toUpperCase(), '', '34%')}
+    ${card('marshal', 'MARSHAL LUDWIG VON BRANDT · HEGEMONY', 'Said nothing.', '', '34%')}
     ${card('brother', 'AT ' + D.hero.sector, 'Tobias put the pocket watch<br>beside the bunk.', 'TOBIAS TAKES THE POST')}
     <div id="f20-thanks" class="f20-card" style="top:8%"><div class="k">THE FRONT THANKS</div><div class="b">${D.patrons.join(' · ')}</div><div class="n">★ WAR BONDS · THE FRONT REMEMBERS WHO KEPT IT FED</div></div>
     <div id="f20-big"><div class="k">ON THE FRONT NOW</div><b>0</b><div class="p">+${D.joined[0] + D.joined[1]} yesterday</div></div>
@@ -110,6 +110,14 @@ export async function startDay20Reel({ cam, map, soldiers, tex, anims }) {
   const show = (sel, o) => { const el = $(sel); if (el) el.style.opacity = o; };
   const fight = await makeFight({ anims, soldiers, tex });
   const sc = await makeLeaderScenes(tex, anims);
+  const img = await new Promise((res) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = '/assets/props/plane_con_0_pilot.png'; });
+  const mk = (w, h, fn) => { const c = document.createElement('canvas'); c.width = w; c.height = h; fn(c.getContext('2d')); return c; };
+  const planeC = mk(96, 96, (g) => { if (img) g.drawImage(img, 0, 0); });
+  const puff = (r, col) => mk(r * 2, r * 2, (g) => { g.fillStyle = col; g.fillRect(r / 2, 0, r, r * 2); g.fillRect(0, r / 2, r * 2, r); });
+  const cx = cRef.x, cy = cRef.y - 20, tF = tt.fall;
+  const dive = (t) => { const u = Math.min(1, Math.max(0, (t - tF - 0.6) / 4)); return [cx - 70 + 80 * u, cy - 100 + 98 * u * u]; };
+  fight.prop({ canvas: planeC, from: tF, to: tt.leader, pos: (t) => dive(t) });
+  for (let i = 0; i < 4; i++) fight.prop({ canvas: puff(5 + i, i % 2 ? '#524a3f' : '#2b2824'), from: tF + 2.2, to: tt.leader, pos: (t) => { const [x, y] = dive(t); const k = (t - tF - 2.2 + i * 0.5) % 2.5; return [x + 8 + i * 3 + k * 2, y - 4 - k * 9]; } });
   sc.canvas.id = 'f20-art'; root.prepend(sc.canvas);
 
   // reflektor: Nils musí být celý vidět (jen scény na zemi)
@@ -139,6 +147,8 @@ export async function startDay20Reel({ cam, map, soldiers, tex, anims }) {
   function frame(t) {
     const f = fx(t);
     let [x, y, z] = camAt(t);
+    if (t >= tt.scout + 0.2 && t < tt.hand && planes?.poseOf) { const P = planes.poseOf(1, t * 1000); if (P) { x = P.x; y = P.y + 10; z = 2.4; } }
+    if (t >= tt.fall && t < tt.leader) { const [px, py] = dive(t); x = px + 10; y = py + 30; z = 2.2; }
     cam.set(x, y, z * (1 + 0.05 * f.punch));
     for (const q of soldiers) if (q.sprite && q.vacant && q.sprite.alpha < 1) q.sprite.alpha = 1; // žádní duchové
     fight.update(t);
@@ -148,7 +158,7 @@ export async function startDay20Reel({ cam, map, soldiers, tex, anims }) {
     const capEl = $('#f20-cap');
     capEl.style.top = '17%';
     if (cap) { if (capEl.dataset.text !== cap[2]) { capEl.dataset.text = cap[2]; capEl.innerHTML = `${cap[2]}<small>${cap[3]}</small>`; } capEl.style.opacity = win(t, cap[0] + 0.2, cap[1] - 0.2, 0.3); } else capEl.style.opacity = 0;
-    tagAt($('#f20-nils'), { x: hp.x, y: hp.y + 40 }, cam, (t >= tt.arrive + 0.3 && t < tt.scout) || (t >= tt.brother && t < tt.thanks - 0.2) ? 0.95 : 0, 0);
+    tagAt($('#f20-nils'), { x: hp.x, y: hp.y + 40 }, cam, hero && ((t >= tt.arrive + 0.3 && t < tt.scout) || (t >= tt.brother && t < tt.thanks - 0.2)) ? 0.95 : 0, 0);
     const T = (id, a, b) => slam($('#f20-' + id), t, a + 0.3, b - 0.3, 1.25, -2);
     T('arrive', tt.arrive, tt.lot); T('lot', tt.lot, tt.scout); T('scout', tt.scout, tt.hand); T('hand', tt.hand, tt.harmonica);
     T('harm', tt.harmonica, tt.card); T('sweet', tt.card, tt.fall); T('fall', tt.fall, tt.leader); T('leader', tt.leader, tt.marshal); T('marshal', tt.marshal, tt.brother); T('brother', tt.brother, tt.thanks);
