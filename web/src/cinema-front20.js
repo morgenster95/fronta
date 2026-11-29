@@ -8,7 +8,7 @@
 import { off } from './cinema.js';
 import { P, hash, by, clamp, sprite, loadAny } from './cinema-leaders.js';
 import bunkSrc from '../../art/cine/prop_bunk.png';
-import crateSrc from '../../art/cine/prop_crates.png';
+import crateSrc from '../../art/cine/prop_ammo_crates.png';   // hromada beden 1,3 m = 22×18 px (tools/fit-props.py)
 import barrelSrc from '../../art/cine/prop_barrels.png';
 import lampSrc from '../../art/cine/prop_oillamp.png';
 
@@ -181,14 +181,12 @@ export async function makeFront20Scenes(tex = {}, anims = {}) {
       px(P.ink, 63, 66, 20, 17); px(P.mud3, 63, 66, 20, 2); px(P.ink, 70, 56, 1, 11);     // okraj sněhu a dřevěný sloupek zákopu
       floorPlanks(110, P.mud1, P.mud0, P.mud2, 91);
       if (R.bunk) { g.drawImage(R.bunk, 4, 82); }
-      // bedna 0,7×0,5 m = 12×9 px, na ní svíčka a hodinky; vedle menší (nakreslené v kódu, ne z velkého propu)
-      px(P.ink, 44, 100, 14, 11); px(P.mud3, 45, 101, 12, 9); px(P.mud2, 45, 105, 12, 1); px(P.ink, 50, 101, 1, 9); px(P.sand, 45, 101, 12, 1);
-      px(P.ink, 59, 105, 10, 6); px(P.mud2, 60, 106, 8, 4); px(P.mud3, 60, 106, 8, 1);
+      if (R.crate) g.drawImage(R.crate, 44, 93);   // zmenšená rekvizita ze hry, skutečná velikost
       // svíčka a hodinky na bedně
       const fl = 1 + Math.sin(t * 13) * 0.5;
-      px(P.pale, 52, 95, 2, 5); px(P.gold, 52, 93, 1, 2); glow(52, 94, 34, 0.34 + 0.05 * fl, '250,200,110');
+      px(P.pale, 53, 88, 2, 5); px(P.gold, 53, 86, 1, 2); glow(53, 88, 34, 0.34 + 0.05 * fl, '250,200,110');
       const wt = clamp((t - 2.6) / 0.6);
-      if (wt > 0) { px(P.gold, 46 - Math.round((1 - wt) * 6), 98 - Math.round((1 - wt) * 14), 3, 3); px(P.white, 47 - Math.round((1 - wt) * 6), 99 - Math.round((1 - wt) * 14), 1, 1); }
+      if (wt > 0) { px(P.gold, 47 - Math.round((1 - wt) * 6), 91 - Math.round((1 - wt) * 14), 3, 3); px(P.white, 48 - Math.round((1 - wt) * 6), 92 - Math.round((1 - wt) * 14), 1, 1); }
       px(P.olive, 8, 76, 10, 5); px(P.ink, 8, 76, 10, 1); px(P.olive2, 9, 78, 8, 2);   // Nilsova přilba na pryčně
       put(at(N.kneel, t * 0.6 > 1 ? 0 : t, 5) || stand('concord', 'east'), 26, 132);
       // pokles postavy: Tobias klečí u bedny
