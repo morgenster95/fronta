@@ -46,8 +46,6 @@ TARGET = {
     "bowl": ("w", 6),             # miska
     "stool": ("h", 8),            # stolička 45 cm
     "cart": ("w", 22),
-    "desk_heg": ("w", 31), "wallmap": ("w", 22), "stove": ("h", 28), "flag_heg": ("h", 44), "shelf_heg": ("h", 33), "oillamp": ("h", 8), "portrait_gen": ("h", 13), "armchair_heg": ("w", 16),
-    "desk_con": ("w", 31), "flag_con": ("h", 44), "shelf_con": ("h", 33), "globe": ("h", 17), "ballotbox": ("w", 9), "fern": ("h", 17), "desklamp": ("h", 8), "armchair_con": ("w", 16),            # ruční vozík 1,3 m           # pastýřská hůl 1,6 m      # stojan na pušky 1,7 m (puška 1,2 m = 21 px)
 }
 def nearest(c):
     return min(rgb, key=lambda p: (p[0] - c[0]) ** 2 + (p[1] - c[1]) ** 2 + (p[2] - c[2]) ** 2)
