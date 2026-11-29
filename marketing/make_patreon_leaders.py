@@ -15,11 +15,11 @@ for i, fn in enumerate(["vane.png", "kerth_hale.png"]):
     x = 8 + i * 52
     d.rectangle([x - 2, 40, x + 44 + 1, 40 + 62 + 1], fill=P["ink"], outline=P["mud"] if "mud" in P else P["pale"])
     im.paste(p, (x, 41), p)
-text(8, 107, "MARSHAL", font(8, True), P["pale"]); text(8, 116, "VANE", font(8, True), P["white"]); text(8, 126, "HEGEMONY", font(8), P["pale"])
-text(60, 107, "CHAIRMAN", font(8, True), P["pale"]); text(60, 116, "HALE", font(8, True), P["white"]); text(60, 126, "CONCORD", font(8), P["gold"])
+text(8, 106, "MARSHAL", font(8, True), P["pale"]); text(8, 115, "VON", font(8, True), P["white"]); text(8, 124, "BRANDT", font(8, True), P["white"]); text(8, 134, "HEGEMONY", font(8), P["pale"])
+text(60, 106, "CHAIRMAN", font(8, True), P["pale"]); text(60, 115, "HALE", font(8, True), P["white"]); text(60, 134, "CONCORD", font(8), P["gold"])
 for i, s in enumerate(["The men who", "sign the orders", "", "News from the world", "in the Gazette", "", "Soon"]):
     text(120, 44 + i * 10, s, font(8), P["white"] if i in (0, 1, 3, 4) else P["gold"])
-text(8, 140, "MUD AND IRON", font(8, True), P["gold"])
+text(124, 140, "MUD AND IRON", font(8, True), P["gold"])
 big = up(im, 7)
 canvas = Image.new("RGB", (1920, 1080), P["dark"])
 canvas.paste(big, ((1920 - big.width) // 2, (1080 - big.height) // 2))

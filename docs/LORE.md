@@ -47,7 +47,7 @@ Nová občasná rubrika (návrh: 1× týdně nebo při velkých událostech, 2�
 10. „A neutral country offered to host peace talks. Both sides said they would think about it. Both sides are still thinking.“
 
 ## 5. Postavy (málo, ať nepřebijí hráče)
-- **Maršál Orsolt Vane** (Hegemonie): starý, přísný, věří mapám víc než lidem.
+- **Maršál Ludwig von Brandt** (Hegemonie): starý, přísný, věří mapám víc než lidem.
 - **Starosta-generál Ilsa Kereth** (Concord): bývalá učitelka, zvolená „velitelkou svazu“; bojuje s omezenými zdroji.
 - **Korespondent Tomas Wray** (neutrál): píše „Dispatch from abroad“. Jeden stálý hlas, který čtenáře provádí světem.
 - **Hrdinové z hráčů:** nejlepší střelec, medik, patroni a jejich rod; deník fronty zůstává o skutečných hráčích.
@@ -66,7 +66,7 @@ Lore by tak nebylo jen dekorace, ale spouštěč událostí (viz seznam událost
 
 ## 7. Co chci od uživatele odsouhlasit
 1. Souhlasí **Blackwater Basin**, **Hegemonie (průmysl, jih)** a **Concord (svaz měst, sever)** jako jádro?
-2. Názvy: Port Ember, Nordhaven Sound, Orsolt Vane, Ilsa Kereth, Tomas Wray ponechat, nebo změnit?
+2. Názvy: Port Ember, Nordhaven Sound, Ludwig von Brandt, Ilsa Kereth, Tomas Wray ponechat, nebo změnit?
 3. Rubrika „Dispatch from abroad“: jak často (1× týdně / při událostech)?
 4. Smí ze zpráv plynout herní účinky (tabulka v bodě 6), nebo jen příběh?
 5. Má se lore objevit i ve videích (např. 5 s úvod „Day N“ s větou ze světa) a na Patreonu (úroveň Field Post: „Z deníku korespondenta“)?
