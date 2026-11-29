@@ -1,0 +1,36 @@
+{
+  "group_id": "b2b9dede-11bf-4d2b-b020-03a176b5bccf",
+  "states": [
+    {
+      "character": {
+        "id": "51653ac8-3b1b-432a-9c78-a650cc98eba8",
+        "name": "Idle",
+        "prompt": "WW1 politician president, dark suit, olive and yellow sash, round glasses, short brown beard, no hat",
+        "size": {
+          "width": 32,
+          "height": 32
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-11-29T12:12:07.241975+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-11-29T12:13:41.348337"
+}

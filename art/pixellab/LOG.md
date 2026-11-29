@@ -145,3 +145,10 @@ Příkaz: `python tools/pixellab.py pm <postava> <název> <směr> <snímek> "<po
 | art/cine/cine_tea.png 180×256 (obsah 148×256): úsvit, plecháček čaje, křížek, knížka na pytlích | create_image_pro_flash, paleta Trench-24 (`tools/pixellab.py img`) | be795ef5… | 9 |
 | art/cine/cine_rifle.png 180×256: zákop za svítání, puška a brašna s křížem na valu, vlevo volné místo pro sprite | create_image_pro_flash, paleta Trench-24 | 362f4f5d… | 9 |
 Použití: `web/src/cinema-day8.js` (pára, mlha, výstřel a herní sprite vojáka v kódu). Obrázky leží mimo web/public, do videa se načtou jen při natáčení.
+
+## Sprity vůdců (29. 11. 2026, cloud)
+| Co | Nástroj | ID | Cena |
+|---|---|---|---|
+| leader_vane_32, leader_hale_32 (`art/cine/`, 32×32, styl jihu vojáka strany) | create_image_pro_flash (`tools/pixellab.py img`) | viz ledger | 2×5 |
+| postavy Leader vane / hale, 8 směrů (v3 + reference) | create_character | f60d04e3-2c6c-4f90-bc21-130e54fd8bf1 (maršál), 51653ac8-3b1b-432a-9c78-a650cc98eba8 (president) | 2×1 |
+Stažení: `https://api.pixellab.ai/mcp/characters/<id>/download` (ZIP, host backblaze je v cloudu zablokovaný). Barvy opraveny kódem (fialová → ocelová, oranžová šerpa → olivová/žlutá), uloženo jako `web/public/assets/soldiers/leader_vane_*.png`, `leader_hale_*.png`, klíče `leader_vane`, `leader_hale` v manifestu. Zatím se ve hře nepoužívají (animace chůze zatím nejsou).
