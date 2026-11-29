@@ -76,6 +76,14 @@ export function pilotFire(state, theme, faction, weatherId) {
   return alive(s) && s.archetype === 'pilot' && s.status !== 'wounded' ? 1 + (theme.pilot?.rifleman ?? 0.12) : 1;
 }
 
+// letadlo střílí (29. 11.): jen v letový den a od druhého dne po losu (stejně jako riziko sestřelení); jinak je pilot jen pasažér
+export function pilotShoots(state, theme, s, weatherId) {
+  if (!flyable(theme, weatherId)) return 0;
+  const p = state.pilots?.[s.faction];
+  if (p && p.since != null && state.day <= p.since + 1) return 0;
+  return 1;
+}
+
 // denní vzlet: bouře a mlha pilota drží na zemi; jinak malá šance sestřelení, roste s počtem nepřátelských kulometčíků.
 // Smrt (50 %) = normální padlý; jinak těžce raněný (nemocnice). Role se uvolní, přihlášky se otevírají novým příspěvkem.
 export function pilotSortie(state, theme, day, weatherId, fall, wound) {

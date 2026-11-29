@@ -270,8 +270,8 @@ export function initHouse({ theme, roster, soldiers, show, loadRecord, loadOlder
   // ---------- žebříčky ----------
   // 29. 11. (uživatel: lepší UX žebříčků, zabití a smrti): skupiny záložek, souhrn stran nahoře, sprite role a proužek hodnoty u každého řádku
   const BOARDS = [
-    ['kills', 'KILLS', 'combat', 'Enemy soldiers shot in this life. The deadliest rifles at the front right now.', (v) => `${v} kills`, 'kills'],
-    ['houseKills', 'HOUSE KILLS', 'combat', 'Enemy soldiers shot by the whole house, every generation together (counted from Day 21 for the fallen).', (v) => `${v} kills`, 'kills'],
+    ['kills', 'KILLS', 'combat', 'Enemy soldiers shot in this life. The deadliest rifles at the front right now.', (v) => `${v} kills`, 'deaths'],
+    ['houseKills', 'HOUSE KILLS', 'combat', 'Enemy soldiers shot by the whole house, every generation together (counted from the start of the war).', (v) => `${v} kills`, 'deaths'],
     ['marksmen', 'MARKSMEN', 'combat', 'Enemy soldiers hit across the wire.', (v) => `${v} hits`, null],
     ['deaths', 'DEATHS', 'survival', 'Houses that have buried the most soldiers. Each fall counts once.', (v) => `${v} fallen`, 'deaths'],
     ['longest', 'LONGEST ALIVE', 'survival', 'Days at the front without dying. When a soldier falls, his heir starts again from Day 1.', (v) => (v === 1 ? 'Day 1' : `${v} days`), null],
@@ -296,7 +296,7 @@ export function initHouse({ theme, roster, soldiers, show, loadRecord, loadOlder
     const spr = (r) => sprite(r.faction, r.role || soldiers.find((x) => x.handle === r.handle)?.archetype?.id);
     const tot = totalKey && boardsData.totals?.[totalKey];
     const sum = tot ? tot[0] + tot[1] : 0;
-    const versus = tot ? `<div class="vs">${[0, 1].map((f) => `<div class="vs-side" style="--c:${fac(f).color}"><b>${tot[f]}</b><span>${esc(fac(f).name.replace('The ', '').toUpperCase())}</span></div>`).join('')}
+    const versus = tot ? `<div class="vs">${[0, 1].map((f) => `<div class="vs-side" style="--c:${fac(f).color}"><b>${tot[f]}</b><span>${esc(fac(f).name.replace('The ', '').toUpperCase())} FALLEN</span></div>`).join('')}
       <div class="vs-bar"><i style="width:${sum ? Math.round((tot[0] / sum) * 100) : 50}%;background:${fac(0).color}"></i><i style="width:${sum ? 100 - Math.round((tot[0] / sum) * 100) : 50}%;background:${fac(1).color}"></i></div></div>` : '';
     const pod = (r, cls, pl) => (r ? `<button type="button" class="pod ${cls}" data-h="${esc(r.handle)}"><img class="spr" src="${spr(r)}" alt="">
       <span class="blk"><span class="pl">${pl}</span><span class="nm">${esc(r.name)}</span><span class="muted h">@${esc(r.handle)}</span><span class="val" style="color:${fac(r.faction).color}">${esc(fmt(r.value))}</span></span></button>` : '<div></div>');

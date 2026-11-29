@@ -747,7 +747,10 @@
       "_saturation": "VYPNUTO 15. 11. (uživatel: víc střelců = větší palebná síla). Dřív: střelec trefoval méně, když bylo u něj víc vlastních střelců než nepřátel na dostřel.",
       "_kill": "kill: šance, že kritický zásah kulkou zabije na místě (roles.<role>.kill přebíjí). Ostatní smrti vznikají z nedostatku lůžek, nosítek a mediků.",
       "pilot": {
-        "fire": 0
+        "fire": 0.4,
+        "shots": 3,
+        "severity": { "light": 0.4, "heavy": 0.25 },
+        "_": "29. 11. (uživatel: letadlo musí taky střílet): pilot dosud nestřílel (fire 0). Teď 3 výstřely denně jako puškař, ale s přesností 0,4 a těžšími zásahy (40 % lehce / 25 % těžce / 35 % kriticky); střílí jen když je nebe letové (ne bouře a mlha) a od druhého dne po losu. Zabití se počítá jako u ostatních rolí."
       },
       "_killHeavy24": "24. 11. (návrh G3): těžký zásah zabije na místě 0,4 (dřív 0,7): víc raněných doleží na nosítka, rozhodují medici."
     },

@@ -5074,5 +5074,15 @@
         "At {hill} the people of Concord showed what a free country can do when it is asked."
       ]
     }
-  }
+  },
+  "shotHit_pilot": [
+    "A plane came in low over the enemy trench and {name} opened fire. {target} was {how}.",
+    "{name} swung the plane over the wire and fired a burst at the trench below. {target} was {how}.",
+    "Diving out of the sun, {name} strafed the enemy line. {target} was {how} before anyone could look up.",
+    "{name} flew along the enemy trench at a hundred feet and fired. {target} was {how}.",
+    "From the cockpit {name} saw a man looking up and fired. {target} was {how}.",
+    "{name} made one pass over the enemy line, fired and climbed away. {target} was {how}.",
+    "The plane's gun clattered for a few seconds over the enemy trench. {target} was {how}.",
+    "{name} came out of a cloud right above the enemy sandbags. {target} was {how}. The plane was already gone."
+  ]
 }

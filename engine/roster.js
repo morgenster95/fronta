@@ -12,7 +12,7 @@ import { openRange } from './mapgen.js';
 import { orderDanger, orderRecover, orderShell, orderFire, orderHeal, orderExposed, orderDie, issueOrders } from './orders.js';
 import { resolveShells } from './shells.js';
 import { findCard } from './cards.js';
-import { resolvePilotCall, pilotFire, pilotSortie, pilotsPublic } from './pilots.js';
+import { resolvePilotCall, pilotFire, pilotShoots, pilotSortie, pilotsPublic } from './pilots.js';
 import { wiringKeyword, joinWiring } from './wiring.js';
 import { raidCall, joinRaid } from './nightraid.js';
 import { battleTick, battlePublic, fillBeds, build as buildStructure, ensureBattle, levelOf, gunsSilent } from './battle.js';
@@ -566,7 +566,7 @@ export function dailyTick(state, theme, story, ctx = {}) {
   // pozorovatelna na kótě (theme.race.observation): odstřelovači a kulometčíci strany, která ji drží, střílí přesněji
   const obs = theme.race?.observation && activeObservation(state, day);
   const obsOf = (s) => (obs && s.faction === obs.by && (theme.race.observation.roles || []).includes(s.archetype) ? 1 + (theme.race.observation.fire || 0) : 1);
-  const fireOf = (s) => orderFire(state, s.faction, day, s.archetype) * obsOf(s) * (s.archetype === 'rifleman' ? pilotFire(state, theme, s.faction, weather?.id) : 1); // letecký průzkum zlepšuje puškaře
+  const fireOf = (s) => orderFire(state, s.faction, day, s.archetype) * obsOf(s) * (s.archetype === 'rifleman' ? pilotFire(state, theme, s.faction, weather?.id) : 1) * (s.archetype === 'pilot' ? pilotShoots(state, theme, s, weather?.id) : 1); // letecký průzkum zlepšuje puškaře
   // pozorovatel hlásí přesné místo: zásah střelce s pozorovatelnou častěji zabije na místě (×(1 + observation.kill))
   const killOf = (s) => (obsOf(s) > 1 ? 1 + (theme.race.observation.kill || 0) : 1);
   const unsuppressed = (s) => !!(obs && s.faction === obs.by);
@@ -650,6 +650,8 @@ export function leaderboards(state, theme, n = 20) {
       .sort((a, b) => b[1] - a[1] || rank(a[0], b[0])).map(([s, v]) => row(s, v));
   };
   const honours = (x) => (x.medals || []).length + (x.titles || []).length;
+  const killedBy = new Map();
+  for (const s of state.soldiers) for (const c of [...(s.fallen || []).map((p) => p.cause), s.status === 'fallen' ? s.cause : null]) if (c?.by && c.kind === 'shot') killedBy.set(c.by, (killedBy.get(c.by) || 0) + 1);
   const days = (s) => Math.max(0, state.day - s.enlisted) + 1; // dnešní den se počítá: kdo narukoval dnes, je na frontě 1. den
   return {
     longest: top(live, days), // dní na frontě bez přestávky (nástupce začíná od 1. dne)
@@ -660,13 +662,13 @@ export function leaderboards(state, theme, n = 20) {
     medics: top(live, (s) => s.treated || 0), // celoživotní počet ošetřených: drží se i po převelení na jinou roli (stejně jako zásahy a XP)
     marksmen: top(live, (s) => s.hits || 0), // zásahy nepřítele palbou (docs/COMBAT_ROLES.md)
     experienced: top(live, (s) => Math.round(s.xp || 0)),
-    // 29. 11. (uživatel: žebříček zabití a smrtí): zabití = nepřátelé zastřelení v tomto životě (od 29. 11. se zapisují i padlým do rodu),
-    // ztráty rodu = kolikrát padl voják rodu (nejvíc obětí); souhrny stran pro hlavičku žebříčku
+    // 29. 11. (uživatel: žebříček zabití a smrtí): zabití se čtou zpětně z příčin smrti (cause.by u všech padlých, i dřívějších generací),
+    // takže HOUSE KILLS platí od začátku války; „kills“ = zabití v tomto životě; ztráty rodu = kolikrát padl voják rodu
     kills: top(live, (s) => s.kills || 0),
-    houseKills: top(state.soldiers, (s) => (s.fallen || []).reduce((a, p) => a + (p.kills || 0), 0) + (s.kills || 0)),
+    houseKills: top(state.soldiers, (s) => killedBy.get(s.handle) || 0),
     deaths: top(state.soldiers, (s) => (s.fallen || []).length + (s.status === 'fallen' ? 1 : 0)),
     totals: {
-      kills: (theme?.factions || [0, 1]).map((_, f) => state.soldiers.filter((s) => s.faction === f).reduce((a, s) => a + (s.kills || 0) + (s.fallen || []).reduce((b, p) => b + (p.kills || 0), 0), 0)),
+      kills: (theme?.factions || [0, 1]).map((_, f) => state.soldiers.filter((s) => s.faction === f).reduce((a, s) => a + (killedBy.get(s.handle) || 0), 0)),
       deaths: (theme?.factions || [0, 1]).map((_, f) => state.soldiers.filter((s) => s.faction === f).reduce((a, s) => a + (s.fallen || []).length + (s.status === 'fallen' ? 1 : 0), 0)),
     },
   };

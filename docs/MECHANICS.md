@@ -675,3 +675,7 @@ Uživatel: „hodně raněných, dává smysl hlasování, které přidá nemocn
 
 ### 2026-11-29: Storm Platoon, nášivky vybrány (NÁVRH, v kódu nic)
 Uživatel vybral motivy **Hegemonie C** (blesk) a **Concord D** (hvězda), oba v tvaru natočeného čtverce (diamant). Hotové: `docs/mockups/storm/hegemony_e.png`, `concord_e.png`, náhled `docs/mockups/storm_patches_final.png` (`tools/make-storm-patches.py`).
+
+### 2026-11-29: Letadlo střílí (NASAZENO), žebříčky zabití a smrtí (NASAZENO)
+- **Pilot střílí** (`theme.battle.roles.pilot`: fire 0,4, 3 výstřely denně, zásahy 40 % lehce / 25 % těžce / 35 % kriticky). Jen v letové dny (ne bouře a mlha) a od druhého dne po losu; dosud měl `fire: 0` a jen zvyšoval palbu puškařů o 12 % (`pilotFire`). Simulace: ~0,3 zásahu na letový den na pilota (puškař ~0,12). Texty `shotHit_pilot`.
+- Zabití se čtou zpětně z příčin smrti (`cause.by`), takže HOUSE KILLS platí od začátku války (1 382 zastřelených k 29. 11.). Do 29. 11. byly zabití jen součtem `s.kills` žijících (970). Role bez zabití: jen pilot (do dneška).
