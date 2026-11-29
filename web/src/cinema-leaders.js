@@ -113,7 +113,6 @@ export async function makeLeaderScenes(tex = {}, anims = {}) {
       put(S.vane, 45, 126); put(R.deskH, 45, 134);
       put(R.lampH, 36, 118 + 1); glow(36, 114, 20, 0.34 + 0.04 * Math.sin(t * 13), '250,200,110');
       // strážní: dva stojí v popředí po stranách, nehybně
-      courier(t, S.hWalk, S.hStand, S.hBack, 150, 4.2, -8, 32);
       put(S.hGuard, 9, 157); put(S.hGuard, 81, 157, true);
       vignette(0.55);
       g.fillStyle = 'rgba(70,60,50,0.05)'; g.fillRect(0, 0, W, H);
@@ -133,7 +132,6 @@ export async function makeLeaderScenes(tex = {}, anims = {}) {
       put(S.hale, 45, 126); put(R.deskC, 45, 134);
       put(R.lampC, 55, 119); glow(55, 114, 20, 0.34 + 0.04 * Math.sin(t * 12), '220,230,150');
       put(R.ballot, 74, 150);
-      courier(t, S.cWalk, S.cStand, S.cBack, 150, 4.2, -8, 32);
       put(S.cGuard, 9, 157); put(S.cGuard, 81, 157, true);
       vignette(0.5);
       g.fillStyle = 'rgba(60,70,40,0.05)'; g.fillRect(0, 0, W, H);

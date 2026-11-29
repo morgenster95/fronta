@@ -5105,6 +5105,43 @@
             "Wray spent a night in a village with no soldiers. The dog barked at him. He thanked it."
           ]
         }
+      },
+      "planeDown": {
+        "vane": {
+          "h": [
+            "The pilot's name",
+            "Eyes lost"
+          ],
+          "t": [
+            "Marshal von Brandt has ordered the name of the downed pilot entered in the regimental book, and the number of the plane struck from the list. He asked for a replacement machine within a week.",
+            "The marshal has ordered the crash site searched at night, and the wreck burned if it cannot be carried back. He does not intend to leave an engine for the enemy to study.",
+            "Marshal von Brandt said a plane lost is an eye lost, and that the army will be blind for three days unless another is found.",
+            "The marshal has demanded to know from which trench the plane was shot, and by whom. He wants that gun silenced before the next flight."
+          ]
+        },
+        "hale": {
+          "h": [
+            "Whose plane, whose field",
+            "Wings need a field"
+          ],
+          "t": [
+            "President Hale asked the league to pay the family of the downed pilot a full year's wages in advance. The vote was held in one minute.",
+            "The president has ordered a search of the fields where the plane came down, and asked the farmers to help. \"He is somebody's son,\" he told the crowd.",
+            "President Hale told the league that every plane lost costs more than a hospital bed and a soldier at the same time. He asked what the plane saw before it fell.",
+            "President Hale has asked the generals to stop sending single planes over heavy machine-gun lines. The generals will answer in writing."
+          ]
+        },
+        "wray": {
+          "h": [
+            "A plane in a field"
+          ],
+          "t": [
+            "Wray reached a village where a plane had come down in a field. The farmer had put a rope around it and was charging a coin to look.",
+            "Our correspondent saw people stand on a hill and watch the smoke where the plane fell. Nobody went to help. They did not know whose it was.",
+            "Wray asked a villager whose plane it was. \"The sky's,\" the man said. Then he went home for a shovel.",
+            "A schoolteacher told Wray that the children heard the plane's engine stop and counted the seconds until the bang."
+          ]
+        }
       }
     },
     "quotes": {

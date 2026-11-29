@@ -38,7 +38,9 @@ export function worldNews(state, theme, story, day, { weather, events = [], news
     topic = 'bad'; who = pick(rand, ['vane', 'hale', 'wray']);
   } else if (news.some((n) => n.kind === 'raid' || n.kind === 'nightraid') && rand() < 0.8) {
     topic = 'raid'; who = pick(rand, ['vane', 'hale', 'wray']);
-  } else if (news.some((n) => n.kind === 'pilot' || n.kind === 'pilotDown')) {
+  } else if (news.some((n) => n.kind === 'pilotDown')) {
+    topic = 'planeDown'; who = pick(rand, ['vane', 'hale', 'wray']);
+  } else if (news.some((n) => n.kind === 'pilot')) {
     topic = 'pilot'; who = pick(rand, ['vane', 'hale', 'wray']);
   } else if (news.some((n) => ['mine', 'gun', 'shells', 'observation'].includes(n.kind)) && rand() < 0.7) {
     topic = 'guns'; who = pick(rand, ['vane', 'hale', 'wray']);
@@ -82,4 +84,26 @@ export function victoryQuote(theme, story, v) {
 // dosud dobyté kóty bez citátu (vznikly před 29. 11.) ho dostanou při dalším tahu; stejná kóta má vždy stejný citát
 export function backfillQuotes(state, theme, story) {
   for (const v of state.victories || []) if (!v.quote) Object.assign(v, victoryQuote(theme, story, v) || {});
+}
+
+// Přepis už vydané zprávy ze světa novými šablonami (příkaz rewriteWorld {day, topic?}; výjimka z nedotknutelné kroniky na výslovný pokyn uživatele 29. 11.)
+export function rewriteWorld(state, theme, story, day, topicOverride = null) {
+  const ch = (state.chronicle || []).find((c) => c.day === day);
+  const b = ch?.blocks?.find((x) => x.kind === 'world');
+  if (!b) return 0;
+  const topic = topicOverride || b.topic;
+  const who = b.who;
+  let pool = story.world.topics[topic]?.[who];
+  if (topic === 'weather') pool = story.world.topics.weather[ch.weather]?.[who];
+  if (!pool?.t?.length) return 0;
+  const rand = rngFor(theme.id, 'world-rewrite', day);
+  const holder = { seen: state.worldSeen || [] };
+  const today = new Set();
+  const body = fill(pickVaried(rand, pool.t.map((t) => [t, 1]), holder, today), { fallen: '0' }, rand);
+  const head = fill(pickVaried(rand, pool.h.map((t) => [t, 1]), holder, today), {}, rand);
+  const by = pickVaried(rand, story.world.datelines[who].map((t) => [t, 1]), holder, today);
+  const kicker = topic !== 'bad' && rand() < 0.55 ? pickVaried(rand, story.world.kickers.map((t) => [t, 1]), holder, today) : '';
+  state.worldSeen = holder.seen.slice(-260);
+  Object.assign(b, { topic, h: head, text: `${body}${kicker ? ' ' + kicker : ''}`, by: `${WHO_NAME[who]}${who === 'wray' ? '' : ' · reported by Tomas Wray'} · ${by}` });
+  return 1;
 }

@@ -945,5 +945,12 @@
     "cmd": "dog",
     "handle": "a_k_biwott",
     "_note": "Patreon Field Post (2026-11-29): stužka + pes"
+  },
+  {
+    "id": "rewriteWorld-21-20261129",
+    "cmd": "rewriteWorld",
+    "day": 21,
+    "topic": "planeDown",
+    "_note": "29. 11. (uživatel): dnešní zpráva ze světa nahrazena novými texty (téma sestřelené letadlo)"
   }
 ]

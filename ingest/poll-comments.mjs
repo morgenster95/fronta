@@ -22,6 +22,7 @@ import { volunteer, raidReply } from '../engine/valley.js';
 import { wiringReturns } from '../engine/wiring.js';
 import { joinRaid } from '../engine/nightraid.js';
 import { build, fillBeds } from '../engine/battle.js';
+import { rewriteWorld } from '../engine/world.js';
 import { convertReward } from '../engine/race.js';
 import { deathReply } from '../engine/house.js';
 
@@ -191,6 +192,7 @@ async function main() {
         for (const r of x?.record || []) if (r[0] === c.day && r[1].includes(c.find)) { r[1] = r[1].replace(c.find, c.replace); n++; }
         console.log(`✎ deník @${c.handle} den ${c.day}: ${n}×`);
       }
+      if (c.cmd === 'rewriteWorld') console.log(`📰 zpráva ze světa dne ${c.day} přepsána: ${rewriteWorld(state, theme, story, c.day, c.topic)}×`); // 29. 11. (uživatel): dnešní noviny s novými texty
       if (c.cmd === 'amendChronicle') { // oprava textu už vydaných novin (jen na výslovný pokyn uživatele; výjimka z nedotknutelné kroniky)
         const ch = (state.chronicle || []).find((x) => x.day === c.day);
         let n = 0;
