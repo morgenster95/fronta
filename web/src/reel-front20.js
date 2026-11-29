@@ -125,7 +125,7 @@ export async function startDay20Reel({ cam, map, soldiers, tex, anims }) {
     <div id="f20-cap"></div>
     ${card('lot', 'DAY 9 · THE LOT', 'One name drawn.<br>Nils flies for Concord.', '★ CONCORD PILOT')}
     ${card('scout', 'EYES IN THE SKY', 'The riflemen shot better<br>because of his flights.', D.hero.scout)}
-    ${card('sweet', 'A SWEETHEART CARD', 'Behind the compass.<br>“Seaside.”', 'THE MECHANIC SWORE HE NEVER SAW IT')}
+    ${card('sweet', 'A SWEETHEART CARD', 'Behind the compass.<br>“Seaside.”', 'THE MECHANIC SWORE HE NEVER SAW IT', '40%')}
     ${card('fall', 'DAY 20 · PLANE DOWN', 'Hit from the ground.<br>Gone behind the lines.', 'NILS DID NOT GET OUT', '10%')}
     ${card('leader', 'PRESIDENT ELIAS HALE · CONCORD', '', '', '0.8%')}
     ${card('marshal', 'MARSHAL LUDWIG VON BRANDT · HEGEMONY', '', '', '0.8%')}
