@@ -95,6 +95,18 @@ export async function makeLeaderScenes(tex = {}, anims = {}) {
     put(at(back, t, 7), x1 - (x1 - x0) * clamp((t - stop - 1.4) / (stop - 1.2)), foot); // hlášení předáno, posel odchází zpět
   };
 
+  // výhled z okna: obrysy střech a komínů, svítící okna, kouř (hotové okno už není jen zeď)
+  const skyline = (x0, y0, w, h, seed, lit) => {
+    let x = x0;
+    while (x < x0 + w) {
+      const bw = 4 + Math.floor(hash(x, seed, 5) * 5), bh = 8 + Math.floor(hash(x, seed, 6) * 16);
+      const ww = Math.min(bw, x0 + w - x);
+      px(hash(x, seed, 7) > 0.5 ? P.ink : P.dark, x, y0 + h - bh, ww, bh);
+      for (let yy = y0 + h - bh + 2; yy < y0 + h - 2; yy += 3) for (let xx = x + 1; xx < x + ww - 1; xx += 2) if (hash(xx, yy, seed) > 0.78) px(lit, xx, yy, 1, 1);
+      if (hash(x, seed, 8) > 0.6) px(P.ink, x + 1, y0 + h - bh - 3, 1, 3);
+      x += ww;
+    }
+  };
   const scenes = {
     hegHQ(t) {
       // zdi: tmavá ocel, dole dřevěný obklad; okno s nocí uprostřed, mapa vlevo, portrét vpravo
@@ -103,6 +115,7 @@ export async function makeLeaderScenes(tex = {}, anims = {}) {
       px(P.ink, 0, 106, W, 2);
       floorPlanks(108, P.mud1, P.mud2, P.mud0, 61);
       px(P.ink, 33, 12, 24, 52); px(P.navy, 34, 13, 22, 50); for (let k = 0; k < 14; k++) px(P.pale, 36 + Math.floor(hash(k, 1, 8) * 18), 15 + Math.floor(hash(k, 2, 8) * 40), 1, 1);
+      skyline(34, 13, 22, 50, 3, P.gold); px(P.yellow, 38, 22, 1, 1); for (let k = 0; k < 3; k++) px(P.fire, 40 + k * 6, 40 - (k % 2) * 3, 2, 1);
       px(P.ink, 44, 13, 1, 50); px(P.ink, 34, 38, 22, 1); px(P.mud3, 33, 64, 24, 2); glow(45, 40, 34, 0.12 + 0.02 * Math.sin(t * 1.3), '150,170,220');
       g.drawImage(R.map, 8, 26); g.drawImage(R.portrait, 68, 30);
       // pruh vlajky + kamna + police (zadní věci stojí na linii podlahy)
@@ -124,6 +137,8 @@ export async function makeLeaderScenes(tex = {}, anims = {}) {
       px(P.ink, 0, 106, W, 2);
       floorPlanks(108, P.mud2, P.mud1, P.mud3, 71);
       px(P.ink, 31, 8, 28, 62); px(P.water, 32, 9, 26, 60); field(9, 69, [P.water, P.dusk, P.pale], (x, y) => 0.1 + 0.55 * ((69 - y) / 60) * (0.8 + 0.2 * hash(x, y, 4)));
+      skyline(32, 9, 26, 60, 9, P.yellow); px(P.pale, 36, 16, 3, 3); px(P.dusk, 37, 16, 1, 3); // měsíc
+      px(P.ink, 46, 24, 7, 1); px(P.ink, 48, 22, 3, 1); px(P.ink, 47, 25, 1, 1); px(P.ink, 52, 25, 1, 1); // Concord letadlo nad městem
       px(P.ink, 44, 9, 2, 60); px(P.ink, 32, 36, 26, 2); px(P.mud3, 30, 70, 30, 2);
       for (const [cx2, dir] of [[31, 1], [59, -1]]) for (let y = 9; y < 70; y++) { const w = 4 + Math.floor(2 * Math.sin(y / 5)); px(y % 5 ? P.rust : P.rust2, cx2 - (dir > 0 ? 0 : w), y, w, 1); }
       glow(45, 40, 36, 0.14, '180,200,230');
