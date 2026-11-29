@@ -1,0 +1,79 @@
+// News from the world (29. 11.): krátká zpráva z hlavních měst v novinách. Mluví vůdci stran a korespondent; jen příběh, žádný herní účinek.
+// Téma se vybírá podle toho, co se ten den stalo (kóta, těžký den, raid, stavba, pilot, počasí); jinak občas klidná zpráva.
+// Šablony: story.world (datelines, kickers, topics). Střídání: použité šablony se nevybírají (state.worldSeen, pickVaried), zpráva má 3 díly.
+import { rngFor, pick, weighted } from './rng.js';
+import { fill, pickVaried } from './story.js';
+
+const LEADER = ['vane', 'hale']; // frakce 0 Hegemonie = maršál, 1 Concord = president
+const WHO_NAME = { vane: 'Marshal von Brandt', hale: 'President Hale', wray: 'Tomas Wray' };
+
+// průměr padlých za posledních 7 vydání (z kroniky: blok Roll call, „Fallen: N.“)
+function fallenBaseline(state) {
+  const nums = (state.chronicle || []).slice(-7).map((c) => {
+    const t = (c.blocks || []).find((b) => b.h === 'Roll call')?.text || '';
+    const m = t.match(/Fallen: (\d+)/);
+    return m ? +m[1] : 0;
+  });
+  return nums.length ? nums.reduce((a, b) => a + b, 0) / nums.length : 0;
+}
+
+export function worldNews(state, theme, story, day, { weather, events = [], news = [], decided = null } = {}) {
+  const W = story.world;
+  if (!W) return null;
+  const rand = rngFor(theme.id, 'world', day);
+  const short = (f) => theme.factions[f].name.replace(/^The /, '');
+  const fallen = events.filter((e) => e.type === 'fallen').length;
+  const base = fallenBaseline(state);
+  let topic = null, who = null, vars = { fallen: String(fallen) };
+
+  const took = news.find((n) => !n.kind && / took /.test(n.h || ''));
+  if (took) {
+    const v = (state.victories || []).filter((x) => x.day >= day - 1).at(-1);
+    const winner = v ? v.faction : (took.h || '').startsWith(short(0)) ? 0 : 1;
+    const loser = rand() < 0.35;
+    topic = loser ? 'hillLose' : 'hillWin';
+    who = LEADER[loser ? 1 - winner : winner];
+    vars.hill = v?.name || (took.h || '').replace(/^.* took /, '');
+  } else if (fallen >= 8 && fallen >= base * 1.35) { // těžký den: víc padlých než obvykle
+    topic = 'bad'; who = pick(rand, ['vane', 'hale', 'wray']);
+  } else if (news.some((n) => n.kind === 'raid' || n.kind === 'nightraid') && rand() < 0.8) {
+    topic = 'raid'; who = pick(rand, ['vane', 'hale', 'wray']);
+  } else if (news.some((n) => n.kind === 'pilot' || n.kind === 'pilotDown')) {
+    topic = 'pilot'; who = pick(rand, ['vane', 'hale', 'wray']);
+  } else if (decided && /HOSPITAL|DUGOUT|DOCTOR|AMMO|PILLBOX/i.test(JSON.stringify([decided.winner, decided.winners]))) {
+    topic = 'hospital'; who = pick(rand, ['vane', 'hale', 'wray']);
+  } else if (weather && ['rain', 'fog', 'frost', 'storm', 'wind'].includes(weather.id) && rand() < 0.45) {
+    topic = 'weather'; who = pick(rand, ['vane', 'hale', 'wray']);
+  } else if (rand() < 0.4) {
+    topic = 'quiet'; who = pick(rand, ['vane', 'hale', 'wray']);
+  }
+  if (!topic) return null;
+  // ne víc než jedna zpráva ze světa denně; stejné téma dva dny po sobě jen u kóty
+  const last = (state.chronicle || []).at(-1)?.blocks?.find((b) => b.kind === 'world');
+  if (last && last.topic === topic && topic !== 'hillWin' && topic !== 'hillLose' && rand() < 0.8) return null;
+
+  let pool = W.topics[topic]?.[who];
+  if (topic === 'weather') pool = W.topics.weather[weather.id]?.[who];
+  if (!pool?.t?.length) return null;
+
+  const holder = { seen: state.worldSeen || [] };
+  const today = new Set();
+  const body = fill(pickVaried(rand, pool.t.map((t) => [t, 1]), holder, today), vars, rand);
+  const head = fill(pickVaried(rand, pool.h.map((t) => [t, 1]), holder, today), vars, rand);
+  const by = pickVaried(rand, W.datelines[who === 'wray' ? 'wray' : who].map((t) => [t, 1]), holder, today);
+  const kicker = rand() < 0.55 ? pickVaried(rand, W.kickers.map((t) => [t, 1]), holder, today) : '';
+  state.worldSeen = holder.seen.slice(-260);
+  return { day, kind: 'world', routine: true, topic, who, by: `${WHO_NAME[who]}${who === 'wray' ? '' : ' · reported by Tomas Wray'} · ${by}`, h: head, text: `${body}${kicker ? ' ' + kicker : ''}` };
+}
+
+// Citát vůdce k dobyté kótě (29. 11., uživatel): Hegemonie tvrdá a fanatická, Concord demokratický a pro občany. Deterministický podle kóty.
+export function victoryQuote(theme, story, v) {
+  const pool = story.world?.quotes?.[String(v.faction)];
+  if (!pool?.length) return null;
+  const rand = rngFor(theme.id, 'quote', v.id);
+  return { quote: fill(pick(rand, pool), { hill: v.name }, rand), quoteBy: v.faction === 0 ? 'Marshal von Brandt' : 'President Hale' };
+}
+// dosud dobyté kóty bez citátu (vznikly před 29. 11.) ho dostanou při dalším tahu; stejná kóta má vždy stejný citát
+export function backfillQuotes(state, theme, story) {
+  for (const v of state.victories || []) if (!v.quote) Object.assign(v, victoryQuote(theme, story, v) || {});
+}

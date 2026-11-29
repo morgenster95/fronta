@@ -178,8 +178,9 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom }) {
       const headline = `<h4 class="headline">${esc(e.title || '')}</h4>`;
       const body = e.kind === 'note'
         ? `<div class="cols">${para(e.text)}</div>`
-        : `<div class="cols">${(e.blocks || []).map((b) =>
-            `<section class="art${b.h === 'Roll call' || b.kind === 'expedition-call' ? ' notice' : ''}">` +
+        : `<div class="cols">${(e.blocks || []).map((b) => b.kind === 'world'
+          ? `<section class="art world"><h5>News from the world</h5><div class="wn"><img class="wpic" src="${BASE}/assets/leaders/${b.who}.png" alt="" width="44" height="62"><div><b class="wh">${esc(b.h)}</b><p>${esc(b.text)}</p><i class="wby">${esc(b.by || '')}</i></div></div></section>`
+          : `<section class="art${b.h === 'Roll call' || b.kind === 'expedition-call' ? ' notice' : ''}">` +
             (b.h ? `<h5>${esc(b.h)}</h5>` : '') +
             (b.items ? `<ul>${b.items.map((x) => `<li>${linkify(esc(x))}</li>`).join('')}</ul>` : `<p>${linkify(esc(b.text))}</p>`) +
             '</section>').join('')}</div>`;

@@ -466,3 +466,12 @@ body.reel:not(.show-nav) .hosp-ptr { display: none; }
 #ks-zoom .px-card.big { width: min(162px, 40vw); height: auto; aspect-ratio: 54 / 87; }
 #ks-zoom .ks-t { font: 12px 'Silkscreen', monospace; color: var(--ink); text-align: center; line-height: 1.7; max-width: 340px; }
 #ks-zoom .r-rare { color: #c4b8a0; } #ks-zoom .r-legendary, #ks-zoom .r-common { color: #e8b84a; } #ks-zoom .r-common { color: var(--muted); }
+#diary-list .paper .world { border: 2px double var(--ink); padding: 6px 8px; }
+#diary-list .paper .world h5 { color: var(--red); }
+#diary-list .paper .wn { display: flex; gap: 8px; align-items: flex-start; }
+#diary-list .paper .wpic { width: 44px; height: 62px; image-rendering: pixelated; flex: none; border: 2px solid var(--ink); background: #0e0d0c; }
+#diary-list .paper .wh { display: block; font-family: 'Silkscreen', monospace; font-size: 11px; text-transform: uppercase; margin-bottom: 3px; }
+#diary-list .paper .world p { margin: 0 0 3px; font-size: 16px; }
+#diary-list .paper .world p:first-child::first-letter { all: unset; }
+#diary-list .paper .wby { display: block; font-size: 12px; color: var(--ink-soft); }
+.camp-quote { display: block; font-style: italic; margin-top: 3px; color: #e3d9c3; quotes: '\201C' '\201D'; }

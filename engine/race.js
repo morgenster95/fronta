@@ -7,6 +7,7 @@ import { showDay } from './day.js';
 
 import { eventEntry } from './story.js';
 import { addEntry } from './soldier.js';
+import { victoryQuote } from './world.js';
 
 const short = (theme, f) => theme.factions[f].name.replace(/^The /, '');
 
@@ -85,6 +86,7 @@ function winRace(state, theme, story, st, f, recruit) {
   else if (v.reward === 'gun') { v.to = day; grantGun(state, f, st.id, (R.gun?.name || 'The {objective} gun').replace('{objective}', st.name), day); } // těžké dělo natrvalo (20. 11.), žádný bezpečnější týden
   else if (v.reward === 'mine') { v.to = day; grantMine(state, theme, f, st.id, st.name, day); } // mina pod frontou (21. 11.): den kopání, pak výbuch, žádný bezpečnější týden
   else v.barrageTo = day + R.barrageDays;
+  Object.assign(v, victoryQuote(theme, story, v) || {}); // citát vůdce (29. 11.)
   state.victories = [...(state.victories || []), v];
   // stuha všem vojákům vítězné strany, titul hrdinovi, zápis každému vojákovi obou stran
   const vars = (s) => ({ objective: st.name, us: short(theme, s.faction), them: short(theme, 1 - s.faction), day: String(showDay(theme, day)) });
@@ -114,6 +116,7 @@ function winRace(state, theme, story, st, f, recruit) {
       : `For ${R.barrageDays} days the guns on the heights will pound the ${short(theme, 1 - f)} lines, `}` +
       `${v.reward === 'logistics' || v.reward === 'gun' || v.reward === 'mine' ? '' : `and for ${R.days} days the high ground keeps the ${short(theme, f)} safer. `}The race for ${raceObjective(theme, state.race.idx + 1).name} begins now: ${raceGoal(theme, state.race.idx + 1)}.`,
   }];
+  if (v.quote) { const nw = state.news.at(-1); nw.text = `\u201c${v.quote}\u201d \u2014 ${v.quoteBy}. ${nw.text}`; } // citát vůdce hned v hlášení
   state.race = { idx: state.race.idx + 1, base: counts(state, theme), startDay: day, killsFrom: Object.fromEntries(state.soldiers.filter((s) => s.kills).map((s) => [s.handle, s.kills])) };
   return v;
 }

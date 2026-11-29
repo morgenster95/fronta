@@ -1558,3 +1558,14 @@ test('tank z hlasování: místní účinek (orderTank, issueOrders nese tank), 
   assert.equal(orderTank(st, 0, 16), null);
   assert.equal(orderTank(st, 1, 13), null);
 });
+
+test('News from the world: citáty vůdců a zprávy ze světa bez nevyplněných proměnných', async () => {
+  const { victoryQuote } = await import('./world.js');
+  for (const f of [0, 1]) for (const name of ['Hill 304', 'Grey Mill']) {
+    const q = victoryQuote(theme, story, { id: 'x' + name, name, faction: f });
+    assert.ok(q.quote.includes(name) || q.quote.length > 20, q.quote);
+    assert.ok(!/[{}]/.test(q.quote), q.quote);
+    assert.equal(q.quoteBy, f === 0 ? 'Marshal von Brandt' : 'President Hale');
+  }
+  for (const [, pools] of Object.entries(story.world.topics)) for (const who of Object.values(pools)) for (const p of (who.t ? [who] : Object.values(who))) for (const t of p.t.concat(p.h)) assert.ok(!/\{(?!hill\}|fallen\})/.test(t), t);
+});

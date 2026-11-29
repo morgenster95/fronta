@@ -105,7 +105,7 @@ export function renderCampaign(root, roster, theme, esc) {
     if (v) {
       const gun = (roster.guns || []).find((x) => x.id === o.id), mine = (roster.mines || []).find((x) => x.id === o.id);
       const extra = gun ? ` · gun ${gun.destroyed ? 'destroyed' : `${Math.round((gun.cond ?? 1) * 100)}%`}` : mine ? ` · mine ${mine.status === 'blown' ? `went up: ${mine.blown?.hit ?? 0} hit, ${mine.blown?.killed ?? 0} killed` : mine.status === 'collapsed' ? 'caved in by the enemy' : 'being dug'}` : '';
-      return `<li><span class="dot" style="background:${theme.factions[v.faction].color}"></span><b>${esc(o.name)}</b> · held by the ${esc(fac(v.faction))} since ${dayLabel(v.day)}<br><span class="muted">Hero: @${esc(v.hero)} · ${esc(REWARD[v.reward || kind] || '')}${esc(extra)}</span></li>`;
+      return `<li><span class="dot" style="background:${theme.factions[v.faction].color}"></span><b>${esc(o.name)}</b> · held by the ${esc(fac(v.faction))} since ${dayLabel(v.day)}<br><span class="muted">Hero: @${esc(v.hero)} · ${esc(REWARD[v.reward || kind] || '')}${esc(extra)}</span>${v.quote ? `<br><q class="camp-quote">${esc(v.quote)}</q> <span class="muted">${esc(v.quoteBy || '')}</span>` : ''}</li>`;
     }
     if (i === curIdx && race) {
       const bars = [0, 1].map((f) => `<div class="race-row"><span>${esc(fac(f))}</span><span class="bar"><i style="width:${Math.min(100, (race.counts[f] / race.need) * 100)}%;background:${theme.factions[f].color}"></i></span><span class="muted">${race.counts[f]}/${race.need}</span></div>`).join('');

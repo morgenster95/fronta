@@ -4,6 +4,7 @@ import { createSoldier, tickSoldier, heir, selectForStory, addEntry, fallSoldier
 import { dogStories } from './dog.js';
 import { enlistEntry, weatherFor, eventEntry, tplKey, makeBackground, backgroundLine, silenceGuns } from './story.js';
 import { writeChronicle } from './chronicle.js';
+import { worldNews, backfillQuotes } from './world.js';
 import { checkRace, checkKillRace, raceStatus, raceDanger, activeBarrage, activeObservation, activeLogistics, awardHonors } from './race.js';
 import { pick, weighted, rngFor } from './rng.js';
 import { hashString } from './rng.js';
@@ -630,6 +631,9 @@ export function dailyTick(state, theme, story, ctx = {}) {
   const LETTERS = theme.letters?.lines || ['A letter from home reached {n} before dusk. {n} read it twice and slept a little easier.', 'Mail came up the line with a letter for {n}. {n} read it in the dugout and kept the envelope.', 'A letter from home found {n} before the night shift. {n} folded it small and kept it close.'];
   for (const s of readers) { addEntry(s, day, LETTERS[Math.floor(rngFor(s.id, 'letter', day)() * LETTERS.length)].replaceAll('{n}', s.name).replaceAll('{he}', s.pronoun === 'she' ? 'she' : s.pronoun === 'they' ? 'they' : 'he').replaceAll('{his}', s.pronoun === 'she' ? 'her' : s.pronoun === 'they' ? 'their' : 'his')); findCard(state, theme, s, 'letter', day); } // 24. 11.: v dopise občas kartička (theme.cards.chance.letter)
   state.news = [];
+  backfillQuotes(state, theme, story);
+  const world = worldNews(state, theme, story, day, { weather, events, news, decided }); // 29. 11.: News from the world (vůdci reagují na dění)
+  if (world) news.push(world);
   state.chronicle = [...(state.chronicle || []), writeChronicle(state, day, { theme, story, weather, events, decided, news })]; // celá historie, nic se nemaže
   return state;
 }
