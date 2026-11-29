@@ -5,7 +5,7 @@ Proto tu je všechno, co je potřeba k práci. Podrobnosti: `docs/STATUS.md` (co
 `docs/SCHEDULE.md` (rytmus dne), `docs/MAP_MISSIONS.md` (výpravy, vypnuté), **`docs/MECHANICS.md` (deník domluvených mechanik)**. `docs/DESIGN.md` je původní návrh, neaktualizuje se.
 
 ## 29. 11.: VŮDCI STRAN HOTOVÍ (návrh textů, nic v kódu)
-Hegemonie maršál Ludwig von Brandt (`art/leaders/final/vane.png`), Concord **muž, politik, Chairman Elias Hale** (`kerth_hale.png`, jméno čeká na potvrzení). Lore a plán rubriky „News from the world“ v `docs/LEADERS.md` (Finále). Patreon obrázek `marketing/promo/patreon/post_leaders_1920x1080.jpg`.
+Hegemonie maršál Ludwig von Brandt (`art/leaders/final/vane.png`), Concord **muž, politik, President Elias Hale** (`kerth_hale.png`, jméno čeká na potvrzení). Lore a plán rubriky „News from the world“ v `docs/LEADERS.md` (Finále). Patreon obrázek `marketing/promo/patreon/post_leaders_1920x1080.jpg`.
 
 ## 28. 11.: STORM PLATOON (NÁVRH, čeká na souhlas) A VŮDCI STRAN
 - **Storm Platoon (`docs/MECHANICS.md` 2026-11-28):** elitní četa za **3 noční raidy** konkrétního vojáka (ne přihláškou, nepřenáší se na nástupce), nášivky pro obě strany `docs/mockups/storm_patch*.png`, sneak peek `marketing/promo/patreon/post_storm_1920x1080.jpg`. Nic z toho zatím není v kódu.
