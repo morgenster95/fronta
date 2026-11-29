@@ -44,8 +44,10 @@ export function worldNews(state, theme, story, day, { weather, events = [], news
     topic = 'guns'; who = pick(rand, ['vane', 'hale', 'wray']);
   } else if (news.some((n) => n.kind === 'thanks') && rand() < 0.6) {
     topic = 'thanks'; who = pick(rand, ['vane', 'hale', 'wray']);
-  } else if (decided && /HOSPITAL|DUGOUT|DOCTOR|AMMO|PILLBOX/i.test(JSON.stringify([decided.winner, decided.winners]))) {
+  } else if (decided && /HOSPITAL|DUGOUT|DOCTOR/i.test(JSON.stringify([decided.winner, decided.winners]))) {
     topic = 'hospital'; who = pick(rand, ['vane', 'hale', 'wray']);
+  } else if (decided && /AMMO|PILLBOX/i.test(JSON.stringify([decided.winner, decided.winners]))) {
+    topic = 'guns'; who = pick(rand, ['vane', 'hale', 'wray']);
   } else if (weather && ['rain', 'fog', 'frost', 'storm', 'wind'].includes(weather.id) && rand() < 0.45) {
     topic = 'weather'; who = pick(rand, ['vane', 'hale', 'wray']);
   } else if (rand() < 0.4) {
@@ -65,7 +67,7 @@ export function worldNews(state, theme, story, day, { weather, events = [], news
   const body = fill(pickVaried(rand, pool.t.map((t) => [t, 1]), holder, today), vars, rand);
   const head = fill(pickVaried(rand, pool.h.map((t) => [t, 1]), holder, today), vars, rand);
   const by = pickVaried(rand, W.datelines[who === 'wray' ? 'wray' : who].map((t) => [t, 1]), holder, today);
-  const kicker = rand() < 0.55 ? pickVaried(rand, W.kickers.map((t) => [t, 1]), holder, today) : '';
+  const kicker = topic !== 'bad' && rand() < 0.55 ? pickVaried(rand, W.kickers.map((t) => [t, 1]), holder, today) : '';
   state.worldSeen = holder.seen.slice(-260);
   return { day, kind: 'world', routine: true, topic, who, by: `${WHO_NAME[who]}${who === 'wray' ? '' : ' · reported by Tomas Wray'} · ${by}`, h: head, text: `${body}${kicker ? ' ' + kicker : ''}` };
 }
