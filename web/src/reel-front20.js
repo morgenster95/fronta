@@ -5,6 +5,7 @@
 import { CSS as BASE } from './reel-day1.js';
 import { FX_CSS, cues, camPath, subtitles, transitions, fxLayers, slam, clamp01, win, easeOut, tagAt, dayTitle } from './reel-kit.js';
 import { makeFight } from './fight-fx.js';
+import { makeLeaderScenes } from './cinema-leaders.js';
 import script from '../../marketing/reels/front20.script.json';
 import D from '../../marketing/reels/front20.data.json';
 
@@ -60,7 +61,7 @@ export async function startDay20Reel({ cam, map, soldiers, tex, anims }) {
   for (const id of ['arrive', 'lot', 'hand', 'harmonica', 'card']) K.push([tt[id], hp.x, hp.y - 20, 3.6, 'cut']);
   K.push([tt.scout, hp.x, hp.y - 70, 1.9, 'cut'], [tt.hand - 0.01, hp.x + 60, hp.y - 70, 1.9]);
   K.push([tt.fall, hp.x, hp.y - 70, 1.9, 'cut'], [tt.leader - 0.01, hp.x - 40, hp.y - 60, 1.9]);
-  K.push([tt.leader, hp.x, hp.y - 14, 3.8, 'cut'], [tt.thanks - 0.01, hp.x, hp.y - 14, 4.2]);
+  K.push([tt.brother, hp.x, hp.y - 14, 3.8, 'cut'], [tt.thanks - 0.01, hp.x, hp.y - 14, 4.2]);
   K.push([tt.thanks, cRef.x, cRef.y, 1.6, 'cut'], [tt.army - 0.01, cRef.x + 60, cRef.y, 1.6]);
   const pan = (l) => [l[Math.floor(l.length * 0.18)] || l[0], l[Math.floor(l.length * 0.82)] || l.at(-1)];
   if (fH.length) { const [a, b] = pan(fH); K.push([tt.army, a.x, a.y - 60, 1.6, 'cut'], [tt.army + 3.0, b.x, b.y - 60, 1.6]); }
@@ -68,13 +69,13 @@ export async function startDay20Reel({ cam, map, soldiers, tex, anims }) {
   K.push([tt.cta, cRef.x, fy + 20, 2.0, 'cut'], [END, cRef.x + 60, fy + 30, 2.1]);
   const camAt = camPath(K.sort((p, q) => p[0] - q[0]));
   const sub = subtitles(vo);
-  const fx = transitions([[tt.lot, 'black', 0.4], [tt.scout, 'whip'], [tt.hand, 'black', 0.4], [tt.harmonica, 'black', 0.4], [tt.card, 'black', 0.4], [tt.fall, 'flash'], [tt.leader, 'black', 0.4], [tt.thanks, 'flash'], [tt.fell, 'black', 0.4], [tt.race, 'whip'], [tt.army, 'whip'], [tt.cta, 'black', 0.4]].sort((x, y) => x[0] - y[0]));
+  const fx = transitions([[tt.lot, 'black', 0.4], [tt.scout, 'whip'], [tt.hand, 'black', 0.4], [tt.harmonica, 'black', 0.4], [tt.card, 'black', 0.4], [tt.fall, 'flash'], [tt.leader, 'black', 0.4], [tt.marshal, 'black', 0.4], [tt.brother, 'black', 0.4], [tt.thanks, 'flash'], [tt.fell, 'black', 0.4], [tt.race, 'whip'], [tt.army, 'whip'], [tt.cta, 'black', 0.4]].sort((x, y) => x[0] - y[0]));
   const SFX = [[tt.day, 'drum', 0], [tt.lot, 'drum', 0], [tt.fall, 'drum', 0], [tt.thanks, 'drum', 0], [tt.fell, 'drum', 0], [tt.cta, 'drum', 0], [END - 1.3, 'end', 0]];
 
   document.body.classList.add('reel');
   const style = document.createElement('style');
   style.textContent = CSS + `
-#f20-hale { position: absolute; left: 50%; top: 16%; transform: translateX(-50%); width: 300px; height: 300px; image-rendering: pixelated; opacity: 0; border: 4px solid #524a3f; background: #0e0d0c; object-fit: contain; }`;
+#f20-art { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; object-fit: cover; opacity: 0; }`;
   document.head.appendChild(style);
   const root = document.createElement('div');
   root.id = 'rd';
@@ -92,8 +93,8 @@ export async function startDay20Reel({ cam, map, soldiers, tex, anims }) {
     ${card('harm', 'DAY 15 · NO MAN\'S LAND', 'An enemy harmonica.<br>He learned their songs.', '')}
     ${card('sweet', 'A SWEETHEART CARD', 'Behind the compass.<br>“Seaside.”', 'THE MECHANIC SWORE HE NEVER SAW IT')}
     ${card('fall', 'DAY 20 · PLANE DOWN', 'Hit from the ground.<br>Gone behind the lines.', 'NILS DID NOT GET OUT', '10%')}
-    ${card('leader', D.leader.title.toUpperCase(), '“' + D.leader.text + '”', 'PRESIDENT ELIAS HALE · CONCORD', '36%')}
-    <img id="f20-hale" src="/assets/leaders/hale.png" alt="">
+    ${card('leader', 'PRESIDENT ELIAS HALE · CONCORD', D.leader.title.toUpperCase(), '', '60%')}
+    ${card('marshal', 'MARSHAL LUDWIG VON BRANDT · HEGEMONY', 'Said nothing.', '', '60%')}
     ${card('brother', 'AT ' + D.hero.sector, 'Tobias put the pocket watch<br>beside the bunk.', 'TOBIAS TAKES THE POST')}
     <div id="f20-thanks" class="f20-card" style="top:8%"><div class="k">THE FRONT THANKS</div><div class="b">${D.patrons.join(' · ')}</div><div class="n">★ WAR BONDS · THE FRONT REMEMBERS WHO KEPT IT FED</div></div>
     <div id="f20-big"><div class="k">ON THE FRONT NOW</div><b>0</b><div class="p">+${D.joined[0] + D.joined[1]} yesterday</div></div>
@@ -108,10 +109,12 @@ export async function startDay20Reel({ cam, map, soldiers, tex, anims }) {
   const $ = (s) => root.querySelector(s);
   const show = (sel, o) => { const el = $(sel); if (el) el.style.opacity = o; };
   const fight = await makeFight({ anims, soldiers, tex });
+  const sc = await makeLeaderScenes(tex, anims);
+  sc.canvas.id = 'f20-art'; root.prepend(sc.canvas);
 
   // reflektor: Nils musí být celý vidět (jen scény na zemi)
   let hidden = [];
-  const spots = [[tt.arrive, tt.scout], [tt.hand, tt.fall], [tt.leader, tt.thanks]];
+  const spots = [[tt.arrive, tt.scout], [tt.hand, tt.fall], [tt.brother, tt.thanks]];
   const spotOn = (t) => spots.some(([a, b]) => t >= a && t < b);
   window.__reelPost = (t) => {
     for (const o of hidden) o.visible = true;
@@ -132,7 +135,6 @@ export async function startDay20Reel({ cam, map, soldiers, tex, anims }) {
   };
 
   const CAPS = [[tt.arrive, tt.lot, 'DAY 8', 'a new face'], [tt.lot, tt.scout, 'DAY 9', 'the lot'], [tt.hand, tt.harmonica, 'DAY 12', 'the hand'], [tt.harmonica, tt.card, 'DAY 15', 'the harmonica']];
-  const CARDS = [['arrive', 'arrive'], ['lot', 'lot'], ['scout', 'scout'], ['hand', 'harmonica', 'hand'], ['harm', 'harmonica', 'card'], ['sweet', 'card', 'fall'], ['fall', 'fall', 'leader'], ['leader', 'leader', 'brother'], ['brother', 'brother', 'thanks']];
 
   function frame(t) {
     const f = fx(t);
@@ -146,11 +148,13 @@ export async function startDay20Reel({ cam, map, soldiers, tex, anims }) {
     const capEl = $('#f20-cap');
     capEl.style.top = '17%';
     if (cap) { if (capEl.dataset.text !== cap[2]) { capEl.dataset.text = cap[2]; capEl.innerHTML = `${cap[2]}<small>${cap[3]}</small>`; } capEl.style.opacity = win(t, cap[0] + 0.2, cap[1] - 0.2, 0.3); } else capEl.style.opacity = 0;
-    tagAt($('#f20-nils'), { x: hp.x, y: hp.y + 40 }, cam, (t >= tt.arrive + 0.3 && t < tt.scout) || (t >= tt.leader && t < tt.thanks - 0.2) ? 0.95 : 0, 0);
+    tagAt($('#f20-nils'), { x: hp.x, y: hp.y + 40 }, cam, (t >= tt.arrive + 0.3 && t < tt.scout) || (t >= tt.brother && t < tt.thanks - 0.2) ? 0.95 : 0, 0);
     const T = (id, a, b) => slam($('#f20-' + id), t, a + 0.3, b - 0.3, 1.25, -2);
     T('arrive', tt.arrive, tt.lot); T('lot', tt.lot, tt.scout); T('scout', tt.scout, tt.hand); T('hand', tt.hand, tt.harmonica);
-    T('harm', tt.harmonica, tt.card); T('sweet', tt.card, tt.fall); T('fall', tt.fall, tt.leader); T('leader', tt.leader, tt.brother); T('brother', tt.brother, tt.thanks);
-    show('#f20-hale', t >= tt.leader + 0.3 && t < tt.brother - 0.3 ? 1 : 0);
+    T('harm', tt.harmonica, tt.card); T('sweet', tt.card, tt.fall); T('fall', tt.fall, tt.leader); T('leader', tt.leader, tt.marshal); T('marshal', tt.marshal, tt.brother); T('brother', tt.brother, tt.thanks);
+    const office = t >= tt.leader && t < tt.marshal ? ['conHall', t - tt.leader] : t >= tt.marshal && t < tt.brother ? ['hegHQ', t - tt.marshal] : null;
+    if (office) sc.draw(office[0], office[1]);
+    show('#f20-art', office ? 1 : 0);
     slam($('#f20-thanks'), t, tt.thanks + 0.3, tt.fell - 0.3, 1.25, -2);
     slam($('#f20-fell'), t, tt.fell + 0.4, tt.hosp - 0.05, 1.3, -2);
     slam($('#f20-hosp'), t, tt.hosp + 0.4, tt.race - 0.05, 1.3, -2);
@@ -168,7 +172,7 @@ export async function startDay20Reel({ cam, map, soldiers, tex, anims }) {
     if (logo && !bigEl.dataset.on) { bigEl.dataset.on = 1; bigEl.className = 'logo'; bigEl.innerHTML = '<span>MUD <i>&amp;</i> IRON</span><span>@mudandiron · mudandiron.app</span>'; }
     const s = sub(t), subEl = $('#rd-sub');
     if (s && !logo && t >= 0.3) {
-      subEl.style.opacity = 1; subEl.style.top = 'auto'; subEl.style.bottom = '11%';
+      subEl.style.opacity = 1; subEl.style.top = office ? '7%' : 'auto'; subEl.style.bottom = office ? 'auto' : '11%';
       if (subEl.dataset.text !== s) { subEl.dataset.text = s; subEl.innerHTML = `<span>${s}</span>`; }
     } else subEl.style.opacity = 0;
   }
