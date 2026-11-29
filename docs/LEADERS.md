@@ -36,3 +36,6 @@ Která z dvojic tváří (Vane A/B, Kereth A/B), jména sekundárních postav (R
 ## Čtvrté kolo (29. 11.)
 - **Hegemonie – maršál Vane: vybrán `art/leaders/final/vane3_b.png`** (druhý zleva: přísný, plnovous, čepice, bez jizvy). První ořez useknul hlavu (ořezával se vršek), teď se ořezává od horního okraje postavy, takže je vidět celá hlava (44×62 jako karty).
 - **Concord – politici:** 8 nových variant ve stylu karet `art/leaders/final/pol4_a..h.png` (arch `art/cine/leaders_sheet4.png`), přehled `docs/mockups/leaders_concord_politicians.png`; dřívější `pol_b` z 2. kola zůstává.
+
+## Páté kolo (29. 11.): oba z čelního pohledu
+- Uživatel: oba vůdci mají být ze stejného úhlu, nejlépe zpředu; Concord byl trochu zboku a měl menší obličej. Nový arch `art/cine/leaders_sheet5.png` (8 Concord politiků zepředu, jako pasová fotografie, velká hlava), ořezy 44×62 `art/leaders/final/pol5_a..h.png`, přehled `docs/mockups/leaders_concord_front.png`, dvojice maršál + Concord `docs/mockups/leaders_pair_front.png`.
