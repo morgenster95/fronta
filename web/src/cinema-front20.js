@@ -147,12 +147,11 @@ export async function makeFront20Scenes(tex = {}, anims = {}) {
       // dílenský stůl, motor na stojanu, plechovky oleje, lucerna
       px(P.ink, 4, 80, 38, 3); px(P.mud3, 4, 81, 38, 2); px(P.ink, 5, 83, 36, 22); px(P.mud1, 6, 84, 34, 20); px(P.ink, 6, 105, 3, 5); px(P.ink, 37, 105, 3, 5);
       px(P.steel, 10, 74, 4, 6); px(P.grey, 11, 74, 1, 6); px(P.rust, 18, 76, 5, 4); px(P.ink, 26, 72, 10, 8); px(P.steel, 27, 73, 8, 6); px(P.ink, 29, 70, 4, 3);
-      if (R.barrel) g.drawImage(R.barrel, 2, 100);
       px(P.ink, 3, 36, 30, 3); px(P.mud2, 3, 37, 30, 1); for (let k = 0; k < 5; k++) { px(P.ink, 5 + k * 6, 28, 5, 8); px(k % 2 ? P.rust : P.olive, 6 + k * 6, 29, 3, 6); }   // police s plechovkami
       if (R.lamp) g.drawImage(R.lamp, 40, 70);
       glow(41, 72, 30, 0.34 + 0.04 * Math.sin(t * 12), '250,200,110');
       // mechanik u motoru (pracuje), Nils s kartičkou
-      put(stand('concord', 'east'), 24, 128);
+      put(stand('concord', 'east'), 20, 132);
       put(S('concord_pilot', 'south') || stand('concord', 'south'), 54, 140);
       // kartička: najde se za kompasem a zvětší se nahoře
       const k = clamp((t - 1.0) / 0.8);
@@ -182,15 +181,14 @@ export async function makeFront20Scenes(tex = {}, anims = {}) {
       px(P.ink, 63, 66, 20, 17); px(P.mud3, 63, 66, 20, 2); px(P.ink, 70, 56, 1, 11);     // okraj sněhu a dřevěný sloupek zákopu
       floorPlanks(110, P.mud1, P.mud0, P.mud2, 91);
       if (R.bunk) { g.drawImage(R.bunk, 4, 82); }
-      if (R.crate) { g.drawImage(R.crate, 24, 100); }
+      if (R.crate) { g.drawImage(R.crate, 40, 98); }
       // svíčka a hodinky na bedně
       const fl = 1 + Math.sin(t * 13) * 0.5;
-      px(P.pale, 38, 99, 3, 6); px(P.gold, 39, 96, 1, 3); glow(39, 97, 34, 0.34 + 0.05 * fl, '250,200,110');
-      px(P.ink, 33, 105, 14, 1);
+      px(P.pale, 52, 94, 3, 6); px(P.gold, 53, 91, 1, 3); glow(53, 92, 34, 0.34 + 0.05 * fl, '250,200,110');
       const wt = clamp((t - 2.6) / 0.6);
-      if (wt > 0) { px(P.gold, 28 - Math.round((1 - wt) * 6), 100 - Math.round((1 - wt) * 14), 4, 4); px(P.white, 29 - Math.round((1 - wt) * 6), 101 - Math.round((1 - wt) * 14), 2, 2); px(P.mud3, 26 - Math.round((1 - wt) * 6), 102 - Math.round((1 - wt) * 14), 2, 1); }
+      if (wt > 0) { px(P.gold, 44 - Math.round((1 - wt) * 6), 96 - Math.round((1 - wt) * 14), 4, 4); px(P.white, 45 - Math.round((1 - wt) * 6), 97 - Math.round((1 - wt) * 14), 2, 2); px(P.mud3, 42 - Math.round((1 - wt) * 6), 98 - Math.round((1 - wt) * 14), 2, 1); }
       px(P.olive, 8, 76, 10, 5); px(P.ink, 8, 76, 10, 1); px(P.olive2, 9, 78, 8, 2);   // Nilsova přilba na pryčně
-      put(at(N.kneel, t * 0.6 > 1 ? 0 : t, 5) || stand('concord', 'east'), 32, 128);
+      put(at(N.kneel, t * 0.6 > 1 ? 0 : t, 5) || stand('concord', 'east'), 26, 132);
       // pokles postavy: Tobias klečí u bedny
       vignette(0.55);
       g.fillStyle = 'rgba(70,40,20,0.07)'; g.fillRect(0, 0, W, H);
