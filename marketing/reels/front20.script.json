@@ -1,0 +1,23 @@
+{
+ "seconds": 80,
+ "auto": true,
+ "drums": ["day", [], "cta"],
+ "lines": [
+  [0.3, "Day twenty. Rain all day, and for the first time a plane went down.", "day"],
+  [0, "Nils Antonioo came to sector R-S4 on Day eight. A replacement, with clean boots. The men looked at them like a rumor from another world.", "arrive"],
+  [0, "He was number five hundred and twenty seven. The ribbon of the First Thousand.", "ribbon"],
+  [0, "On Day twelve a bullet hit his hand while he passed a mug down the trench. He did not spill a drop.", "hand"],
+  [0, "On Day fifteen he found an enemy harmonica in no man's land. He learned the Hegemony's songs on it.", "harmonica"],
+  [0, "Then Nils became the Concord pilot. Ten days in the air.", "pilot"],
+  [0, "After one flight he found a sweetheart card behind the compass. Seaside. The mechanic swore he never saw it.", "card"],
+  [0, "Today the plane was hit from the ground. It went down in flames behind the lines. Nils did not get out.", "fall"],
+  [0, "In the capital, President Hale asked the generals to stop sending single planes over the machine guns. They will answer in writing.", "leader"],
+  [0, "At R-S4 his brother Tobias put Nils's pocket watch beside the bunk. Tobias takes the post. The family sends another.", "brother"],
+  [0, "Walter Ice, Casimir Daytripper and Edmund Biwott bought War Bonds today. The front thanks them.", "thanks"],
+  [0, "Sixty Hegemony soldiers fell, and seventy four from Concord.", "fell"],
+  [0, "Both hospitals are full. Thirty eight beds each, fifteen men on stretchers.", "hosp"],
+  [0, "The race for the Bone Quarry. Hegemony two forty eight, Concord two seventeen. Three hundred wins the heights.", "race"],
+  [0, "Seventeen new soldiers joined. Twenty four hundred forty two stand on the front now.", "army"],
+  [0, "Pick a side. Hegemony or Concord. Comment it on any post.", "cta"]
+ ]
+}
