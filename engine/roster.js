@@ -12,7 +12,7 @@ import { openRange } from './mapgen.js';
 import { orderDanger, orderRecover, orderShell, orderFire, orderHeal, orderExposed, orderDie, issueOrders } from './orders.js';
 import { resolveShells } from './shells.js';
 import { findCard } from './cards.js';
-import { resolvePilotCall, pilotFire, pilotShoots, pilotSortie, pilotsPublic } from './pilots.js';
+import { resolvePilotCall, autoPilot, pilotFire, pilotShoots, pilotSortie, pilotsPublic } from './pilots.js';
 import { wiringKeyword, joinWiring } from './wiring.js';
 import { raidCall, joinRaid } from './nightraid.js';
 import { battleTick, battlePublic, fillBeds, build as buildStructure, ensureBattle, levelOf, gunsSilent } from './battle.js';
@@ -552,6 +552,7 @@ export function dailyTick(state, theme, story, ctx = {}) {
   state.day++;
   const day = state.day;
   if (decided) decided.day = day; // výsledek vyjde v ranním vydání tohoto dne (vyhodnocuje se před přechodem na nový den)
+  autoPilot(state, theme, day); // uvolněné místo pilota se losuje z nově narukovaných (29. 11.)
   const weather = weatherFor(theme, story, day);
   state.weather = weather?.id ?? null;
   // výpravy: vyhodnocení té z minulého vydání, vyhlášení nové (účastníci dnes nemají běžný zápis)

@@ -65,6 +65,25 @@ export function resolvePilotCall(state, theme, now = null) {
   return out;
 }
 
+// Automatický nový pilot (29. 11., uživatel): když strana nemá pilota (padl nebo se vrátil na zem) a neběží žádný nábor komentářem,
+// los z NOVĚ narukovaných posledních dnů (první generace, živí, ne poručík). Bez nováčků se čeká na další den. Zpráva do novin jako u náboru.
+export function autoPilot(state, theme, day) {
+  state.pilots ??= theme.factions.map(() => null);
+  if (state.pilotCall) return []; // nábor komentářem má přednost
+  const out = [];
+  for (let f = 0; f < theme.factions.length; f++) {
+    if (state.pilots[f]) continue;
+    const pool = state.soldiers.filter((x) => x.faction === f && alive(x) && x.status !== 'wounded' && (x.generation || 1) === 1 && x.archetype !== 'officer' && x.archetype !== 'pilot' && (x.enlisted ?? -99) >= day - 2);
+    if (!pool.length) continue;
+    const s = pool[Math.floor(rngFor(theme.id, 'autopilot', day, f)() * pool.length)];
+    makePilot(state, s, f, theme, day);
+    const text = `${s.name} (@${s.handle}) of the ${short(theme, f)} came up the line as a recruit and drew the sky. The ${short(theme, f)} have a pilot again. Their riflemen get a better view of the enemy trench. Keep your head down, pilot.`;
+    state.news = [...(state.news || []), { day, kind: 'pilot', h: theme.pilot?.newsHead || 'A pilot takes the air', text }];
+    out.push({ f, handle: s.handle, of: pool.length });
+  }
+  return out;
+}
+
 export const flyable = (theme, weatherId) => !(theme.pilot?.grounded || ['storm', 'fog']).includes(weatherId);
 
 // palba puškařů strany s pilotem v dnešním dni (násobek) – letadlo ve vzduchu

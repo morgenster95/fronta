@@ -1569,3 +1569,15 @@ test('News from the world: citáty vůdců a zprávy ze světa bez nevyplněnýc
   }
   for (const [, pools] of Object.entries(story.world.topics)) for (const who of Object.values(pools)) for (const p of (who.t ? [who] : Object.values(who))) for (const t of p.t.concat(p.h)) assert.ok(!/\{(?!hill\}|fallen\})/.test(t), t);
 });
+
+test('autoPilot: uvolněné místo pilota se losuje z nově narukovaných', async () => {
+  const { autoPilot } = await import('./pilots.js');
+  const st = emptyState(theme);
+  st.day = 10;
+  for (let i = 0; i < 6; i++) applyComment(st, { id: `ap${i}`, userId: `u${i}`, username: `rec${i}`, text: i % 2 ? 'CONCORD' : 'HEGEMONY' }, theme, story, map);
+  st.pilots = [null, null];
+  const out = autoPilot(st, theme, st.day);
+  assert.ok(out.length >= 1, 'někdo dostal pilota');
+  for (const o of out) assert.equal(st.soldiers.find((x) => x.handle === o.handle).archetype, 'pilot');
+  assert.equal(autoPilot(st, theme, st.day).length, 0, 'když pilot je, druhý se neurčuje');
+});
