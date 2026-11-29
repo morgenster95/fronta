@@ -32,3 +32,7 @@ Která z dvojic tváří (Vane A/B, Kereth A/B), jména sekundárních postav (R
 - Uživatel: obrázky vůdců musí mít **stejnou velikost pixelu jako sběratelské karty**. Obojí vzniká na archu 208×140 s buňkou 52×70; karta má obraz 44×62 (`docs/mockups/cards/cut_sheet.py --inner 44x62`). Portréty vůdců proto ořezávám na **44×62**, přebarvuji do Trench-24 a pleť na `#db9b71` jako u karet. Hotové: `art/leaders/final/*.png`, srovnání `docs/mockups/leaders_vs_card_scale.png`.
 - **Concord:** vybrán druhý muž zleva z druhého kola (`pol_b`): politik s brýlemi, vousem a šerpou.
 - **Hegemonie:** maršál **bez jizvy, s vlasy, přísný**: osm variant `art/leaders/final/vane3_a..h.png` (arch `art/cine/leaders_sheet3.png`, styl podle `card_sheet_style.png`), přehled `docs/mockups/leaders_marshals_no_scar.png`.
+
+## Čtvrté kolo (29. 11.)
+- **Hegemonie – maršál Vane: vybrán `art/leaders/final/vane3_b.png`** (druhý zleva: přísný, plnovous, čepice, bez jizvy). První ořez useknul hlavu (ořezával se vršek), teď se ořezává od horního okraje postavy, takže je vidět celá hlava (44×62 jako karty).
+- **Concord – politici:** 8 nových variant ve stylu karet `art/leaders/final/pol4_a..h.png` (arch `art/cine/leaders_sheet4.png`), přehled `docs/mockups/leaders_concord_politicians.png`; dřívější `pol_b` z 2. kola zůstává.
