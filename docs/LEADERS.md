@@ -39,3 +39,17 @@ Která z dvojic tváří (Vane A/B, Kereth A/B), jména sekundárních postav (R
 
 ## Páté kolo (29. 11.): oba z čelního pohledu
 - Uživatel: oba vůdci mají být ze stejného úhlu, nejlépe zpředu; Concord byl trochu zboku a měl menší obličej. Nový arch `art/cine/leaders_sheet5.png` (8 Concord politiků zepředu, jako pasová fotografie, velká hlava), ořezy 44×62 `art/leaders/final/pol5_a..h.png`, přehled `docs/mockups/leaders_concord_front.png`, dvojice maršál + Concord `docs/mockups/leaders_pair_front.png`.
+
+## FINÁLE (29. 11.): vůdci stran a „News from the world“
+**Vybráno uživatelem:** Hegemonie `art/leaders/final/vane.png`, Concord `art/leaders/final/kerth_hale.png` (čelní pohled, hvězdová brož přepracována kódem). Dvojice `docs/mockups/leaders_pair_final.png`. Concord vůdce je **muž, politik** (ne velitelka): jméno **Chairman Elias Hale** (NÁVRH jména, čeká na potvrzení; Ilsa Kereth zůstává jako ženská varianta `pol5_e`).
+
+### Lore (anglicky, pro hru a Patreon)
+- **Marshal Orsolt Vane, Hegemony.** Old soldier of three wars. Never seen smiling. He signs every order himself and reads every casualty list before breakfast. He believes the war is won by the side that holds still the longest. Says little. Keeps a list of every ridge his army has lost, and a shorter one of those he plans to take back.
+- **Chairman Elias Hale, Concord.** A former schoolteacher and newspaper man, elected by the Concord league of towns. Wears glasses, a green-and-gold sash and a small gold star on his coat, the star of the league. Never fired a rifle. Believes that a war is a long argument, and that the side with more friends at home wins it. Writes his own speeches.
+- **Tomas Wray, correspondent** (neutral): travels between both capitals and writes what he sees. Narrator of the dispatches.
+
+### Rubrika „News from the world“ (Gazette, NÁVRH, nic v kódu)
+- Krátká zpráva z hlavních měst, v každých novinách max. jedna, asi 2–3× týdně. Podepisuje Tomas Wray, mluví Vane nebo Hale (citace, rozkaz, projev).
+- Začíná **jen příběhově** (žádné herní důsledky), pak případně vazba na události: dobytá kóta, nejtěžší den, nová nemocnice, vítěz závodu dostane telegram od svého vůdce.
+- Vzorové zprávy: „Dispatch from abroad: Marshal Vane ordered the ridge held. The ridge was not asked.“ / „Chairman Hale told the league that the war would be short. He said the same last week.“ / „Wray, our correspondent, was refused entry to both capitals on the same day. He calls it fair.“
+- Patreon: oznámení hotové (`marketing/promo/patreon/post_leaders_1920x1080.jpg`, generuje `marketing/make_patreon_leaders.py`); plošné vysvětlení v Gazette až po schválení.
