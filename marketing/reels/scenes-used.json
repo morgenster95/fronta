@@ -149,6 +149,11 @@
    "hangar (dílna, kartička Seaside)",
    "dugout (kryt, hodinky)",
    "crash on map (pád do země nikoho, výbuch)"
+  ],
+  "front21": [
+   "road (zamrzlá cesta k frontě, nováčci, seržant)",
+   "blackboard (polní dílna shora, tabule na křídle letadla)",
+   "lot on map (proměna medika v pilota)"
   ]
  }
 }
