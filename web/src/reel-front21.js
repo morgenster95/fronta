@@ -30,7 +30,7 @@ const CSS = `${BASE}${FX_CSS}
 #f21-cap { position: absolute; left: 0; right: 0; top: 17%; text-align: center; font-family: 'Silkscreen', monospace; font-size: 28px; letter-spacing: 0.1em; color: #e3d9c3; text-shadow: 4px 4px 0 #0e0d0c; opacity: 0; }
 #f21-cap small { display: block; font-family: 'VT323', monospace; font-size: 34px; letter-spacing: 0.04em; color: #d98f3f; }
 #f21-big { position: absolute; left: 0; right: 0; top: 26%; text-align: center; font-family: 'Silkscreen', monospace; color: #e3d9c3; text-shadow: 6px 6px 0 #0e0d0c; opacity: 0; }
-#f21-big .k { font-size: 30px; letter-spacing: 0.12em; color: #c9b99a; } #f21-big b { display: block; font-size: 120px; font-weight: 400; color: #c9c26a; line-height: 1; } #f21-big .p { font-size: 30px; color: #d98f3f; margin-top: 10px; }
+#f21-big .k { font-size: 30px; letter-spacing: 0.12em; color: #c9b99a; } #f21-big b { display: block; font-size: 120px; font-weight: 400; color: #c9c26a; line-height: 1; } #f21-big .p { font-size: 22px; color: #d98f3f; margin-top: 10px; padding: 0 4%; }
 #f21-cta { position: absolute; left: 6%; right: 6%; top: 46%; text-align: center; background: rgba(14,13,12,0.94); border: 4px solid #d98f3f; padding: 16px; opacity: 0; }
 #f21-cta .big { font-family: 'Silkscreen', monospace; font-size: 40px; color: #d98f3f; line-height: 1.15; } #f21-cta .sm { font-family: 'VT323', monospace; font-size: 30px; color: #e3d9c3; margin-top: 6px; }
 #f21-cta .url { font-family: 'Silkscreen', monospace; font-size: 24px; color: #e3d9c3; margin-top: 10px; border-top: 2px solid #524a3f; padding-top: 10px; }
