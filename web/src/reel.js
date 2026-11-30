@@ -245,6 +245,14 @@ export function startReel({ name, app, cam, life, map, theme, soldiers, ui, tick
       window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
     });
   }
+  if (name === 'war20') {
+    // Náborový reel „Day 1 → Day 20“ (30. 11.): výbuchy, komentář = voják, role v 8 směrech, montáž dnů, deník a rod, výzva (reel-war20.js)
+    return import('./reel-war20.js').then(async ({ startWar20Reel }) => {
+      await startWar20Reel({ cam, life, map, theme, soldiers, tex, anims });
+      const frame = window.__reel.frame;
+      window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
+    });
+  }
   if (name === 'front20') {
     // Day reel Day 20 (29. 11.): Nils Antonioo, pilot Concordu, poslední let (reel-front20.js)
     return import('./reel-front20.js').then(async ({ startDay20Reel }) => {
