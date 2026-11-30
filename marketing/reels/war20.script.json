@@ -9,8 +9,18 @@
  "lines": [
   [
    0.2,
-   "Day twenty. The guns never stop. Which side are you on?",
+   "This soldier is a real player.",
    "hook"
+  ],
+  [
+   0,
+   "So is every one of them.",
+   "scale"
+  ],
+  [
+   0,
+   "Which side are you on?",
+   "which"
   ],
   [
    0,

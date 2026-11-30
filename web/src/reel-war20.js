@@ -17,8 +17,8 @@ const CSS = `${BASE}${FX_CSS}
 #w-snow { object-fit: fill; }
 .w-stamp { position: absolute; left: 0; right: 0; text-align: center; font-family: 'Silkscreen', monospace; color: #e3d9c3; text-shadow: 6px 6px 0 #0e0d0c; opacity: 0; letter-spacing: 0.06em; }
 .w-stamp b { color: #d98f3f; font-weight: 400; }
-#w-day20 { top: 30%; font-size: 104px; } #w-day1 { top: 18%; font-size: 92px; }
-#w-hooktxt { top: 47%; font-size: 30px; line-height: 1.25; padding: 0 6%; }
+#w-real { top: 12%; font-size: 52px; line-height: 1.1; } #w-all { top: 12%; font-size: 46px; line-height: 1.15; } #w-all small { font-size: 26px; color: #c9b99a; } #w-realtag { left: 50%; top: 58%; } #w-day1 { top: 18%; font-size: 92px; }
+#w-hooktxt { top: 40%; font-size: 30px; line-height: 1.25; padding: 0 6%; }
 #w-hooktxt span { background: rgba(14,13,12,0.9); padding: 4px 12px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .w-dayst { position: absolute; left: 6%; top: 14%; font-family: 'Silkscreen', monospace; opacity: 0; }
 .w-dayst .d { display: inline-block; background: #7e3b2a; color: #e3d9c3; font-size: 40px; padding: 4px 14px; text-shadow: 3px 3px 0 #0e0d0c; transform: rotate(-3deg); }
@@ -80,11 +80,17 @@ export async function startWar20Reel({ cam, life, theme, soldiers, tex, anims })
   const posOf = (q) => (q?.sprite ? { x: q.sprite.x, y: q.sprite.y } : q);
   const hA = posOf(at(fH, 0.5)), hB = posOf(at(fH, 0.25)), cA = posOf(at(fC, 0.5)), cB = posOf(at(fC, 0.7));
   const planes = window.__front?.planeFx;
+  const starMedal = theme.support?.star?.medal;
+  const realOne = fC.find((q) => starMedal && q.medals?.includes(starMedal)) || at(fC, 0.35);
+  const rP = posOf(realOne);
+  const all = live.filter((q) => q.sprite);
+  const xs = all.map((q) => q.x), minX = Math.min(...xs), maxX = Math.max(...xs);
 
   // ---- výbuchy (skutečné granáty ve hře) ----
   let seed = 7; const R = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
   const SHELLS = [];
   const salvo = (t0, t1, P, n, spread = [150, 70]) => { for (let i = 0; i < n; i++) SHELLS.push([t0 + (t1 - t0) * (i / n) + R() * 0.08, P.x + (R() - 0.5) * 2 * spread[0], P.y + (R() - 0.5) * 2 * spread[1], i % 3 === 0]); };
+  for (let i = 0; i < 34; i++) { const tS = tt.scale + 0.25 + (tt.day1 - tt.scale - 0.4) * (i / 34) + R() * 0.05; const side = i % 2 ? fH : fC; const q = side[Math.floor(R() * side.length)] || rP; SHELLS.push([tS, (q.x ?? rP.x) + (R() - 0.5) * 60, (q.y ?? rP.y) + (R() - 0.5) * 40, i % 4 === 0]); }
   salvo(tt.harder + 0.2, tt.m3 - 0.1, { x: hA.x, y: hA.y - 70 }, 9, [150, 50]);
   salvo(tt.m3 + 0.1, tt.m8 - 0.1, hB, 7, [110, 50]);
   SHELLS.sort((a, b) => a[0] - b[0]);
@@ -121,7 +127,8 @@ export async function startWar20Reel({ cam, life, theme, soldiers, tex, anims })
   const HOOK = [[0.05, 68, 156, 36], [0.5, 26, 168, 26], [0.9, 108, 146, 32], [1.3, 56, 136, 44], [1.75, 100, 172, 30], [2.2, 22, 146, 34], [2.65, 80, 160, 46], [3.1, 38, 154, 32], [3.55, 112, 164, 38]];
   // ---- kamera ----
   const K = [
-    [0, hA.x, hA.y - 30, 2.6, 'cut'], [tt.day1 - 0.01, hA.x + 30, hA.y - 30, 3.0],
+    [0, rP.x, rP.y - 12, 6.0, 'cut'], [tt.scale, rP.x, rP.y - 12, 6.6],
+    [tt.scale + 0.35, rP.x, rP.y - 20, 3.0], [tt.scale + 0.7, (rP.x * 2 + (minX + maxX) / 2) / 3, (rP.y + noMan) / 2, 1.2], [tt.scale + 1.1, (minX + maxX) / 2, noMan, 0.45], [tt.scale + 1.6, (minX + maxX) / 2, noMan, 0.2], [tt.day1 - 0.01, (minX + maxX) / 2 + 80, noMan, 0.22],
     [tt.comment, nP.x, nP.y - 10, 3.6, 'cut'], [tt.roles - 0.01, nP.x, nP.y - 10, 4.0],
     [tt.roles, cA.x, cA.y - 30, 1.8, 'cut'], [tt.harder, cA.x + 40, cA.y - 30, 1.8],
     [tt.harder, hA.x - 60, hA.y - 90, 2.6, 'cut'], [tt.m3 - 0.01, hA.x + 60, hA.y - 90, 2.8],
@@ -139,8 +146,8 @@ export async function startWar20Reel({ cam, life, theme, soldiers, tex, anims })
   const camAt = camPath(K.sort((p, q) => p[0] - q[0]));
   const sub = subtitles(vo);
   const cuts = ['day1', 'comment', 'roles', 'harder', 'm3', 'm8', 'm9', 'm12', 'm15', 'm17', 'crash', 'diary', 'joinC', 'joinH', 'cta'];
-  const fx = transitions([...cuts.map((k, i) => [tt[k], ['m3', 'm8', 'm9', 'm12', 'm15', 'm17'].includes(k) ? 'whip' : k === 'day1' || k === 'crash' ? 'flash' : 'black', 0.3]), ...HOOK.map((b) => [b[0] + 0.02, 'punch'])].sort((a, b) => a[0] - b[0]));
-  const SFX = [...HOOK.map(([t, , , r]) => [t, 'boomv', r > 20 ? 0.6 : 0.4]), ...SHELLS.map(([t, , , big]) => [t, 'boomv', big ? 0.55 : 0.3]), [tt.joinC, 'drum', 0], [tt.joinH, 'drum', 0], [tt.day1, 'drum', 0], [spawnT, 'drum', 0], ...['m3', 'm8', 'm9', 'm12', 'm15', 'm17'].map((k) => [tt[k], 'drum', 0]), [hitT, 'boomv', 0.6], [tt.cta, 'drum', 0], [END - 1.3, 'end', 0]];
+  const fx = transitions([...cuts.map((k, i) => [tt[k], ['m3', 'm8', 'm9', 'm12', 'm15', 'm17'].includes(k) ? 'whip' : k === 'day1' || k === 'crash' ? 'flash' : 'black', 0.3]), [tt.scale + 0.05, 'whip'], [tt.which, 'flash']].sort((a, b) => a[0] - b[0]));
+  const SFX = [[tt.hook, 'drum', 0], [tt.scale, 'drum', 0], [tt.which, 'drum', 0], ...SHELLS.map(([t, , , big]) => [t, 'boomv', big ? 0.55 : 0.3]), [tt.joinC, 'drum', 0], [tt.joinH, 'drum', 0], [tt.day1, 'drum', 0], [spawnT, 'drum', 0], ...['m3', 'm8', 'm9', 'm12', 'm15', 'm17'].map((k) => [tt[k], 'drum', 0]), [hitT, 'boomv', 0.6], [tt.cta, 'drum', 0], [END - 1.3, 'end', 0]];
 
   // ---- DOM ----
   document.body.classList.add('reel');
@@ -154,7 +161,9 @@ export async function startWar20Reel({ cam, life, theme, soldiers, tex, anims })
     <canvas id="w-art" width="90" height="160"></canvas>
     <canvas id="w-roles" width="270" height="480"></canvas>
     <canvas id="w-snow" width="135" height="240"></canvas>
-    <div id="w-day20" class="w-stamp">DAY <b>20</b></div>
+    <div id="w-real" class="w-stamp">THIS IS A<br><b>REAL PLAYER</b></div>
+    <div id="w-realtag" class="w-tag">${realOne?.name || ''}<small>@${realOne?.handle || ''}</small></div>
+    <div id="w-all" class="w-stamp">SO ARE ALL<br><b>${all.length.toLocaleString('en-US')}</b> OF THEM<br><small>DAY 20 OF THE WAR</small></div>
     <div id="w-day1" class="w-stamp">DAY <b>1</b></div>
     <div id="w-hooktxt" class="w-stamp"><span>WHICH SIDE<br>ARE YOU ON?</span></div>
     <div id="w-joinC" class="w-lead"><img src="/assets/leaders/hale.png" alt=""><div><div class="k">JOIN THE CONCORD</div><div class="nm">PRESIDENT ELIAS HALE</div><div class="q">“Wings need a field.”</div></div></div>
@@ -225,6 +234,7 @@ export async function startWar20Reel({ cam, life, theme, soldiers, tex, anims })
     const sky = t >= tt.m9 && t < tt.m12;
     if (!sky) for (const p of planes?.planes || []) { hide(p.body); hide(p.shadow); }
     if (t >= tt.comment && t < spawnT) hide(newbie?.sprite);
+    if (t < tt.scale + 0.2) for (const q of live) if (q !== realOne && q.sprite && Math.abs(q.sprite.x - rP.x) < 22 && Math.abs(q.sprite.y - rP.y) < 26) { hide(q.sprite); hide(q.dogSprite); }
     if (t >= tt.m12 && t < tt.m15) for (const q of live) if (q !== dogMan && q.sprite && Math.abs(q.sprite.x - posOf(dogMan).x) < 26 && Math.abs(q.sprite.y - posOf(dogMan).y) < 30) { hide(q.sprite); hide(q.dogSprite); }
   };
 
@@ -267,11 +277,10 @@ export async function startWar20Reel({ cam, life, theme, soldiers, tex, anims })
     fight.update(t);
     paint({ ...f, black: Math.max(f.black, t > END - 0.6 ? clamp01((t - END + 0.6) / 0.5) : 0) }, 0);
     // hook (kreslená palba) a Den 1
-    const hkOn = t < tt.day1;
-    if (hkOn) drawHook(t);
-    show('#w-hook', hkOn ? 1 : 0);
-    slam($('#w-day20'), t, 0.25, tt.day1 - 0.05, 1.5, -3);
-    slam($('#w-hooktxt'), t, Math.max(0.9, tt.hook + 1.0), tt.day1 - 0.05, 1.3, 0);
+    slam($('#w-real'), t, 0.15, tt.scale - 0.05, 1.4, -2);
+    show('#w-realtag', t >= 0.3 && t < tt.scale ? 0.95 : 0);
+    slam($('#w-all'), t, tt.scale + 0.9, tt.which - 0.05, 1.3, 0);
+    slam($('#w-hooktxt'), t, tt.which + 0.05, tt.day1 - 0.05, 1.3, 0);
     const d1 = t >= tt.day1 && t < tt.comment;
     if (d1) drawDay1(t - tt.day1);
     show('#w-art', d1 ? 1 : 0);
