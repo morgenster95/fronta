@@ -136,7 +136,7 @@ export async function startDay21Reel({ cam, soldiers, tex, anims }) {
     for (const pb of fr?.orderFx?.pillboxes || []) if (Math.abs(pb.s.x - P.x) < 60 && Math.abs(pb.s.y - P.y) < 60) { hide(pb.s); hide(pb.fl); }
   };
 
-  const CAPS = [[tt.road, tL, 'DAY 20', 'up the frozen road'], [tL, tt.fly, 'DAY 21', 'the lot'], [tt.wing, tt.sniper, 'TODAY', 'a field workshop']];
+  const CAPS = [[tt.road, tL, 'DAY 20', 'up the frozen road'], [tL, tt.fly, 'DAY 21', 'the lot']];
   function frame(t) {
     const f = fx(t);
     let [x, y, z] = camAt(t);

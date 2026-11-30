@@ -48,28 +48,32 @@ export async function makeFront21Scenes(tex = {}, anims = {}) {
       for (let k = 0; k < 70; k++) { const sx = (hash(k, 1, 5) * W + t * 5) % W, sy = (hash(k, 2, 5) * H + t * (14 + (k % 4) * 4)) % H; px(P.white, Math.round(sx), Math.round(sy), 1, 1); }
       vignette(0.45);
     },
-    // ---- polní dílna, křídlo s tabulí (90×160) ----
+    // ---- polní dílna shora (135×240, perspektiva hry): letadlo na sněhu, na horním křídle přibitá školní tabule ----
     blackboard(t) {
-      size(90, 160);
-      field(0, 0, W, 70, [P.steel, P.grey, P.pale], (x, y) => 0.25 + 0.5 * (y / 70) + 0.05 * hash(x >> 2, y >> 1, 2));                  // zamračená obloha
-      for (let x = 0; x < W; x++) { const h = 4 + Math.floor(hash(x >> 2, 6, 2) * 5); px(P.mud1, x, 70 - h, 1, h); }
-      field(0, 68, W, H, [P.white, P.pale, P.bone], (x, y) => 0.1 + 0.5 * ((y - 68) / 92) + 0.15 * hash(x >> 1, y >> 1, 3));
-      // plachta dílny nad hlavou (zboku) a kozy pod křídlem
-      px(P.ink, 0, 20, W, 3); px(P.olive2, 0, 23, W, 6); for (let x = 0; x < W; x += 6) px(P.olive, x, 23, 3, 6); px(P.ink, 6, 23, 2, 80); px(P.ink, 82, 23, 2, 80);
-      // křídlo zboku: dlouhé plátno s žebry, uprostřed díra záplatovaná školní tabulí
-      px(P.ink, 6, 84, 78, 12); px(P.olive, 7, 85, 76, 10); for (let x = 10; x < 82; x += 7) px(P.olive2, x, 85, 1, 10); px(P.olive3, 7, 85, 76, 1);
-      px(P.ink, 34, 82, 24, 16); px(P.dark, 35, 83, 22, 14); px(P.mud3, 34, 82, 24, 1); px(P.mud3, 34, 97, 24, 1);              // tabule s rámem
-      const chalk = ['2+2=4', 'CAT', 'MAP']; px(P.white, 37, 85, 8, 1); px(P.white, 37, 88, 5, 1); px(P.white, 47, 86, 7, 1); px(P.white, 38, 92, 14, 1); px(P.white, 50, 91, 4, 3); // křída (zbytky školní hodiny)
-      for (const x of [33, 58]) for (const y of [83, 96]) px(P.steel, x, y, 2, 2);                                              // hřebíky
-      px(P.ink, 14, 96, 3, 22); px(P.ink, 72, 96, 3, 22); px(P.mud2, 12, 116, 7, 2); px(P.mud2, 70, 116, 7, 2);                   // kozy
-      // mechanik zatlouká hřebík (kladivo se zvedá a padá), druhý drží křídlo
+      size(135, 240);
+      field(0, 0, W, H, [P.white, P.pale, P.bone, P.sand], (x, y) => 0.15 + 0.25 * hash(x >> 2, y >> 2, 5) + 0.15 * hash(x >> 4, y >> 4, 6)); // ušlapaný sníh
+      for (let y = 0; y < H; y += 2) { px(P.bone, 18 + Math.round(Math.sin(y / 13) * 3), y, 2, 1); px(P.bone, 112 + Math.round(Math.sin(y / 11) * 3), y, 2, 1); } // stopy kol
+      for (let k = 0; k < 40; k++) { const x = Math.floor(hash(k, 1, 7) * W), y = Math.floor(hash(k, 2, 7) * H); px(P.sand, x, y, 2, 1); }
+      // bedna s nářadím a plechovky
+      px(P.ink, 96, 170, 20, 12); px(P.mud3, 97, 171, 18, 10); px(P.mud2, 97, 176, 18, 1); px(P.steel, 100, 168, 3, 3); px(P.steel, 106, 167, 2, 4);
+      px(P.ink, 20, 186, 7, 8); px(P.rust, 21, 187, 5, 6); px(P.ink, 28, 188, 6, 6); px(P.olive, 29, 189, 4, 4);
+      // letadlo ze hry (shora), uprostřed
+      g.fillStyle = 'rgba(0,0,0,0.22)'; g.beginPath(); g.ellipse(72, 132, 42, 16, 0, 0, Math.PI * 2); g.fill();
+      if (planeImg.a) g.drawImage(planeImg.a, 20, 66);
+      // školní tabule přibitá přes díru v horním křídle (dřevěný rám, břidlice, zbytky křídy z hodiny)
+      const bx = 68, by = 86;                     // horní křídlo letadla: x 66–87, nad trupem
+      px(P.ink, bx - 1, by - 1, 18, 16); px(P.mud3, bx, by, 16, 14); px(P.dark, bx + 1, by + 1, 14, 12);
+      px(P.white, bx + 3, by + 3, 5, 1); px(P.white, bx + 3, by + 5, 3, 1); px(P.white, bx + 9, by + 4, 4, 1); px(P.white, bx + 3, by + 9, 9, 1); px(P.pale, bx + 11, by + 8, 2, 2);
+      for (const [x, y] of [[bx, by], [bx + 15, by], [bx, by + 13], [bx + 15, by + 13]]) px(P.steel, x, y, 1, 1);
+      // mechanik u křídla zatlouká hřebík (kladivo se zvedá), druhý drží tabuli; nikdo nestojí na letadle
       const hit = (t * 2.2) % 1 < 0.25;
-      put(stand('concord', 'north'), 46, 132);
-      px(P.mud3, 50, hit ? 100 : 94, 1, 6); px(P.steel, 49, hit ? 99 : 93, 3, 2);
-      if (hit) { px(P.white, 57, 96, 1, 1); px(P.gold, 59, 95, 1, 1); }
-      put(stand('concord', 'west'), 76, 134);
-      for (let k = 0; k < 40; k++) px(P.white, Math.round((hash(k, 1, 8) * W + t * 3) % W), Math.round((hash(k, 2, 8) * H + t * 16) % H), 1, 1);
-      vignette(0.45);
+      put(stand('concord', 'west'), 100, 100);   // stojí vedle křídla (mimo letadlo), sahá kladivem na tabuli
+      px(P.mud3, 88, hit ? 90 : 85, 5, 1); px(P.steel, 86, hit ? 89 : 84, 2, 3);
+      if (hit) { px(P.white, 85, 91, 1, 1); px(P.gold, 84, 89, 1, 1); }
+      put(stand('concord', 'north'), 76, 192);   // druhý mechanik pod letadlem, dívá se na práci
+      put(stand('concord', 'north'), 104, 214);
+      for (let k = 0; k < 50; k++) px(P.white, Math.round((hash(k, 1, 8) * W + t * 3) % W), Math.round((hash(k, 2, 8) * H + t * 18) % H), 1, 1);
+      vignette(0.4);
     },
   };
   return { canvas, draw(name, t) { scenes[name]?.(Math.max(0, t)); } };
