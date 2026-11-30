@@ -41,12 +41,12 @@ const CSS = `${BASE}${FX_CSS}
 #w-diary .nm { font-family: 'Silkscreen', monospace; font-size: 28px; color: #0e0d0c; } #w-diary .rk { font-family: 'VT323', monospace; font-size: 26px; color: #524a3f; }
 #w-diary .e { font-family: 'VT323', monospace; font-size: 27px; color: #1c1a17; line-height: 1.12; margin-top: 10px; min-height: 30px; }
 #w-diary .e b { font-family: 'Silkscreen', monospace; font-size: 18px; color: #7e3b2a; font-weight: 400; margin-right: 6px; }
-#w-fallen { position: absolute; right: 8%; top: 13%; font-family: 'Silkscreen', monospace; font-size: 30px; color: #a33b2b; border: 4px solid #a33b2b; padding: 4px 10px; transform: rotate(-12deg); opacity: 0; background: rgba(227,217,195,0.6); }
+#w-fallen { position: absolute; right: 6%; top: 21%; font-family: 'Silkscreen', monospace; font-size: 30px; color: #a33b2b; border: 4px solid #a33b2b; padding: 4px 10px; transform: rotate(-12deg); opacity: 0; background: rgba(227,217,195,0.6); }
 #w-heir { position: absolute; left: 5%; right: 5%; top: 62%; text-align: center; font-family: 'Silkscreen', monospace; font-size: 30px; color: #e3d9c3; background: rgba(14,13,12,0.94); border: 4px solid #c9c26a; padding: 12px; opacity: 0; }
 #w-heir small { display: block; font-family: 'VT323', monospace; font-size: 28px; color: #c9c26a; margin-top: 4px; }
 #w-army { position: absolute; left: 0; right: 0; top: 28%; text-align: center; font-family: 'Silkscreen', monospace; opacity: 0; }
 #w-army .k { font-size: 28px; color: #c9b99a; letter-spacing: 0.1em; text-shadow: 3px 3px 0 #0e0d0c; } #w-army b { display: block; font-size: 110px; font-weight: 400; color: #c9c26a; text-shadow: 6px 6px 0 #0e0d0c; line-height: 1; }
-#w-army .s { margin-top: 12px; font-size: 30px; color: #e3d9c3; } #w-army .s span { background: rgba(14,13,12,0.9); padding: 4px 12px; margin: 0 6px; }
+#w-army .s { margin-top: 12px; font-size: 24px; color: #e3d9c3; display: flex; justify-content: center; gap: 10px; } #w-army .s span { background: rgba(14,13,12,0.9); padding: 4px 10px; white-space: nowrap; }
 #w-cta { position: absolute; left: 6%; right: 6%; top: 52%; text-align: center; background: rgba(14,13,12,0.95); border: 4px solid #d98f3f; padding: 16px; opacity: 0; }
 #w-cta .big { font-family: 'Silkscreen', monospace; font-size: 40px; color: #d98f3f; line-height: 1.15; } #w-cta .sm { font-family: 'VT323', monospace; font-size: 32px; color: #e3d9c3; margin-top: 6px; }
 #w-cta .url { font-family: 'Silkscreen', monospace; font-size: 24px; color: #e3d9c3; margin-top: 10px; border-top: 2px solid #524a3f; padding-top: 10px; }
@@ -83,6 +83,7 @@ export async function startWar20Reel({ cam, life, theme, soldiers, tex, anims })
   const SHELLS = [];
   const salvo = (t0, t1, P, n, spread = [150, 70]) => { for (let i = 0; i < n; i++) SHELLS.push([t0 + (t1 - t0) * (i / n) + R() * 0.08, P.x + (R() - 0.5) * 2 * spread[0], P.y + (R() - 0.5) * 2 * spread[1], i % 3 === 0]); };
   salvo(0.0, tt.day1 - 0.1, hA, 11, [120, 60]);
+  salvo(tt.harder + 0.2, tt.m3 - 0.1, hA, 8, [160, 70]);
   salvo(tt.m3 + 0.1, tt.m8 - 0.1, hB, 7, [110, 50]);
   SHELLS.sort((a, b) => a[0] - b[0]);
   planes?.placeAt?.(1, 1.2, hA.x);
@@ -120,7 +121,7 @@ export async function startWar20Reel({ cam, life, theme, soldiers, tex, anims })
     [0, hA.x, hA.y - 30, 2.6, 'cut'], [tt.day1 - 0.01, hA.x + 30, hA.y - 30, 3.0],
     [tt.comment, nP.x, nP.y - 10, 3.6, 'cut'], [tt.roles - 0.01, nP.x, nP.y - 10, 4.0],
     [tt.roles, cA.x, cA.y - 30, 1.8, 'cut'], [tt.harder, cA.x + 40, cA.y - 30, 1.8],
-    [tt.harder, hA.x, hA.y - 40, 1.3, 'cut'], [tt.m3 - 0.01, hA.x + 120, hA.y - 40, 1.5],
+    [tt.harder, hA.x - 60, hA.y - 30, 2.2, 'cut'], [tt.m3 - 0.01, hA.x + 60, hA.y - 30, 2.4],
     [tt.m3, hB.x, hB.y - 10, 2.6, 'cut'], [tt.m8 - 0.01, hB.x + 20, hB.y - 10, 2.8],
     [tt.m8, raid ? raid.x : hA.x, (raid ? raid.y : hA.y) - 10, 4.2, 'cut'], [tt.m9 - 0.01, raid ? raid.x : hA.x, (raid ? raid.y : hA.y) - 10, 4.4],
     [tt.m12, posOf(dogMan).x, posOf(dogMan).y - 8, 4.6, 'cut'], [tt.m15 - 0.01, posOf(dogMan).x + 6, posOf(dogMan).y - 8, 4.8],
