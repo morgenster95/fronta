@@ -1,0 +1,66 @@
+{
+ "seconds": 70,
+ "auto": true,
+ "drums": [
+  "day",
+  [],
+  "cta"
+ ],
+ "lines": [
+  [
+   0.3,
+   "Day twenty one. The mud froze hard in the night.",
+   "day"
+  ],
+  [
+   0,
+   "Yesterday a new man came up the line with a tin of tobacco and nothing else. Nils Koalaman. A medic.",
+   "road"
+  ],
+  [
+   0,
+   "This morning the lot picked him. One day after the last Nils went down, another Nils takes the sky.",
+   "lot"
+  ],
+  [
+   0,
+   "His plane is over the Hegemony trench right now. Concord riflemen shoot better again.",
+   "fly"
+  ],
+  [
+   0,
+   "Metal is short. A reporter saw a plane come home with one wing patched with a school blackboard.",
+   "wing"
+  ],
+  [
+   0,
+   "On the other side, Clement Lancegribko, a Hegemony rifleman, now has six kills. No living Hegemony soldier has more.",
+   "sniper"
+  ],
+  [
+   0,
+   "Seventy nine Hegemony soldiers fell, and sixty two from Concord.",
+   "fell"
+  ],
+  [
+   0,
+   "Both hospitals are full. Forty three men wait on stretchers.",
+   "hosp"
+  ],
+  [
+   0,
+   "The race for the Bone Quarry. Hegemony two fifty nine, Concord two thirty one. Forty one more, and the heights belong to the Hegemony.",
+   "race"
+  ],
+  [
+   0,
+   "Twenty one new soldiers joined yesterday.",
+   "army"
+  ],
+  [
+   0,
+   "Pick a side. Comment HEGEMONY or CONCORD. A new recruit could be the next pilot.",
+   "cta"
+  ]
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "_": "Day reel Day 21 – noviny 30. 11. 13:00 UTC (state.day 22); hrdina = Nils Koalaman (koalaman612, Concord, narukoval Day 20 jako medik, dnes los pilota z nováčků). Zpráva ze světa: křídlo záplatované tabulí (Wray). Clement „Hollow“ Lancegribko (lancegribko, Hegemonie, puškař) 6 zabití.",
+ "label": 21,
+ "fell": [
+  79,
+  62
+ ],
+ "hit": [
+  255,
+  218
+ ],
+ "stretchers": [
+  25,
+  18
+ ],
+ "beds": 38,
+ "joined": [
+  7,
+  14
+ ],
+ "army": [
+  1166,
+  1301
+ ],
+ "race": [
+  259,
+  231
+ ],
+ "hero": {
+  "handle": "koalaman612",
+  "name": "Nils Koalaman",
+  "sector": "M-F4"
+ },
+ "sniper": {
+  "handle": "lancegribko",
+  "name": "Clement \"Hollow\" Lancegribko",
+  "kills": 6
+ }
+}
