@@ -5,6 +5,7 @@
 import { CSS as BASE } from './reel-day1.js';
 import { FX_CSS, cues, camPath, subtitles, transitions, fxLayers, slam, clamp01, win, easeOut, typed } from './reel-kit.js';
 import { makeFight } from './fight-fx.js';
+import maskSrc from '../../art/cine/gas_mask_portrait.png';
 import script from '../../marketing/reels/gas.script.json';
 
 const files = import.meta.glob('../../marketing/reels/gas.vo.json', { eager: true, import: 'default' });
@@ -16,7 +17,7 @@ const CSS = `${BASE}${FX_CSS}
 #g-gas { top: 24%; font-size: 150px; letter-spacing: 0.04em; }
 #g-sub { top: 24%; font-size: 40px; color: #e3d9c3; line-height: 1.2; padding: 0 6%; }
 #g-sub span, #g-list span { background: rgba(14,13,12,0.9); padding: 4px 12px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-#g-list { top: 15%; font-size: 40px; line-height: 1.35; color: #e3d9c3; } #g-list b { color: #c9c26a; font-weight: 400; }
+#g-list { top: 8%; font-size: 40px; line-height: 1.35; color: #e3d9c3; } #g-list b { color: #c9c26a; font-weight: 400; }
 #g-cmt { position: absolute; left: 5%; right: 5%; top: 9%; background: rgba(250,250,250,0.97); border-radius: 18px; padding: 14px 18px; font-family: -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; color: #111; opacity: 0; box-shadow: 0 8px 0 rgba(0,0,0,0.35); }
 #g-cmt .row { display: flex; gap: 12px; align-items: center; } #g-cmt .av { width: 46px; height: 46px; border-radius: 50%; background: linear-gradient(135deg, #c9c26a, #4a5416); flex: none; }
 #g-cmt .u { font-weight: 700; font-size: 22px; } #g-cmt .t { font-size: 38px; font-weight: 700; letter-spacing: 0.04em; min-height: 44px; }
@@ -144,11 +145,11 @@ export async function startGasReel({ cam, theme, soldiers, tex, anims }) {
     cg.fillStyle = `rgba(154,167,42,${(0.12 * dens).toFixed(3)})`; cg.fillRect(0, 0, 270, 480);
   }
   const mc = $('#g-maskcv'), mg = mc.getContext('2d'); mg.imageSmoothingEnabled = false;
-  const maskArt = maskCanvas();
+  const maskArt = await new Promise((res) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(maskCanvas()); i.src = maskSrc; }); // portrét z PixelLabu (art/cine/gas_mask_portrait.png), záloha = maska kreslená v kódu
   function drawMask(t) {
     mg.clearRect(0, 0, 270, 480);
-    const k = easeOut(clamp01(t / 0.5)), z = 5 + 0.4 * Math.sin(t * 2);
-    const w = 40 * z, h = 46 * z;
+    const k = easeOut(clamp01(t / 0.5)), z = (maskArt.width > 50 ? 3.5 : 5) + 0.12 * Math.sin(t * 2);
+    const w = maskArt.width * z, h = maskArt.height * z;
     mg.drawImage(maskArt, Math.round(135 - w / 2), Math.round(260 - h / 2 - (1 - k) * 40), Math.round(w), Math.round(h));
     // lehké pulzování zeleného světla za maskou (dýchání v masce)
     const gr = mg.createRadialGradient(135, 250, 20, 135, 250, 160); gr.addColorStop(0, `rgba(190,200,70,${(0.18 + 0.08 * Math.sin(t * 5)).toFixed(3)})`); gr.addColorStop(1, 'rgba(190,200,70,0)'); mg.fillStyle = gr; mg.fillRect(0, 0, 270, 480);
