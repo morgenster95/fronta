@@ -65,8 +65,9 @@ export async function startDay21Reel({ cam, soldiers, tex, anims }) {
   const rect = (g, col, x, y, w, h) => { g.fillStyle = col; g.fillRect(x, y, w, h); };
   // los: důstojník přinese pilotní čepici, medik Nils se v záblesku promění v pilota a odejde k letadlu
   const tL = tt.lot, swap = tL + 2.6;
-  fight.puppet({ x: H.x + 60, y: H.y + 4, from: tL, to: tt.fly, keys: [{ t0: tL, key: 'concord', anim: 'walk', dir: 'west', fps: 6, loop: true, move: [H.x + 18, H.y + 4, 1.8] }, { t0: tL + 1.8, key: 'concord_officer', dir: 'west' }] });
-  fight.puppet({ x: H.x, y: H.y + 4, from: tL, to: tt.fly, hide: hero, keys: [{ t0: tL, key: 'concord_medic', dir: 'east' }, { t0: tL + 1.9, key: 'concord_medic', dir: 'east' }, { t0: swap, key: 'concord_pilot', dir: 'east' }, { t0: swap + 0.9, key: 'concord_pilot', anim: 'walk', dir: 'west', fps: 6, loop: true, move: [H.x - 60, H.y + 4, 2.4] }] });
+  // důstojník stojí vedle Nilse od začátku záběru (nikdo nechodí přes zákop); záblesk a z medika je pilot, zůstane stát na místě
+  fight.puppet({ x: H.x + 18, y: H.y + 4, from: tL, to: tt.fly, keys: [{ t0: tL, key: 'concord_officer', dir: 'west' }] });
+  fight.puppet({ x: H.x, y: H.y + 4, from: tL, to: tt.fly, hide: hero, keys: [{ t0: tL, key: 'concord_medic', dir: 'east' }, { t0: swap, key: 'concord_pilot', dir: 'east' }] });
   const flash = mk(13, 13, (g) => { rect(g, '#e3d9c3', 5, 0, 3, 13); rect(g, '#e3d9c3', 0, 5, 13, 3); rect(g, '#e8d27a', 4, 4, 5, 5); });
   fight.prop({ canvas: flash, from: swap - 0.1, to: swap + 0.25, pos: () => [H.x, H.y - 12] });
 
@@ -97,7 +98,7 @@ export async function startDay21Reel({ cam, soldiers, tex, anims }) {
     <div id="f21-pilot" class="f21-tag" style="border-color:#c9c26a">NILS KOALAMAN<small>the new Concord pilot</small></div>
     <div id="f21-sn" class="f21-tag" style="border-color:#8a9295">CLEMENT LANCEGRIBKO<small>Hegemony rifleman · ${D.sniper.kills} kills</small></div>
     <div id="f21-road" class="f21-card"><div class="k">DAY 20 · NEW ON THE LINE</div><div class="b">A tin of tobacco<br>and nothing else.</div><div class="n">NILS KOALAMAN · MEDIC</div></div>
-    <div id="f21-lot" class="f21-card"><div class="k">DAY 21 · THE LOT</div><div class="b">Drawn from the new recruits.<br>Another Nils takes the sky.</div><div class="n">★ CONCORD PILOT</div></div>
+    <div id="f21-lot" class="f21-card"><div class="k">DAY 21 · THE LOT</div><div class="b">Every new recruit is in the draw.<br>His name came up.</div><div class="n">★ CONCORD PILOT</div></div>
     <div id="f21-fly" class="f21-card"><div class="k">EYES IN THE SKY</div><div class="b">Over the Hegemony trench.</div><div class="n">CONCORD RIFLEMEN SHOOT BETTER</div></div>
     <div id="f21-wray" class="f21-lead"><img src="/assets/leaders/wray.png" alt=""><div><div class="k">NEWS FROM THE WORLD · TOMAS WRAY</div><div class="nm">A BLACKBOARD FOR A WING</div><div class="q">Metal is short on both sides of the line.</div></div></div>
     <div id="f21-fell" class="f21-panel"><div class="t">DAY ${D.label} · CASUALTIES</div><div class="row"><span>HEGEMONY</span><b class="r">${D.fell[0]} FELL</b></div><div class="row"><span>CONCORD</span><b class="r">${D.fell[1]} FELL</b></div><div class="note">${D.hit[0] + D.hit[1]} hit · the mud froze in the night</div></div>
@@ -107,7 +108,7 @@ export async function startDay21Reel({ cam, soldiers, tex, anims }) {
       <div class="row"><span>CONCORD</span><b>${D.race[1]}</b></div><div class="f21-bar"><i style="width:${D.race[1] / 3}%;background:#c9c26a"></i></div>
       <div class="note">${300 - D.race[0]} more and the heights are Hegemony's</div></div>
     <div id="f21-big"><div class="k">ON THE FRONT NOW</div><b>0</b><div class="p">+${D.joined[0] + D.joined[1]} yesterday · Hegemony ${D.joined[0]} · Concord ${D.joined[1]}</div></div>
-    <div id="f21-cta"><div class="big">PICK A SIDE<br>HEGEMONY or CONCORD</div><div class="sm">comment it on any post<br>a new recruit could be the next pilot</div><div class="url">mudandiron.app</div></div>
+    <div id="f21-cta"><div class="big">PICK A SIDE<br>HEGEMONY or CONCORD</div><div class="sm">comment it on any post<br>your soldier could be in tomorrow&#39;s story</div><div class="url">mudandiron.app</div></div>
     <div id="rd-big"></div><div id="rd-sub"></div>`;
   document.body.appendChild(root);
   sc.canvas.id = 'f21-art'; root.prepend(sc.canvas);
@@ -155,7 +156,7 @@ export async function startDay21Reel({ cam, soldiers, tex, anims }) {
     if (cap) { if (capEl.dataset.text !== cap[2]) { capEl.dataset.text = cap[2]; capEl.innerHTML = `${cap[2]}<small>${cap[3]}</small>`; } capEl.style.opacity = win(t, cap[0] + 0.2, cap[1] - 0.2, 0.3); } else capEl.style.opacity = 0;
     // jmenovky pod postavou (nezakrývá titulek)
     tagAt($('#f21-hero'), { x: H.x, y: H.y + 36 }, cam, t >= 1.2 && t < tt.road - 0.2 ? 0.95 : 0, 0);
-    const pilotX = t < swap + 0.9 ? H.x : H.x - 60 * clamp01((t - swap - 0.9) / 2.4);
+    const pilotX = H.x;
     tagAt($('#f21-pilot'), { x: pilotX, y: H.y + 36 }, cam, t >= swap + 0.2 && t < tt.fly - 0.1 ? 0.95 : 0, 0);
     tagAt($('#f21-sn'), { x: SN.x, y: SN.y + 34 }, cam, t >= tt.sniper + 0.3 && t < tt.fell - 0.2 ? 0.95 : 0, 0);
     const T = (id, a, b) => slam($('#f21-' + id), t, a + 0.3, b - 0.3, 1.25, -2);

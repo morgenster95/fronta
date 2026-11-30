@@ -20,7 +20,7 @@ export async function makeFront21Scenes(tex = {}, anims = {}) {
   const put = (c, cx, foot, flip = false) => { if (!c) return; const x = Math.round(cx - c.width / 2), y = Math.round(foot - footOf(c)); if (flip) { g.save(); g.translate(x + c.width, y); g.scale(-1, 1); g.drawImage(c, 0, 0); g.restore(); } else g.drawImage(c, x, y); };
   const at = (arr, t, fps) => (arr?.length ? arr[Math.floor(t * fps) % arr.length] : null);
   const planeImg = { a: await loadAny('/assets/props/plane_con_0.png'), b: await loadAny('/assets/props/plane_con_0_pilot.png') };
-  const N = { walkE: A('concord', 'walk', 'east'), walkN: A('concord', 'walk', 'north'), salute: A('concord', 'salute', 'north'), work: A('concord', 'work', 'west'), workE: A('concord', 'work', 'east'), kneel: A('concord', 'kneel', 'east'), pilotWalk: A('concord_pilot', 'walk', 'east'), crawl: A('concord', 'crawl', 'east') };
+  const N = { workW: A('concord', 'work', 'west'), walkE: A('concord', 'walk', 'east'), walkN: A('concord', 'walk', 'north'), salute: A('concord', 'salute', 'north'), work: A('concord', 'work', 'west'), workE: A('concord', 'work', 'east'), kneel: A('concord', 'kneel', 'east'), pilotWalk: A('concord_pilot', 'walk', 'east'), crawl: A('concord', 'crawl', 'east') };
   const stand = (k, d) => S(k, d) || S('concord', d);
   const tiny = (k, d) => S(k, d);
 
@@ -66,10 +66,7 @@ export async function makeFront21Scenes(tex = {}, anims = {}) {
       px(P.white, bx + 3, by + 3, 5, 1); px(P.white, bx + 3, by + 5, 3, 1); px(P.white, bx + 9, by + 4, 4, 1); px(P.white, bx + 3, by + 9, 9, 1); px(P.pale, bx + 11, by + 8, 2, 2);
       for (const [x, y] of [[bx, by], [bx + 15, by], [bx, by + 13], [bx + 15, by + 13]]) px(P.steel, x, y, 1, 1);
       // mechanik u křídla zatlouká hřebík (kladivo se zvedá), druhý drží tabuli; nikdo nestojí na letadle
-      const hit = (t * 2.2) % 1 < 0.25;
-      put(stand('concord', 'west'), 100, 100);   // stojí vedle křídla (mimo letadlo), sahá kladivem na tabuli
-      px(P.mud3, 88, hit ? 90 : 85, 5, 1); px(P.steel, 86, hit ? 89 : 84, 2, 3);
-      if (hit) { px(P.white, 85, 91, 1, 1); px(P.gold, 84, 89, 1, 1); }
+      put(at(N.workW, t, 5) || stand('concord', 'west'), 101, 100);   // mechanik klečí u křídla a tluče (animace práce ze hry)
       put(stand('concord', 'north'), 76, 192);   // druhý mechanik pod letadlem, dívá se na práci
       put(stand('concord', 'north'), 104, 214);
       for (let k = 0; k < 50; k++) px(P.white, Math.round((hash(k, 1, 8) * W + t * 3) % W), Math.round((hash(k, 2, 8) * H + t * 18) % H), 1, 1);
