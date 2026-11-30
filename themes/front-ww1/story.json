@@ -5221,5 +5221,12 @@
     "Gas! The word ran down the trench. {name} got the mask on, tightened the straps, and sat with {his} back to the wall until the cloud thinned.",
     "{name} did what the sergeant said: mask on, eyes shut, count to a hundred. The cloud passed over {place} and {he} came out without a scratch.",
     "A friend pulled {name}'s mask out of the pack and shoved it at {him}. {He} put it on in the dark and lived because of it."
+  ],
+  "killedGas": [
+    "{name} died in the gas at {sector}. {He} never found {his} mask in the dark. The men who did stood over {him} and listened to the cloud go by.",
+    "{name} did not get a mask on at {place}. By the time the cloud thinned, there was nothing left for the medics to do.",
+    "Gas filled the trench at {sector} and {name} lay in the bottom of it. The stretcher bearers came with their masks on. They carried {him} out and covered {his} face.",
+    "{name} was found at {place} with {his} hands at {his} throat and the mask still in the pack. The sergeant read the name aloud and nobody could look at the pack.",
+    "{name} breathed the green air at {sector} for less than a minute. It was enough. The squad wrote the name in the book and pulled their masks tighter."
   ]
 }

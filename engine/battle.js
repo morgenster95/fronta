@@ -160,7 +160,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
   };
   const barrage = activeBarrage(state, day);
   const stats = theme.factions.map(() => ({
-    hits: { bg: 0, shell: 0, fire: {} }, sev: { light: 0, heavy: 0, crit: 0 }, deaths: { nobed: 0, nocare: 0, wounds: 0, shell: 0, shot: 0 },
+    hits: { bg: 0, shell: 0, fire: {} }, sev: { light: 0, heavy: 0, crit: 0 }, deaths: { nobed: 0, nocare: 0, wounds: 0, shell: 0, shot: 0, gas: 0 },
     beds: 0, stretchers: 0, trench: 0, cover: 1, capped: 0, shots: 0,
   }));
   const shelled = new Set();
@@ -385,7 +385,8 @@ export function battleTick(state, theme, story, day, ctx = {}) {
   // 0c) plynový útok (theme.battle.gas, engine/gas.js, 30. 11. 2026): přes obě fronty přejde oblak. V zasažených úsecích se voják bez masky otráví
   //     s pravděpodobností `exposure` (těžce nebo kriticky), s maskou jen málo (netěsná maska); ležící na lůžku v týlu a piloti ve vzduchu plyn nezasáhne.
   const GC = GS(theme), go = state.gas?.open;
-  if (GC && go && go.day < day) {
+  const gasDue = GC && go && (go.openedAt && GC.minHours ? Date.now() - Date.parse(go.openedAt) >= GC.minHours * 3600e3 : go.day < day);
+  if (gasDue) {
     const masked = new Set(go.ids);
     const res = theme.factions.map(() => ({ cloud: 0, men: 0, safe: 0, hit: 0, light: 0, heavy: 0, crit: 0 }));
     const cloudOf = theme.factions.map((_, f) => {
@@ -402,19 +403,21 @@ export function battleTick(state, theme, story, day, ctx = {}) {
       const f = s.faction, rr = rngFor(theme.id, s.id, 'gas', day), ok = masked.has(s.id);
       res[f].men++;
       if (ok && rr() >= (GC.leak ?? 0.03)) { res[f].safe++; if (rr() < (GC.maskNote ?? 0.35)) ev(s, 'gas', eventEntry('gasMasked', s, day, theme, story, {}, today)); continue; }
-      if (!ok && rr() >= (GC.exposure ?? 0.5)) continue;
+      if (!ok && rr() >= (GC.exposure ?? 0.9)) continue;
       const sev = ok ? 'light' : severity(s, GC.severity, rngFor(theme.id, s.id, 'gasSev', day), true);
       if (s.wound && s.wound.sev !== 'light') continue; // už těžce raněný: plyn ho nezhorší (jeho péče se řeší dál)
       wound(s, sev, { gas: true });
       res[f][sev]++; res[f].hit++;
-      ev(s, 'gas', eventEntry(ok ? 'gasLeak' : sev === 'light' ? 'gasLight' : sev === 'heavy' ? 'gasHeavy' : 'gasCrit', s, day, theme, story, {}, today));
+      const lethal = ok ? 0 : sev === 'crit' ? (GC.killCrit ?? 0.9) : sev === 'heavy' ? (GC.killHeavy ?? 0.55) : 0;
+      if (lethal && rngFor(theme.id, s.id, 'gasKill', day)() < lethal) { s.wound.outright = 'gas'; res[f].dead = (res[f].dead || 0) + 1; }
+      if (!s.wound.outright) ev(s, 'gas', eventEntry(ok ? 'gasLeak' : sev === 'light' ? 'gasLight' : sev === 'heavy' ? 'gasHeavy' : 'gasCrit', s, day, theme, story, {}, today));
     }
     const nm = (f) => short(theme, f);
     const totalMasks = res.reduce((a, r) => a + r.safe, 0);
     out.news.push({
       day, kind: 'gas', h: GC.newsHead || 'Gas!',
       text: `Gas rolled over both lines at dawn, a yellow-green cloud that sank into every trench. ${masks(go.ids.length)} soldiers had put on masks; ${totalMasks} of them stood in the cloud and breathed clean air. ` +
-        theme.factions.map((_, f) => `${nm(f)}: ${res[f].hit} gassed (${res[f].crit} critical, ${res[f].heavy} badly, ${res[f].light + 0} lightly) out of ${res[f].men} in the cloud.`).join(' ') + ' Those who slept without a mask are in the hospital tonight.',
+        theme.factions.map((_, f) => `${nm(f)}: ${res[f].men} in the cloud, ${res[f].dead || 0} dead, ${res[f].hit - (res[f].dead || 0)} gassed and alive (${res[f].crit} critical, ${res[f].heavy} badly, ${res[f].light} lightly).`).join(' ') + ' The men without masks lay where the cloud found them.',
       gas: res,
     });
     state.gas.nights = [...(state.gas.nights || []), { day, media: go.media, masks: go.ids.length, sides: res }].slice(-30);
@@ -577,12 +580,12 @@ export function battleTick(state, theme, story, day, ctx = {}) {
   const cap = theme.factions.map((_, f) => Math.max(cfg.maxDeaths.min, Math.floor(alive[f] * cfg.maxDeaths.share)));
   const die = (s, kind, cause, vars = {}, raid = false) => {
     const f = s.faction;
-    if (deathsToday[f] >= cap[f]) { stats[f].capped++; return false; } // pojistka: přežije do zítřka
+    if (cause !== 'gas' && deathsToday[f] >= cap[f]) { stats[f].capped++; return false; } // pojistka: přežije do zítřka (plyn se nestropuje: bez masky v oblaku je smrt blízko)
     deathsToday[f]++;
-    stats[f].deaths[cause]++;
+    stats[f].deaths[cause] = (stats[f].deaths[cause] || 0) + 1;
     const by = s.wound?.by;
     ev(s, 'fallen', eventEntry(kind, s, day, theme, story, vars, today) + (cause === 'shot' && by ? ` ${raid ? 'Killed in the night raid by' : 'Shot by'} ${by.name} of the ${short(theme, by.faction)} (@${by.handle}).` : ''));
-    fallSoldier(s, day, ['wounds', 'shell', 'shot'].includes(cause) ? cause : 'nobed', cause === 'shot' && by ? { by: by.handle } : {});
+    fallSoldier(s, day, ['wounds', 'shell', 'shot', 'gas'].includes(cause) ? cause : 'nobed', cause === 'shot' && by ? { by: by.handle } : {});
     if (cause === 'shot' && by) { const k = state.soldiers.find((x) => x.handle === by.handle); if (k) k.kills = (k.kills || 0) + 1; }
     return true;
   };
@@ -595,7 +598,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
     for (const s of state.soldiers.filter((x) => x.faction === f && x.wound?.outright)) {
       const how = s.wound.outright, by = s.wound.by;
       delete s.wound.outright;
-      const key = how === 'raid' ? (s.wound.back ? 'nightRaidFell' : 'nightRaidKilled') : how === 'shot' ? 'killedShot' : 'killedShell'; // raider padlý na cestě zpět má vlastní texty (19. 11.: dřív dostal text obránce)
+      const key = how === 'raid' ? (s.wound.back ? 'nightRaidFell' : 'nightRaidKilled') : how === 'shot' ? 'killedShot' : how === 'gas' ? 'killedGas' : 'killedShell'; // raider padlý na cestě zpět má vlastní texty (19. 11.: dřív dostal text obránce)
       die(s, story[key] ? key : 'diedNoBed', how === 'raid' ? 'shot' : how, by ? { target: by.name, targetHandle: by.handle, side: short(theme, by.faction) } : {}, how === 'raid');
     }
     const place = () => {

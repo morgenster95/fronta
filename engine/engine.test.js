@@ -1591,6 +1591,7 @@ test('plynový poplach: heslo MASK pod otevřeným postem, jen s maskou jsi v be
   assert.equal(gasCall(s, theme, { mediaId: 'm', text: 'MASK' }), false); // poplach ještě není otevřený
   openGas(s, 'm', s.day);
   assert.equal(gasPublic(s).open, true);
+  s.gas.open.openedAt = null; // test: den po otevření stačí (bez hodinové lhůty)
   assert.equal(gasCall(s, theme, { mediaId: 'm', text: 'MASK ON!!' }), true);
   assert.equal(gasCall(s, theme, { mediaId: 'm', text: 'maaask' }), true);
   assert.equal(gasCall(s, theme, { mediaId: 'm', text: 'my task' }), false);
@@ -1599,8 +1600,8 @@ test('plynový poplach: heslo MASK pod otevřeným postem, jen s maskou jsi v be
   assert.equal(joinGas(s, a), 'already');
   assert.ok(gasPublic(s).masks === 1);
   // vyhodnocení: oblak přes všechny úseky, s maskou jen výjimečně zasažen, bez masky skoro vždy
-  const cfg = theme.battle.gas; const keep = { cover: cfg.cover, exposure: cfg.exposure, leak: cfg.leak };
-  cfg.cover = 1; cfg.exposure = 1; cfg.leak = 0;
+  const cfg = theme.battle.gas; const keep = { cover: cfg.cover, exposure: cfg.exposure, leak: cfg.leak, killCrit: cfg.killCrit, killHeavy: cfg.killHeavy };
+  cfg.cover = 1; cfg.exposure = 1; cfg.leak = 0; cfg.killCrit = 0; cfg.killHeavy = 0;
   s.day += 1;
   battleTick(s, theme, story, s.day, {});
   Object.assign(cfg, keep);

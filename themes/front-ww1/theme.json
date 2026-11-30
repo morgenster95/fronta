@@ -870,11 +870,15 @@
       "keyword": "MASK",
       "_": "30. 11. (uživatel): plynový útok jako hlasování o masce. Post s `gas: true` otevře poplach, komentář MASK = maska nasazena. V příštím denním tahu (battleTick, krok 0c) přejde oblak přes `cover` úseků každé strany; voják bez masky v oblaku se otráví s pravděpodobností `exposure` (severity: těžce / kriticky), s maskou jen `leak` (lehce). Historicky chlór, fosgen, yperit.",
       "cover": 0.45,
-      "exposure": 0.5,
+      "exposure": 0.95,
       "leak": 0.03,
       "maskNote": 0.35,
       "lee": 1,
-      "severity": { "light": 0.85, "heavy": 0.4 },
+      "minHours": 20,
+      "killCrit": 0.97,
+      "killHeavy": 0.7,
+      "_real": "30. 11. (uživatel): realisticky, bez masky v oblaku je smrt velmi blízko (~80–90 % mrtvých), s maskou jen netěsná (3 %). Vyhodnocení až v prvních novinách alespoň `minHours` po otevření (celý den na masku).",
+      "severity": { "light": 0.97, "heavy": 0.75 },
       "newsHead": "Gas!"
     },
     "wiring": {
