@@ -85,7 +85,7 @@ export async function startWar20Reel({ cam, life, theme, soldiers, tex, anims })
   let seed = 7; const R = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
   const SHELLS = [];
   const salvo = (t0, t1, P, n, spread = [150, 70]) => { for (let i = 0; i < n; i++) SHELLS.push([t0 + (t1 - t0) * (i / n) + R() * 0.08, P.x + (R() - 0.5) * 2 * spread[0], P.y + (R() - 0.5) * 2 * spread[1], i % 3 === 0]); };
-  salvo(tt.harder + 0.2, tt.m3 - 0.1, hA, 8, [160, 70]);
+  salvo(tt.harder + 0.2, tt.m3 - 0.1, { x: hA.x, y: hA.y - 70 }, 9, [150, 50]);
   salvo(tt.m3 + 0.1, tt.m8 - 0.1, hB, 7, [110, 50]);
   SHELLS.sort((a, b) => a[0] - b[0]);
   planes?.placeAt?.(0, tt.m9 + 1.0, cB.x);
@@ -118,13 +118,13 @@ export async function startWar20Reel({ cam, life, theme, soldiers, tex, anims })
   for (let i = 0; i < 5; i++) fight.prop({ canvas: boomC(3 + (i % 3), 4), from: dive0 + 0.3, to: tt.diary, pos: (t) => { const k = (t - dive0 - 0.3 + i * 0.5) % 2.5; const [px, py] = t < hitT ? diveAt(t) : [cx1, noMan]; return [px - 6 * k + i * 2, py - 4 - k * 10]; } });
 
   // filmový hook (kreslený, 135×240): zasněžená zem nikoho za soumraku, vojáci Concordu v zákopu zády k nám, řada výbuchů
-  const HOOK = [[0.05, 70, 120, 26], [0.45, 30, 135, 18], [0.8, 105, 110, 22], [1.15, 55, 100, 30], [1.5, 95, 140, 20], [1.85, 20, 112, 24], [2.2, 75, 128, 28]];
+  const HOOK = [[0.05, 68, 156, 36], [0.5, 26, 168, 26], [0.9, 108, 146, 32], [1.3, 56, 136, 44], [1.75, 100, 172, 30], [2.2, 22, 146, 34], [2.65, 80, 160, 46], [3.1, 38, 154, 32], [3.55, 112, 164, 38]];
   // ---- kamera ----
   const K = [
     [0, hA.x, hA.y - 30, 2.6, 'cut'], [tt.day1 - 0.01, hA.x + 30, hA.y - 30, 3.0],
     [tt.comment, nP.x, nP.y - 10, 3.6, 'cut'], [tt.roles - 0.01, nP.x, nP.y - 10, 4.0],
     [tt.roles, cA.x, cA.y - 30, 1.8, 'cut'], [tt.harder, cA.x + 40, cA.y - 30, 1.8],
-    [tt.harder, hA.x - 60, hA.y - 30, 2.2, 'cut'], [tt.m3 - 0.01, hA.x + 60, hA.y - 30, 2.4],
+    [tt.harder, hA.x - 60, hA.y - 90, 2.6, 'cut'], [tt.m3 - 0.01, hA.x + 60, hA.y - 90, 2.8],
     [tt.m3, hB.x, hB.y - 10, 2.6, 'cut'], [tt.m8 - 0.01, hB.x + 20, hB.y - 10, 2.8],
     [tt.m8, raid ? raid.x : hA.x, (raid ? raid.y : hA.y) - 10, 4.2, 'cut'], [tt.m9 - 0.01, raid ? raid.x : hA.x, (raid ? raid.y : hA.y) - 10, 4.4],
     [tt.m12, posOf(dogMan).x, posOf(dogMan).y - 8, 4.6, 'cut'], [tt.m15 - 0.01, posOf(dogMan).x + 6, posOf(dogMan).y - 8, 4.8],
