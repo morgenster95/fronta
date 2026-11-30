@@ -1,5 +1,5 @@
 {
- "seconds": 64.9,
+ "seconds": 69.6,
  "voice": "en-GB-RyanNeural",
  "lines": [
   [
@@ -10,62 +10,62 @@
   ],
   [
    3.86,
-   6.99,
-   "Yesterday a new man came up the line with a tin of tobacco and nothing else. Nils Koalaman. A medic.",
+   7.64,
+   "Yesterday a new man came up the line with a tin of tobacco and nothing else. Nils Koalaman. He signed up as a medic.",
    "road"
   ],
   [
-   11.1,
-   5.83,
-   "This morning the lot picked him. One day after the last Nils went down, another Nils takes the sky.",
+   11.75,
+   9.69,
+   "Every new recruit is in the draw for the empty pilot seat. This morning his name came up. One day after the last Nils went down, another Nils takes the sky.",
    "lot"
   ],
   [
-   17.18,
+   21.69,
    5.03,
    "His plane is over the Hegemony trench right now. Concord riflemen shoot better again.",
    "fly"
   ],
   [
-   22.46,
+   26.97,
    5.39,
    "Metal is short. A reporter saw a plane come home with one wing patched with a school blackboard.",
    "wing"
   ],
   [
-   28.1,
+   32.61,
    7.65,
    "On the other side, Clement Lancegribko, a Hegemony rifleman, now has six kills. No living Hegemony soldier has more.",
    "sniper"
   ],
   [
-   36.0,
+   40.51,
    3.62,
    "Seventy nine Hegemony soldiers fell, and sixty two from Concord.",
    "fell"
   ],
   [
-   39.87,
+   44.38,
    4.02,
    "Both hospitals are full. Forty three men wait on stretchers.",
    "hosp"
   ],
   [
-   44.14,
+   48.65,
    8.76,
    "The race for the Bone Quarry. Hegemony two fifty nine, Concord two thirty one. Forty one more, and the heights belong to the Hegemony.",
    "race"
   ],
   [
-   53.15,
+   57.66,
    2.13,
    "Twenty one new soldiers joined yesterday.",
    "army"
   ],
   [
-   55.53,
-   5.93,
-   "Pick a side. Comment HEGEMONY or CONCORD. A new recruit could be the next pilot.",
+   60.04,
+   6.08,
+   "Pick a side. Comment HEGEMONY or CONCORD. Your soldier could be in tomorrow's story.",
    "cta"
   ]
  ]
