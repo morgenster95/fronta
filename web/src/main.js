@@ -653,6 +653,28 @@ async function boot() {
   const fog = new TilingSprite({ texture: fogTex, width: app.screen.width, height: app.screen.height });
   fog.tileScale.set(3);
   fx.addChild(fog);
+  // plynový poplach (engine/gas.js, roster.gas.open; dev náhled /?gas=1): zelenožlutý závoj plazící se po zemi přes obě fronty a pulsující okraj
+  const gasOn = roster.gas?.open || new URLSearchParams(location.search).get('gas') === '1';
+  let gasFog = null, gasEdge = null;
+  if (gasOn) {
+    document.getElementById('gas-alert')?.removeAttribute('hidden');
+    const gc = document.createElement('canvas'); gc.width = gc.height = 256;
+    const g2 = gc.getContext('2d');
+    for (let i = 0; i < 46; i++) {
+      const x = Math.random() * 256, y = Math.random() * 256, r = 26 + Math.random() * 46;
+      const g = g2.createRadialGradient(x, y, 0, x, y, r);
+      g.addColorStop(0, i % 3 ? 'rgba(190,196,70,0.30)' : 'rgba(150,170,50,0.34)');
+      g.addColorStop(1, 'rgba(180,190,60,0)');
+      g2.fillStyle = g;
+      for (const ox of [-256, 0, 256]) for (const oy of [-256, 0, 256]) { g2.save(); g2.translate(ox, oy); g2.fillRect(x - r, y - r, r * 2, r * 2); g2.restore(); }
+    }
+    const gt = Texture.from(gc); gt.source.scaleMode = 'linear';
+    gasFog = new TilingSprite({ texture: gt, width: app.screen.width, height: app.screen.height });
+    gasFog.tileScale.set(2.6);
+    fx.addChild(gasFog);
+    gasEdge = new Graphics();
+    fx.addChild(gasEdge);
+  }
   const rain = new Graphics();
   fx.addChild(rain);
   const flash = new Graphics();
@@ -836,6 +858,16 @@ async function boot() {
     fog.height = H;
     fog.tilePosition.x = -cam.x * z * 0.3 + now * 0.004;
     fog.tilePosition.y = -cam.y * z * 0.3;
+    if (gasFog) {
+      gasFog.width = W; gasFog.height = H;
+      gasFog.tilePosition.x = -cam.x * z * 0.5 + now * 0.012; // oblak se pomalu valí po větru
+      gasFog.tilePosition.y = -cam.y * z * 0.5 + Math.sin(now * 0.0004) * 40;
+      gasFog.alpha = 0.78 + 0.12 * Math.sin(now * 0.0016);
+      gasEdge.clear();
+      const pulse = 0.5 + 0.5 * Math.sin(now * 0.004);
+      gasEdge.rect(0, 0, W, H).stroke({ width: 26 + 10 * pulse, color: 0xb8c43a, alpha: 0.10 + 0.08 * pulse, alignment: 1 });
+      gasEdge.rect(0, 0, W, H).fill({ color: 0x9aa72a, alpha: 0.06 });
+    }
     rain.clear();
     if (tint) rain.rect(0, 0, W, H).fill({ color: tint[0], alpha: tint[1] });
     if (raining) for (const d of drops) {

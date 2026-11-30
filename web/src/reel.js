@@ -245,6 +245,14 @@ export function startReel({ name, app, cam, life, map, theme, soldiers, ui, tick
       window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
     });
   }
+  if (name === 'gas') {
+    // Plynový poplach (30. 11.): oblak přes obě fronty, maska, výzva MASK (reel-gas.js)
+    return import('./reel-gas.js').then(async ({ startGasReel }) => {
+      await startGasReel({ cam, life, map, theme, soldiers, tex, anims });
+      const frame = window.__reel.frame;
+      window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
+    });
+  }
   if (name === 'front21') {
     // Day reel Day 21 (30. 11.): nový pilot Nils Koalaman z nováčků, křídlo z tabule, Karel Pavla, závod (reel-front21.js)
     return import('./reel-front21.js').then(async ({ startDay21Reel }) => {

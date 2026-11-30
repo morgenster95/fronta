@@ -379,6 +379,18 @@ def snare(strength=1.0):
     return (band * env(n, 0.0005, 0.05) * 0.9 + tone * 0.35) * strength
 
 
+def siren(dur, t0=0.0, t1=None, vol=0.16):
+    """Jemná siréna (30. 11., gas): pomalu stoupá a klesá 340 až 520 Hz, tichá, měkký náběh a doznění (jako vzdálená vlečná siréna)."""
+    t1 = dur if t1 is None else t1
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    f = 430 + 90 * np.sin(2 * np.pi * t / 3.2 - 1.2)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    tone = np.sin(ph) + 0.35 * np.sin(2 * ph) + 0.12 * np.sin(3 * ph)
+    e = np.clip((t - t0) / 1.4, 0, 1) * np.clip((t1 - t) / 1.6, 0, 1)
+    return lowpass_fast(tone * e * vol, 1500)
+
+
 def war_score(dur, cue, hits=()):
     n = int(dur * SR)
     out = np.zeros(n)
@@ -442,6 +454,8 @@ def build_story(name="story"):
         music = lament(dur) * 1.3 + drone(dur) * 0.4 + rain(dur) * 0.4
     elif name in ("wire2",):  # výzva WIRE před zimou: tichá noc, pak bubny u stavu drátu a výzvy
         music = war_score(dur, cue, hits=("state", "cta")) * 0.9 + rain(dur) * 0.3
+    elif name in ("gas",):  # plynový poplach: jemná siréna pod hlasem, temný dron, bubny jen na výzvě
+        music = siren(dur, 0.0, dur - 0.5) + drone(dur) * 0.55 + rain(dur) * 0.08 + war_score(dur, cue, hits=("cta",)) * 0.55
     elif name in ("front21",):  # Day reel Day 21: nový pilot Nils Koalaman, křídlo z tabule, závod
         music = war_score(dur, cue, hits=("day", "lot", "wing", "fell", "race", "cta")) * 1.0 + rain(dur) * 0.1
     elif name in ("war20",):  # náborový reel Day 1 → Day 20: výbuchy v hooku, bubny na střizích montáže, výzva
@@ -486,7 +500,7 @@ def build_story(name="story"):
     beat = 60 / 70
     # bubny: od Hegemonie, ztichnou před půlnocí a po dědicovi se rozjedou ke konci
     t = start
-    while t < dur - 3 and name not in ("ridge", "hill304", "front9", "front10", "front11", "roll", "lone", "growth", "dogs", "trialC", "front12", "front13", "front14", "front15", "cards", "front16", "front17", "front18", "front19", "front20", "war20", "front21", "house", "leaders", "wire2") and not name.startswith("news"):  # ridge má bubny přímo v hudbě (epic_score)
+    while t < dur - 3 and name not in ("ridge", "hill304", "front9", "front10", "front11", "roll", "lone", "growth", "dogs", "trialC", "front12", "front13", "front14", "front15", "cards", "front16", "front17", "front18", "front19", "front20", "war20", "front21", "gas", "house", "leaders", "wire2") and not name.startswith("news"):  # ridge má bubny přímo v hudbě (epic_score)
         quiet = any(a < t < b for a, b in quiet_parts)
         if not quiet:
             strength = 0.3 + 0.7 * min(1, (t - start) / (dur - start - 10))

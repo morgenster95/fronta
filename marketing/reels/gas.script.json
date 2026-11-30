@@ -1,0 +1,14 @@
+{
+ "seconds": 28,
+ "auto": true,
+ "drums": ["hook", [], "cta"],
+ "lines": [
+  [0.3, "Gas.", "hook"],
+  [0, "At dawn, it rolls over both lines.", "roll"],
+  [0, "Chlorine. Phosgene. Mustard. A yellow green cloud that crawls into the trench.", "hist"],
+  [0, "Put your mask on. Comment MASK. Right now.", "mask"],
+  [0, "No mask? You may be gassed. Badly wounded. Or worse.", "cost"],
+  [0, "Tell your friends. Every soldier needs a mask.", "friends"],
+  [0, "Comment MASK, before one P M, U T C.", "cta"]
+ ]
+}
