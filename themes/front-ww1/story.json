@@ -5188,5 +5188,38 @@
     "{name} made one pass over the enemy line, fired and climbed away. {target} was {how}.",
     "The plane's gun clattered for a few seconds over the enemy trench. {target} was {how}.",
     "{name} came out of a cloud right above the enemy sandbags. {target} was {how}. The plane was already gone."
+  ],
+  "gasLight": [
+    "{name} breathed the green edge of the cloud at {place} and coughed until {he} could not stand. The medics washed {his} eyes and sent {him} to sit with a wet cloth over {his} face.",
+    "The gas reached {sector} before the gong finished. {name} got the mask half on and the burn did the rest. {He} will cough for a week, but {he} will cough alive.",
+    "{name} tasted something sharp like pepper and bleach. {His} eyes ran, {his} throat closed, and a medic led {him} to the back by the sleeve.",
+    "{name} lost a minute fumbling with the straps. One minute was enough to sting {his} lungs. The medic said it could have been much worse.",
+    "Yellow smoke rolled into the trench at {place}. {name} breathed once, coughed hard, and kept coughing all the way to the aid post."
+  ],
+  "gasHeavy": [
+    "Gas rolled into {sector} while {name} slept. {He} woke with a burning chest and could not get {his} breath. Two men carried {him} out, coughing blood into a rag.",
+    "{name} never heard the gong at {place}. The cloud sat in the bottom of the trench and {he} breathed it for a long minute. {His} lips turned blue before the bearers reached {him}.",
+    "The gas found {name} without a mask. {His} eyes swelled shut and {his} lungs filled slowly. The medic said the next two nights would decide it.",
+    "{name} tried to run out of the cloud at {sector}, but gas runs downhill faster than a man. {He} fell at the first bend, choking, and lay there until the stretcher came.",
+    "{name} had left {his} mask in the dugout. At {place} that was a mistake the whole squad saw. {He} was carried out gasping, with the others coughing behind {him}."
+  ],
+  "gasCrit": [
+    "{name} was caught in the thick of the cloud at {sector} with no mask. {He} was barely breathing when the bearers found {him}, and the medic called for the last bed.",
+    "No mask, no warning, no chance. {name} lay in the gas at {place} until a medic pulled {him} out with a wet rag over {his} own face. {His} breath rattled like a bag of stones.",
+    "The cloud filled the bottom of the trench at {sector} and {name} was lying in it. By the time the men dragged {him} out, {he} could not speak. The medics worked on {him} in silence.",
+    "{name} was coughing foam when they carried {him} past the gas gong. Everyone who saw it put their mask on a little tighter.",
+    "{name} breathed it deep, asleep in the dugout at {place}. {He} will not forget the burning, if {he} lives to remember it."
+  ],
+  "gasLeak": [
+    "The seal on {name}'s mask was bad. Gas crept in at the edge and {he} coughed through the whole attack, but {he} kept it on and walked out on {his} own feet.",
+    "{name} put the mask on in time at {place}, but the rubber had cracked. A little gas got in. {He} swore at the quartermaster all the way to the aid post.",
+    "The mask held, mostly. {name} came out of the cloud with red eyes and a raw throat and a new respect for the straps."
+  ],
+  "gasMasked": [
+    "The gong sounded at {sector} and {name} had the mask on before the cloud arrived. {He} breathed through the rubber and watched the yellow smoke pass by like a bad dream.",
+    "{name} pulled the mask on at the first shout. It smelled of rubber and old fear, but the air inside was clean. The men without masks were coughing around {him}.",
+    "Gas! The word ran down the trench. {name} got the mask on, tightened the straps, and sat with {his} back to the wall until the cloud thinned.",
+    "{name} did what the sergeant said: mask on, eyes shut, count to a hundred. The cloud passed over {place} and {he} came out without a scratch.",
+    "A friend pulled {name}'s mask out of the pack and shoved it at {him}. {He} put it on in the dark and lived because of it."
   ]
 }

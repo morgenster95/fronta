@@ -13,6 +13,7 @@ import path from 'node:path';
 import { ROOT, loadTheme, loadState, saveState } from '../tools/lib.mjs';
 import { openWiring, wiringMedia } from '../engine/wiring.js';
 import { openRaid, raidMedia } from '../engine/nightraid.js';
+import { openGas, gasMedia } from '../engine/gas.js';
 import { fireTriggers, openItemVote } from './triggers.mjs';
 import { openShells } from '../engine/shells.js';
 import { openPilotCall } from '../engine/pilots.js';
@@ -167,6 +168,7 @@ async function main() {
       const st = loadState(theme);
       if (item.wiring && !wiringMedia(st, item.published.id) && !(st.wiring?.nights || []).some((n) => n.media === item.published.id)) { openWiring(st, item.published.id, st.day); saveState(st); }
       if (item.raid && !raidMedia(st, item.published.id) && !(st.raid?.nights || []).some((n) => n.media === item.published.id)) { openRaid(st, item.published.id, st.day); saveState(st); }
+      if (item.gas && !gasMedia(st, item.published.id) && !(st.gas?.nights || []).some((n) => n.media === item.published.id)) { openGas(st, item.published.id, st.day, item.published.at); saveState(st); }
       if (item.shells && !st.shells && !(st.chronicle || []).some((c) => (c.blocks || []).some((b) => b.kind === 'shells')) ) { openShells(st, { ...item.shells, mediaId: item.published.id, openedAt: item.published.at }); saveState(st); }
       if (item.vote && st.vote?.mediaId !== item.published.id && !(st.events || []).some((e) => e.mediaId === item.published.id)) {
         if (openItemVote(st, item) === 'open') saveState(st);
@@ -206,6 +208,12 @@ async function main() {
       const st = loadState(theme);
       if (!raidMedia(st, item.published.id)) { openRaid(st, item.published.id, st.day); saveState(st); }
       console.log(`🗡 ${item.id}: noční raid otevřen (heslo ${theme.battle?.raid?.keyword || 'RAID'})`);
+    }
+    // plynový poplach (engine/gas.js): komentáře MASK pod tímto postem = nasazená maska, oblak přejde v příštích novinách
+    if (item.gas) {
+      const st = loadState(theme);
+      if (!gasMedia(st, item.published.id)) { openGas(st, item.published.id, st.day, item.published.at || new Date().toISOString()); saveState(st); }
+      console.log(`☣ ${item.id}: plynový poplach otevřen (heslo ${theme.battle?.gas?.keyword || 'MASK'})`);
     }
     // nábor pilotů (engine/pilots.js): komentáře PILOT pod tímto postem jsou přihlášky, losuje se v ranních novinách
     if (item.pilots) {

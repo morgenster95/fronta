@@ -359,6 +359,16 @@ async function main() {
           await replyOnce(c, text).catch((e) => console.warn(e.message));
         }
       }
+      if (res.type === 'gas') {
+        console.log(`☣ maska @${res.handle}: ${res.reason}`);
+        const text = {
+          ok: `@${res.handle}, MASK ON. Keep it on, breathe slowly, and tell your friends. The cloud rolls over both lines in the next Trench Gazette (13:00 UTC).`,
+          already: null,
+          notEnlisted: `@${res.handle}, you need a soldier first. Comment ${theme.factions.map((f) => f.keyword).join(' or ')} together with MASK and you'll enlist with your mask on.`,
+          fallen: null, captured: null, closed: null,
+        }[res.reason];
+        if (text && process.env.IG_REPLY === '1' && !process.env.DRY_RUN) await replyOnce(c, text).catch((e) => console.warn(e.message));
+      }
       if (res.type === 'nightRaid') {
         console.log(`🗡 raid @${res.handle}: ${res.reason}`);
         const text = {

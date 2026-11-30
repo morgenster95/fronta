@@ -16,6 +16,7 @@
 // state.battle = { sides: [{ built, beds: [id], wire: { sector: 0..1 } }], stats: [{ day, … }] }
 // voják: s.wound = { sev, day, place: 'bed'|'stretcher'|'trench', by?, shell? }, s.xp, s.hits, s.tough, s.scars, s.treated
 
+import { GS } from './gas.js';
 import { rngFor } from './rng.js';
 import { eventEntry } from './story.js';
 import { activeBarrage, activeObservation } from './race.js';
@@ -141,6 +142,7 @@ export function share(n, covers, crowd) {
 // dělostřelectvo střílí až po první výhře v závodě (theme.battle.gunsAfterVictory); do té doby zásahy z pozadí = kulky, granáty, drát
 export const gunsSilent = (state, theme) => !!B(theme)?.gunsAfterVictory && !(state.victories || []).length;
 
+const masks = (n) => `${n} ${n === 1 ? 'man' : 'men'}`;
 export function battleTick(state, theme, story, day, ctx = {}) {
   const cfg = B(theme);
   const out = { events: [], news: [], ids: new Set(), stats: null };
@@ -378,6 +380,45 @@ export function battleTick(state, theme, story, day, ctx = {}) {
     }
     state.raid.nights = [...(state.raid.nights || []), { day, media: ro.media, ids: ro.ids.length, sides: res.map(({ best, ...x }) => x) }].slice(-60);
     state.raid.open = null;
+  }
+
+  // 0c) plynový útok (theme.battle.gas, engine/gas.js, 30. 11. 2026): přes obě fronty přejde oblak. V zasažených úsecích se voják bez masky otráví
+  //     s pravděpodobností `exposure` (těžce nebo kriticky), s maskou jen málo (netěsná maska); ležící na lůžku v týlu a piloti ve vzduchu plyn nezasáhne.
+  const GC = GS(theme), go = state.gas?.open;
+  if (GC && go && go.day < day) {
+    const masked = new Set(go.ids);
+    const res = theme.factions.map(() => ({ cloud: 0, men: 0, safe: 0, hit: 0, light: 0, heavy: 0, crit: 0 }));
+    const cloudOf = theme.factions.map((_, f) => {
+      const secs = sectorsOf(state, f).sort(), r = rngFor(theme.id, 'gas', day, f);
+      const want = Math.max(1, Math.round(secs.length * (GC.cover ?? 0.5) * (f === 1 ? (GC.lee ?? 1) : 1)));
+      const pick = new Set();
+      while (pick.size < Math.min(want, secs.length)) pick.add(secs[Math.floor(r() * secs.length)]);
+      res[f].cloud = pick.size;
+      return pick;
+    });
+    for (const s of state.soldiers) {
+      if (s.status === 'fallen' || s.status === 'captured' || s.archetype === 'pilot' || !s.sector || !cloudOf[s.faction].has(s.sector)) continue;
+      if (s.wound?.place === 'bed') continue;
+      const f = s.faction, rr = rngFor(theme.id, s.id, 'gas', day), ok = masked.has(s.id);
+      res[f].men++;
+      if (ok && rr() >= (GC.leak ?? 0.03)) { res[f].safe++; if (rr() < (GC.maskNote ?? 0.35)) ev(s, 'gas', eventEntry('gasMasked', s, day, theme, story, {}, today)); continue; }
+      if (!ok && rr() >= (GC.exposure ?? 0.5)) continue;
+      const sev = ok ? 'light' : severity(s, GC.severity, rngFor(theme.id, s.id, 'gasSev', day), true);
+      if (s.wound && s.wound.sev !== 'light') continue; // už těžce raněný: plyn ho nezhorší (jeho péče se řeší dál)
+      wound(s, sev, { gas: true });
+      res[f][sev]++; res[f].hit++;
+      ev(s, 'gas', eventEntry(ok ? 'gasLeak' : sev === 'light' ? 'gasLight' : sev === 'heavy' ? 'gasHeavy' : 'gasCrit', s, day, theme, story, {}, today));
+    }
+    const nm = (f) => short(theme, f);
+    const totalMasks = res.reduce((a, r) => a + r.safe, 0);
+    out.news.push({
+      day, kind: 'gas', h: GC.newsHead || 'Gas!',
+      text: `Gas rolled over both lines at dawn, a yellow-green cloud that sank into every trench. ${masks(go.ids.length)} soldiers had put on masks; ${totalMasks} of them stood in the cloud and breathed clean air. ` +
+        theme.factions.map((_, f) => `${nm(f)}: ${res[f].hit} gassed (${res[f].crit} critical, ${res[f].heavy} badly, ${res[f].light + 0} lightly) out of ${res[f].men} in the cloud.`).join(' ') + ' Those who slept without a mask are in the hospital tonight.',
+      gas: res,
+    });
+    state.gas.nights = [...(state.gas.nights || []), { day, media: go.media, masks: go.ids.length, sides: res }].slice(-30);
+    state.gas.open = null;
   }
 
   // 1) palba hráčů

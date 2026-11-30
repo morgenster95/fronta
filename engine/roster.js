@@ -15,6 +15,7 @@ import { findCard } from './cards.js';
 import { resolvePilotCall, autoPilot, pilotFire, pilotShoots, pilotSortie, pilotsPublic } from './pilots.js';
 import { wiringKeyword, joinWiring } from './wiring.js';
 import { raidCall, joinRaid } from './nightraid.js';
+import { gasCall, joinGas, gasPublic } from './gas.js';
 import { battleTick, battlePublic, fillBeds, build as buildStructure, ensureBattle, levelOf, gunsSilent } from './battle.js';
 import { awardHouseBadges, noticeDeath } from './house.js';
 import { ensureValley, valleyTick, valleyDanger, valleyRecover, raidKeyword, volunteer, valleyPublic } from './valley.js';
@@ -158,6 +159,11 @@ export function applyComment(state, comment, theme, story, map) {
     if (!existing) return { type: 'wiring', handle, soldier: { handle }, reason: 'notEnlisted' };
     return { type: 'wiring', handle, soldier: existing, reason: joinWiring(state, existing, theme) };
   }
+  // plynový útok (engine/gas.js, 30. 11.): heslo MASK pod otevřeným postem = maska nasazena (voják musí existovat; nováček s heslem strany narukuje a maska platí)
+  if (gasCall(state, theme, comment) && (existing || parsed?.type !== 'enlist')) {
+    if (!existing) return { type: 'gas', handle, soldier: { handle }, reason: 'notEnlisted' };
+    return { type: 'gas', handle, soldier: existing, reason: joinGas(state, existing) };
+  }
   // noční raid (engine/nightraid.js): heslo RAID pod otevřeným postem = přihláška na příští noc
   if (raidCall(state, theme, comment) && (existing || parsed?.type !== 'enlist')) { // nováček s heslem strany nejdřív narukuje
     if (!existing) return { type: 'nightRaid', handle, soldier: { handle }, reason: 'notEnlisted' };
@@ -197,6 +203,7 @@ export function applyComment(state, comment, theme, story, map) {
   const victory = checkRace(state, theme, story, s);
   const raidRes = raid ? volunteer(state, theme, s, 'comment') : null;
   const voted = state.vote?.perFaction ? castVote(state, comment) : null;
+  if (gasCall(state, theme, comment)) joinGas(state, s); // „CONCORD MASK“: nováček narukuje rovnou s maskou
   return { type: 'enlist', soldier: s, victory, raid: raidRes, roleWish, ...(voted ? { vote: voted } : {}) };
 }
 
@@ -748,6 +755,7 @@ export function buildPublic(state, theme) {
     battle: battlePublic(state, theme),
     orders: (state.orders || []).filter((o) => state.day + 1 <= o.to).map(({ faction, kw, label, from, to, ruined, tankX }) => ({ faction, kw, label, from, to, ...(ruined ? { ruined } : {}), ...(tankX != null ? { tankX } : {}) })),
     pilots: pilotsPublic(state), // piloti stran pro web (letadlo nad frontou)
+    gas: gasPublic(state), // plynový poplach (30. 11.): oblak na mapě a výstraha na webu, dokud se nevyhodnotí v novinách
     shells: state.shells ? { counts: state.shells.counts, target: state.shells.target, openedAt: state.shells.openedAt } : null, // souboj komentářů: živé počty granátů
     updated: new Date().toISOString(),
     nextEdition: nextEdition(state, theme),

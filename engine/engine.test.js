@@ -1581,3 +1581,31 @@ test('autoPilot: uvolněné místo pilota se losuje z nově narukovaných', asyn
   for (const o of out) assert.equal(st.soldiers.find((x) => x.handle === o.handle).archetype, 'pilot');
   assert.equal(autoPilot(st, theme, st.day).length, 0, 'když pilot je, druhý se neurčuje');
 });
+
+test('plynový poplach: heslo MASK pod otevřeným postem, jen s maskou jsi v bezpečí', async () => {
+  const { openGas, gasCall, joinGas, gasPublic } = await import('./gas.js');
+  const { battleTick } = await import('./battle.js');
+  const s = emptyState(theme);
+  const mk = (id, name) => applyComment(s, { id: `e-${id}`, userId: id, username: name, text: 'concord' }, theme, story, map).soldier;
+  const a = mk('u1', 'masked.one'), b = mk('u2', 'bare.two');
+  assert.equal(gasCall(s, theme, { mediaId: 'm', text: 'MASK' }), false); // poplach ještě není otevřený
+  openGas(s, 'm', s.day);
+  assert.equal(gasPublic(s).open, true);
+  assert.equal(gasCall(s, theme, { mediaId: 'm', text: 'MASK ON!!' }), true);
+  assert.equal(gasCall(s, theme, { mediaId: 'm', text: 'maaask' }), true);
+  assert.equal(gasCall(s, theme, { mediaId: 'm', text: 'my task' }), false);
+  assert.equal(gasCall(s, theme, { mediaId: 'other', text: 'MASK' }), false); // jiný post
+  assert.equal(joinGas(s, a), 'ok');
+  assert.equal(joinGas(s, a), 'already');
+  assert.ok(gasPublic(s).masks === 1);
+  // vyhodnocení: oblak přes všechny úseky, s maskou jen výjimečně zasažen, bez masky skoro vždy
+  const cfg = theme.battle.gas; const keep = { cover: cfg.cover, exposure: cfg.exposure, leak: cfg.leak };
+  cfg.cover = 1; cfg.exposure = 1; cfg.leak = 0;
+  s.day += 1;
+  battleTick(s, theme, story, s.day, {});
+  Object.assign(cfg, keep);
+  assert.equal(a.wound?.gas, undefined, 'maska chrání');
+  assert.equal(b.wound?.gas, true, 'bez masky otrávený');
+  assert.ok(['heavy', 'crit', 'light'].includes(b.wound.sev));
+  assert.equal(s.gas.open, null);
+});
