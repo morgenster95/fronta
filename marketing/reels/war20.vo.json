@@ -1,0 +1,114 @@
+{
+ "seconds": 46.5,
+ "voice": "en-US-ChristopherNeural",
+ "lines": [
+  [
+   0.2,
+   1.46,
+   "This soldier is a real player.",
+   "hook"
+  ],
+  [
+   1.91,
+   1.14,
+   "So is every one of them.",
+   "scale"
+  ],
+  [
+   3.3,
+   1.0,
+   "Which side are you on?",
+   "which"
+  ],
+  [
+   4.55,
+   2.2,
+   "Day one. It was quiet.",
+   "day1"
+  ],
+  [
+   7.0,
+   5.54,
+   "This war is fought in Instagram comments. Comment one word, and a soldier is yours.",
+   "comment"
+  ],
+  [
+   12.79,
+   4.84,
+   "Pick a role. Medic. Sniper. Pilot.",
+   "roles"
+  ],
+  [
+   17.88,
+   1.8,
+   "Every day, the war gets harder.",
+   "harder"
+  ],
+  [
+   19.93,
+   0.53,
+   "Artillery.",
+   "m3"
+  ],
+  [
+   20.71,
+   0.79,
+   "Night raids.",
+   "m8"
+  ],
+  [
+   21.75,
+   1.03,
+   "Planes over the line.",
+   "m9"
+  ],
+  [
+   23.03,
+   1.02,
+   "Dogs in the trench.",
+   "m12"
+  ],
+  [
+   24.3,
+   1.09,
+   "Love letters in the mud.",
+   "m15"
+  ],
+  [
+   25.64,
+   1.11,
+   "Then the snow came.",
+   "m17"
+  ],
+  [
+   27.0,
+   1.48,
+   "Yesterday a plane went down.",
+   "crash"
+  ],
+  [
+   28.73,
+   4.97,
+   "Your soldier writes home every day. If he falls, his family takes his place.",
+   "diary"
+  ],
+  [
+   33.95,
+   2.55,
+   "Join the Concord, and President Elias Hale.",
+   "joinC"
+  ],
+  [
+   36.75,
+   2.37,
+   "Or the Hegemony, and Marshal von Brandt.",
+   "joinH"
+  ],
+  [
+   39.37,
+   3.69,
+   "Which side will you choose? Comment HEGEMONY or CONCORD.",
+   "cta"
+  ]
+ ]
+}
