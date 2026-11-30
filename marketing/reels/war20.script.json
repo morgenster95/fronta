@@ -1,21 +1,91 @@
 {
  "seconds": 40,
  "auto": true,
- "drums": ["hook", [], "cta"],
+ "drums": [
+  "hook",
+  [],
+  "cta"
+ ],
  "lines": [
-  [0.2, "Day twenty. The guns never stop.", "hook"],
-  [0, "Day one. It was quiet.", "day1"],
-  [0, "This war is fought in Instagram comments. Comment one word, and a soldier is yours.", "comment"],
-  [0, "Pick a role. Medic. Sniper. Pilot.", "roles"],
-  [0, "Every day, the war gets harder.", "harder"],
-  [0, "Artillery.", "m3"],
-  [0, "Night raids.", "m8"],
-  [0, "Planes over the line.", "m9"],
-  [0, "Dogs in the trench.", "m12"],
-  [0, "Love letters in the mud.", "m15"],
-  [0, "Then the snow came.", "m17"],
-  [0, "Yesterday a plane went down.", "crash"],
-  [0, "Your soldier writes home every day. If he falls, his family takes his place.", "diary"],
-  [0, "Day twenty one starts at one P M, U T C. Comment HEGEMONY or CONCORD.", "cta"]
+  [
+   0.2,
+   "Day twenty. The guns never stop. Which side are you on?",
+   "hook"
+  ],
+  [
+   0,
+   "Day one. It was quiet.",
+   "day1"
+  ],
+  [
+   0,
+   "This war is fought in Instagram comments. Comment one word, and a soldier is yours.",
+   "comment"
+  ],
+  [
+   0,
+   "Pick a role. Medic. Sniper. Pilot.",
+   "roles"
+  ],
+  [
+   0,
+   "Every day, the war gets harder.",
+   "harder"
+  ],
+  [
+   0,
+   "Artillery.",
+   "m3"
+  ],
+  [
+   0,
+   "Night raids.",
+   "m8"
+  ],
+  [
+   0,
+   "Planes over the line.",
+   "m9"
+  ],
+  [
+   0,
+   "Dogs in the trench.",
+   "m12"
+  ],
+  [
+   0,
+   "Love letters in the mud.",
+   "m15"
+  ],
+  [
+   0,
+   "Then the snow came.",
+   "m17"
+  ],
+  [
+   0,
+   "Yesterday a plane went down.",
+   "crash"
+  ],
+  [
+   0,
+   "Your soldier writes home every day. If he falls, his family takes his place.",
+   "diary"
+  ],
+  [
+   0,
+   "Join the Concord, and President Elias Hale.",
+   "joinC"
+  ],
+  [
+   0,
+   "Or the Hegemony, and Marshal von Brandt.",
+   "joinH"
+  ],
+  [
+   0,
+   "Which side will you choose? Comment HEGEMONY or CONCORD.",
+   "cta"
+  ]
  ]
 }

@@ -5,7 +5,7 @@
 import { CSS as BASE } from './reel-day1.js';
 import { FX_CSS, cues, camPath, subtitles, transitions, fxLayers, slam, clamp01, win, easeOut, typed } from './reel-kit.js';
 import { makeFight } from './fight-fx.js';
-import { sprite } from './cinema-leaders.js';
+import { sprite, makeLeaderScenes } from './cinema-leaders.js';
 import script from '../../marketing/reels/war20.script.json';
 
 const files = import.meta.glob('../../marketing/reels/war20.vo.json', { eager: true, import: 'default' });
@@ -13,7 +13,7 @@ const files = import.meta.glob('../../marketing/reels/war20.vo.json', { eager: t
 const CSS = `${BASE}${FX_CSS}
 #w-night { position: absolute; inset: 0; background: rgba(18,22,52,0.55); mix-blend-mode: multiply; opacity: 0; }
 #w-dim { position: absolute; inset: 0; background: rgba(14,13,12,0.78); opacity: 0; }
-#w-art, #w-roles, #w-snow { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; object-fit: cover; opacity: 0; }
+#w-hook, #w-lead, #w-art, #w-roles, #w-snow { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; object-fit: cover; opacity: 0; }
 #w-snow { object-fit: fill; }
 .w-stamp { position: absolute; left: 0; right: 0; text-align: center; font-family: 'Silkscreen', monospace; color: #e3d9c3; text-shadow: 6px 6px 0 #0e0d0c; opacity: 0; letter-spacing: 0.06em; }
 .w-stamp b { color: #d98f3f; font-weight: 400; }
@@ -44,6 +44,9 @@ const CSS = `${BASE}${FX_CSS}
 #w-fallen { position: absolute; right: 6%; top: 21%; font-family: 'Silkscreen', monospace; font-size: 30px; color: #a33b2b; border: 4px solid #a33b2b; padding: 4px 10px; transform: rotate(-12deg); opacity: 0; background: rgba(227,217,195,0.6); }
 #w-heir { position: absolute; left: 5%; right: 5%; top: 62%; text-align: center; font-family: 'Silkscreen', monospace; font-size: 30px; color: #e3d9c3; background: rgba(14,13,12,0.94); border: 4px solid #c9c26a; padding: 12px; opacity: 0; }
 #w-heir small { display: block; font-family: 'VT323', monospace; font-size: 28px; color: #c9c26a; margin-top: 4px; }
+.w-lead { position: absolute; left: 5%; right: 5%; top: 3%; display: flex; gap: 16px; align-items: center; background: rgba(14,13,12,0.94); border: 4px solid #d98f3f; padding: 12px 14px; opacity: 0; }
+.w-lead img { width: 132px; height: 186px; image-rendering: pixelated; border: 3px solid #524a3f; flex: none; }
+.w-lead .k { font-family: 'Silkscreen', monospace; font-size: 26px; color: #d98f3f; } .w-lead .nm { font-family: 'Silkscreen', monospace; font-size: 30px; color: #e3d9c3; line-height: 1.05; margin: 6px 0; } .w-lead .q { font-family: 'VT323', monospace; font-size: 28px; color: #c9b99a; }
 #w-army { position: absolute; left: 0; right: 0; top: 28%; text-align: center; font-family: 'Silkscreen', monospace; opacity: 0; }
 #w-army .k { font-size: 28px; color: #c9b99a; letter-spacing: 0.1em; text-shadow: 3px 3px 0 #0e0d0c; } #w-army b { display: block; font-size: 110px; font-weight: 400; color: #c9c26a; text-shadow: 6px 6px 0 #0e0d0c; line-height: 1; }
 #w-army .s { margin-top: 12px; font-size: 24px; color: #e3d9c3; display: flex; justify-content: center; gap: 10px; } #w-army .s span { background: rgba(14,13,12,0.9); padding: 4px 10px; white-space: nowrap; }
@@ -82,11 +85,9 @@ export async function startWar20Reel({ cam, life, theme, soldiers, tex, anims })
   let seed = 7; const R = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
   const SHELLS = [];
   const salvo = (t0, t1, P, n, spread = [150, 70]) => { for (let i = 0; i < n; i++) SHELLS.push([t0 + (t1 - t0) * (i / n) + R() * 0.08, P.x + (R() - 0.5) * 2 * spread[0], P.y + (R() - 0.5) * 2 * spread[1], i % 3 === 0]); };
-  salvo(0.0, tt.day1 - 0.1, hA, 11, [120, 60]);
   salvo(tt.harder + 0.2, tt.m3 - 0.1, hA, 8, [160, 70]);
   salvo(tt.m3 + 0.1, tt.m8 - 0.1, hB, 7, [110, 50]);
   SHELLS.sort((a, b) => a[0] - b[0]);
-  planes?.placeAt?.(1, 1.2, hA.x);
   planes?.placeAt?.(0, tt.m9 + 1.0, cB.x);
 
   const fight = await makeFight({ anims, soldiers, tex });
@@ -116,6 +117,8 @@ export async function startWar20Reel({ cam, life, theme, soldiers, tex, anims })
   [[10, 0, 0, 0.14], [18, 1, 0.12, 0.18], [26, 2, 0.28, 0.22], [32, 3, 0.48, 0.3], [30, 4, 0.74, 0.8]].forEach(([r, k, d, len]) => fight.prop({ canvas: boomC(r, k), from: hitT + d, to: hitT + d + len, pos: () => [cx1, noMan + 4] }));
   for (let i = 0; i < 5; i++) fight.prop({ canvas: boomC(3 + (i % 3), 4), from: dive0 + 0.3, to: tt.diary, pos: (t) => { const k = (t - dive0 - 0.3 + i * 0.5) % 2.5; const [px, py] = t < hitT ? diveAt(t) : [cx1, noMan]; return [px - 6 * k + i * 2, py - 4 - k * 10]; } });
 
+  // filmový hook (kreslený, 135×240): zasněžená zem nikoho za soumraku, vojáci Concordu v zákopu zády k nám, řada výbuchů
+  const HOOK = [[0.05, 70, 120, 26], [0.45, 30, 135, 18], [0.8, 105, 110, 22], [1.15, 55, 100, 30], [1.5, 95, 140, 20], [1.85, 20, 112, 24], [2.2, 75, 128, 28]];
   // ---- kamera ----
   const K = [
     [0, hA.x, hA.y - 30, 2.6, 'cut'], [tt.day1 - 0.01, hA.x + 30, hA.y - 30, 3.0],
@@ -127,17 +130,17 @@ export async function startWar20Reel({ cam, life, theme, soldiers, tex, anims })
     [tt.m12, posOf(dogMan).x, posOf(dogMan).y - 8, 4.6, 'cut'], [tt.m15 - 0.01, posOf(dogMan).x + 6, posOf(dogMan).y - 8, 4.8],
     [tt.m15, cB.x, cB.y - 20, 2.4, 'cut'], [tt.m17 - 0.01, cB.x + 30, cB.y - 20, 2.4],
     [tt.m17, cA.x - 200, cA.y - 60, 1.2, 'cut'], [tt.crash - 0.01, cA.x + 200, cA.y - 60, 1.2],
-    [tt.diary, cA.x, cA.y, 2.0, 'cut'], [tt.cta - 0.01, cA.x + 40, cA.y, 2.0],
+    [tt.diary, cA.x, cA.y, 2.0, 'cut'], [tt.joinC - 0.01, cA.x + 40, cA.y, 2.0],
   ];
   const pan = (l) => [at(l, 0.2), at(l, 0.8)];
-  const ctaSplit = tt.cta + (END - tt.cta) * 0.35;
+  const ctaSplit = tt.cta + (END - tt.cta) * 0.5;
   if (fH.length) { const [a, b] = pan(fH); K.push([tt.cta, a.x, a.y - 50, 1.6, 'cut'], [ctaSplit - 0.01, b.x, b.y - 50, 1.6]); }
   if (fC.length) { const [a, b] = pan(fC); K.push([ctaSplit, a.x, a.y - 50, 1.6, 'cut'], [END, b.x, b.y - 50, 1.6]); }
   const camAt = camPath(K.sort((p, q) => p[0] - q[0]));
   const sub = subtitles(vo);
-  const cuts = ['day1', 'comment', 'roles', 'harder', 'm3', 'm8', 'm9', 'm12', 'm15', 'm17', 'crash', 'diary', 'cta'];
-  const fx = transitions([...cuts.map((k, i) => [tt[k], ['m3', 'm8', 'm9', 'm12', 'm15', 'm17'].includes(k) ? 'whip' : k === 'day1' || k === 'crash' ? 'flash' : 'black', 0.3]), ...SHELLS.filter((s) => s[3] && s[0] < tt.day1).map((s) => [s[0] + 0.02, 'punch'])].sort((a, b) => a[0] - b[0]));
-  const SFX = [...SHELLS.map(([t, , , big]) => [t, 'boomv', big ? 0.55 : 0.3]), [tt.day1, 'drum', 0], [spawnT, 'drum', 0], ...['m3', 'm8', 'm9', 'm12', 'm15', 'm17'].map((k) => [tt[k], 'drum', 0]), [hitT, 'boomv', 0.6], [tt.cta, 'drum', 0], [END - 1.3, 'end', 0]];
+  const cuts = ['day1', 'comment', 'roles', 'harder', 'm3', 'm8', 'm9', 'm12', 'm15', 'm17', 'crash', 'diary', 'joinC', 'joinH', 'cta'];
+  const fx = transitions([...cuts.map((k, i) => [tt[k], ['m3', 'm8', 'm9', 'm12', 'm15', 'm17'].includes(k) ? 'whip' : k === 'day1' || k === 'crash' ? 'flash' : 'black', 0.3]), ...HOOK.map((b) => [b[0] + 0.02, 'punch'])].sort((a, b) => a[0] - b[0]));
+  const SFX = [...HOOK.map(([t, , , r]) => [t, 'boomv', r > 20 ? 0.6 : 0.4]), ...SHELLS.map(([t, , , big]) => [t, 'boomv', big ? 0.55 : 0.3]), [tt.joinC, 'drum', 0], [tt.joinH, 'drum', 0], [tt.day1, 'drum', 0], [spawnT, 'drum', 0], ...['m3', 'm8', 'm9', 'm12', 'm15', 'm17'].map((k) => [tt[k], 'drum', 0]), [hitT, 'boomv', 0.6], [tt.cta, 'drum', 0], [END - 1.3, 'end', 0]];
 
   // ---- DOM ----
   document.body.classList.add('reel');
@@ -147,12 +150,15 @@ export async function startWar20Reel({ cam, life, theme, soldiers, tex, anims })
   const ROLES = [['concord_medic', 'MEDIC', 'keeps the wounded alive'], ['hegemony_sniper', 'SNIPER', 'one shot, one name'], ['concord_pilot', 'PILOT', 'eyes over the enemy']];
   root.innerHTML = `
     <div id="w-night"></div><div id="w-dim"></div>
+    <canvas id="w-hook" width="135" height="240"></canvas>
     <canvas id="w-art" width="90" height="160"></canvas>
     <canvas id="w-roles" width="270" height="480"></canvas>
     <canvas id="w-snow" width="135" height="240"></canvas>
     <div id="w-day20" class="w-stamp">DAY <b>20</b></div>
     <div id="w-day1" class="w-stamp">DAY <b>1</b></div>
-    <div id="w-hooktxt" class="w-stamp"><span>THIS WAR IS PLAYED<br>IN THE COMMENTS</span></div>
+    <div id="w-hooktxt" class="w-stamp"><span>WHICH SIDE<br>ARE YOU ON?</span></div>
+    <div id="w-joinC" class="w-lead"><img src="/assets/leaders/hale.png" alt=""><div><div class="k">JOIN THE CONCORD</div><div class="nm">PRESIDENT ELIAS HALE</div><div class="q">“Wings need a field.”</div></div></div>
+    <div id="w-joinH" class="w-lead"><img src="/assets/leaders/vane.png" alt=""><div><div class="k">OR THE HEGEMONY</div><div class="nm">MARSHAL LUDWIG VON BRANDT</div><div class="q">Read the report. Said nothing.</div></div></div>
     <div id="w-cmt"><div class="row"><div class="av"></div><div><div class="u">you</div><div class="t"></div></div></div>
       <div class="rep"><div class="av"></div><div><div class="u">mudandiron</div><div class="t">@you Welcome to the front, Private. Sector ${newbie?.sector || 'R-S4'}.</div></div></div></div>
     <div id="w-new" class="w-tag">YOUR SOLDIER<small>${theme.ranks[newbie?.rank ?? 0]} ${newbie?.name || ''}</small></div>
@@ -163,8 +169,7 @@ export async function startWar20Reel({ cam, life, theme, soldiers, tex, anims })
       ${DIARY.map(() => '<div class="e"></div>').join('')}</div>
     <div id="w-fallen">FALLEN · DAY 20</div>
     <div id="w-heir">TOBIAS ANTONIOO TAKES THE POST<small>his brother · the family fights on</small></div>
-    <div id="w-army"><div class="k">ON THE FRONT NOW</div><b>0</b><div class="s"><span>HEGEMONY ${army[0].toLocaleString('en-US')}</span><span>CONCORD ${army[1].toLocaleString('en-US')}</span></div></div>
-    <div id="w-cta"><div class="big">COMMENT<br>HEGEMONY or CONCORD</div><div class="sm">under any post. Day 21 starts at 1 PM UTC.</div><div class="url">mudandiron.app</div></div>
+    <div id="w-cta"><div class="big">WHICH SIDE<br>WILL YOU CHOOSE?</div><div class="sm">Comment HEGEMONY or CONCORD under any post.<br>Day 21 starts at 1 PM UTC.</div><div class="url">mudandiron.app</div></div>
     <div id="rd-big"></div><div id="rd-sub"></div>`;
   document.body.appendChild(root);
   const paint = fxLayers(root);
@@ -217,12 +222,39 @@ export async function startWar20Reel({ cam, life, theme, soldiers, tex, anims })
     for (const o of hidden) o.visible = true;
     hidden = [];
     const hide = (o) => { if (o && o.visible) { o.visible = false; hidden.push(o); } };
-    const sky = t < tt.day1 || (t >= tt.m9 && t < tt.m12);
+    const sky = t >= tt.m9 && t < tt.m12;
     if (!sky) for (const p of planes?.planes || []) { hide(p.body); hide(p.shadow); }
     if (t >= tt.comment && t < spawnT) hide(newbie?.sprite);
     if (t >= tt.m12 && t < tt.m15) for (const q of live) if (q !== dogMan && q.sprite && Math.abs(q.sprite.x - posOf(dogMan).x) < 26 && Math.abs(q.sprite.y - posOf(dogMan).y) < 30) { hide(q.sprite); hide(q.dogSprite); }
   };
 
+  const hk = $('#w-hook'), gh = hk.getContext('2d'); gh.imageSmoothingEnabled = false;
+  const ditH = (x0, y0, x1, y1, cols, f) => { for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { const v = clamp01(f(x, y)) * 0.999, u = v * (cols.length - 1), i = Math.floor(u); gh.fillStyle = u - i > (BY[y & 3][x & 3] + 0.5) / 16 ? cols[Math.min(cols.length - 1, i + 1)] : cols[i]; gh.fillRect(x, y, 1, 1); } };
+  const darkN = (() => { const s0 = sprite(tex.concord?.north, null); if (!s0) return null; const c = document.createElement('canvas'); c.width = s0.width; c.height = s0.height; const g = c.getContext('2d'); g.drawImage(s0, 0, 0); g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(20,16,14,0.72)'; g.fillRect(0, 0, c.width, c.height); return c; })();
+  function drawHook(t) {
+    const last = HOOK.filter((b) => b[0] <= t).at(-1);
+    const fl = last ? Math.exp(-(t - last[0]) * 4) : 0;
+    ditH(0, 0, 135, 120, ['#141a2c', '#4b4560', '#5c2a22', '#a85a36'], (x, y) => 0.1 + 0.75 * (y / 120) ** 1.6 + 0.35 * fl * (y / 120));
+    for (let x = 0; x < 135; x++) { const h = 4 + Math.floor(H32(x >> 2, 4, 2) * 8); gh.fillStyle = '#0e0d0c'; gh.fillRect(x, 120 - h, 1, h); } // ruiny a pahýly stromů na obzoru
+    ditH(0, 120, 135, 240, ['#c4b8a0', '#857a68', '#524a3f', '#2b2722'], (x, y) => 0.15 + 0.55 * ((y - 120) / 120) + 0.2 * H32(x >> 1, y >> 1, 7) - 0.25 * fl);
+    for (let k = 0; k < 14; k++) { const x = Math.floor(H32(k, 1, 4) * 135), y = 130 + Math.floor(H32(k, 2, 4) * 50); gh.fillStyle = '#2b2722'; gh.fillRect(x, y, 4, 2); gh.fillStyle = '#524a3f'; gh.fillRect(x + 1, y - 1, 2, 1); } // krátery
+    for (let k = 0; k < 22; k++) { const x = k * 7, y = 182 + (k % 2); gh.fillStyle = '#0e0d0c'; gh.fillRect(x, y, 1, 5); gh.fillRect(x - 2, y + 1, 5, 1); } // drát
+    for (const [t0, bx, by, r] of HOOK) {
+      const a = t - t0; if (a < 0 || a > 2.4) continue;
+      const rr = Math.max(2, Math.round(r * Math.min(1, a / 0.35)));
+      const k = a < 0.12 ? 0 : a < 0.3 ? 1 : a < 0.55 ? 2 : a < 0.9 ? 3 : 4;
+      if (k < 4) for (let y = -rr; y <= rr; y++) for (let x = -rr; x <= rr; x++) { const d = Math.hypot(x, y * 1.2) / rr + (H32(x + bx, y, k) - 0.5) * 0.35; if (d > 1 || by + y > by + 4) continue; gh.fillStyle = d < 0.25 - k * 0.05 ? '#e3d9c3' : d < 0.45 ? '#e8d27a' : d < 0.68 ? '#d98f3f' : d < 0.86 ? '#a85a36' : '#5c2a22'; gh.fillRect(bx + x, by + y, 1, 1); }
+      else { const sm = Math.round(r * 0.8); for (let y = -sm; y <= sm; y++) for (let x = -sm; x <= sm; x++) { const d = Math.hypot(x, y) / sm + (H32(x, y + bx, 9) - 0.5) * 0.4; if (d > 1) continue; gh.fillStyle = d < 0.6 ? '#3d3730' : '#2b2722'; gh.fillRect(bx + x, Math.round(by - (a - 0.9) * 14) + y - sm, 1, 1); } }
+      for (let j = 0; j < 10; j++) { const ang = -Math.PI * (0.15 + 0.7 * H32(j, bx, 3)), v = 40 + 50 * H32(j, by, 5); const px = bx + Math.cos(ang) * v * a, py = by + Math.sin(ang) * v * a + 60 * a * a; if (a < 1.6 && py < 240) { gh.fillStyle = j % 3 ? '#2b2722' : '#524a3f'; gh.fillRect(Math.round(px), Math.round(py), 2, 2); } } // hroudy hlíny
+    }
+    ditH(0, 196, 135, 240, ['#3d3730', '#2b2722', '#1c1a17'], (x, y) => 0.2 + 0.6 * ((y - 196) / 44) + 0.1 * H32(x >> 2, y >> 1, 11)); // val zákopu v popředí
+    for (let x = 0; x < 135; x += 6) { gh.fillStyle = (x / 6) % 2 ? '#857a68' : '#6b6152'; gh.fillRect(x, 194, 6, 4); gh.fillStyle = '#c4b8a0'; gh.fillRect(x + 1, 194, 4, 1); } // pytle se sněhem
+    if (darkN) for (const [x, d] of [[28, 0.6], [66, 1.1], [104, 0.2]]) { const duck = last && t - last[0] < 0.3 ? 2 : 0; gh.drawImage(darkN, Math.round(x - darkN.width / 2), 226 - darkN.height + duck); }
+    if (fl > 0.05) { gh.fillStyle = `rgba(250,200,110,${(0.25 * fl).toFixed(3)})`; gh.fillRect(0, 0, 135, 240); }
+    for (let k = 0; k < 90; k++) { const x = (H32(k, 1, 6) * 135 + t * 8) % 135, y = (H32(k, 2, 6) * 240 + t * (26 + (k % 4) * 6)) % 240; gh.fillStyle = '#e3d9c3'; gh.fillRect(Math.round(x), Math.round(y), 1, 1); } // sníh
+  }
+  // vůdci na konci: jejich kanceláře (kreslené scény, bez oken)
+  const ls = await makeLeaderScenes(tex, anims); ls.canvas.id = 'w-lead'; root.insertBefore(ls.canvas, root.firstChild.nextSibling);
   let si = 0;
   function frame(t) {
     const f = fx(t);
@@ -234,7 +266,10 @@ export async function startWar20Reel({ cam, life, theme, soldiers, tex, anims })
     while (si < SHELLS.length && SHELLS[si][0] <= t) { const [, sx, sy, big] = SHELLS[si++]; life?.shell?.(sx, sy, big); }
     fight.update(t);
     paint({ ...f, black: Math.max(f.black, t > END - 0.6 ? clamp01((t - END + 0.6) / 0.5) : 0) }, 0);
-    // hook a Den 1
+    // hook (kreslená palba) a Den 1
+    const hkOn = t < tt.day1;
+    if (hkOn) drawHook(t);
+    show('#w-hook', hkOn ? 1 : 0);
     slam($('#w-day20'), t, 0.25, tt.day1 - 0.05, 1.5, -3);
     slam($('#w-hooktxt'), t, Math.max(0.9, tt.hook + 1.0), tt.day1 - 0.05, 1.3, 0);
     const d1 = t >= tt.day1 && t < tt.comment;
@@ -250,7 +285,7 @@ export async function startWar20Reel({ cam, life, theme, soldiers, tex, anims })
     if (t >= spawnT && t < tt.roles) { const p = cam.toScreen ? cam.toScreen(nP.x, nP.y + 6) : null; nt.style.left = '50%'; nt.style.top = p ? `${p.y}px` : '54%'; show(nt, 0.95); } else show(nt, 0);
     // role
     const ro = t >= tt.roles && t < tt.harder;
-    show('#w-dim', ro ? 1 : t >= tt.diary && t < tt.cta ? 0.85 : 0);
+    show('#w-dim', ro ? 1 : t >= tt.diary && t < tt.joinC ? 0.85 : 0);
     if (ro) drawRoles(t - tt.roles);
     show('#w-roles', ro ? 1 : 0);
     roleEls.forEach((el, i) => show(el, ro && t > tt.roles + 0.3 + i * 0.35 ? 1 : 0));
@@ -264,21 +299,24 @@ export async function startWar20Reel({ cam, life, theme, soldiers, tex, anims })
     if (sn) drawSnow(t);
     show('#w-snow', sn ? 1 : 0);
     // deník a rod
-    show('#w-diary', t >= tt.diary + 0.1 && t < tt.cta ? 1 : 0);
-    const per = (tt.cta - tt.diary) * 0.55 / DIARY.length;
+    show('#w-diary', t >= tt.diary + 0.1 && t < tt.joinC ? 1 : 0);
+    const per = (tt.joinC - tt.diary) * 0.55 / DIARY.length;
     entries.forEach((el, i) => { const a = tt.diary + 0.3 + i * per; el.innerHTML = t >= a ? `<b>DAY ${DIARY[i][0]}</b>${typed(DIARY[i][1], t, a, 60)}` : ''; });
-    const fallT = tt.diary + (tt.cta - tt.diary) * 0.6;
-    slam($('#w-fallen'), t, fallT, tt.cta - 0.05, 1.6, -12);
-    slam($('#w-heir'), t, fallT + 0.5, tt.cta - 0.05, 1.25, 0);
+    const fallT = tt.diary + (tt.joinC - tt.diary) * 0.6;
+    slam($('#w-fallen'), t, fallT, tt.joinC - 0.05, 1.6, -12);
+    slam($('#w-heir'), t, fallT + 0.5, tt.joinC - 0.05, 1.25, 0);
     // počty a výzva
-    show('#w-army', t >= tt.cta && t < tt.cta + 2.6 ? 1 : 0);
-    $('#w-army b').textContent = Math.round((army[0] + army[1]) * easeOut(clamp01((t - tt.cta) / 1.0))).toLocaleString('en-US');
-    slam($('#w-cta'), t, tt.cta + 2.4, END - 1.3, 1.25, -2);
+    const lo = t >= tt.joinC && t < tt.joinH ? ['conHall', t - tt.joinC] : t >= tt.joinH && t < tt.cta ? ['hegHQ', t - tt.joinH] : null;
+    if (lo) ls.draw(lo[0], lo[1]);
+    show('#w-lead', lo ? 1 : 0);
+    slam($('#w-joinC'), t, tt.joinC + 0.15, tt.joinH - 0.05, 1.25, -2);
+    slam($('#w-joinH'), t, tt.joinH + 0.15, tt.cta - 0.05, 1.25, 2);
+    slam($('#w-cta'), t, tt.cta + 0.2, END - 1.3, 1.25, -2);
     const logo = t >= END - 1.3, bigEl = $('#rd-big');
     bigEl.style.opacity = logo ? Math.min(1, (t - END + 1.3) / 0.3) : 0;
     if (logo && !bigEl.dataset.on) { bigEl.dataset.on = 1; bigEl.className = 'logo'; bigEl.innerHTML = '<span>MUD <i>&amp;</i> IRON</span><span>@mudandiron · mudandiron.app</span>'; }
     const s = sub(t), subEl = $('#rd-sub');
-    if (s && !logo && t >= 0.3) { subEl.style.opacity = 1; subEl.style.top = 'auto'; subEl.style.bottom = '7%'; if (subEl.dataset.text !== s) { subEl.dataset.text = s; subEl.innerHTML = `<span>${s}</span>`; } } else subEl.style.opacity = 0;
+    if (s && !logo && t >= 0.3) { subEl.style.opacity = 1; subEl.style.top = lo ? '46%' : 'auto'; subEl.style.bottom = lo ? 'auto' : '7%'; if (subEl.dataset.text !== s) { subEl.dataset.text = s; subEl.innerHTML = `<span>${s}</span>`; } } else subEl.style.opacity = 0;
   }
   window.__reel = { seconds: END, sfx: SFX, frame, ready: true, tt };
 }
