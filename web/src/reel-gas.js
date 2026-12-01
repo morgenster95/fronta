@@ -1,7 +1,7 @@
 // Reel „plynový poplach“ (30. 11. 2026; /?reel=gas&vacant=700, jen vývojový server), na výšku, ~25 s, krátký a úderný.
 // Hook = oblak se plíží přes obě fronty, velké „GAS.“; historická věta (chlór, fosgen, yperit); plynová maska nakreslená v kódu;
 // komentář MASK a dva vojáci vedle sebe (s maskou stojí, bez masky padá); „tell your friends“ (řada vojáků dostává masky); výzva MASK před 13:00 UTC.
-// Siréna je jemná (marketing/reel_audio.py `siren`), hlas marketing/reels/gas.script.json.
+// Poplach: gong z nábojnice a hluboký roh (marketing/reel_audio.py `gas_gong`, `gas_horn`), hlas marketing/reels/gas.script.json.
 import { CSS as BASE } from './reel-day1.js';
 import { FX_CSS, cues, camPath, subtitles, transitions, fxLayers, slam, clamp01, win, easeOut, typed } from './reel-kit.js';
 import { makeFight } from './fight-fx.js';
@@ -110,7 +110,7 @@ export async function startGasReel({ cam, theme, soldiers, tex, anims }) {
   const camAt = camPath(K.sort((a, b) => a[0] - b[0]));
   const sub = subtitles(vo);
   const fx = transitions([[tt.roll, 'flash'], [tt.hist, 'black', 0.3], [tM, 'black', 0.3], [tC, 'flash'], [tF, 'whip'], [tt.cta, 'flash']].sort((a, b) => a[0] - b[0]));
-  const SFX = [[tt.hook, 'drum', 0], [tt.hook + 0.1, 'bell', 0], [tM, 'drum', 0], [tC, 'drum', 0], [tF, 'bell', 0], [tt.cta, 'drum', 0], [END - 1.3, 'end', 0]];
+  const SFX = [[tt.hook, 'drum', 0], [tM, 'drum', 0], [tC, 'drum', 0], [tF, 'bell', 0], [tt.cta, 'drum', 0], [END - 1.3, 'end', 0]];
 
   document.body.classList.add('reel');
   const style = document.createElement('style'); style.textContent = CSS; document.head.appendChild(style);

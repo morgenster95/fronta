@@ -391,6 +391,28 @@ def siren(dur, t0=0.0, t1=None, vol=0.16):
     return lowpass_fast(tone * e * vol, 1500)
 
 
+def gas_gong():
+    """Gong z prázdné dělostřelecké nábojnice (dobový plynový poplach): kovové neharmonické alikvoty, krátký úder, střední dozvuk."""
+    n = int(3.2 * SR)
+    t = np.arange(n) / SR
+    out = np.zeros(n)
+    for f, a_, d in ((310, 1, 1.5), (518 * 1.013, 0.7, 1.0), (741, 0.5, 0.7), (1090 * 1.02, 0.3, 0.45), (1480, 0.18, 0.3)):
+        out += a_ * np.sin(2 * np.pi * f * t) * np.exp(-t / d)
+    return out * env(n, 0.002, 12) * 0.34
+
+
+def gas_horn(dur, t0=0.0, t1=None, vol=0.12):
+    """Hluboké táhlé troubení v dálce (dobový polní roh), tiché, měkký náběh a doznění."""
+    t1 = dur if t1 is None else t1
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    f = 98 + 4 * np.sin(2 * np.pi * t / 5.0)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    tone = np.sin(ph) + 0.5 * np.sin(2 * ph) + 0.25 * np.sin(3 * ph)
+    e = np.clip((t - t0) / 1.8, 0, 1) * np.clip((t1 - t) / 1.8, 0, 1)
+    return lowpass_fast(tone * e * vol, 700)
+
+
 def war_score(dur, cue, hits=()):
     n = int(dur * SR)
     out = np.zeros(n)
@@ -454,8 +476,11 @@ def build_story(name="story"):
         music = lament(dur) * 1.3 + drone(dur) * 0.4 + rain(dur) * 0.4
     elif name in ("wire2",):  # výzva WIRE před zimou: tichá noc, pak bubny u stavu drátu a výzvy
         music = war_score(dur, cue, hits=("state", "cta")) * 0.9 + rain(dur) * 0.3
-    elif name in ("gas",):  # plynový poplach: jemná siréna pod hlasem, temný dron, bubny jen na výzvě
-        music = siren(dur, 0.0, dur - 0.5) + drone(dur) * 0.55 + rain(dur) * 0.08 + war_score(dur, cue, hits=("cta",)) * 0.55
+    elif name in ("gas",):  # plynový poplach: gong z nábojnice a hluboký polní roh pod hlasem, temný dron, bubny jen na výzvě
+        music = gas_horn(dur, 0.0, dur - 0.5) + drone(dur) * 0.55 + rain(dur) * 0.08 + war_score(dur, cue, hits=("cta",)) * 0.55
+        for _k in ("hook", "mask", "friends"):  # gong z nábojnice na začátku, u masky a u výzvy „tell your friends“
+            if _k in cue:
+                add(music, gas_gong(), cue[_k])
     elif name in ("front21",):  # Day reel Day 21: nový pilot Nils Koalaman, křídlo z tabule, závod
         music = war_score(dur, cue, hits=("day", "lot", "wing", "fell", "race", "cta")) * 1.0 + rain(dur) * 0.1
     elif name in ("war20",):  # náborový reel Day 1 → Day 20: výbuchy v hooku, bubny na střizích montáže, výzva
