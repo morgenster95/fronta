@@ -123,7 +123,7 @@ export async function startGasReel({ cam, theme, soldiers, tex, anims }) {
     <div id="g-list" class="g-stamp"><span><b>CHLORINE</b></span><br><span><b>PHOSGENE</b></span><br><span><b>MUSTARD</b></span></div>
     <div id="g-cmt"><div class="row"><div class="av"></div><div><div class="u">you</div><div class="t"></div></div></div></div>
     <div id="g-ok" class="g-lab">MASK ON</div><div id="g-no" class="g-lab bad">NO MASK</div>
-    <div id="g-cost"><div class="k">GASSED WITHOUT A MASK</div><div class="row"><span>BADLY WOUNDED</span><b>45%</b></div><div class="row"><span>CRITICAL</span><b>35%</b></div><div class="row"><span>WITH A MASK</span><i>SAFE</i></div></div>
+    <div id="g-cost"><div class="k">IN THE CLOUD, NO MASK</div><div class="row"><span>DEAD</span><b>8 IN 10</b></div><div class="row"><span>THE REST</span><b>GASSED</b></div><div class="row"><span>WITH A MASK</span><i>SAFE</i></div></div>
     <div id="g-friends" class="g-stamp">TELL YOUR<br>FRIENDS<small>every soldier needs a mask</small></div>
     <div id="g-cta"><div class="big">COMMENT<br>MASK</div><div class="sm">under this post · before 1 PM UTC<br>the cloud rolls over both lines</div><div class="url">mudandiron.app</div></div>
     <div id="rd-big"></div><div id="rd-sub"></div>`;
@@ -188,7 +188,7 @@ export async function startGasReel({ cam, theme, soldiers, tex, anims }) {
     const proj = (P, dy) => { const w = cam.w || 540, h = cam.h || 960, zz = cam.zoom; return { x: w / 2 + (P.x - cam.x) * zz, y: h / 2 + (P.y + dy - cam.y) * zz }; };
     for (const [sel, a, b, P, dy] of [['#g-ok', tM + 1.7, tC - 0.1, S1, 8], ['#g-no', tM + 2.5, tC + 2.8, S2, 12]]) {
       const el = $(sel);
-      if (t >= a && t < b) { const p = proj(P, dy); el.style.left = `${p.x}px`; el.style.top = `${p.y}px`; el.style.opacity = 0.97; } else el.style.opacity = 0;
+      if (t >= a && t < b) { const p = proj(P, dy); el.style.left = `${p.x + (sel === '#g-ok' ? -52 : 52)}px`; el.style.top = `${p.y}px`; el.style.opacity = 0.97; } else el.style.opacity = 0;
     }
     slam($('#g-cost'), t, tC + 3.0, tF - 0.1, 1.25, -2);
     slam($('#g-friends'), t, tF + 0.1, tt.cta - 0.1, 1.3, -2);
