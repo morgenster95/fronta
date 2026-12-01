@@ -862,7 +862,7 @@ async function boot() {
       gasFog.width = W; gasFog.height = H;
       gasFog.tilePosition.x = -cam.x * z * 0.5 + now * 0.012; // oblak se pomalu valí po větru
       gasFog.tilePosition.y = -cam.y * z * 0.5 + Math.sin(now * 0.0004) * 40;
-      gasFog.alpha = 0.78 + 0.12 * Math.sin(now * 0.0016);
+      gasFog.alpha = 0.58 + 0.1 * Math.sin(now * 0.0016);
       gasEdge.clear();
       const pulse = 0.5 + 0.5 * Math.sin(now * 0.004);
       gasEdge.rect(0, 0, W, H).stroke({ width: 26 + 10 * pulse, color: 0xb8c43a, alpha: 0.10 + 0.08 * pulse, alignment: 1 });

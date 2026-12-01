@@ -492,10 +492,9 @@ body.reel:not(.show-nav) .hosp-ptr { display: none; }
 #boards .rows .bar { display: block; height: 6px; background: #2b2722; }
 #boards .rows .bar i { display: block; height: 100%; }
 
-/* plynový poplach (30. 11., engine/gas.js): výstraha nahoře a zelenožlutý závoj přes mapu */
-#gas-alert { position: fixed; left: 8px; right: 8px; top: 92px; z-index: 40; display: flex; gap: 10px; align-items: center; padding: 8px 12px; background: rgba(40, 46, 12, 0.94); border: 3px solid #c9c26a; color: #e3d9c3; font-family: 'VT323', monospace; font-size: 20px; line-height: 1.1; animation: gas-blink 1.4s steps(2, jump-none) infinite; }
-#gas-alert b { font-family: 'Silkscreen', monospace; font-size: 16px; letter-spacing: 0.08em; color: #c9c26a; white-space: nowrap; }
-#gas-alert em { color: #fff; font-style: normal; font-family: 'Silkscreen', monospace; background: #7e3b2a; padding: 0 6px; }
+/* plynový poplach (30. 11., engine/gas.js): malý štítek pod hlavičkou (pod kartou vojáka a novinami, nezakrývá je) a zelenožlutý závoj přes mapu */
+#gas-alert { position: fixed; left: 8px; top: 98px; z-index: 8; display: flex; gap: 8px; align-items: center; padding: 2px 8px; background: rgba(40, 46, 12, 0.92); border: 2px solid #c9c26a; color: #e3d9c3; font-family: 'VT323', monospace; font-size: 17px; line-height: 1.1; pointer-events: none; animation: gas-blink 1.4s steps(2, jump-none) infinite; }
+#gas-alert b { font-family: 'Silkscreen', monospace; font-size: 12px; letter-spacing: 0.08em; color: #c9c26a; white-space: nowrap; }
+#gas-alert em { color: #fff; font-style: normal; font-family: 'Silkscreen', monospace; font-size: 12px; background: #7e3b2a; padding: 0 4px; }
 @keyframes gas-blink { 0% { border-color: #c9c26a; } 100% { border-color: #a33b2b; } }
 body.reel #gas-alert { display: none !important; }
-@media (max-width: 600px) { #gas-alert { top: 86px; font-size: 17px; } #gas-alert b { font-size: 13px; } }
