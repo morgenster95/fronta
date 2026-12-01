@@ -654,7 +654,8 @@ async function boot() {
   fog.tileScale.set(3);
   fx.addChild(fog);
   // plynový poplach (engine/gas.js, roster.gas.open; dev náhled /?gas=1): zelenožlutý závoj plazící se po zemi přes obě fronty a pulsující okraj
-  const gasOn = roster.gas?.open || new URLSearchParams(location.search).get('gas') === '1';
+  const gasQ = new URLSearchParams(location.search);
+  const gasOn = !gasQ.get('reel') && (roster.gas?.open || gasQ.get('gas') === '1'); // ve videích (?reel=) oblak z webu nekreslit, reely mají vlastní
   let gasFog = null, gasEdge = null;
   if (gasOn) {
     document.getElementById('gas-alert')?.removeAttribute('hidden');
