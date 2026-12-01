@@ -1,0 +1,48 @@
+{
+ "seconds": 31.3,
+ "voice": "en-GB-RyanNeural",
+ "lines": [
+  [
+   0.3,
+   0.42,
+   "Gas.",
+   "hook"
+  ],
+  [
+   0.97,
+   2.15,
+   "At dawn, it rolls over both lines.",
+   "roll"
+  ],
+  [
+   3.37,
+   7.22,
+   "Chlorine. Phosgene. Mustard. Some you see. Some you only smell.",
+   "hist"
+  ],
+  [
+   10.84,
+   4.19,
+   "Put your mask on. Comment MASK. Right now.",
+   "mask"
+  ],
+  [
+   15.28,
+   5.85,
+   "No mask? You may be gassed. Badly wounded. Or worse.",
+   "cost"
+  ],
+  [
+   21.38,
+   3.17,
+   "Tell your friends. Every soldier needs a mask.",
+   "friends"
+  ],
+  [
+   24.8,
+   3.06,
+   "Comment MASK, before one P M, U T C.",
+   "cta"
+  ]
+ ]
+}
