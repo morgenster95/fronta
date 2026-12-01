@@ -13,7 +13,7 @@ const files = import.meta.glob('../../marketing/reels/front22.vo.json', { eager:
 
 const CSS = `${BASE}${FX_CSS}
 #f22-art, #f22-cloud { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; object-fit: cover; opacity: 0; }
-.f22-panel { position: absolute; left: 7%; right: 7%; top: 8%; background: rgba(14,13,12,0.93); border: 3px solid #524a3f; padding: 14px 16px; opacity: 0; }
+.f22-panel { position: absolute; left: 7%; right: 7%; top: 19%; background: rgba(14,13,12,0.93); border: 3px solid #524a3f; padding: 14px 16px; opacity: 0; }
 .f22-panel .t { font-family: 'Silkscreen', monospace; font-size: 20px; color: #d98f3f; text-align: center; letter-spacing: 0.08em; margin-bottom: 8px; }
 .f22-panel .row { display: flex; justify-content: space-between; align-items: baseline; font-family: 'Silkscreen', monospace; font-size: 22px; margin: 4px 0; color: #e3d9c3; }
 .f22-panel .row b { font-size: 36px; font-weight: 400; } .f22-panel .row b.r { color: #c8553d; } .f22-panel .row b.g { color: #c9c26a; }
@@ -26,14 +26,14 @@ const CSS = `${BASE}${FX_CSS}
 .f22-tag { position: absolute; transform: translate(-50%, 0); font-family: 'Silkscreen', monospace; font-size: 22px; padding: 6px 12px; background: rgba(14,13,12,0.94); border: 3px solid #c9c26a; color: #e3d9c3; text-align: center; opacity: 0; white-space: nowrap; }
 .f22-tag small { display: block; font-family: 'VT323', monospace; font-size: 26px; color: #c9b99a; }
 .f22-stamp { position: absolute; left: 0; right: 0; text-align: center; font-family: 'Silkscreen', monospace; color: #e3d9c3; text-shadow: 6px 6px 0 #0e0d0c; opacity: 0; }
-#f22-drop { top: 10%; font-size: 44px; line-height: 1.15; } #f22-drop b, #f22-count b { color: #c9c26a; font-weight: 400; }
-#f22-count { top: 14%; font-size: 36px; } #f22-count b { display: block; font-size: 150px; line-height: 1; margin: 6px 0; } #f22-count small { display: block; font-family: 'VT323', monospace; font-size: 34px; color: #c9b99a; margin-top: 8px; }
-#f22-warn { position: absolute; left: 3%; right: 3%; top: 1.2%; text-align: center; font-family: 'Silkscreen', monospace; font-size: 19px; letter-spacing: 0.06em; color: #e3d9c3; background: rgba(40,46,12,0.94); border: 3px solid #c9c26a; padding: 6px 8px; opacity: 0; animation: f22blink 1.2s steps(2, jump-none) infinite; }
+#f22-drop { top: 19%; font-size: 44px; line-height: 1.15; } #f22-drop b, #f22-count b { color: #c9c26a; font-weight: 400; }
+#f22-count { top: 19%; font-size: 36px; } #f22-count b { display: block; font-size: 150px; line-height: 1; margin: 6px 0; } #f22-count small { display: block; font-family: 'VT323', monospace; font-size: 34px; color: #c9b99a; margin-top: 8px; }
+#f22-warn { position: absolute; left: 3%; right: 3%; top: 11%; text-align: center; font-family: 'Silkscreen', monospace; font-size: 19px; letter-spacing: 0.06em; color: #e3d9c3; background: rgba(40,46,12,0.94); border: 3px solid #c9c26a; padding: 6px 8px; opacity: 0; animation: f22blink 1.2s steps(2, jump-none) infinite; }
 #f22-warn b { color: #c9c26a; font-weight: 400; } #f22-warn em { font-style: normal; background: #7e3b2a; padding: 0 6px; color: #fff; }
 @keyframes f22blink { 0% { border-color: #c9c26a; } 100% { border-color: #a33b2b; } }
-.f22-say { position: absolute; left: 5%; right: 5%; bottom: 16%; background: rgba(14,13,12,0.94); border: 4px solid #d98f3f; padding: 12px 16px; opacity: 0; }
+.f22-say { position: absolute; left: 5%; right: 5%; bottom: 19%; background: rgba(14,13,12,0.94); border: 4px solid #d98f3f; padding: 12px 16px; opacity: 0; }
 .f22-say .k { font-family: 'Silkscreen', monospace; font-size: 18px; color: #d98f3f; letter-spacing: 0.06em; } .f22-say .q { font-family: 'VT323', monospace; font-size: 40px; color: #e3d9c3; line-height: 1.05; margin-top: 6px; }
-#f22-cta { position: absolute; left: 6%; right: 6%; top: 12%; text-align: center; background: rgba(14,13,12,0.95); border: 4px solid #c9c26a; padding: 16px; opacity: 0; }
+#f22-cta { position: absolute; left: 6%; right: 6%; top: 19%; text-align: center; background: rgba(14,13,12,0.95); border: 4px solid #c9c26a; padding: 16px; opacity: 0; }
 #f22-cta .big { font-family: 'Silkscreen', monospace; font-size: 50px; color: #c9c26a; line-height: 1.1; } #f22-cta .sm { font-family: 'VT323', monospace; font-size: 32px; color: #e3d9c3; margin-top: 8px; }
 #f22-cta .url { font-family: 'Silkscreen', monospace; font-size: 24px; color: #e3d9c3; margin-top: 10px; border-top: 2px solid #524a3f; padding-top: 10px; }
 `;
@@ -135,8 +135,8 @@ export async function startDay22Reel({ cam, soldiers, tex, anims }) {
     <div id="f22-hero0" class="f22-tag">${String(heroH.name || D.first[0].name).toUpperCase()}<small>Hegemony · among the first to mask up</small></div>
     <div id="f22-hero1" class="f22-tag">${String(heroC.name || D.first[1].name).toUpperCase()}<small>Concord · among the first to mask up</small></div>
     <div id="f22-warn">☣ <b>GAS WARNING</b> · TOMORROW 1 PM UTC · COMMENT <em>MASK</em></div>
-    <div id="f22-leadH" class="f22-lead" style="top:9%"><img src="/assets/leaders/hale.png" alt=""><div><div class="k">PRESIDENT OF THE CONCORD</div><div class="nm">ELIAS HALE</div><div class="q">He asks every citizen to look after the man in the next dugout.</div></div></div>
-    <div id="f22-leadV" class="f22-lead" style="top:9%;border-color:#8a9295"><img src="/assets/leaders/vane.png" alt=""><div><div class="k" style="color:#c4b8a0">MARSHAL OF THE HEGEMONY</div><div class="nm">LUDWIG VON BRANDT</div><div class="q">He asks for fewer words and more straps.</div></div></div>
+    <div id="f22-leadH" class="f22-lead" style="top:24%"><img src="/assets/leaders/hale.png" alt=""><div><div class="k">PRESIDENT OF THE CONCORD</div><div class="nm">ELIAS HALE</div><div class="q">He asks every citizen to look after the man in the next dugout.</div></div></div>
+    <div id="f22-leadV" class="f22-lead" style="top:24%;border-color:#8a9295"><img src="/assets/leaders/vane.png" alt=""><div><div class="k" style="color:#c4b8a0">MARSHAL OF THE HEGEMONY</div><div class="nm">LUDWIG VON BRANDT</div><div class="q">He asks for fewer words and more straps.</div></div></div>
     <div id="f22-hale" class="f22-say"><div class="k">PRESIDENT ELIAS HALE · CONCORD</div><div class="q">“Every man gets a mask, and every man wears it.”</div></div>
     <div id="f22-vane" class="f22-say" style="border-color:#8a9295"><div class="k" style="color:#c4b8a0">MARSHAL LUDWIG VON BRANDT · HEGEMONY</div><div class="q">“A man without a mask is a man I will have to bury.”</div></div>
     <div id="f22-drop" class="f22-stamp">CRATES OF <b>MASKS</b><br>FROM BOTH SKIES</div>
@@ -213,7 +213,7 @@ export async function startDay22Reel({ cam, soldiers, tex, anims }) {
     bigEl.style.opacity = logo ? Math.min(1, (t - END + 1.3) / 0.3) : 0;
     if (logo && !bigEl.dataset.on) { bigEl.dataset.on = 1; bigEl.className = 'logo'; bigEl.innerHTML = '<span>MUD <i>&amp;</i> IRON</span><span>@mudandiron · mudandiron.app</span>'; }
     const s = sub(t), subEl = $('#rd-sub');
-    if (s && !logo && t >= 0.3) { subEl.style.opacity = 1; subEl.style.top = 'auto'; subEl.style.bottom = '7%'; if (subEl.dataset.text !== s) { subEl.dataset.text = s; subEl.innerHTML = `<span>${s}</span>`; } } else subEl.style.opacity = 0;
+    if (s && !logo && t >= 0.3 && !(t >= tt.hale && t < tt.load)) { subEl.style.opacity = 1; subEl.style.top = 'auto'; subEl.style.bottom = '17%'; if (subEl.dataset.text !== s) { subEl.dataset.text = s; subEl.innerHTML = `<span>${s}</span>`; } } else subEl.style.opacity = 0;
   }
   window.__reel = { seconds: END, sfx: SFX, frame, ready: true, tt };
 }

@@ -59,7 +59,6 @@ export async function makeFront22Scenes(tex = {}, anims = {}) {
         floor(108, P.mud1, P.mud0, P.mud2, 91);
       }
       px(P.ink, 0, 108, W, 2);
-      if (R.wallmap) g.drawImage(R.wallmap, side ? 62 : 8, 50);
       put(side ? sp.conOff : sp.hegOff, 46, 108 + (Math.floor(t * 3) % 2 ? 1 : 0)); // důstojník stojí ZA stolem (stůl se kreslí po něm a zakryje mu nohy)
       { const d = side ? R.deskC : R.deskH; if (d) g.drawImage(d, Math.round(46 - d.width / 2), 112 - d.height); }
       const pris = side ? sp.hegE : sp.conE;                                      // vězeň / dezertér stojí před stolem a mluví
@@ -77,7 +76,6 @@ export async function makeFront22Scenes(tex = {}, anims = {}) {
       field(0, 0, W, 104, [P.olive4, P.olive2, P.olive4], (x, y) => 0.25 + 0.28 * ((x % 8) < 4 ? 1 : 0) + 0.06 * hash(x >> 2, y >> 1, 37));
       for (let y = 80; y < 104; y++) for (let x = 0; x < W; x++) px(y === 80 ? P.olive3 : (x % 8 === 0 ? P.ink : (y > 92 ? P.mud1 : P.mud0)), x, y);
       px(P.ink, 0, 104, W, 2); floor(106, P.mud2, P.mud1, P.mud3, 71);
-      if (R.wallmap) g.drawImage(R.wallmap, 8, 56);
       if (R.rack) g.drawImage(R.rack, 66, 76);
       put(sp.conOff, 74, 136);                                                  // štábní důstojník stranou
       put(sp.hale, 45, 108 + say(t, 1));                                        // president za stolem mluví
@@ -92,7 +90,6 @@ export async function makeFront22Scenes(tex = {}, anims = {}) {
       for (let y = 6; y < 104; y += 14) { px(P.steel, 0, y, W, 1); px(P.ink, 0, y + 1, W, 1); for (let x = 4; x < W; x += 12) px(P.grey, x, y - 1, 2, 2); } // nýtované plechy
       px(P.mud3, 0, 0, W, 4);
       px(P.ink, 0, 104, W, 2); floor(106, P.mud1, P.mud0, P.mud2, 91);
-      if (R.wallmap) g.drawImage(R.wallmap, 62, 56);
       if (R.rack) g.drawImage(R.rack, 8, 76);
       put(sp.hegOff, 16, 136);
       put(sp.vane, 45, 108 + say(t, 1));
