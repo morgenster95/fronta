@@ -69,18 +69,17 @@ export async function startDay22Reel({ cam, soldiers, tex, anims }) {
   // shoz: letadlo nad vlastním zákopem a bedna na padáku (nejdřív Concord, pak Hegemonie), hráči u zákopu už maskami nemávají, jen je vidět dopad
   const dropT = [tt.drop + 0.2, tt.drop + (tt.first - tt.drop) * 0.5 + 0.2];
   [[cM, dropT[0], imgC, false, 'c'], [hM, dropT[1], imgH, true, 'h']].forEach(([P, t0, img, flip]) => {
-    const dur = 3.2, x0 = P.x - 190, x1 = P.x + 190, py = P.y - 82;
+    const dur = 3.4, x0 = P.x - 130, x1 = P.x + 130, py = P.y - 50;
     fight.prop({ canvas: planeC(img, flip), from: t0, to: t0 + dur, pos: (t) => { const u = clamp01((t - t0) / dur); return [flip ? x1 - (x1 - x0) * u : x0 + (x1 - x0) * u, py]; } });
     for (let i = 0; i < 3; i++) {
-      const tr = t0 + 0.9 + i * 0.25, cx = P.x - 36 + i * 36, land = P.y + 6, fallT = 1.5;
+      const tr = t0 + 0.7 + i * 0.3, cx = P.x - 30 + i * 30, land = P.y + 6, fallT = 1.7;
       fight.prop({ canvas: crate, from: tr, to: t0 + dur + 1.2, pos: (t) => { const u = clamp01((t - tr) / fallT); return [cx, py + (land - py) * easeOut(u) - (u < 1 ? 0 : 0)]; } });
       fight.prop({ canvas: canopy, from: tr, to: tr + fallT, pos: (t) => { const u = clamp01((t - tr) / fallT); return [cx, py + (land - py) * easeOut(u) - 11]; } });
     }
   });
 
   // oblak pro závěr (jako v reelu gas)
-  const cloud = mk(270, 480, () => {});
-  const cg = cloud.getContext('2d');
+  let cg = null; // plátno oblaku se bere z DOM až po vytvoření (níže)
   function drawCloud(t, dens) {
     cg.clearRect(0, 0, 270, 480);
     for (let i = 0; i < 34; i++) {
@@ -96,10 +95,10 @@ export async function startDay22Reel({ cam, soldiers, tex, anims }) {
     [0, PC.x, PC.y - 8, 4.0, 'cut'], [tt.tele - 0.01, PC.x + 20, PC.y - 8, 4.4],
     [tB1, cM.x, cM.y - 8, 3.2, 'cut'], [tB2 - 0.01, cM.x + 40, cM.y - 8, 3.4],
     [tB2, hM.x, hM.y - 8, 3.2, 'cut'], [tt.drop - 0.01, hM.x + 40, hM.y - 8, 3.4],
-    [tt.drop, cM.x, cM.y - 40, 2.4, 'cut'], [dropT[1] - 0.01, cM.x, cM.y - 40, 2.5],
-    [dropT[1], hM.x, hM.y - 40, 2.4, 'cut'], [tt.first - 0.01, hM.x, hM.y - 40, 2.5],
-    [tt.first, PH.x, PH.y - 8, 4.4, 'cut'], [tF2 - 0.01, PH.x, PH.y - 8, 4.6],
-    [tF2, PC.x, PC.y - 8, 4.4, 'cut'], [tt.count - 0.01, PC.x, PC.y - 8, 4.6],
+    [tt.drop, cM.x, cM.y - 26, 3.3, 'cut'], [dropT[1] - 0.01, cM.x, cM.y - 26, 3.4],
+    [dropT[1], hM.x, hM.y - 26, 3.3, 'cut'], [tt.first - 0.01, hM.x, hM.y - 26, 3.4],
+    [tt.first, PH.x, PH.y - 2, 3.6, 'cut'], [tF2 - 0.01, PH.x, PH.y - 2, 3.8],
+    [tF2, PC.x, PC.y - 2, 3.6, 'cut'], [tt.count - 0.01, PC.x, PC.y - 2, 3.8],
   ];
   const lo = Math.min(...live.map((q) => q.x)), hi = Math.max(...live.map((q) => q.x)), midY = (cM.y + hM.y) / 2;
   K.push([tt.count, (lo + hi) / 2 - 100, midY, 1.4, 'cut'], [tt.fell - 0.01, (lo + hi) / 2 + 100, midY, 1.4]);
@@ -134,6 +133,7 @@ export async function startDay22Reel({ cam, soldiers, tex, anims }) {
     <div id="rd-big"></div><div id="rd-sub"></div>`;
   document.body.appendChild(root);
   sc.canvas.id = 'f22-art'; root.prepend(sc.canvas);
+  cg = root.querySelector('#f22-cloud').getContext('2d');
   const paint = fxLayers(root);
   const day = dayTitle(root);
   const $ = (s) => root.querySelector(s);
@@ -170,7 +170,7 @@ export async function startDay22Reel({ cam, soldiers, tex, anims }) {
     slam($('#f22-hale'), t, tB1 + 0.2, tB2 - 0.1, 1.25, -2);
     slam($('#f22-vane'), t, tB2 + 0.2, tt.drop - 0.1, 1.25, 2);
     slam($('#f22-drop'), t, tt.drop + 0.3, tt.first - 0.2, 1.3, -2);
-    for (const [id, a, b, P] of [['#f22-hero0', tt.first + 0.8, tF2 - 0.1, PH], ['#f22-hero1', tF2 + 0.8, tt.count - 0.1, PC]]) { const el = $(id); if (t >= a && t < b) { const p = proj(P, 14); el.style.left = `${p.x}px`; el.style.top = `${p.y}px`; el.style.opacity = 0.97; } else el.style.opacity = 0; }
+    for (const [id, a, b, P] of [['#f22-hero0', tt.first + 0.8, tF2 - 0.1, PH], ['#f22-hero1', tF2 + 0.8, tt.count - 0.1, PC]]) { const el = $(id); if (t >= a && t < b) { const p = proj(P, 30); el.style.left = `${p.x}px`; el.style.top = `${p.y}px`; el.style.opacity = 0.97; } else el.style.opacity = 0; }
     // oblak od počtu masek do konce
     const cloudOn = t >= tt.count;
     if (cloudOn) drawCloud(t, clamp01((t - tt.count) / 2.5) * 0.9);
