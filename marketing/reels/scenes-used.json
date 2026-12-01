@@ -154,6 +154,13 @@
    "road (zamrzlá cesta k frontě, nováčci, seržant)",
    "blackboard (polní dílna shora, tabule na křídle letadla)",
    "lot on map (proměna medika v pilota)"
+  ],
+  "front22": [
+   "interrog (výslech dezertéra v Concordu a zajatce v Hegemonii)",
+   "conWar (velitelská bouda Concordu s presidentem Halem)",
+   "hegBunker (ocelový kryt Hegemonie s maršálem von Brandtem)",
+   "apron (odletová plocha, nakládání beden s maskami)",
+   "plyn v zákopu na mapě (oblak, vojáci s maskou a bez)"
   ]
  }
 }
