@@ -1,17 +1,76 @@
 {
- "seconds": 70,
+ "seconds": 75,
  "auto": true,
- "drums": ["day", [], "cta"],
+ "drums": [
+  "day",
+  [],
+  "cta"
+ ],
  "lines": [
-  [0.3, "Day twenty two. Gas is coming, and both generals know.", "day"],
-  [0, "A deserter walked into the Concord lines. A prisoner talked in the Hegemony dugouts. Same cylinders. Same morning.", "tele"],
-  [0, "Two armies that trust nothing. For once, they believed the same news.", "brass"],
-  [0, "At first light, planes of both sides flew low over their own trenches, and dropped crates of masks.", "drop"],
-  [0, "Ulrich Philnowak, a Hegemony gunner, was the first to put his on. Severin Notbrayden, a Concord medic, was the first on his side.", "first"],
-  [0, "Four hundred and eighty eight soldiers have their masks on. The cloud comes tomorrow, at one P M, U T C.", "count"],
-  [0, "Seventy one Hegemony soldiers fell today, and seventy three from Concord.", "fell"],
-  [0, "Both hospitals are full. Thirty nine men wait on stretchers.", "hosp"],
-  [0, "The race for the Bone Quarry. Hegemony two seventy, Concord two forty eight.", "race"],
-  [0, "No mask, no tomorrow. Comment MASK under the gas post, and tell your friends.", "cta"]
+  [
+   0.3,
+   "Day twenty two. Gas is coming, and both generals know.",
+   "day"
+  ],
+  [
+   0,
+   "A deserter walked into the Concord lines. A prisoner talked in the Hegemony dugouts. Same cylinders. Same morning.",
+   "tele"
+  ],
+  [
+   0,
+   "President Hale called his staff. Every man gets a mask, and every man wears it.",
+   "hale"
+  ],
+  [
+   0,
+   "Marshal von Brandt did not raise his voice. A man without a mask is a man I will have to bury.",
+   "vane"
+  ],
+  [
+   0,
+   "At first light, the crates of masks were loaded onto the planes.",
+   "load"
+  ],
+  [
+   0,
+   "Both armies dropped them over their own trenches.",
+   "drop"
+  ],
+  [
+   0,
+   "Ulrich Philnowak, a Hegemony gunner, was the first to put his on. Severin Notbrayden, a Concord medic, was the first on his side.",
+   "first"
+  ],
+  [
+   0,
+   "Tomorrow at one P M, U T C, the gas rolls in. Those with masks stand. The rest do not.",
+   "cloud"
+  ],
+  [
+   0,
+   "Four hundred and eighty eight soldiers have their masks on. Are you one of them?",
+   "count"
+  ],
+  [
+   0,
+   "Seventy one Hegemony soldiers fell today, and seventy three from Concord.",
+   "fell"
+  ],
+  [
+   0,
+   "Both hospitals are full. Thirty nine men wait on stretchers.",
+   "hosp"
+  ],
+  [
+   0,
+   "The race for the Bone Quarry. Hegemony two seventy, Concord two forty eight.",
+   "race"
+  ],
+  [
+   0,
+   "No mask, no tomorrow. Comment MASK under the gas post, and tell your friends.",
+   "cta"
+  ]
  ]
 }

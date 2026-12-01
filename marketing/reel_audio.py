@@ -477,8 +477,8 @@ def build_story(name="story"):
     elif name in ("wire2",):  # výzva WIRE před zimou: tichá noc, pak bubny u stavu drátu a výzvy
         music = war_score(dur, cue, hits=("state", "cta")) * 0.9 + rain(dur) * 0.3
     elif name in ("front22",):  # Day reel Day 22: gong z nábojnice při varování, roh pod hlasem, bubny na výzvě
-        music = gas_horn(dur, 0.0, dur - 0.5, 0.09) + drone(dur) * 0.5 + war_score(dur, cue, hits=("day", "drop", "count", "fell", "cta")) * 0.9 + rain(dur) * 0.08
-        for _k in ("tele", "count"):
+        music = siren(dur, 1.0, dur - 0.8, 0.10) + gas_horn(dur, 0.0, dur - 0.5, 0.07) + drone(dur) * 0.5 + war_score(dur, cue, hits=("day", "drop", "cloud", "fell", "cta")) * 0.9 + rain(dur) * 0.08
+        for _k in ("tele", "cloud", "count"):
             if _k in cue:
                 add(music, gas_gong(), cue[_k])
     elif name in ("gas",):  # plynový poplach: gong z nábojnice a hluboký polní roh pod hlasem, temný dron, bubny jen na výzvě
