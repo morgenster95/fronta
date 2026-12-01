@@ -67,7 +67,7 @@ export async function startDay22Reel({ cam, soldiers, tex, anims }) {
   const loadImg = (src) => new Promise((res) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
   const [imgC, imgH] = await Promise.all([loadImg('/assets/props/plane_con_0_pilot.png'), loadImg('/assets/props/plane_heg_0_pilot.png')]);
   const planeC = (img, flip) => mk(96, 96, (g) => { if (!img) return; if (flip) { g.translate(96, 0); g.scale(-1, 1); } g.drawImage(img, 0, 0); });
-  const crate = mk(12, 9, (g) => { rect(g, '#0e0d0c', 0, 0, 12, 9); rect(g, '#857a68', 1, 1, 10, 7); rect(g, '#524a3f', 1, 4, 10, 1); rect(g, '#a33b2b', 5, 2, 2, 5); rect(g, '#e3d9c3', 5, 3, 2, 1); });
+  const crate = mk(14, 10, (g) => { rect(g, '#0e0d0c', 0, 0, 14, 10); rect(g, '#857a68', 1, 1, 12, 8); rect(g, '#524a3f', 1, 5, 12, 1); rect(g, '#e3d9c3', 3, 2, 8, 6); rect(g, '#0e0d0c', 4, 3, 2, 2); rect(g, '#0e0d0c', 8, 3, 2, 2); rect(g, '#0e0d0c', 6, 5, 2, 2); }); // bedna se symbolem masky (ne plyn)
   const canopy = mk(24, 12, (g) => { rect(g, '#0e0d0c', 3, 0, 18, 1); rect(g, '#0e0d0c', 1, 1, 22, 5); rect(g, '#8a9295', 2, 1, 20, 4); rect(g, '#c4b8a0', 3, 1, 5, 2); rect(g, '#0e0d0c', 3, 6, 1, 6); rect(g, '#0e0d0c', 20, 6, 1, 6); rect(g, '#0e0d0c', 11, 6, 1, 6); });
   const sm = mk(7, 6, (g) => { rect(g, '#0e0d0c', 0, 0, 7, 6); rect(g, '#6f7148', 1, 0, 5, 5); rect(g, '#c4b8a0', 1, 1, 2, 2); rect(g, '#c4b8a0', 4, 1, 2, 2); rect(g, '#141a2c', 2, 2, 1, 1); rect(g, '#141a2c', 5, 2, 1, 1); rect(g, '#8a9295', 2, 4, 3, 2); });
 
@@ -180,7 +180,8 @@ export async function startDay22Reel({ cam, soldiers, tex, anims }) {
     fight.update(t);
     paint({ ...f, black: Math.max(f.black, t > END - 0.6 ? clamp01((t - END + 0.6) / 0.5) : 0) }, 0);
     day(t, { n: D.label, sub: 'BOTH GENERALS KNEW', from: 0.2, to: tt.tele - 0.1, subAt: 1.0 });
-    const drawn = t >= tt.tele && t < tt.hale ? ['telegraph', t - tt.tele] : t >= tt.hale && t < tt.vane ? ['conWar', t - tt.hale] : t >= tt.vane && t < tt.load ? ['hegBunker', t - tt.vane] : t >= tt.load && t < tt.drop ? ['apron', t - tt.load, t < tL2 ? 1 : 0] : null;
+    const tHalf = tt.tele + (tt.hale - tt.tele) * 0.5;
+    const drawn = t >= tt.tele && t < tt.hale ? ['interrog', t < tHalf ? t - tt.tele : t - tHalf, t < tHalf ? 1 : 0] : t >= tt.hale && t < tt.vane ? ['conWar', t - tt.hale] : t >= tt.vane && t < tt.load ? ['hegBunker', t - tt.vane] : t >= tt.load && t < tt.drop ? ['apron', t - tt.load, t < tL2 ? 1 : 0] : null;
     if (drawn) sc.draw(drawn[0], drawn[1], drawn[2]);
     show('#f22-art', drawn ? 1 : 0);
     show('#f22-warn', t >= tt.tele ? 1 : 0);

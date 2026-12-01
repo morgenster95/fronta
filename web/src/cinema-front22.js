@@ -1,5 +1,5 @@
 // Filmové scény Day reelu Day 22 (1. 12. 2026): plynový poplach. Kreslené v kódu, sprity a rekvizity ze hry 1:1 (voják 19×30 px), žádná okna.
-//  • telegraph – dřevěná kancelář: nástěnka se dvěma depešemi „GAS!“, polní telefon, operátor, kurýr, pásky papíru na podlaze
+//  • interrog  – výslech (strana 1 = Concord: dezertér z Hegemonie mluví v olivové boudě; strana 0 = Hegemonie: zajatý voják Concordu v ocelovém krytu), nad ním bublina „GAS!“
 //  • conWar    – velitelská bouda Concordu: mapový stůl, vlajka, lampa; president Hale (sprite ze hry) za stolem a štábní důstojník
 //  • hegBunker – železobetonový kryt Hegemonie: nýtované ocelové stěny, vlajka, mapa; maršál von Brandt (sprite) a adjutant
 //  • apron     – ranní odletová plocha (135×240): letadlo, vozík s bednami, mechanici nesou bedny s maskami do trupu (strana 0 = Hegemonie, 1 = Concord)
@@ -14,6 +14,8 @@ import cartSrc from '../../art/cine/prop_cart.png';
 import cratesSrc from '../../art/cine/prop_ammo_crates.png';
 import lampSrc from '../../art/cine/prop_oillamp.png';
 import rackSrc from '../../art/cine/prop_rifle_rack.png';
+import wallmapSrc from '../../art/cine/prop_wallmap.png';
+import deskSrc from '../../art/cine/prop_field_desk.png';
 
 export async function makeFront22Scenes(tex = {}, anims = {}) {
   const canvas = off(90, 160);
@@ -30,7 +32,7 @@ export async function makeFront22Scenes(tex = {}, anims = {}) {
   const footOf = (c) => { if (!feet.has(c)) { const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let f = c.height; for (let y = c.height - 1; y >= 0; y--) { let hit = false; for (let x = 0; x < c.width; x++) if (d[(y * c.width + x) * 4 + 3] > 0) { hit = true; break; } if (hit) { f = y + 1; break; } } feet.set(c, f); } return feet.get(c); };
   const put = (c, cx, foot) => { if (c) g.drawImage(c, Math.round(cx - c.width / 2), Math.round(foot - footOf(c))); };
   const at = (arr, t, fps) => (arr?.length ? arr[Math.floor(t * fps) % arr.length] : null);
-  const R = { map: await loadAny(mapTableSrc), phone: await loadAny(phoneSrc), board: await loadAny(boardSrc), flagC: await loadAny(flagConSrc), flagH: await loadAny(flagHegSrc), cart: await loadAny(cartSrc), crates: await loadAny(cratesSrc), lamp: await loadAny(lampSrc), rack: await loadAny(rackSrc),
+  const R = { map: await loadAny(mapTableSrc), phone: await loadAny(phoneSrc), board: await loadAny(boardSrc), flagC: await loadAny(flagConSrc), flagH: await loadAny(flagHegSrc), cart: await loadAny(cartSrc), crates: await loadAny(cratesSrc), lamp: await loadAny(lampSrc), rack: await loadAny(rackSrc), wallmap: await loadAny(wallmapSrc), desk: await loadAny(deskSrc),
     planeC: await loadAny('/assets/props/plane_con_0_pilot.png'), planeH: await loadAny('/assets/props/plane_heg_0_pilot.png') };
   const sp = { con: await S('concord', 'south'), conN: await S('concord', 'north'), conE: await S('concord', 'east'), conW: await S('concord', 'west'), conOff: await S('concord_officer', 'south'), hegOff: await S('hegemony_officer', 'south'), heg: await S('hegemony', 'south'), hegE: await S('hegemony', 'east'), hegW: await S('hegemony', 'west'),
     hale: await S('leader_hale', 'south'), vane: await S('leader_vane', 'south') };
@@ -43,26 +45,30 @@ export async function makeFront22Scenes(tex = {}, anims = {}) {
   const say = (t, a) => (Math.floor(t * 6) % 6 < 3 ? a : 0); // mluvčí pokyvuje (posun o 1 px)
 
   const scenes = {
-    // ---- telegrafní kancelář (90×160) ----
-    telegraph(t) {
+    // ---- výslech (90×160): strana 1 = Concord (dezertér z Hegemonie), strana 0 = Hegemonie (zajatý voják Concordu); mluví, nad ním bublina „GAS!“ ----
+    interrog(t, side = 1) {
       size(90, 160);
-      field(0, 0, W, 108, [P.mud0, P.mud1, P.mud0], (x, y) => 0.22 + 0.28 * ((x % 9) < 1 ? 0 : 1) * hash((x / 9) | 0, y >> 3, 61) + 0.07 * hash(x >> 1, y >> 1, 4));
-      for (let x = 0; x < W; x += 9) px(P.ink, x, 0, 1, 108);
-      px(P.mud3, 0, 16, W, 2); px(P.ink, 0, 18, W, 1);
-      floor(108, P.mud2, P.mud1, P.mud3, 77); px(P.ink, 0, 108, W, 2);
-      // dvě depeše „GAS!“ připíchnuté přímo na prkna (ocelová Hegemonie, olivová Concord), každá 20×18 px s ocáskem
-      const pin = (x, y, col, col2) => { px(P.ink, x, y, 20, 19); px(col, x + 1, y + 1, 18, 17); px(col2, x + 1, y + 1, 18, 3); letters(x + 2, y + 6, 'GAS!', P.white); px(P.ink, x + 3, y + 13, 14, 1); px(P.ink, x + 3, y + 15, 10, 1); px(P.rust, x + 9, y - 2, 3, 3); };
-      pin(8, 36, P.steel, P.grey); pin(34, 44, P.olive, P.olive3);
-      // polní telefon na stole (24×23), operátor za ním, kurýr u dveří se svitkem
-      if (R.phone) g.drawImage(R.phone, 52, 94);
-      put(at([sp.con], t, 1), 50, 116);
-      put(sp.conW, 20, 124);
-      px(P.white, 14, 112, 3, 6); px(P.ink, 14, 114, 3, 1);
-      const sparkle = Math.floor(t * 8) % 2; px(P.gold, 66, 96 + sparkle, 1, 1);
-      for (let k = 0; k < 5; k++) { const wob = Math.sin(k * 1.7 + t) * 2; px(P.pale, 24 + k * 9 + wob, 134 + (k % 2) * 6, 6, 1); px(P.bone, 24 + k * 9 + wob, 135 + (k % 2) * 6, 3, 1); }
-      lamp(70, 88, t);
-      px(P.ink, 44, 0, 1, 12); px(P.ink, 41, 12, 7, 7); px(P.gold, 42, 13, 5, 5); glow(44, 16, 44 + 3 * Math.sin(t * 9), 0.30, '250,200,110');
-      vignette(0.55);
+      if (side) {
+        field(0, 0, W, 108, [P.olive4, P.olive2, P.olive4], (x, y) => 0.25 + 0.26 * ((x % 8) < 4 ? 1 : 0) + 0.06 * hash(x >> 2, y >> 1, 37));
+        for (let y = 84; y < 108; y++) for (let x = 0; x < W; x++) px(y === 84 ? P.olive3 : (x % 8 === 0 ? P.ink : P.mud0), x, y);
+        floor(108, P.mud2, P.mud1, P.mud3, 71);
+      } else {
+        field(0, 0, W, 108, [P.dark, P.mud0, P.dark], (x, y) => 0.2 + 0.2 * hash(x >> 3, y >> 3, 12) + 0.08 * hash(x >> 1, y >> 1, 8));
+        for (let y = 6; y < 108; y += 14) { px(P.steel, 0, y, W, 1); px(P.ink, 0, y + 1, W, 1); for (let x = 4; x < W; x += 12) px(P.grey, x, y - 1, 2, 2); }
+        floor(108, P.mud1, P.mud0, P.mud2, 91);
+      }
+      px(P.ink, 0, 108, W, 2);
+      if (R.wallmap) g.drawImage(R.wallmap, side ? 62 : 8, 50);
+      put(side ? sp.conOff : sp.hegOff, 46, 110 + (Math.floor(t * 3) % 2 ? 1 : 0)); // důstojník stojí ZA stolem (stůl se kreslí po něm a zakryje mu nohy)
+      if (R.desk) g.drawImage(R.desk, 33, 96);
+      const pris = side ? sp.hegE : sp.conE;                                      // vězeň / dezertér stojí před stolem a mluví
+      put(pris, 16, 136 + (Math.floor(t * 5) % 3 === 0 ? 1 : 0));
+      put(side ? sp.conN : sp.heg, 74, 140);                                      // stráž
+      // bublina „GAS!“ nad mluvčím
+      const on = true;
+      if (on) { px(P.ink, 10, 70, 26, 14); px(P.white, 11, 71, 24, 12); px(P.ink, 18, 84, 3, 3); px(P.white, 19, 84, 1, 2); letters(14, 74, 'GAS!', P.rust); }
+      lamp(70, 92, t);
+      vignette(0.5);
     },
     // ---- velitelská bouda Concordu s presidentem Halem ----
     conWar(t) {
@@ -70,11 +76,11 @@ export async function makeFront22Scenes(tex = {}, anims = {}) {
       field(0, 0, W, 104, [P.olive4, P.olive2, P.olive4], (x, y) => 0.25 + 0.28 * ((x % 8) < 4 ? 1 : 0) + 0.06 * hash(x >> 2, y >> 1, 37));
       for (let y = 80; y < 104; y++) for (let x = 0; x < W; x++) px(y === 80 ? P.olive3 : (x % 8 === 0 ? P.ink : (y > 92 ? P.mud1 : P.mud0)), x, y);
       px(P.ink, 0, 104, W, 2); floor(106, P.mud2, P.mud1, P.mud3, 71);
-      if (R.flagC) g.drawImage(R.flagC, 6, 54);
+      if (R.wallmap) g.drawImage(R.wallmap, 8, 56);
       if (R.rack) g.drawImage(R.rack, 66, 76);
-      if (R.map) g.drawImage(R.map, 31, 96);                                    // mapový stůl 28×24
       put(sp.conOff, 74, 136);                                                  // štábní důstojník stranou
-      put(sp.hale, 45, 112 + say(t, 1));                                        // president za stolem mluví
+      put(sp.hale, 45, 108 + say(t, 1));                                        // president za stolem mluví
+      if (R.map) g.drawImage(R.map, 31, 94);                                    // mapový stůl 28×24 před ním (zakryje nohy)
       lamp(24, 100, t); glow(45, 60, 50, 0.10, '220,230,150');
       vignette(0.5);
     },
@@ -85,11 +91,11 @@ export async function makeFront22Scenes(tex = {}, anims = {}) {
       for (let y = 6; y < 104; y += 14) { px(P.steel, 0, y, W, 1); px(P.ink, 0, y + 1, W, 1); for (let x = 4; x < W; x += 12) px(P.grey, x, y - 1, 2, 2); } // nýtované plechy
       px(P.mud3, 0, 0, W, 4);
       px(P.ink, 0, 104, W, 2); floor(106, P.mud1, P.mud0, P.mud2, 91);
-      if (R.flagH) g.drawImage(R.flagH, 60, 52);
+      if (R.wallmap) g.drawImage(R.wallmap, 62, 56);
       if (R.rack) g.drawImage(R.rack, 8, 76);
-      if (R.map) g.drawImage(R.map, 31, 96);
       put(sp.hegOff, 16, 136);
-      put(sp.vane, 45, 112 + say(t, 1));
+      put(sp.vane, 45, 108 + say(t, 1));
+      if (R.map) g.drawImage(R.map, 31, 94);
       lamp(64, 100, t); glow(45, 60, 50, 0.08, '200,200,210');
       vignette(0.55);
     },
@@ -106,11 +112,12 @@ export async function makeFront22Scenes(tex = {}, anims = {}) {
       if (img) g.drawImage(img, 24, 118);
       if (R.cart) g.drawImage(R.cart, 14, 176);
       if (R.crates) { g.drawImage(R.crates, 8, 194); g.drawImage(R.crates, 30, 196); }
+      for (const [ix, iy] of [[12, 198], [34, 200]]) { px(P.ink, ix, iy, 9, 7); px(P.white, ix + 1, iy + 1, 7, 5); px(P.ink, ix + 2, iy + 2, 2, 2); px(P.ink, ix + 5, iy + 2, 2, 2); px(P.ink, ix + 3, iy + 4, 3, 2); } // symbol masky na bedně (maska, ne plyn)
       // mechanik nese bednu z vozíku k trupu (chůze ze hry) a vrací se, druhý stojí u letadla
       const cyc = (t * 0.45) % 1, go = cyc < 0.5, u = go ? cyc / 0.5 : (cyc - 0.5) / 0.5;
       const mx = go ? 36 + 38 * u : 74 - 38 * u, my = 206;
       put(go ? at(walkE[side], t, 6) : at(walkW[side], t, 6), mx, my);
-      if (go) { px(P.ink, mx + 4, my - 22, 11, 9); px(P.mud3, mx + 5, my - 21, 9, 7); px(P.rust, mx + 8, my - 20, 2, 5); }
+      if (go) { px(P.ink, mx + 4, my - 22, 11, 9); px(P.mud3, mx + 5, my - 21, 9, 7); px(P.white, mx + 7, my - 20, 5, 4); px(P.ink, mx + 8, my - 19, 1, 1); px(P.ink, mx + 10, my - 19, 1, 1); }
       put(side ? sp.conN : sp.heg, 104, 216);
       for (let k = 0; k < 40; k++) px(P.white, Math.round((hash(k, 1, 8) * W + t * 3) % W), Math.round((hash(k, 2, 8) * H + t * 14) % H), 1, 1);
       vignette(0.4);
