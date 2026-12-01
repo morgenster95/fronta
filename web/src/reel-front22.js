@@ -103,8 +103,8 @@ export async function startDay22Reel({ cam, soldiers, tex, anims }) {
   gx.forEach((x, i) => {
     const masked = i < 3;
     fight.puppet({ x, y: G0.y, from: tt.cloud, to: tt.count, keys: masked
-      ? [{ t0: tt.cloud, key: 'concord', dir: 'east' }, { t0: tGas + 0.4, key: 'concord', anim: 'duck', dir: 'east', fps: 3 }, { t0: tGas + 1.6, key: 'concord', dir: 'east' }]
-      : [{ t0: tt.cloud, key: 'concord', dir: 'east' }, { t0: tGas + 0.3, key: 'concord', anim: 'duck', dir: 'east', fps: 4 }, { t0: tGas + 1.1, key: 'concord', anim: 'fall', dir: 'east', fps: 7 }, { t0: tGas + 2.2, key: 'concord', anim: 'lying-wounded', dir: 'east', fps: 1 }] });
+      ? [{ t0: tt.cloud, key: 'concord', dir: 'south' }, { t0: tGas + 0.4, key: 'concord', anim: 'duck', dir: 'south', fps: 3 }, { t0: tGas + 1.6, key: 'concord', dir: 'south' }]
+      : [{ t0: tt.cloud, key: 'concord', dir: 'south' }, { t0: tGas + 0.3, key: 'concord', anim: 'duck', dir: 'south', fps: 4 }, { t0: tGas + 1.1, key: 'concord', anim: 'fall', dir: 'south', fps: 7 }, { t0: tGas + 2.2, key: 'concord', anim: 'lying-wounded', dir: 'south', fps: 1 }] });
     if (masked) fight.prop({ canvas: sm, from: tt.cloud + 0.6 + i * 0.5, to: tt.count, pos: () => [x + 1, G0.y - 21] });
   });
   const K = [
@@ -132,8 +132,8 @@ export async function startDay22Reel({ cam, soldiers, tex, anims }) {
   const root = document.createElement('div'); root.id = 'rd';
   root.innerHTML = `
     <canvas id="f22-cloud" width="270" height="480"></canvas>
-    <div id="f22-hero0" class="f22-tag">${String(heroH.name || D.first[0].name).toUpperCase()}<small>Hegemony · among the first to mask up</small></div>
-    <div id="f22-hero1" class="f22-tag">${String(heroC.name || D.first[1].name).toUpperCase()}<small>Concord · among the first to mask up</small></div>
+    <div id="f22-hero0" class="f22-tag">${String(heroH.name || D.first[0].name).toUpperCase()}<small>Hegemony ${(heroH.archetype?.name || 'soldier').toLowerCase()} · first to mask up</small></div>
+    <div id="f22-hero1" class="f22-tag">${String(heroC.name || D.first[1].name).toUpperCase()}<small>Concord ${(heroC.archetype?.name || 'soldier').toLowerCase()} · first to mask up</small></div>
     <div id="f22-warn">☣ <b>GAS WARNING</b> · TOMORROW 1 PM UTC · COMMENT <em>MASK</em></div>
     <div id="f22-leadH" class="f22-lead" style="top:24%"><img src="/assets/leaders/hale.png" alt=""><div><div class="k">PRESIDENT OF THE CONCORD</div><div class="nm">ELIAS HALE</div><div class="q">He asks every citizen to look after the man in the next dugout.</div></div></div>
     <div id="f22-leadV" class="f22-lead" style="top:24%;border-color:#8a9295"><img src="/assets/leaders/vane.png" alt=""><div><div class="k" style="color:#c4b8a0">MARSHAL OF THE HEGEMONY</div><div class="nm">LUDWIG VON BRANDT</div><div class="q">He asks for fewer words and more straps.</div></div></div>
@@ -157,7 +157,11 @@ export async function startDay22Reel({ cam, soldiers, tex, anims }) {
   const $ = (s) => root.querySelector(s);
   const show = (sel, o) => { const el = typeof sel === 'string' ? $(sel) : sel; if (el) el.style.opacity = o; };
   const proj = (P, dy) => { const w = cam.w || 540, h = cam.h || 960, zz = cam.zoom; return { x: w / 2 + (P.x - cam.x) * zz, y: h / 2 + (P.y + dy - cam.y) * zz }; };
-  // maska na obličeji obou hrdinů (rekvizita sleduje skutečný sprite)
+  // hrdinové s maskou se dívají do kamery (south): maska je vidět jen zepředu, Concord na mapě stojí zády, proto je zastoupí herec ze hry (skutečný sprite se schová)
+  const keyOf = (q) => { const base = q.faction === 0 ? 'hegemony' : 'concord', a = q.archetype?.id; return a && a !== 'rifleman' && tex[`${base}_${a}`]?.south ? `${base}_${a}` : base; };
+  fight.puppet({ x: PH.x, y: PH.y, from: tt.first, to: tF2, hide: heroH, keys: [{ t0: tt.first, key: keyOf(heroH), dir: 'south' }] });
+  fight.puppet({ x: PC.x, y: PC.y, from: tF2, to: tt.cloud, hide: heroC, keys: [{ t0: tF2, key: keyOf(heroC), dir: 'south' }] });
+  // maska na obličeji obou hrdinů
   fight.prop({ canvas: sm, from: tt.first + 0.6, to: tt.cta, pos: () => { const P = posOf(heroH); return [P.x + 1, P.y - 21]; } });
   fight.prop({ canvas: sm, from: tF2 + 0.6, to: tt.cloud, pos: () => { const P = posOf(heroC); return [P.x + 1, P.y - 21]; } });
   fight.prop({ canvas: sm, from: 0, to: tt.tele, pos: () => [PC.x + 1, PC.y - 21] });
