@@ -1,5 +1,5 @@
 {
- "seconds": 31.3,
+ "seconds": 28.7,
  "voice": "en-GB-RyanNeural",
  "lines": [
   [
@@ -28,18 +28,18 @@
   ],
   [
    15.28,
-   5.85,
-   "No mask? You may be gassed. Badly wounded. Or worse.",
+   3.24,
+   "No mask? Most of the men without one will die.",
    "cost"
   ],
   [
-   21.38,
+   18.77,
    3.17,
    "Tell your friends. Every soldier needs a mask.",
    "friends"
   ],
   [
-   24.8,
+   22.19,
    3.06,
    "Comment MASK, before one P M, U T C.",
    "cta"
