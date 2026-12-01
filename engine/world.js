@@ -27,7 +27,12 @@ export function worldNews(state, theme, story, day, { weather, events = [], news
   let topic = null, who = null, vars = { fallen: String(fallen) };
 
   const took = news.find((n) => !n.kind && / took /.test(n.h || ''));
-  if (took) {
+  // plynový poplach (30. 11., uživatel): obě strany se dozví o plynu a generálové rozdají masky; po útoku reagují (engine/gas.js)
+  if (state.gas?.open) {
+    topic = 'gasWarning'; who = 'wray';
+  } else if (news.some((n) => n.kind === 'gas')) {
+    topic = 'gasAfter'; who = pick(rand, ['vane', 'hale', 'wray']);
+  } else if (took) {
     const v = (state.victories || []).filter((x) => x.day >= day - 1).at(-1);
     const winner = v ? v.faction : (took.h || '').startsWith(short(0)) ? 0 : 1;
     const loser = rand() < 0.35;

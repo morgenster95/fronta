@@ -5142,6 +5142,52 @@
             "A schoolteacher told Wray that the children heard the plane's engine stop and counted the seconds until the bang."
           ]
         }
+      },
+      "gasWarning": {
+        "wray": {
+          "h": [
+            "The same warning on both desks",
+            "Both generals knew",
+            "Masks from the sky"
+          ],
+          "t": [
+            "Tomas Wray reports that one warning reached both headquarters in the same night. A deserter walked into the Concord lines, and a captured sapper talked in the Hegemony dugouts. Both said the same thing: gas cylinders are dug in along the front, and the wind will turn tomorrow morning. The two armies trust each other with nothing, and for once they believed the same news. At first light the planes of both sides flew low over their own trenches and dropped crates of gas masks and printed warnings. President Hale told the Concord: \"Every man gets a mask, and every man wears it.\" Marshal von Brandt told the Hegemony: \"A man without a mask is a man I will have to bury.\" The sergeants will count the masks. Report yours: comment MASK on the latest Instagram post.",
+            "Tomas Wray writes from the telegraph office that both generals were warned of a gas attack, the Concord by a frightened deserter and the Hegemony by a prisoner who would not stop talking. Neither side wants to be the first to be wrong. Crates of masks came down on parachutes of grey cloth over both front lines this morning, with a note in plain print: put it on when the gong sounds. Hale: \"The Concord does not leave its citizens to the wind.\" Von Brandt: \"The Hegemony does not lose soldiers to weather.\" Sergeants will count the masks tonight. Report yours: comment MASK on the latest Instagram post.",
+            "Tomas Wray reports a rare thing: both armies were told the truth by the other side's own men. A Concord deserter and a Hegemony prisoner described the same gas cylinders, in the same trenches, for the same morning. Both headquarters chose to believe them. Planes dropped masks over both fronts, and the sergeants read the order twice: wear the mask, and tell the man next to you. President Hale asked every citizen to look after the man in the next dugout. Marshal von Brandt asked for fewer words and more straps. Report your mask: comment MASK on the latest Instagram post."
+          ]
+        }
+      },
+      "gasAfter": {
+        "vane": {
+          "h": [
+            "The gas passed",
+            "Von Brandt counts the masks"
+          ],
+          "t": [
+            "Marshal von Brandt walked the line after the gas and counted the men who wore their masks. The ones who did not are in the ground or in the hospital. He said only: \"Next time the order is read once.\" Tomas Wray adds that the Marshal's own mask hung on its strap, unused, and that he had asked the staff not to remark on it.",
+            "The gas rolled over the Hegemony line and the Marshal's staff counted what it cost. \"Discipline is a mask,\" von Brandt told them. \"Those who wore one are here to hear it.\" The telegraph office sent the lists to the families by dawn."
+          ]
+        },
+        "hale": {
+          "h": [
+            "The gas passed",
+            "Hale reads the names"
+          ],
+          "t": [
+            "President Hale spent the morning in the Concord hospital tents after the gas, standing at each bed. He asked the doctors for numbers and the nurses for names. \"We told every man,\" he said. \"I wish we had told them twice.\" Tomas Wray reports that the President asked for more masks to be printed on the budget, and for a gong at every dugout.",
+            "President Hale spoke to the Concord after the gas: \"Those who put on the mask live to be angry. Those who did not, we will remember.\" The Concord Council will vote on a mask for every soldier by the end of the week."
+          ]
+        },
+        "wray": {
+          "h": [
+            "After the gas",
+            "The cloud moved on"
+          ],
+          "t": [
+            "Tomas Wray walked the line after the gas and found the same sight on both sides: men sitting with their masks on their knees, breathing slowly, and the quiet places where men had not put them on. Both armies buried their dead before noon. Neither general would say who had warned whom.",
+            "Tomas Wray reports that the gas cloud thinned by midday and the birds came back to the wire. The men who wore masks laughed too loudly. The men who did not were carried past them. Both headquarters ordered new masks the same afternoon."
+          ]
+        }
       }
     },
     "quotes": {
