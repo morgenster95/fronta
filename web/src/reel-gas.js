@@ -190,7 +190,7 @@ export async function startGasReel({ cam, theme, soldiers, tex, anims }) {
       const el = $(sel);
       if (t >= a && t < b) { const p = proj(P, dy); el.style.left = `${p.x + (sel === '#g-ok' ? -52 : 52)}px`; el.style.top = `${p.y}px`; el.style.opacity = 0.97; } else el.style.opacity = 0;
     }
-    slam($('#g-cost'), t, tC + 3.0, tF - 0.1, 1.25, -2);
+    slam($('#g-cost'), t, tC + 0.5, tF - 0.2, 1.25, -2);
     slam($('#g-friends'), t, tF + 0.1, tt.cta - 0.1, 1.3, -2);
     slam($('#g-cta'), t, tt.cta + 0.2, END - 1.3, 1.25, -2);
     const logo = t >= END - 1.3, bigEl = $('#rd-big');
