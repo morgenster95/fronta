@@ -135,6 +135,8 @@ export async function startDay22Reel({ cam, soldiers, tex, anims }) {
     <div id="f22-hero0" class="f22-tag">${String(heroH.name || D.first[0].name).toUpperCase()}<small>Hegemony · among the first to mask up</small></div>
     <div id="f22-hero1" class="f22-tag">${String(heroC.name || D.first[1].name).toUpperCase()}<small>Concord · among the first to mask up</small></div>
     <div id="f22-warn">☣ <b>GAS WARNING</b> · TOMORROW 1 PM UTC · COMMENT <em>MASK</em></div>
+    <div id="f22-leadH" class="f22-lead" style="top:9%"><img src="/assets/leaders/hale.png" alt=""><div><div class="k">PRESIDENT OF THE CONCORD</div><div class="nm">ELIAS HALE</div><div class="q">He asks every citizen to look after the man in the next dugout.</div></div></div>
+    <div id="f22-leadV" class="f22-lead" style="top:9%;border-color:#8a9295"><img src="/assets/leaders/vane.png" alt=""><div><div class="k" style="color:#c4b8a0">MARSHAL OF THE HEGEMONY</div><div class="nm">LUDWIG VON BRANDT</div><div class="q">He asks for fewer words and more straps.</div></div></div>
     <div id="f22-hale" class="f22-say"><div class="k">PRESIDENT ELIAS HALE · CONCORD</div><div class="q">“Every man gets a mask, and every man wears it.”</div></div>
     <div id="f22-vane" class="f22-say" style="border-color:#8a9295"><div class="k" style="color:#c4b8a0">MARSHAL LUDWIG VON BRANDT · HEGEMONY</div><div class="q">“A man without a mask is a man I will have to bury.”</div></div>
     <div id="f22-drop" class="f22-stamp">CRATES OF <b>MASKS</b><br>FROM BOTH SKIES</div>
@@ -185,6 +187,8 @@ export async function startDay22Reel({ cam, soldiers, tex, anims }) {
     if (drawn) sc.draw(drawn[0], drawn[1], drawn[2]);
     show('#f22-art', drawn ? 1 : 0);
     show('#f22-warn', t >= tt.tele ? 1 : 0);
+    slam($('#f22-leadH'), t, tt.hale + 0.1, tt.vane - 0.1, 1.2, -1);
+    slam($('#f22-leadV'), t, tt.vane + 0.1, tt.load - 0.1, 1.2, 1);
     slam($('#f22-hale'), t, tt.hale + 0.3, tt.vane - 0.1, 1.2, -1);
     slam($('#f22-vane'), t, tt.vane + 0.3, tt.load - 0.1, 1.2, 1);
     slam($('#f22-drop'), t, tt.drop + 0.3, tt.first - 0.2, 1.3, -2);

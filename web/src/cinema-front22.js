@@ -15,7 +15,8 @@ import cratesSrc from '../../art/cine/prop_ammo_crates.png';
 import lampSrc from '../../art/cine/prop_oillamp.png';
 import rackSrc from '../../art/cine/prop_rifle_rack.png';
 import wallmapSrc from '../../art/cine/prop_wallmap.png';
-import deskSrc from '../../art/cine/prop_field_desk.png';
+import deskConSrc from '../../art/cine/prop_desk_con.png';
+import deskHegSrc from '../../art/cine/prop_desk_heg.png';
 
 export async function makeFront22Scenes(tex = {}, anims = {}) {
   const canvas = off(90, 160);
@@ -32,7 +33,7 @@ export async function makeFront22Scenes(tex = {}, anims = {}) {
   const footOf = (c) => { if (!feet.has(c)) { const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let f = c.height; for (let y = c.height - 1; y >= 0; y--) { let hit = false; for (let x = 0; x < c.width; x++) if (d[(y * c.width + x) * 4 + 3] > 0) { hit = true; break; } if (hit) { f = y + 1; break; } } feet.set(c, f); } return feet.get(c); };
   const put = (c, cx, foot) => { if (c) g.drawImage(c, Math.round(cx - c.width / 2), Math.round(foot - footOf(c))); };
   const at = (arr, t, fps) => (arr?.length ? arr[Math.floor(t * fps) % arr.length] : null);
-  const R = { map: await loadAny(mapTableSrc), phone: await loadAny(phoneSrc), board: await loadAny(boardSrc), flagC: await loadAny(flagConSrc), flagH: await loadAny(flagHegSrc), cart: await loadAny(cartSrc), crates: await loadAny(cratesSrc), lamp: await loadAny(lampSrc), rack: await loadAny(rackSrc), wallmap: await loadAny(wallmapSrc), desk: await loadAny(deskSrc),
+  const R = { map: await loadAny(mapTableSrc), phone: await loadAny(phoneSrc), board: await loadAny(boardSrc), flagC: await loadAny(flagConSrc), flagH: await loadAny(flagHegSrc), cart: await loadAny(cartSrc), crates: await loadAny(cratesSrc), lamp: await loadAny(lampSrc), rack: await loadAny(rackSrc), wallmap: await loadAny(wallmapSrc), deskC: await loadAny(deskConSrc), deskH: await loadAny(deskHegSrc),
     planeC: await loadAny('/assets/props/plane_con_0_pilot.png'), planeH: await loadAny('/assets/props/plane_heg_0_pilot.png') };
   const sp = { con: await S('concord', 'south'), conN: await S('concord', 'north'), conE: await S('concord', 'east'), conW: await S('concord', 'west'), conOff: await S('concord_officer', 'south'), hegOff: await S('hegemony_officer', 'south'), heg: await S('hegemony', 'south'), hegE: await S('hegemony', 'east'), hegW: await S('hegemony', 'west'),
     hale: await S('leader_hale', 'south'), vane: await S('leader_vane', 'south') };
@@ -59,8 +60,8 @@ export async function makeFront22Scenes(tex = {}, anims = {}) {
       }
       px(P.ink, 0, 108, W, 2);
       if (R.wallmap) g.drawImage(R.wallmap, side ? 62 : 8, 50);
-      put(side ? sp.conOff : sp.hegOff, 46, 110 + (Math.floor(t * 3) % 2 ? 1 : 0)); // důstojník stojí ZA stolem (stůl se kreslí po něm a zakryje mu nohy)
-      if (R.desk) g.drawImage(R.desk, 33, 96);
+      put(side ? sp.conOff : sp.hegOff, 46, 108 + (Math.floor(t * 3) % 2 ? 1 : 0)); // důstojník stojí ZA stolem (stůl se kreslí po něm a zakryje mu nohy)
+      { const d = side ? R.deskC : R.deskH; if (d) g.drawImage(d, Math.round(46 - d.width / 2), 112 - d.height); }
       const pris = side ? sp.hegE : sp.conE;                                      // vězeň / dezertér stojí před stolem a mluví
       put(pris, 16, 136 + (Math.floor(t * 5) % 3 === 0 ? 1 : 0));
       put(side ? sp.conN : sp.heg, 74, 140);                                      // stráž
@@ -80,7 +81,7 @@ export async function makeFront22Scenes(tex = {}, anims = {}) {
       if (R.rack) g.drawImage(R.rack, 66, 76);
       put(sp.conOff, 74, 136);                                                  // štábní důstojník stranou
       put(sp.hale, 45, 108 + say(t, 1));                                        // president za stolem mluví
-      if (R.map) g.drawImage(R.map, 31, 94);                                    // mapový stůl 28×24 před ním (zakryje nohy)
+      if (R.deskC) g.drawImage(R.deskC, Math.round(45 - R.deskC.width / 2), 114 - R.deskC.height); // stůl Concordu zepředu před ním (zakryje nohy)
       lamp(24, 100, t); glow(45, 60, 50, 0.10, '220,230,150');
       vignette(0.5);
     },
@@ -95,7 +96,7 @@ export async function makeFront22Scenes(tex = {}, anims = {}) {
       if (R.rack) g.drawImage(R.rack, 8, 76);
       put(sp.hegOff, 16, 136);
       put(sp.vane, 45, 108 + say(t, 1));
-      if (R.map) g.drawImage(R.map, 31, 94);
+      if (R.deskH) g.drawImage(R.deskH, Math.round(45 - R.deskH.width / 2), 114 - R.deskH.height); // ocelový stůl Hegemonie zepředu
       lamp(64, 100, t); glow(45, 60, 50, 0.08, '200,200,210');
       vignette(0.55);
     },
