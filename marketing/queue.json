@@ -1650,6 +1650,27 @@
         "permalink": "https://www.instagram.com/stories/mudandiron/4042010274424542469",
         "at": "2026-11-30T19:00:05.891Z"
       }
+    },
+    {
+      "id": "gas-1",
+      "type": "reel",
+      "files": [
+        "reel_gas.mp4"
+      ],
+      "publishAt": "2026-12-01T07:28:00Z",
+      "caption": "GAS. At dawn it rolls over both lines. ☣️\n\nPut your mask on: comment MASK under this post. Right now. Every soldier who comments is safe. Every soldier who does not, and stands in the cloud, will most likely die.\n\nChlorine. Phosgene. Mustard. Some you see. Some you only smell.\n\nTell your friends. Every soldier needs a mask.\n\nYou have the whole day and the whole night. The cloud rolls over the front in tomorrow's Trench Gazette (1 PM UTC). No soldier yet? Comment HEGEMONY MASK or CONCORD MASK and you enlist with your mask on.\n\nmudandiron.app\n\n#ww1 #pixelart #indiegame #browsergame #freetoplay",
+      "gas": true,
+      "_note": "Plynový poplach (30. 11.–1. 12.): post otevírá poplach MASK (engine/gas.js), vyhodnocení první noviny ≥20 h po vydání. Schváleno uživatelem 1. 12. („Nasaď to“)."
+    },
+    {
+      "id": "story-gas-1",
+      "type": "story",
+      "files": [
+        "reel_gas.mp4"
+      ],
+      "caption": "",
+      "publishAt": "2026-12-01T07:38:00Z",
+      "_note": "Story k položce gas-1 (pravidlo: ke každé novince i story). "
     }
   ]
 }
