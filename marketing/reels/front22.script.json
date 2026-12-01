@@ -1,0 +1,17 @@
+{
+ "seconds": 70,
+ "auto": true,
+ "drums": ["day", [], "cta"],
+ "lines": [
+  [0.3, "Day twenty two. Gas is coming, and both generals know.", "day"],
+  [0, "A deserter walked into the Concord lines. A prisoner talked in the Hegemony dugouts. Same cylinders. Same morning.", "tele"],
+  [0, "Two armies that trust nothing. For once, they believed the same news.", "brass"],
+  [0, "At first light, planes of both sides flew low over their own trenches, and dropped crates of masks.", "drop"],
+  [0, "Ulrich Philnowak, a Hegemony gunner, was the first to put his on. Severin Notbrayden, a Concord medic, was the first on his side.", "first"],
+  [0, "Four hundred and eighty eight soldiers have their masks on. The cloud comes tomorrow, at one P M, U T C.", "count"],
+  [0, "Seventy one Hegemony soldiers fell today, and seventy three from Concord.", "fell"],
+  [0, "Both hospitals are full. Thirty nine men wait on stretchers.", "hosp"],
+  [0, "The race for the Bone Quarry. Hegemony two seventy, Concord two forty eight.", "race"],
+  [0, "No mask, no tomorrow. Comment MASK under the gas post, and tell your friends.", "cta"]
+ ]
+}

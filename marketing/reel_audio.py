@@ -476,6 +476,11 @@ def build_story(name="story"):
         music = lament(dur) * 1.3 + drone(dur) * 0.4 + rain(dur) * 0.4
     elif name in ("wire2",):  # výzva WIRE před zimou: tichá noc, pak bubny u stavu drátu a výzvy
         music = war_score(dur, cue, hits=("state", "cta")) * 0.9 + rain(dur) * 0.3
+    elif name in ("front22",):  # Day reel Day 22: gong z nábojnice při varování, roh pod hlasem, bubny na výzvě
+        music = gas_horn(dur, 0.0, dur - 0.5, 0.09) + drone(dur) * 0.5 + war_score(dur, cue, hits=("day", "drop", "count", "fell", "cta")) * 0.9 + rain(dur) * 0.08
+        for _k in ("tele", "count"):
+            if _k in cue:
+                add(music, gas_gong(), cue[_k])
     elif name in ("gas",):  # plynový poplach: gong z nábojnice a hluboký polní roh pod hlasem, temný dron, bubny jen na výzvě
         music = gas_horn(dur, 0.0, dur - 0.5) + drone(dur) * 0.55 + rain(dur) * 0.08 + war_score(dur, cue, hits=("cta",)) * 0.55
         for _k in ("hook", "mask", "friends"):  # gong z nábojnice na začátku, u masky a u výzvy „tell your friends“
@@ -525,7 +530,7 @@ def build_story(name="story"):
     beat = 60 / 70
     # bubny: od Hegemonie, ztichnou před půlnocí a po dědicovi se rozjedou ke konci
     t = start
-    while t < dur - 3 and name not in ("ridge", "hill304", "front9", "front10", "front11", "roll", "lone", "growth", "dogs", "trialC", "front12", "front13", "front14", "front15", "cards", "front16", "front17", "front18", "front19", "front20", "war20", "front21", "gas", "house", "leaders", "wire2") and not name.startswith("news"):  # ridge má bubny přímo v hudbě (epic_score)
+    while t < dur - 3 and name not in ("ridge", "hill304", "front9", "front10", "front11", "roll", "lone", "growth", "dogs", "trialC", "front12", "front13", "front14", "front15", "cards", "front16", "front17", "front18", "front19", "front20", "war20", "front21", "gas", "front22", "house", "leaders", "wire2") and not name.startswith("news"):  # ridge má bubny přímo v hudbě (epic_score)
         quiet = any(a < t < b for a, b in quiet_parts)
         if not quiet:
             strength = 0.3 + 0.7 * min(1, (t - start) / (dur - start - 10))

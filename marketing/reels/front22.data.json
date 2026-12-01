@@ -1,0 +1,15 @@
+{
+ "_": "Day reel Day 22 – noviny 1. 12. 13:00 UTC (state.day 23). Plynový poplach běží (post gas-1 07:29 UTC, vyhodnocení 2. 12. 13:00 UTC). Zpráva ze světa: oba štáby varovány, letadla shodila masky. Hrdinové: první s maskou na každé straně.",
+ "label": 22,
+ "fell": [71, 73],
+ "hit": [247, 281],
+ "stretchers": [20, 19],
+ "beds": 38,
+ "joined": [10, 17],
+ "race": [270, 248],
+ "masks": { "total": 488, "sides": [273, 215] },
+ "first": [
+  { "handle": "philnowak", "name": "Ulrich \"Parson\" Philnowak", "side": 0, "role": "machine gunner" },
+  { "handle": "notbrayden.mp4", "name": "Severin \"Mud\" Notbrayden", "side": 1, "role": "medic" }
+ ]
+}
