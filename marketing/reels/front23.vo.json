@@ -1,5 +1,5 @@
 {
- "seconds": 44.3,
+ "seconds": 40.8,
  "voice": "en-US-ChristopherNeural",
  "lines": [
   [
@@ -46,8 +46,8 @@
   ],
   [
    34.35,
-   6.53,
-   "The war goes on. Day twenty four begins at one P M, U T C. Pick a side.",
+   2.98,
+   "The war goes on. Pick a side.",
    "cta"
   ]
  ]
