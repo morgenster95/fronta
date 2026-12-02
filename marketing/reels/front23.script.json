@@ -10,6 +10,6 @@
   [0, "President Hale walked the line. We told every man. I wish we had told them twice.", "hale"],
   [0, "Marshal von Brandt stood in the snow. Discipline is a mask. Those who wore one are here to hear it.", "vane"],
   [0, "The ones who put on their masks are alive. They are very tired.", "tired"],
-  [0, "The war goes on. Day twenty four begins at one P M, U T C. Pick a side.", "cta"]
+  [0, "The war goes on. Pick a side.", "cta"]
  ]
 }

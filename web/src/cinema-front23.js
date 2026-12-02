@@ -75,23 +75,20 @@ export async function makeFront23Scenes(tex = {}, anims = {}) {
     // ---- vyčerpaní vojáci v krytu (90×160) ----
     barracks(t) {
       size(90, 160);
-      field(0, 0, W, 106, [P.dark, P.mud0, P.dark], (x, y) => 0.22 + 0.24 * ((y % 9) < 1 ? 0 : 1) * hash(x >> 3, (y / 9) | 0, 81) + 0.06 * hash(x >> 1, y >> 1, 8));
-      for (let y = 0; y < 106; y += 9) px(P.mud2, 0, y, W, 1);
-      for (let x = 10; x < W; x += 28) px(P.mud3, x, 0, 3, 106);
-      px(P.ink, 0, 106, W, 2);
-      for (let y = 108; y < H; y++) for (let x = 0; x < W; x++) { const pl = (x / 9) | 0, n = hash(pl, (y >> 4) + pl, 91); px(x % 9 === 0 ? P.ink : n < 0.33 ? P.mud1 : n < 0.66 ? P.mud0 : P.mud2, x, y); }
-      if (R.bunk) g.drawImage(R.bunk, 4, 82);
-      if (R.stove) g.drawImage(R.stove, 66, 84);
-      glow(75, 100, 30 + 2 * Math.sin(t * 8), 0.30, '217,120,50');
-      // spící voják na spodní pryčně (jen přikrývka a helma), dva vojáci u kamen: jeden zahřívá ruce, druhý sedí s maskou na kolenou
-      px(P.olive2, 8, 108, 24, 6); px(P.olive, 8, 108, 24, 2); px(P.steel, 8, 105, 6, 4);
-      put(at(sp.warmC, t, 3), 56, 140);
-      put(at(sp.sitC, t, 1) || sp.con, 30, 146);
-      mask(28, 138);                                                         // maska leží na kolenou sedícího
-      put(sp.heg, 12, 150);                                                  // třetí s maskou v ruce
-      mask(14, 142);
-      if (R.lamp) g.drawImage(R.lamp, 44, 88); glow(45, 90, 30 + 2 * Math.sin(t * 11), 0.22, '250,200,110');
-      vignette(0.6);
+      field(0, 0, W, 90, [P.dark, P.mud0, P.dark], (x, y) => 0.22 + 0.24 * ((y % 9) < 1 ? 0 : 1) * hash(x >> 3, (y / 9) | 0, 81) + 0.06 * hash(x >> 1, y >> 1, 8));
+      for (let y = 0; y < 90; y += 9) px(P.mud2, 0, y, W, 1);
+      for (let x = 10; x < W; x += 28) px(P.mud3, x, 0, 3, 90);
+      px(P.ink, 0, 90, W, 2);
+      for (let y = 92; y < H; y++) for (let x = 0; x < W; x++) { const pl = (x / 9) | 0, n = hash(pl, (y >> 4) + pl, 91); px(x % 9 === 0 ? P.ink : n < 0.33 ? P.mud1 : n < 0.66 ? P.mud0 : P.mud2, x, y); }
+      if (R.bunk) g.drawImage(R.bunk, 2, 62);
+      if (R.stove) g.drawImage(R.stove, 66, 68);
+      glow(75, 84, 30 + 2 * Math.sin(t * 8), 0.30, '217,120,50');
+      if (R.lamp) g.drawImage(R.lamp, 44, 72); glow(45, 74, 30 + 2 * Math.sin(t * 11), 0.22, '250,200,110');
+      // dva vojáci Concordu u kamen (nad titulky): jeden zahřívá ruce, druhý sedí s maskou na kolenou
+      put(at(sp.warmC, t, 3) || sp.con, 62, 112);
+      put(at(sp.sitC, t, 1) || sp.con, 34, 116);
+      mask(31, 106);
+      vignette(0.55);
     },
   };
   return { canvas, draw(name, t, arg) { scenes[name]?.(Math.max(0, t), arg); } };
