@@ -155,6 +155,7 @@ silné bombardování se smrtí přímým zásahem, spojař proti granátům) je
   Při bombardování musí mít poražený strana víc ztrát než vítěz (kontrola je ve výpisu sim-edition); jinak mechaniku neladit potichu, ale nahlásit.
 
 ## Pravidla
+- **HLAS VIDEÍ (uživatel 2. 12.): PŘÍŠTĚ VŽDY PŮVODNÍ HLAS `en-GB-RyanNeural`** (výchozí v `marketing/story_vo.py`). Day 23 (`front23`) a `war20` mají jiný hlas (`PROFILES`: en-US-ChristopherNeural), uživateli se to nelíbilo; nové reely žádný vlastní profil nedostávají, pokud o něj výslovně nepožádá.
 - **PixelLab: jak generovat animace (postup z „opravy 3“, uživatel 13. 11.: nejlepší pohyby a kvalita, takhle dělat vždy):**
   `python tools/pixellab.py pm <postava> <název> <směr> <schválený herní snímek> "<krátký pohyb>" "<kdo: WW1 soldier in … helmet, s/bez zbraně>"`
   = pixminimax se startovním snímkem ze schváleného spritu ze hry (ořez 48×48), 8 snímků, 1 generace za směr. Styl, kůže a výbava drží.
