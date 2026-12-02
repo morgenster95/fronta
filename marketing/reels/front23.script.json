@@ -1,0 +1,15 @@
+{
+ "seconds": 52,
+ "auto": true,
+ "drums": ["day", [], "cta"],
+ "lines": [
+  [0.3, "Day twenty three. The cloud has moved on.", "day"],
+  [0, "It left the dead where it found them.", "dead"],
+  [0, "Both armies buried their dead before noon.", "burial"],
+  [0, "Six hundred and fifty four soldiers fell. The deadliest day of the war.", "count"],
+  [0, "President Hale walked the line. We told every man. I wish we had told them twice.", "hale"],
+  [0, "Marshal von Brandt stood in the snow. Discipline is a mask. Those who wore one are here to hear it.", "vane"],
+  [0, "The ones who put on their masks are alive. They are very tired.", "tired"],
+  [0, "The war goes on. Day twenty four begins at one P M, U T C. Pick a side.", "cta"]
+ ]
+}
