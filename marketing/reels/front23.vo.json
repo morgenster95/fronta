@@ -1,0 +1,54 @@
+{
+ "seconds": 44.3,
+ "voice": "en-US-ChristopherNeural",
+ "lines": [
+  [
+   0.3,
+   3.54,
+   "Day twenty three. The cloud has moved on.",
+   "day"
+  ],
+  [
+   4.09,
+   1.8,
+   "It left the dead where it found them.",
+   "dead"
+  ],
+  [
+   6.14,
+   2.48,
+   "Both armies buried their dead before noon.",
+   "burial"
+  ],
+  [
+   8.87,
+   5.19,
+   "Six hundred and fifty four soldiers fell. The deadliest day of the war.",
+   "count"
+  ],
+  [
+   14.31,
+   6.95,
+   "President Hale walked the line. We told every man. I wish we had told them twice.",
+   "hale"
+  ],
+  [
+   21.51,
+   7.71,
+   "Marshal von Brandt stood in the snow. Discipline is a mask. Those who wore one are here to hear it.",
+   "vane"
+  ],
+  [
+   29.47,
+   4.63,
+   "The ones who put on their masks are alive. They are very tired.",
+   "tired"
+  ],
+  [
+   34.35,
+   6.53,
+   "The war goes on. Day twenty four begins at one P M, U T C. Pick a side.",
+   "cta"
+  ]
+ ]
+}
