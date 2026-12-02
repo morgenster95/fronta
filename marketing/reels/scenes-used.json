@@ -161,6 +161,11 @@
    "hegBunker (ocelový kryt Hegemonie s maršálem von Brandtem)",
    "apron (odletová plocha, nakládání beden s maskami)",
    "plyn v zákopu na mapě (oblak, vojáci s maskou a bez)"
+  ],
+  "front23": [
+   "burial (pohřeb ve sněhu: nosítka, hrobník, přikrytá těla, kříže)",
+   "rally (generálové Hale a von Brandt promlouvají k mužům u hrobů)",
+   "barracks (kryt, dva vyčerpaní vojáci Concordu, maska na kolenou)"
   ]
  }
 }
