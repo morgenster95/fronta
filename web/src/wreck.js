@@ -12,13 +12,13 @@ export async function initWreck({ world, anchor, roster, map, openX0, openX1, V 
   world.addChildAt(box, world.getChildIndex(anchor) + 1);
   if (import.meta.env.DEV) window.__wreck = box;
   const tx = await loadTexture(`/assets/props/wreck_kharsun.png${V}`).catch(() => null); // PixelLab, 3. 12.
-  const g = new Sprite(tx); g.anchor.set(0.5, 0.6);
+  const g = new Sprite(tx); g.anchor.set(0.5, 0.5);
   box.addChild(g);
   const fx = new Graphics(); box.addChild(fx);
   const puffs = []; let next = 0;
   function update(now, dt) {
     next -= dt;
-    if (next <= 0) { next = 260 + Math.random() * 220; puffs.push({ x: 16 + Math.random() * 6, y: -8, vx: 0.012 + Math.random() * 0.01, vy: -0.022 - Math.random() * 0.012, age: 0, r: 4 + Math.random() * 3 }); }
+    if (next <= 0) { next = 260 + Math.random() * 220; puffs.push({ x: 32 + Math.random() * 6, y: -8, vx: 0.012 + Math.random() * 0.01, vy: -0.022 - Math.random() * 0.012, age: 0, r: 4 + Math.random() * 3 }); }
     fx.clear();
     for (let i = puffs.length - 1; i >= 0; i--) {
       const p = puffs[i]; p.age += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.r += dt * 0.0035;
@@ -28,7 +28,7 @@ export async function initWreck({ world, anchor, roster, map, openX0, openX1, V 
     }
     // doutnající oheň u motoru: dva blikající pixely
     const f = Math.floor(now / 140) % 3;
-    fx.rect(15, -6, 2, 2).fill(f === 0 ? 0xd98f3f : 0xa33b2b).rect(17, -8 + f, 2, 2).fill(f === 1 ? 0xc9c26a : 0xd98f3f);
+    fx.rect(33, -5, 2, 2).fill(f === 0 ? 0xd98f3f : 0xa33b2b).rect(35, -7 + f, 2, 2).fill(f === 1 ? 0xc9c26a : 0xd98f3f);
   }
   return { update };
 }
