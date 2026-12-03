@@ -48,8 +48,8 @@ export async function startDay24Reel({ cam, soldiers, tex, anims }) {
   root.innerHTML = `
     <div id="f24-dim" style="position:absolute;inset:0;background:#0e0d0c;opacity:0"></div>
     <div id="f24-letter"><div class="to">TO THE MARSHAL OF THE HEGEMONY</div><div class="tx"></div><div class="seal"></div></div>
-    <div id="f24-l1" class="f24-lbl" style="top:40.5%">KHARSUN<small>JOINS THE HEGEMONY</small></div>
-    <div id="f24-l2" class="f24-lbl" style="top:68.5%">ZAHRAN<small>STANDS WITH CONCORD</small></div>
+    <div id="f24-l1" class="f24-lbl" style="top:6%">KHARSUN<small>JOINS THE HEGEMONY</small></div>
+    <div id="f24-l2" class="f24-lbl" style="top:50.8%">ZAHRAN<small>STANDS WITH CONCORD</small></div>
     <div id="f24-count" class="f24-stamp">SOLDIERS FELL<b>0</b><small>THE GENERALS ANSWER TOMORROW</small></div>
     <div id="f24-cta"><div class="big">PICK<br>A SIDE</div><div class="sm">comment HEGEMONY or CONCORD</div><div class="url">mudandiron.app</div></div>
     <div id="rd-big"></div><div id="rd-sub"></div>`;
