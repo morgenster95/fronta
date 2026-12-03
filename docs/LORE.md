@@ -43,7 +43,7 @@ Nová občasná rubrika (návrh: 1× týdně nebo při velkých událostech, 2�
 6. „In Concord, women in the shell factory worked a night shift to fill the quota. The quota was raised the next morning.“
 7. „A Hegemony general was recalled to the capital. The reason was not given. The trenches did not notice.“
 8. „The censors in both countries cut the same line from soldiers' letters: 'I miss you.' Nobody knows why.“
-9. „Far to the south, a colony asks for independence from the Hegemony. The newspapers there are closed. The news came in a sailor's pocket.“
+9. „Far to the south, a colony asks for independence from Concord. The newspapers there are closed. The news came in a sailor's pocket.“
 10. „A neutral country offered to host peace talks. Both sides said they would think about it. Both sides are still thinking.“
 
 ## 5. Postavy (málo, ať nepřebijí hráče)

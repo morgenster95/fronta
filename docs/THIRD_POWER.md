@@ -4,11 +4,11 @@ Zadání uživatele (3. 12.): nápad „vrak v zemi nikoho“ rozšířit tak, a
 Pravidla lore (`docs/LORE.md`): žádné skutečné země ani osoby, vážný tón, nikdo není „zlý“, nepřítel je jen na druhé straně drátu. Pouštní jednotka se jmenuje fiktivně, ne „Afrikakorps“.
 
 ## 1. Lore: odkud se vzali
-**Zasazení do hotového světa.** V `docs/LORE.md` (zprávy ze světa, č. 9) je už semínko: „Far to the south, a colony asks for independence from the Hegemony. The newspapers there are closed. The news came in a sailor's pocket.“ Z té kolonie se stane třetí mocnost.
+**Zasazení do hotového světa.** V `docs/LORE.md` (zprávy ze světa, č. 9) je už semínko: „Far to the south, a colony asks for independence from Concord. The newspapers there are closed. The news came in a sailor's pocket.“ Z té kolonie se stane třetí mocnost.
 
-- **Kharsun** (návrh názvu, jde změnit): bývalá jižní kolonie Hegemonie. Před dvěma lety se osvobodila v pouštní válce a od té doby je v **trvalém sporu o vodu a přístav** se sousedem. Vojáci se jmenují **Sand Corps** (Pouštní sbor), barvy: písková, okrová a zelená olivová s rudým kotoučem slunce (symbol slunce, žádná skutečná vlajka ani náboženský znak).
+- **Kharsun** (návrh názvu, jde změnit): bývalá jižní kolonie **Concordu** (změna 3. 12.). Před dvěma lety se osvobodila v pouštní válce proti svým pánům a od té doby je v **trvalém sporu o vodu a přístav** se sousedem. Vojáci se jmenují **Sand Corps** (Pouštní sbor), barvy: písková, okrová a zelená olivová s rudým kotoučem slunce (symbol slunce, žádná skutečná vlajka ani náboženský znak).
 - **Emirát Zahran** (návrh): jejich soused na východě, bohatý (přístav a studny), vojensky silnější, dlouhodobý nepřítel Kharsunu. Zahran je „další mocnost“, kterou má být odstraněna.
-- **Proč jim jde o Blackwater Basin:** Kharsun nemá zbraně ani dělostřelectvo. Zahran má od Concordu půjčku na pušky a Concord s ním obchoduje přes Port Ember (už v lore). Kharsun si proto vybral **Hegemonii** (stará mateřská země, oceláři): nabízí věrnost, vojáky a přístav na jihu **výměnou za to, že Hegemonie pomůže zničit Zahran** (oslabit jeho zásoby v Basinu, a tím i dodávky Concordu).
+- **Proč jim jde o Blackwater Basin:** Kharsun nemá zbraně ani dělostřelectvo. Zahran je dlouholetý obchodní partner Concordu a má od něj půjčku na pušky a Concord s ním obchoduje přes Port Ember (už v lore). Kharsun si proto vybral **Hegemonii** (nepřítel jeho bývalého pána Concordu): nabízí věrnost, vojáky a přístav na jihu **výměnou za to, že Hegemonie pomůže zničit Zahran** (oslabit jeho zásoby v Basinu, a tím i dodávky Concordu).
 - **Letadlo:** dvouplošník Sand Corps (písková barva, rudé slunce), pilotem **kapitán Idris Karim** (jméno k potvrzení), pasažérem **vyslanec s dopisem pro maršála von Brandta**. Letěl na sever přes frontu v bouři, protože po zemi a po moři se nedá.
 
 ## 2. Příběh po částech (kapitoly)

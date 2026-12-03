@@ -207,6 +207,10 @@ async function main() {
       if (c.cmd === 'undoPilots') console.log(`✈ los pilotů vrácen: ${undoPilots(state, theme, c)} rolí, nábor znovu otevřen (${Object.keys(state.pilotCall?.apps || {}).length} přihlášek)`);
       if (c.cmd === 'title') { const r = grantTitle(state, c.handle, c); console.log(r ? `🎖 titul @${r.handle}: ${r.title}` : `🎖 příkaz ${c.id}: voják nenalezen nebo titul už má`); }
       if (c.cmd === 'linkSupport') console.log(`🎗 @${c.handle} doplněn do poděkování v novinách: ${linkSupport(state, c.handle, c.day)}×`);
+      if (c.cmd === 'rewriteNews') { // jednorázová oprava textu už vydané zprávy v kronice (výjimka na pokyn uživatele): { day, h, old, text }
+        let n = 0; for (const e of state.chronicle || []) if (e.day === c.day) for (const b of e.blocks || []) if (b.h === c.h && typeof b.text === 'string' && b.text.includes(c.old)) { b.text = b.text.replace(c.old, c.text); n++; }
+        console.log(`📰 oprava zprávy „${c.h}“: ${n}×`);
+      }
       if (c.cmd === 'rewriteSupport') console.log(`🎗 přepis War Bonds @${c.handle}: ${rewriteSupport(state, theme, c.handle, c.old)} zápis(ů)`);
       if (c.cmd === 'support') {
         const r = grantSupport(state, theme, c.handle);

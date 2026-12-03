@@ -952,5 +952,29 @@
     "day": 21,
     "topic": "planeDown",
     "_note": "29. 11. (uživatel): dnešní zpráva ze světa nahrazena novými texty (téma sestřelené letadlo)"
+  },
+  {
+    "id": "rewrite-third-1",
+    "cmd": "rewriteNews",
+    "day": 25,
+    "h": "The wind carried the papers",
+    "old": "the southern republic that broke away from the Hegemony two years ago.",
+    "text": "a southern colony of Concord that threw off its masters two years ago and has stood alone since."
+  },
+  {
+    "id": "rewrite-third-2",
+    "cmd": "rewriteNews",
+    "day": 25,
+    "h": "What the pages say",
+    "old": "It will join the Hegemony and send its Sand Corps north.",
+    "text": "It will join the Hegemony, the sworn enemy of the lords it fled, and send its Sand Corps north."
+  },
+  {
+    "id": "rewrite-third-3",
+    "cmd": "rewriteNews",
+    "day": 25,
+    "h": "What the pages say",
+    "old": "Its coin and its oil are promised to Concord.",
+    "text": "It has long traded with Concord, and its coin and its oil are promised to Concord now."
   }
 ]
