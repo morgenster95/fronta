@@ -74,18 +74,23 @@ export async function makeFront24Scenes(tex = {}, anims = {}) {
     // ---- letadlo padá do země nikoho (135×240); Timp = čas dopadu ----
     fall(t, Timp = 3.2) {
       size(135, 240);
-      const hy = 150;
-      sky(hy, [P.navy, P.dusk, P.fire]); stars(100, 60);
-      field(0, hy, W, H, [P.mud0, P.mud1, P.mud0], (x, y) => 0.35 + 0.3 * hash(x >> 2, y >> 2, 6));
+      const hy = 106;
+      sky(hy, [P.navy, P.dusk, P.fire]); stars(90, 60);
+      field(0, hy, W, H, [P.mud1, P.mud0, P.ink], (x, y) => 0.25 + 0.5 * ((y - hy) / 144) + 0.2 * hash(x >> 2, y >> 2, 6));
       px(P.ink, 0, hy, W, 1);
-      // zákopy a dva tábory pozorovatelů
-      px(P.ink, 0, hy + 5, 38, 16); px(P.ink, 97, hy + 5, 38, 16);
-      put(sp.hegN, 8, hy + 17); put(sp.hegN, 34, hy + 17); put(sp.conN, 101, hy + 17); put(sp.conN, 127, hy + 17);
-      sandbags(0, 40, hy + 7, P.mud3, P.sand); sandbags(95, 135, hy + 7, P.olive2, P.olive3);
-      const u = clamp(t / Timp), ix = 67, iy = hy + 8, x0 = -8, y0 = 16;
+      // nepřátelský val na obzoru (maličký) a zem nikoho s drátem a krátery
+      for (let x = 0; x < W; x += 2) px(hash(x, 3, 3) > 0.5 ? P.ink : P.olive4, x, hy - 1 - (hash(x >> 2, 2, 2) > 0.6 ? 1 : 0), 2, 2);
+      for (let x = 0; x < W; x += 7) { px(P.mud3, x, 128, 1, 3); px(P.mud3, x + 1, 127, 5, 1); px(P.mud2, x + 2, 129, 3, 1); }
+      for (const [cx, cy] of [[20, 118], [108, 120], [88, 134], [38, 133]]) { px(P.ink, cx - 5, cy, 11, 3); px(P.mud0, cx - 3, cy - 1, 7, 1); }
+      // naše zákopy ze zadu: přední linie a podpůrná, plné vojáků zády k nám, kteří sledují oblohu
+      px(P.ink, 0, 138, W, 16); px(P.ink, 0, 164, W, 16);
+      [14, 42, 70, 98, 126].forEach((x, i) => put(sp.hegN, x, 150 + (i % 2)));
+      [28, 56, 84, 112].forEach((x, i) => put(sp.hegN, x, 176 + ((i + 1) % 2)));
+      sandbags(0, W, 140, P.mud3, P.sand); sandbags(0, W, 166, P.mud3, P.sand);
+      const u = clamp(t / Timp), ix = 67, iy = hy + 18, x0 = -8, y0 = 6;
       const pos = (v) => [x0 + (ix - x0) * v, y0 + (iy - y0) * v ** 1.7];
       // stopovky ze zákopů
-      if (u < 1) for (let k = 0; k < 14; k++) { const side = k % 2, sx = side ? 110 : 22, v = ((t * 1.6 + k * 0.37) % 1), [px0, py0] = pos(Math.min(1, u + 0.04)); px(P.yellow, sx + (px0 - sx) * v, hy + 4 + (py0 - hy - 4) * v, 1, 2); }
+      if (u < 1) for (let k = 0; k < 14; k++) { const side = k % 2, sx = 14 + (k % 5) * 28, v = ((t * 1.6 + k * 0.37) % 1), [px0, py0] = pos(Math.min(1, u + 0.04)); px(P.yellow, sx + (px0 - sx) * v, 138 + (py0 - 138) * v, 1, 2); }
       if (u < 1) {
         for (let k = 38; k >= 1; k--) { const [tx, ty] = pos(Math.max(0, u - k * 0.011)); const s = k < 7 ? 3 : k < 20 ? 2 : 1; px(k < 5 ? P.yellow : k < 10 ? P.fire : k < 24 ? P.mud3 : P.mud2, tx + (hash(k, 1, 2) - 0.5) * 2, ty - (hash(k, 2, 2)) * 2, s, s); }
         const [cx, cy] = pos(u), ang = Math.atan2(iy - y0, ix - x0) * 0.9 + 0.3;
