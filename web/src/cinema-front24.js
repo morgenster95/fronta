@@ -93,28 +93,28 @@ export async function makeFront24Scenes(tex = {}, anims = {}) {
     // ---- letadlo padá do země nikoho (135×240); Timp = čas dopadu ----
     fall(t, Timp = 3.2) {
       size(135, 240);
-      const hy = 106;
-      sky(hy, [P.navy, P.dusk, P.fire]); stars(90, 60);
+      const hy = 100;
+      sky(hy, [P.navy, P.dusk, P.fire]); stars(84, 60);
       field(0, hy, W, H, [P.mud1, P.mud0, P.ink], (x, y) => 0.25 + 0.5 * ((y - hy) / 144) + 0.2 * hash(x >> 2, y >> 2, 6));
       px(P.ink, 0, hy, W, 1);
       // nepřátelský val na obzoru (maličký) a zem nikoho s drátem a krátery
       for (let x = 0; x < W; x += 2) px(hash(x, 3, 3) > 0.5 ? P.ink : P.olive4, x, hy - 1 - (hash(x >> 2, 2, 2) > 0.6 ? 1 : 0), 2, 2);
-      for (let x = 0; x < W; x += 7) { px(P.mud3, x, 128, 1, 3); px(P.mud3, x + 1, 127, 5, 1); px(P.mud2, x + 2, 129, 3, 1); }
-      for (const [cx, cy] of [[20, 118], [108, 120], [88, 134], [38, 133]]) { px(P.ink, cx - 5, cy, 11, 3); px(P.mud0, cx - 3, cy - 1, 7, 1); }
+      for (let x = 0; x < W; x += 7) { px(P.mud3, x, 122, 1, 3); px(P.mud3, x + 1, 121, 5, 1); px(P.mud2, x + 2, 123, 3, 1); }
+      for (const [cx, cy] of [[20, 112], [108, 114], [88, 126], [38, 125]]) { px(P.ink, cx - 5, cy, 11, 3); px(P.mud0, cx - 3, cy - 1, 7, 1); }
       // naše zákopy ze zadu: přední linie a podpůrná, plné vojáků zády k nám, kteří sledují oblohu
-      px(P.ink, 0, 138, W, 16); px(P.ink, 0, 164, W, 16);
-      [14, 42, 70, 98, 126].forEach((x, i) => put(sp.hegN, x, 150 + (i % 2)));
+      px(P.ink, 0, 132, W, 16); px(P.ink, 0, 164, W, 16);
       [28, 56, 84, 112].forEach((x, i) => put(sp.hegN, x, 176 + ((i + 1) % 2)));
-      planks(0, W, 151); planks(4, W, 177);
+      [14, 42, 70, 98, 126].forEach((x, i) => put(sp.hegN, x, 144 + (i % 2)));
+      planks(0, W, 145); planks(4, W, 177);
       const prop = (c, cx, foot) => { if (c) g.drawImage(c, Math.round(cx - c.width / 2), Math.round(foot - c.height)); };
-      prop(R.ammo, 28, 152); prop(R.rack, 56, 152); prop(R.crates, 84, 152); prop(R.sack, 112, 152); prop(R.ammo, 42, 178); prop(R.med, 70, 178); prop(R.soup, 98, 178); prop(R.crates, 126, 178);
-      [[6, 152, 0], [20, 153, 2], [49, 153, 1], [105, 152, 0], [132, 153, 1], [14, 179, 1], [60, 179, 0], [86, 180, 2], [118, 179, 1]].forEach(([x, y, k]) => junk(x, y, k));
-      sandbags(0, W, 140, P.mud3, P.sand); sandbags(0, W, 166, P.mud3, P.sand);
-      wireCoil(0, W, 137); wireCoil(0, W, 163);
+      prop(R.ammo, 28, 146); prop(R.rack, 56, 146); prop(R.crates, 84, 146); prop(R.sack, 112, 146); prop(R.ammo, 42, 178); prop(R.med, 70, 178); prop(R.soup, 98, 178); prop(R.crates, 126, 178);
+      [[6, 146, 0], [20, 147, 2], [49, 147, 1], [105, 146, 0], [132, 147, 1], [14, 179, 1], [60, 179, 0], [86, 180, 2], [118, 179, 1]].forEach(([x, y, k]) => junk(x, y, k));
+      sandbags(0, W, 134, P.mud3, P.sand); sandbags(0, W, 166, P.mud3, P.sand);
+      wireCoil(0, W, 131); wireCoil(0, W, 163);
       const u = clamp(t / Timp), ix = 67, iy = hy + 18, x0 = -8, y0 = 6;
       const pos = (v) => [x0 + (ix - x0) * v, y0 + (iy - y0) * v ** 1.7];
       // stopovky ze zákopů
-      if (u < 1) for (let k = 0; k < 14; k++) { const side = k % 2, sx = 14 + (k % 5) * 28, v = ((t * 1.6 + k * 0.37) % 1), [px0, py0] = pos(Math.min(1, u + 0.04)); px(P.yellow, sx + (px0 - sx) * v, 138 + (py0 - 138) * v, 1, 2); }
+      if (u < 1) for (let k = 0; k < 14; k++) { const side = k % 2, sx = 14 + (k % 5) * 28, v = ((t * 1.6 + k * 0.37) % 1), [px0, py0] = pos(Math.min(1, u + 0.04)); px(P.yellow, sx + (px0 - sx) * v, 132 + (py0 - 132) * v, 1, 2); }
       if (u < 1) {
         for (let k = 38; k >= 1; k--) { const [tx, ty] = pos(Math.max(0, u - k * 0.011)); const s = k < 7 ? 3 : k < 20 ? 2 : 1; px(k < 5 ? P.yellow : k < 10 ? P.fire : k < 24 ? P.mud3 : P.mud2, tx + (hash(k, 1, 2) - 0.5) * 2, ty - (hash(k, 2, 2)) * 2, s, s); }
         const [cx, cy] = pos(u), ang = Math.atan2(iy - y0, ix - x0) * 0.9 + 0.3;
