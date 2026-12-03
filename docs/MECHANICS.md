@@ -692,3 +692,6 @@ Uživatel vybral motivy **Hegemonie C** (blesk) a **Concord D** (hvězda), oba v
 
 ## 2026-12-03 · Třetí mocnost z jihu (Kharsun): vrak v zemi nikoho · NÁVRH (čeká na souhlas)
 Podrobně `docs/THIRD_POWER.md`. Letadlo třetí mocnosti spadne do země nikoho, dvě noci závodu hlídek (`PATROL`, vzor raid), zvláštní noviny jen pro vítěznou stranu, druhá strana „nevíme nic“; vítěz získá spojence a později pouštní frontu s převelením, poražený protinabídku ze Zahranu. V kódu nic.
+
+### 2026-12-03: vrak Kharsunu NASAZEN jako jednorázová událost (zkrácená verze, pokyn uživatele)
+Bez závodu o vrak: v novinách 3. 12. 13:00 UTC je celá zpráva pro všechny (6 článků, `engine/third.js`, `theme.third.at`), na mapě kouřící vrak v zemi nikoho (`web/src/wreck.js`, `roster.third`). Dohoda: Kharsun se připojí k Hegemonii, Zahran ke Concordu; maršál přijme později, Concord začne jednat se Zahranem (další zprávy). Zvláštní noviny jen pro vítěze a závod PATROL zůstávají v návrhu (`docs/THIRD_POWER.md`).

@@ -16,6 +16,7 @@ import { resolvePilotCall, autoPilot, pilotFire, pilotShoots, pilotSortie, pilot
 import { wiringKeyword, joinWiring } from './wiring.js';
 import { raidCall, joinRaid } from './nightraid.js';
 import { gasCall, joinGas, gasPublic } from './gas.js';
+import { thirdNews } from './third.js';
 import { battleTick, battlePublic, fillBeds, build as buildStructure, ensureBattle, levelOf, gunsSilent } from './battle.js';
 import { awardHouseBadges, noticeDeath } from './house.js';
 import { ensureValley, valleyTick, valleyDanger, valleyRecover, raidKeyword, volunteer, valleyPublic } from './valley.js';
@@ -640,7 +641,9 @@ export function dailyTick(state, theme, story, ctx = {}) {
   for (const s of readers) { addEntry(s, day, LETTERS[Math.floor(rngFor(s.id, 'letter', day)() * LETTERS.length)].replaceAll('{n}', s.name).replaceAll('{he}', s.pronoun === 'she' ? 'she' : s.pronoun === 'they' ? 'they' : 'he').replaceAll('{his}', s.pronoun === 'she' ? 'her' : s.pronoun === 'they' ? 'their' : 'his')); findCard(state, theme, s, 'letter', day); } // 24. 11.: v dopise občas kartička (theme.cards.chance.letter)
   state.news = [];
   backfillQuotes(state, theme, story);
-  const world = worldNews(state, theme, story, day, { weather, events, news, decided }); // 29. 11.: News from the world (vůdci reagují na dění)
+  const third = thirdNews(state, theme, day); // 3. 12.: vrak třetí mocnosti, celé noviny o něm (engine/third.js)
+  if (third) news.unshift(...third);
+  const world = third ? null : worldNews(state, theme, story, day, { weather, events, news, decided }); // 29. 11.: News from the world (vůdci reagují na dění)
   if (world) news.push(world);
   state.chronicle = [...(state.chronicle || []), writeChronicle(state, day, { theme, story, weather, events, decided, news })]; // celá historie, nic se nemaže
   return state;
@@ -755,6 +758,7 @@ export function buildPublic(state, theme) {
     battle: battlePublic(state, theme),
     orders: (state.orders || []).filter((o) => state.day + 1 <= o.to).map(({ faction, kw, label, from, to, ruined, tankX }) => ({ faction, kw, label, from, to, ...(ruined ? { ruined } : {}), ...(tankX != null ? { tankX } : {}) })),
     pilots: pilotsPublic(state), // piloti stran pro web (letadlo nad frontou)
+    third: state.third || null, // vrak třetí mocnosti (3. 12.): kouřící letadlo v zemi nikoho na mapě
     gas: gasPublic(state), // plynový poplach (30. 11.): oblak na mapě a výstraha na webu, dokud se nevyhodnotí v novinách
     shells: state.shells ? { counts: state.shells.counts, target: state.shells.target, openedAt: state.shells.openedAt } : null, // souboj komentářů: živé počty granátů
     updated: new Date().toISOString(),

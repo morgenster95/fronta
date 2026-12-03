@@ -18,6 +18,7 @@ import { initWire, placeVolunteers } from './wire.js';
 import { initObservation } from './observation.js';
 import { initGuns } from './guns.js';
 import { initMines } from './mine.js';
+import { initWreck } from './wreck.js';
 import { getJson, loadTexture, loadImage, loadAtlas } from './assets.js';
 import { setDayShift } from './day.js';
 
@@ -382,6 +383,7 @@ async function boot() {
   const obsFx = await initObservation({ world, anchor: terrainLayer, over: overLayer, roster, map, theme, tex, openX0, openX1, V }); // pozorovatelna na kótě (odměna)
   if (import.meta.env.DEV && new URLSearchParams(location.search).get('reel') === 'front11') roster.guns = [{ id: 'teaser', faction: 0, cond: 1, destroyed: false, last: null }]; // Day reel 11: ukázka odměny za Grey Mill
   const mineFx = await initMines({ world, anchor: terrainLayer, roster, map, theme, tex, openX0, openX1, V }); // mina z kóty (odměna Bone Quarry, web/src/mine.js)
+  const wreckFx = initWreck({ world, anchor: terrainLayer, roster, map, openX0, openX1 }); // vrak třetí mocnosti v zemi nikoho (3. 12., web/src/wreck.js)
   const convoy = await initConvoy({ world, anchor: terrainLayer, map, openX0, openX1, V }); // zásobovací auta a povozy za zálohami (web/src/convoy.js)
   const gunFx = await initGuns({ world, anchor: terrainLayer, roster, map, theme, tex, life: { debug: { shell: (...a) => life.debug.shell(...a) } }, openX0, openX1, V }); // těžké dělo (odměna Grey Mill, web/src/guns.js)
 
@@ -824,6 +826,7 @@ async function boot() {
       }
     }
     mineFx?.update(now, app.ticker.deltaMS);
+    wreckFx?.update(now, app.ticker.deltaMS);
     wireFx?.update(now);
     const sh = life.update(now, reelTime != null ? app.ticker.deltaMS : app.ticker.deltaMS / slow, view, visibleSoldiers, showSprites);
     if (sh) world.position.set(world.position.x + Math.round(sh.x), world.position.y + Math.round(sh.y));

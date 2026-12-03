@@ -1414,5 +1414,6 @@
       "The mail bag had a letter for {n} and nothing for anyone else. {n} read it as quietly as {he} could.",
       "{n} spent the evening answering a letter. The first draft was too long. The second was too short. The third was just right."
     ]
-  }
+  },
+  "third": { "at": "2026-12-03T12:45:00Z", "_": "3. 12. (uživatel): jednorázová velká zpráva v novinách o vraku Kharsunu, docs/THIRD_POWER.md" }
 }
