@@ -54,41 +54,40 @@ export async function makeFront24Scenes(tex = {}, anims = {}) {
   const stars = (h, n) => { for (let k = 0; k < n; k++) px(hash(k, 5, 9) > 0.6 ? P.white : P.pale, Math.round(hash(k, 1, 9) * W), Math.round(hash(k, 2, 9) * h * 0.8)); };
 
   const scenes = {
-    // ---- pohled z kabiny (90×160) ----
+    // ---- pohled z kabiny (90×160): horní křídlo se slunečním kotoučem, vzpěry, kapota s vrtulí, pod námi fronta ----
     cockpit(t) {
       size(90, 160);
-      const u = clamp(t / 6), tilt = 0.04 + 1.1 * u * u, sh = (hash(Math.floor(t * 20), 3, 4) - 0.5) * (1 + 3 * u), hy = (x) => 78 + tilt * (x - 45) + sh;
-      field(0, 0, W, H, [P.navy, P.dark, P.dusk], (x, y) => (y / 100) ** 1.1 + 0.05 * hash(x >> 2, y >> 1, 3));
-      stars(70, 40);
-      for (let x = 0; x < W; x++) { const h0 = Math.round(hy(x)); for (let y = Math.max(0, h0); y < H; y++) { const n = hash(x >> 1, y >> 1, 12); px(n < 0.5 ? P.ink : n < 0.85 ? P.dark : P.mud0, x, y); } }
-      // světla na zemi (palba z obou zákopů) + flak a stopovky
-      for (let k = 0; k < 26; k++) { const x = Math.round(hash(k, 1, 31) * W), y = Math.round(hy(x) + 6 + hash(k, 2, 31) * 24); if (Math.floor(t * 6 + k) % 3) px(P.yellow, x, y, 1, 1); }
-      for (let k = 0; k < 7; k++) {
-        const tk = (t * 1.1 + k * 0.31) % 1.2, bx = 14 + hash(k, 3, 8) * 62, by0 = 22 + hash(k, 4, 8) * 36;
-        if (tk < 0.6) { const r = 1 + Math.floor(tk * 12); for (let a = 0; a < 12; a++) { const an = a / 12 * Math.PI * 2; px(tk < 0.2 ? P.white : tk < 0.4 ? P.yellow : P.fire, bx + Math.cos(an) * r, by0 + Math.sin(an) * r); } }
-        const ty = ((t * 1.7 + k * 0.23) % 1) * 90; px(P.yellow, bx + (45 - bx) * 0.0 + (hash(k, 7, 7) - 0.5) * 6, 150 - ty - 40, 1, 2);
-      }
-      // světlomety
-      for (const [x0, ph] of [[18, 0], [74, 2]]) { const sw = Math.sin(t * 1.3 + ph) * 22; for (let y = 0; y < 100; y++) { const x = x0 + (sw - (x0 - 45) * 0.1) * (1 - y / 100) * 1.3, wd = 1 + (100 - y) * 0.05; for (let xx = -wd; xx <= wd; xx++) if ((xx + y) % 2 === 0) px(P.pale, x + xx, y); } }
-      // křídlo se slunečním kotoučem (vlevo nahoře) a vzpěry
-      g.fillStyle = P.gold; g.beginPath(); g.moveTo(0, 30); g.lineTo(34, 36 + sh); g.lineTo(32, 70 + sh); g.lineTo(0, 66); g.closePath(); g.fill();
-      for (let y = 32; y < 68; y += 7) px(P.fire, 0, y + Math.floor(sh), 33, 1);
-      for (let yy = -7; yy <= 7; yy++) for (let xx = -7; xx <= 7; xx++) { const d = xx * xx + yy * yy; if (d <= 49 && d > 25) px(P.rust2, 15 + xx, 51 + yy + Math.floor(sh)); else if (d <= 16) px(P.rust, 15 + xx, 51 + yy + Math.floor(sh)); }
-      for (let a = 0; a < 8; a++) { const an = a * Math.PI / 4; px(P.rust, 15 + Math.cos(an) * 6, 51 + Math.sin(an) * 6 + Math.floor(sh), 1, 1); }
-      px(P.ink, 33, 36 + sh, 1, 34); px(P.ink, 0, 29, 34, 1);
-      for (let y = 0; y < 112; y++) { px(P.ink, 75 - y * 0.12, y, 2, 1); px(P.ink, 70 - y * 0.1, y, 1, 1); }
-      // kapota a palubní deska
-      field(0, 108, W, H, [P.ink, P.mud0, P.dark], (x, y) => 0.2 + 0.4 * hash(x >> 1, y >> 1, 21));
-      px(P.ink, 0, 108, W, 3); px(P.mud3, 0, 111, W, 1);
-      for (let x = 28; x < 62; x++) { const yy = 96 + Math.round(Math.abs(x - 45) * 0.45); px(P.ink, x, yy, 1, 108 - yy + 1); px(P.mud1, x, yy + 1, 1, Math.max(0, 108 - yy - 2)); }
-      // budíky
-      for (const [cx, cy, ph] of [[16, 148, 1], [45, 150, 2], [74, 148, 3]]) { for (let yy = -7; yy <= 7; yy++) for (let xx = -7; xx <= 7; xx++) { const d = xx * xx + yy * yy; if (d <= 49) px(d > 36 ? P.pale : P.ink, cx + xx, cy + yy); }
-        const a = -2.4 + (0.9 + 1.3 * Math.sin(t * (2 + ph) + ph)) * (1 + u); for (let r = 0; r < 6; r++) px(P.red || P.fire, cx + Math.cos(a) * r, cy + Math.sin(a) * r); }
-      if (Math.floor(t * 4) % 2) { px(P.fire, 56, 122, 4, 3); px(P.yellow, 57, 122, 2, 1); }
-      // kouř z motoru a oheň (roste)
-      for (let k = 0; k < 14 + t * 14; k++) { const sx = ((hash(k, 8, 5) * 38 + t * 22 * (0.5 + hash(k, 9, 5))) % 62) + 14, sy = 105 - ((t * 38 * (0.6 + hash(k, 6, 5)) + k * 9) % 100); px(hash(k, 3, 3) > 0.5 ? P.mud1 : P.mud2, sx, sy, 2 + (k % 3), 2); }
-      glow(45, 118, 14 + 18 * u + 2 * Math.sin(t * 17), 0.20 + 0.5 * u, '217,120,50');
-      vignette(0.55);
+      const u = clamp(t / 6), tilt = 0.03 + 0.9 * u * u, sh = (hash(Math.floor(t * 20), 3, 4) - 0.5) * (0.6 + 3 * u), hy = (x) => 66 + tilt * (x - 45) + sh;
+      // obloha se svítáním u horizontu
+      for (let x = 0; x < W; x++) { const h0 = hy(x); for (let y = 0; y < H; y++) { const d = y - h0; if (d < 0) { const v = clamp(1 + d / 60 + 0.05 * hash(x >> 1, y >> 1, 3)); px([P.navy, P.dusk, P.rust, P.fire][Math.min(3, Math.floor((1 - v) * 0.0 + (1 - clamp(-d / 55)) * 3.99))], x, y); } } }
+      stars(40, 40);
+      // země: pole v pruzích, zákopy, drát, krátery, palba
+      for (let x = 0; x < W; x++) { const h0 = hy(x); for (let y = Math.max(0, Math.ceil(h0)); y < H; y++) { const d = y - h0, band = Math.floor(Math.log(d + 2) * 5), n = hash(x >> 1, y >> 1, 12); px(band % 2 ? (n < 0.5 ? P.mud1 : P.mud0) : (n < 0.5 ? P.mud2 : P.mud1), x, y); } }
+      const line = (d0, col, flashes) => { for (let x = 0; x < W; x++) { const y = Math.round(hy(x) + d0 * (1 + (x % 7 === 0 ? 0.01 : 0))); px(P.ink, x, y, 1, 4); if (x % 5 < 2) px(col, x, y - 1, 1, 1); if (flashes && hash(x, Math.floor(t * 9), d0) > 0.86) { px(P.yellow, x, y - 1, 1, 1); px(P.white, x, y - 2, 1, 1); px(P.fire, x - 1, y - 1, 1, 1); px(P.fire, x + 1, y - 1, 1, 1); } } };
+      line(12, P.olive4, true); line(44, P.mud3, true);
+      for (let x = 0; x < W; x += 3) { const y = Math.round(hy(x) + 27 + ((x >> 1) % 3)); px(P.mud3, x, y, 1, 1); if (x % 9 === 0) px(P.mud3, x, y - 1, 1, 3); }
+      for (let k = 0; k < 9; k++) { const x = hash(k, 5, 17) * W, d = 18 + hash(k, 6, 17) * 40; px(P.ink, x, hy(x) + d, 5, 2); px(P.mud2, x + 1, hy(x) + d - 1, 3, 1); }
+      for (let k = 0; k < 12; k++) { const x = Math.round(hash(k, 1, 31) * W), v = ((t * 1.8 + k * 0.29) % 1); px(P.yellow, x, hy(x) + 12 + 32 * v * (k % 2 ? 1 : -0.0) - (k % 2 ? 0 : 0), 1, 2); }
+      // flak a světlomety
+      for (let k = 0; k < 7; k++) { const tk = (t * 1.1 + k * 0.31) % 1.2, bx = 8 + hash(k, 3, 8) * 74, by0 = 26 + hash(k, 4, 8) * 34; if (tk < 0.6) { const r = 1 + Math.floor(tk * 12); for (let a2 = 0; a2 < 12; a2++) { const an = a2 / 12 * Math.PI * 2; px(tk < 0.2 ? P.white : tk < 0.4 ? P.yellow : P.fire, bx + Math.cos(an) * r, by0 + Math.sin(an) * r); } } }
+      for (const [x0, ph] of [[20, 0], [72, 2]]) { const sw = Math.sin(t * 1.3 + ph) * 22; for (let y = 24; y < 70; y++) { const x = x0 + sw * (1 - y / 70) * 1.3, wd = 1 + (70 - y) * 0.05; for (let xx = -wd; xx <= wd; xx++) if ((xx + y) % 2 === 0) px(P.pale, x + xx, y); } }
+      // horní křídlo přes celou šířku se sluneční kotouči, žebra a vzpěry k přídi
+      for (let x = 0; x < W; x++) { const yb = 18 + Math.round(sh * 0.5 + (x - 45) * 0.025 * (1 + 2 * u)); for (let y = 0; y < yb; y++) px(y > yb - 3 ? P.rust2 : (x % 10 === 0 ? P.fire : hash(x >> 1, y >> 1, 9) > 0.8 ? P.mud3 : P.gold), x, y); px(P.ink, x, yb, 1, 2); }
+      for (const cx of [14, 76]) for (let yy = -6; yy <= 6; yy++) for (let xx = -6; xx <= 6; xx++) { const d = xx * xx + yy * yy; if (d <= 36 && d > 16) px(P.rust2, cx + xx, 9 + yy); else if (d <= 9) px(P.rust, cx + xx, 9 + yy); }
+      for (let y = 20; y < 94; y++) { px(P.ink, 28 + (y - 20) * 0.2, y, 1, 1); px(P.ink, 62 - (y - 20) * 0.2, y, 1, 1); if (y % 2) { px(P.mud3, 29 + (y - 20) * 0.2, y, 1, 1); px(P.mud3, 61 - (y - 20) * 0.2, y, 1, 1); } }
+      // kapota s vrtulí, olej na skle, dýmající motor
+      px(P.ink, 33, 94, 24, 2); px(P.mud1, 34, 96, 22, 18); px(P.ink, 33, 96, 1, 18); px(P.ink, 56, 96, 1, 18);
+      for (let a2 = 0; a2 < 30; a2++) { const an = a2 / 30 * Math.PI * 2; px(P.pale, 45 + Math.cos(an) * 20, 100 + Math.sin(an) * 4); }
+      for (let k = 0; k < 6; k++) px(P.ink, 12 + hash(k, 8, 8) * 66, 30 + hash(k, 9, 8) * 55 * Math.min(1, u * 1.5), 2 + (k % 2), 1 + (k % 3));
+      for (let k = 0; k < 14 + t * 14; k++) { const sx = ((hash(k, 8, 5) * 30 + t * 18 * (0.5 + hash(k, 9, 5))) % 50) + 20, sy = 96 - ((t * 38 * (0.6 + hash(k, 6, 5)) + k * 9) % 70); px(hash(k, 3, 3) > 0.5 ? P.mud1 : P.mud2, sx, sy, 2 + (k % 3), 2); }
+      // palubní deska s budíky
+      field(0, 114, W, H, [P.ink, P.mud0, P.dark], (x, y) => 0.2 + 0.4 * hash(x >> 1, y >> 1, 21));
+      px(P.ink, 0, 114, W, 3); px(P.mud3, 0, 117, W, 1);
+      for (const [cx, cy, ph] of [[16, 140, 1], [45, 143, 2], [74, 140, 3]]) { for (let yy = -7; yy <= 7; yy++) for (let xx = -7; xx <= 7; xx++) { const d = xx * xx + yy * yy; if (d <= 49) px(d > 36 ? P.pale : P.ink, cx + xx, cy + yy); }
+        const an = -2.4 + (0.9 + 1.3 * Math.sin(t * (2 + ph) + ph)) * (1 + u); for (let r = 0; r < 6; r++) px(P.fire, cx + Math.cos(an) * r, cy + Math.sin(an) * r); }
+      if (Math.floor(t * 4) % 2) { px(P.fire, 56, 124, 4, 3); px(P.yellow, 57, 124, 2, 1); }
+      glow(45, 112, 14 + 18 * u + 2 * Math.sin(t * 17), 0.20 + 0.5 * u, '217,120,50');
+      vignette(0.5);
     },
     // ---- letadlo padá do země nikoho (135×240); Timp = čas dopadu ----
     fall(t, Timp = 3.2) {
