@@ -1756,6 +1756,26 @@
       "mediaDropped": [
         "reel_front23.mp4"
       ]
+    },
+    {
+      "id": "reel-front24",
+      "type": "reel",
+      "files": [
+        "reel_front24.mp4"
+      ],
+      "publishAt": "2026-12-03T18:30:00Z",
+      "caption": "DAY 24 · The plane from the south.\n\nLast night something fell out of the sky. A plane with no flag we knew. Engine screaming, it came down between the two armies. Both sides watched it burn.\n\nBy dawn the wind had carried its papers across the wire. A letter, sealed with a red sun, meant for one man only: the Marshal.\n\nIt came from Kharsun, a colony that tore itself free from Concord. Now it wants to fight beside the Hegemony. Its old enemy Zahran has already chosen: it stands with Concord.\n\nTwo armies. Two new allies. The war just got bigger. 140 soldiers fell today. The generals answer tomorrow.\n\nPick a side: comment HEGEMONY or CONCORD.\n\nmudandiron.app\n\n#ww1 #pixelart #indiegame #browsergame #freetoplay",
+      "_note": "Day 24 reel (letadlo z jihu, Kharsun/Zahran), schváleno uživatelem 3. 12. („nasaď“)."
+    },
+    {
+      "id": "story-reel-front24",
+      "type": "story",
+      "files": [
+        "reel_front24.mp4"
+      ],
+      "caption": "",
+      "publishAt": "2026-12-03T18:40:00Z",
+      "_note": "Story k položce reel-front24 (pravidlo: ke každé novince i story). "
     }
   ]
 }
