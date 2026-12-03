@@ -1,0 +1,18 @@
+{
+ "seconds": 58,
+ "auto": true,
+ "drums": ["day", [], "cta"],
+ "lines": [
+  [0.3, "Day twenty four. Last night, something fell out of the sky.", "day"],
+  [0, "A plane. No flag we knew. Engine screaming, it came down between the two armies.", "fall"],
+  [0, "Both sides watched it burn.", "crash"],
+  [0, "By dawn it was still smoking. Nobody dared go near. But the wind took its papers.", "wreck"],
+  [0, "The pages flew across the wire. Soldiers on both sides picked them up.", "pages"],
+  [0, "A letter, sealed with a red sun. Meant for one man only. The Marshal.", "letter"],
+  [0, "It came from Kharsun. A colony that tore itself free from Concord. Now it wants to fight beside the Hegemony.", "read"],
+  [0, "And its old enemy, Zahran, has already chosen. It stands with Concord.", "zahran"],
+  [0, "Two armies. Two new allies. The war just got bigger.", "new"],
+  [0, "A hundred and forty soldiers fell today. The generals answer tomorrow.", "count"],
+  [0, "Pick a side.", "cta"]
+ ]
+}

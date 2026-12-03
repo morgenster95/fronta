@@ -245,6 +245,14 @@ export function startReel({ name, app, cam, life, map, theme, soldiers, ui, tick
       window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
     });
   }
+  if (name === 'front24') {
+    // Day reel Day 24 (3. 12.): letadlo z jihu, papíry, dopis, spojenectví (reel-front24.js)
+    return import('./reel-front24.js').then(async ({ startDay24Reel }) => {
+      await startDay24Reel({ cam, life, map, theme, soldiers, tex, anims });
+      const frame = window.__reel.frame;
+      window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
+    });
+  }
   if (name === 'front23') {
     // Day reel Day 23 (2. 12.): den po plynu, pohřeb, generálové promlouvají k mužům, vyčerpaní vojáci (reel-front23.js)
     return import('./reel-front23.js').then(async ({ startDay23Reel }) => {

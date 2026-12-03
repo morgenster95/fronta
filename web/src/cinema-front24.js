@@ -1,0 +1,156 @@
+// Filmové scény Day reelu Day 24 (3. 12. 2026): letadlo z jihu. Kreslené v kódu, sprity vojáků ze hry 1:1 (19×30 px) + sprity Kharsunu a Zahranu z art/cine.
+//  • cockpit  – pohled z kabiny hořícího letadla v noci (90×160): ruční nasvícení, flak, světlomety, kouř, horizont se naklání
+//  • fall     – letadlo padá do země nikoho, vojáci obou stran zády sledují oblohu (135×240)
+//  • wreck    – svítání, vrak v zemi nikoho, vítr roznáší papíry ke dvěma zákopům (135×240)
+//  • reading  – dvě dvojice čtou papír: nahoře Concord, dole Hegemonie (135×240)
+//  • alliance – nahoře Kharsun + Hegemonie, dole Zahran + Concord (135×240)
+import { off } from './cinema.js';
+import { P, hash, by, clamp, sprite, loadAny } from './cinema-leaders.js';
+import wreckSrc from '../../web/public/assets/props/wreck_kharsun.png';
+import khRifle from '../../art/cine/kharsun_b/kharsun_rifleman_south.png';
+import khMg from '../../art/cine/kharsun_b/kharsun_machinegunner_south.png';
+import khStd from '../../art/cine/kharsun_b/kharsun_standard_south.png';
+import zhRifle from '../../art/cine/zahran/zahran_rifleman_south.png';
+import zhOff from '../../art/cine/zahran/zahran_officer_south.png';
+import zhStd from '../../art/cine/zahran/zahran_standard_south.png';
+
+export async function makeFront24Scenes(tex = {}, anims = {}) {
+  const canvas = off(90, 160);
+  let g = canvas.getContext('2d'), W = 90, H = 160;
+  const size = (w, h) => { if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; } W = w; H = h; g = canvas.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.imageSmoothingEnabled = false; };
+  const px = (c, x, y, w = 1, h = 1) => { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), w, h); };
+  const glow = (x, y, r, a, rgb) => { const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(${rgb},${a})`); gr.addColorStop(1, `rgba(${rgb},0)`); g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2); };
+  const field = (x0, y0, x1, y1, cols, f) => { for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { const v = clamp(f(x, y)) * 0.999, u = v * (cols.length - 1), i = Math.floor(u); px(u - i > by(x, y) ? cols[Math.min(cols.length - 1, i + 1)] : cols[i], x, y); } };
+  const vignette = (a) => { const gr = g.createRadialGradient(W / 2, H * 0.55, W * 0.3, W / 2, H * 0.55, W * 1.1); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, `rgba(0,0,0,${a})`); g.fillStyle = gr; g.fillRect(0, 0, W, H); };
+  const S = async (k, d) => sprite(tex[k]?.[d], null) || (await loadAny(`/assets/soldiers/${k}_${d}.png`).then((i) => { if (!i) return null; const c = off(i.width, i.height); c.getContext('2d').drawImage(i, 0, 0); return c; }));
+  const feet = new Map();
+  const footOf = (c) => { if (!feet.has(c)) { const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let f = c.height; for (let y = c.height - 1; y >= 0; y--) { let hit = false; for (let x = 0; x < c.width; x++) if (d[(y * c.width + x) * 4 + 3] > 0) { hit = true; break; } if (hit) { f = y + 1; break; } } feet.set(c, f); } return feet.get(c); };
+  const put = (c, cx, foot) => { if (c) g.drawImage(c, Math.round(cx - c.width / 2), Math.round(foot - footOf(c))); };
+  const toCanvas = async (src) => { const i = await loadAny(src); if (!i) return null; const c = off(i.width, i.height); c.getContext('2d').drawImage(i, 0, 0); return c; };
+  const R = { wreck: await loadAny(wreckSrc) };
+  const sp = { hegN: await S('hegemony', 'north'), conN: await S('concord', 'north'), heg: await S('hegemony', 'south'), con: await S('concord', 'south'), hegOff: await S('hegemony_officer', 'south'), conOff: await S('concord_officer', 'south'),
+    khRifle: await toCanvas(khRifle), khMg: await toCanvas(khMg), khStd: await toCanvas(khStd), zhRifle: await toCanvas(zhRifle), zhOff: await toCanvas(zhOff), zhStd: await toCanvas(zhStd) };
+  const sandbags = (x0, x1, y, c1, c2) => { for (let x = x0; x < x1; x += 7) for (let r = 0; r < 2; r++) { const xx = x + (r % 2) * 3; px(P.ink, xx, y + r * 4, 8, 5); px(r ? c2 : c1, xx + 1, y + r * 4 + 1, 6, 3); px(P.white, xx + 2, y + r * 4 + 1, 2, 1); } };
+  const sky = (h, cols) => field(0, 0, W, h, cols, (x, y) => (y / h) ** 1.2 + 0.05 * hash(x >> 2, y >> 1, 3));
+  const stars = (h, n) => { for (let k = 0; k < n; k++) px(hash(k, 5, 9) > 0.6 ? P.white : P.pale, Math.round(hash(k, 1, 9) * W), Math.round(hash(k, 2, 9) * h * 0.8)); };
+
+  const scenes = {
+    // ---- pohled z kabiny (90×160) ----
+    cockpit(t) {
+      size(90, 160);
+      const u = clamp(t / 6), tilt = 0.04 + 1.1 * u * u, sh = (hash(Math.floor(t * 20), 3, 4) - 0.5) * (1 + 3 * u), hy = (x) => 78 + tilt * (x - 45) + sh;
+      field(0, 0, W, H, [P.navy, P.dark, P.dusk], (x, y) => (y / 100) ** 1.1 + 0.05 * hash(x >> 2, y >> 1, 3));
+      stars(70, 40);
+      for (let x = 0; x < W; x++) { const h0 = Math.round(hy(x)); for (let y = Math.max(0, h0); y < H; y++) { const n = hash(x >> 1, y >> 1, 12); px(n < 0.5 ? P.ink : n < 0.85 ? P.dark : P.mud0, x, y); } }
+      // světla na zemi (palba z obou zákopů) + flak a stopovky
+      for (let k = 0; k < 26; k++) { const x = Math.round(hash(k, 1, 31) * W), y = Math.round(hy(x) + 6 + hash(k, 2, 31) * 24); if (Math.floor(t * 6 + k) % 3) px(P.yellow, x, y, 1, 1); }
+      for (let k = 0; k < 7; k++) {
+        const tk = (t * 1.1 + k * 0.31) % 1.2, bx = 14 + hash(k, 3, 8) * 62, by0 = 22 + hash(k, 4, 8) * 36;
+        if (tk < 0.6) { const r = 1 + Math.floor(tk * 12); for (let a = 0; a < 12; a++) { const an = a / 12 * Math.PI * 2; px(tk < 0.2 ? P.white : tk < 0.4 ? P.yellow : P.fire, bx + Math.cos(an) * r, by0 + Math.sin(an) * r); } }
+        const ty = ((t * 1.7 + k * 0.23) % 1) * 90; px(P.yellow, bx + (45 - bx) * 0.0 + (hash(k, 7, 7) - 0.5) * 6, 150 - ty - 40, 1, 2);
+      }
+      // světlomety
+      for (const [x0, ph] of [[18, 0], [74, 2]]) { const sw = Math.sin(t * 1.3 + ph) * 22; for (let y = 0; y < 100; y++) { const x = x0 + (sw - (x0 - 45) * 0.1) * (1 - y / 100) * 1.3, wd = 1 + (100 - y) * 0.05; for (let xx = -wd; xx <= wd; xx++) if ((xx + y) % 2 === 0) px(P.pale, x + xx, y); } }
+      // křídlo se slunečním kotoučem (vlevo nahoře) a vzpěry
+      g.fillStyle = P.gold; g.beginPath(); g.moveTo(0, 30); g.lineTo(34, 36 + sh); g.lineTo(32, 70 + sh); g.lineTo(0, 66); g.closePath(); g.fill();
+      for (let y = 32; y < 68; y += 7) px(P.fire, 0, y + Math.floor(sh), 33, 1);
+      for (let yy = -7; yy <= 7; yy++) for (let xx = -7; xx <= 7; xx++) { const d = xx * xx + yy * yy; if (d <= 49 && d > 25) px(P.rust2, 15 + xx, 51 + yy + Math.floor(sh)); else if (d <= 16) px(P.rust, 15 + xx, 51 + yy + Math.floor(sh)); }
+      for (let a = 0; a < 8; a++) { const an = a * Math.PI / 4; px(P.rust, 15 + Math.cos(an) * 6, 51 + Math.sin(an) * 6 + Math.floor(sh), 1, 1); }
+      px(P.ink, 33, 36 + sh, 1, 34); px(P.ink, 0, 29, 34, 1);
+      for (let y = 0; y < 112; y++) { px(P.ink, 75 - y * 0.12, y, 2, 1); px(P.ink, 70 - y * 0.1, y, 1, 1); }
+      // kapota a palubní deska
+      field(0, 108, W, H, [P.ink, P.mud0, P.dark], (x, y) => 0.2 + 0.4 * hash(x >> 1, y >> 1, 21));
+      px(P.ink, 0, 108, W, 3); px(P.mud3, 0, 111, W, 1);
+      for (let x = 28; x < 62; x++) { const yy = 96 + Math.round(Math.abs(x - 45) * 0.45); px(P.ink, x, yy, 1, 108 - yy + 1); px(P.mud1, x, yy + 1, 1, Math.max(0, 108 - yy - 2)); }
+      // budíky
+      for (const [cx, cy, ph] of [[16, 134, 1], [45, 140, 2], [74, 134, 3]]) { for (let yy = -7; yy <= 7; yy++) for (let xx = -7; xx <= 7; xx++) { const d = xx * xx + yy * yy; if (d <= 49) px(d > 36 ? P.pale : P.ink, cx + xx, cy + yy); }
+        const a = -2.4 + (0.9 + 1.3 * Math.sin(t * (2 + ph) + ph)) * (1 + u); for (let r = 0; r < 6; r++) px(P.red || P.fire, cx + Math.cos(a) * r, cy + Math.sin(a) * r); }
+      if (Math.floor(t * 4) % 2) { px(P.fire, 56, 118, 4, 3); px(P.yellow, 57, 118, 2, 1); }
+      // kouř z motoru a oheň (roste)
+      for (let k = 0; k < 14 + t * 14; k++) { const sx = ((hash(k, 8, 5) * 38 + t * 22 * (0.5 + hash(k, 9, 5))) % 62) + 14, sy = 105 - ((t * 38 * (0.6 + hash(k, 6, 5)) + k * 9) % 100); px(hash(k, 3, 3) > 0.5 ? P.mud1 : P.mud2, sx, sy, 2 + (k % 3), 2); }
+      glow(45, 118, 14 + 18 * u + 2 * Math.sin(t * 17), 0.20 + 0.5 * u, '217,120,50');
+      vignette(0.55);
+    },
+    // ---- letadlo padá do země nikoho (135×240); Timp = čas dopadu ----
+    fall(t, Timp = 3.2) {
+      size(135, 240);
+      const hy = 176;
+      sky(hy, [P.navy, P.dusk, P.fire]); stars(100, 60);
+      field(0, hy, W, H, [P.mud0, P.mud1, P.mud0], (x, y) => 0.35 + 0.3 * hash(x >> 2, y >> 2, 6));
+      px(P.ink, 0, hy, W, 1);
+      // zákopy a dva tábory pozorovatelů
+      sandbags(0, 34, hy - 2, P.mud3, P.sand); sandbags(101, 135, hy - 2, P.olive2, P.olive3);
+      [8, 20, 30].forEach((x, i) => put(sp.hegN, x, hy + 14 + (i % 2) * 2)); [104, 116, 127].forEach((x, i) => put(sp.conN, x, hy + 14 + (i % 2) * 2));
+      const u = clamp(t / Timp), ix = 67, iy = hy + 8, x0 = -8, y0 = 16;
+      const pos = (v) => [x0 + (ix - x0) * v, y0 + (iy - y0) * v ** 1.7];
+      // stopovky ze zákopů
+      if (u < 1) for (let k = 0; k < 14; k++) { const side = k % 2, sx = side ? 110 : 22, v = ((t * 1.6 + k * 0.37) % 1), [px0, py0] = pos(Math.min(1, u + 0.04)); px(P.yellow, sx + (px0 - sx) * v, hy + 4 + (py0 - hy - 4) * v, 1, 2); }
+      if (u < 1) {
+        for (let k = 38; k >= 1; k--) { const [tx, ty] = pos(Math.max(0, u - k * 0.011)); const s = k < 7 ? 3 : k < 20 ? 2 : 1; px(k < 5 ? P.yellow : k < 10 ? P.fire : k < 24 ? P.mud3 : P.mud2, tx + (hash(k, 1, 2) - 0.5) * 2, ty - (hash(k, 2, 2)) * 2, s, s); }
+        const [cx, cy] = pos(u), ang = Math.atan2(iy - y0, ix - x0) * 0.9 + 0.3;
+        for (let a = -7; a <= 7; a++) px(a > 4 ? P.rust : P.sand, cx + Math.cos(ang) * a, cy + Math.sin(ang) * a, 2, 2);         // trup
+        for (let a = -5; a <= 5; a++) px(P.pale, cx - Math.sin(ang) * a * 1.4 + 1, cy + Math.cos(ang) * a * 1.4, 2, 1);          // křídla
+        glow(cx, cy, 14, 0.45, '217,120,50');
+      } else {
+        const v = t - Timp;
+        for (let k = 0; k < 40; k++) { const a = hash(k, 3, 4) * 2.2 + 0.4, sp2 = 20 + hash(k, 4, 4) * 40, tx = ix + Math.cos(Math.PI + a) * sp2 * v, ty = iy - Math.sin(a) * sp2 * v * 1.4 + 55 * v * v; if (v < 1.6) px(k % 3 ? P.mud2 : P.fire, tx, ty, 2, 2); }
+        const h = Math.min(1, v * 2.5) * (v < 2.4 ? 1 : 0.8) * 46;
+        for (let y = 0; y < h; y++) { const wd = 3 + Math.floor((y / 46) * 7); for (let xx = -wd; xx <= wd; xx++) { const n = hash(xx + 9, y + Math.floor(t * 12), 6); if (n > 0.28 + y / 90) px(y > h * 0.7 ? P.mud3 : n > 0.7 ? P.yellow : P.fire, ix + xx, iy - y); } }
+        for (let k = 0; k < 24; k++) px(P.mud1, ix + (hash(k, 5, 5) - 0.5) * 20 + Math.sin(t * 2 + k) * 4, iy - 40 - ((t * 20 + k * 11) % 70), 3, 3);
+        glow(ix, iy - 14, 50, 0.4 * Math.exp(-v * 0.5), '250,200,110');
+      }
+      vignette(0.45);
+    },
+    // ---- vrak za svítání, vítr roznáší papíry (135×240); Tp = čas, kdy začnou lítat papíry ----
+    wreck(t, Tp = 2) {
+      size(135, 240);
+      const hy = 110;
+      sky(hy, [P.dusk, P.rust, P.gold, P.pale]);
+      glow(68, hy, 70, 0.55, '250,200,110');
+      field(0, hy, W, H, [P.mud2, P.mud1, P.mud0], (x, y) => 0.15 + 0.5 * ((y - hy) / 130) + 0.15 * hash(x >> 2, y >> 2, 4));
+      px(P.ink, 0, hy, W, 1);
+      // zákopy po stranách + pozorovatelé (zepředu)
+      sandbags(0, 26, 140, P.mud3, P.sand); sandbags(109, 135, 140, P.olive2, P.olive3);
+      put(sp.heg, 10, 160); put(sp.heg, 22, 158); put(sp.con, 114, 160); put(sp.con, 126, 158);
+      if (R.wreck) g.drawImage(R.wreck, Math.round(68 - R.wreck.width / 2), 196 - R.wreck.height + 12);
+      // kouř z vraku
+      for (let k = 0; k < 16; k++) { const ph = ((t * 0.5 + k / 16) % 1), x = 78 + Math.sin(ph * 6 + k) * 5 + ph * 12, y = 140 - ph * 96, s = 3 + Math.floor(ph * 5); px(ph < 0.25 ? P.mud3 : P.mud2, x, y, s, s); px(P.mud1, x + 1, y + 1, Math.max(1, s - 2), Math.max(1, s - 2)); }
+      if (Math.floor(t * 6) % 2) px(P.fire, 78, 150, 2, 2); else px(P.yellow, 79, 149, 2, 2);
+      // papíry nesené větrem
+      if (t >= Tp) for (let k = 0; k < 18; k++) { const side = k % 2 ? 1 : -1, v = ((t - Tp) * 0.35 + k / 18) % 1, x = 68 + side * (6 + 66 * v), y = 150 - 26 * v + Math.sin(v * 14 + k) * 7 - (k % 3) * 4; px(P.white, x, y, 3, 2); px(P.pale, x + (k % 2), y + 1, 2, 1); }
+      vignette(0.4);
+    },
+    // ---- čtení papíru: nahoře Concord, dole Hegemonie (135×240) ----
+    reading(t) {
+      size(135, 240);
+      field(0, 0, W, 120, [P.olive4, P.olive2, P.mud1], (x, y) => 0.15 + 0.5 * (y / 120) + 0.15 * hash(x >> 2, y >> 2, 4));
+      field(0, 120, W, H, [P.mud0, P.mud1, P.steel], (x, y) => 0.15 + 0.5 * ((y - 120) / 120) + 0.15 * hash(x >> 2, y >> 2, 5));
+      px(P.ink, 0, 119, W, 2);
+      sandbags(0, W, 108, P.olive2, P.olive3); sandbags(0, W, 184, P.mud3, P.sand);
+      const read = (cx, foot, a, b, ph) => { const bob = Math.floor(t * 2 + ph) % 2; put(a, cx - 9, foot); put(b, cx + 9, foot + (bob ? 0 : 1)); const py = foot - 14; px(P.ink, cx - 6, py - 1, 13, 10); px(P.white, cx - 5, py, 11, 8); for (let r = 0; r < 4; r++) px(P.mud2, cx - 4, py + 1 + r * 2, 7 + (r % 2), 1); px(P.rust, cx + 3, py + 5, 3, 3); };
+      read(34, 114, sp.con, sp.conOff, 0); read(98, 116, sp.con, sp.con, 1);
+      read(34, 190, sp.heg, sp.hegOff, 2); read(98, 192, sp.heg, sp.heg, 3);
+      vignette(0.4);
+    },
+    // ---- nové spojenectví: nahoře Kharsun + Hegemonie, dole Zahran + Concord (135×240); Tz = vstup Zahranu ----
+    alliance(t, Tz = 3) {
+      size(135, 240);
+      field(0, 0, W, 120, [P.mud0, P.steel, P.gold], (x, y) => 0.05 + 0.45 * (y / 120) + 0.12 * hash(x >> 2, y >> 2, 4));
+      field(0, 120, W, H, [P.navy, P.dusk, P.olive4], (x, y) => 0.05 + 0.5 * ((y - 120) / 120) + 0.12 * hash(x >> 2, y >> 2, 5));
+      for (let x = 0; x < W; x++) px(P.ink, x, 119 + (x % 8 < 4 ? 0 : 1), 1, 2);
+      for (let x = 0; x < W; x += 3) { px(P.sand, x, 101, 2, 1); px(P.pale, x + 1, 102, 2, 1); }
+      const y1 = 90, y2 = 168;
+      // nahoře: Hegemonie vítá Kharsun (stojí a dýchají)
+      const br = (k) => (Math.floor(t * 2 + k) % 2 ? 0 : 1);
+      put(sp.heg, 20, y1 + br(0)); put(sp.hegOff, 36, y1 + br(1));
+      const slide = (from, to, a, b) => from + (to - from) * clamp((t - a) / b);
+      put(sp.khStd, slide(170, 100, 0, 1.4), y1 + 2 + (t < 1.4 ? Math.floor(t * 8) % 2 : br(0))); put(sp.khRifle, slide(190, 78, 0, 1.4), y1 + (t < 1.4 ? Math.floor(t * 8 + 1) % 2 : br(1))); put(sp.khMg, slide(210, 58, 0, 1.4), y1 + (t < 1.4 ? Math.floor(t * 8) % 2 : br(0)));
+      // dole: Concord vítá Zahran (vstupuje později)
+      put(sp.con, 112, y2 + br(1)); put(sp.conOff, 96, y2 + br(0));
+      const zt = t - Tz;
+      put(sp.zhStd, slide(-40, 24, zt, 1.4), y2 + 2 + (zt < 1.4 ? Math.floor(zt * 8) % 2 : br(1))); put(sp.zhOff, slide(-60, 44, zt, 1.4), y2 + (zt < 1.4 ? Math.floor(zt * 8 + 1) % 2 : br(0))); put(sp.zhRifle, slide(-80, 64, zt, 1.4), y2 + (zt < 1.4 ? Math.floor(zt * 8) % 2 : br(1)));
+      vignette(0.35);
+    },
+  };
+  return { canvas, draw(name, t, ...args) { scenes[name]?.(Math.max(0, t), ...args); } };
+}
