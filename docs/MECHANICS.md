@@ -689,3 +689,6 @@ Uživatel vybral motivy **Hegemonie C** (blesk) a **Concord D** (hvězda), oba v
 
 ## 2026-12-01: ZPRÁVA ZE SVĚTA K PLYNU (NASAZENO, pro noviny 1. 12. 13:00 UTC a 2. 12.)
 `engine/world.js`: když běží plynový poplach (`state.gas.open`), zpráva ze světa je téma **gasWarning** (reportér Tomas Wray): obě strany dostaly stejné varování ve stejnou noc (přeběhlík u Concordu, zajatý ženista u Hegemonie), oba štáby mu uvěřily a **letadla obou stran shodila nad vlastními zákopy bedny s maskami** a varování; Hale: „Every man gets a mask“, von Brandt: „A man without a mask is a man I will have to bury“; seržanti počítají masky, hráči hlásí masku komentářem MASK. Po vyhodnocení útoku (zpráva „Gas!“) je téma **gasAfter** (reakce Hegemonie / Concordu / Wraye). Historicky: varování přeběhlíka před Ypres 1915 existovalo, ale nebylo bráno vážně; letecké shazování zásob je z konce války. Pouze texty (`themes/front-ww1/story.json` → `world.topics.gasWarning/gasAfter`).
+
+## 2026-12-03 · Třetí mocnost z jihu (Kharsun): vrak v zemi nikoho · NÁVRH (čeká na souhlas)
+Podrobně `docs/THIRD_POWER.md`. Letadlo třetí mocnosti spadne do země nikoho, dvě noci závodu hlídek (`PATROL`, vzor raid), zvláštní noviny jen pro vítěznou stranu, druhá strana „nevíme nic“; vítěz získá spojence a později pouštní frontu s převelením, poražený protinabídku ze Zahranu. V kódu nic.
