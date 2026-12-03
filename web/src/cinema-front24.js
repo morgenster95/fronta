@@ -6,6 +6,12 @@
 //  • alliance – nahoře Kharsun + Hegemonie, dole Zahran + Concord (135×240)
 import { off } from './cinema.js';
 import { P, hash, by, clamp, sprite, loadAny } from './cinema-leaders.js';
+import rackSrc from '../../art/cine/prop_rifle_rack.png';
+import cratesSrc from '../../art/cine/prop_crates_s.png';
+import ammoSrc from '../../art/cine/prop_ammo_crates.png';
+import medSrc from '../../art/cine/prop_medic_box.png';
+import sackSrc from '../../art/cine/prop_mail_sack.png';
+import soupSrc from '../../art/cine/prop_soup_pot.png';
 import wreckSrc from '../../web/public/assets/props/wreck_kharsun.png';
 import khRifle from '../../art/cine/kharsun_b/kharsun_rifleman_south.png';
 import khMg from '../../art/cine/kharsun_b/kharsun_machinegunner_south.png';
@@ -27,10 +33,23 @@ export async function makeFront24Scenes(tex = {}, anims = {}) {
   const footOf = (c) => { if (!feet.has(c)) { const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let f = c.height; for (let y = c.height - 1; y >= 0; y--) { let hit = false; for (let x = 0; x < c.width; x++) if (d[(y * c.width + x) * 4 + 3] > 0) { hit = true; break; } if (hit) { f = y + 1; break; } } feet.set(c, f); } return feet.get(c); };
   const put = (c, cx, foot) => { if (c) g.drawImage(c, Math.round(cx - c.width / 2), Math.round(foot - footOf(c))); };
   const toCanvas = async (src) => { const i = await loadAny(src); if (!i) return null; const c = off(i.width, i.height); c.getContext('2d').drawImage(i, 0, 0); return c; };
-  const R = { wreck: await loadAny(wreckSrc) };
+  const R = { wreck: await loadAny(wreckSrc), rack: await loadAny(rackSrc), crates: await loadAny(cratesSrc), ammo: await loadAny(ammoSrc), med: await loadAny(medSrc), sack: await loadAny(sackSrc), soup: await loadAny(soupSrc) };
   const sp = { hegN: await S('hegemony', 'north'), conN: await S('concord', 'north'), heg: await S('hegemony', 'south'), con: await S('concord', 'south'), hegOff: await S('hegemony_officer', 'south'), conOff: await S('concord_officer', 'south'),
     khRifle: await toCanvas(khRifle), khMg: await toCanvas(khMg), khStd: await toCanvas(khStd), zhRifle: await toCanvas(zhRifle), zhOff: await toCanvas(zhOff), zhStd: await toCanvas(zhStd) };
-  const sandbags = (x0, x1, y, c1, c2) => { for (let x = x0; x < x1; x += 7) for (let r = 0; r < 2; r++) { const xx = x + (r % 2) * 3; px(P.ink, xx, y + r * 4, 8, 5); px(r ? c2 : c1, xx + 1, y + r * 4 + 1, 6, 3); px(P.white, xx + 2, y + r * 4 + 1, 2, 1); } };
+  const sandbags = (x0, x1, y, c1, c2) => {
+    const dirt = [P.mud1, P.mud2, P.mud3, P.olive2, P.sand];
+    for (let x = x0; x < x1; x += 7) for (let r = 0; r < 2; r++) {
+      const xx = x + (r % 2) * 3, n = hash(xx, y + r, 41); if (n < 0.07) continue;                   // chybějící pytel (díra, rozstřílený)
+      const yy = y + r * 4 + (n > 0.8 ? 1 : 0), col = n < 0.4 ? c1 : n < 0.75 ? dirt[Math.floor(hash(xx, r, 42) * dirt.length)] : c2;
+      px(P.ink, xx, yy, 8, 5); px(col, xx + 1, yy + 1, 6, 3);
+      if (n > 0.5) { px(P.mud0, xx + 1, yy + 2, 3, 2); px(P.mud1, xx + 4, yy + 1, 2, 1); }       // bahno a špína
+      if (n < 0.18) { px(P.ink, xx + 2, yy + 2, 2, 1); px(P.pale, xx + 5, yy + 3, 1, 1); }          // trhlina a písek
+    }
+    for (let x = x0; x < x1; x += 3) if (hash(x, y, 43) < 0.18) px(P.mud1, x, y - 1, 2, 1);          // hrudky hlíny nahoře
+  };
+  const wireCoil = (x0, x1, y) => { for (let x = x0; x < x1; x += 2) { const yy = y + Math.round(Math.sin(x * 0.9) * 2); px(P.mud3, x, yy, 1, 1); if (x % 6 === 0) { px(P.ink, x, yy - 2, 1, 4); px(P.mud3, x - 1, yy - 1, 3, 1); } } };
+  const planks = (x0, x1, y) => { for (let x = x0; x < x1; x += 11) { px(P.mud1, x, y, 10, 2); px(P.ink, x + 10, y, 1, 2); px(P.mud2, x + 1, y, 3, 1); } for (let x = x0 + 5; x < x1; x += 29) px(P.water, x, y + 3, 7, 1); };
+  const junk = (x, y, k) => { if (k === 0) { px(P.ink, x, y - 4, 7, 4); px(P.olive2, x + 1, y - 3, 5, 2); px(P.olive3, x + 2, y - 3, 2, 1); } else if (k === 1) { px(P.ink, x, y - 3, 4, 3); px(P.steel, x + 1, y - 2, 2, 1); } else { px(P.ink, x, y - 1, 9, 2); px(P.mud3, x + 1, y - 1, 7, 1); } };   // přilba, plechovka, bota/pásek
   const sky = (h, cols) => field(0, 0, W, h, cols, (x, y) => (y / h) ** 1.2 + 0.05 * hash(x >> 2, y >> 1, 3));
   const stars = (h, n) => { for (let k = 0; k < n; k++) px(hash(k, 5, 9) > 0.6 ? P.white : P.pale, Math.round(hash(k, 1, 9) * W), Math.round(hash(k, 2, 9) * h * 0.8)); };
 
@@ -86,7 +105,12 @@ export async function makeFront24Scenes(tex = {}, anims = {}) {
       px(P.ink, 0, 138, W, 16); px(P.ink, 0, 164, W, 16);
       [14, 42, 70, 98, 126].forEach((x, i) => put(sp.hegN, x, 150 + (i % 2)));
       [28, 56, 84, 112].forEach((x, i) => put(sp.hegN, x, 176 + ((i + 1) % 2)));
+      planks(0, W, 151); planks(4, W, 177);
+      const prop = (c, cx, foot) => { if (c) g.drawImage(c, Math.round(cx - c.width / 2), Math.round(foot - c.height)); };
+      prop(R.ammo, 28, 152); prop(R.rack, 56, 152); prop(R.crates, 84, 152); prop(R.sack, 112, 152); prop(R.ammo, 42, 178); prop(R.med, 70, 178); prop(R.soup, 98, 178); prop(R.crates, 126, 178);
+      [[6, 152, 0], [20, 153, 2], [49, 153, 1], [105, 152, 0], [132, 153, 1], [14, 179, 1], [60, 179, 0], [86, 180, 2], [118, 179, 1]].forEach(([x, y, k]) => junk(x, y, k));
       sandbags(0, W, 140, P.mud3, P.sand); sandbags(0, W, 166, P.mud3, P.sand);
+      wireCoil(0, W, 137); wireCoil(0, W, 163);
       const u = clamp(t / Timp), ix = 67, iy = hy + 18, x0 = -8, y0 = 6;
       const pos = (v) => [x0 + (ix - x0) * v, y0 + (iy - y0) * v ** 1.7];
       // stopovky ze zákopů
