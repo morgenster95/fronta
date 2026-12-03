@@ -63,9 +63,9 @@ export async function makeFront24Scenes(tex = {}, anims = {}) {
       px(P.ink, 0, 108, W, 3); px(P.mud3, 0, 111, W, 1);
       for (let x = 28; x < 62; x++) { const yy = 96 + Math.round(Math.abs(x - 45) * 0.45); px(P.ink, x, yy, 1, 108 - yy + 1); px(P.mud1, x, yy + 1, 1, Math.max(0, 108 - yy - 2)); }
       // budíky
-      for (const [cx, cy, ph] of [[16, 134, 1], [45, 140, 2], [74, 134, 3]]) { for (let yy = -7; yy <= 7; yy++) for (let xx = -7; xx <= 7; xx++) { const d = xx * xx + yy * yy; if (d <= 49) px(d > 36 ? P.pale : P.ink, cx + xx, cy + yy); }
+      for (const [cx, cy, ph] of [[16, 148, 1], [45, 150, 2], [74, 148, 3]]) { for (let yy = -7; yy <= 7; yy++) for (let xx = -7; xx <= 7; xx++) { const d = xx * xx + yy * yy; if (d <= 49) px(d > 36 ? P.pale : P.ink, cx + xx, cy + yy); }
         const a = -2.4 + (0.9 + 1.3 * Math.sin(t * (2 + ph) + ph)) * (1 + u); for (let r = 0; r < 6; r++) px(P.red || P.fire, cx + Math.cos(a) * r, cy + Math.sin(a) * r); }
-      if (Math.floor(t * 4) % 2) { px(P.fire, 56, 118, 4, 3); px(P.yellow, 57, 118, 2, 1); }
+      if (Math.floor(t * 4) % 2) { px(P.fire, 56, 122, 4, 3); px(P.yellow, 57, 122, 2, 1); }
       // kouř z motoru a oheň (roste)
       for (let k = 0; k < 14 + t * 14; k++) { const sx = ((hash(k, 8, 5) * 38 + t * 22 * (0.5 + hash(k, 9, 5))) % 62) + 14, sy = 105 - ((t * 38 * (0.6 + hash(k, 6, 5)) + k * 9) % 100); px(hash(k, 3, 3) > 0.5 ? P.mud1 : P.mud2, sx, sy, 2 + (k % 3), 2); }
       glow(45, 118, 14 + 18 * u + 2 * Math.sin(t * 17), 0.20 + 0.5 * u, '217,120,50');
@@ -74,13 +74,14 @@ export async function makeFront24Scenes(tex = {}, anims = {}) {
     // ---- letadlo padá do země nikoho (135×240); Timp = čas dopadu ----
     fall(t, Timp = 3.2) {
       size(135, 240);
-      const hy = 176;
+      const hy = 150;
       sky(hy, [P.navy, P.dusk, P.fire]); stars(100, 60);
       field(0, hy, W, H, [P.mud0, P.mud1, P.mud0], (x, y) => 0.35 + 0.3 * hash(x >> 2, y >> 2, 6));
       px(P.ink, 0, hy, W, 1);
       // zákopy a dva tábory pozorovatelů
-      sandbags(0, 34, hy - 2, P.mud3, P.sand); sandbags(101, 135, hy - 2, P.olive2, P.olive3);
-      [8, 20, 30].forEach((x, i) => put(sp.hegN, x, hy + 14 + (i % 2) * 2)); [104, 116, 127].forEach((x, i) => put(sp.conN, x, hy + 14 + (i % 2) * 2));
+      px(P.ink, 0, hy + 5, 38, 16); px(P.ink, 97, hy + 5, 38, 16);
+      put(sp.hegN, 8, hy + 17); put(sp.hegN, 34, hy + 17); put(sp.conN, 101, hy + 17); put(sp.conN, 127, hy + 17);
+      sandbags(0, 40, hy + 7, P.mud3, P.sand); sandbags(95, 135, hy + 7, P.olive2, P.olive3);
       const u = clamp(t / Timp), ix = 67, iy = hy + 8, x0 = -8, y0 = 16;
       const pos = (v) => [x0 + (ix - x0) * v, y0 + (iy - y0) * v ** 1.7];
       // stopovky ze zákopů
@@ -110,14 +111,15 @@ export async function makeFront24Scenes(tex = {}, anims = {}) {
       field(0, hy, W, H, [P.mud2, P.mud1, P.mud0], (x, y) => 0.15 + 0.5 * ((y - hy) / 130) + 0.15 * hash(x >> 2, y >> 2, 4));
       px(P.ink, 0, hy, W, 1);
       // zákopy po stranách + pozorovatelé (zepředu)
-      sandbags(0, 26, 140, P.mud3, P.sand); sandbags(109, 135, 140, P.olive2, P.olive3);
-      put(sp.heg, 10, 160); put(sp.heg, 22, 158); put(sp.con, 114, 160); put(sp.con, 126, 158);
-      if (R.wreck) g.drawImage(R.wreck, Math.round(68 - R.wreck.width / 2), 196 - R.wreck.height + 12);
+      px(P.ink, 0, 146, 22, 16); px(P.ink, 113, 146, 22, 16);
+      put(sp.heg, 11, 160); put(sp.con, 124, 160);
+      sandbags(0, 24, 152, P.mud3, P.sand); sandbags(111, 135, 152, P.olive2, P.olive3);
+      if (R.wreck) g.drawImage(R.wreck, Math.round(68 - R.wreck.width / 2), 50);
       // kouř z vraku
-      for (let k = 0; k < 16; k++) { const ph = ((t * 0.5 + k / 16) % 1), x = 78 + Math.sin(ph * 6 + k) * 5 + ph * 12, y = 140 - ph * 96, s = 3 + Math.floor(ph * 5); px(ph < 0.25 ? P.mud3 : P.mud2, x, y, s, s); px(P.mud1, x + 1, y + 1, Math.max(1, s - 2), Math.max(1, s - 2)); }
-      if (Math.floor(t * 6) % 2) px(P.fire, 78, 150, 2, 2); else px(P.yellow, 79, 149, 2, 2);
+      for (let k = 0; k < 16; k++) { const ph = ((t * 0.5 + k / 16) % 1), x = 78 + Math.sin(ph * 6 + k) * 5 + ph * 12, y = 110 - ph * 96, s = 3 + Math.floor(ph * 5); px(ph < 0.25 ? P.mud3 : P.mud2, x, y, s, s); px(P.mud1, x + 1, y + 1, Math.max(1, s - 2), Math.max(1, s - 2)); }
+      if (Math.floor(t * 6) % 2) px(P.fire, 78, 120, 2, 2); else px(P.yellow, 79, 119, 2, 2);
       // papíry nesené větrem
-      if (t >= Tp) for (let k = 0; k < 18; k++) { const side = k % 2 ? 1 : -1, v = ((t - Tp) * 0.35 + k / 18) % 1, x = 68 + side * (6 + 66 * v), y = 150 - 26 * v + Math.sin(v * 14 + k) * 7 - (k % 3) * 4; px(P.white, x, y, 3, 2); px(P.pale, x + (k % 2), y + 1, 2, 1); }
+      if (t >= Tp) for (let k = 0; k < 18; k++) { const side = k % 2 ? 1 : -1, v = ((t - Tp) * 0.35 + k / 18) % 1, x = 68 + side * (6 + 66 * v), y = 130 - 22 * v + Math.sin(v * 14 + k) * 7 - (k % 3) * 4; px(P.white, x, y, 3, 2); px(P.pale, x + (k % 2), y + 1, 2, 1); }
       vignette(0.4);
     },
     // ---- čtení papíru: nahoře Concord, dole Hegemonie (135×240) ----
@@ -126,10 +128,11 @@ export async function makeFront24Scenes(tex = {}, anims = {}) {
       field(0, 0, W, 120, [P.olive4, P.olive2, P.mud1], (x, y) => 0.15 + 0.5 * (y / 120) + 0.15 * hash(x >> 2, y >> 2, 4));
       field(0, 120, W, H, [P.mud0, P.mud1, P.steel], (x, y) => 0.15 + 0.5 * ((y - 120) / 120) + 0.15 * hash(x >> 2, y >> 2, 5));
       px(P.ink, 0, 119, W, 2);
-      sandbags(0, W, 108, P.olive2, P.olive3); sandbags(0, W, 184, P.mud3, P.sand);
-      const read = (cx, foot, a, b, ph) => { const bob = Math.floor(t * 2 + ph) % 2; put(a, cx - 9, foot); put(b, cx + 9, foot + (bob ? 0 : 1)); const py = foot - 14; px(P.ink, cx - 6, py - 1, 13, 10); px(P.white, cx - 5, py, 11, 8); for (let r = 0; r < 4; r++) px(P.mud2, cx - 4, py + 1 + r * 2, 7 + (r % 2), 1); px(P.rust, cx + 3, py + 5, 3, 3); };
-      read(34, 114, sp.con, sp.conOff, 0); read(98, 116, sp.con, sp.con, 1);
-      read(34, 190, sp.heg, sp.hegOff, 2); read(98, 192, sp.heg, sp.heg, 3);
+      px(P.ink, 0, 96, W, 22); px(P.ink, 0, 160, W, 20);
+      const read = (cx, foot, a, ph) => { put(a, cx, foot); const py = foot - 15 + (Math.floor(t * 1.5 + ph) % 2); px(P.ink, cx - 6, py - 1, 13, 10); px(P.white, cx - 5, py, 11, 8); for (let r = 0; r < 4; r++) px(P.mud2, cx - 4, py + 1 + r * 2, 7 + (r % 2), 1); px(P.rust, cx + 3, py + 5, 3, 3); };
+      read(30, 112, sp.con, 0); read(104, 112, sp.conOff, 1);
+      read(30, 176, sp.heg, 2); read(104, 176, sp.hegOff, 3);
+      sandbags(0, W, 105, P.olive2, P.olive3); sandbags(0, W, 169, P.mud3, P.sand);
       vignette(0.4);
     },
     // ---- nové spojenectví: nahoře Kharsun + Hegemonie, dole Zahran + Concord (135×240); Tz = vstup Zahranu ----
@@ -138,17 +141,18 @@ export async function makeFront24Scenes(tex = {}, anims = {}) {
       field(0, 0, W, 120, [P.mud0, P.steel, P.gold], (x, y) => 0.05 + 0.45 * (y / 120) + 0.12 * hash(x >> 2, y >> 2, 4));
       field(0, 120, W, H, [P.navy, P.dusk, P.olive4], (x, y) => 0.05 + 0.5 * ((y - 120) / 120) + 0.12 * hash(x >> 2, y >> 2, 5));
       for (let x = 0; x < W; x++) px(P.ink, x, 119 + (x % 8 < 4 ? 0 : 1), 1, 2);
-      for (let x = 0; x < W; x += 3) { px(P.sand, x, 101, 2, 1); px(P.pale, x + 1, 102, 2, 1); }
-      const y1 = 90, y2 = 168;
-      // nahoře: Hegemonie vítá Kharsun (stojí a dýchají)
+      const y1 = 98, y2 = 172;
+      px(P.ink, 0, y1 - 8, W, 16); px(P.ink, 0, y2 - 8, W, 16);
       const br = (k) => (Math.floor(t * 2 + k) % 2 ? 0 : 1);
-      put(sp.heg, 20, y1 + br(0)); put(sp.hegOff, 36, y1 + br(1));
       const slide = (from, to, a, b) => from + (to - from) * clamp((t - a) / b);
-      put(sp.khStd, slide(170, 100, 0, 1.4), y1 + 2 + (t < 1.4 ? Math.floor(t * 8) % 2 : br(0))); put(sp.khRifle, slide(190, 78, 0, 1.4), y1 + (t < 1.4 ? Math.floor(t * 8 + 1) % 2 : br(1))); put(sp.khMg, slide(210, 58, 0, 1.4), y1 + (t < 1.4 ? Math.floor(t * 8) % 2 : br(0)));
-      // dole: Concord vítá Zahran (vstupuje později)
-      put(sp.con, 112, y2 + br(1)); put(sp.conOff, 96, y2 + br(0));
+      // nahoře: Hegemonie a Kharsun, každý sám na svém místě v zákopu (daleko od sebe)
+      put(sp.heg, 16, y1 + br(0));
+      put(sp.khRifle, slide(190, 68, 0, 1.4), y1 + (t < 1.4 ? Math.floor(t * 8) % 2 : br(1))); put(sp.khStd, slide(210, 118, 0, 1.4), y1 + (t < 1.4 ? Math.floor(t * 8 + 1) % 2 : br(0)));
+      // dole: Zahran vstupuje později, Concord čeká
       const zt = t - Tz;
-      put(sp.zhStd, slide(-40, 24, zt, 1.4), y2 + 2 + (zt < 1.4 ? Math.floor(zt * 8) % 2 : br(1))); put(sp.zhOff, slide(-60, 44, zt, 1.4), y2 + (zt < 1.4 ? Math.floor(zt * 8 + 1) % 2 : br(0))); put(sp.zhRifle, slide(-80, 64, zt, 1.4), y2 + (zt < 1.4 ? Math.floor(zt * 8) % 2 : br(1)));
+      put(sp.conOff, 118, y2 + br(0));
+      put(sp.zhStd, slide(-40, 16, zt, 1.4), y2 + (zt < 1.4 ? Math.floor(zt * 8) % 2 : br(1))); put(sp.zhRifle, slide(-60, 68, zt, 1.4), y2 + (zt < 1.4 ? Math.floor(zt * 8 + 1) % 2 : br(0)));
+      sandbags(0, W, y1 - 1, P.mud3, P.sand); sandbags(0, W, y2 - 1, P.olive2, P.olive3);
       vignette(0.35);
     },
   };
