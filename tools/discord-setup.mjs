@@ -142,6 +142,7 @@ const checkOnboarding = async () => {
     console.log(`PROMPT "${p.title}" single=${p.single_select} required=${p.required} inOnboarding=${p.in_onboarding}`);
     for (const x of p.options) console.log(`  - "${x.title}" emoji=${x.emoji?.name || x.emoji_name || '-'} roles=[${(x.role_ids || []).map(rn)}] channels=[${(x.channel_ids || []).map(cn)}]`);
   }
+  for (const c of chs) console.log(`CH type=${c.type} parent=${c.parent_id ? cn(c.parent_id) : '-'} name=${c.name} topic=${(c.topic || '').slice(0, 80)}`);
   const need = ['Hegemony', 'Concord'].map((n) => roles.find((r) => r.name === n)?.id);
   for (const c of chs.filter((c) => /trench|orders/.test(c.name))) console.log('channel', c.name, 'overwrites:', (c.permission_overwrites || []).map((w) => `${rn(w.id)}:${need.includes(w.id) ? 'side' : ''}`).join(' '));
 };
