@@ -28,7 +28,10 @@ export function worldNews(state, theme, story, day, { weather, events = [], news
 
   const took = news.find((n) => !n.kind && / took /.test(n.h || ''));
   // plynový poplach (30. 11., uživatel): obě strany se dozví o plynu a generálové rozdají masky; po útoku reagují (engine/gas.js)
-  if (state.gas?.open) {
+  // 4. 12.: den po vraku Kharsunu (engine/third.js) se vůdci a Wray vyjádří k papírům z letadla (jednou)
+  if (state.third && !state.third.reacted && state.third.day === day - 1 && story.world.topics.kharsun) {
+    topic = 'kharsun'; who = pick(rand, ['vane', 'hale', 'wray']); state.third.reacted = true;
+  } else if (state.gas?.open) {
     topic = 'gasWarning'; who = 'wray';
   } else if (news.some((n) => n.kind === 'gas')) {
     topic = 'gasAfter'; who = pick(rand, ['vane', 'hale', 'wray']);

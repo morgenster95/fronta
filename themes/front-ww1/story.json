@@ -5106,6 +5106,41 @@
           ]
         }
       },
+      "kharsun": {
+        "vane": {
+          "h": [
+            "The marshal reads the pages",
+            "An answer in his own time"
+          ],
+          "t": [
+            "Marshal von Brandt read the papers from the plane twice. Then he locked them in a drawer. He said an army that takes a gift from a stranger must expect a bill. The staff heard no other answer.",
+            "The marshal has ordered the pages from the wreck sent to the capital under guard. He asked for a map of the southern harbour and of every road that leads to it. He did not say yes. He did not say no.",
+            "Marshal von Brandt said the republic of Kharsun asks for much and offers little. He said the same of some of his own generals. He will answer in his own time."
+          ]
+        },
+        "hale": {
+          "h": [
+            "A better letter",
+            "The southern question"
+          ],
+          "t": [
+            "President Hale was shown the papers that blew across the wire. He read them twice and said: \"Then we shall write a better one.\" He has asked the league for a ship and a clerk who knows the south.",
+            "President Hale told the league that a friend who writes to the enemy is not yet the enemy's friend. He asked the clerks to find who in the south owes Concord money. The list was long.",
+            "The president has asked the league to open a line to Zahran, the rival of Kharsun. He called it good manners between neighbors. The telegram went out before supper."
+          ]
+        },
+        "wray": {
+          "h": [
+            "What the pages left behind",
+            "Nobody touches the wreck"
+          ],
+          "t": [
+            "Wray says soldiers on both sides are asking the same question: who is Kharsun, and will it come north? Nobody in either capital would answer him before the afternoon train.",
+            "Our correspondent walked the line at dusk. Both sides have left the wreck alone. A sentry on each side told him the same words: \"Not ours to touch.\" Both are watching it.",
+            "Wray found a Hegemony cook and a Concord runner arguing about the pages from opposite trenches. Each was sure the other side had written them. The argument lasted an hour. It ended when the shelling started."
+          ]
+        }
+      },
       "planeDown": {
         "vane": {
           "h": [
