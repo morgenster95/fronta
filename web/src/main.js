@@ -188,7 +188,7 @@ async function boot() {
     }),
   );
   const loadImg = (path) => loadImage(path).catch(() => null);
-  const winter = (() => { const q = new URLSearchParams(location.search).get('snow'); return q != null ? { snow: +q, on: +q > 0 } : winterAt(theme, roster.day); })(); // zima: pokrytí sněhem podle dne hry
+  const winter = (() => { const sp = new URLSearchParams(location.search); const q = sp.get('snow') ?? (/^news/.test(sp.get('reel') || '') ? '0' : null); return q != null ? { snow: +q, on: +q > 0 } : winterAt(theme, roster.day); })(); // zima: pokrytí sněhem podle dne hry
   const propImages = Object.fromEntries(await Promise.all(['tree', 'grave', 'crater_s', 'crater_m', 'crater_water', 'crater_huge'].map(async (k) => [k, await loadImg(`/assets/props/${k}.png${V}`)])));
   const keyFor = (s) => {
     const k = `${theme.factions[s.faction].sprite}_${s.archetype?.id}`;
