@@ -73,7 +73,7 @@ export async function makeStormScenes(tex = {}, anims = {}) {
       glow(fx, fy, 40, 0.5 * (0.6 + 0.4 * Math.sin(t * 7)), '250,230,160'); px(P.white, fx, fy, 2, 2);
       vignette(0.55);
     },
-    home(t) { scenes.crawl(t + 6, true); },
+    home(t) { scenes.crawl(t, true); },
     // ---- záběry uvnitř zákopu: Concord v zákopu míří na sever, Hegemonie venku míří na jih, v zákopu se bojuje lopatkou ----
     trench(kind, t) {
       size(135, 240);
