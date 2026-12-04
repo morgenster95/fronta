@@ -350,6 +350,11 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom }) {
     const star = theme.support?.star;
     if (star && s.medals?.includes(star.medal)) fam.unshift(`<span class="medal" style="color:#e8b84a">★ ${esc(star.name)}</span> ${esc(star.line)}`);
     if (theme.support && s.medals?.includes(theme.support.medal)) fam.unshift(`<span class="ribbon sm"></span> <span class="medal">${esc(theme.support.name)}</span> ${esc(theme.support.line)}`);
+    { // medaile za přežití (odznak rodu): na kartě jen nejvyšší, ať hráči vidí, že ji už mají (uživatel 4. 12.)
+      const surv = ['days60', 'days30', 'days14'].map((id) => (rec.houseBadges || []).find((b) => b.id === id)).find(Boolean);
+      const def = surv && theme.house?.badges?.find((b) => b.id === surv.id);
+      if (def) fam.unshift(`<span class="medal">${esc(def.icon)} ${esc(def.name)}</span> ${esc(def.desc)}`);
+    }
     if (s.medals?.includes('raiders-cross')) fam.unshift(`<span class="medal">✠ Raider's Cross</span> ${rec.raids || 3} night raids`);
     else if (rec.raids) fam.push(`Night raids: ${rec.raids}`);
     for (const m of s.medals || []) {
