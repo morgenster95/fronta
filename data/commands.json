@@ -1009,5 +1009,9 @@
   "id": "raid-peter_moodster__moodie-20261204",
   "cmd": "raid",
   "handle": "peter_moodster__moodie"
+ },
+ {
+  "id": "backfill-kills-20261204",
+  "cmd": "backfillKills"
  }
 ]
