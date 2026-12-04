@@ -89,6 +89,12 @@ const CATS = [
   { name: 'VOICE', ch: [['Mess Hall', 'voice'], ['Hegemony Dugout', 'voice', null, { side: 'Hegemony' }], ['Concord Dugout', 'voice', null, { side: 'Concord' }]] },
 ];
 const SUPPORTERS = null; // supporter kanály a role jsou zatím skryté (4. 12.), vrátit až bude Patreon integrace dořešená
+// samostatný režim: jen vytvoří trvalou pozvánku do #welcome a vypíše ji (INVITE=1)
+const invite = async () => {
+  const chs = await api('GET', `/guilds/${GUILD}/channels`), w = chs.find((c) => c.type === 0 && c.name === 'welcome');
+  const inv = await api('POST', `/channels/${w.id}/invites`, { max_age: 0, max_uses: 0, unique: false });
+  console.log(`POZVANKA https://discord.gg/${inv.code}`);
+};
 const main = async () => {
   const guild = DRY ? { id: 'G' } : await api('GET', `/guilds/${GUILD}`);
   const everyone = guild.id;
@@ -125,4 +131,4 @@ const main = async () => {
   }
   console.log('Hotovo. Ručně: zapni Community + Onboarding (výběr strany přidělí roli Hegemony/Concord), roli Recruit dej všem při vstupu, Command přiřaď sobě.');
 };
-main().catch((e) => { console.error(e.message); process.exit(1); });
+(process.env.INVITE ? invite() : main()).catch((e) => { console.error(e.message); process.exit(1); });
