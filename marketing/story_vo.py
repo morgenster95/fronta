@@ -20,7 +20,7 @@ REELS = os.path.join(ROOT, "marketing", "reels")
 TMP = os.path.join(REELS, "_vo")
 NAME = sys.argv[1] if len(sys.argv) > 1 else "story"
 # profil vypravěče podle scénáře: (hlas, rychlost, výška); reel „ridge“ má energičtější hlas
-PROFILES = {"ridge": ("en-US-GuyNeural", "+12%", "+0Hz"), "front23": ("en-US-ChristopherNeural", "-10%", "-2Hz"), "war20": ("en-US-ChristopherNeural", "+6%", "+0Hz")}  # war20: náborový reel, modernější americký hlas (uživatel 30. 11.)
+PROFILES = {"trialD": ("en-GB-RyanNeural", "+14%", "+0Hz"), "ridge": ("en-US-GuyNeural", "+12%", "+0Hz"), "front23": ("en-US-ChristopherNeural", "-10%", "-2Hz"), "war20": ("en-US-ChristopherNeural", "+6%", "+0Hz")}  # war20: náborový reel, modernější americký hlas (uživatel 30. 11.)
 PROFILE = PROFILES.get(NAME) or (("en-GB-RyanNeural", "+0%", "-3Hz") if NAME.startswith("news") else None)  # Front News: klidný hlas hlasatele
 VOICE = sys.argv[2] if len(sys.argv) > 2 else (PROFILE[0] if PROFILE else "en-GB-RyanNeural")
 SR = 44100

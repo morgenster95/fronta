@@ -125,6 +125,14 @@ export function startReel({ name, app, cam, life, map, theme, soldiers, ui, tick
       window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
     });
   }
+  if (name === 'trialD') {
+    // akviziční trial reel „I gave 2,500 strangers a gun“ (reel-trialD.js)
+    return import('./reel-trialD.js').then(async ({ startTrialDReel }) => {
+      await startTrialDReel({ cam, life, map, theme, soldiers, tex, anims });
+      const frame = window.__reel.frame;
+      window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
+    });
+  }
   if (name === 'trialC') {
     // trial reel „I let 2,000 strangers…“ s aktuálními čísly, dělem a psy (reel-trialc.js)
     return import('./reel-trialc.js').then(async ({ startTrialCReel }) => {
