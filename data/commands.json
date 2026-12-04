@@ -976,5 +976,16 @@
     "h": "What the pages say",
     "old": "Its coin and its oil are promised to Concord.",
     "text": "It has long traded with Concord, and its coin and its oil are promised to Concord now."
+  },
+  {
+    "id": "support-monty.mace-2026-12-04",
+    "cmd": "support",
+    "handle": "monty.mace"
+  },
+  {
+    "id": "dog-monty.mace-2026-12-04",
+    "cmd": "dog",
+    "handle": "monty.mace",
+    "breed": "jackrussell"
   }
 ]
