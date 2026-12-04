@@ -60,7 +60,7 @@ export function initHouse({ theme, roster, soldiers, show, loadRecord, loadOlder
     const cur = {
       alive: s?.status !== 4, st: s?.status ?? 0, name: rec.name, first: rec.name.split(' ')[0], archetype: rec.archetype, rank: s?.rank ?? 0,
       enlisted: rec.enlisted, gen: rec.generation || 1, days: rec.days ?? Math.max(0, roster.day - rec.enlisted), medals: rec.medals || [],
-      titles: rec.titles || [], scars: rec.scars || 0, wounds: rec.wounds || 0, treated: rec.treated || 0, raids: rec.raids || 0,
+      titles: rec.titles || [], scars: rec.scars || 0, wounds: rec.wounds || 0, treated: rec.treated || 0, raids: rec.raids || 0, kills: rec.kills || 0,
       relation: rec.relation, rec: [rec.recFrom || 0, (rec.older || 0) + rec.record.length],
     };
     const fallen = (rec.fallen || []).map((p, i) => ({
@@ -120,7 +120,7 @@ export function initHouse({ theme, roster, soldiers, show, loadRecord, loadOlder
           ${g.alive ? '' : `<div class="cause"><span class="sil">CAUSE OF DEATH</span>${esc(causeText(g.cause))}</div>`}
           <div class="mini">
             <div><b>${g.days ?? '?'}</b>days</div><div><b>${g.wounds ?? 0}</b>wounds</div><div><b>${g.scars ?? 0}</b>scars</div>
-            <div><b>${g.treated ?? 0}</b>patients</div><div><b>${g.raids ?? 0}</b>raids</div>
+            <div><b>${g.treated ?? 0}</b>patients</div><div><b>${g.raids ?? 0}</b>raids</div><div><b>${g.kills ?? 0}</b>kills</div>
           </div>
           ${g.medals.length + g.titles.length ? `<div>${[...g.medals.map((m) => medalName(m).slice(0, 2).join(' ')), ...g.titles.map((t) => `★ ${t}`)].map((m) => `<span class="chip on medal">${esc(m)}</span>`).join('')}</div>` : '<div class="muted sub">No decorations.</div>'}
           ${g.last && !g.alive ? `<div class="quote">${esc(g.last)}</div>` : ''}

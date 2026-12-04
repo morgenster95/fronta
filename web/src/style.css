@@ -341,7 +341,7 @@ body.reel #card { bottom: 18%; width: 86%; }
 .gc-body { padding: 0 10px 10px; }
 .cause { background: #2a1a16; border-left: 3px solid var(--blood); padding: 6px 10px; margin-bottom: 8px; font-size: 19px; }
 .cause .sil { font-size: 10px; color: #c87a5a; display: block; margin-bottom: 2px; }
-.mini { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin: 6px 0 8px; }
+.mini { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin: 6px 0 8px; }
 .mini div { text-align: center; font-size: 15px; color: var(--muted); border: 1px dashed #3d3730; padding: 3px 2px; }
 .mini b { display: block; font-weight: 400; color: var(--ink); font-size: 20px; }
 .quote { font-size: 18px; color: #c4b8a0; border-top: 1px dashed #3d3730; padding-top: 6px; margin-top: 6px; }
