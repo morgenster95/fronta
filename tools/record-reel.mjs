@@ -31,14 +31,15 @@ if (sfx) fs.writeFileSync(path.join(ROOT, 'marketing', 'reels', `${name}.sfx.jso
 for (let i = 0; i < 40; i++) await page.evaluate((t) => window.__reel.frame(t), i / FPS - 40 / FPS);
 const total = Math.min(Math.round(seconds * FPS), Number(process.env.LIMIT) || Infinity);
 console.time('frames');
-for (let f = 0; f < total; f++) {
+const startF = Math.round((Number(process.env.START) || 0) * FPS);
+for (let f = startF; f < total; f++) {
   await page.evaluate((t) => window.__reel.frame(t), f / FPS);
   await page.screenshot({ path: path.join(tmp, `f${String(f).padStart(5, '0')}.png`), optimizeForSpeed: true });
   if (f % 60 === 0) console.log(`${name}: ${f}/${total}`);
 }
 console.timeEnd('frames');
 await browser.close();
-execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', path.join(tmp, 'f%05d.png'),
+execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-start_number', String(startF), '-i', path.join(tmp, 'f%05d.png'),
   '-vf', WIDE ? 'scale=1920:1080:flags=neighbor' : 'scale=1080:1920:flags=neighbor', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-preset', 'medium', '-movflags', '+faststart', out]);
 fs.rmSync(tmp, { recursive: true, force: true });
 console.log(`hotovo: ${out}`);

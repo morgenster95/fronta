@@ -1,5 +1,6 @@
 // Filmové scény Day reelu Day 25 (4. 12. 2026). Kreslené v kódu, sprity a rekvizity ze hry 1:1 (voják 19×30 px).
 //  • mess   – Mess Hall (90×160): stanová hala s kamny a konvicí, vlevo kout Hegemonie, vpravo kout Concordu, nástěnka u vchodu (hi = zvýraznění)
+      palm(6, 196, 26, 3); palm(14, 206, 20, -2); palm(129, 200, 24, -3); palm(120, 210, 18, 2);                                   // palmy za vozem (vůz je nejblíž kameře)
 //  • border – jižní hranice za soumraku (135×240): poušť, silnice, závora, dvojitá stráž Kharsunu a Zahranu, vůz obchodníka odjíždí
 import { off } from './cinema.js';
 import { P, hash, by, clamp, sprite, loadAny } from './cinema-leaders.js';
@@ -113,7 +114,6 @@ export async function makeFront25Scenes(tex = {}, anims = {}) {
       if (R.cart) { const fw = R.cart.width / 9; px(P.ink, Math.round(cartCar) + 6, 218, 56, 2); g.drawImage(R.cart, fr * fw, 0, fw, R.cart.height, Math.round(cartCar), 190, fw, R.cart.height); for (let k = 0; k < 8; k++) { const u = (t * 1.5 + k / 8) % 1; px(P.sand, Math.round(cartCar) - 4 - u * 22, 218 - u * 10 - (k % 3), 2, 1); } }
       // vlající prapory nahoře na závorových stožárech
       for (const [fx0, col] of [[bx0 - 1, P.olive2], [bx1 - 1, P.rust]]) for (let y = 0; y < 6; y++) for (let x = 0; x < 9; x++) px(y === 0 || y === 5 ? P.ink : col, fx0 + x, by0 - 14 + y + Math.round(Math.sin(t * 5 + x * 0.7) * 1));
-      palm(6, 196, 26, 3); palm(14, 206, 20, -2); palm(129, 200, 24, -3); palm(120, 210, 18, 2);                                   // palmy nad vším ostatním
       // zlatý prach ve vzduchu
       for (let k = 0; k < 30; k++) px(P.gold, Math.round((hash(k, 1, 8) * W + t * 6) % W), Math.round(HZ + hash(k, 2, 8) * 140), 1, 1);
       vignette(0.45);
