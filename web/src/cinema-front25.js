@@ -3,11 +3,8 @@
 //  • border – jižní hranice za soumraku (135×240): poušť, silnice, závora, dvojitá stráž Kharsunu a Zahranu, vůz obchodníka odjíždí
 import { off } from './cinema.js';
 import { P, hash, by, clamp, sprite, loadAny } from './cinema-leaders.js';
-import stoveSrc from '../../art/cine/prop_stove.png';
-import potSrc from '../../art/cine/prop_soup_pot.png';
 import benchSrc from '../../art/cine/prop_bench.png';
 import boardSrc from '../../art/cine/prop_notice_board.png';
-import lampSrc from '../../art/cine/prop_oillamp.png';
 import barrelsSrc from '../../art/cine/prop_barrels.png';
 import cratesSrc from '../../art/cine/prop_crates_s.png';
 import signSrc from '../../art/cine/prop_signpost.png';
@@ -33,9 +30,9 @@ export async function makeFront25Scenes(tex = {}, anims = {}) {
   const put = (c, cx, foot) => { if (c) g.drawImage(c, Math.round(cx - c.width / 2), Math.round(foot - footOf(c))); };
   const at = (arr, t, fps, off0 = 0) => (arr?.length ? arr[Math.floor(t * fps + off0) % arr.length] : null);
   const toCanvas = async (src) => { const i = await loadAny(src); if (!i) return null; const c = off(i.width, i.height); c.getContext('2d').drawImage(i, 0, 0); return c; };
-  const R = { stove: await loadAny(stoveSrc), pot: await loadAny(potSrc), bench: await loadAny(benchSrc), board: await loadAny(boardSrc), lamp: await loadAny(lampSrc), barrels: await loadAny(barrelsSrc), crates: await loadAny(cratesSrc), sign: await loadAny(signSrc), lantern: await loadAny(lanternSrc), cart: await loadAny(cartSrc) };
+  const R = { bench: await loadAny(benchSrc), board: await loadAny(boardSrc), barrels: await loadAny(barrelsSrc), crates: await loadAny(cratesSrc), sign: await loadAny(signSrc), lantern: await loadAny(lanternSrc), cart: await loadAny(cartSrc) };
   const sp = { heg: await S('hegemony', 'south'), con: await S('concord', 'south'), hegE: await S('hegemony', 'east'), conW: await S('concord', 'west'),
-    eatH: A('hegemony', 'eat', 'south'), eatC: A('concord', 'eat', 'south'), smokeH: A('hegemony', 'smoke', 'south'), warmC: A('concord', 'warmhands', 'south'), warmH: A('hegemony', 'warmhands', 'south'), idleH: A('hegemony', 'idle', 'south'), idleC: A('concord', 'idle', 'south'),
+    eatH: A('hegemony', 'eat', 'south'), eatC: A('concord', 'eat', 'south'), smokeH: A('hegemony', 'smoke', 'south'), warmC: A('concord', 'warmhands', 'south'), smokeC: A('concord', 'smoke', 'south'), warmH: A('hegemony', 'warmhands', 'south'), idleH: A('hegemony', 'idle', 'south'), idleC: A('concord', 'idle', 'south'),
     khRifle: await toCanvas(khRifle), khStd: await toCanvas(khStd), zhRifle: await toCanvas(zhRifle), zhStd: await toCanvas(zhStd) };
 
   const scenes = {
@@ -52,29 +49,35 @@ export async function makeFront25Scenes(tex = {}, anims = {}) {
       for (let k = 0; k < 26; k++) px(P.sand, Math.round(hash(k, 1, 7) * W), 102 + Math.round(hash(k, 2, 7) * 56), 3, 1);
       // křídou čára mezi kouty (každá strana má svůj kout)
       for (let y = 102; y < H; y += 3) px(P.pale, 44, y, 1, 2);
-      // kamna s komínem a konvicí uprostřed zadní stěny
-      for (let y = 0; y < 62; y++) { px(P.ink, 44, y, 4, 1); px(P.steel, 45, y, 2, 1); }
-      if (R.stove) g.drawImage(R.stove, 36, 62);
-      if (R.pot) g.drawImage(R.pot, 55, 70);
-      glow(45, 84, 28 + 2 * Math.sin(t * 9), 0.34, '217,120,50');
-      for (let k = 0; k < 7; k++) { const u = ((t * 0.7 + k / 7) % 1); px(P.pale, 62 + Math.sin(u * 7 + k) * 3, 68 - u * 22, 1 + (k % 2), 1); }   // pára z konvice
-      // nástěnka u vchodu vlevo, při „board“ zvýrazněná světlem
-      if (R.board) g.drawImage(R.board, 3, 36);
-      if (hi > 0) { glow(17, 52, 26 + 4 * Math.sin(t * 6), 0.5 * hi, '255,230,150'); const a = 0.55 + 0.45 * Math.sin(t * 8); px(P.gold, 2, 35, 30, 1); px(P.gold, 2, 67, 30, 1); px(P.gold, 2, 35, 1, 33); px(P.gold, 32, 35, 1, 33); g.globalAlpha = a; px(P.white, 3, 36, 28, 1); g.globalAlpha = 1; }
-      // lucerna visící z tyče
-      px(P.ink, 66, 18, 1, 14); if (R.lamp) g.drawImage(R.lamp, 65, 30); glow(67, 33, 30 + 2 * Math.sin(t * 11), 0.28, '250,200,110');
+      // tyč stanu uprostřed (od hřebene až k zemi, s patkou), lano a kolíky
+      px(P.ink, 43, 12, 5, 94); px(P.mud3, 44, 12, 3, 94); px(P.mud1, 46, 12, 1, 94); for (let y = 16; y < 100; y += 12) px(P.mud1, 44, y, 3, 1);
+      px(P.ink, 40, 104, 11, 3); px(P.mud2, 41, 104, 9, 1);
+      for (let k = 0; k < 2; k++) for (let i = 0; i < 18; i++) px(P.mud1, k ? 47 + i * 1.5 : 43 - i * 1.5, 14 + i * 0.9);       // lana ke stěnám
+      // litinová kamna u zadní stěny (kreslená v kódu 1:1, 0,6×1,4 m ≈ 10×24 px) s komínem a konvicí
+      px(P.ink, 63, 36, 4, 56); px(P.steel, 64, 36, 2, 56);                                                                            // komín
+      px(P.ink, 59, 80, 14, 21); px(P.steel, 60, 81, 12, 8); px(P.mud3, 60, 89, 12, 11); px(P.ink, 63, 91, 6, 6); px(P.fire, 64, 92, 4, 4); px(P.yellow, 65, 93, 2, 2);     // tělo, dvířka s ohněm
+      px(P.ink, 58, 78, 16, 3); px(P.steel, 59, 79, 14, 1); px(P.ink, 60, 101, 3, 3); px(P.ink, 69, 101, 3, 3);                           // deska a nohy
+      glow(66, 94, 26 + 2 * Math.sin(t * 9), 0.34, '217,120,50');
+      px(P.ink, 61, 72, 9, 7); px(P.steel, 62, 73, 7, 5); px(P.pale, 62, 73, 2, 1); px(P.ink, 70, 74, 4, 2); px(P.ink, 61, 70, 9, 2); px(P.mud3, 63, 69, 5, 1);                 // konvice
+      for (let k = 0; k < 7; k++) { const u = ((t * 0.7 + k / 7) % 1); px(P.pale, 73 + Math.sin(u * 7 + k) * 2, 72 - u * 20, 1 + (k % 2), 1); }                   // pára z hrdla
+      // cedule s rozkazy stojí na zemi u zadní stěny (nohy na podlaze), při „board“ zvýrazněná
+      if (R.board) g.drawImage(R.board, 3, 100 - R.board.height);
+      if (hi > 0) { glow(17, 84, 26 + 4 * Math.sin(t * 6), 0.5 * hi, '255,230,150'); const a = 0.55 + 0.45 * Math.sin(t * 8); px(P.gold, 2, 69, 30, 1); px(P.gold, 2, 101, 30, 1); px(P.gold, 2, 69, 1, 33); px(P.gold, 32, 69, 1, 33); g.globalAlpha = a; px(P.white, 3, 70, 28, 1); g.globalAlpha = 1; }
+      // petrolejka nad stolem (z kódu): lucerna visí z hřebene stanu
+      px(P.ink, 21, 14, 1, 14); px(P.ink, 19, 28, 5, 6); px(P.yellow, 20, 29, 3, 4); glow(21, 31, 30 + 2 * Math.sin(t * 11), 0.26, '250,200,110');
       // kout Hegemonie (vlevo): lavice a tři muži jedí, jeden kouří
       const table = (x0, x1, y) => { px(P.ink, x0, y, x1 - x0, 9); px(P.mud2, x0 + 1, y + 1, x1 - x0 - 2, 3); px(P.mud1, x0 + 1, y + 4, x1 - x0 - 2, 1); px(P.mud3, x0 + 2, y + 1, 8, 1); px(P.ink, x0 + 2, y + 9, 3, 11); px(P.ink, x1 - 5, y + 9, 3, 11); px(P.mud0, x0 + 3, y + 9, 1, 10); px(P.mud0, x1 - 4, y + 9, 1, 10); for (let x = x0 + 5; x < x1 - 6; x += 9) { px(P.pale, x, y - 1, 3, 1); px(P.ink, x, y - 2, 3, 1); } };   // dlouhý stůl s miskami
-      put(at(sp.eatH, t, 4) || sp.heg, 12, 122); put(at(sp.smokeH, t, 2.5, 1) || sp.heg, 30, 122);
-      table(2, 41, 112);
-      put(at(sp.warmC, t, 3) || sp.con, 60, 122); put(at(sp.eatC, t, 3.6, 1) || sp.con, 78, 122);
-      table(49, 88, 112);
+      const bob = (ph) => (Math.floor(t * 1.6 + ph) % 2 ? 1 : 0);                                                                       // dýchání, ať i vojáci bez animace žijí
+      put(at(sp.eatH, t, 4) || sp.heg, 20, 128 - bob(0)); put(at(sp.smokeH, t, 2.5, 1) || sp.heg, 34, 128 - bob(0.5));
+      table(10, 44, 118);
+      put(at(sp.eatC, t, 3.6, 1) || sp.con, 56, 128 - bob(0.3)); put(at(sp.warmC, t, 3, 2) || at(sp.smokeC, t, 2.5) || sp.con, 72, 128 - bob(0.8));
+      table(50, 88, 118);
       // hrnek na kamnech a poslední světlo dveří
       vignette(0.5);
     },
 
     // ---- jižní hranice za soumraku (135×240) ----
-    border(t) {
+    border(t, dur = 20) {
       size(135, 240);
       const HZ = 88;
       field(0, 0, W, HZ, [P.navy, P.dusk, P.rust, P.fire], (x, y) => (y / HZ) ** 1.4 + 0.05 * hash(x >> 2, y >> 1, 3));
@@ -96,20 +99,21 @@ export async function makeFront25Scenes(tex = {}, anims = {}) {
       for (let y = HZ + 20; y < H; y++) { const d = (y - HZ - 20) / (H - HZ - 20), hw = 4 + d * 34, cx = 62 + Math.sin(y / 18) * 5 * (1 - d); for (let x = Math.round(cx - hw); x < cx + hw; x++) px(by(x, y) > 0.5 ? P.white : P.pale, x, y); px(P.mud3, Math.round(cx - hw * 0.45), y); px(P.mud3, Math.round(cx + hw * 0.45), y); }
       // palmy a kameny u cesty
       const palm = (x, y, hgt, lean) => { for (let k = 0; k < hgt; k++) { px(P.ink, x + Math.round(k * lean * 0.12) - 2, y - k, 5, 1); px(P.mud3, x + Math.round(k * lean * 0.12) - 1, y - k, 3, 1); if (k % 3 === 0) px(P.mud1, x + Math.round(k * lean * 0.12) - 1, y - k, 3, 1); } const tx = x + Math.round(hgt * lean * 0.12), ty = y - hgt; for (let f = 0; f < 9; f++) { const an = (f / 8) * Math.PI - Math.PI, len = 13 + (f % 2) * 4; for (let r = 1; r <= len; r++) { const sway = Math.sin(t * 2 + f) * 0.6; { const fx0 = tx + Math.cos(an) * r, fy0 = ty + Math.sin(an) * r * 0.55 + r * r * 0.04 + sway; px(P.ink, fx0, fy0 + 1, 2, 2); px(r < 5 ? P.olive3 : P.olive, fx0, fy0, 2, 2); } } } px(P.ink, tx - 1, ty + 1, 2, 2); };
-      palm(6, 196, 26, 3); palm(14, 206, 20, -2); palm(129, 200, 24, -3); palm(120, 210, 18, 2);
       for (const [rx, ry] of [[24, 224], [100, 232], [70, 168], [52, 214]]) { px(P.ink, rx, ry - 3, 8, 4); px(P.mud3, rx + 1, ry - 2, 6, 2); px(P.sand, rx + 1, ry - 3, 4, 1); }
       // závora přes silnici, dvě stráže zleva (Kharsun) a zprava (Zahran), vždy dva = dvojitá služba
       const bx0 = 14, bx1 = 112, by0 = 150;
       px(P.ink, bx0 - 2, by0 - 14, 5, 38); px(P.mud3, bx0 - 1, by0 - 14, 3, 36); px(P.ink, bx1 - 2, by0 - 14, 5, 38); px(P.mud3, bx1 - 1, by0 - 14, 3, 36);
       for (let x = bx0 + 2; x < bx1 - 2; x++) { const col = ((x >> 3) % 2) ? P.white : P.rust; px(P.ink, x, by0 - 1, 1, 7); px(col, x, by0, 1, 5); }
       if (R.sign) g.drawImage(R.sign, 56, by0 - 26);
-      put(sp.khRifle, 28, by0 + 24); put(sp.khRifle, 42, by0 + 30); put(sp.zhRifle, 90, by0 + 24); put(sp.zhRifle, 104, by0 + 30);
-      put(sp.khStd, 8, by0 + 14); put(sp.zhStd, 126, by0 + 14);
+      const br = (ph) => (Math.floor(t * 1.5 + ph) % 2 ? 1 : 0), sw = (ph) => Math.round(Math.sin(t * 1.4 + ph));                       // stráže dýchají a přešlapují
+      put(sp.khRifle, 28 + sw(0), by0 + 24 - br(0)); put(sp.khRifle, 42 + sw(1.5), by0 + 30 - br(0.6)); put(sp.zhRifle, 90 + sw(3), by0 + 24 - br(0.3)); put(sp.zhRifle, 104 + sw(4.5), by0 + 30 - br(0.9));
+      put(sp.khStd, 8, by0 + 14 - br(0.2)); put(sp.zhStd, 126, by0 + 14 - br(0.7));
       // vůz obchodníka odjíždí (zleva doprava), prach za ním
-      const cartCar = (t * 14) % 190 - 60, fr = Math.floor(t * 8) % 9;
+      const fw0 = R.cart ? R.cart.width / 9 : 72, cartCar = -fw0 - 2 + clamp(t / dur) * (W + fw0 + 6), fr = Math.floor(t * 8) % 9;
       if (R.cart) { const fw = R.cart.width / 9; px(P.ink, Math.round(cartCar) + 6, 218, 56, 2); g.drawImage(R.cart, fr * fw, 0, fw, R.cart.height, Math.round(cartCar), 190, fw, R.cart.height); for (let k = 0; k < 8; k++) { const u = (t * 1.5 + k / 8) % 1; px(P.sand, Math.round(cartCar) - 4 - u * 22, 218 - u * 10 - (k % 3), 2, 1); } }
       // vlající prapory nahoře na závorových stožárech
       for (const [fx0, col] of [[bx0 - 1, P.olive2], [bx1 - 1, P.rust]]) for (let y = 0; y < 6; y++) for (let x = 0; x < 9; x++) px(y === 0 || y === 5 ? P.ink : col, fx0 + x, by0 - 14 + y + Math.round(Math.sin(t * 5 + x * 0.7) * 1));
+      palm(6, 196, 26, 3); palm(14, 206, 20, -2); palm(129, 200, 24, -3); palm(120, 210, 18, 2);                                   // palmy nad vším ostatním
       // zlatý prach ve vzduchu
       for (let k = 0; k < 30; k++) px(P.gold, Math.round((hash(k, 1, 8) * W + t * 6) % W), Math.round(HZ + hash(k, 2, 8) * 140), 1, 1);
       vignette(0.45);

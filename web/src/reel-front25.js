@@ -41,6 +41,9 @@ export async function startDay25Reel({ cam, soldiers, tex, anims }) {
   const C = cues(vo);
   const END = vo.seconds;
   const tt = Object.fromEntries(script.lines.map((l) => [l[2], C.at(l[2])]));
+  const live = soldiers.filter((q) => !q.vacant && q.sprite && q.faction === 1 && q.slot?.line === 'front').sort((a, b) => a.x - b.x);
+  const fC = live;
+  const at = (l, u) => l[Math.floor(l.length * u)] || soldiers[0];
   const posOf = (q) => (q?.sprite ? { x: q.sprite.x, y: q.sprite.y } : q);
   const by = (h) => soldiers.find((s) => s.handle === h && s.slot);
   const hA = by(D.heroA.handle), hB = by(D.heroB.handle);
@@ -73,16 +76,17 @@ export async function startDay25Reel({ cam, soldiers, tex, anims }) {
   const style = document.createElement('style'); style.textContent = CSS; document.head.appendChild(style);
   const root = document.createElement('div'); root.id = 'rd';
   root.innerHTML = `
+    <div id="f25-dim" style="position:absolute;inset:0;background:#0e0d0c;opacity:0"></div>
     <div id="f25-leadV" class="f25-lead" style="border-color:#8a9295"><img src="/assets/leaders/vane.png" alt=""><div><div class="k" style="color:#c4b8a0">MARSHAL OF THE HEGEMONY</div><div class="nm">LUDWIG VON BRANDT</div><div class="q">“Kharsun is a free people. We do not leave a free people alone.”</div></div></div>
     <div id="f25-leadH" class="f25-lead"><img src="/assets/leaders/hale.png" alt=""><div><div class="k">PRESIDENT OF THE CONCORD</div><div class="nm">ELIAS HALE</div><div class="q">“The Hegemony is not freeing Kharsun. It is buying it.”</div></div></div>
     <div id="f25-mess" class="f25-lbl" style="top:12%">THE MESS HALL<small>open to both armies</small></div>
-    <div id="f25-board" class="f25-lbl" style="top:70%;font-size:30px">DISCORD<small>discord.gg/JDPKstQSXG</small></div>
+    <div id="f25-board" class="f25-lbl" style="top:11%;left:5%;right:5%;font-size:30px;background:rgba(14,13,12,0.92);border:3px solid #d98f3f;padding:8px 6px">THE MESS HALL ON DISCORD<small style="font-size:30px;white-space:nowrap">discord.gg/JDPKstQSXG</small></div>
     <div id="f25-south" class="f25-lbl" style="top:11%">THE SOUTH<small>Kharsun · Zahran</small></div>
     <div id="f25-tagA" class="f25-tag">${D.heroA.name}<small>${D.heroA.sub}</small></div>
     <div id="f25-tagB" class="f25-tag">${D.heroB.name}<small>${D.heroB.sub}</small></div>
     <div id="f25-card"></div>
     <div id="f25-count" class="f25-stamp">SOLDIERS FELL<b>0</b><small>HEGEMONY 79 · CONCORD 71</small></div>
-    <div id="f25-cta"><div class="big">PICK<br>A SIDE</div><div class="sm">comment HEGEMONY or CONCORD</div><div class="url">mudandiron.app<br>THE MESS HALL · discord.gg/JDPKstQSXG</div></div>
+    <div id="f25-cta"><div class="big">PICK<br>A SIDE</div><div class="sm">comment HEGEMONY or CONCORD</div><div class="url">mudandiron.app<br><span style="font-size:19px;white-space:nowrap">MESS HALL: discord.gg/JDPKstQSXG</span></div></div>
     <div id="rd-big"></div><div id="rd-sub"></div>`;
   document.body.appendChild(root);
   sc.canvas.id = 'f25-art'; root.prepend(sc.canvas);
@@ -102,12 +106,13 @@ export async function startDay25Reel({ cam, soldiers, tex, anims }) {
     let [x, y, z] = camAt(t);
     const S = spotAt(t);
     if (S) { const p = posOf(S[2]); x = p.x; y = p.y - 16; z = 4; }
+    if (t >= tt.count - 0.6) { const q = at(fC, 0.5); const p0 = posOf(q); x = p0.x; y = p0.y - 10; z = 2.6; }
     cam.set(x, y, z * (1 + 0.04 * f.punch));
     for (const q of soldiers) if (q.sprite && q.vacant && q.sprite.alpha < 1) q.sprite.alpha = 1; // žádní duchové
     paint({ ...f, black: Math.max(f.black, t > END - 0.6 ? clamp01((t - END + 0.6) / 0.5) : 0) }, 0);
     day(t, { n: D.label, sub: 'THE MESS HALL', from: 0.2, to: tt.mess - 0.1, subAt: 1.0 });
     const drawn = t < tt.south ? ['mess', t, t >= tt.board ? clamp01((t - tt.board) / 0.4) * clamp01((tt.south - 0.2 - t) / 0.4) : 0]
-      : t < tt.thanks ? ['border', t - tt.south] : null;
+      : t < tt.thanks ? ['border', t - tt.south, tt.thanks - tt.south] : null;
     if (drawn) sc.draw(...drawn);
     show('#f25-art', drawn ? 1 : 0);
     slam($('#f25-mess'), t, tt.mess + 0.2, tt.rules - 0.1, 1.2, 0);
@@ -121,6 +126,7 @@ export async function startDay25Reel({ cam, soldiers, tex, anims }) {
     }
     { const cd = CARDS.find((c) => t >= c[0] && t < c[1]), el = $('#f25-card');
       if (cd) { if (el.dataset.k !== cd[3]) { el.dataset.k = cd[3]; el.innerHTML = `<div class="hd"><span>SOLDIER CARD</span><span>MUD &amp; IRON</span></div><div class="row"><img src="${cd[2]}" alt=""><div><div class="nm">${cd[3]}</div>${cd[4].map((l) => `<div class="ln">${l}</div>`).join('')}</div></div><div class="ft">${cd[5]} · support: mudandiron.app</div>`; } el.style.opacity = win(t, cd[0], cd[1] - 0.05, 0.15); } else el.style.opacity = 0; }
+    show('#f25-dim', t < tt.count - 0.3 ? 0 : Math.min(0.66, (t - tt.count + 0.3) / 0.5));
     slam($('#f25-count'), t, tt.count + 0.1, tt.cta - 0.2, 1.3, -1);
     $('#f25-count b').textContent = Math.round(D.fell * easeOut(clamp01((t - tt.count) / 1.4)));
     slam($('#f25-cta'), t, tt.cta + 0.2, END - 1.3, 1.25, -2);
