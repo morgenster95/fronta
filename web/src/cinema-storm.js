@@ -31,7 +31,7 @@ export async function makeStormScenes(tex = {}, anims = {}) {
 
   const scenes = {
     // ---- noc, světlice, raideři se plazí k nepřátelskému valu ----
-    crawl(t) {
+    crawl(t, run) {
       size(135, 240);
       const hy = 70;
       field(0, 0, W, hy, [P.ink, P.navy, P.dark], (x, y) => (y / hy) ** 1.2 + 0.05 * hash(x >> 2, y >> 1, 3)); stars(60, 50);
@@ -42,10 +42,11 @@ export async function makeStormScenes(tex = {}, anims = {}) {
       for (let k = 0; k < 6; k++) if (Math.floor(t * 5 + k) % 4 === 0) { const x = 8 + k * 22; px(P.yellow, x, hy - 1); px(P.white, x, hy - 2); }
       for (let x = 0; x < W; x += 7) { px(P.mud3, x, 100, 1, 3); px(P.mud3, x + 1, 99, 5, 1); px(P.mud2, x + 2, 101, 3, 1); }
       for (const [cx, cy] of [[22, 128], [100, 120], [64, 150], [112, 170], [14, 188]]) { px(P.ink, cx - 6, cy, 13, 3); px(P.mud0, cx - 4, cy - 1, 9, 1); }
-      for (const [x0, y0, ph] of [[18, 196, 0], [50, 176, 1], [84, 192, 2], [116, 170, 3]]) put(at(sp.crawlN, t + ph * 0.3, 6) || sp.hegN, x0 + Math.sin(t + ph) * 2, y0 - t * 5.5);
+      for (const [x0, y0, ph] of [[18, 196, 0], [50, 176, 1], [84, 192, 2], [116, 170, 3]]) put(at(run ? sp.runN : sp.crawlN, t + ph * 0.3, run ? 9 : 6) || sp.hegN, x0, y0 - t * (run ? 22 : 5.5));
       glow(fx, fy, 40, 0.5 * (0.6 + 0.4 * Math.sin(t * 7)), '250,230,160'); px(P.white, fx, fy, 2, 2);
       vignette(0.55);
     },
+    home(t) { scenes.crawl(t + 6, true); },
     // ---- raider hodí granát do zákopu, obránce padne (jeden proti jednomu) ----
     jump(t) {
       size(135, 240);
