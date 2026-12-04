@@ -7,7 +7,7 @@ import script from '../../marketing/reels/trialD.script.json';
 import { makeStormScenes } from './cinema-storm.js';
 import { makeWireScenes } from './cinema-wire.js';
 import dogA from '../../art/cine/dog_jackrussell_sit.png';
-import dogB from '../../art/cine/dog_dachshund_sit.png';
+import { shareCard } from './share.js';
 
 const files = import.meta.glob('../../marketing/reels/trialD.vo.json', { eager: true, import: 'default' });
 
@@ -35,6 +35,9 @@ const CSS = `${BASE}${FX_CSS}
 #td-news .ln { font-family: 'VT323', monospace; font-size: 36px; margin-top: 8px; line-height: 1.05; } #td-news .ln b { color: #8c2a1e; font-weight: 400; }
 #td-cta { left: 6%; right: 6%; top: 60%; text-align: center; background: rgba(14,13,12,0.94); border: 4px solid #d98f3f; padding: 14px; opacity: 0; }
 #td-cta .big { font-family: 'Silkscreen', monospace; font-size: 36px; color: #d98f3f; line-height: 1.15; } #td-cta .sm { font-family: 'VT323', monospace; font-size: 30px; color: #e3d9c3; margin-top: 6px; }
+#td-share { position: absolute; left: 50%; top: 45%; height: 72%; aspect-ratio: 9 / 16; transform: translate(-50%, -50%) rotate(-2deg); border: 6px solid #0e0d0c; box-shadow: 12px 12px 0 rgba(0,0,0,0.55); opacity: 0; background: #1c1a17; }
+#td-share img { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+#td-share b { position: absolute; left: 50%; bottom: -34px; transform: translateX(-50%); font-family: 'Silkscreen', monospace; font-size: 26px; color: #e3d9c3; text-shadow: 3px 3px 0 #0e0d0c; white-space: nowrap; }
 #td-flash { inset: 0; background: #fff6dc; opacity: 0; }
 `;
 
@@ -81,7 +84,7 @@ function makeSouth() {
   };
 }
 
-export async function startTrialDReel({ cam, life, map, soldiers, tex, anims }) {
+export async function startTrialDReel({ cam, life, map, theme, soldiers, tex, anims }) {
   const roster = await fetch('/data/roster.json').then((r) => r.json()).catch(() => null);
   let vo = files['../../marketing/reels/trialD.vo.json'];
   if (!vo) {
@@ -101,22 +104,31 @@ export async function startTrialDReel({ cam, life, map, soldiers, tex, anims }) 
   const mid = ((map.front[0] + map.front[1]) / 2) * T;
   const you = fC.filter((s) => s.vacant).sort((a, b) => Math.abs(a.x - mC.x) - Math.abs(b.x - mC.x))[0] || mC;
   const SPAWN = tt.spawn + 0.5;
+  // skutečný obrázek „I ENLISTED“, který hra dává hráči ke sdílení do story (bez psa: pes už byl na kartě)
+  const who = real.find((q) => q.faction === 1 && !q.dog && q.medals?.includes?.('first-wave') && q.name) || real.find((q) => q.faction === 1 && !q.dog && q.name) || mC;
+  let shareUrl = '';
+  try {
+    const role = theme.archetypes.find((a) => a.id === who.archetype) || { name: 'Rifleman' };
+    const blob = await shareCard({ s: { ...who, archetype: role, medals: who.medals || [] }, rec: null, theme, tex: tex[theme.factions[who.faction].sprite] });
+    shareUrl = URL.createObjectURL(blob);
+  } catch (e) { console.warn('share image', e); }
   const mace = soldiers.find((s) => s.handle === 'monty.mace') || mC;
-  const matho = soldiers.find((s) => s.handle === 'matho_461') || mC;
-  const half = (tt.raid - tt.real) / 2;
   const CARDS = [
-    [tt.real + 0.15, tt.real + half, dogA, 'CYRIL MACE', ['Courier · Concord', 'War Bonds ribbon', 'Field Post'], 'Trench Dog: Skipper, Jack Russell terrier', mace],
-    [tt.real + half, tt.raid - 0.1, dogB, 'MAREK “LUCKY” MATHO', ['Medic · Concord', '<span class="star">★</span> Officers’ Mess', 'Ribbon · 36 patients treated'], 'Trench Dog: Chips, dachshund', matho],
+    [tt.real + 0.15, tt.share - 0.1, dogA, 'CYRIL MACE', ['Courier · Concord', 'War Bonds ribbon', 'Field Post'], 'Trench Dog: Skipper, Jack Russell terrier', mace],
   ];
   const K = [[0, mC.x, mC.y - 50, 2.3], [tt.spawn - 0.01, mC.x + 70, mC.y - 50, 2.5]];
   K.push([tt.spawn, you.x, you.y - 36, 4.6, 'cut'], [SPAWN + 1.0, you.x, you.y - 36, 4.9]);
-  K.push([CARDS[0][0], mace.x, mace.y - 14, 5.4, 'cut'], [CARDS[1][0] - 0.01, mace.x + 8, mace.y - 14, 5.8], [CARDS[1][0], matho.x, matho.y - 14, 5.4, 'cut'], [tt.raid - 0.01, matho.x + 8, matho.y - 14, 5.8]);
-  K.push([tt.raid, mC.x, mid, 0.9, 'cut'], [END, mC.x + 60, mid, 1.1]);
+  K.push([CARDS[0][0], mace.x, mace.y - 14, 5.4, 'cut'], [tt.share - 0.01, mace.x + 8, mace.y - 14, 5.8]);
+  K.push([tt.share, mC.x, mC.y - 50, 2.4, 'cut'], [tt.raid - 0.01, mC.x + 60, mC.y - 50, 2.6]);
+  K.push([tt.raid, mC.x, mC.y - 40, 2.0, 'cut'], [tt.news - 0.01, mC.x + 40, mC.y - 40, 2.1], [tt.news, mC.x - 30, mC.y - 40, 2.0, 'cut'], [END, mC.x + 60, mC.y - 40, 2.2]);
   const camAt = camPath(K);
   const sub = subtitles(vo);
-  const fx = transitions([[tt.spawn, 'whip'], [tt.real, 'whip'], [tt.raid, 'black', 0.35], [tt.wire, 'whip'], [tt.south, 'black', 0.4], [tt.news, 'whip'], [tt.cta, 'flash']]);
-  const booms = [[0.05, mC.x + 30, mC.y - 70, true], [0.55, mC.x - 90, mC.y - 110, false], [1.0, mC.x + 120, mC.y - 40, true], [1.6, mC.x - 40, mC.y - 140, false], [2.2, mC.x + 60, mC.y - 100, true], [3.0, mC.x - 20, mC.y - 90, true]];
-  const shots = real.filter((s) => s.slot?.line === 'front' && Math.abs(s.x - mC.x) < 160).slice(0, 8).map((s, i) => [0.1 + i * 0.3, s]);
+  const fx = transitions([[tt.spawn, 'whip'], [tt.real, 'whip'], [tt.share, 'whip'], [tt.raid, 'black', 0.35], [tt.wire, 'whip'], [tt.south, 'black', 0.4], [tt.news, 'whip'], [tt.cta, 'flash']]);
+  const booms = [[0.05, mC.x + 30, mC.y - 70, true], [0.55, mC.x - 90, mC.y - 110, false], [1.0, mC.x + 120, mC.y - 40, true], [1.6, mC.x - 40, mC.y - 140, false], [2.2, mC.x + 60, mC.y - 100, true], [3.0, mC.x - 20, mC.y - 90, true], [3.6, mC.x + 90, mC.y - 120, false], [4.2, mC.x - 70, mC.y - 60, true]];
+  const base = real.filter((s) => s.slot?.line === 'front' && Math.abs(s.x - mC.x) < 160).slice(0, 8);
+  const shots = [...base.map((s, i) => [0.1 + i * 0.3, s]), ...base.map((s, i) => [tt.news + 0.3 + i * 0.35, s]), ...base.map((s, i) => [tt.share + 0.2 + i * 0.4, s])].sort((a, b) => a[0] - b[0]);
+  for (let k = 0; k < 5; k++) booms.push([tt.news + 0.4 + k * 0.8, mC.x + (k % 2 ? 70 : -70), mC.y - 80 - k * 8, k % 2 === 0]);
+  booms.sort((a, b) => a[0] - b[0]);
   const SFX = [[SPAWN - 0.4, 'type', 0], [SPAWN, 'stamp', 0], [tt.real, 'drum', 0], [tt.raid, 'drum', 0], [tt.wire + 0.6, 'stamp', 0], [tt.south, 'bell', 0], [tt.cta, 'drum', 0], [END - 0.8, 'end', 0]];
   for (const [t0] of shots) SFX.push([+t0.toFixed(2), 'shoot', 0]);
   for (const [t0, , , big] of booms) SFX.push([+t0.toFixed(2), 'shell', big ? 1 : 0]);
@@ -133,6 +145,7 @@ export async function startTrialDReel({ cam, life, map, soldiers, tex, anims }) 
     <div id="td-bub"><div class="u">@you<span>now</span></div><div class="c"></div></div>
     <div id="td-you" class="td-tag">@YOU<small>Concord rifleman · just enlisted</small></div>
     <div id="td-card"></div>
+    <div id="td-share"><img src="${shareUrl}" alt=""><b>SHARE YOUR SOLDIER</b></div>
     <div id="td-l1" class="td-lbl">NIGHT RAID<b>comment RAID</b></div>
     <div id="td-l2" class="td-lbl">WIRING PARTY</div>
     <div id="td-south" class="td-lbl">THE SOUTH<small>Kharsun · Zahran</small></div>
@@ -186,11 +199,12 @@ export async function startTrialDReel({ cam, life, map, soldiers, tex, anims }) 
     // karta vojáka se psem (dlouho, dva patroni po sobě)
     { const cd = CARDS.find((c) => t >= c[0] && t < c[1]), el = $('#td-card');
       if (cd) { if (el.dataset.k !== cd[3]) { el.dataset.k = cd[3]; el.innerHTML = `<div class="hd"><span>SOLDIER CARD</span><span>MUD &amp; IRON</span></div><div class="row"><img src="${cd[2]}" alt=""><div><div class="nm">${cd[3]}</div>${cd[4].map((l) => `<div class="ln">${l}</div>`).join('')}</div></div><div class="ft">${cd[5]} · support: mudandiron.app</div>`; } el.style.opacity = win(t, cd[0], cd[1], 0.12); } else el.style.opacity = 0; }
+    show('#td-share', win(t, tt.share + 0.1, tt.raid - 0.1, 0.12));
     show('#td-news', win(t, tt.news + 0.2, tt.cta - 0.05, 0.12));
     slam($('#td-cta'), t, tt.cta, END - 0.2, 1.3, -3);
     const s = sub(t);
     const subEl = $('#rd-sub');
-    if (s && t >= 0.3 && t >= tt.spawn - 0.05) { subEl.style.opacity = 1; subEl.style.top = 'auto'; subEl.style.bottom = '12%'; if (subEl.dataset.text !== s) { subEl.dataset.text = s; subEl.innerHTML = `<span>${s}</span>`; } } else subEl.style.opacity = 0;
+    if (s && t >= 0.3 && t >= tt.spawn - 0.05 && t < tt.cta) { subEl.style.opacity = 1; subEl.style.top = 'auto'; subEl.style.bottom = '12%'; if (subEl.dataset.text !== s) { subEl.dataset.text = s; subEl.innerHTML = `<span>${s}</span>`; } } else subEl.style.opacity = 0;
   }
 
   window.__reel = { seconds: END, sfx: SFX, frame, ready: true };
