@@ -1,0 +1,51 @@
+# CANON: co v příbězích MUD & IRON platí (zdroj pravdy pro skill `lore-check`)
+
+Tohle je **krátký výtah** toho, co je ve hře a v novinách OPRAVDU napsáno a rozhodnuto. Podrobnosti: `docs/LORE.md`, `docs/LEADERS.md`, `docs/WORLD_NEWS.md`, `docs/THIRD_POWER.md`, `docs/MECHANICS.md`.
+Co je tu v sekci „Rozhodnutí“, se nemění bez výslovného pokynu uživatele. Při konfliktu mezi dokumenty platí **později datovaný záznam** a tento soubor; konflikt se uživateli hlásí, ne tiše řeší.
+Po každé nové věci (zpráva ze světa, příběh, video, nová postava, nový stát) připiš řádek do „Deník rozhodnutí“ a do „Otevřená vlákna“, co se musí později splnit.
+
+## Svět
+- Fiktivní Velká válka, **Blackwater Basin**, kanál **Blackwater Canal** (jediná vodní cesta mezi severními doly a jižními přístavy). Kóty: Verdel Ridge, Hill 304, Grey Mill, Blackwater Canal, Bone Quarry.
+- **Žádné skutečné země, osoby ani náboženské symboly.** Ton vážný, humor jen drobný a vojenský, nikdy na úkor mrtvých. Nepřítel není „zlý“, je jen na druhé straně drátu.
+- Angličtina jednoduchá, krátké věty, bez britských slov pro US publikum (viz `CLAUDE.md`).
+- **Zeměpis, pozor:** lore říká Hegemonie = průmyslová říše na JIHU, Concord = svaz měst na SEVERU. Hra: Hegemonie je na mapě nahoře (sever), Concord dole (jih). Při psaní **neuváděj světové strany obou domovských zemí**; jižní jsou jen Kharsun, Zahran a „daleký jih“.
+- Port Ember = neutrální přístav, obchoduje s oběma uhlím a ocelí; přes něj jde i obchod Concordu se Zahranem. Nordhaven Sound = moře, ponorky.
+
+## Strany a lidé
+- **Hegemonie:** ocel + rez, „Order holds the line“, „the Machine“. Maršál **Ludwig von Brandt**: starý, přísný, věří mapám, podepisuje rozkazy sám, nikdy se neusmívá. Štáb: plukovník Anselm Roth.
+- **Concord:** oliva + žlutá hvězda, „Together we hold“, „the Union“. Vůdce **President Elias Hale**, politik, mluví k „the league“ (svaz), ne k armádě (jméno čeká na potvrzení). Dřívější návrh Ilsa Kereth je **nahrazen** (Kereth zůstává jen v starých dokumentech). Rotmistr Osk Brann, doktorka Mara Ellis.
+- **Tomas Wray**: neutrální korespondent, píše „Dispatch from abroad“. Vždy neutrální, nikdy neříká, kdo má pravdu.
+- Vůdci mluví **vždy jednostranně pro svou stranu** (propaganda): každý svou verzi, nikdy se neshodnou. Wray ukazuje, že každé hlavní město vypráví jinak.
+- Vůdci i Wray mluví jen ve zprávách ze světa, citátech k dobytým kótám a (výjimečně) ve videích. Žádná jména hráčů ve zprávách ze světa.
+
+## Třetí mocnost z jihu (rozhodnuto 3. 12., zpráva 4. 12.)
+- **Kharsun**: bývalá jižní kolonie **Concordu**, osvobodila se před dvěma lety, od té doby sama. „Republic“. Má **muže a přístav, žádné zbraně ani děla**. Vojáci **Sand Corps** (písková, okrová, olivová, rudý kotouč slunce).
+- **Zahran** (Emirát): soused Kharsunu na východě, bohatý (**má také přístav a studny**), silnější, dávný nepřítel Kharsunu, dlouhodobý obchodní partner a dlužník Concordu (půjčka na pušky, obchod přes Port Ember).
+- **Dohoda 3. 12.:** Kharsun se chce připojit k Hegemonii (nepřítel jeho bývalých pánů), nabízí věrnost, vojáky a **přístav** a žádá **pomoc proti Zahranu**. Zahran jde s Concordem. „Dvě jižní mocnosti, dvě severní armády. Válka je teď větší než kanál.“
+- **Letadlo** (sand-yellow, rudé slunce na křídlech) spadlo v noci na 3. 12. do země nikoho, pilot nepřežil, vítr roznesl papíry po obou stranách. Vrak hoří dny. **Nikdo k němu nešel.**
+- **4. 12. (zpráva ze světa):** Hegemonie jedná a posílá zbraně a instruktory, její lodě smí do přístavu hned (maršál: Kharsun je svobodný lid, Concord ho vysál a znovu si brousí zuby). Concord: Kharsun je kolonie sváděná cizími sliby, přístav postavil Concord, Hegemonie ho chce pro válečné lodě, zbraně a půjčky jdou věrnému Zahranu. Wray: nepokoje na jižní hranici (stojící vlaky, zavřené okenice, davy u přístavu, cizí vlajky).
+
+## Herní události, které se nesmí popřít
+- **Plyn** (Day 23): oba štáby varovány, masky, 654 padlých; letadla ho později shodila v „gasAfter“ zprávách.
+- **Piloti** (od Day 9), sestřelený pilot Concordu Nils Antonioo (Day 20), nový pilot Nils Koalaman (Day 21).
+- **Storm Platoon:** elitní četa za **3 noční raidy**, nikdo se do ní nepřihlásí, jméno dá armáda. **V kódu zatím NENÍ** (jen medaile `raider` za 3 raidy). Nepsat, že jednotka už existuje a něco dělá.
+- **Mess Hall / Discord** (oznámení 4. 12.): stan s kamny, oficiální Discord `discord.gg/JDPKstQSXG`; hra se dál hraje v komentářích na IG.
+- Hřiště kót a odměn: Hill 304 pozorovatelna, Blackwater Canal lepší zásoby, Bone Quarry mina, Grey Mill zatím čeká.
+- Bojové medaile (`docs/MEDALS.md`) se nezveřejňují.
+
+## Otevřená vlákna (co se musí později splnit nebo uzavřít)
+1. **Kharsun odpoví**: Sand Corps míří na sever? Dorazí zbraně a lodě Hegemonie do přístavu? Kdy se maršál oficiálně smluví (už jedná od 4. 12.).
+2. **Concord a Zahran**: loď / půjčka dorazí? Zahran napadne Kharsun?
+3. Možná **druhá fronta na jihu** (písek místo bláta), pouštní mapa, převelení na Kharsun / Zahran (`docs/THIRD_POWER.md`, jen návrh).
+4. Wrak v zemi nikoho: hoří dny, pak zůstane vrak; nikdo nešel (nesmí se objevit „hlídka u vraku“, pokud to neodsouhlasí uživatel).
+5. **Storm Platoon** v kódu (titul, nášivka na kartě).
+6. Pilot Kharsunu zůstal beze jména (kapitán Idris Karim byl jen návrh; ve hře nepoužit).
+
+## Deník rozhodnutí (nové nahoru)
+| Datum | Rozhodnutí | Zdroj |
+|---|---|---|
+| 4. 12. | Kharsun žádá zbraně, Hegemonie dostává přístav hned; Concord podporuje Zahran (který má taky přístav); Wray neutrální o nepokojích. Dvě protichůdné propagandy. | uživatel 4. 12., `themes/front-ww1/story.json` world.topics.kharsun |
+| 4. 12. | „The Mess Hall is open“: lore vysvětlení Discordu (stan s kamny). | `theme.announce` |
+| 3. 12. | Kharsun = bývalá kolonie **Concordu** (ne Hegemonie), Zahran jde s Concordem. | uživatel 3. 12., `engine/third.js` |
+| 29. 11. | Vůdce Concordu = president Elias Hale (politik); Kereth jen v starých návrzích. | `docs/LEADERS.md` |
+| 29. 11. | Zprávy ze světa: maršál, Hale, Wray; vůdci jsou propagandisté své strany. | `docs/WORLD_NEWS.md` |
