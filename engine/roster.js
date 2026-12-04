@@ -840,6 +840,7 @@ export function buildPublic(state, theme) {
       titles: s.titles || [],
       nextTransfer: s.transferDay != null ? s.transferDay + TRANSFER_COOLDOWN : null,
       raids: s.raids || 0,
+      kills: s.kills || 0, // zabití v tomto životě (karta vojáka a House; dřív chybělo ve shardu, proto 0)
       wiring: s.wiring || 0,
       // rod: kolikátá generace, odkud v deníku začíná, vztah k předchozímu, vlastní čísla této generace
       generation: s.generation || 1,
