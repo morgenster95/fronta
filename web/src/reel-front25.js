@@ -64,7 +64,7 @@ export async function startDay25Reel({ cam, soldiers, tex, anims }) {
   const style = document.createElement('style'); style.textContent = CSS; document.head.appendChild(style);
   const root = document.createElement('div'); root.id = 'rd';
   root.innerHTML = `
-    <div id="f25-leadV" class="f25-lead" style="border-color:#8a9295"><img src="/assets/leaders/vane.png" alt=""><div><div class="k" style="color:#c4b8a0">MARSHAL OF THE HEGEMONY</div><div class="nm">LUDWIG VON BRANDT</div><div class="q">“We do not leave a free people alone.”</div></div></div>
+    <div id="f25-leadV" class="f25-lead" style="border-color:#8a9295"><img src="/assets/leaders/vane.png" alt=""><div><div class="k" style="color:#c4b8a0">MARSHAL OF THE HEGEMONY</div><div class="nm">LUDWIG VON BRANDT</div><div class="q">“Kharsun is a free people. We do not leave a free people alone.”</div></div></div>
     <div id="f25-leadH" class="f25-lead"><img src="/assets/leaders/hale.png" alt=""><div><div class="k">PRESIDENT OF THE CONCORD</div><div class="nm">ELIAS HALE</div><div class="q">“The Hegemony is not freeing Kharsun. It is buying it.”</div></div></div>
     <div id="f25-mess" class="f25-lbl" style="top:12%">THE MESS HALL<small>open to both armies</small></div>
     <div id="f25-board" class="f25-lbl" style="top:70%;font-size:30px">DISCORD<small>discord.gg/JDPKstQSXG</small></div>
@@ -72,7 +72,7 @@ export async function startDay25Reel({ cam, soldiers, tex, anims }) {
     <div id="f25-tagA" class="f25-tag">${D.heroA.name}<small>${D.heroA.sub}</small></div>
     <div id="f25-tagB" class="f25-tag">${D.heroB.name}<small>${D.heroB.sub}</small></div>
     <div id="f25-count" class="f25-stamp">SOLDIERS FELL<b>0</b><small>HEGEMONY 79 · CONCORD 71</small></div>
-    <div id="f25-cta"><div class="big">PICK<br>A SIDE</div><div class="sm">comment HEGEMONY or CONCORD</div><div class="url">mudandiron.app</div></div>
+    <div id="f25-cta"><div class="big">PICK<br>A SIDE</div><div class="sm">comment HEGEMONY or CONCORD</div><div class="url">mudandiron.app<br>THE MESS HALL · discord.gg/JDPKstQSXG</div></div>
     <div id="rd-big"></div><div id="rd-sub"></div>`;
   document.body.appendChild(root);
   sc.canvas.id = 'f25-art'; root.prepend(sc.canvas);

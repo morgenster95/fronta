@@ -1,19 +1,23 @@
 {
- "seconds": 62,
+ "seconds": 80,
  "auto": true,
  "drums": ["day", [], "cta"],
  "lines": [
   [0.3, "Day twenty five. The storm is over. Behind the lines, a new tent went up.", "day"],
   [0, "The Mess Hall. A stove, a bench and a kettle. Both armies may sit here when the guns are quiet.", "mess"],
   [0, "Each side has its own corner. The sergeants ask that nobody throws anything before the soup.", "rules"],
-  [0, "A board at the flap shows the way in. Come and sit with us.", "board"],
+  [0, "A board at the flap shows the way in. It is our Discord. Come and sit with us.", "board"],
   [0, "But down in the south, the news was not so warm.", "south"],
-  [0, "The Marshal said Kharsun is a free people. The Hegemony will send guns to its harbour.", "brandt"],
-  [0, "The President said no. The Hegemony is not freeing Kharsun. It is buying it.", "hale"],
-  [0, "Merchants are leaving the desert road. The border guards are doubled.", "guards"],
-  [0, "Two soldiers put their own money behind the line. Cyril Mace. And Marek Matho.", "thanks"],
+  [0, "Marshal von Brandt spoke to the Hegemony. Kharsun, he said, is a free people. It threw off the chains of Concord.", "brandt"],
+  [0, "Concord is already sharpening its teeth for the south. So the Hegemony will send guns to the free harbour, and its ships will dock at once.", "brandt2"],
+  [0, "We do not leave a free people alone, he said.", "brandt3"],
+  [0, "President Hale answered the league. The Hegemony is not freeing Kharsun. It is buying it, with guns paid for in harbour.", "hale"],
+  [0, "Concord stands with Zahran, which has never turned on its friends. No Hegemony warship will tie up in a harbour that Concord built.", "hale2"],
+  [0, "Our correspondent Wray reports that merchants are leaving the desert road. The border guards are doubled.", "guards"],
+  [0, "In both capitals, the officials say it is nothing.", "nothing"],
+  [0, "And two soldiers put their own money behind the line. Cyril Mace. And Marek Matho.", "thanks"],
   [0, "The front will not forget it.", "forget"],
   [0, "A hundred and fifty soldiers fell today.", "count"],
-  [0, "Pick a side.", "cta"]
+  [0, "Pick a side. And find us in the Mess Hall, on Discord.", "cta"]
  ]
 }
