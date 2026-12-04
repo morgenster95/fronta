@@ -695,3 +695,8 @@ Podrobně `docs/THIRD_POWER.md`. Letadlo třetí mocnosti spadne do země nikoho
 
 ### 2026-12-03: vrak Kharsunu NASAZEN jako jednorázová událost (zkrácená verze, pokyn uživatele)
 Bez závodu o vrak: v novinách 3. 12. 13:00 UTC je celá zpráva pro všechny (5 článků, `engine/third.js`, `theme.third.at`), na mapě kouřící vrak v zemi nikoho (`web/src/wreck.js`, `roster.third`). Dohoda: Kharsun se připojí k Hegemonii, Zahran ke Concordu; maršál přijme později, Concord začne jednat se Zahranem (další zprávy). Zvláštní noviny jen pro vítěze a závod PATROL zůstávají v návrhu (`docs/THIRD_POWER.md`).
+
+## 2026-12-04: Rozmanitost zápisů (uživatel: „aby měl každý pocit unikátních zápisů“) — NASAZENO
+- Měření na živém stavu (Day 20–25): uvnitř jednoho vojáka se opakuje jen ~0,5 % vět (dopisy mají 81 vět), ale **mezi vojáky** se nejvíc opakovaly šablony nástupce (`heir` 13× ~100 použití) a smrt plynem (`killedGas` 5×, ~110 použití), které jsou jednorázové a vidí je každý voják.
+- Přidáno: `heir` 13 → 45, `killedGas` 5 → 19, `gasLight`/`gasHeavy`/`gasMasked` 5 → 13. Oprava: v dopisech se `{He}` (velké) nenahradilo (`engine/roster.js`).
+- Zbývá (záměrně beze změny): „Shot by … (@handle)“ a „X was badly wounded/grazed“ jsou faktické řádky. Další kandidáti na rozšíření podle měření: rozmanitost vět o zranění a o zásahu (`shotHit`), pokud uživatel dál vidí opakování.
