@@ -465,6 +465,7 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom }) {
         const key = `signup:${kind}:${day}:${s.handle}`;
         let done = false;
         try { done = localStorage.getItem(key) === '1'; } catch { /* bez úložiště */ }
+        if ((roster.signed?.[kind] || []).includes(s.handle)) done = true; // stav ze serveru (jiné zařízení, komentář)
         const hurt = kind === 'RAID' && !!s.wounded; // ostatní kontroly (těžce raněný na drát) udělá smyčka stejně jako u komentáře
         const b = document.createElement('button');
         b.className = 'primary';
