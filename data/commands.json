@@ -987,5 +987,22 @@
     "cmd": "dog",
     "handle": "monty.mace",
     "breed": "jackrussell"
+  },
+  {
+    "id": "support-matho_461-2026-12-04",
+    "cmd": "support",
+    "handle": "matho_461"
+  },
+  {
+    "id": "star-matho_461-2026-12-04",
+    "cmd": "star",
+    "handle": "matho_461",
+    "_note": "Patreon Officers' Mess (2026-12-04): hvězda + stužka + pes"
+  },
+  {
+    "id": "dog-matho_461-2026-12-04",
+    "cmd": "dog",
+    "handle": "matho_461",
+    "_note": "Patreon Officers' Mess (2026-12-04): hvězda + stužka + pes"
   }
 ]
