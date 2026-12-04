@@ -5108,37 +5108,37 @@
       },
       "kharsun": {
         "vane": {
-          "t": [
-            "Marshal von Brandt has answered the letter from Kharsun. The Hegemony will talk. An officer has gone south with one offer: guns and instructors for Kharsun now, and the harbour for the Hegemony when the war is won.",
-            "Marshal von Brandt has agreed to meet the envoys of Kharsun. In return for their harbour, the Hegemony will send guns and soldiers south. He said an ally who asks for help has already chosen a side."
-          ],
           "h": [
-            "Two capitals answer Kharsun",
-            "Unrest in the south",
-            "The south is moving"
+            "One harbour, two stories",
+            "Guns for a harbour",
+            "Unrest in the south"
+          ],
+          "t": [
+            "Marshal von Brandt told the army that Kharsun is a free people who threw off the chains of Concord, and that Concord is already sharpening its teeth for the south again. The Hegemony will send guns to the free harbour, and its ships will dock there at once. \"We do not leave a free people alone,\" he said.",
+            "Marshal von Brandt said Concord ruled Kharsun for years and bled it dry, and now looks south again, hungry for its old colony. The Hegemony will give Kharsun guns to defend its freedom. In return its ships may use the harbour from tomorrow."
           ]
         },
         "hale": {
-          "t": [
-            "President Hale answered within the hour. Concord will not let its old colony give itself to the Hegemony. A message has gone to Zahran, the rival of Kharsun, offering guns and loans in return for a pledge to stand with Concord.",
-            "President Hale told the league that the south must not become a Hegemony harbour. Concord has opened talks with Zahran, the old enemy of Kharsun, and promised to stand by it if Kharsun marches north."
-          ],
           "h": [
-            "Two capitals answer Kharsun",
-            "Unrest in the south",
-            "The south is moving"
+            "One harbour, two stories",
+            "Guns for a harbour",
+            "Unrest in the south"
+          ],
+          "t": [
+            "President Hale said Kharsun is a colony led astray by a stranger's promises. Concord built its harbour, fed its people and kept the peace. Now the Hegemony wants that harbour for its warships, and Concord will not allow it. Guns and loans go to Zahran, its loyal friend.",
+            "President Hale told the league that the Hegemony is not freeing Kharsun, it is buying it, with guns paid for in harbour. Concord stands with Zahran, which has never turned on its friends. No Hegemony warship will tie up in a harbour that Concord built."
           ]
         },
         "wray": {
-          "t": [
-            "Wray reports growing unrest on the southern border. Trains have stopped at two stations. Villages near the desert road have closed their shutters. Both capitals say nothing is wrong.",
-            "Our correspondent says the border towns in the south are restless. Soldiers on leave tell of crowds at the harbour and strange flags on the roofs. Nobody will say whose.",
-            "Wray reports that merchants are leaving the desert road and the guards at the border are doubled. In both capitals the officials say it is nothing."
-          ],
           "h": [
-            "Two capitals answer Kharsun",
-            "Unrest in the south",
-            "The south is moving"
+            "One harbour, two stories",
+            "Guns for a harbour",
+            "Unrest in the south"
+          ],
+          "t": [
+            "Each capital tells the story its own way. Wray reports growing unrest on the southern border. Trains have stopped at two stations and villages near the desert road have closed their shutters.",
+            "Wray says the border towns in the south are restless. Soldiers on leave tell of crowds at the harbour and new flags on the roofs. Nobody will say whose.",
+            "Wray reports that merchants are leaving the desert road and the guards at the border are doubled. In both capitals the officials say it is nothing."
           ]
         }
       },
