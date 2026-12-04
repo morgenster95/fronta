@@ -131,4 +131,18 @@ const main = async () => {
   }
   console.log('Hotovo. Ručně: zapni Community + Onboarding (výběr strany přidělí roli Hegemony/Concord), roli Recruit dej všem při vstupu, Command přiřaď sobě.');
 };
-(process.env.INVITE ? invite() : main()).catch((e) => { console.error(e.message); process.exit(1); });
+const checkOnboarding = async () => {
+  const roles = await api('GET', `/guilds/${GUILD}/roles`), chs = await api('GET', `/guilds/${GUILD}/channels`);
+  const rn = (id) => roles.find((r) => r.id === id)?.name || id, cn = (id) => chs.find((c) => c.id === id)?.name || id;
+  const g = await api('GET', `/guilds/${GUILD}`), o = await api('GET', `/guilds/${GUILD}/onboarding`);
+  console.log('features:', (g.features || []).join(','));
+  console.log('onboarding enabled:', o.enabled, 'mode:', o.mode);
+  console.log('default channels:', (o.default_channel_ids || []).map(cn).join(', '));
+  for (const p of o.prompts || []) {
+    console.log(`PROMPT "${p.title}" single=${p.single_select} required=${p.required} inOnboarding=${p.in_onboarding}`);
+    for (const x of p.options) console.log(`  - "${x.title}" emoji=${x.emoji?.name || x.emoji_name || '-'} roles=[${(x.role_ids || []).map(rn)}] channels=[${(x.channel_ids || []).map(cn)}]`);
+  }
+  const need = ['Hegemony', 'Concord'].map((n) => roles.find((r) => r.name === n)?.id);
+  for (const c of chs.filter((c) => /trench|orders/.test(c.name))) console.log('channel', c.name, 'overwrites:', (c.permission_overwrites || []).map((w) => `${rn(w.id)}:${need.includes(w.id) ? 'side' : ''}`).join(' '));
+};
+(process.env.CHECK ? checkOnboarding() : process.env.INVITE ? invite() : main()).catch((e) => { console.error(e.message); process.exit(1); });
