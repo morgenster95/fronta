@@ -102,7 +102,6 @@ export async function makeFront25Scenes(tex = {}, anims = {}) {
       const bx0 = 14, bx1 = 112, by0 = 150;
       px(P.ink, bx0 - 2, by0 - 14, 5, 38); px(P.mud3, bx0 - 1, by0 - 14, 3, 36); px(P.ink, bx1 - 2, by0 - 14, 5, 38); px(P.mud3, bx1 - 1, by0 - 14, 3, 36);
       for (let x = bx0 + 2; x < bx1 - 2; x++) { const col = ((x >> 3) % 2) ? P.white : P.rust; px(P.ink, x, by0 - 1, 1, 7); px(col, x, by0, 1, 5); }
-      if (R.lantern) { g.drawImage(R.lantern, bx0 - 6, by0 - 36); g.drawImage(R.lantern, bx1 - 4, by0 - 36); glow(bx0 - 2, by0 - 30, 22, 0.3, '250,200,110'); glow(bx1 + 2, by0 - 30, 22, 0.3, '250,200,110'); }
       if (R.sign) g.drawImage(R.sign, 56, by0 - 26);
       put(sp.khRifle, 28, by0 + 24); put(sp.khRifle, 42, by0 + 30); put(sp.zhRifle, 90, by0 + 24); put(sp.zhRifle, 104, by0 + 30);
       put(sp.khStd, 8, by0 + 14); put(sp.zhStd, 126, by0 + 14);
