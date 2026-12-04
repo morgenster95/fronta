@@ -34,7 +34,7 @@ You pick your side (Hegemony or Concord) when you join. It opens your own trench
 const FAQ = `**FAQ**
 **How do I join?** Comment HEGEMONY or CONCORD under any post at @mudandiron. Your soldier appears on the map at https://mudandiron.app
 **Can I pick a role?** Yes. Add it to your comment, for example "CONCORD medic" or "HEGEMONY sniper". The first choice is free.
-**What are hills?** Both sides race for hills. The side that recruits 300 new soldiers first takes it and wins a reward. Some hills are won by kills instead.
+**Can I use my soldier's name here?** Yes. Right-click the server name, choose Edit Server Profile, and set your Server Nickname to your soldier's name or Instagram handle. Then everyone can find you on the front and here. Nobody can do it for you, it is your own choice.\n**What are hills?** Both sides race for hills. The side that recruits 300 new soldiers first takes it and wins a reward. Some hills are won by kills instead.
 **What happens when my soldier dies?** The story goes on. A new recruit takes the place and continues the family diary.
 **What is the Gazette?** The daily report at 13:00 UTC: who fell, who was wounded, who held the line.
 **Can I change sides?** Ask in #ask-command. Role changes are done on your soldier card on the website.
