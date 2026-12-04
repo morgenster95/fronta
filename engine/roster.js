@@ -19,7 +19,7 @@ import { gasCall, joinGas, gasPublic } from './gas.js';
 import { thirdNews } from './third.js';
 import { announceNews } from './announce.js';
 import { battleTick, battlePublic, fillBeds, build as buildStructure, ensureBattle, levelOf, gunsSilent } from './battle.js';
-import { awardHouseBadges, noticeDeath } from './house.js';
+import { awardHouseBadges, awardServiceMedals, noticeDeath } from './house.js';
 import { ensureValley, valleyTick, valleyDanger, valleyRecover, raidKeyword, volunteer, valleyPublic } from './valley.js';
 
 export const SHARDS = 64; // nejmenší počet dávek se zápisy pro web
@@ -634,6 +634,7 @@ export function dailyTick(state, theme, story, ctx = {}) {
   }
   dogStories(state, theme, story, day, today); // příběhy psů (Trench Dog): jen vojáci se psem
   awardHouseBadges(state, theme); // odznaky rodu (zůstávají v rodu)
+  awardServiceMedals(state, theme); // medaile za čas na frontě (14 / 30 / 60 dní), osobní
   const news = [...(state.news || []).filter((n) => n.day >= day - 1), ...raid.news, ...fight.news]; // zprávy o dobytí kóty jdou první
   // pošta: hráč „posílá“ svému vojákovi dopis z domova; kdo ho včera dostal, má o něm zápis (v novinách se nezmiňuje)
   const readers = state.soldiers.filter((s) => s.letter === day - 1 && s.status !== 'fallen');
@@ -662,7 +663,7 @@ export function leaderboards(state, theme, n = 20) {
     return (theme?.factions || [0, 1]).flatMap((_, f) => all.filter(([s]) => s.faction === f).slice(0, n))
       .sort((a, b) => b[1] - a[1] || rank(a[0], b[0])).map(([s, v]) => row(s, v));
   };
-  const honours = (x) => (x.medals || []).length + (x.titles || []).length;
+  const honours = (x) => (x.medals || []).filter((m) => !/^days\d+$/.test(m)).length + (x.titles || []).length; // medaile za čas na frontě se do žebříčku vyznamenání nepočítají (měl by je skoro každý)
   const killedBy = new Map();
   for (const s of state.soldiers) for (const c of [...(s.fallen || []).map((p) => p.cause), s.status === 'fallen' ? s.cause : null]) if (c?.by && c.kind === 'shot') killedBy.set(c.by, (killedBy.get(c.by) || 0) + 1);
   const days = (s) => Math.max(0, state.day - s.enlisted) + 1; // dnešní den se počítá: kdo narukoval dnes, je na frontě 1. den

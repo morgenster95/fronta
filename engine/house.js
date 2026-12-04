@@ -31,6 +31,23 @@ export function awardHouseBadges(state, theme) {
   return out;
 }
 
+// Medaile za čas na frontě (4. 12., uživatel: jako ostatní medaile, ne jen odznak rodu): osobní, kdo žije na frontě 14 / 30 / 60 dní v kuse (od narukování
+// nynějšího vojáka), dostane medaili days14 / days30 / days60 do `s.medals`. Nepřechází na nástupce (nástupce začíná od 1. dne).
+export function awardServiceMedals(state, theme) {
+  const defs = (theme.house?.badges || []).filter((d) => d.days);
+  const out = [];
+  for (const s of state.soldiers) {
+    if (s.status === 'fallen') continue;
+    const d = Math.max(0, state.day - (s.enlisted || 0)) + 1;
+    for (const def of defs) {
+      if (d < def.days || (s.medals || []).includes(def.id)) continue;
+      s.medals = [...(s.medals || []), def.id];
+      out.push({ handle: s.handle, id: def.id });
+    }
+  }
+  return out;
+}
+
 // Oznámení „tvůj voják padl, nastoupil nástupce“ (čte ingest/poll-comments.mjs a odpoví pod náborový komentář hráče)
 export function noticeDeath(state, heir) {
   const p = heir.fallen?.at(-1);

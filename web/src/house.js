@@ -33,6 +33,7 @@ export function initHouse({ theme, roster, soldiers, show, loadRecord, loadOlder
       const v = (roster.victories || []).find((x) => x.id === m.slice(4));
       return ['🎖', v?.name ?? 'Battle honour', 'Fought on the winning side'];
     }
+    if (/^days\d+$/.test(m)) { const d = badgeDef(m); if (d) return [d.icon, d.name, d.desc]; }
     return ['🎖', m, ''];
   };
   const causeText = (c) => {
