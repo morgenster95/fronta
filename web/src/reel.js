@@ -245,6 +245,14 @@ export function startReel({ name, app, cam, life, map, theme, soldiers, ui, tick
       window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
     });
   }
+  if (name === 'storm') {
+    // výzva RAID + Storm Platoon (4. 12.) (reel-storm.js)
+    return import('./reel-storm.js').then(async ({ startStormReel }) => {
+      await startStormReel({ cam, life, map, theme, soldiers, tex, anims });
+      const frame = window.__reel.frame;
+      window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
+    });
+  }
   if (name === 'front24') {
     // Day reel Day 24 (3. 12.): letadlo z jihu, papíry, dopis, spojenectví (reel-front24.js)
     return import('./reel-front24.js').then(async ({ startDay24Reel }) => {
