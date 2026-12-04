@@ -1,0 +1,102 @@
+{
+ "seconds": 103.6,
+ "voice": "en-GB-RyanNeural",
+ "lines": [
+  [
+   0.6,
+   4.47,
+   "Fog covered the front. Men could hear each other, and could not see each other.",
+   "cold"
+  ],
+  [
+   5.32,
+   4.95,
+   "On one side, someone sang. On the other, someone sang the next line.",
+   "cold2"
+  ],
+  [
+   10.52,
+   2.8,
+   "This is Front News. Day seven.",
+   "ident"
+  ],
+  [
+   13.57,
+   7.77,
+   "The front voted. What does your side need most? Both armies gave the same answer. Pillboxes.",
+   "vote"
+  ],
+  [
+   21.59,
+   8.43,
+   "Hegemony, forty-six votes to twenty-three. Concord, forty-six to seven. Concrete would go up along both lines.",
+   "vote2"
+  ],
+  [
+   30.27,
+   6.31,
+   "On Hill 304, the spotters in the tree watched for one more day. Thirty-two men were hit from it.",
+   "tree"
+  ],
+  [
+   36.83,
+   5.67,
+   "The Hegemony wire had climbed back to thirty-three percent. The wiring parties kept working.",
+   "wire"
+  ],
+  [
+   42.75,
+   5.87,
+   "Roland Acquillae bought War Bonds and put his own money behind the line. The front remembers its friends.",
+   "thanks"
+  ],
+  [
+   48.87,
+   4.55,
+   "Day seven cost the Hegemony seven soldiers. The Concord lost ten.",
+   "fall"
+  ],
+  [
+   53.67,
+   6.23,
+   "One of them was Felix Kagr. He was the first man to answer for the Concord, on the first night of the war.",
+   "fall2"
+  ],
+  [
+   60.15,
+   10.59,
+   "On sentry, Felix Kagr sang under his breath. Across the wire, somebody sang the next line. Then a Hegemony sniper, Wendel Mole Freddie, fired once.",
+   "fall3"
+  ],
+  [
+   70.99,
+   7.53,
+   "His family sent another Kagr, Konrad Crow. He pinned on the First Wave ribbon, and wrapped the paper that came with it in oilcloth.",
+   "fall4"
+  ],
+  [
+   78.77,
+   6.61,
+   "The hospitals held. Five men on stretchers for the Hegemony, eight for the Concord, and the medics reached every one.",
+   "ward"
+  ],
+  [
+   85.63,
+   5.9,
+   "Thirty-three new soldiers came up the line. Fourteen for the Hegemony, nineteen for the Concord.",
+   "new"
+  ],
+  [
+   91.78,
+   4.25,
+   "In the race for Blackwater Canal, the Concord led twenty-eight kills to fourteen.",
+   "race"
+  ],
+  [
+   96.28,
+   3.89,
+   "This was Front News. Next time: the guns answer.",
+   "out"
+  ]
+ ]
+}
