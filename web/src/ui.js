@@ -465,7 +465,7 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom }) {
         const key = `signup:${kind}:${day}:${s.handle}`;
         let done = false;
         try { done = localStorage.getItem(key) === '1'; } catch { /* bez úložiště */ }
-        const hurt = kind === 'RAID' ? !!s.wounded || !!rec?.wound : kind === 'WIRE' ? !!rec?.wound && rec.wound.sev !== 'light' : false;
+        const hurt = kind === 'RAID' && !!s.wounded; // ostatní kontroly (těžce raněný na drát) udělá smyčka stejně jako u komentáře
         const b = document.createElement('button');
         b.className = 'primary';
         const label = () => { b.textContent = done ? `\u2713 You\u2019re on the list (${LBL[kind][1]}). The front confirms in a few minutes.` : LBL[kind][0]; };
