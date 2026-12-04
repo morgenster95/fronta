@@ -21,6 +21,7 @@ import { awardFirstThousand, inheritMedals, switchFaction, grantSupport, grantSt
 import { volunteer, raidReply } from '../engine/valley.js';
 import { wiringReturns, joinWiring } from '../engine/wiring.js';
 import { joinGas } from '../engine/gas.js';
+import { awardServiceMedals } from '../engine/house.js';
 import { joinRaid } from '../engine/nightraid.js';
 import { build, fillBeds } from '../engine/battle.js';
 import { rewriteWorld } from '../engine/world.js';
@@ -567,6 +568,8 @@ async function main() {
       // dobrovolník na výpravu z webu (tlačítko Volunteer), platí jen pro právě otevřenou výpravu
       if (typeof p.volunteer === 'string' && p.volunteer === state.valley?.open?.id) console.log(`⚑ výprava (web) @${s.handle}: ${volunteer(state, theme, s, 'web').reason}`);
     }
+    const sm = awardServiceMedals(state, theme); // medaile za čas na frontě hned, ne až v denním tahu (4. 12.)
+    if (sm.length) console.log(`🎖 medaile za čas na frontě: ${sm.length}`);
     state.profilesSyncedAt = new Date().toISOString();
   } catch (e) {
     console.warn('Firestore:', e.message);
