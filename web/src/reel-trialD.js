@@ -14,6 +14,9 @@ const files = import.meta.glob('../../marketing/reels/trialD.vo.json', { eager: 
 const CSS = `${BASE}${FX_CSS}
 #td-top { left: 4%; right: 4%; top: 13%; text-align: center; font-family: 'Silkscreen', monospace; font-size: 48px; line-height: 1.07; color: #e3d9c3; text-shadow: 5px 5px 0 #0e0d0c; }
 #td-top b { color: #d98f3f; font-weight: 400; }
+#td-t2 { left: 4%; right: 4%; top: 34%; text-align: center; font-family: 'Silkscreen', monospace; font-size: 66px; line-height: 1.02; color: #c8553d; text-shadow: 6px 6px 0 #0e0d0c; opacity: 0; }
+#td-dead { left: 6%; right: 6%; top: 62%; text-align: center; background: rgba(14,13,12,0.9); border: 4px solid #a33b2b; padding: 10px 6px; opacity: 0; font-family: 'Silkscreen', monospace; }
+#td-dead b { display: block; font-size: 92px; font-weight: 400; line-height: 1; color: #c8553d; } #td-dead span { font-size: 24px; color: #e3d9c3; letter-spacing: 0.08em; }
 .td-art { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; object-fit: cover; opacity: 0; }
 #rw-cine { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; object-fit: cover; opacity: 0; }
 .td-tag { position: absolute; transform: translate(-50%, -100%); font-family: 'Silkscreen', monospace; font-size: 26px; padding: 6px 12px; background: rgba(14,13,12,0.92); border: 3px solid #d98f3f; white-space: nowrap; color: #e3d9c3; opacity: 0; text-align: center; }
@@ -98,6 +101,7 @@ export async function startTrialDReel({ cam, life, map, theme, soldiers, tex, an
   const T = map.tile;
   const real = soldiers.filter((s) => !s.vacant && s.handle);
   const N = real.length;
+  const fallen = roster?.fallen ? roster.fallen[0] + roster.fallen[1] : 0;
   const nTxt = N >= 1000 ? `${(Math.floor(N / 500) * 500).toLocaleString('en-US')}` : String(N);
   const front = (f) => soldiers.filter((s) => s.faction === f && s.slot?.line === 'front').sort((a, b) => a.x - b.x);
   const fC = front(1), mC = fC[Math.floor(fC.length / 2)] || real[0];
@@ -116,14 +120,17 @@ export async function startTrialDReel({ cam, life, map, theme, soldiers, tex, an
   const CARDS = [
     [tt.real + 0.15, tt.share - 0.1, dogA, 'CYRIL MACE', ['Courier · Concord', 'War Bonds ribbon', 'Field Post'], 'Trench Dog: Skipper, Jack Russell terrier', mace],
   ];
-  const K = [[0, mC.x, mC.y - 50, 2.3], [tt.spawn - 0.01, mC.x + 70, mC.y - 50, 2.5]];
+  const hk = tt.spawn;
+  const K = [[0, mC.x, mC.y - 50, 3.0], [hk * 0.33 - 0.01, mC.x + 40, mC.y - 50, 3.3],
+    [hk * 0.33, mC.x - 260, mC.y - 50, 2.6, 'cut'], [hk * 0.66 - 0.01, mC.x - 200, mC.y - 50, 2.9],
+    [hk * 0.66, mC.x + 230, mC.y - 50, 2.8, 'cut'], [hk - 0.01, mC.x + 270, mC.y - 50, 3.1]];
   K.push([tt.spawn, you.x, you.y - 36, 4.6, 'cut'], [SPAWN + 1.0, you.x, you.y - 36, 4.9]);
   K.push([CARDS[0][0], mace.x, mace.y - 14, 5.4, 'cut'], [tt.share - 0.01, mace.x + 8, mace.y - 14, 5.8]);
   K.push([tt.share, mC.x, mC.y - 50, 2.4, 'cut'], [tt.raid - 0.01, mC.x + 60, mC.y - 50, 2.6]);
   K.push([tt.raid, mC.x, mC.y - 40, 2.0, 'cut'], [tt.news - 0.01, mC.x + 40, mC.y - 40, 2.1], [tt.news, mC.x - 30, mC.y - 40, 2.0, 'cut'], [END, mC.x + 60, mC.y - 40, 2.2]);
   const camAt = camPath(K);
   const sub = subtitles(vo);
-  const fx = transitions([[tt.spawn, 'whip'], [tt.real, 'whip'], [tt.share, 'whip'], [tt.raid, 'black', 0.35], [tt.wire, 'whip'], [tt.south, 'black', 0.4], [tt.news, 'whip'], [tt.cta, 'flash']]);
+  const fx = transitions([[tt.spawn * 0.33, 'flash'], [tt.spawn * 0.66, 'flash'], [tt.spawn, 'whip'], [tt.real, 'whip'], [tt.share, 'whip'], [tt.raid, 'black', 0.35], [tt.wire, 'whip'], [tt.south, 'black', 0.4], [tt.news, 'whip'], [tt.cta, 'flash']]);
   const booms = [[0.05, mC.x + 30, mC.y - 70, true], [0.55, mC.x - 90, mC.y - 110, false], [1.0, mC.x + 120, mC.y - 40, true], [1.6, mC.x - 40, mC.y - 140, false], [2.2, mC.x + 60, mC.y - 100, true], [3.0, mC.x - 20, mC.y - 90, true], [3.6, mC.x + 90, mC.y - 120, false], [4.2, mC.x - 70, mC.y - 60, true]];
   const base = real.filter((s) => s.slot?.line === 'front' && Math.abs(s.x - mC.x) < 160).slice(0, 8);
   const shots = [...base.map((s, i) => [0.1 + i * 0.3, s]), ...base.map((s, i) => [tt.news + 0.3 + i * 0.35, s]), ...base.map((s, i) => [tt.share + 0.2 + i * 0.4, s])].sort((a, b) => a[0] - b[0]);
@@ -141,7 +148,9 @@ export async function startTrialDReel({ cam, life, map, theme, soldiers, tex, an
   root.id = 'rd';
   root.innerHTML = `
     <div id="td-flash"></div>
-    <div id="td-top">I GAVE <b>${nTxt} STRANGERS</b><br>A GUN.<br>THEY GAVE ME<br>A WAR.</div>
+    <div id="td-top">I GAVE <b>${nTxt} STRANGERS</b><br>A GUN.</div>
+    <div id="td-t2">THEY GAVE<br>ME A WAR.</div>
+    <div id="td-dead"><b>0</b><span>SOLDIERS HAVE FALLEN</span></div>
     <div id="td-bub"><div class="u">@you<span>now</span></div><div class="c"></div></div>
     <div id="td-you" class="td-tag">@YOU<small>Concord rifleman · just enlisted</small></div>
     <div id="td-card"></div>
@@ -188,6 +197,12 @@ export async function startTrialDReel({ cam, life, map, theme, soldiers, tex, an
     const tp = $('#td-top');
     tp.style.opacity = t < tt.spawn ? 1 : 0;
     tp.style.transform = `scale(${1 + 0.12 * clamp01(1 - t / 0.25)})`;
+    // háček: druhá rána („THEY GAVE ME A WAR.“) a počítadlo padlých
+    const t2 = tt.spawn * 0.45;
+    show('#td-t2', t >= t2 && t < tt.spawn ? 1 : 0);
+    $('#td-t2').style.transform = `scale(${1 + 0.25 * clamp01(1 - (t - t2) / 0.22)})`;
+    show('#td-dead', win(t, 0.25, tt.spawn - 0.05, 0.1));
+    $('#td-dead b').textContent = Math.round(fallen * easeOut(clamp01((t - 0.25) / 1.6))).toLocaleString('en-US');
     // komentář → voják
     const bub = $('#td-bub');
     const drop = easeOut(clamp01((t - (SPAWN - 0.45)) / 0.45));
