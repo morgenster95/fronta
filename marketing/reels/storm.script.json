@@ -1,0 +1,14 @@
+{
+ "seconds": 40,
+ "auto": true,
+ "drums": ["hook", [], "cta"],
+ "lines": [
+  [0.3, "Tonight, men will crawl out into the dark.", "hook"],
+  [0, "Not every one of them comes back.", "fear"],
+  [0, "A grenade. A bayonet. Silence. Then run home.", "jump"],
+  [0, "Come back alive three nights, and the army gives you a name.", "three"],
+  [0, "Storm Platoon.", "storm"],
+  [0, "Nobody can sign up for it. You can only earn it.", "earn"],
+  [0, "Comment RAID. Tonight. And come back.", "cta"]
+ ]
+}
