@@ -63,21 +63,26 @@ const CATS = [
 const main = async () => {
   const guild = DRY ? { id: 'G' } : await api('GET', `/guilds/${GUILD}`);
   const everyone = guild.id;
+  // lze spustit znovu: co už existuje (podle jména), se nevytváří podruhé
+  const haveRoles = DRY ? [] : await api('GET', `/guilds/${GUILD}/roles`), haveCh = DRY ? [] : await api('GET', `/guilds/${GUILD}/channels`);
   const role = {};
-  for (const [name, color, hoist] of ROLES) role[name] = (await api('POST', `/guilds/${GUILD}/roles`, { name, color, hoist, mentionable: name === 'Storm Platoon' })).id;
+  for (const [name, color, hoist] of ROLES) role[name] = (haveRoles.find((r) => r.name === name) || await api('POST', `/guilds/${GUILD}/roles`, { name, color, hoist, mentionable: name === 'Storm Platoon' })).id;
   const deny = (id) => ({ id, type: 0, allow: '0', deny: String(P.VIEW) });
   const allow = (id, extra = 0n) => ({ id, type: 0, allow: String(P.VIEW | P.HISTORY | extra), deny: '0' });
   const readonly = [{ id: everyone, type: 0, allow: String(P.VIEW | P.HISTORY | P.REACT), deny: String(P.SEND) }];
   for (const c of CATS) {
     let ow = [];
     if (c.side) ow = [deny(everyone), allow(role[c.side], P.SEND), allow(role.Command, P.SEND)];
-    const cat = await api('POST', `/guilds/${GUILD}/channels`, { name: c.name, type: 4, permission_overwrites: ow });
+    const cat = haveCh.find((x) => x.type === 4 && x.name.toLowerCase() === c.name.toLowerCase()) || await api('POST', `/guilds/${GUILD}/channels`, { name: c.name, type: 4, permission_overwrites: ow });
     for (const [name, kind, topic, opt = {}] of c.ch) {
       let pow = undefined;
       if (opt.readonly) pow = readonly;
       if (opt.roles) pow = [deny(everyone), ...opt.roles.map((r) => allow(role[r], P.SEND))];
       if (opt.side) pow = [deny(everyone), allow(role[opt.side], P.CONNECT | P.SPEAK), allow(role.Command, P.CONNECT | P.SPEAK)];
-      const ch = await api('POST', `/guilds/${GUILD}/channels`, { name, type: kind === 'voice' ? 2 : 0, parent_id: cat.id, topic: kind === 'voice' ? undefined : topic, permission_overwrites: pow });
+      const slug = kind === 'voice' ? name : name.toLowerCase();
+      const old = haveCh.find((x) => x.parent_id === cat.id && x.name.toLowerCase() === slug.replace(/ /g, '-').toLowerCase());
+      const ch = old || await api('POST', `/guilds/${GUILD}/channels`, { name, type: kind === 'voice' ? 2 : 0, parent_id: cat.id, topic: kind === 'voice' ? undefined : topic, permission_overwrites: pow });
+      if (opt.msg && !DRY) { const had = await api('GET', `/channels/${ch.id}/messages?limit=1`); if (had.length) continue; }
       if (opt.msg) await api('POST', `/channels/${ch.id}/messages`, { content: opt.msg });
     }
   }
