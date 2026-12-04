@@ -31,11 +31,44 @@ Your soldier lives on the front: https://mudandiron.app
 Every day at 13:00 UTC the Trench Gazette reports who fell, who was wounded and who held the line.
 Comment RAID under a raid post to go over the top at night. Come back alive three times and you may join the Storm Platoon.
 Pick your side in **Channels & Roles** (top of the channel list) to get your trench.`;
+const FAQ = `**FAQ**
+**How do I join?** Comment HEGEMONY or CONCORD under any post at @mudandiron. Your soldier appears on the map at https://mudandiron.app
+**Can I pick a role?** Yes. Add it to your comment, for example "CONCORD medic" or "HEGEMONY sniper". The first choice is free.
+**What are hills?** Both sides race for hills. The side that recruits 300 new soldiers first takes it and wins a reward. Some hills are won by kills instead.
+**What happens when my soldier dies?** The story goes on. A new recruit takes the place and continues the family diary.
+**What is the Gazette?** The daily report at 13:00 UTC: who fell, who was wounded, who held the line.
+**Can I change sides?** Ask in #ask-command. Role changes are done on your soldier card on the website.
+**Does paying help me win?** No. Supporters get ribbons, stars and a trench dog. Never a battle advantage.`;
+const ROLES_GUIDE = `**ROLES ON THE FRONT**
+Rifleman: the backbone. Fires 3 shots a day.
+Machine gunner: pins the enemy down, great at holding a line.
+Sniper: rare and deadly, picks off key targets.
+Medic: keeps the wounded alive. Without medics, the beds and stretchers fill up fast.
+Sapper: mends and cuts wire, wins fights at the wire.
+Signaller: calls counter-fire on enemy shooters and shells.
+Runner: carries orders and letters between trenches.
+Lieutenant: leads a squad. Cannot be requested, the front chooses them.
+Cook: eases the load on medics with lightly wounded men.
+Chaplain: comforts the wounded, even the badly hurt.`;
+const MSG = {
+  general: 'Welcome to the mess. Say hello: which side, which role, and the best (or worst) thing that happened to your soldier so far?',
+  'raid-reports': 'Night raids are the most dangerous thing on the front. Comment RAID under a raid post, then come back here and tell us how it went. Survivors only, ghosts are welcome too.',
+  'soldier-stories': 'Share your soldier diary entries here: the funny ones, the sad ones, the last stands. Screenshots from https://mudandiron.app are perfect.',
+  'posters-and-art': 'Propaganda posters, fan art and screenshots from the front. Winners of poster contests may be shown in our videos.',
+  ideas: 'One idea per message, short and concrete. Best ideas get votes and sometimes get built. Add a thumbs-up to the ones you like.',
+  bugs: 'Found a bug? Tell us: what you did, what happened, what you expected, and a screenshot. Mention your handle if it is about your soldier.',
+  'ask-command': 'Questions about the game, your soldier, side changes or this server. Command reads everything.',
+  'hegemony-trench': 'Hegemony only. Steel and rust. Plan the next push, share news, keep spirits high.',
+  'concord-trench': 'Concord only. Olive and gold. Hold the line, share news, keep spirits high.',
+  'trench-gazette': 'The daily Gazette lands here at 13:00 UTC. Talk about it in #general.',
+};
 const CATS = [
   { name: 'START HERE', ch: [
     ['welcome', 'text', 'Welcome to the front. Read the rules, pick your side.', { readonly: true, msg: 'Welcome, recruit. This is the official Discord of **MUD & IRON**, the war in the comments.\nPlay: https://mudandiron.app  |  Instagram: @mudandiron\nPick your side under **Channels & Roles**, then read #rules and #how-to-play.' }],
     ['rules', 'text', 'The rules of the front.', { readonly: true, msg: RULES }],
     ['how-to-play', 'text', 'How the war works in 5 lines.', { readonly: true, msg: HOWTO }],
+    ['faq', 'text', 'Quick answers: roles, hills, wounded, how to change side.', { readonly: true, msg: FAQ }],
+    ['roles-guide', 'text', 'Every role on the front and what it does.', { readonly: true, msg: ROLES_GUIDE }],
     ['announcements', 'text', 'News from Command: updates, new features, events.', { readonly: true }],
     ['links', 'text', 'Game, Instagram, Patreon. Everything official.', { readonly: true, msg: 'Game: https://mudandiron.app\nInstagram: @mudandiron\nSupport the war (Patreon): https://www.patreon.com/cw/MudandIron' }],
   ] },
@@ -53,13 +86,9 @@ const CATS = [
     ['bugs', 'text', 'Something broken on the map or in the Gazette? Report it here.'],
     ['ask-command', 'text', 'Questions for Command. We read everything.'],
   ] },
-  { name: 'SUPPORTERS', ch: [
-    ['war-bonds-lounge', 'text', 'For all supporters (War Bonds and up). Thank you.', { roles: ['War Bonds', 'Field Post', "Officers' Mess", 'Command'] }],
-    ['field-post', 'text', 'Behind the scenes and early peeks for Field Post and up.', { roles: ['Field Post', "Officers' Mess", 'Command'] }],
-    ['officers-mess', 'text', 'The Officers\' Mess. Vote on future features here.', { roles: ["Officers' Mess", 'Command'] }],
-  ] },
   { name: 'VOICE', ch: [['Mess Hall', 'voice'], ['Hegemony Dugout', 'voice', null, { side: 'Hegemony' }], ['Concord Dugout', 'voice', null, { side: 'Concord' }]] },
 ];
+const SUPPORTERS = null; // supporter kanály a role jsou zatím skryté (4. 12.), vrátit až bude Patreon integrace dořešená
 const main = async () => {
   const guild = DRY ? { id: 'G' } : await api('GET', `/guilds/${GUILD}`);
   const everyone = guild.id;
@@ -79,12 +108,20 @@ const main = async () => {
       if (opt.readonly) pow = readonly;
       if (opt.roles) pow = [deny(everyone), ...opt.roles.map((r) => allow(role[r], P.SEND))];
       if (opt.side) pow = [deny(everyone), allow(role[opt.side], P.CONNECT | P.SPEAK), allow(role.Command, P.CONNECT | P.SPEAK)];
+      if (MSG[name] && !opt.msg) opt.msg = MSG[name];
       const slug = kind === 'voice' ? name : name.toLowerCase();
       const old = haveCh.find((x) => x.parent_id === cat.id && x.name.toLowerCase() === slug.replace(/ /g, '-').toLowerCase());
       const ch = old || await api('POST', `/guilds/${GUILD}/channels`, { name, type: kind === 'voice' ? 2 : 0, parent_id: cat.id, topic: kind === 'voice' ? undefined : topic, permission_overwrites: pow });
       if (opt.msg && !DRY) { const had = await api('GET', `/channels/${ch.id}/messages?limit=1`); if (had.length) continue; }
-      if (opt.msg) await api('POST', `/channels/${ch.id}/messages`, { content: opt.msg });
+      if (opt.msg) { const m = await api('POST', `/channels/${ch.id}/messages`, { content: opt.msg }); if (!DRY) await api('PUT', `/channels/${ch.id}/pins/${m.id}`).catch(() => {}); }
     }
+  }
+  // supporter kategorie a role zatím skryté: kategorie jen pro Command, role se nezobrazují v seznamu
+  if (!DRY) {
+    for (const x of haveCh.filter((c) => c.type === 4 && c.name.toLowerCase() === 'supporters')) await api('PATCH', `/channels/${x.id}`, { permission_overwrites: [{ id: everyone, type: 0, allow: '0', deny: String(P.VIEW) }, { id: role.Command, type: 0, allow: String(P.VIEW), deny: '0' }] });
+    for (const n of ['Officers\' Mess', 'Field Post', 'War Bonds', 'Storm Platoon']) await api('PATCH', `/guilds/${GUILD}/roles/${role[n]}`, { hoist: false });
+    // ikona bota = ikona hry
+    try { const fs = await import('node:fs'); const b64 = fs.readFileSync(new URL('../marketing/promo/discord_icon_512.png', import.meta.url)).toString('base64'); await api('PATCH', '/users/@me', { avatar: `data:image/png;base64,${b64}` }); console.log('Ikona bota nastavena.'); } catch (e) { console.log('Ikona bota se nenastavila:', e.message); }
   }
   console.log('Hotovo. Ručně: zapni Community + Onboarding (výběr strany přidělí roli Hegemony/Concord), roli Recruit dej všem při vstupu, Command přiřaď sobě.');
 };

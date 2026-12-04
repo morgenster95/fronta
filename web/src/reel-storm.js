@@ -2,9 +2,9 @@
 import { CSS as BASE } from './reel-day1.js';
 import { FX_CSS, cues, camPath, subtitles, transitions, fxLayers, slam, clamp01 } from './reel-kit.js';
 import { makeStormScenes } from './cinema-storm.js';
-import script from '../../marketing/reels/storm.script.json';
+const scripts = import.meta.glob('../../marketing/reels/storm*.script.json', { eager: true, import: 'default' });
 
-const files = import.meta.glob('../../marketing/reels/storm.vo.json', { eager: true, import: 'default' });
+const files = import.meta.glob('../../marketing/reels/storm*.vo.json', { eager: true, import: 'default' });
 
 const CSS = `${BASE}${FX_CSS}
 #st-night { position: absolute; inset: 0; background: rgba(40,46,90,0.42); mix-blend-mode: multiply; }
@@ -21,8 +21,10 @@ const CSS = `${BASE}${FX_CSS}
 #st-cta .url { font-family: 'Silkscreen', monospace; font-size: 24px; color: #e3d9c3; margin-top: 10px; border-top: 2px solid #524a3f; padding-top: 10px; }
 `;
 
-export async function startStormReel({ cam, life, map, soldiers, tex, anims }) {
-  let vo = files['../../marketing/reels/storm.vo.json'];
+export async function startStormReel({ cam, life, map, soldiers, tex, anims, variant = 'storm' }) {
+  const swap = variant === 'storm2';
+  const script = scripts[`../../marketing/reels/${variant}.script.json`] || scripts['../../marketing/reels/storm.script.json'];
+  let vo = files[`../../marketing/reels/${variant}.vo.json`];
   if (!vo) {
     let c = 0;
     vo = { lines: script.lines.map(([at, text, id]) => { const s = Math.max(at, c), d = text.length / 15 + 0.2; c = s + d + 0.25; return [s, d, text, id]; }) };
@@ -55,7 +57,7 @@ export async function startStormReel({ cam, life, map, soldiers, tex, anims }) {
   function frame(t) {
     const f = fx(t);
     paint({ ...f, black: Math.max(f.black, t > END - 0.6 ? clamp01((t - END + 0.6) / 0.5) : 0) }, 0);
-    const scn = t < tt.jump ? ['crawl', t] : t < tt.nade ? ['trench', 'shovel', t - tt.jump] : t < tt.shot ? ['trench', 'nade', t - tt.nade] : t < tt.home ? ['trench', 'shot', t - tt.shot] : t < tt.three ? ['home', t - tt.home] : ['patches', t - tt.three];
+    const scn = t < tt.jump ? ['crawl', t, false, swap] : t < tt.nade ? ['trench', 'shovel', t - tt.jump, swap] : t < tt.shot ? ['trench', 'nade', t - tt.nade, swap] : t < tt.home ? ['trench', 'shot', t - tt.shot, swap] : t < tt.three ? ['home', t - tt.home, swap] : ['patches', t - tt.three];
     sc.draw(...scn);
     show('#st-art', 1);
     slam($('#st-rule'), t, tt.three + 0.2, tt.storm - 0.1, 1.2, -2);

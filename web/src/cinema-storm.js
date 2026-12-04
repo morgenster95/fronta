@@ -33,7 +33,10 @@ export async function makeStormScenes(tex = {}, anims = {}) {
     crawlS: A('hegemony', 'crawl', 'south'), runS: A('hegemony', 'run', 'south'), runN: A('hegemony', 'run', 'north'), crawlN: A('hegemony', 'crawl', 'north'),
     hFireS: A('hegemony', 'fire', 'south'), hFallS: A('hegemony', 'fall', 'south'), hGrenS: A('hegemony', 'grenade', 'south'),
     cFireN: A('concord', 'fire', 'north'), cDieN: A('concord', 'die', 'north'), cDuckN: A('concord', 'duck', 'north'), cKneelN: A('concord', 'kneel', 'north'),
-    cDieE: A('concord', 'die', 'east') };
+    cDieE: A('concord', 'die', 'east'),
+    // varianta „swap“: Hegemonie brání (míří na jih), Concord útočí zespodu (míří na sever)
+    hDuckS: A('hegemony', 'duck', 'south'), hDieW: A('hegemony', 'die', 'west'), cGrenN: A('concord', 'grenade', 'north'),
+    crawlCN: A('concord', 'crawl', 'north'), runCS: A('concord', 'run', 'south'), conS: await S('concord', 'south'), hegN: await S('hegemony', 'north') };
   const stars = (h, n) => { for (let k = 0; k < n; k++) px(hash(k, 5, 9) > 0.6 ? P.white : P.pale, Math.round(hash(k, 1, 9) * W), Math.round(hash(k, 2, 9) * h * 0.8)); };
   const sandbags = (x0, x1, y) => { const dirt = [P.mud1, P.mud2, P.mud3, P.olive2, P.sand]; for (let x = x0; x < x1; x += 7) for (let r = 0; r < 2; r++) { const xx = x + (r % 2) * 3, n = hash(xx, y + r, 41); if (n < 0.07) continue; const yy = y + r * 4 + (n > 0.8 ? 1 : 0), col = n < 0.4 ? P.mud3 : dirt[Math.floor(hash(xx, r, 42) * dirt.length)]; px(P.ink, xx, yy, 8, 5); px(col, xx + 1, yy + 1, 6, 3); if (n > 0.5) px(P.mud0, xx + 1, yy + 2, 3, 2); } };
   const wireCoil = (x, y) => { for (let k = 0; k < 14; k++) { px(P.mud3, x + k, y + Math.round(Math.sin(k * 1.2) * 2)); } px(P.ink, x - 1, y - 3, 1, 7); px(P.ink, x + 14, y - 3, 1, 7); };
@@ -58,58 +61,73 @@ export async function makeStormScenes(tex = {}, anims = {}) {
 
   const scenes = {
     // ---- noc, světlice, raideři se plazí k nepřátelskému valu (všichni nahoru) ----
-    crawl(t, run) {
+    // běžná varianta: Hegemonie se plazí k nepříteli DOLŮ (tváří k nepřátelskému zákopu); swap: Concord se plazí NAHORU k zákopu Hegemonie
+    crawl(t, run, swap) {
       size(135, 240);
-      const hy = 70;
-      field(0, 0, W, hy, [P.ink, P.navy, P.dark], (x, y) => (y / hy) ** 1.2 + 0.05 * hash(x >> 2, y >> 1, 3)); stars(60, 50);
       const fx = 28 + ((t * 9) % 90), fy = 8 + ((t * 11) % 60);
       const lit = (x, y) => clamp(1 - Math.hypot(x - fx, (y - fy) * 0.6) / 120) * (0.6 + 0.4 * Math.sin(t * 7));
-      field(0, hy, W, H, [P.ink, P.mud0, P.mud1, P.mud2], (x, y) => 0.1 + 0.55 * lit(x, y) + 0.12 * hash(x >> 2, y >> 2, 6));
-      for (let x = 0; x < W; x += 2) px(P.ink, x, hy - 1 - (hash(x >> 2, 2, 2) > 0.6 ? 1 : 0), 2, 3);
-      for (let k = 0; k < 6; k++) if (Math.floor(t * 5 + k) % 4 === 0) { const x = 8 + k * 22; px(P.yellow, x, hy - 1); px(P.white, x, hy - 2); }
-      for (let x = 0; x < W; x += 7) { px(P.mud3, x, 100, 1, 3); px(P.mud3, x + 1, 99, 5, 1); px(P.mud2, x + 2, 101, 3, 1); }
-      for (const [cx, cy] of [[22, 128], [100, 120], [64, 150], [112, 170], [14, 188]]) { px(P.ink, cx - 6, cy, 13, 3); px(P.mud0, cx - 4, cy - 1, 9, 1); }
-      for (const [x0, y0, ph] of [[18, 196, 0], [50, 176, 1], [84, 192, 2], [116, 170, 3]]) putF(at(run ? sp.runN : sp.crawlN, t + ph * 0.3, run ? 9 : 6) || sp.hegS, x0, y0 - t * (run ? 22 : 5.5));
+      if (swap) {
+        const hy = 70;
+        field(0, 0, W, hy, [P.ink, P.navy, P.dark], (x, y) => (y / hy) ** 1.2 + 0.05 * hash(x >> 2, y >> 1, 3)); stars(60, 50);
+        field(0, hy, W, H, [P.ink, P.mud0, P.mud1, P.mud2], (x, y) => 0.1 + 0.55 * lit(x, y) + 0.12 * hash(x >> 2, y >> 2, 6));
+        for (let x = 0; x < W; x += 2) px(P.ink, x, hy - 1 - (hash(x >> 2, 2, 2) > 0.6 ? 1 : 0), 2, 3);
+        for (let k = 0; k < 6; k++) if (Math.floor(t * 5 + k) % 4 === 0) { const x = 8 + k * 22; px(P.yellow, x, hy - 1); px(P.white, x, hy - 2); }
+        for (let x = 0; x < W; x += 7) { px(P.mud3, x, 100, 1, 3); px(P.mud3, x + 1, 99, 5, 1); px(P.mud2, x + 2, 101, 3, 1); }
+        for (const [cx, cy] of [[22, 128], [100, 120], [64, 150], [112, 170], [14, 188]]) { px(P.ink, cx - 6, cy, 13, 3); px(P.mud0, cx - 4, cy - 1, 9, 1); }
+        for (const [x0, y0, ph] of [[18, 196, 0], [50, 176, 1], [84, 192, 2], [116, 170, 3]]) putF(run ? at(sp.runCS, t + ph * 0.3, 9) : at(sp.crawlCN, t + ph * 0.3, 6), x0, run ? y0 - 140 + t * 22 : y0 - t * 5.5);
+      } else {
+        field(0, 0, W, H, [P.ink, P.mud0, P.mud1, P.mud2], (x, y) => 0.12 + 0.55 * lit(x, y) + 0.14 * hash(x >> 2, y >> 2, 6));
+        for (let x = 0; x < W; x += 7) { px(P.mud3, x, 140, 1, 3); px(P.mud3, x + 1, 139, 5, 1); px(P.mud2, x + 2, 141, 3, 1); }   // drát
+        for (const [cx, cy] of [[22, 50], [100, 70], [64, 108], [112, 30], [14, 122]]) { px(P.ink, cx - 6, cy, 13, 3); px(P.mud0, cx - 4, cy - 1, 9, 1); }
+        field(0, 196, W, H, [P.ink, P.mud0], (x, y) => 0.3 + 0.3 * hash(x >> 1, y >> 1, 4)); sandbags(0, W, 200); sandbags(0, W, 208);  // nepřátelský okop dole
+        for (let k = 0; k < 6; k++) if (Math.floor(t * 5 + k) % 4 === 0) { const x = 8 + k * 22; px(P.yellow, x, 197); px(P.white, x, 196); }
+        for (const [x0, y0, ph] of [[18, 44, 0], [50, 16, 1], [84, 56, 2], [116, 26, 3]]) putF(run ? at(sp.runN, t + ph * 0.3, 9) : at(sp.crawlS, t + ph * 0.3, 6) || sp.hegS, x0, run ? y0 + 150 - t * 22 : y0 + t * 5.5);
+      }
       glow(fx, fy, 40, 0.5 * (0.6 + 0.4 * Math.sin(t * 7)), '250,230,160'); px(P.white, fx, fy, 2, 2);
       vignette(0.55);
     },
-    home(t) { scenes.crawl(t, true); },
+    home(t, swap) { scenes.crawl(t, true, swap); },
     // ---- záběry uvnitř zákopu: Concord v zákopu míří na sever, Hegemonie venku míří na jih, v zákopu se bojuje lopatkou ----
-    trench(kind, t) {
+    // swap = prohozené strany: Hegemonie brání zákop nahoře (míří na jih), Concord útočí zespodu (míří na sever); jinak Concord brání dole a Hegemonie útočí shora
+    trench(kind, t, swap) {
       size(135, 240);
       trenchBg(0.3 + 0.2 * Math.sin(t * 6));
-      const T = Math.max(0, t);
+      const sw = !!swap;
+      if (sw) { const tmp = off(W, H); tmp.getContext('2d').drawImage(canvas, 0, 0); g.save(); g.scale(1, -1); g.drawImage(tmp, 0, -H); g.restore(); }
+      const yIn = sw ? H - Y_IN : Y_IN, yOut = sw ? H - Y_OUT : Y_OUT, T = Math.max(0, t);
+      const D = sw ? { fire: sp.hFireS, die: sp.hFallS, duck: sp.hDuckS, kneel: sp.hDuckS, still: sp.hegS } : { fire: sp.cFireN, die: sp.cDieN, duck: sp.cDuckN, kneel: sp.cKneelN, still: sp.conN };
+      const Rd = sw ? { fire: sp.cFireN, die: sp.cDieN, gren: sp.cGrenN, still: sp.conN } : { fire: sp.hFireS, die: sp.hFallS, gren: sp.hGrenS, still: sp.hegS };
+      const trD = (x, ph) => tracer(T, x - 2, sw ? yIn - 14 : yIn - 28, sw ? yOut - 28 : yOut, ph), trR = (x, ph) => tracer(T, x + 2, sw ? yOut - 30 : yOut + 6, sw ? yIn - 12 : yIn - 30, ph + 0.5);
       if (kind === 'shovel') {
-        // Concord vlevo (rámce míří doprava), Hegemonie vpravo (míří doleva); pata podle lopatkových snímků
-        const hit = 0.85, fr = (a) => (T < hit + 1.1 ? once(a, Math.min(T, hit + 0.3), 10) : a[a.length - 1]);
-        const dying = T > hit + 0.1;
-        putF(dying ? once(sp.cDieE, T - hit - 0.1, 9) : once(sp.shC, T, 10), 56, Y_IN, dying ? null : SH_FOOT.concord);
-        putF(once(sp.shH, T, 10), 72, Y_IN, SH_FOOT.hegemony);
-        for (const [x, ph] of [[16, 0], [112, 0.4]]) {                      // dva páry přes okop: Concord střílí nahoru, raider venku dolů
-          const dead = x > 100 && T > 2.2;
-          putF(dead ? once(sp.cDieN, T - 2.2, 9) : at(sp.cFireN, T + ph, 8) || sp.conN, x, Y_IN);
-          putF(T > 2.6 && x > 100 ? once(sp.hFallS, T - 2.6, 8) : at(sp.hFireS, T + ph, 8) || sp.hegS, x, Y_OUT);
-          if (!dead) { tracer(T, x - 2, Y_IN - 28, Y_OUT, ph); flash(x + 3, Y_IN - 20, T, true); }
-          tracer(T, x + 2, Y_OUT + 6, Y_IN - 30, ph + 0.5); flash(x + 4, Y_OUT - 8, T, T < 2.6 || x < 100);
+        // Concord vlevo (rámce míří doprava), Hegemonie vpravo (míří doleva); pata podle lopatkových snímků. Prohrává ten, kdo je na řadě podle varianty
+        const hit = 0.85, dying = T > hit + 0.1;
+        if (sw) { putF(once(sp.shC, T, 10), 56, yIn, SH_FOOT.concord); putF(dying ? once(sp.hDieW, T - hit - 0.1, 9) : once(sp.shH, T, 10), 72, yIn, dying ? null : SH_FOOT.hegemony); }
+        else { putF(dying ? once(sp.cDieE, T - hit - 0.1, 9) : once(sp.shC, T, 10), 56, yIn, dying ? null : SH_FOOT.concord); putF(once(sp.shH, T, 10), 72, yIn, SH_FOOT.hegemony); }
+        for (const [x, ph] of [[16, 0], [112, 0.4]]) {
+          const dead = x > 100 && T > 2.2, fell = x > 100 && T > 2.6;
+          putF(dead ? once(D.die, T - 2.2, 9) : at(D.fire, T + ph, 8) || D.still, x, yIn);
+          putF(fell ? once(Rd.die, T - 2.6, 8) : at(Rd.fire, T + ph, 8) || Rd.still, x, yOut);
+          if (!dead) { trD(x, ph); flash(x + 3, yIn - 20, T, true); }
+          if (!fell) { trR(x, ph); flash(x + 4, yOut - 8, T, true); }
         }
-        if (T > hit && T < hit + 0.25) glow(64, Y_IN - 14, 14, 0.5, '250,230,160');
+        if (T > hit && T < hit + 0.25) glow(64, yIn - 14, 14, 0.5, '250,230,160');
       } else if (kind === 'shot') {
         for (const [x, ph] of [[28, 0], [68, 0.3], [106, 0.6]]) {
           const dieC = x === 68 && T > 1.3, fallH = x === 106 && T > 2.0;
-          putF(dieC ? once(sp.cDieN, T - 1.3, 9) : at(sp.cFireN, T + ph, 8) || sp.conN, x, Y_IN);
-          putF(fallH ? once(sp.hFallS, T - 2.0, 8) : at(sp.hFireS, T + ph, 8) || sp.hegS, x, Y_OUT);
-          if (!dieC) { tracer(T, x - 2, Y_IN - 28, Y_OUT, ph); flash(x + 3, Y_IN - 20, T, true); }
-          if (!fallH) { tracer(T, x + 2, Y_OUT + 6, Y_IN - 30, ph + 0.5); flash(x + 4, Y_OUT - 8, T, true); }
+          putF(dieC ? once(D.die, T - 1.3, 9) : at(D.fire, T + ph, 8) || D.still, x, yIn);
+          putF(fallH ? once(Rd.die, T - 2.0, 8) : at(Rd.fire, T + ph, 8) || Rd.still, x, yOut);
+          if (!dieC) { trD(x, ph); flash(x + 3, yIn - 20, T, true); }
+          if (!fallH) { trR(x, ph); flash(x + 4, yOut - 8, T, true); }
         }
       } else if (kind === 'nade') {
-        const tL = 0.5, tE = 1.15;                                            // hod a výbuch
-        putF(T < 1.7 ? once(sp.hGrenS, T, 8) : sp.hegS, 68, Y_OUT);
-        const defs = [[44, sp.cDuckN, 0.0], [68, sp.cFireN, 0.1], [92, sp.cKneelN, 0.2]];
-        for (const [x, a, d] of defs) { const dead = T > tE + d; putF(dead ? once(sp.cDieN, T - tE - d, 9) : (a === sp.cKneelN ? once(a, T, 6) : at(a, T, 7)) || sp.conN, x, Y_IN); }
-        if (T > tL && T < tE) { const u = (T - tL) / (tE - tL), gx = 68 + 2 * u, gy = Y_OUT - 26 + (Y_IN - 40 - (Y_OUT - 26)) * u - 30 * Math.sin(u * Math.PI); px(P.ink, gx - 1, gy - 1, 5, 5); px(P.bone, gx, gy, 3, 3); px(P.white, gx, gy, 1, 1); for (let k = 1; k < 4; k++) px(P.pale, gx + 1, gy - k * 4 * (1 - u) , 1, 1); }
-        if (T >= tE) { const u = T - tE; if (u < 0.6) { const r = 6 + u * 55, a = 1 - u / 0.6; glow(68, Y_IN - 14, r + 14, 0.9 * a, '250,200,110');
-          for (let yy = -r; yy <= r; yy += 1) for (let xx = -r; xx <= r; xx += 1) if (xx * xx + yy * yy < r * r * 0.45 && by(xx + 70, yy + 70) < a) px(hash(xx, yy, 3) > 0.5 ? P.yellow : P.fire, 68 + xx, Y_IN - 14 + yy * 0.7);
-          for (let k = 0; k < 22; k++) px(k % 3 ? P.mud3 : P.white, 68 + (hash(k, 1, 5) - 0.5) * u * 120, Y_IN - 14 - hash(k, 2, 5) * u * 90 + u * u * 40, 2, 2); } }
+        const tL = 0.5, tE = 1.15;
+        putF(T < 1.7 ? once(Rd.gren, T, 8) : Rd.still, 68, yOut);
+        const defs = [[44, D.duck, 0.0], [68, D.fire, 0.1], [92, D.kneel, 0.2]];
+        for (const [x, a, d] of defs) { const dead = T > tE + d; putF(dead ? once(D.die, T - tE - d, 9) : (a === D.kneel && !sw ? once(a, T, 6) : at(a, T, 7)) || D.still, x, yIn); }
+        if (T > tL && T < tE) { const u = (T - tL) / (tE - tL), gx = 68 + 2 * u, gy = yOut - 26 + (yIn - 40 - (yOut - 26)) * u - 30 * Math.sin(u * Math.PI); px(P.ink, gx - 1, gy - 1, 5, 5); px(P.bone, gx, gy, 3, 3); px(P.white, gx, gy, 1, 1); }
+        if (T >= tE) { const u = T - tE; if (u < 0.6) { const r = 6 + u * 55, a = 1 - u / 0.6; glow(68, yIn - 14, r + 14, 0.9 * a, '250,200,110');
+          for (let yy = -r; yy <= r; yy += 1) for (let xx = -r; xx <= r; xx += 1) if (xx * xx + yy * yy < r * r * 0.45 && by(xx + 70, yy + 70) < a) px(hash(xx, yy, 3) > 0.5 ? P.yellow : P.fire, 68 + xx, yIn - 14 + yy * 0.7);
+          for (let k = 0; k < 22; k++) px(k % 3 ? P.mud3 : P.white, 68 + (hash(k, 1, 5) - 0.5) * u * 120, yIn - 14 - hash(k, 2, 5) * u * 90 + u * u * 40, 2, 2); } }
       }
       night(0.2);
       glow(100, 20, 55, 0.18 + 0.06 * Math.sin(T * 5), '250,230,160');
@@ -127,5 +145,5 @@ export async function makeStormScenes(tex = {}, anims = {}) {
       vignette(0.5);
     },
   };
-  return { canvas, draw(name, ...a) { if (name === 'trench') scenes.trench(a[0], Math.max(0, a[1])); else scenes[name]?.(Math.max(0, a[0]), ...a.slice(1)); } };
+  return { canvas, draw(name, ...a) { if (name === 'trench') scenes.trench(a[0], Math.max(0, a[1]), a[2]); else scenes[name]?.(Math.max(0, a[0]), ...a.slice(1)); } };
 }
