@@ -1,0 +1,101 @@
+{
+ "seconds": 150,
+ "auto": true,
+ "drums": [
+  "ident",
+  [],
+  "race"
+ ],
+ "lines": [
+  [
+   0.6,
+   "The rain had not stopped for two days. On Hill 304, the Hegemony needed only three more men.",
+   "cold"
+  ],
+  [
+   0,
+   "They came before noon.",
+   "cold2"
+  ],
+  [
+   0.3,
+   "This is Front News. Day six.",
+   "ident"
+  ],
+  [
+   0.4,
+   "Marek Button Gergely was the one hundredth. Hegemony one hundred, Concord eighty. Hill 304 belonged to the Hegemony.",
+   "hill"
+  ],
+  [
+   0,
+   "The same hour, a new race began. Blackwater Canal. The first side to kill a hundred enemy soldiers would take it.",
+   "hill2"
+  ],
+  [
+   0.4,
+   "On the hill, the Hegemony spotters climbed an old tree. For three days they would watch every head on the Concord line. On the first day, their snipers and machine gunners hit twenty-six men.",
+   "tree"
+  ],
+  [
+   0.4,
+   "The Hegemony wire was down to twenty-nine percent. In thirty-four of fifty-nine sectors, a man could walk through.",
+   "wire"
+  ],
+  [
+   0,
+   "Rain, rust and stray bullets had done it. The wiring parties had to go out again.",
+   "wire2"
+  ],
+  [
+   0.4,
+   "Day six was a hard one for the Hegemony. Twenty-one soldiers fell. The Concord lost four.",
+   "fall"
+  ],
+  [
+   0.4,
+   "Rafael Lucky Donaldgregor had read the victory report that day, and folded it so the headline stayed on the outside.",
+   "fall2"
+  ],
+  [
+   0,
+   "Then a Concord sniper, Leopold Brick Moovin, fired once across the wire. It was enough.",
+   "fall3"
+  ],
+  [
+   0.4,
+   "His cousin Albin came up the line and asked for the same post. He took the rifle, and became a sniper.",
+   "fall4"
+  ],
+  [
+   0.4,
+   "The Hegemony hospital was full. Seventeen men lay on stretchers, and the medics could reach less than half of them.",
+   "ward"
+  ],
+  [
+   0,
+   "The Concord had only five wounded. The medics reached every one.",
+   "ward2"
+  ],
+  [
+   0.4,
+   "Sixty-three new soldiers came up the line in the rain. Thirty-six for the Hegemony, twenty-seven for the Concord.",
+   "new"
+  ],
+  [
+   0.4,
+   "And the race for Blackwater Canal began. The Concord led, twenty-one kills to four.",
+   "race"
+  ],
+  [
+   0,
+   "Seventy-nine more, and the canal would be theirs.",
+   "race2"
+  ],
+  [
+   0.4,
+   "This was Front News. Next time: the front votes.",
+   "out"
+  ]
+ ]
+}

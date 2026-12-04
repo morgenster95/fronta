@@ -157,6 +157,18 @@ export function startReel({ name, app, cam, life, map, theme, soldiers, ui, tick
       window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
     });
   }
+  if (/^news(6|7|8|9|10)$/.test(name)) {
+    // Front News, epizody Day 6–10 (obecný scénář řízený konfigurací, reel-newsgen.js)
+    const N = +name.slice(4);
+    const mods = import.meta.glob('../../marketing/reels/news{6,7,8,9,10}.{script,data,cfg}.json', { eager: true, import: 'default' });
+    const vos = import.meta.glob('../../marketing/reels/news{6,7,8,9,10}.vo.json', { eager: true, import: 'default' });
+    const g = (k) => mods[`../../marketing/reels/news${N}.${k}.json`];
+    return import('./reel-newsgen.js').then(async ({ startNewsGenReel }) => {
+      await startNewsGenReel(N, { cam, life, map, theme, soldiers, tex, anims }, { script: g('script'), data: g('data'), cfg: g('cfg'), vo: vos[`../../marketing/reels/news${N}.vo.json`] });
+      const frame = window.__reel.frame;
+      window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
+    });
+  }
   if (name === 'news5') {
     // Front News, epizoda Day 5 (13.–14. 11.): rozkaz WIRE, první drátařské čety, poslední noc děl, ranění v zákopu, Owenhart, Hill 304 97 : 79 (reel-news5.js)
     return import('./reel-news5.js').then(async ({ startNews5Reel }) => {

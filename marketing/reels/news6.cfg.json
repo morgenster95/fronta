@@ -1,0 +1,226 @@
+{
+ "day": 6,
+ "ticker": "DAY 6 \u00b7 HEGEMONY TAKES HILL 304 \u00b7 100 : 80 \u00b7 OBSERVATION TREE: 26 HIT \u00b7 HEGEMONY WIRE 29% \u00b7 21 HEGEMONY FALLEN \u00b7 4 CONCORD \u00b7 BLACKWATER CANAL: CONCORD 21 \u00b7 HEGEMONY 4 \u00b7 ENLIST: COMMENT HEGEMONY OR CONCORD ON @MUDANDIRON \u00b7 PLAY FREE: MUDANDIRON.APP \u00b7 ",
+ "date": "NOVEMBER 14 \u00b7 DAY 6 OF THE WAR",
+ "next": "NEXT: THE FRONT VOTES",
+ "clock": {
+  "from": "new",
+  "to": "race",
+  "t0": "2026-11-14T13:00:00Z",
+  "t1": "2026-11-15T12:45:00Z"
+ },
+ "count0": [
+  191,
+  179
+ ],
+ "chapters": [
+  [
+   "hill",
+   "HILL 304"
+  ],
+  [
+   "tree",
+   "THE OBSERVATION TREE"
+  ],
+  [
+   "wire",
+   "THE WIRE"
+  ],
+  [
+   "fall",
+   "THE FALLEN"
+  ],
+  [
+   "ward",
+   "THE WOUNDED"
+  ],
+  [
+   "new",
+   "NEW SOLDIERS"
+  ],
+  [
+   "race",
+   "BLACKWATER CANAL"
+  ]
+ ],
+ "whips": [
+  "wire2",
+  "fall4",
+  "ward2"
+ ],
+ "rain": [
+  [
+   0,
+   "race"
+  ]
+ ],
+ "cams": [
+  [
+   "cold",
+   "ident",
+   "H",
+   2.0,
+   -200,
+   60
+  ],
+  [
+   "hill",
+   "tree",
+   "gergely.v_",
+   3.2,
+   -60,
+   10
+  ],
+  [
+   "tree",
+   "wire",
+   "H",
+   2.2,
+   -260,
+   60
+  ],
+  [
+   "wire",
+   "fall",
+   "H",
+   2.4,
+   -200,
+   100
+  ],
+  [
+   "fall",
+   "fall3",
+   "da_moovin",
+   4.4,
+   -2,
+   2
+  ],
+  [
+   "fall3",
+   "fall4",
+   "donaldgregory334",
+   4.6,
+   -2,
+   2
+  ],
+  [
+   "fall4",
+   "ward",
+   "H",
+   2.4,
+   -200,
+   60
+  ],
+  [
+   "ward",
+   "new",
+   "H",
+   2.4,
+   -150,
+   100
+  ],
+  [
+   "new",
+   "race",
+   "C",
+   2.2,
+   -200,
+   60
+  ],
+  [
+   "race",
+   "end",
+   "M",
+   1.4,
+   -300,
+   300
+  ]
+ ],
+ "films": [
+  [
+   "wire",
+   "wire2+3",
+   "wire",
+   {
+    "skip": 1.5
+   }
+  ],
+  [
+   "ward",
+   "ward2",
+   "trenchwounded",
+   {}
+  ]
+ ],
+ "fights": [
+  {
+   "handle": "da_moovin",
+   "kind": "fire",
+   "from": "fall3",
+   "to": "fall4-1"
+  },
+  {
+   "handle": "donaldgregory334",
+   "kind": "die",
+   "from": "fall3",
+   "to": "fall4"
+  }
+ ],
+ "lts": [
+  [
+   "hill+0.5",
+   "tree-0.3",
+   "MAREK \"BUTTON\" GERGELY",
+   "@gergely.v_ \u00b7 HEGEMONY \u00b7 THE HUNDREDTH MAN"
+  ],
+  [
+   "fall3",
+   "fall4-0.3",
+   "LEOPOLD \"BRICK\" MOOVIN",
+   "@da_moovin \u00b7 CONCORD SNIPER"
+  ],
+  [
+   "fall4+0.3",
+   "ward-0.2",
+   "RAFAEL \"LUCKY\" DONALDGREGOR",
+   "@donaldgregory334 \u00b7 HEGEMONY \u00b7 FELL AT S-F18"
+  ]
+ ],
+ "boards": [
+  [
+   "hill+1.5",
+   "hill2-0.2",
+   "<div class=\"t\">HILL 304</div><div class=\"row\"><span>HEGEMONY</span><b>100</b></div><div class=\"row\"><span>CONCORD</span><b>80</b></div><div class=\"note\">the hill is theirs</div>"
+  ],
+  [
+   "wire2+0.5",
+   "fall-0.2",
+   "<div class=\"t\">THE HEGEMONY WIRE</div><div class=\"row\"><span>STILL STANDING</span><b>29%</b></div><div class=\"bar\"><i style=\"width:29%;background:#8f8a82\"></i></div><div class=\"row\"><span>SECTORS WITH GAPS</span><b>34 / 59</b></div>"
+  ],
+  [
+   "fall+0.8",
+   "fall2-0.2",
+   "<div class=\"t\">THE FALLEN \u00b7 DAY 6</div><div class=\"row\"><span>HEGEMONY</span><b>21</b></div><div class=\"row\"><span>CONCORD</span><b>4</b></div><div class=\"names\">Rafael Donaldgregor \u00b7 Isidor Acquillae \u00b7 Isidor Lowelleast<br>Hugo Serreno \u00b7 Felix Menezes \u00b7 Edmund Somosmagios<br>Jakub Ebrrrvole \u00b7 Cyril Mateorekon \u00b7 Anselm Tom and 12 more</div>"
+  ],
+  [
+   "ward2+0.3",
+   "new-0.2",
+   "<div class=\"t\">THE HOSPITALS</div><div class=\"row\"><span>HEGEMONY ON STRETCHERS</span><b>17</b></div><div class=\"row\"><span>MEDICS REACH</span><b>45%</b></div><div class=\"row\"><span>CONCORD ON STRETCHERS</span><b>5</b></div><div class=\"row\"><span>MEDICS REACH</span><b>100%</b></div>"
+  ],
+  [
+   "race+0.3",
+   "out-0.2",
+   "<div class=\"t\">THE RACE FOR BLACKWATER CANAL</div><div class=\"row\"><span>CONCORD</span><b>21 / 100</b></div><div class=\"bar\"><i style=\"width:21%;background:#8a8a52\"></i></div><div class=\"row\"><span>HEGEMONY</span><b>4 / 100</b></div><div class=\"bar\"><i style=\"width:4%;background:#8f8a82\"></i></div>"
+  ]
+ ],
+ "sfx": [
+  [
+   "hill",
+   "drum"
+  ],
+  [
+   "race",
+   "drum"
+  ]
+ ]
+}
