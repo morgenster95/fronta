@@ -209,6 +209,30 @@ export function applyComment(state, comment, theme, story, map) {
   return { type: 'enlist', soldier: s, victory, raid: raidRes, roleWish, ...(voted ? { vote: voted } : {}) };
 }
 
+// Jednorázové dopočítání zabití u dřívějších generací (příkaz backfillKills, 4. 12.): u padlých životů bez pole `kills` se zabití čtou
+// z příčin smrti ostatních (cause.by + den smrti) a přiřadí se generaci zabijáka, která v ten den žila. Existující hodnoty se nemění.
+export function backfillKills(state) {
+  const gens = new Map();
+  for (const x of state.soldiers) {
+    const l = gens.get(x.handle) || [];
+    for (const p of x.fallen || []) l.push({ en: p.enlisted, end: p.day, ref: p });
+    l.push({ en: x.enlisted, end: x.status === 'fallen' ? x.fallenDay : null, ref: x });
+    gens.set(x.handle, l);
+  }
+  const add = new Map();
+  for (const x of state.soldiers) for (const p of [...(x.fallen || []), ...(x.status === 'fallen' ? [{ cause: x.cause, day: x.fallenDay }] : [])]) {
+    const c = p.cause;
+    if (!c || c.kind !== 'shot' || !c.by || p.day == null) continue;
+    const g = (gens.get(c.by) || []).filter((q) => q.en != null && q.en <= p.day && (q.end == null || p.day <= q.end)).pop();
+    if (g) add.set(g.ref, (add.get(g.ref) || 0) + 1);
+  }
+  let n = 0;
+  for (const l of gens.values()) for (const q of l) if (q.ref.cause !== undefined || q.ref.day !== undefined) { // jen záznamy padlých životů (lifeRecord má day)
+    if (q.ref.kills === undefined && q.ref.day !== undefined) { q.ref.kills = add.get(q.ref) || 0; n++; }
+  }
+  return n;
+}
+
 // Jednorázový přepis textu War Bonds u dárce (příkaz rewriteSupport { handle, old }), výjimka z pravidla „deníky se nepřepisují“
 // na výslovný pokyn uživatele 2026-11-12: starý text odměny v deníku nahradí aktuálním theme.support.entry a poděkování v novinách
 // jména do věty: „A“, „A and B“, „A, B and C“

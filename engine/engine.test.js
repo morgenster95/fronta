@@ -1628,3 +1628,19 @@ test('medaile za čas na frontě: 14. den dostane jen živý voják, kdo v ten t
   awardServiceMedals(s, theme);
   assert.equal(a.medals.length, before, 'jen jednou');
 });
+
+import { backfillKills } from './roster.js';
+test('backfillKills: zabití se dopočítají generaci zabijáka podle dne smrti, existující hodnoty se nemění', () => {
+  const st = { soldiers: [
+    { handle: 'k', enlisted: 6, status: 'active', kills: 1, fallen: [{ enlisted: 1, day: 5, cause: { kind: 'line' } }] },
+    { handle: 'v1', enlisted: 2, status: 'active', fallen: [
+      { enlisted: 2, day: 3, cause: { kind: 'shot', by: 'k' } },   // padl ve dni 3, zabijákova 1. generace žila 1–5
+      { enlisted: 4, day: 7, cause: { kind: 'shot', by: 'k' } },   // padl ve dni 7, zabijákova současná generace
+    ] },
+  ] };
+  assert.equal(backfillKills(st), 3);
+  assert.equal(st.soldiers[0].fallen[0].kills, 1);
+  assert.equal(st.soldiers[0].kills, 1);
+  assert.equal(st.soldiers[1].fallen[0].kills, 0);
+  assert.equal(backfillKills(st), 0);
+});
