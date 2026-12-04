@@ -118,7 +118,7 @@ const main = async () => {
       const slug = kind === 'voice' ? name : name.toLowerCase();
       const old = haveCh.find((x) => x.parent_id === cat.id && x.name.toLowerCase() === slug.replace(/ /g, '-').toLowerCase());
       const ch = old || await api('POST', `/guilds/${GUILD}/channels`, { name, type: kind === 'voice' ? 2 : 0, parent_id: cat.id, topic: kind === 'voice' ? undefined : topic, permission_overwrites: pow });
-      if (opt.msg && !DRY) { const had = await api('GET', `/channels/${ch.id}/messages?limit=1`); if (had.length) { if (had[0].author?.bot && had[0].content !== opt.msg) await api('PATCH', `/channels/${ch.id}/messages/${had[0].id}`, { content: opt.msg }); continue; } }
+      if (opt.msg && !DRY) { const had = await api('GET', `/channels/${ch.id}/messages?limit=20`); if (had.length) { const mine = had.filter((m) => m.type === 0 && m.author?.bot).pop(); if (mine && mine.content !== opt.msg) await api('PATCH', `/channels/${ch.id}/messages/${mine.id}`, { content: opt.msg }); continue; } }
       if (opt.msg) { const m = await api('POST', `/channels/${ch.id}/messages`, { content: opt.msg }); if (!DRY) await api('PUT', `/channels/${ch.id}/pins/${m.id}`).catch(() => {}); }
     }
   }
