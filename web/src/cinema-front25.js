@@ -1,6 +1,5 @@
 // Filmové scény Day reelu Day 25 (4. 12. 2026). Kreslené v kódu, sprity a rekvizity ze hry 1:1 (voják 19×30 px).
 //  • mess   – Mess Hall (90×160): stanová hala s kamny a konvicí, vlevo kout Hegemonie, vpravo kout Concordu, nástěnka u vchodu (hi = zvýraznění)
-      palm(6, 196, 26, 3); palm(14, 206, 20, -2); palm(129, 200, 24, -3); palm(120, 210, 18, 2);                                   // palmy za vozem (vůz je nejblíž kameře)
 //  • border – jižní hranice za soumraku (135×240): poušť, silnice, závora, dvojitá stráž Kharsunu a Zahranu, vůz obchodníka odjíždí
 import { off } from './cinema.js';
 import { P, hash, by, clamp, sprite, loadAny } from './cinema-leaders.js';
@@ -109,6 +108,7 @@ export async function makeFront25Scenes(tex = {}, anims = {}) {
       const br = (ph) => (Math.floor(t * 1.5 + ph) % 2 ? 1 : 0), sw = (ph) => Math.round(Math.sin(t * 1.4 + ph));                       // stráže dýchají a přešlapují
       put(sp.khRifle, 28 + sw(0), by0 + 24 - br(0)); put(sp.khRifle, 42 + sw(1.5), by0 + 30 - br(0.6)); put(sp.zhRifle, 90 + sw(3), by0 + 24 - br(0.3)); put(sp.zhRifle, 104 + sw(4.5), by0 + 30 - br(0.9));
       put(sp.khStd, 8, by0 + 14 - br(0.2)); put(sp.zhStd, 126, by0 + 14 - br(0.7));
+      palm(6, 196, 26, 3); palm(14, 206, 20, -2); palm(129, 200, 24, -3); palm(120, 210, 18, 2);                                   // palmy za vozem (vůz je nejblíž kameře)
       // vůz obchodníka odjíždí (zleva doprava), prach za ním
       const fw0 = R.cart ? R.cart.width / 9 : 72, cartCar = -fw0 - 2 + clamp(t / dur) * (W + fw0 + 6), fr = Math.floor(t * 8) % 9;
       if (R.cart) { const fw = R.cart.width / 9; px(P.ink, Math.round(cartCar) + 6, 218, 56, 2); g.drawImage(R.cart, fr * fw, 0, fw, R.cart.height, Math.round(cartCar), 190, fw, R.cart.height); for (let k = 0; k < 8; k++) { const u = (t * 1.5 + k / 8) % 1; px(P.sand, Math.round(cartCar) - 4 - u * 22, 218 - u * 10 - (k % 3), 2, 1); } }
