@@ -145,4 +145,17 @@ const checkOnboarding = async () => {
   const need = ['Hegemony', 'Concord'].map((n) => roles.find((r) => r.name === n)?.id);
   for (const c of chs.filter((c) => /trench|orders/.test(c.name))) console.log('channel', c.name, 'overwrites:', (c.permission_overwrites || []).map((w) => `${rn(w.id)}:${need.includes(w.id) ? 'side' : ''}`).join(' '));
 };
-(process.env.CHECK ? checkOnboarding() : process.env.INVITE ? invite() : main()).catch((e) => { console.error(e.message); process.exit(1); });
+const staff = async () => {
+  const roles = await api('GET', `/guilds/${GUILD}/roles`), chs = await api('GET', `/guilds/${GUILD}/channels`), g = await api('GET', `/guilds/${GUILD}`);
+  const cmd = roles.find((r) => r.name === 'Command').id, VIEW = String(P.VIEW), SEND = String(P.SEND | P.HISTORY);
+  const ow = [{ id: g.id, type: 0, allow: '0', deny: VIEW }, { id: cmd, type: 0, allow: String(P.VIEW | P.SEND | P.HISTORY), deny: '0' }];
+  let cat = chs.find((c) => c.type === 4 && c.name === 'COMMAND ONLY');
+  if (!cat) cat = await api('POST', `/guilds/${GUILD}/channels`, { name: 'COMMAND ONLY', type: 4, permission_overwrites: ow });
+  let ch = chs.find((c) => c.parent_id === cat.id && c.name === 'staff-room');
+  if (!ch) ch = await api('POST', `/guilds/${GUILD}/channels`, { name: 'staff-room', type: 0, parent_id: cat.id, topic: 'Command only. Official Discord notices and staff talk.', permission_overwrites: ow });
+  await api('PATCH', `/guilds/${GUILD}`, { public_updates_channel_id: ch.id });
+  console.log('updates channel -> staff-room');
+  const an = chs.find((c) => c.type === 0 && c.name === 'announcements');
+  for (const m of await api('GET', `/channels/${an.id}/messages?limit=50`)) if (/official Discord announcements for admins/.test(m.content)) { await api('DELETE', `/channels/${an.id}/messages/${m.id}`); console.log('deleted', m.id); }
+};
+(process.env.STAFF ? staff() : process.env.CHECK ? checkOnboarding() : process.env.INVITE ? invite() : main()).catch((e) => { console.error(e.message); process.exit(1); });

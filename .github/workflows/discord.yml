@@ -12,6 +12,9 @@ on:
       check:
         description: 'true = jen vypsat nastaveni Onboardingu'
         default: 'false'
+      staff:
+        description: 'true = skryty kanal staff-room a updates tam'
+        default: 'false'
 jobs:
   setup:
     runs-on: ubuntu-latest
@@ -22,6 +25,7 @@ jobs:
       - run: node tools/discord-setup.mjs ${{ inputs.dry == 'true' && '--dry' || '' }}
         env:
           CHECK: ${{ inputs.check == 'true' && '1' || '' }}
+          STAFF: ${{ inputs.staff == 'true' && '1' || '' }}
           INVITE: ${{ inputs.invite == 'true' && '1' || '' }}
           DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
           GUILD_ID: ${{ secrets.GUILD_ID }}
