@@ -1,6 +1,6 @@
 // DOM vrstva: počty, hledání @handle, karta vojáka se služebním záznamem, panel „Enlist“, sdílení.
 import { shardOf } from '../../engine/roster.js';
-import { startClaim, sendTransfer, sendLetter, signInAsOwner, myAccount, signOutHere, signInHere, warmAuth } from './claim.js';
+import { startClaim, sendTransfer, sendLetter, sendSignup, signInAsOwner, myAccount, signOutHere, signInHere, warmAuth } from './claim.js';
 import { shareCard } from './share.js';
 import { paperTexture, tornClip } from './paper.js';
 import { initValley } from './valley.js';
@@ -453,6 +453,38 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom }) {
         show();
         toast(`Letter sent. Your soldier is 15% less likely to be hurt tonight. Next letter after the 13:00 UTC edition, in ${nextIn()}.`);
       };
+    }
+    // přihláška tlačítkem (4. 12.): RAID / WIRE / MASK, jen dokud je výzva otevřená; majitel kliknutím zapíše přihlášku, smyčka ji do ~5 minut přijme
+    const SU = $('card-signups'), open = Object.entries(roster.signups || {});
+    SU.hidden = !(mine && open.length);
+    SU.innerHTML = '';
+    if (mine && open.length) {
+      const LBL = { RAID: ['\u{1F5E1} Sign up for tonight\u2019s raid', 'raid'], WIRE: ['\u26d3 Join tonight\u2019s wiring party', 'wiring party'], MASK: ['\u{1F637} Put on your gas mask', 'gas mask'] };
+      for (const [kind, day] of open) {
+        const key = `signup:${kind}:${day}:${s.handle}`;
+        let done = false;
+        try { done = localStorage.getItem(key) === '1'; } catch { /* bez úložiště */ }
+        const hurt = kind === 'RAID' ? !!s.wounded || !!rec?.wound : kind === 'WIRE' ? !!rec?.wound && rec.wound.sev !== 'light' : false;
+        const b = document.createElement('button');
+        b.className = 'primary';
+        const label = () => { b.textContent = done ? `\u2713 You\u2019re on the list (${LBL[kind][1]}). The front confirms in a few minutes.` : LBL[kind][0]; };
+        label();
+        b.onclick = async () => {
+          if (done) { toast('Your name is on the list. The front confirms it within a few minutes. You can check the Trench Gazette at 13:00 UTC.'); return; }
+          if (hurt) { toast('Wounded soldiers stay with the medics. Get well first, soldier.'); return; }
+          b.disabled = true; b.textContent = 'Sending\u2026';
+          const owner = await signInAsOwner(s, toast).catch(() => null);
+          if (!owner) { b.disabled = false; label(); return; }
+          const ok = await sendSignup(owner, kind, day).catch(() => false);
+          b.disabled = false;
+          if (!ok) { toast('That could not be sent. Try again.'); label(); return; }
+          done = true;
+          try { localStorage.setItem(key, '1'); } catch { /* bez úložiště */ }
+          label();
+          toast('Signed up. Your name reaches the sergeant within a few minutes. Results in the Trench Gazette at 13:00 UTC.');
+        };
+        SU.appendChild(b);
+      }
     }
     // kdo už vojáka má (nebo na něj čeká), nemá u cizích karet nabízené převzetí
     $('card-claim').hidden = s.claimed || !!h || !!(a?.pending && a.pending !== s.handle);

@@ -167,6 +167,13 @@ export async function sendLetter(owner, day) {
   return true;
 }
 
+// Přihláška tlačítkem (RAID / WIRE / MASK): zapíše „DRUH:den“ do profilu majitele; smyčka ji přijme jen pro právě otevřenou výzvu téhož dne (stejně jako komentář).
+export async function sendSignup(owner, kind, day) {
+  const { getFirestore, doc, setDoc, serverTimestamp } = await import('firebase/firestore');
+  await setDoc(doc(getFirestore(owner.app), 'profiles', owner.user.uid), { signup: `${kind}:${day}`, updatedAt: serverTimestamp() }, { merge: true });
+  return true;
+}
+
 // Převzatý voják přihlášeného hráče (pro výpravy z mapy údolí): { app, user, handle } nebo null
 export async function signInClaimed(toast) {
   const s = await signIn(null, toast, 'valley');

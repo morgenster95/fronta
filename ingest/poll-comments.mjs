@@ -19,7 +19,8 @@ import { addEntry } from '../engine/soldier.js';
 import { grantDog, revokeDog, renameDog } from '../engine/dog.js';
 import { awardFirstThousand, inheritMedals, switchFaction, grantSupport, grantStar, revokeStar, rewriteSupport, linkSupport, grantTitle, lateVote, applyComment, parseComment, requestTransfer, applyTransfers, parseRole, wishRole, roleReply, findOwnSoldier, TAKEN } from '../engine/roster.js';
 import { volunteer, raidReply } from '../engine/valley.js';
-import { wiringReturns } from '../engine/wiring.js';
+import { wiringReturns, joinWiring } from '../engine/wiring.js';
+import { joinGas } from '../engine/gas.js';
 import { joinRaid } from '../engine/nightraid.js';
 import { build, fillBeds } from '../engine/battle.js';
 import { rewriteWorld } from '../engine/world.js';
@@ -554,6 +555,15 @@ async function main() {
       if (typeof p.role === 'string' && requestTransfer(state, s, p.role, theme)) console.log(`žádost o převelení @${s.handle} → ${p.role}`);
       // dopis domů: platí jen den, který právě běží (den války při odeslání); engine ho uplatní v příštím tahu (-15 % zásahů)
       if (Number.isInteger(p.letterDay) && p.letterDay === state.day && s.status !== 'fallen') s.letter = p.letterDay;
+      // přihláška tlačítkem z webu (4. 12.): „RAID:26“ / „WIRE:26“ / „MASK:26“, platí jen pro právě otevřenou výzvu téhož dne
+      if (typeof p.signup === 'string' && s.status !== 'fallen') {
+        const [kind, dayS] = p.signup.split(':'), day = Number(dayS);
+        const open = { RAID: state.raid?.open, WIRE: state.wiring?.open, MASK: state.gas?.open }[kind];
+        if (open && open.day === day) {
+          const r = kind === 'RAID' ? joinRaid(state, s) : kind === 'WIRE' ? joinWiring(state, s, theme) : joinGas(state, s);
+          console.log(`🔘 přihláška (web) ${kind} @${s.handle}: ${r}`);
+        }
+      }
       // dobrovolník na výpravu z webu (tlačítko Volunteer), platí jen pro právě otevřenou výpravu
       if (typeof p.volunteer === 'string' && p.volunteer === state.valley?.open?.id) console.log(`⚑ výprava (web) @${s.handle}: ${volunteer(state, theme, s, 'web').reason}`);
     }

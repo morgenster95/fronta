@@ -700,3 +700,8 @@ Bez závodu o vrak: v novinách 3. 12. 13:00 UTC je celá zpráva pro všechny (
 - Měření na živém stavu (Day 20–25): uvnitř jednoho vojáka se opakuje jen ~0,5 % vět (dopisy mají 81 vět), ale **mezi vojáky** se nejvíc opakovaly šablony nástupce (`heir` 13× ~100 použití) a smrt plynem (`killedGas` 5×, ~110 použití), které jsou jednorázové a vidí je každý voják.
 - Přidáno: `heir` 13 → 45, `killedGas` 5 → 19, `gasLight`/`gasHeavy`/`gasMasked` 5 → 13. Oprava: v dopisech se `{He}` (velké) nenahradilo (`engine/roster.js`).
 - Zbývá (záměrně beze změny): „Shot by … (@handle)“ a „X was badly wounded/grazed“ jsou faktické řádky. Další kandidáti na rozšíření podle měření: rozmanitost vět o zranění a o zásahu (`shotHit`), pokud uživatel dál vidí opakování.
+
+## 2026-12-04 · Přihláška tlačítkem na kartě (NASAZENO)
+- **Proč:** Instagram některým hráčům skrývá komentáře (jesus.gr9, peter_moodster__moodie), takže RAID/WIRE/MASK nezabere. Hráč nemá chyba, hra komentář nevidí.
+- **Jak:** `roster.signups` = otevřené výzvy `{ RAID|WIRE|MASK: den otevření }` (`engine/roster.js`). Na kartě vlastního (převzatého) vojáka se pro každou otevřenou výzvu ukáže tlačítko; klik zapíše do `profiles/{uid}.signup = "RAID:26"` (pravidla `firestore.rules`, regex `^(RAID|WIRE|MASK):[0-9]{1,5}$`). Smyčka (`ingest/poll-comments.mjs`, synchronizace profilů) přijme jen shodu s právě otevřenou výzvou téhož dne a zavolá `joinRaid/joinWiring/joinGas` (stejná pravidla jako komentář: raněný na raid nejde, těžce raněný na drát nejde). Odpověď se nepíše (není komentář), web ukáže „You're on the list“.
+- Komentáře fungují dál; tlačítko je záloha pro skryté komentáře.
