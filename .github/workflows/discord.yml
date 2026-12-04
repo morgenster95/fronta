@@ -15,6 +15,9 @@ on:
       staff:
         description: 'true = skryty kanal staff-room a updates tam'
         default: 'false'
+      clean:
+        description: 'true = smazat vychozi sablonove kanaly a duplicitni hlasove'
+        default: 'false'
 jobs:
   setup:
     runs-on: ubuntu-latest
@@ -26,6 +29,7 @@ jobs:
         env:
           CHECK: ${{ inputs.check == 'true' && '1' || '' }}
           STAFF: ${{ inputs.staff == 'true' && '1' || '' }}
+          CLEAN: ${{ inputs.clean == 'true' && '1' || '' }}
           INVITE: ${{ inputs.invite == 'true' && '1' || '' }}
           DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
           GUILD_ID: ${{ secrets.GUILD_ID }}

@@ -116,7 +116,7 @@ const main = async () => {
       if (opt.side) pow = [deny(everyone), allow(role[opt.side], P.CONNECT | P.SPEAK), allow(role.Command, P.CONNECT | P.SPEAK)];
       if (MSG[name] && !opt.msg) opt.msg = MSG[name];
       const slug = kind === 'voice' ? name : name.toLowerCase();
-      const old = haveCh.find((x) => x.parent_id === cat.id && x.name.toLowerCase() === slug.replace(/ /g, '-').toLowerCase());
+      const old = haveCh.find((x) => x.parent_id === cat.id && x.name.toLowerCase().replace(/ /g, '-') === slug.replace(/ /g, '-').toLowerCase());
       const ch = old || await api('POST', `/guilds/${GUILD}/channels`, { name, type: kind === 'voice' ? 2 : 0, parent_id: cat.id, topic: kind === 'voice' ? undefined : topic, permission_overwrites: pow });
       if (opt.msg && !DRY) { const had = await api('GET', `/channels/${ch.id}/messages?limit=20`); if (had.length) { const mine = had.filter((m) => m.type === 0 && m.author?.bot).pop(); if (mine && mine.content !== opt.msg) await api('PATCH', `/channels/${ch.id}/messages/${mine.id}`, { content: opt.msg }); continue; } }
       if (opt.msg) { const m = await api('POST', `/channels/${ch.id}/messages`, { content: opt.msg }); if (!DRY) await api('PUT', `/channels/${ch.id}/pins/${m.id}`).catch(() => {}); }
@@ -146,6 +146,19 @@ const checkOnboarding = async () => {
   const need = ['Hegemony', 'Concord'].map((n) => roles.find((r) => r.name === n)?.id);
   for (const c of chs.filter((c) => /trench|orders/.test(c.name))) console.log('channel', c.name, 'overwrites:', (c.permission_overwrites || []).map((w) => `${rn(w.id)}:${need.includes(w.id) ? 'side' : ''}`).join(' '));
 };
+const clean = async () => {
+  const chs = await api('GET', `/guilds/${GUILD}/channels`), del = [];
+  const junkCats = chs.filter((c) => c.type === 4 && ['Textové kanály', 'Hlasové kanály'].includes(c.name));
+  for (const c of chs.filter((c) => junkCats.some((k) => k.id === c.parent_id))) {
+    if (c.type === 0) { const m = await api('GET', `/channels/${c.id}/messages?limit=5`); if (m.some((x) => x.type === 0 && !x.author?.bot)) { console.log('SKIP (má zprávy)', c.name); continue; } }
+    del.push(c);
+  }
+  for (const c of junkCats) if (!chs.some((x) => x.parent_id === c.id && !del.includes(x))) del.push(c);
+  const voice = chs.filter((c) => c.type === 2 && c.parent_id === chs.find((k) => k.type === 4 && k.name === 'VOICE')?.id);
+  const seen = new Set();
+  for (const v of voice.sort((a, b) => a.id.localeCompare(b.id))) { if (seen.has(v.name)) del.push(v); else seen.add(v.name); }
+  for (const c of del) { await api('DELETE', `/channels/${c.id}`); console.log('deleted', c.name); }
+};
 const staff = async () => {
   const roles = await api('GET', `/guilds/${GUILD}/roles`), chs = await api('GET', `/guilds/${GUILD}/channels`), g = await api('GET', `/guilds/${GUILD}`);
   const cmd = roles.find((r) => r.name === 'Command').id, VIEW = String(P.VIEW), SEND = String(P.SEND | P.HISTORY);
@@ -159,4 +172,4 @@ const staff = async () => {
   const an = chs.find((c) => c.type === 0 && c.name === 'announcements');
   for (const m of await api('GET', `/channels/${an.id}/messages?limit=50`)) if (/official Discord announcements for admins/.test(m.content)) { await api('DELETE', `/channels/${an.id}/messages/${m.id}`); console.log('deleted', m.id); }
 };
-(process.env.STAFF ? staff() : process.env.CHECK ? checkOnboarding() : process.env.INVITE ? invite() : main()).catch((e) => { console.error(e.message); process.exit(1); });
+(process.env.CLEAN ? clean() : process.env.STAFF ? staff() : process.env.CHECK ? checkOnboarding() : process.env.INVITE ? invite() : main()).catch((e) => { console.error(e.message); process.exit(1); });
