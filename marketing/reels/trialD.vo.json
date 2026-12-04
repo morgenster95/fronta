@@ -1,57 +1,57 @@
 {
- "seconds": 31.0,
+ "seconds": 32.4,
  "voice": "en-GB-RyanNeural",
  "lines": [
   [
    0.15,
-   3.95,
-   "I gave two and a half thousand strangers a gun. They gave me a war.",
+   5.41,
+   "I gave two and a half thousand strangers a gun. Three thousand lives later, they gave me a war.",
    "hook"
   ],
   [
-   4.35,
+   5.81,
    2.27,
    "Write one word in my comments, and you get a soldier.",
    "spawn"
   ],
   [
-   6.87,
+   8.33,
    3.49,
    "A real one. Your name. Your diary.",
    "real"
   ],
   [
-   10.61,
+   12.07,
    2.64,
-   "Even a dog. He stays with your family.",
-   "dog"
+   "Share it to your story. Your friends will see.",
+   "share"
   ],
   [
-   13.5,
+   14.96,
    2.07,
    "Every night, raiders crawl out into the dark.",
    "raid"
   ],
   [
-   15.82,
+   17.28,
    1.64,
    "Others mend the wire, under fire.",
    "wire"
   ],
   [
-   17.71,
+   19.17,
    3.54,
    "And now two new powers want in. A desert front may open.",
    "south"
   ],
   [
-   21.5,
+   22.96,
    2.92,
    "The paper comes out at one. It says who lived.",
    "news"
   ],
   [
-   24.67,
+   26.13,
    2.83,
    "Comment HEGEMONY or CONCORD. Right now.",
    "cta"
