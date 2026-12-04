@@ -1,0 +1,108 @@
+{
+ "seconds": 97.1,
+ "voice": "en-GB-RyanNeural",
+ "lines": [
+  [
+   0.3,
+   6.0,
+   "Day twenty five. The storm is over. Behind the lines, a new tent went up.",
+   "day"
+  ],
+  [
+   6.55,
+   6.9,
+   "The Mess Hall. A stove, a bench and a kettle. Both armies may sit here when the guns are quiet.",
+   "mess"
+  ],
+  [
+   13.7,
+   5.22,
+   "Each side has its own corner. The sergeants ask that nobody throws anything before the soup.",
+   "rules"
+  ],
+  [
+   19.17,
+   5.63,
+   "A board at the flap shows the way in. It is our Discord. Come and sit with us.",
+   "board"
+  ],
+  [
+   25.05,
+   2.48,
+   "But down in the south, the news was not so warm.",
+   "south"
+  ],
+  [
+   27.78,
+   7.75,
+   "Marshal von Brandt spoke to the Hegemony. Kharsun, he said, is a free people. It threw off the chains of Concord.",
+   "brandt"
+  ],
+  [
+   35.78,
+   7.41,
+   "Concord is already sharpening its teeth for the south. So the Hegemony will send guns to the free harbour, and its ships will dock at once.",
+   "brandt2"
+  ],
+  [
+   43.44,
+   2.36,
+   "We do not leave a free people alone, he said.",
+   "brandt3"
+  ],
+  [
+   46.05,
+   7.69,
+   "President Hale answered the league. The Hegemony is not freeing Kharsun. It is buying it, with guns paid for in harbour.",
+   "hale"
+  ],
+  [
+   53.99,
+   7.05,
+   "Concord stands with Zahran, which has never turned on its friends. No Hegemony warship will tie up in a harbour that Concord built.",
+   "hale2"
+  ],
+  [
+   61.29,
+   5.43,
+   "Our correspondent Wray reports that merchants are leaving the desert road. The border guards are doubled.",
+   "guards"
+  ],
+  [
+   66.97,
+   2.65,
+   "In both capitals, the officials say it is nothing.",
+   "nothing"
+  ],
+  [
+   69.87,
+   6.1,
+   "And two soldiers put their own money behind the line. Cyril Mace. And Marek Matho.",
+   "thanks"
+  ],
+  [
+   76.22,
+   5.68,
+   "Officers' Mess members get a star above their soldier. And a Trench Dog, who stays with the family.",
+   "dogs"
+  ],
+  [
+   82.15,
+   5.31,
+   "Chips and Skipper already guard the line. Support the front, and your soldier gets a dog too.",
+   "dogs2"
+  ],
+  [
+   87.71,
+   1.89,
+   "A hundred and fifty soldiers fell today.",
+   "count"
+  ],
+  [
+   89.85,
+   3.84,
+   "Pick a side. And find us in the Mess Hall, on Discord.",
+   "cta"
+  ]
+ ]
+}
