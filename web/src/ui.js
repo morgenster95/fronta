@@ -460,7 +460,7 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom }) {
     SU.hidden = !(mine && open.length);
     SU.innerHTML = '';
     if (mine && open.length) {
-      const LBL = { RAID: ['\u{1F5E1} Sign up for tonight\u2019s raid', 'raid'], WIRE: ['\u26d3 Join tonight\u2019s wiring party', 'wiring party'], MASK: ['\u{1F637} Put on your gas mask', 'gas mask'] };
+      const LBL = { RAID: ['\u{1F5E1} Sign up for tonight\u2019s raid', 'raid'], WIRE: ['\u26d3 Join tonight\u2019s wiring party', 'wiring party'], MASK: ['\u{1F637} Put on your gas mask', 'gas mask'], PILOT: ['\u2708 Apply to be your side\u2019s pilot', 'pilot draw'] };
       for (const [kind, day] of open) {
         const key = `signup:${kind}:${day}:${s.handle}`;
         let done = false;
