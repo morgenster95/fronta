@@ -84,10 +84,20 @@ export async function makeFront25Scenes(tex = {}, anims = {}) {
       glow(96, HZ - 4, 46, 0.35, '250,170,70');
       // dvě řady dun s ditheringem
       const dune = (base, amp, ph, cols) => { for (let x = 0; x < W; x++) { const top = Math.round(base + Math.sin(x / 17 + ph) * amp + Math.sin(x / 7 + ph * 2) * amp * 0.3); for (let y = top; y < H; y++) { const v = clamp((y - top) / 40), u = v * (cols.length - 1) * 0.999, i = Math.floor(u); px(u - i > by(x, y) ? cols[Math.min(cols.length - 1, i + 1)] : cols[i], x, y); } } };
-      dune(HZ, 4, 0, [P.rust2, P.mud2, P.mud1]);
-      dune(HZ + 16, 5, 2.2, [P.mud3, P.sand, P.mud2]);
+      // vzdálené město z hliněných cihel s kopulí a minaretem (siluety na obzoru), pak dvě řady světlých dun s vlnkami písku
+      const town = (x0, w, h, col) => { px(P.ink, x0 - 1, HZ - h - 1, w + 2, h + 2); px(col, x0, HZ - h, w, h); for (let k = 0; k < w - 3; k += 5) px(P.dark, x0 + 2 + k, HZ - h + 3, 2, 3); };
+      town(8, 14, 9, P.rust2); town(24, 10, 14, P.mud3); town(36, 16, 7, P.rust2); town(100, 12, 8, P.mud3); town(114, 16, 11, P.rust2);
+      px(P.ink, 41, HZ - 22, 4, 16); px(P.mud3, 42, HZ - 21, 2, 15); px(P.ink, 40, HZ - 24, 6, 3); px(P.gold, 42, HZ - 27, 2, 3);                    // minaret
+      for (let yy = -5; yy <= 0; yy++) for (let xx = -6; xx <= 6; xx++) if (xx * xx + yy * yy * 2 <= 36) px(yy === -5 || Math.abs(xx) === 6 ? P.ink : P.bone, 107 + xx, HZ - 11 + yy);   // kopule
+      dune(HZ + 2, 4, 0, [P.fire, P.gold, P.olive3]);
+      dune(HZ + 18, 5, 2.2, [P.olive3, P.yellow, P.pale]);
+      for (let y = HZ + 20; y < H; y += 5) for (let x = 0; x < W; x++) { const n = Math.sin(x / 5 + y * 0.9) + hash(x >> 1, y, 21); if (n > 1.6) px(P.white, x, y + (x % 3)); else if (n < -0.6) px(P.gold, x, y + 1); }       // vlnky větru v písku
       // silnice z popředí k obzoru (perspektiva), vyjeté koleje
-      for (let y = HZ + 8; y < H; y++) { const d = (y - HZ - 8) / (H - HZ - 8), hw = 5 + d * 34, cx = 62 + Math.sin(y / 18) * 5 * (1 - d); for (let x = Math.round(cx - hw); x < cx + hw; x++) px(by(x, y) > 0.55 ? P.sand : P.mud3, x, y); px(P.mud1, Math.round(cx - hw * 0.45), y); px(P.mud1, Math.round(cx + hw * 0.45), y); }
+      for (let y = HZ + 20; y < H; y++) { const d = (y - HZ - 20) / (H - HZ - 20), hw = 4 + d * 34, cx = 62 + Math.sin(y / 18) * 5 * (1 - d); for (let x = Math.round(cx - hw); x < cx + hw; x++) px(by(x, y) > 0.5 ? P.white : P.pale, x, y); px(P.mud3, Math.round(cx - hw * 0.45), y); px(P.mud3, Math.round(cx + hw * 0.45), y); }
+      // palmy a kameny u cesty
+      const palm = (x, y, hgt, lean) => { for (let k = 0; k < hgt; k++) { px(P.ink, x + Math.round(k * lean * 0.12) - 2, y - k, 5, 1); px(P.mud3, x + Math.round(k * lean * 0.12) - 1, y - k, 3, 1); if (k % 3 === 0) px(P.mud1, x + Math.round(k * lean * 0.12) - 1, y - k, 3, 1); } const tx = x + Math.round(hgt * lean * 0.12), ty = y - hgt; for (let f = 0; f < 9; f++) { const an = (f / 8) * Math.PI - Math.PI, len = 13 + (f % 2) * 4; for (let r = 1; r <= len; r++) { const sway = Math.sin(t * 2 + f) * 0.6; { const fx0 = tx + Math.cos(an) * r, fy0 = ty + Math.sin(an) * r * 0.55 + r * r * 0.04 + sway; px(P.ink, fx0, fy0 + 1, 2, 2); px(r < 5 ? P.olive3 : P.olive, fx0, fy0, 2, 2); } } } px(P.ink, tx - 1, ty + 1, 2, 2); };
+      palm(6, 196, 26, 3); palm(14, 206, 20, -2); palm(129, 200, 24, -3); palm(120, 210, 18, 2);
+      for (const [rx, ry] of [[24, 224], [100, 232], [70, 168], [52, 214]]) { px(P.ink, rx, ry - 3, 8, 4); px(P.mud3, rx + 1, ry - 2, 6, 2); px(P.sand, rx + 1, ry - 3, 4, 1); }
       // závora přes silnici, dvě stráže zleva (Kharsun) a zprava (Zahran), vždy dva = dvojitá služba
       const bx0 = 14, bx1 = 112, by0 = 150;
       px(P.ink, bx0 - 2, by0 - 14, 5, 38); px(P.mud3, bx0 - 1, by0 - 14, 3, 36); px(P.ink, bx1 - 2, by0 - 14, 5, 38); px(P.mud3, bx1 - 1, by0 - 14, 3, 36);
