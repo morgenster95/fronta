@@ -1416,5 +1416,6 @@
       "{n} spent the evening answering a letter. The first draft was too long. The second was too short. The third was just right."
     ]
   },
+  "announce": [{ "id": "discord-open", "at": "2026-12-04T12:00:00Z", "h": "The Mess Hall is open", "text": "Behind the lines the quartermaster has put up a long tent with a stove, a bench and a kettle. The men call it the Mess Hall. Soldiers of both armies may sit there when the guns are quiet: to trade stories, argue about the next push and read the notices pinned to the tent pole. Each side has its own corner, and the sergeants ask that nobody throws anything before the soup. Our correspondent Wray ate there last night and says the stew was better than the rumours. A board at the tent flap shows the way: discord.gg/JDPKstQSXG. The war itself is still fought where it always was, in the trenches.", "_": "4. 12. (uživatel): Discord v lore stylu, jednorázově v novinách 4. 12. 13:00 UTC" }],
   "third": { "at": "2026-12-03T12:45:00Z", "_": "3. 12. (uživatel): jednorázová velká zpráva v novinách o vraku Kharsunu, docs/THIRD_POWER.md" }
 }
