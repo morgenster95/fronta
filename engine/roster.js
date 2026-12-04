@@ -17,6 +17,7 @@ import { wiringKeyword, joinWiring } from './wiring.js';
 import { raidCall, joinRaid } from './nightraid.js';
 import { gasCall, joinGas, gasPublic } from './gas.js';
 import { thirdNews } from './third.js';
+import { announceNews } from './announce.js';
 import { battleTick, battlePublic, fillBeds, build as buildStructure, ensureBattle, levelOf, gunsSilent } from './battle.js';
 import { awardHouseBadges, noticeDeath } from './house.js';
 import { ensureValley, valleyTick, valleyDanger, valleyRecover, raidKeyword, volunteer, valleyPublic } from './valley.js';
@@ -643,6 +644,7 @@ export function dailyTick(state, theme, story, ctx = {}) {
   backfillQuotes(state, theme, story);
   const third = thirdNews(state, theme, day); // 3. 12.: vrak třetí mocnosti, celé noviny o něm (engine/third.js)
   if (third) news.unshift(...third);
+  news.push(...announceNews(state, theme, day)); // 4. 12.: jednorázová oznámení (engine/announce.js, theme.announce)
   const world = third ? null : worldNews(state, theme, story, day, { weather, events, news, decided }); // 29. 11.: News from the world (vůdci reagují na dění)
   if (world) news.push(world);
   state.chronicle = [...(state.chronicle || []), writeChronicle(state, day, { theme, story, weather, events, decided, news })]; // celá historie, nic se nemaže
