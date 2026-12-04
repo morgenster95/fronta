@@ -433,7 +433,7 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom }) {
       const show = () => {
         L.disabled = false; // i po odeslání jde kliknout: řekne, kdy půjde poslat další
         L.classList.toggle('sent', sent);
-        L.textContent = sent ? `\u2709 Letter sent. Next one after the 13:00 UTC edition (in ${nextIn()})` : '\u2709 Send your soldier a letter (15% safer tonight)';
+        L.textContent = sent ? `\u2709 Letter sent · next in ${nextIn()}` : '\u2709 Send a letter (15% safer tonight)';
       };
       show();
       L.onclick = async () => {
