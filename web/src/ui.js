@@ -85,6 +85,7 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom }) {
   const ig = theme.instagram.replace('@', '');
   $('ig-link').href = `https://instagram.com/${ig}`;
   $('ig-link').textContent = theme.instagram;
+  if (theme.discord?.url) { $('discord').hidden = false; $('discord-link').href = theme.discord.url; }
   // dobrovolná podpora (Patreon, theme.support.platform): tlačítko jen když je v tématu adresa
   if (theme.support?.url && theme.support.buttons !== false) { // support.buttons: false = tlačítka Support dočasně skrytá (stužky dárců zůstávají)
     $('support').hidden = false;
