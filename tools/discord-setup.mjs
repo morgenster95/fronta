@@ -30,7 +30,7 @@ Mud and Iron is a war played in Instagram comments. Comment HEGEMONY or CONCORD 
 Your soldier lives on the front: https://mudandiron.app
 Every day at 13:00 UTC the Trench Gazette reports who fell, who was wounded and who held the line.
 Comment RAID under a raid post to go over the top at night. Come back alive three times and you may join the Storm Platoon.
-Pick your side in **Channels & Roles** (top of the channel list) to get your trench.`;
+Your side role (Hegemony or Concord) opens your own trench channels. For now Command hands it out: write your side and your Instagram handle in #ask-command.`;
 const FAQ = `**FAQ**
 **How do I join?** Comment HEGEMONY or CONCORD under any post at @mudandiron. Your soldier appears on the map at https://mudandiron.app
 **Can I pick a role?** Yes. Add it to your comment, for example "CONCORD medic" or "HEGEMONY sniper". The first choice is free.
@@ -64,7 +64,7 @@ const MSG = {
 };
 const CATS = [
   { name: 'START HERE', ch: [
-    ['welcome', 'text', 'Welcome to the front. Read the rules, pick your side.', { readonly: true, msg: 'Welcome, recruit. This is the official Discord of **MUD & IRON**, the war in the comments.\nPlay: https://mudandiron.app  |  Instagram: @mudandiron\nPick your side under **Channels & Roles**, then read #rules and #how-to-play.' }],
+    ['welcome', 'text', 'Welcome to the front. Read the rules, then ask Command for your side.', { readonly: true, msg: 'Welcome, recruit. This is the official Discord of **MUD & IRON**, the war in the comments.\nPlay: https://mudandiron.app  |  Instagram: @mudandiron\nRead #rules and #how-to-play. To get your side role (Hegemony or Concord) and your own trench channels, write your side and Instagram handle in #ask-command. Command will assign it.' }],
     ['rules', 'text', 'The rules of the front.', { readonly: true, msg: RULES }],
     ['how-to-play', 'text', 'How the war works in 5 lines.', { readonly: true, msg: HOWTO }],
     ['faq', 'text', 'Quick answers: roles, hills, wounded, how to change side.', { readonly: true, msg: FAQ }],
@@ -118,7 +118,7 @@ const main = async () => {
       const slug = kind === 'voice' ? name : name.toLowerCase();
       const old = haveCh.find((x) => x.parent_id === cat.id && x.name.toLowerCase() === slug.replace(/ /g, '-').toLowerCase());
       const ch = old || await api('POST', `/guilds/${GUILD}/channels`, { name, type: kind === 'voice' ? 2 : 0, parent_id: cat.id, topic: kind === 'voice' ? undefined : topic, permission_overwrites: pow });
-      if (opt.msg && !DRY) { const had = await api('GET', `/channels/${ch.id}/messages?limit=1`); if (had.length) continue; }
+      if (opt.msg && !DRY) { const had = await api('GET', `/channels/${ch.id}/messages?limit=1`); if (had.length) { if (had[0].author?.bot && had[0].content !== opt.msg) await api('PATCH', `/channels/${ch.id}/messages/${had[0].id}`, { content: opt.msg }); continue; } }
       if (opt.msg) { const m = await api('POST', `/channels/${ch.id}/messages`, { content: opt.msg }); if (!DRY) await api('PUT', `/channels/${ch.id}/pins/${m.id}`).catch(() => {}); }
     }
   }
