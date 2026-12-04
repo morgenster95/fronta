@@ -353,7 +353,7 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom }) {
     { // medaile za čas na frontě (days14/30/60): na kartě jen nejvyšší; osobní medaile jako ostatní (uživatel 4. 12.)
       const top = ['days60', 'days30', 'days14'].find((id) => s.medals?.includes(id));
       const def = top && theme.house?.badges?.find((b) => b.id === top);
-      if (def) fam.unshift(`<span class="medal">${esc(def.icon)} ${esc(def.name)}</span> survived ${def.days} days at the front in a row`);
+      if (def) fam.unshift(`<span class="medal">🎖 ${esc(def.name)}</span> survived ${def.days} days at the front in a row`);
     }
     if (s.medals?.includes('raiders-cross')) fam.unshift(`<span class="medal">✠ Raider's Cross</span> ${rec.raids || 3} night raids`);
     else if (rec.raids) fam.push(`Night raids: ${rec.raids}`);
