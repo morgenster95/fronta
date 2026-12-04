@@ -30,7 +30,7 @@ export function worldNews(state, theme, story, day, { weather, events = [], news
   // plynový poplach (30. 11., uživatel): obě strany se dozví o plynu a generálové rozdají masky; po útoku reagují (engine/gas.js)
   // 4. 12.: den po vraku Kharsunu (engine/third.js) se vůdci a Wray vyjádří k papírům z letadla (jednou)
   if (state.third && !state.third.reacted && state.third.day === day - 1 && story.world.topics.kharsun) {
-    topic = 'kharsun'; who = pick(rand, ['vane', 'hale', 'wray']); state.third.reacted = true;
+    topic = 'kharsun'; who = 'wray'; state.third.reacted = true;
   } else if (state.gas?.open) {
     topic = 'gasWarning'; who = 'wray';
   } else if (news.some((n) => n.kind === 'gas')) {
@@ -68,6 +68,13 @@ export function worldNews(state, theme, story, day, { weather, events = [], news
   const last = (state.chronicle || []).at(-1)?.blocks?.find((b) => b.kind === 'world');
   if (last && last.topic === topic && topic !== 'hillWin' && topic !== 'hillLose' && rand() < 0.8) return null;
 
+  if (topic === 'kharsun') { // jedna zpráva ze tří dílů: maršál přijímá jednání, Hale odpovídá Zahranem, Wray hlásí nepokoje na jihu
+    const K = W.topics.kharsun, holderK = { seen: state.worldSeen || [] }, todayK = new Set();
+    const part = (w) => pickVaried(rand, K[w].t.map((t) => [t, 1]), holderK, todayK);
+    state.worldSeen = holderK.seen.slice(-260);
+    const byK = pickVaried(rand, W.datelines.wray.map((t) => [t, 1]), holderK, todayK);
+    return { day, kind: 'world', routine: true, topic, who, by: `${WHO_NAME.wray} · ${byK}`, h: pick(rand, K.wray.h), text: `${part('vane')} ${part('hale')} ${part('wray')}` };
+  }
   let pool = W.topics[topic]?.[who];
   if (topic === 'weather') pool = W.topics.weather[weather.id]?.[who];
   if (!pool?.t?.length) return null;

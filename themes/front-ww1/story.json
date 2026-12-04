@@ -5108,36 +5108,37 @@
       },
       "kharsun": {
         "vane": {
-          "h": [
-            "The marshal reads the pages",
-            "An answer in his own time"
-          ],
           "t": [
-            "Marshal von Brandt read the papers from the plane twice. Then he locked them in a drawer. He said an army that takes a gift from a stranger must expect a bill. The staff heard no other answer.",
-            "The marshal has ordered the pages from the wreck sent to the capital under guard. He asked for a map of the southern harbour and of every road that leads to it. He did not say yes. He did not say no.",
-            "Marshal von Brandt said the republic of Kharsun asks for much and offers little. He said the same of some of his own generals. He will answer in his own time."
+            "Marshal von Brandt has answered the letter from Kharsun. The Hegemony will talk. An officer has gone south with one offer: guns and instructors for Kharsun now, and the harbour for the Hegemony when the war is won.",
+            "Marshal von Brandt has agreed to meet the envoys of Kharsun. In return for their harbour, the Hegemony will send guns and soldiers south. He said an ally who asks for help has already chosen a side."
+          ],
+          "h": [
+            "Two capitals answer Kharsun",
+            "Unrest in the south",
+            "The south is moving"
           ]
         },
         "hale": {
-          "h": [
-            "A better letter",
-            "The southern question"
-          ],
           "t": [
-            "President Hale was shown the papers that blew across the wire. He read them twice and said: \"Then we shall write a better one.\" He has asked the league for a ship and a clerk who knows the south.",
-            "President Hale told the league that a friend who writes to the enemy is not yet the enemy's friend. He asked the clerks to find who in the south owes Concord money. The list was long.",
-            "The president has asked the league to open a line to Zahran, the rival of Kharsun. He called it good manners between neighbors. The telegram went out before supper."
+            "President Hale answered within the hour. Concord will not let its old colony give itself to the Hegemony. A message has gone to Zahran, the rival of Kharsun, offering guns and loans in return for a pledge to stand with Concord.",
+            "President Hale told the league that the south must not become a Hegemony harbour. Concord has opened talks with Zahran, the old enemy of Kharsun, and promised to stand by it if Kharsun marches north."
+          ],
+          "h": [
+            "Two capitals answer Kharsun",
+            "Unrest in the south",
+            "The south is moving"
           ]
         },
         "wray": {
-          "h": [
-            "What the pages left behind",
-            "Nobody touches the wreck"
-          ],
           "t": [
-            "Wray says soldiers on both sides are asking the same question: who is Kharsun, and will it come north? Nobody in either capital would answer him before the afternoon train.",
-            "Our correspondent walked the line at dusk. Both sides have left the wreck alone. A sentry on each side told him the same words: \"Not ours to touch.\" Both are watching it.",
-            "Wray found a Hegemony cook and a Concord runner arguing about the pages from opposite trenches. Each was sure the other side had written them. The argument lasted an hour. It ended when the shelling started."
+            "Wray reports growing unrest on the southern border. Trains have stopped at two stations. Villages near the desert road have closed their shutters. Both capitals say nothing is wrong.",
+            "Our correspondent says the border towns in the south are restless. Soldiers on leave tell of crowds at the harbour and strange flags on the roofs. Nobody will say whose.",
+            "Wray reports that merchants are leaving the desert road and the guards at the border are doubled. In both capitals the officials say it is nothing."
+          ],
+          "h": [
+            "Two capitals answer Kharsun",
+            "Unrest in the south",
+            "The south is moving"
           ]
         }
       },
