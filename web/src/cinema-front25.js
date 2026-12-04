@@ -1,0 +1,110 @@
+// Filmové scény Day reelu Day 25 (4. 12. 2026). Kreslené v kódu, sprity a rekvizity ze hry 1:1 (voják 19×30 px).
+//  • mess   – Mess Hall (90×160): stanová hala s kamny a konvicí, vlevo kout Hegemonie, vpravo kout Concordu, nástěnka u vchodu (hi = zvýraznění)
+//  • border – jižní hranice za soumraku (135×240): poušť, silnice, závora, dvojitá stráž Kharsunu a Zahranu, vůz obchodníka odjíždí
+import { off } from './cinema.js';
+import { P, hash, by, clamp, sprite, loadAny } from './cinema-leaders.js';
+import stoveSrc from '../../art/cine/prop_stove.png';
+import potSrc from '../../art/cine/prop_soup_pot.png';
+import benchSrc from '../../art/cine/prop_bench.png';
+import boardSrc from '../../art/cine/prop_notice_board.png';
+import lampSrc from '../../art/cine/prop_oillamp.png';
+import barrelsSrc from '../../art/cine/prop_barrels.png';
+import cratesSrc from '../../art/cine/prop_crates_s.png';
+import signSrc from '../../art/cine/prop_signpost.png';
+import lanternSrc from '../../art/cine/prop_lantern_post.png';
+import cartSrc from '../../web/public/assets/props/cart_horse_anim.png';
+import khRifle from '../../art/cine/kharsun_b/kharsun_rifleman_south.png';
+import khStd from '../../art/cine/kharsun_b/kharsun_standard_south.png';
+import zhRifle from '../../art/cine/zahran/zahran_rifleman_south.png';
+import zhStd from '../../art/cine/zahran/zahran_standard_south.png';
+
+export async function makeFront25Scenes(tex = {}, anims = {}) {
+  const canvas = off(90, 160);
+  let g = canvas.getContext('2d'), W = 90, H = 160;
+  const size = (w, h) => { if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; } W = w; H = h; g = canvas.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.imageSmoothingEnabled = false; };
+  const px = (c, x, y, w = 1, h = 1) => { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), w, h); };
+  const glow = (x, y, r, a, rgb) => { const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(${rgb},${a})`); gr.addColorStop(1, `rgba(${rgb},0)`); g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2); };
+  const field = (x0, y0, x1, y1, cols, f) => { for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { const v = clamp(f(x, y)) * 0.999, u = v * (cols.length - 1), i = Math.floor(u); px(u - i > by(x, y) ? cols[Math.min(cols.length - 1, i + 1)] : cols[i], x, y); } };
+  const vignette = (a) => { const gr = g.createRadialGradient(W / 2, H * 0.55, W * 0.3, W / 2, H * 0.55, W * 1.1); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, `rgba(0,0,0,${a})`); g.fillStyle = gr; g.fillRect(0, 0, W, H); };
+  const S = async (k, d) => sprite(tex[k]?.[d], null) || (await loadAny(`/assets/soldiers/${k}_${d}.png`).then((i) => { if (!i) return null; const c = off(i.width, i.height); c.getContext('2d').drawImage(i, 0, 0); return c; }));
+  const A = (k, a, d) => (anims[k]?.[a]?.[d] || []).map((t) => sprite(t, null)).filter(Boolean);
+  const feet = new Map();
+  const footOf = (c) => { if (!feet.has(c)) { const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let f = c.height; for (let y = c.height - 1; y >= 0; y--) { let hit = false; for (let x = 0; x < c.width; x++) if (d[(y * c.width + x) * 4 + 3] > 0) { hit = true; break; } if (hit) { f = y + 1; break; } } feet.set(c, f); } return feet.get(c); };
+  const put = (c, cx, foot) => { if (c) g.drawImage(c, Math.round(cx - c.width / 2), Math.round(foot - footOf(c))); };
+  const at = (arr, t, fps, off0 = 0) => (arr?.length ? arr[Math.floor(t * fps + off0) % arr.length] : null);
+  const toCanvas = async (src) => { const i = await loadAny(src); if (!i) return null; const c = off(i.width, i.height); c.getContext('2d').drawImage(i, 0, 0); return c; };
+  const R = { stove: await loadAny(stoveSrc), pot: await loadAny(potSrc), bench: await loadAny(benchSrc), board: await loadAny(boardSrc), lamp: await loadAny(lampSrc), barrels: await loadAny(barrelsSrc), crates: await loadAny(cratesSrc), sign: await loadAny(signSrc), lantern: await loadAny(lanternSrc), cart: await loadAny(cartSrc) };
+  const sp = { heg: await S('hegemony', 'south'), con: await S('concord', 'south'), hegE: await S('hegemony', 'east'), conW: await S('concord', 'west'),
+    eatH: A('hegemony', 'eat', 'south'), eatC: A('concord', 'eat', 'south'), smokeH: A('hegemony', 'smoke', 'south'), warmC: A('concord', 'warmhands', 'south'), warmH: A('hegemony', 'warmhands', 'south'), idleH: A('hegemony', 'idle', 'south'), idleC: A('concord', 'idle', 'south'),
+    khRifle: await toCanvas(khRifle), khStd: await toCanvas(khStd), zhRifle: await toCanvas(zhRifle), zhStd: await toCanvas(zhStd) };
+
+  const scenes = {
+    // ---- Mess Hall (90×160): stan, kamna s konvicí, koutky stran, nástěnka ----
+    mess(t, hi = 0) {
+      size(90, 160);
+      // plátnová zeď se švy a prověšenou střechou
+      field(0, 0, W, 98, [P.mud2, P.mud3, P.sand, P.mud3], (x, y) => 0.25 + 0.35 * (y / 98) + 0.08 * hash(x >> 2, y >> 1, 5) + (((x + 7) % 22) < 1 ? -0.18 : 0));
+      for (let x = 0; x < W; x++) { const sag = 14 + Math.round(5 * Math.sin(x / W * Math.PI)); px(P.ink, x, sag, 1, 2); px(P.mud1, x, sag + 2, 1, 1); for (let y = 0; y < sag; y++) px(y > sag - 3 ? P.mud1 : P.dark, x, y); }
+      for (let x = 11; x < W; x += 22) for (let y = 17; y < 98; y += 6) px(P.mud1, x, y, 1, 3);             // šev se stehy
+      px(P.ink, 0, 98, W, 2);
+      // podlaha z prken a slámy
+      for (let y = 100; y < H; y++) for (let x = 0; x < W; x++) { const pl = (x / 10) | 0, n = hash(pl, (y >> 3) + pl, 91); px(x % 10 === 0 || y % 8 === 0 ? P.ink : n < 0.33 ? P.mud1 : n < 0.66 ? P.mud0 : P.mud2, x, y); }
+      for (let k = 0; k < 26; k++) px(P.sand, Math.round(hash(k, 1, 7) * W), 102 + Math.round(hash(k, 2, 7) * 56), 3, 1);
+      // křídou čára mezi kouty (každá strana má svůj kout)
+      for (let y = 102; y < H; y += 3) px(P.pale, 44, y, 1, 2);
+      // kamna s komínem a konvicí uprostřed zadní stěny
+      for (let y = 0; y < 62; y++) { px(P.ink, 44, y, 4, 1); px(P.steel, 45, y, 2, 1); }
+      if (R.stove) g.drawImage(R.stove, 36, 62);
+      if (R.pot) g.drawImage(R.pot, 55, 70);
+      glow(45, 84, 28 + 2 * Math.sin(t * 9), 0.34, '217,120,50');
+      for (let k = 0; k < 7; k++) { const u = ((t * 0.7 + k / 7) % 1); px(P.pale, 62 + Math.sin(u * 7 + k) * 3, 68 - u * 22, 1 + (k % 2), 1); }   // pára z konvice
+      // nástěnka u vchodu vlevo, při „board“ zvýrazněná světlem
+      if (R.board) g.drawImage(R.board, 3, 36);
+      if (hi > 0) { glow(17, 52, 26 + 4 * Math.sin(t * 6), 0.5 * hi, '255,230,150'); const a = 0.55 + 0.45 * Math.sin(t * 8); px(P.gold, 2, 35, 30, 1); px(P.gold, 2, 67, 30, 1); px(P.gold, 2, 35, 1, 33); px(P.gold, 32, 35, 1, 33); g.globalAlpha = a; px(P.white, 3, 36, 28, 1); g.globalAlpha = 1; }
+      // lucerna visící z tyče
+      px(P.ink, 66, 18, 1, 14); if (R.lamp) g.drawImage(R.lamp, 65, 30); glow(67, 33, 30 + 2 * Math.sin(t * 11), 0.28, '250,200,110');
+      // kout Hegemonie (vlevo): lavice a tři muži jedí, jeden kouří
+      const table = (x0, x1, y) => { px(P.ink, x0, y, x1 - x0, 9); px(P.mud2, x0 + 1, y + 1, x1 - x0 - 2, 3); px(P.mud1, x0 + 1, y + 4, x1 - x0 - 2, 1); px(P.mud3, x0 + 2, y + 1, 8, 1); px(P.ink, x0 + 2, y + 9, 3, 11); px(P.ink, x1 - 5, y + 9, 3, 11); px(P.mud0, x0 + 3, y + 9, 1, 10); px(P.mud0, x1 - 4, y + 9, 1, 10); for (let x = x0 + 5; x < x1 - 6; x += 9) { px(P.pale, x, y - 1, 3, 1); px(P.ink, x, y - 2, 3, 1); } };   // dlouhý stůl s miskami
+      put(at(sp.eatH, t, 4) || sp.heg, 12, 122); put(at(sp.smokeH, t, 2.5, 1) || sp.heg, 30, 122);
+      table(2, 41, 112);
+      put(at(sp.warmC, t, 3) || sp.con, 60, 122); put(at(sp.eatC, t, 3.6, 1) || sp.con, 78, 122);
+      table(49, 88, 112);
+      // hrnek na kamnech a poslední světlo dveří
+      vignette(0.5);
+    },
+
+    // ---- jižní hranice za soumraku (135×240) ----
+    border(t) {
+      size(135, 240);
+      const HZ = 88;
+      field(0, 0, W, HZ, [P.navy, P.dusk, P.rust, P.fire], (x, y) => (y / HZ) ** 1.4 + 0.05 * hash(x >> 2, y >> 1, 3));
+      for (let k = 0; k < 18; k++) px(hash(k, 5, 9) > 0.6 ? P.white : P.pale, Math.round(hash(k, 1, 9) * W), Math.round(hash(k, 2, 9) * HZ * 0.4));
+      // nízké slunce na obzoru
+      for (let yy = -9; yy <= 9; yy++) for (let xx = -9; xx <= 9; xx++) { const d = xx * xx + yy * yy; if (d <= 81 && HZ - 4 + yy < HZ) px(d < 40 ? P.yellow : P.gold, 96 + xx, HZ - 4 + yy); }
+      glow(96, HZ - 4, 46, 0.35, '250,170,70');
+      // dvě řady dun s ditheringem
+      const dune = (base, amp, ph, cols) => { for (let x = 0; x < W; x++) { const top = Math.round(base + Math.sin(x / 17 + ph) * amp + Math.sin(x / 7 + ph * 2) * amp * 0.3); for (let y = top; y < H; y++) { const v = clamp((y - top) / 40), u = v * (cols.length - 1) * 0.999, i = Math.floor(u); px(u - i > by(x, y) ? cols[Math.min(cols.length - 1, i + 1)] : cols[i], x, y); } } };
+      dune(HZ, 4, 0, [P.rust2, P.mud2, P.mud1]);
+      dune(HZ + 16, 5, 2.2, [P.mud3, P.sand, P.mud2]);
+      // silnice z popředí k obzoru (perspektiva), vyjeté koleje
+      for (let y = HZ + 8; y < H; y++) { const d = (y - HZ - 8) / (H - HZ - 8), hw = 5 + d * 34, cx = 62 + Math.sin(y / 18) * 5 * (1 - d); for (let x = Math.round(cx - hw); x < cx + hw; x++) px(by(x, y) > 0.55 ? P.sand : P.mud3, x, y); px(P.mud1, Math.round(cx - hw * 0.45), y); px(P.mud1, Math.round(cx + hw * 0.45), y); }
+      // závora přes silnici, dvě stráže zleva (Kharsun) a zprava (Zahran), vždy dva = dvojitá služba
+      const bx0 = 14, bx1 = 112, by0 = 150;
+      px(P.ink, bx0 - 2, by0 - 14, 5, 38); px(P.mud3, bx0 - 1, by0 - 14, 3, 36); px(P.ink, bx1 - 2, by0 - 14, 5, 38); px(P.mud3, bx1 - 1, by0 - 14, 3, 36);
+      for (let x = bx0 + 2; x < bx1 - 2; x++) { const col = ((x >> 3) % 2) ? P.white : P.rust; px(P.ink, x, by0 - 1, 1, 7); px(col, x, by0, 1, 5); }
+      if (R.lantern) { g.drawImage(R.lantern, bx0 - 6, by0 - 36); g.drawImage(R.lantern, bx1 - 4, by0 - 36); glow(bx0 - 2, by0 - 30, 22, 0.3, '250,200,110'); glow(bx1 + 2, by0 - 30, 22, 0.3, '250,200,110'); }
+      if (R.sign) g.drawImage(R.sign, 56, by0 - 26);
+      put(sp.khRifle, 28, by0 + 24); put(sp.khRifle, 42, by0 + 30); put(sp.zhRifle, 90, by0 + 24); put(sp.zhRifle, 104, by0 + 30);
+      put(sp.khStd, 8, by0 + 14); put(sp.zhStd, 126, by0 + 14);
+      // vůz obchodníka odjíždí (zleva doprava), prach za ním
+      const cartCar = (t * 14) % 190 - 60, fr = Math.floor(t * 8) % 9;
+      if (R.cart) { const fw = R.cart.width / 9; px(P.ink, Math.round(cartCar) + 6, 218, 56, 2); g.drawImage(R.cart, fr * fw, 0, fw, R.cart.height, Math.round(cartCar), 190, fw, R.cart.height); for (let k = 0; k < 8; k++) { const u = (t * 1.5 + k / 8) % 1; px(P.sand, Math.round(cartCar) - 4 - u * 22, 218 - u * 10 - (k % 3), 2, 1); } }
+      // vlající prapory nahoře na závorových stožárech
+      for (const [fx0, col] of [[bx0 - 1, P.olive2], [bx1 - 1, P.rust]]) for (let y = 0; y < 6; y++) for (let x = 0; x < 9; x++) px(y === 0 || y === 5 ? P.ink : col, fx0 + x, by0 - 14 + y + Math.round(Math.sin(t * 5 + x * 0.7) * 1));
+      // zlatý prach ve vzduchu
+      for (let k = 0; k < 30; k++) px(P.gold, Math.round((hash(k, 1, 8) * W + t * 6) % W), Math.round(HZ + hash(k, 2, 8) * 140), 1, 1);
+      vignette(0.45);
+    },
+  };
+  return { canvas, draw(name, t, a, b) { scenes[name](t, a, b); } };
+}

@@ -1,0 +1,19 @@
+{
+ "seconds": 62,
+ "auto": true,
+ "drums": ["day", [], "cta"],
+ "lines": [
+  [0.3, "Day twenty five. The storm is over. Behind the lines, a new tent went up.", "day"],
+  [0, "The Mess Hall. A stove, a bench and a kettle. Both armies may sit here when the guns are quiet.", "mess"],
+  [0, "Each side has its own corner. The sergeants ask that nobody throws anything before the soup.", "rules"],
+  [0, "A board at the flap shows the way in. Come and sit with us.", "board"],
+  [0, "But down in the south, the news was not so warm.", "south"],
+  [0, "The Marshal said Kharsun is a free people. The Hegemony will send guns to its harbour.", "brandt"],
+  [0, "The President said no. The Hegemony is not freeing Kharsun. It is buying it.", "hale"],
+  [0, "Merchants are leaving the desert road. The border guards are doubled.", "guards"],
+  [0, "Two soldiers put their own money behind the line. Cyril Mace. And Marek Matho.", "thanks"],
+  [0, "The front will not forget it.", "forget"],
+  [0, "A hundred and fifty soldiers fell today.", "count"],
+  [0, "Pick a side.", "cta"]
+ ]
+}

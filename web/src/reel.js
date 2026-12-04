@@ -273,6 +273,14 @@ export function startReel({ name, app, cam, life, map, theme, soldiers, ui, tick
       window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
     });
   }
+  if (name === 'front25') {
+    // Day reel Day 25 (4. 12.): Mess Hall, reakce generálů na Kharsun, poděkování patronům (reel-front25.js)
+    return import('./reel-front25.js').then(async ({ startDay25Reel }) => {
+      await startDay25Reel({ cam, life, map, theme, soldiers, tex, anims });
+      const frame = window.__reel.frame;
+      window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
+    });
+  }
   if (name === 'front24') {
     // Day reel Day 24 (3. 12.): letadlo z jihu, papíry, dopis, spojenectví (reel-front24.js)
     return import('./reel-front24.js').then(async ({ startDay24Reel }) => {
