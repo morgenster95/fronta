@@ -19,8 +19,18 @@
   ],
   [
    0,
-   "A shovel. A grenade. A shot from two steps away.",
+   "A shovel in the dark.",
    "jump"
+  ],
+  [
+   0,
+   "A grenade over the wall.",
+   "nade"
+  ],
+  [
+   0,
+   "A rifle, two steps away.",
+   "shot"
   ],
   [
    0,
