@@ -1081,21 +1081,21 @@
       },
       {
         "id": "days14",
-        "icon": "⏳",
+        "icon": "🎖",
         "name": "Two Weeks in the Mud",
         "desc": "A soldier of the house survived 14 days in a row.",
         "days": 14
       },
       {
         "id": "days30",
-        "icon": "⏳",
+        "icon": "🎖",
         "name": "A Month at the Front",
         "desc": "A soldier of the house survived 30 days in a row.",
         "days": 30
       },
       {
         "id": "days60",
-        "icon": "⏳",
+        "icon": "🎖",
         "name": "Unbroken",
         "desc": "A soldier of the house survived 60 days in a row.",
         "days": 60
