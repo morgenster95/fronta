@@ -2,6 +2,8 @@
 import { CSS as BASE } from './reel-day1.js';
 import { FX_CSS, cues, camPath, subtitles, transitions, fxLayers, slam, clamp01, easeOut, dayTitle, tagAt, win } from './reel-kit.js';
 import { makeFront25Scenes } from './cinema-front25.js';
+import dogA from '../../art/cine/dog_jackrussell_sit.png';
+import dogB from '../../art/cine/dog_dachshund_sit.png';
 import script from '../../marketing/reels/front25.script.json';
 import D from '../../marketing/reels/front25.data.json';
 
@@ -18,6 +20,12 @@ const CSS = `${BASE}${FX_CSS}
 .f25-lbl small { display: block; font-family: 'VT323', monospace; font-size: 34px; color: #d98f3f; margin-top: 4px; }
 .f25-tag { position: absolute; transform: translate(-50%, 0); font-family: 'Silkscreen', monospace; font-size: 24px; padding: 6px 12px; background: rgba(14,13,12,0.92); border: 3px solid #d98f3f; white-space: nowrap; color: #e3d9c3; opacity: 0; text-align: center; }
 .f25-tag small { display: block; font-family: 'VT323', monospace; font-size: 26px; color: #d98f3f; }
+#f25-card { position: absolute; left: 7%; right: 7%; top: 8%; background: #e3d9c3; border: 5px solid #0e0d0c; box-shadow: 8px 8px 0 #0e0d0c; padding: 16px 18px; opacity: 0; color: #2b2722; font-family: 'VT323', monospace; }
+#f25-card .hd { font-family: 'Silkscreen', monospace; font-size: 18px; color: #7e3b2a; border-bottom: 2px solid #857a68; padding-bottom: 6px; margin-bottom: 10px; display: flex; justify-content: space-between; }
+#f25-card .row { display: flex; gap: 16px; align-items: center; }
+#f25-card .nm { font-family: 'Silkscreen', monospace; font-size: 28px; line-height: 1.05; color: #2b2722; } #f25-card .ln { font-size: 30px; line-height: 1.05; margin-top: 4px; }
+#f25-card .star { color: #b5402c; } #f25-card img { width: 150px; height: 150px; image-rendering: pixelated; object-fit: contain; background: #cdbf9f; border: 3px solid #857a68; flex: none; }
+#f25-card .ft { margin-top: 10px; border-top: 2px solid #857a68; padding-top: 6px; font-family: 'Silkscreen', monospace; font-size: 16px; color: #7e3b2a; }
 #f25-cta { position: absolute; left: 6%; right: 6%; top: 19%; text-align: center; background: rgba(14,13,12,0.95); border: 4px solid #c9c26a; padding: 16px; opacity: 0; }
 #f25-cta .big { font-family: 'Silkscreen', monospace; font-size: 46px; color: #c9c26a; line-height: 1.1; } #f25-cta .sm { font-family: 'VT323', monospace; font-size: 32px; color: #e3d9c3; margin-top: 8px; }
 #f25-cta .url { font-family: 'Silkscreen', monospace; font-size: 24px; color: #e3d9c3; margin-top: 10px; border-top: 2px solid #524a3f; padding-top: 10px; }
@@ -39,7 +47,8 @@ export async function startDay25Reel({ cam, soldiers, tex, anims }) {
   const sc = await makeFront25Scenes(tex, anims);
 
   // reflektor: představovaný voják je celý vidět (kolem něj se skryjí ostatní i psi, bunkry a letadla)
-  const spots = [[tt.thanks + 0.4, tt.thanks + (tt.forget - tt.thanks) * 0.5 + 0.9, hA, 'A'], [tt.thanks + (tt.forget - tt.thanks) * 0.5 + 0.9, tt.count - 0.1, hB, 'B']];
+  const mid = tt.dogs - 0.4;
+  const spots = [[tt.thanks + 0.4, mid, hA, 'A'], [mid, tt.count - 0.1, hB, 'B']];
   const spotAt = (t) => spots.find(([a, b]) => t >= a && t < b);
   let hidden = [];
   window.__reelPost = (t) => {
@@ -71,6 +80,7 @@ export async function startDay25Reel({ cam, soldiers, tex, anims }) {
     <div id="f25-south" class="f25-lbl" style="top:11%">THE SOUTH<small>Kharsun · Zahran</small></div>
     <div id="f25-tagA" class="f25-tag">${D.heroA.name}<small>${D.heroA.sub}</small></div>
     <div id="f25-tagB" class="f25-tag">${D.heroB.name}<small>${D.heroB.sub}</small></div>
+    <div id="f25-card"></div>
     <div id="f25-count" class="f25-stamp">SOLDIERS FELL<b>0</b><small>HEGEMONY 79 · CONCORD 71</small></div>
     <div id="f25-cta"><div class="big">PICK<br>A SIDE</div><div class="sm">comment HEGEMONY or CONCORD</div><div class="url">mudandiron.app<br>THE MESS HALL · discord.gg/JDPKstQSXG</div></div>
     <div id="rd-big"></div><div id="rd-sub"></div>`;
@@ -80,6 +90,10 @@ export async function startDay25Reel({ cam, soldiers, tex, anims }) {
   const day = dayTitle(root);
   const $ = (s) => root.querySelector(s);
   const show = (sel, o) => { const el = $(sel); if (el) el.style.opacity = o; };
+  const CARDS = [
+    [spots[0][0] + 0.2, spots[0][1], dogA, 'CYRIL MACE', ['Courier · Concord', 'War Bonds ribbon', 'Field Post'], 'Trench Dog: Skipper, Jack Russell terrier'],
+    [spots[1][0] + 0.2, spots[1][1], dogB, 'MAREK “LUCKY” MATHO', ['Medic · Concord', '<span class="star">★</span> Officers’ Mess', 'Ribbon · 36 patients treated'], 'Trench Dog: Chips, dachshund'],
+  ];
   const K = [[0, 0, 0, 1], [END, 0, 0, 1]];
   const camAt = camPath(K);
 
@@ -105,6 +119,8 @@ export async function startDay25Reel({ cam, soldiers, tex, anims }) {
       const el = $(id), who = S2[2] && posOf(S2[2]);
       if (who) { el.style.left = '50%'; el.style.top = '63%'; el.style.opacity = win(t, S2[0] + 0.2, S2[1] - 0.05, 0.12); } else el.style.opacity = 0;
     }
+    { const cd = CARDS.find((c) => t >= c[0] && t < c[1]), el = $('#f25-card');
+      if (cd) { if (el.dataset.k !== cd[3]) { el.dataset.k = cd[3]; el.innerHTML = `<div class="hd"><span>SOLDIER CARD</span><span>MUD &amp; IRON</span></div><div class="row"><img src="${cd[2]}" alt=""><div><div class="nm">${cd[3]}</div>${cd[4].map((l) => `<div class="ln">${l}</div>`).join('')}</div></div><div class="ft">${cd[5]} · support: mudandiron.app</div>`; } el.style.opacity = win(t, cd[0], cd[1] - 0.05, 0.15); } else el.style.opacity = 0; }
     slam($('#f25-count'), t, tt.count + 0.1, tt.cta - 0.2, 1.3, -1);
     $('#f25-count b').textContent = Math.round(D.fell * easeOut(clamp01((t - tt.count) / 1.4)));
     slam($('#f25-cta'), t, tt.cta + 0.2, END - 1.3, 1.25, -2);
