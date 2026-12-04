@@ -1,0 +1,19 @@
+name: discord
+# Jednorázové nastavení Discord serveru (tools/discord-setup.mjs). Tajemství DISCORD_TOKEN a GUILD_ID jsou v Settings → Secrets → Actions.
+on:
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: 'Jen vypsat kroky (true) nebo opravdu zapsat (false)'
+        default: 'true'
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node tools/discord-setup.mjs ${{ inputs.dry == 'true' && '--dry' || '' }}
+        env:
+          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+          GUILD_ID: ${{ secrets.GUILD_ID }}
