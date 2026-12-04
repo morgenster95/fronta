@@ -1,0 +1,212 @@
+{
+ "day": 10,
+ "ticker": "DAY 10 \u00b7 HEGEMONY TAKES BLACKWATER CANAL \u00b7 120 : 100 \u00b7 FIRST NIGHT RAID: 87 HEGEMONY \u00b7 99 CONCORD \u00b7 126 FALLEN IN ONE DAY \u00b7 SECOND HOSPITAL FOR EACH SIDE \u00b7 +791 NEW SOLDIERS \u00b7 RACE FOR GREY MILL BEGINS \u00b7 ENLIST: COMMENT HEGEMONY OR CONCORD ON @MUDANDIRON \u00b7 PLAY FREE: MUDANDIRON.APP \u00b7 ",
+ "date": "NOVEMBER 18 \u00b7 DAY 10 OF THE WAR",
+ "next": "NEXT: GREY MILL",
+ "clock": {
+  "from": "new",
+  "to": "out",
+  "t0": "2026-11-18T13:00:00Z",
+  "t1": "2026-11-19T12:45:00Z"
+ },
+ "count0": [
+  293,
+  309
+ ],
+ "chapters": [
+  [
+   "canal",
+   "BLACKWATER CANAL"
+  ],
+  [
+   "raid",
+   "THE FIRST NIGHT RAID"
+  ],
+  [
+   "fall",
+   "THE FALLEN"
+  ],
+  [
+   "ward",
+   "TWO NEW HOSPITALS"
+  ],
+  [
+   "new",
+   "NEW SOLDIERS"
+  ]
+ ],
+ "whips": [
+  "canal2",
+  "raid3",
+  "raid4",
+  "thanks"
+ ],
+ "rain": [
+  [
+   0,
+   "end"
+  ]
+ ],
+ "night": [
+  [
+   "raid",
+   "fall"
+  ]
+ ],
+ "cams": [
+  [
+   "cold",
+   "ident",
+   "H",
+   2.0,
+   -200,
+   60
+  ],
+  [
+   "canal",
+   "supply",
+   "sugar_cubes745",
+   3.4,
+   -60,
+   10
+  ],
+  [
+   "supply",
+   "raid",
+   "H",
+   1.6,
+   -300,
+   300
+  ],
+  [
+   "raid",
+   "raid3",
+   "sugar_cubes745",
+   3.0,
+   -120,
+   60
+  ],
+  [
+   "raid3",
+   "raid4",
+   "owenhart247",
+   3.4,
+   -60,
+   20
+  ],
+  [
+   "raid4",
+   "fall",
+   "M",
+   1.6,
+   -300,
+   300
+  ],
+  [
+   "fall",
+   "ward",
+   "M",
+   1.4,
+   -300,
+   300
+  ],
+  [
+   "ward",
+   "thanks",
+   "H",
+   2.4,
+   -150,
+   100
+  ],
+  [
+   "thanks",
+   "new",
+   "H",
+   2.2,
+   -200,
+   60
+  ],
+  [
+   "new",
+   "end",
+   "M",
+   1.3,
+   -300,
+   300
+  ]
+ ],
+ "films": [
+  [
+   "raid2",
+   "raid3",
+   "mg",
+   {}
+  ],
+  [
+   "raid3",
+   "raid4",
+   "duelA",
+   {
+    "storm": true
+   }
+  ],
+  [
+   "ward",
+   "thanks",
+   "ward",
+   {}
+  ]
+ ],
+ "fights": [],
+ "lts": [
+  [
+   "canal+0.5",
+   "supply-0.3",
+   "GIDEON \"MUD\" CUBES",
+   "@sugar_cubes745 \u00b7 HEGEMONY \u00b7 THE DEADLIEST RIFLE"
+  ],
+  [
+   "raid3",
+   "raid4-0.2",
+   "ZENO OWENHART",
+   "@owenhart247 \u00b7 CONCORD RAIDER"
+  ]
+ ],
+ "boards": [
+  [
+   "canal+1.5",
+   "canal2-0.2",
+   "<div class=\"t\">BLACKWATER CANAL</div><div class=\"row\"><span>HEGEMONY KILLS</span><b>120</b></div><div class=\"row\"><span>CONCORD KILLS</span><b>100</b></div><div class=\"note\">the canal is theirs</div>"
+  ],
+  [
+   "raid4+0.3",
+   "fall-0.2",
+   "<div class=\"t\">THE FIRST NIGHT RAID</div><div class=\"row\"><span>HEGEMONY RAIDERS</span><b>87</b></div><div class=\"row\"><span>CONCORD DEAD</span><b>35</b></div><div class=\"row\"><span>CONCORD RAIDERS</span><b>99</b></div><div class=\"row\"><span>HEGEMONY DEAD</span><b>32</b></div><div class=\"row\"><span>RAIDERS LOST</span><b>17</b></div>"
+  ],
+  [
+   "fall+0.8",
+   "ward-0.2",
+   "<div class=\"t\">THE FALLEN \u00b7 DAY 10</div><div class=\"row\"><span>HEGEMONY</span><b>58</b></div><div class=\"row\"><span>CONCORD</span><b>68</b></div><div class=\"row\"><span>WOUNDED</span><b>156</b></div>"
+  ],
+  [
+   "ward+0.5",
+   "thanks-0.2",
+   "<div class=\"t\">THE HOSPITALS</div><div class=\"row\"><span>EACH SIDE</span><b>8 BEDS</b></div><div class=\"row\"><span>HEGEMONY ON STRETCHERS</span><b>21</b></div><div class=\"row\"><span>CONCORD ON STRETCHERS</span><b>14</b></div>"
+  ],
+  [
+   "new2+0.3",
+   "out-0.2",
+   "<div class=\"t\">STRENGTH ON THE LINE</div><div class=\"row\"><span>HEGEMONY</span><b>607</b></div><div class=\"row\"><span>CONCORD</span><b>813</b></div><div class=\"row\"><span>NEW TODAY</span><b>791</b></div><div class=\"note\">race for Grey Mill: 0 : 0</div>"
+  ]
+ ],
+ "sfx": [
+  [
+   "canal",
+   "drum"
+  ],
+  [
+   "raid",
+   "drum"
+  ]
+ ]
+}

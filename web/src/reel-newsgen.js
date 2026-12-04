@@ -50,7 +50,7 @@ export async function startNewsGenReel(N, { cam, life, map, soldiers, tex, anims
   let si = 0;
 
   const K = [[0, hRef.x - 300, mid - 20, 1.3, 'cut']];
-  for (const [a, b, k, z, dx0 = -240, dx1 = 60] of cfg.cams) { const r = who(k), yy = k === 'M' ? r.y - 30 : r.y - 14; K.push([T(a), r.x + dx0, yy, z, 'cut'], [T(b) - 0.01, r.x + dx1, yy, z + 0.1]); }
+  for (const [a, b, k, z, dx0 = -240, dx1 = 60] of [...cfg.cams].sort((p, q) => T(p[0]) - T(q[0]))) { const r = who(k), yy = k === 'M' ? r.y - 30 : r.y - 14; K.push([T(a), r.x + dx0, yy, z, 'cut'], [T(b) - 0.01, r.x + dx1, yy, z + 0.1]); }
   const camK = camPath(K);
   const sub = subtitles(vo);
   const cuts = [[tt.ident, 'black', 0.5], ...cfg.chapters.map(([id]) => [tt[id], 'black', 0.5]), ...(cfg.whips || []).map((id) => [tt[id], 'whip']), [tt.out, 'black', 0.6]];

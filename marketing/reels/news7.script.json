@@ -1,0 +1,91 @@
+{
+ "seconds": 150,
+ "auto": true,
+ "drums": [
+  "ident",
+  [],
+  "race"
+ ],
+ "lines": [
+  [
+   0.6,
+   "Fog covered the front. Men could hear each other, and could not see each other.",
+   "cold"
+  ],
+  [
+   0,
+   "On one side, someone sang. On the other, someone sang the next line.",
+   "cold2"
+  ],
+  [
+   0.3,
+   "This is Front News. Day seven.",
+   "ident"
+  ],
+  [
+   0.4,
+   "The front voted. What does your side need most? Both armies gave the same answer. Pillboxes.",
+   "vote"
+  ],
+  [
+   0,
+   "Hegemony, forty-six votes to twenty-three. Concord, forty-six to seven. Concrete would go up along both lines.",
+   "vote2"
+  ],
+  [
+   0.4,
+   "On Hill 304, the spotters in the tree watched for one more day. Thirty-two men were hit from it.",
+   "tree"
+  ],
+  [
+   0.4,
+   "The Hegemony wire had climbed back to thirty-three percent. The wiring parties kept working.",
+   "wire"
+  ],
+  [
+   0.4,
+   "Roland Acquillae bought War Bonds and put his own money behind the line. The front remembers its friends.",
+   "thanks"
+  ],
+  [
+   0.4,
+   "Day seven cost the Hegemony seven soldiers. The Concord lost ten.",
+   "fall"
+  ],
+  [
+   0.4,
+   "One of them was Felix Kagr. He was the first man to answer for the Concord, on the first night of the war.",
+   "fall2"
+  ],
+  [
+   0,
+   "On sentry, Felix Kagr sang under his breath. Across the wire, somebody sang the next line. Then a Hegemony sniper, Wendel Mole Freddie, fired once.",
+   "fall3"
+  ],
+  [
+   0.4,
+   "His family sent another Kagr, Konrad Crow. He pinned on the First Wave ribbon, and wrapped the paper that came with it in oilcloth.",
+   "fall4"
+  ],
+  [
+   0.4,
+   "The hospitals held. Five men on stretchers for the Hegemony, eight for the Concord, and the medics reached every one.",
+   "ward"
+  ],
+  [
+   0.4,
+   "Thirty-three new soldiers came up the line. Fourteen for the Hegemony, nineteen for the Concord.",
+   "new"
+  ],
+  [
+   0.4,
+   "In the race for Blackwater Canal, the Concord led twenty-eight kills to fourteen.",
+   "race"
+  ],
+  [
+   0.4,
+   "This was Front News. Next time: the guns answer.",
+   "out"
+  ]
+ ]
+}

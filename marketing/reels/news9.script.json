@@ -1,0 +1,91 @@
+{
+ "seconds": 150,
+ "auto": true,
+ "drums": [
+  "ident",
+  [],
+  "race"
+ ],
+ "lines": [
+  [
+   0.6,
+   "A storm ended at noon and left the trenches smelling of smoke and wet earth.",
+   "cold"
+  ],
+  [
+   0,
+   "Above the clouds, two men were about to learn to fly.",
+   "cold2"
+  ],
+  [
+   0.3,
+   "This is Front News. Day nine.",
+   "ident"
+  ],
+  [
+   0.4,
+   "Two pilots were chosen. Thirty-two Hegemony soldiers stepped forward, and one was picked: Dorian Owl Eurotrashhhh.",
+   "pilots"
+  ],
+  [
+   0,
+   "Twenty-nine stepped forward for the Concord. Nils Antonioo was picked. Keep your heads down, pilots.",
+   "pilots2"
+  ],
+  [
+   0.4,
+   "On the Hegemony side, Konrad Sebs drew posters under every order. The colonel named him Propagandist of the Hegemony. Iron endures, his poster said. The men believed it.",
+   "voice"
+  ],
+  [
+   0.4,
+   "The Hegemony wire stood at forty-one percent. Twenty-nine of seventy-five sectors still had gaps.",
+   "wire"
+  ],
+  [
+   0.4,
+   "Day nine cost the Hegemony thirteen soldiers. The Concord lost twenty.",
+   "fall"
+  ],
+  [
+   0.4,
+   "Edmund Owenhart was killed at his post just after dawn. The cup of tea beside him was still hot. He was the second Owenhart to fall.",
+   "fall2"
+  ],
+  [
+   0,
+   "A Hegemony rifleman, Norbert Fransinlak, fired the shot. A relative, Zeno Owenhart, took the post that same day.",
+   "fall3"
+  ],
+  [
+   0.4,
+   "Marek Ham called his name across no man's land on day two, just to hear a voice. He fell passing a message along the trench. He never finished the sentence.",
+   "fall4"
+  ],
+  [
+   0.4,
+   "And Cyril Brick Jro, who took his uncle's post the day before, fell at the same post. The same rifle fired. Gideon Mud Cubes. The family sent a third Jro, Isidor.",
+   "fall5"
+  ],
+  [
+   0.4,
+   "Six men lay on stretchers in the Hegemony, thirteen in the Concord. The medics reached every one.",
+   "ward"
+  ],
+  [
+   0.4,
+   "A hundred and one new soldiers came up the line. Thirty-three for the Hegemony, sixty-eight for the Concord.",
+   "new"
+  ],
+  [
+   0.4,
+   "In the race for Blackwater Canal, the Hegemony led fifty-two to forty-two. Forty-eight more.",
+   "race"
+  ],
+  [
+   0.4,
+   "This was Front News. Next time: the canal falls.",
+   "out"
+  ]
+ ]
+}

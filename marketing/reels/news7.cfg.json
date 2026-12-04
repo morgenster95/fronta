@@ -1,0 +1,233 @@
+{
+ "day": 7,
+ "ticker": "DAY 7 \u00b7 BOTH ARMIES VOTE PILLBOXES \u00b7 OBSERVATION TREE: 32 HIT \u00b7 HEGEMONY WIRE 33% \u00b7 FELIX KAGR, FIRST CONCORD SOLDIER, FALLS \u00b7 HEGEMONY 7 FALLEN \u00b7 CONCORD 10 \u00b7 BLACKWATER CANAL: CONCORD 28 \u00b7 HEGEMONY 14 \u00b7 ENLIST: COMMENT HEGEMONY OR CONCORD ON @MUDANDIRON \u00b7 PLAY FREE: MUDANDIRON.APP \u00b7 ",
+ "date": "NOVEMBER 15 \u00b7 DAY 7 OF THE WAR",
+ "next": "NEXT: THE GUNS ANSWER",
+ "clock": {
+  "from": "new",
+  "to": "race",
+  "t0": "2026-11-15T13:00:00Z",
+  "t1": "2026-11-16T12:45:00Z"
+ },
+ "count0": [
+  227,
+  206
+ ],
+ "chapters": [
+  [
+   "vote",
+   "THE VOTE"
+  ],
+  [
+   "tree",
+   "THE OBSERVATION TREE"
+  ],
+  [
+   "wire",
+   "THE WIRE"
+  ],
+  [
+   "fall",
+   "THE FALLEN"
+  ],
+  [
+   "ward",
+   "THE WOUNDED"
+  ],
+  [
+   "new",
+   "NEW SOLDIERS"
+  ],
+  [
+   "race",
+   "BLACKWATER CANAL"
+  ]
+ ],
+ "whips": [
+  "vote2",
+  "fall3",
+  "fall4"
+ ],
+ "rain": [],
+ "night": [
+  [
+   "wire",
+   "fall"
+  ]
+ ],
+ "cams": [
+  [
+   "cold",
+   "ident",
+   "H",
+   2.0,
+   -200,
+   60
+  ],
+  [
+   "vote",
+   "tree",
+   "M",
+   1.4,
+   -300,
+   300
+  ],
+  [
+   "tree",
+   "wire",
+   "H",
+   2.2,
+   -260,
+   60
+  ],
+  [
+   "wire",
+   "fall",
+   "H",
+   2.4,
+   -200,
+   100
+  ],
+  [
+   "fall",
+   "fall3",
+   "k4a.gr",
+   3.6,
+   -40,
+   10
+  ],
+  [
+   "ward",
+   "new",
+   "H",
+   2.4,
+   -150,
+   100
+  ],
+  [
+   "new",
+   "race",
+   "C",
+   2.2,
+   -200,
+   60
+  ],
+  [
+   "race",
+   "end",
+   "M",
+   1.4,
+   -300,
+   300
+  ],
+  [
+   "fall3",
+   "fall3+4",
+   "k4a.gr",
+   3.6,
+   -40,
+   10
+  ],
+  [
+   "fall3+4",
+   "fall4",
+   "0__freddie__0",
+   4.4,
+   -2,
+   2
+  ],
+  [
+   "fall4",
+   "ward",
+   "k4a.gr",
+   4.6,
+   -2,
+   2
+  ]
+ ],
+ "films": [
+  [
+   "fall2",
+   "fall3",
+   "duelB",
+   {}
+  ],
+  [
+   "ward",
+   "new",
+   "ward",
+   {}
+  ]
+ ],
+ "fights": [
+  {
+   "handle": "0__freddie__0",
+   "kind": "fire",
+   "from": "fall3+4",
+   "to": "fall4"
+  },
+  {
+   "handle": "k4a.gr",
+   "kind": "die",
+   "from": "fall3+4",
+   "to": "fall4+1"
+  }
+ ],
+ "lts": [
+  [
+   "fall2+0.5",
+   "fall3-0.2",
+   "FELIX KAGR",
+   "@k4a.gr \u00b7 CONCORD \u00b7 THE FIRST TO ANSWER"
+  ],
+  [
+   "fall3",
+   "fall4-0.3",
+   "WENDEL \"MOLE\" FREDDIE",
+   "@0__freddie__0 \u00b7 HEGEMONY SNIPER"
+  ],
+  [
+   "fall4",
+   "ward-0.2",
+   "KONRAD \"CROW\" KAGR",
+   "@k4a.gr \u00b7 CONCORD \u00b7 THE NEXT KAGR"
+  ]
+ ],
+ "boards": [
+  [
+   "vote2+0.2",
+   "tree-0.2",
+   "<div class=\"t\">WHAT DOES YOUR SIDE NEED MOST?</div><div class=\"row\"><span>HEGEMONY: PILLBOXES</span><b>46 \u00b7 23 \u00b7 6</b></div><div class=\"row\"><span>CONCORD: PILLBOXES</span><b>46 \u00b7 7 \u00b7 5</b></div><div class=\"note\">concrete along both lines</div>"
+  ],
+  [
+   "wire+3.5",
+   "thanks-0.2",
+   "<div class=\"t\">THE HEGEMONY WIRE</div><div class=\"row\"><span>STILL STANDING</span><b>33%</b></div><div class=\"bar\"><i style=\"width:33%;background:#8f8a82\"></i></div><div class=\"row\"><span>SECTORS WITH GAPS</span><b>31 / 63</b></div>"
+  ],
+  [
+   "fall+0.8",
+   "fall2-0.2",
+   "<div class=\"t\">THE FALLEN \u00b7 DAY 7</div><div class=\"row\"><span>HEGEMONY</span><b>7</b></div><div class=\"row\"><span>CONCORD</span><b>10</b></div><div class=\"names\">Felix Kagr \u00b7 Silas Samhatespeac \u00b7 Rafael Superfeisty<br>Tobias Hawkenram \u00b7 Jakub Cocac \u00b7 Gustav Raptor<br>and 4 more for the Concord</div>"
+  ],
+  [
+   "ward+0.3",
+   "new-0.2",
+   "<div class=\"t\">THE HOSPITALS</div><div class=\"row\"><span>HEGEMONY ON STRETCHERS</span><b>5</b></div><div class=\"row\"><span>CONCORD ON STRETCHERS</span><b>8</b></div><div class=\"row\"><span>MEDICS REACH</span><b>100%</b></div>"
+  ],
+  [
+   "race+0.3",
+   "out-0.2",
+   "<div class=\"t\">THE RACE FOR BLACKWATER CANAL</div><div class=\"row\"><span>CONCORD</span><b>28 / 100</b></div><div class=\"bar\"><i style=\"width:28%;background:#8a8a52\"></i></div><div class=\"row\"><span>HEGEMONY</span><b>14 / 100</b></div><div class=\"bar\"><i style=\"width:14%;background:#8f8a82\"></i></div>"
+  ]
+ ],
+ "sfx": [
+  [
+   "vote",
+   "drum"
+  ],
+  [
+   "race",
+   "drum"
+  ]
+ ]
+}

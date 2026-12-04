@@ -1,0 +1,258 @@
+{
+ "day": 9,
+ "ticker": "DAY 9 \u00b7 TWO PILOTS CHOSEN \u00b7 KONRAD SEBS, PROPAGANDIST OF THE HEGEMONY \u00b7 HEGEMONY WIRE 41% \u00b7 HEGEMONY 13 FALLEN \u00b7 CONCORD 20 \u00b7 +101 NEW SOLDIERS \u00b7 BLACKWATER CANAL: HEGEMONY 52 \u00b7 CONCORD 42 \u00b7 ENLIST: COMMENT HEGEMONY OR CONCORD ON @MUDANDIRON \u00b7 PLAY FREE: MUDANDIRON.APP \u00b7 ",
+ "date": "NOVEMBER 17 \u00b7 DAY 9 OF THE WAR",
+ "next": "NEXT: THE CANAL FALLS",
+ "clock": {
+  "from": "new",
+  "to": "race",
+  "t0": "2026-11-17T13:00:00Z",
+  "t1": "2026-11-18T12:45:00Z"
+ },
+ "count0": [
+  260,
+  241
+ ],
+ "chapters": [
+  [
+   "pilots",
+   "THE PILOTS"
+  ],
+  [
+   "voice",
+   "THE PROPAGANDIST"
+  ],
+  [
+   "wire",
+   "THE WIRE"
+  ],
+  [
+   "fall",
+   "THE FALLEN"
+  ],
+  [
+   "ward",
+   "THE WOUNDED"
+  ],
+  [
+   "new",
+   "NEW SOLDIERS"
+  ],
+  [
+   "race",
+   "BLACKWATER CANAL"
+  ]
+ ],
+ "whips": [
+  "pilots2",
+  "fall3",
+  "fall4",
+  "fall5"
+ ],
+ "rain": [
+  [
+   "cold",
+   "pilots"
+  ]
+ ],
+ "night": [
+  [
+   "voice",
+   "wire"
+  ]
+ ],
+ "cams": [
+  [
+   "cold",
+   "ident",
+   "H",
+   2.0,
+   -200,
+   60
+  ],
+  [
+   "pilots",
+   "voice",
+   "eurotrashhhhhh",
+   3.2,
+   -60,
+   10
+  ],
+  [
+   "voice",
+   "wire",
+   "_sebs.c_",
+   3.6,
+   -60,
+   20
+  ],
+  [
+   "wire",
+   "fall",
+   "H",
+   2.4,
+   -200,
+   100
+  ],
+  [
+   "fall",
+   "fall3",
+   "owenhart247",
+   3.8,
+   -20,
+   10
+  ],
+  [
+   "fall3",
+   "fall4",
+   "fransinlak",
+   4.4,
+   -2,
+   2
+  ],
+  [
+   "fall4",
+   "fall5",
+   "rals.ham",
+   4.4,
+   -2,
+   2
+  ],
+  [
+   "fall5",
+   "ward",
+   "jro_se11",
+   4.2,
+   -2,
+   2
+  ],
+  [
+   "ward",
+   "new",
+   "H",
+   2.4,
+   -150,
+   100
+  ],
+  [
+   "new",
+   "race",
+   "C",
+   2.2,
+   -200,
+   60
+  ],
+  [
+   "race",
+   "end",
+   "M",
+   1.4,
+   -300,
+   300
+  ]
+ ],
+ "films": [
+  [
+   "voice",
+   "wire",
+   "order",
+   {}
+  ],
+  [
+   "wire",
+   "wire+6",
+   "picket",
+   {}
+  ],
+  [
+   "ward",
+   "new",
+   "ward",
+   {}
+  ]
+ ],
+ "fights": [
+  {
+   "handle": "fransinlak",
+   "kind": "fire",
+   "from": "fall2",
+   "to": "fall3+2"
+  },
+  {
+   "handle": "owenhart247",
+   "kind": "die",
+   "from": "fall2",
+   "to": "fall3+2"
+  }
+ ],
+ "lts": [
+  [
+   "pilots+0.5",
+   "pilots2-0.2",
+   "DORIAN \"OWL\" EUROTRASHHHH",
+   "@eurotrashhhhhh \u00b7 HEGEMONY PILOT"
+  ],
+  [
+   "pilots2+0.3",
+   "voice-0.3",
+   "NILS ANTONIOO",
+   "@antonioo_sg \u00b7 CONCORD PILOT"
+  ],
+  [
+   "voice+0.5",
+   "wire-0.3",
+   "KONRAD SEBS",
+   "@_sebs.c_ \u00b7 PROPAGANDIST OF THE HEGEMONY"
+  ],
+  [
+   "fall2+0.5",
+   "fall4-0.2",
+   "EDMUND OWENHART",
+   "@owenhart247 \u00b7 CONCORD \u00b7 SECOND OF HIS FAMILY"
+  ],
+  [
+   "fall4+0.3",
+   "fall5-0.2",
+   "MAREK HAM",
+   "@rals.ham \u00b7 CONCORD"
+  ],
+  [
+   "fall5+0.3",
+   "ward-0.2",
+   "CYRIL \"BRICK\" JRO",
+   "@jro_se11 \u00b7 CONCORD \u00b7 SECOND OF HIS FAMILY"
+  ]
+ ],
+ "boards": [
+  [
+   "wire+0.5",
+   "fall-0.2",
+   "<div class=\"t\">THE HEGEMONY WIRE</div><div class=\"row\"><span>STILL STANDING</span><b>41%</b></div><div class=\"bar\"><i style=\"width:41%;background:#8f8a82\"></i></div><div class=\"row\"><span>SECTORS WITH GAPS</span><b>29 / 75</b></div>"
+  ],
+  [
+   "fall+0.8",
+   "fall2-0.2",
+   "<div class=\"t\">THE FALLEN \u00b7 DAY 9</div><div class=\"row\"><span>HEGEMONY</span><b>13</b></div><div class=\"row\"><span>CONCORD</span><b>20</b></div><div class=\"names\">Edmund Owenhart \u00b7 Marek Ham \u00b7 Cyril Jro<br>Albin Zaza \u00b7 Gustav Scottjseale \u00b7 Nils Mas<br>and 14 more for the Concord</div>"
+  ],
+  [
+   "ward+0.3",
+   "new-0.2",
+   "<div class=\"t\">THE HOSPITALS</div><div class=\"row\"><span>HEGEMONY ON STRETCHERS</span><b>6</b></div><div class=\"row\"><span>CONCORD ON STRETCHERS</span><b>13</b></div><div class=\"row\"><span>MEDICS REACH</span><b>100%</b></div>"
+  ],
+  [
+   "race+0.3",
+   "out-0.2",
+   "<div class=\"t\">THE RACE FOR BLACKWATER CANAL</div><div class=\"row\"><span>HEGEMONY</span><b>52 / 100</b></div><div class=\"bar\"><i style=\"width:52%;background:#8f8a82\"></i></div><div class=\"row\"><span>CONCORD</span><b>42 / 100</b></div><div class=\"bar\"><i style=\"width:42%;background:#8a8a52\"></i></div>"
+  ]
+ ],
+ "sfx": [
+  [
+   "pilots",
+   "drum"
+  ],
+  [
+   "race",
+   "drum"
+  ]
+ ]
+}

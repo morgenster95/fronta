@@ -1,0 +1,91 @@
+{
+ "seconds": 150,
+ "auto": true,
+ "drums": [
+  "ident",
+  [],
+  "race"
+ ],
+ "lines": [
+  [
+   0.6,
+   "In the fog, the guns spoke. Not at the men. At the concrete.",
+   "cold"
+  ],
+  [
+   0,
+   "The pillboxes had just been poured. Each side wanted the other's gone.",
+   "cold2"
+  ],
+  [
+   0.3,
+   "This is Front News. Day eight.",
+   "ident"
+  ],
+  [
+   0.4,
+   "The Hegemony fired three hundred and eighty-three shells. The Concord, three hundred and one.",
+   "guns"
+  ],
+  [
+   0,
+   "The Hegemony guns knocked out forty-one percent of the Concord pillboxes. Their machine guns and snipers lost that cover.",
+   "guns2"
+  ],
+  [
+   0,
+   "The busiest gun crew was Otto Tyner's. Eighty-three shells.",
+   "guns3"
+  ],
+  [
+   0.4,
+   "On Hill 304, the spotters climbed down from the tree for the last time. On their last day, they hit fifty-four men.",
+   "tree"
+  ],
+  [
+   0.4,
+   "Edmund Mcnamara and Walter Ghost Wizzerd bought War Bonds. The guns stayed fed.",
+   "thanks"
+  ],
+  [
+   0.4,
+   "Day eight cost the Hegemony one soldier. The Concord lost eighteen.",
+   "fall"
+  ],
+  [
+   0.4,
+   "Lucien Shadow Jro was one of them. On the third night of the war, he was a cook, and the hundredth soldier of the Concord.",
+   "fall2"
+  ],
+  [
+   0,
+   "Days earlier, he had pulled a friend out of a flooded shell hole. Neither of them ever mentioned it.",
+   "fall3"
+  ],
+  [
+   0.4,
+   "The shot came from Gideon Mud Cubes of the Hegemony. That night, Lucien's nephew, Cyril Brick, took his post. He found his uncle's initials carved in the wall, and carved his own beneath them.",
+   "fall4"
+  ],
+  [
+   0.4,
+   "Nine men lay on stretchers on each side. The medics reached all of them.",
+   "ward"
+  ],
+  [
+   0.4,
+   "Thirty-five new soldiers came up the line. Nineteen for the Hegemony, sixteen for the Concord.",
+   "new"
+  ],
+  [
+   0.4,
+   "The Hegemony pulled ahead in the race for Blackwater Canal. Thirty-two kills to twenty-nine.",
+   "race"
+  ],
+  [
+   0.4,
+   "This was Front News. Next time: pilots.",
+   "out"
+  ]
+ ]
+}

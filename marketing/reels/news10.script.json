@@ -1,0 +1,91 @@
+{
+ "seconds": 150,
+ "auto": true,
+ "drums": [
+  "ident",
+  [],
+  "new2"
+ ],
+ "lines": [
+  [
+   0.6,
+   "Rain came sideways at dawn. By noon, the sandbags had turned to soup.",
+   "cold"
+  ],
+  [
+   0,
+   "Before dark, the Hegemony needed only a few more kills.",
+   "cold2"
+  ],
+  [
+   0.3,
+   "This is Front News. Day ten.",
+   "ident"
+  ],
+  [
+   0.4,
+   "Hegemony one hundred and twenty kills, Concord one hundred. Blackwater Canal belonged to the Hegemony.",
+   "canal"
+  ],
+  [
+   0,
+   "The deadliest rifle was Gideon Mud Cubes. The same man who had fired on Lucien Jro, and on his nephew Cyril.",
+   "canal2"
+  ],
+  [
+   0.4,
+   "For three days, better supplies would come up the canal to the Hegemony line. And a new race began: Grey Mill. The first side to bring three hundred new soldiers takes it.",
+   "supply"
+  ],
+  [
+   0.4,
+   "That night came the first night raid of the war. Eighty-seven Hegemony raiders crossed. Ninety-nine Concord went the other way.",
+   "raid"
+  ],
+  [
+   0,
+   "Gideon Cubes crawled through a gap in the Concord wire, and slid into their trench with a sharpened shovel.",
+   "raid2"
+  ],
+  [
+   0,
+   "Zeno Owenhart went over for the Concord. He swung a shovel at the first shape that moved. He came back on two stretcher poles.",
+   "raid3"
+  ],
+  [
+   0,
+   "Thirty-five Concord dead in their own trench. Thirty-two Hegemony dead in theirs. Seventeen raiders never came back.",
+   "raid4"
+  ],
+  [
+   0.4,
+   "Day ten was the worst yet. Fifty-eight Hegemony soldiers fell. Sixty-eight Concord. One hundred and twenty-six in a day.",
+   "fall"
+  ],
+  [
+   0.4,
+   "Both armies dug a second hospital. Four more beds on each side. The surgeons would be busy.",
+   "ward"
+  ],
+  [
+   0.4,
+   "Four more patrons bought War Bonds: Florian Cwilliam, Casimir Thatdudesica, Quentin Dtbutikof and Pavel Bliss. The front remembers.",
+   "thanks"
+  ],
+  [
+   0.4,
+   "And seven hundred and ninety-one new soldiers came up the line. Three hundred and two for the Hegemony, four hundred and eighty-nine for the Concord.",
+   "new"
+  ],
+  [
+   0,
+   "Strength on the line: Hegemony six hundred and seven, Concord eight hundred and thirteen.",
+   "new2"
+  ],
+  [
+   0.4,
+   "This was Front News. Next time: Grey Mill.",
+   "out"
+  ]
+ ]
+}

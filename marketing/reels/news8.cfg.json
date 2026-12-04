@@ -1,0 +1,221 @@
+{
+ "day": 8,
+ "ticker": "DAY 8 \u00b7 THE GUNS ANSWERED: HEGEMONY 383 SHELLS \u00b7 CONCORD 301 \u00b7 41% OF CONCORD PILLBOXES DESTROYED \u00b7 OBSERVATION TREE: LAST DAY, 54 HIT \u00b7 CONCORD 18 FALLEN \u00b7 HEGEMONY 1 \u00b7 LUCIEN JRO, HUNDREDTH CONCORD SOLDIER, FALLS \u00b7 BLACKWATER CANAL: HEGEMONY 32 \u00b7 CONCORD 29 \u00b7 ENLIST: COMMENT HEGEMONY OR CONCORD ON @MUDANDIRON \u00b7 PLAY FREE: MUDANDIRON.APP \u00b7 ",
+ "date": "NOVEMBER 16 \u00b7 DAY 8 OF THE WAR",
+ "next": "NEXT: PILOTS",
+ "clock": {
+  "from": "new",
+  "to": "race",
+  "t0": "2026-11-16T13:00:00Z",
+  "t1": "2026-11-17T12:45:00Z"
+ },
+ "count0": [
+  241,
+  225
+ ],
+ "chapters": [
+  [
+   "guns",
+   "THE GUNS ANSWERED"
+  ],
+  [
+   "tree",
+   "THE LAST DAY OF THE TREE"
+  ],
+  [
+   "fall",
+   "THE FALLEN"
+  ],
+  [
+   "ward",
+   "THE WOUNDED"
+  ],
+  [
+   "new",
+   "NEW SOLDIERS"
+  ],
+  [
+   "race",
+   "BLACKWATER CANAL"
+  ]
+ ],
+ "whips": [
+  "guns2",
+  "fall3",
+  "fall4"
+ ],
+ "rain": [],
+ "night": [],
+ "shells": [
+  "guns",
+  "tree"
+ ],
+ "cams": [
+  [
+   "cold",
+   "ident",
+   "C",
+   2.0,
+   -200,
+   60
+  ],
+  [
+   "guns",
+   "tree",
+   "C",
+   2.2,
+   -200,
+   100
+  ],
+  [
+   "tree",
+   "fall",
+   "H",
+   2.2,
+   -200,
+   60
+  ],
+  [
+   "fall",
+   "fall3",
+   "jro_se11",
+   3.6,
+   -40,
+   10
+  ],
+  [
+   "ward",
+   "new",
+   "H",
+   2.4,
+   -150,
+   100
+  ],
+  [
+   "new",
+   "race",
+   "C",
+   2.2,
+   -200,
+   60
+  ],
+  [
+   "race",
+   "end",
+   "M",
+   1.4,
+   -300,
+   300
+  ],
+  [
+   "fall3",
+   "fall4",
+   "jro_se11",
+   3.6,
+   -40,
+   10
+  ],
+  [
+   "fall4",
+   "fall4+5",
+   "sugar_cubes745",
+   4.4,
+   -2,
+   2
+  ],
+  [
+   "fall4+5",
+   "ward",
+   "jro_se11",
+   4.6,
+   -2,
+   2
+  ]
+ ],
+ "films": [
+  [
+   "guns",
+   "guns2",
+   "battery",
+   {}
+  ],
+  [
+   "guns2",
+   "tree-0.3",
+   "shelled",
+   {}
+  ],
+  [
+   "ward",
+   "new",
+   "trenchwounded",
+   {}
+  ]
+ ],
+ "fights": [
+  {
+   "handle": "sugar_cubes745",
+   "kind": "fire",
+   "from": "fall4",
+   "to": "fall4+5"
+  },
+  {
+   "handle": "jro_se11",
+   "kind": "die",
+   "from": "fall4",
+   "to": "fall4+7"
+  }
+ ],
+ "lts": [
+  [
+   "fall2+0.5",
+   "fall4-0.3",
+   "LUCIEN \"SHADOW\" JRO",
+   "@jro_se11 \u00b7 CONCORD \u00b7 THE HUNDREDTH MAN"
+  ],
+  [
+   "fall4",
+   "ward-0.2",
+   "GIDEON \"MUD\" CUBES",
+   "@sugar_cubes745 \u00b7 HEGEMONY RIFLEMAN"
+  ],
+  [
+   "guns3",
+   "tree-0.2",
+   "OTTO TYNER",
+   "@tyner_1776 \u00b7 HEGEMONY \u00b7 83 SHELLS"
+  ]
+ ],
+ "boards": [
+  [
+   "guns+2.5",
+   "guns2+2",
+   "<div class=\"t\">THE GUNS ANSWERED</div><div class=\"row\"><span>HEGEMONY SHELLS</span><b>383</b></div><div class=\"row\"><span>CONCORD SHELLS</span><b>301</b></div><div class=\"row\"><span>CONCORD PILLBOXES DESTROYED</span><b>41%</b></div>"
+  ],
+  [
+   "fall+0.8",
+   "fall2-0.2",
+   "<div class=\"t\">THE FALLEN \u00b7 DAY 8</div><div class=\"row\"><span>HEGEMONY</span><b>1</b></div><div class=\"row\"><span>CONCORD</span><b>18</b></div><div class=\"names\">Lucien Jro \u00b7 Ivo Lettersabcd \u00b7 Clement Tsanev<br>Oskar Guyy \u00b7 Edmund Fts \u00b7 Edmund Rry<br>and 12 more</div>"
+  ],
+  [
+   "ward+0.3",
+   "new-0.2",
+   "<div class=\"t\">THE HOSPITALS</div><div class=\"row\"><span>HEGEMONY ON STRETCHERS</span><b>9</b></div><div class=\"row\"><span>CONCORD ON STRETCHERS</span><b>9</b></div><div class=\"row\"><span>MEDICS REACH</span><b>100%</b></div>"
+  ],
+  [
+   "race+0.3",
+   "out-0.2",
+   "<div class=\"t\">THE RACE FOR BLACKWATER CANAL</div><div class=\"row\"><span>HEGEMONY</span><b>32 / 100</b></div><div class=\"bar\"><i style=\"width:32%;background:#8f8a82\"></i></div><div class=\"row\"><span>CONCORD</span><b>29 / 100</b></div><div class=\"bar\"><i style=\"width:29%;background:#8a8a52\"></i></div>"
+  ]
+ ],
+ "sfx": [
+  [
+   "guns",
+   "drum"
+  ],
+  [
+   "race",
+   "drum"
+  ]
+ ]
+}
