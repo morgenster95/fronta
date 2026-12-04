@@ -155,6 +155,7 @@ silné bombardování se smrtí přímým zásahem, spojař proti granátům) je
   Při bombardování musí mít poražený strana víc ztrát než vítěz (kontrola je ve výpisu sim-edition); jinak mechaniku neladit potichu, ale nahlásit.
 
 ## Pravidla
+- **CHYBA, KTEROU OPAKUJEME (uživatel 4. 12.): SMĚR PLAZENÍ A STŘELBY U PROHOZENÝCH STRAN.** Hegemonie je na mapě na SEVERU (menší y), Concord na JIHU. Plazící se voják se musí plazit KE SVÉMU NEPŘÍTELI a dívat se na něj: Hegemonie dolů (jih), Concord nahoru (sever). Při prohození stran (varianta `storm2`, zrcadlené pozadí) se musí otočit I směr plazení, střelby a pohledu, ne jen sprity; jinak se Concord plazí pozpátku zády k nepříteli. Před renderem u KAŽDÉ varianty projdi snímky plazení po 0,5 s a zkontroluj směr hlavy, zbraně a pohybu proti nepříteli. `storm` (Hegemonie se plazí správně) je schválené a vychází, `storm2` (Concord se plazí opačně) NENÍ schválené a nesmí do fronty, dokud se směr neopraví.
 - **HLAS VIDEÍ (uživatel 2. 12.): PŘÍŠTĚ VŽDY PŮVODNÍ HLAS `en-GB-RyanNeural`** (výchozí v `marketing/story_vo.py`). Day 23 (`front23`) a `war20` mají jiný hlas (`PROFILES`: en-US-ChristopherNeural), uživateli se to nelíbilo; nové reely žádný vlastní profil nedostávají, pokud o něj výslovně nepožádá.
 - **PixelLab: jak generovat animace (postup z „opravy 3“, uživatel 13. 11.: nejlepší pohyby a kvalita, takhle dělat vždy):**
   `python tools/pixellab.py pm <postava> <název> <směr> <schválený herní snímek> "<krátký pohyb>" "<kdo: WW1 soldier in … helmet, s/bez zbraně>"`
