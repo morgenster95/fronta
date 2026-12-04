@@ -536,7 +536,7 @@ test('žebříčky: nejdéle na frontě, nejstarší rody, vyznamenaní, přeži
   assert.equal(b.medics[0].value, 9);
 });
 
-import { awardHouseBadges, deathReply } from './house.js';
+import { awardHouseBadges, awardServiceMedals, deathReply } from './house.js';
 test('rod: odznaky rodu zůstávají napříč generacemi, bot dostane oznámení o smrti s odkazem', () => {
   const s = emptyState(theme);
   enlist(s, 2, 'hb');
@@ -1609,4 +1609,22 @@ test('plynový poplach: heslo MASK pod otevřeným postem, jen s maskou jsi v be
   assert.equal(b.wound?.gas, true, 'bez masky otrávený');
   assert.ok(['heavy', 'crit', 'light'].includes(b.wound.sev));
   assert.equal(s.gas.open, null);
+});
+
+test('medaile za čas na frontě: 14. den dostane jen živý voják, kdo v ten tah padl (nástupce je 1. den), medaili nedostane', () => {
+  const s = emptyState(theme);
+  enlist(s, 2, 'sm');
+  const [a, b] = s.soldiers;
+  a.enlisted = 10; b.enlisted = 10;
+  s.day = 22; // 13. den (10 = 1. den)
+  awardServiceMedals(s, theme);
+  assert.ok(!(a.medals || []).includes('days14'), '13 dní ještě ne');
+  s.day = 23; // 14. den
+  fallSoldier(b, 23, 'shot');
+  awardServiceMedals(s, theme);
+  assert.ok(a.medals.includes('days14'), '14. den, živý: medaile');
+  assert.ok(!(b.medals || []).includes('days14'), 'padl v tahu 14. dne: bez medaile');
+  const before = a.medals.length;
+  awardServiceMedals(s, theme);
+  assert.equal(a.medals.length, before, 'jen jednou');
 });
