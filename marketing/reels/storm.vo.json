@@ -1,0 +1,66 @@
+{
+ "seconds": 25.3,
+ "voice": "en-GB-RyanNeural",
+ "lines": [
+  [
+   0.3,
+   2.27,
+   "Tonight, men will crawl out into the dark.",
+   "hook"
+  ],
+  [
+   2.82,
+   1.47,
+   "Not every one of them comes back.",
+   "fear"
+  ],
+  [
+   4.54,
+   1.03,
+   "A shovel in the dark.",
+   "jump"
+  ],
+  [
+   5.82,
+   1.15,
+   "A grenade over the wall.",
+   "nade"
+  ],
+  [
+   7.22,
+   1.77,
+   "A rifle, two steps away.",
+   "shot"
+  ],
+  [
+   9.24,
+   1.01,
+   "Then they run for home.",
+   "home"
+  ],
+  [
+   10.5,
+   2.89,
+   "Come back alive three nights, and the army gives you a name.",
+   "three"
+  ],
+  [
+   13.64,
+   0.81,
+   "Storm Platoon.",
+   "storm"
+  ],
+  [
+   14.7,
+   3.17,
+   "Nobody can sign up for it. You can only earn it.",
+   "earn"
+  ],
+  [
+   18.12,
+   3.78,
+   "Comment RAID. Tonight. And come back.",
+   "cta"
+  ]
+ ]
+}
