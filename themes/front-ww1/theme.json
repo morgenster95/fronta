@@ -866,6 +866,7 @@
       },
       "_24": "24. 11. (uživatel: raid má být velmi nebezpečný, výhoda puškaři): riziko na cestě zpět 0,4 (dřív 0,25), smrt kritického 0,75 / těžkého 0,5; puškař vyhrává souboj ×1,3 a má riziko ×0,6."
     },
+    "signupButtons": false,
     "gas": {
       "keyword": "MASK",
       "_": "30. 11. (uživatel): plynový útok jako hlasování o masce. Post s `gas: true` otevře poplach, komentář MASK = maska nasazena. V příštím denním tahu (battleTick, krok 0c) přejde oblak přes `cover` úseků každé strany; voják bez masky v oblaku se otráví s pravděpodobností `exposure` (severity: těžce / kriticky), s maskou jen `leak` (lehce). Historicky chlór, fosgen, yperit.",

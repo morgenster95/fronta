@@ -761,7 +761,7 @@ export function buildPublic(state, theme) {
     orders: (state.orders || []).filter((o) => state.day + 1 <= o.to).map(({ faction, kw, label, from, to, ruined, tankX }) => ({ faction, kw, label, from, to, ...(ruined ? { ruined } : {}), ...(tankX != null ? { tankX } : {}) })),
     pilots: pilotsPublic(state), // piloti stran pro web (letadlo nad frontou)
     third: state.third || null, // vrak třetí mocnosti (3. 12.): kouřící letadlo v zemi nikoho na mapě
-    signups: { ...(state.raid?.open ? { RAID: state.raid.open.day } : {}), ...(state.wiring?.open ? { WIRE: state.wiring.open.day } : {}), ...(state.gas?.open ? { MASK: state.gas.open.day } : {}) }, // otevřené přihlášky (tlačítko na kartě, 4. 12.): druh → den otevření
+    signups: theme.signupButtons ? { ...(state.raid?.open ? { RAID: state.raid.open.day } : {}), ...(state.wiring?.open ? { WIRE: state.wiring.open.day } : {}), ...(state.gas?.open ? { MASK: state.gas.open.day } : {}) } : {}, // vypnuto, dokud nejsou nasazená pravidla Firestore (theme.signupButtons); otevřené přihlášky (tlačítko na kartě, 4. 12.): druh → den otevření
     gas: gasPublic(state), // plynový poplach (30. 11.): oblak na mapě a výstraha na webu, dokud se nevyhodnotí v novinách
     shells: state.shells ? { counts: state.shells.counts, target: state.shells.target, openedAt: state.shells.openedAt } : null, // souboj komentářů: živé počty granátů
     updated: new Date().toISOString(),
