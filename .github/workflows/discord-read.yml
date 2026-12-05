@@ -1,0 +1,19 @@
+name: discord-read
+# Ruční: vypíše text zpráv z kanálu (bez autorů) do logu. Tajemství DISCORD_TOKEN a GUILD_ID jsou v Secrets.
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        default: 'ideas'
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node tools/discord-read.mjs
+        env:
+          CHANNEL: ${{ inputs.channel }}
+          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+          GUILD_ID: ${{ secrets.GUILD_ID }}
