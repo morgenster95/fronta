@@ -1486,6 +1486,26 @@ test('mina z kóty: den kopání, pak výbuch v nepřátelské první linii (neb
   if (mm.status === 'blown') { assert.ok(mm.blown.hit > 0 && mm.blown.x1 >= mm.blown.x0); assert.equal(mm.blown.target, 0); }
 });
 
+import { openDig, joinDig, digCall } from './mine.js';
+test('DIG: ženisti obou stran se hlásí pod postem; kopáči vítěze zvětšují výbuch, kopáči soupeře zvyšují šanci zavalení', () => {
+  const s = emptyState(theme);
+  for (let i = 0; i < 200; i++) applyComment(s, { id: `g${i}`, userId: `gu${i}`, username: `dig${i}`, text: i % 2 ? 'CONCORD sapper' : (i % 4 === 0 ? 'HEGEMONY medic' : 'HEGEMONY sapper') }, theme, story, map);
+  grantMine(s, theme, 1, 'quarry', 'the Bone Quarry', s.day);
+  assert.ok(openDig(s, 'POST1'));
+  assert.ok(digCall(s, theme, { mediaId: 'POST1', text: 'diiig!' }));
+  assert.ok(!digCall(s, theme, { mediaId: 'OTHER', text: 'DIG' }));
+  const sap = s.soldiers.filter((x) => x.archetype === 'sapper');
+  const ours = sap.filter((x) => x.faction === 1 && !s.mines[0].diggers.includes(x.handle)).slice(0, 20);
+  ours.forEach((x) => assert.equal(joinDig(s, x, 'POST1'), 'ok'));
+  assert.equal(joinDig(s, ours[0], 'POST1'), 'already');
+  const medic = s.soldiers.find((x) => x.archetype !== 'sapper');
+  assert.equal(joinDig(s, medic, 'POST1'), 'notSapper');
+  dailyTick(s, theme, story); dailyTick(s, theme, story);
+  const m = s.mines[0];
+  if (m.status === 'blown') assert.ok(m.blown.n >= 16 + 2 * 6, 'výbuch roste s počtem kopáčů');
+  assert.ok(m.digCount.ours >= 20);
+});
+
 import { grantDog, revokeDog } from './dog.js';
 test('Trench Dog: pes se jménem a plemenem, příběhy jen u vojáka se psem, nástupce psa zdědí', () => {
   const s = emptyState(theme);

@@ -13,6 +13,7 @@ import path from 'node:path';
 import { ROOT, loadTheme, loadState, saveState } from '../tools/lib.mjs';
 import { openWiring, wiringMedia } from '../engine/wiring.js';
 import { openRaid, raidMedia } from '../engine/nightraid.js';
+import { openDig } from '../engine/mine.js';
 import { openGas, gasMedia } from '../engine/gas.js';
 import { fireTriggers, openItemVote } from './triggers.mjs';
 import { openShells } from '../engine/shells.js';
@@ -208,6 +209,12 @@ async function main() {
       const st = loadState(theme);
       if (!raidMedia(st, item.published.id)) { openRaid(st, item.published.id, st.day); saveState(st); }
       console.log(`🗡 ${item.id}: noční raid otevřen (heslo ${theme.battle?.raid?.keyword || 'RAID'})`);
+    }
+    // kopání miny (engine/mine.js): komentáře DIG pod tímto postem = ženisti se hlásí ke kopání / k zastavení tunelu
+    if (item.dig) {
+      const st = loadState(theme);
+      if (openDig(st, item.published.id)) saveState(st);
+      console.log(`⛏ ${item.id}: kopání miny otevřeno (heslo ${theme.battle?.mine?.dig?.keyword || 'DIG'})`);
     }
     // plynový poplach (engine/gas.js): komentáře MASK pod tímto postem = nasazená maska, oblak přejde v příštích novinách
     if (item.gas) {

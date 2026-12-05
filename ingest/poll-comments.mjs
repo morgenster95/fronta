@@ -375,6 +375,17 @@ async function main() {
         }[res.reason];
         if (text && process.env.IG_REPLY === '1' && !process.env.DRY_RUN) await replyOnce(c, text).catch((e) => console.warn(e.message));
       }
+      if (res.type === 'dig') {
+        console.log(`⛏ dig @${res.handle}: ${res.reason}`);
+        const text = {
+          ok: `@${res.handle}, your pick is on the list. Sappers dig, the tunnel grows. Results in the Trench Gazette at 13:00 UTC.`,
+          notEnlisted: `@${res.handle}, you need a soldier first, and only sappers dig. Comment ${theme.factions.map((f) => f.keyword).join(' or ')} sapper to enlist as one, then DIG again.`,
+          notSapper: `@${res.handle}, only sappers dig. Your soldier's job is on the card. Ask for a role change on the website.`,
+          wounded: `@${res.handle}, your soldier is wounded and stays with the medics. Only fit sappers dig.`,
+          fallen: null, captured: null, closed: null, already: null,
+        }[res.reason];
+        if (text && process.env.IG_REPLY === '1' && !process.env.DRY_RUN) await replyOnce(c, text).catch((e) => console.warn(e.message));
+      }
       if (res.type === 'nightRaid') {
         console.log(`🗡 raid @${res.handle}: ${res.reason}`);
         const text = {

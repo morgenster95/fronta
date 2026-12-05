@@ -16,6 +16,37 @@ export function grantMine(state, theme, f, id, name, day) {
   return state.mines.at(-1);
 }
 
+// --- přihlášky DIG (5. 12., uživatel): ženisti OBOU stran, komentář DIG pod videem (post s `dig: true`) ---
+// Strana, která minu vyhrála, ji kopá (víc kopáčů = větší výbuch), druhá strana se ji může pokusit zastavit (víc kopáčů = větší šance).
+export const digCfg = (theme) => theme.battle?.mine?.dig || null;
+export function openDig(state, mediaId) {
+  const m = (state.mines || []).filter((x) => x.status === 'digging').at(-1);
+  if (!m) return null;
+  m.dig = { ...(m.dig || {}), media: m.dig?.media ?? mediaId, medias: [...new Set([...(m.dig?.medias || []), mediaId])], ids: m.dig?.ids || [] };
+  return m.dig;
+}
+export function digMine(state, mediaId) {
+  return (state.mines || []).find((x) => x.status === 'digging' && x.dig && (x.dig.medias || [x.dig.media]).includes(mediaId)) || null;
+}
+export function digCall(state, theme, comment) {
+  const cfg = digCfg(theme);
+  if (!cfg || !digMine(state, comment.mediaId)) return false;
+  const kw = (cfg.keyword || 'DIG').toUpperCase();
+  return (String(comment.text || '').toUpperCase().match(/[A-Z]+/g) || []).some((w) => w.replace(/(.)\1+/g, '$1') === kw.replace(/(.)\1+/g, '$1'));
+}
+// přihláška: ok | already | notSapper | wounded | fallen | captured | closed
+export function joinDig(state, s, mediaId) {
+  const m = digMine(state, mediaId);
+  if (!m) return 'closed';
+  if (s.status === 'fallen') return 'fallen';
+  if (s.status === 'captured') return 'captured';
+  if (s.archetype !== 'sapper') return 'notSapper';
+  if (s.wound) return 'wounded';
+  if (m.dig.ids.includes(s.id)) return 'already';
+  m.dig.ids.push(s.id);
+  return 'ok';
+}
+
 // miny, které dnes vybuchnou (nebo je nepřítel zavalí): [{ mine, target, ids:Set, secs, x0, x1, res }] + zavalené
 export function mineBlasts(state, theme, day, X, able) {
   const M = theme.battle?.mine;
@@ -27,10 +58,15 @@ export function mineBlasts(state, theme, day, X, able) {
     const e = 1 - m.faction;
     const r = rngFor(theme.id, `mineblast:${m.id}`, day);
     const listeners = state.soldiers.filter((s) => s.faction === e && s.archetype === 'sapper' && able(s)).length;
-    const chance = Math.min(M.counterMax ?? 0.25, (M.counterBase ?? 0) + listeners * (M.counterPer ?? 0));
-    if (r() < chance) { m.status = 'collapsed'; m.collapsed = { day, listeners }; out.push({ mine: m, collapsed: true }); continue; }
+    // přihlášení kopáči (DIG): vlastní navíc zvětšují výbuch, soupeřovi zvyšují šanci zavalit tunel
+    const D = M.dig || {}, byId = new Map(state.soldiers.map((x) => [x.id, x]));
+    const called = (m.dig?.ids || []).map((id) => byId.get(id)).filter((x) => x && x.status !== 'fallen' && !x.wound);
+    const ours = called.filter((x) => x.faction === m.faction && !m.diggers.includes(x.handle)), theirs = called.filter((x) => x.faction === e);
+    m.digCount = { ours: m.diggers.length + ours.length, theirs: theirs.length };
+    const chance = Math.max(0, Math.min(D.counterMax ?? M.counterMax ?? 0.25, (M.counterBase ?? 0) + listeners * (M.counterPer ?? 0) + theirs.length * (D.counterPerDigger ?? 0) - ours.length * (D.easePerDigger ?? 0)));
+    if (r() < chance) { m.status = 'collapsed'; m.collapsed = { day, listeners, theirs: theirs.length }; out.push({ mine: m, collapsed: true }); continue; }
     const men = state.soldiers.filter((s) => s.faction === e && s.sector && able(s) && s.line === 'front').sort((a, b) => X(a) - X(b));
-    const n = Math.min(M.men || 24, men.length);
+    const n = Math.min(D.perDigger ? (D.baseMen ?? 16) + D.perDigger * m.digCount.ours : (M.men || 24), men.length);
     if (!n) continue;
     let best = null;
     for (let k = 0; k < (M.tries || 8); k++) {

@@ -557,7 +557,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
       .replaceAll('{from}', mb.secs?.[0] || '').replaceAll('{to}', mb.secs?.at(-1) || '').replaceAll('{hit}', String(mb.res?.hit || 0)).replaceAll('{killed}', String(mb.res?.killed || 0));
     if (mb.digging) { out.news.push({ day, kind: 'mine', h: fill(T.diggingH), text: fill(T.digging) }); continue; }
     if (mb.collapsed) { out.news.push({ day, kind: 'mine', h: fill(T.collapsedH), text: fill(T.collapsed) }); continue; }
-    m.blown = { day, target: mb.target, secs: mb.secs, x0: mb.x0, x1: mb.x1, hit: mb.res.hit, killed: mb.res.killed };
+    m.blown = { day, target: mb.target, secs: mb.secs, x0: mb.x0, x1: mb.x1, hit: mb.res.hit, killed: mb.res.killed, n: mb.ids.size, diggers: m.digCount?.ours };
     stats[m.faction].mine = m.blown;
     out.news.push({ day, kind: 'mine', h: fill(T.h), text: fill(T.text) });
   }

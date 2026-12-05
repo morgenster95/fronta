@@ -12,7 +12,8 @@ export function listMines(roster, openX0, openX1) {
   if (dev) mines = dev.split(',').map((p) => { const [f, st, pr] = p.split(':'); const fx = Number(f); const mid = (openX0 + openX1) / 2; return { id: `dev${fx}`, faction: fx, status: st || 'digging', devProgress: pr != null ? Number(pr) : null, blown: st === 'blown' ? { x0: mid - 200, x1: mid + 200 } : null }; });
   return mines;
 }
-const CRATER_RX = 110, CRATER_RY = 62; // poloosy kráteru v px (sprite 96×64 ×2,2 + okraj)
+const CRATER_RX = 110, CRATER_RY = 62; // poloosy kráteru v px (sprite 96×64 ×2,2 + okraj) při 24 mužích
+const craterScale = (m) => Math.max(0.9, Math.min(2.4, Math.sqrt((m.blown?.n || 24) / 24))); // velká mina = větší kráter
 
 // Jizva po výbuchu (5. 12.): v kráteru zmizí zákop, pytle, dřevěné kryty i drát, stanoviště se zruší a vojáci se přesunou k okraji.
 // Volá se PŘED vykreslením terénu (mění map.grid a map.slots) a PŘED rozdělením neobsazených stanovišť.
@@ -24,17 +25,18 @@ export function applyMineScars({ map, roster, openX0, openX1, T }) {
     const ys = map.slots[e].filter((sl) => sl.line === 'front').map((sl) => sl.y);
     const cy = ys.length ? ys.reduce((a, b) => a + b, 0) / ys.length : map.front[e] * tile;
     const cx = Math.round((m.blown.x0 + m.blown.x1) / 2);
-    scars.push({ e, cx, cy, rx: CRATER_RX, ry: CRATER_RY });
-    for (let ty = Math.floor((cy - CRATER_RY) / tile); ty <= Math.ceil((cy + CRATER_RY) / tile); ty++) {
-      for (let tx = Math.floor((cx - CRATER_RX) / tile); tx <= Math.ceil((cx + CRATER_RX) / tile); tx++) {
+    const sc = craterScale(m), RX = CRATER_RX * sc, RY = CRATER_RY * sc;
+    scars.push({ e, cx, cy, rx: RX, ry: RY });
+    for (let ty = Math.floor((cy - RY) / tile); ty <= Math.ceil((cy + RY) / tile); ty++) {
+      for (let tx = Math.floor((cx - RX) / tile); tx <= Math.ceil((cx + RX) / tile); tx++) {
         if (tx < 0 || ty < 0 || tx >= map.W || ty >= map.H) continue;
         const dx = (tx + 0.5) * tile - cx, dy = (ty + 0.5) * tile - cy;
-        if ((dx * dx) / (CRATER_RX * CRATER_RX) + (dy * dy) / (CRATER_RY * CRATER_RY) > 1) continue;
+        if ((dx * dx) / (RX * RX) + (dy * dy) / (RY * RY) > 1) continue;
         const i = ty * map.W + tx;
         if ([T.TRENCH, T.PARAPET, T.DUGOUT, T.WIRE].includes(map.grid[i])) map.grid[i] = T.CRATER;
       }
     }
-    map.slots[e] = map.slots[e].filter((sl) => ((sl.x - cx) / CRATER_RX) ** 2 + ((sl.y - cy) / CRATER_RY) ** 2 > 1);
+    map.slots[e] = map.slots[e].filter((sl) => ((sl.x - cx) / RX) ** 2 + ((sl.y - cy) / RY) ** 2 > 1);
   }
   return scars;
 }
@@ -71,9 +73,9 @@ export async function initMines({ world, anchor, roster, map, theme, tex, openX0
     if (m.status === 'blown' && m.blown && crater) {
       // kráter v nepřátelské první linii, natrvalo
       const box = new Container(); box.x = Math.round((m.blown.x0 + m.blown.x1) / 2); box.y = Math.round(frontY(e)); layer.addChild(box);
-      const c = new Sprite(crater); c.anchor.set(0.5); c.scale.set(2.2); box.addChild(c);
+      const c = new Sprite(crater); c.anchor.set(0.5); c.scale.set(2.2 * craterScale(m)); box.addChild(c);
       const lip = new Graphics();
-      for (let k = 0; k < 40; k++) { const a = (k / 40) * Math.PI * 2, r = 70 + ((k * 37) % 23); lip.rect(Math.round(Math.cos(a) * r * 1.3), Math.round(Math.sin(a) * r * 0.75), 3 + (k % 3), 2 + (k % 2)).fill(k % 3 ? 0x3d3730 : 0x524a3f); }
+      for (let k = 0; k < 40; k++) { const a = (k / 40) * Math.PI * 2, r = (70 + ((k * 37) % 23)) * craterScale(m); lip.rect(Math.round(Math.cos(a) * r * 1.3), Math.round(Math.sin(a) * r * 0.75), 3 + (k % 3), 2 + (k % 2)).fill(k % 3 ? 0x3d3730 : 0x524a3f); }
       box.addChildAt(lip, 0);
       items.push({ m, box, fx: null, bits: [] });
       continue;

@@ -723,3 +723,9 @@ Bez závodu o vrak: v novinách 3. 12. 13:00 UTC je celá zpráva pro všechny (
 ## 2026-12-05 · Zkušenosti: 8 úrovní a proužky na mapě · NASAZENO
 - Úrovně: Recruit 0 · Private 20 (×1,04) · Seasoned 50 (×1,10) · Veteran 110 (×1,18) · Hardened 200 (×1,28) · Elite 350 (×1,40) · Legend 600 (×1,50) · Marshal's Own 1000 (×1,60). Průměrný bonus fronty zůstává ~×1,04 (dřív ×1,057). XP patří vojákovi, ne rodu (nástupce začíná od 0).
 - **Na mapě se zkušenosti NEZOBRAZUJÍ** (uživatel 5. 12.), jen na kartě vojáka a v deníku (řádek „Experience“). Proužky na rukávu byly zkoušené a vyřazené.
+
+## 2026-12-05 · DIG: ženisti obou stran kopou a brání minu · NASAZENO (engine, komentáře, post s `dig: true`)
+- **Zadání uživatele:** kopáči obou stran můžou dát DIG, Hegemonie musí mít velkou výhodu, Concord malou šanci minu zastavit; výbuch při 50 přihlášených klidně přes 40 mužů; mina vybuchne za 2 dny (bez odkladu). Bez Firestore (komentáře pod videem, jako RAID).
+- **Jak:** post s `dig: true` (`ingest/publish.mjs` → `openDig`) otevře přihlášky u právě kopané miny. Komentář DIG od ženisty: strana, která minu vyhrála = kopač navíc, druhá strana = zpětný tunel / odposlech. Jiné role bot odmítne („only sappers dig“).
+- **Výbuch:** okno = 16 + 2 × (6 základních + přihlášení navíc) vojáků, **bez stropu** (kráter na mapě roste s √(n/24), max ×2,4). Šance zavalení = 5 % + 0,1 % za každého zdravého nepřátelského ženistu + 2 % za každého DIG-ženistu soupeře − 0,4 % za každého DIG-ženistu vítěze, nejvýš 35 %, nejméně 0.
+- Zdroj čísel: `theme.battle.mine.dig`. Test v `engine.test.js` (DIG). Video `reel-dig` zatím není (scénář čeká na schválení).

@@ -942,7 +942,8 @@
       "counterBase": 0.05,
       "counterPer": 0.001,
       "counterMax": 0.25,
-      "digDays": 1
+      "digDays": 1,
+      "dig": { "keyword": "DIG", "baseMen": 16, "perDigger": 2, "counterPerDigger": 0.02, "counterMax": 0.35, "easePerDigger": 0.004, "_": "5. 12. (uživatel): DIG = ženisti obou stran; velikost výbuchu 16 + 2 za kopáče vítězné strany (bez stropu), šance zavalení +2 % za kopáče soupeře, −0,4 % za každého přihlášeného navíc u vítěze, max 35 %" }
     },
     "shell": {
       "sectors": 4,

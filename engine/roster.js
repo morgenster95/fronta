@@ -15,6 +15,7 @@ import { findCard } from './cards.js';
 import { resolvePilotCall, autoPilot, pilotFire, pilotShoots, pilotSortie, pilotsPublic } from './pilots.js';
 import { wiringKeyword, joinWiring } from './wiring.js';
 import { raidCall, joinRaid } from './nightraid.js';
+import { digCall, joinDig } from './mine.js';
 import { gasCall, joinGas, gasPublic } from './gas.js';
 import { thirdNews } from './third.js';
 import { announceNews } from './announce.js';
@@ -167,6 +168,8 @@ export function applyComment(state, comment, theme, story, map) {
     return { type: 'gas', handle, soldier: existing, reason: joinGas(state, existing) };
   }
   // noční raid (engine/nightraid.js): heslo RAID pod otevřeným postem = přihláška na příští noc
+  if (digCall(state, theme, comment) && existing) return { type: 'dig', handle, soldier: existing, reason: joinDig(state, existing, comment.mediaId) }; // ženisté: kopání miny (5. 12.)
+  if (digCall(state, theme, comment)) return { type: 'dig', handle, soldier: { handle }, reason: 'notEnlisted' };
   if (raidCall(state, theme, comment) && (existing || parsed?.type !== 'enlist')) { // nováček s heslem strany nejdřív narukuje
     if (!existing) return { type: 'nightRaid', handle, soldier: { handle }, reason: 'notEnlisted' };
     return { type: 'nightRaid', handle, soldier: existing, reason: joinRaid(state, existing) };
@@ -781,7 +784,7 @@ export function buildPublic(state, theme) {
     victories: (state.victories || []).slice(-10).reverse(),
     barrage: activeBarrage(state, state.day, true),
     observation: activeObservation(state, state.day, true), // pozorovatelna na kótě (web: falešný strom za linií vítěze)
-    mines: (state.mines || []).map((m) => ({ id: m.id, name: m.name, faction: m.faction, status: m.status, won: m.won, at: m.at, blown: m.blown ? { x0: m.blown.x0, x1: m.blown.x1, hit: m.blown.hit, killed: m.blown.killed, day: m.blown.day } : null })), // mina z kóty (web/src/mine.js)
+    mines: (state.mines || []).map((m) => ({ id: m.id, name: m.name, faction: m.faction, status: m.status, won: m.won, at: m.at, blown: m.blown ? { x0: m.blown.x0, x1: m.blown.x1, hit: m.blown.hit, killed: m.blown.killed, day: m.blown.day, n: m.blown.n } : null })), // mina z kóty (web/src/mine.js)
     guns: (state.guns || []).map((g) => ({ id: g.id, name: g.name, faction: g.faction, cond: g.cond, destroyed: !!g.destroyed, since: g.since, last: g.last ? { x0: g.last.x0, x1: g.last.x1, secs: g.last.secs, hit: g.last.hit, killed: g.last.killed } : null })), // těžká děla (web/src/guns.js)
     history: (state.events || []).slice(-30).reverse(),
     valley: valley.roster,
