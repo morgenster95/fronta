@@ -1892,6 +1892,27 @@
         "permalink": "https://www.instagram.com/stories/mudandiron/4044935076647686691",
         "at": "2026-12-04T19:51:10.798Z"
       }
+    },
+    {
+      "id": "reel-dig",
+      "type": "reel",
+      "files": [
+        "reel_dig.mp4"
+      ],
+      "caption": "THE HEGEMONY IS DIGGING ⛏️\n\nThe Bone Quarry is theirs. Timber, rails and picks came with it, and the tunnellers are already under the ground. Their tunnel goes under the Concord trench. When the charge goes in, the mine goes up.\n\nThis fight belongs to the SAPPERS.\n\nSappers of BOTH sides: comment DIG under this reel.\n⛏️ Hegemony diggers make the blast bigger.\n🎧 Concord diggers listen at the wall, dig back and try to bury the tunnel.\n\nThe paper tells you the result in two days.\n\nPlay free: mudandiron.app\n\n#ww1 #pixelart #indiegame #browsergame #freetoplay",
+      "dig": true,
+      "publishAt": "2026-12-05T13:20:00Z",
+      "_note": "Reel o kopání miny (DIG), schváleno uživatelem 5. 12. („nasaď toto video“). Po novinách 13:00 UTC; otevře přihlášky DIG."
+    },
+    {
+      "id": "story-reel-dig",
+      "type": "story",
+      "files": [
+        "reel_dig.mp4"
+      ],
+      "caption": "",
+      "publishAt": "2026-12-05T13:30:00Z",
+      "_note": "Story k položce reel-dig (pravidlo: ke každé novince i story). "
     }
   ]
 }
