@@ -357,6 +357,10 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom }) {
     }
     if (s.medals?.includes('raiders-cross')) fam.unshift(`<span class="medal">✠ Raider's Cross</span> ${rec.raids || 3} night raids`);
     else if (rec.raids) fam.push(`Night raids: ${rec.raids}`);
+    if (rec.level && theme.battle?.xp?.levels) {
+      const L = theme.battle.xp.levels, i = L.findIndex((l) => l.name === rec.level), nx = L[i + 1];
+      fam.push(`\u2605 Experience: <b>${esc(rec.level)}</b> \u00b7 ${rec.xp || 0} XP${nx ? ` (next: ${esc(nx.name)} at ${nx.xp})` : ' (top rank)'}`);
+    }
     if (rec.kills > 0) fam.push(`\u2316 Kills: <b>${rec.kills}</b> (enemy soldiers shot in this life, same count as the KILLS board)`);
     for (const m of s.medals || []) {
       if (m.startsWith('hero:')) {
