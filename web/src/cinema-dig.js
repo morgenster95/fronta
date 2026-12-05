@@ -92,19 +92,19 @@ export async function makeDigScenes(tex = {}, anims = {}) {
       const tunnelY = 138, tx0 = 14, grow = ph === 'plan' ? clamp(t / 5) : 1, tx1 = tx0 + Math.round(grow * 88);
       const tun = (x0, x1, y, h) => { px(P.ink, x0, y - 3, x1 - x0, h + 6); px(P.dark, x0, y, x1 - x0, h); for (let x = x0; x < x1; x += 7) { px(P.mud3, x, y - 1, 2, h + 1); px(P.sand, x, y - 1, 2, 1); px(P.ink, x + 2, y, 1, h); } px(P.mud3, x0, y - 2, x1 - x0, 2); px(P.sand, x0, y - 2, x1 - x0, 1); px(P.ink, x0, y + h, x1 - x0, 2); };
       px(P.ink, 11, GY, 8, tunnelY - GY + 6); px(P.dark, 12, GY, 6, tunnelY - GY + 4);                                                       // šachta dolů
-      tun(14, tx1, tunnelY, 13);
-      glow(tx1 - 6, tunnelY + 8, 22 + 2 * Math.sin(t * 9), 0.45, '240,170,70');
+      tun(14, tx1, tunnelY, 34);
+      glow(tx1 - 6, tunnelY + 18, 22 + 2 * Math.sin(t * 9), 0.45, '240,170,70');
       // kopáči Hegemonie (od hlavy tunelu dozadu), vozík s hlínou
       const nD = ph === 'rule' ? 5 : 3;
-      for (let k = 0; k < nD; k++) put(sp.sapE || sp.hegE, tx1 - 10 - k * 14, tunnelY + 16);
-      px(P.ink, tx1 - 6, tunnelY + 14, 4, 4);
-      if (ph === 'rule') { const sz = 14 + 10 * clamp((t - 0.5) / 2.5); px(P.ink, tx1 + 2, tunnelY + 15 - sz, 18, sz + 1); px(P.rust, tx1 + 3, tunnelY + 16 - sz, 16, sz - 1); px(P.gold, tx1 + 3, tunnelY + 16 - sz, 16, 2); }   // nálož roste
+      for (let k = 0; k < nD; k++) put(sp.sapE || sp.hegE, tx1 - 10 - k * 14, tunnelY + 33);
+      px(P.ink, tx1 - 6, tunnelY + 30, 4, 4);
+      if (ph === 'rule') { const sz = 16 + 10 * clamp((t - 0.5) / 2.5); px(P.ink, tx1 + 2, tunnelY + 32 - sz, 18, sz + 1); px(P.rust, tx1 + 3, tunnelY + 33 - sz, 16, sz - 1); px(P.gold, tx1 + 3, tunnelY + 33 - sz, 16, 2); }   // nálož roste
       if (ph !== 'plan') {                                                                                                          // zpětný tunel Concordu zprava
-        const cx1 = 116 - Math.round((ph === 'rule' ? 0.55 : clamp(t / 4)) * 62), cy = tunnelY + 40;
+        const cx1 = 116 - Math.round((ph === 'rule' ? 0.55 : clamp(t / 4)) * 62), cy = tunnelY + 56;
         px(P.ink, 117, GY, 8, cy - GY + 6); px(P.dark, 118, GY, 6, cy - GY + 4);
-        tun(cx1, 120, cy, 12);
-        put(sp.csapW || sp.conW, cx1 + 8, cy + 14); put(sp.csapW || sp.conW, cx1 + 24, cy + 14);
-        glow(cx1 + 4, cy + 8, 16, 0.35, '240,170,70');
+        tun(cx1, 120, cy, 34);
+        put(sp.csapW || sp.conW, cx1 + 8, cy + 33); put(sp.csapW || sp.conW, cx1 + 24, cy + 33);
+        glow(cx1 + 4, cy + 18, 16, 0.35, '240,170,70');
       }
       vignette(0.5);
     },
