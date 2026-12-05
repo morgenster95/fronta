@@ -1,0 +1,66 @@
+{
+ "seconds": 84,
+ "auto": true,
+ "drums": [
+  "day",
+  [],
+  "cta"
+ ],
+ "lines": [
+  [
+   0.3,
+   "Day twenty six. The Bone Quarry has a new owner.",
+   "day"
+  ],
+  [
+   0,
+   "The Hegemony reached three hundred soldiers first. Three hundred against two sixty two.",
+   "win"
+  ],
+  [
+   0,
+   "The deciding rifle belonged to Zeno Eis. He was wounded on the line the next day, but the quarry is his.",
+   "hero"
+  ],
+  [
+   0,
+   "Marshal von Brandt told his men: you were told to take the Bone Quarry. Now you are told to keep it.",
+   "brandt"
+  ],
+  [
+   0,
+   "The engineers already have a plan. From the quarry, a tunnel will run under the Concord trench.",
+   "plan"
+  ],
+  [
+   0,
+   "This is the mouth of the tunnel. It grows with every hour. In two days, the ground goes up.",
+   "mapmine"
+  ],
+  [
+   0,
+   "Sappers of both sides can join. Comment DIG. Hegemony diggers make the blast bigger. Concord diggers try to stop it.",
+   "call"
+  ],
+  [
+   0,
+   "And in the night, four hundred and eighty raiders went over the top. Two hundred fifty seven from the Hegemony. Two hundred twenty three from Concord.",
+   "raid"
+  ],
+  [
+   0,
+   "Ninety three Concord men died in their own trench. Eighty seven Hegemony men died in theirs. Sixty eight raiders never came back.",
+   "raid2"
+  ],
+  [
+   0,
+   "One hundred seventy Hegemony soldiers fell today. One hundred eighty two from Concord.",
+   "count"
+  ],
+  [
+   0,
+   "Pick a side. Comment HEGEMONY or CONCORD, and your soldier joins the war.",
+   "cta"
+  ]
+ ]
+}

@@ -289,6 +289,14 @@ export function startReel({ name, app, cam, life, map, theme, soldiers, ui, tick
       window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
     });
   }
+  if (name === 'front26') {
+    // Day reel Day 26 (5. 12.): Bone Quarry dobyt, tunel (mina), DIG, noční raid (reel-front26.js)
+    return import('./reel-front26.js').then(async ({ startDay26Reel }) => {
+      await startDay26Reel({ cam, life, map, theme, soldiers, tex, anims });
+      const frame = window.__reel.frame;
+      window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
+    });
+  }
   if (name === 'front25') {
     // Day reel Day 25 (4. 12.): Mess Hall, reakce generálů na Kharsun, poděkování patronům (reel-front25.js)
     return import('./reel-front25.js').then(async ({ startDay25Reel }) => {

@@ -103,7 +103,7 @@ export async function initMines({ world, anchor, roster, map, theme, tex, openX0
       // postup kopání: dny od výhry do výbuchu (+ část dne od posledních novin v 13:00 UTC), nejméně pahýl od vstupu
       const now = new Date(), sinceTick = (((now.getUTCHours() + now.getUTCMinutes() / 60 + 11) % 24)) / 24;
       const prog = m.devProgress != null ? m.devProgress : Math.min(1, Math.max(0.1, ((roster.day - (m.won ?? roster.day)) + sinceTick) / Math.max(1, (m.at ?? 2) - (m.won ?? 0))));
-      const dy = (frontY(e) - y) * 0.92 * prog, n = Math.floor(Math.abs(dy) / 5), dir = dy < 0 ? -1 : 1;
+      const dy = (frontY(e) - y) * 0.92 * prog; box.dyHead = dy; const n = Math.floor(Math.abs(dy) / 5), dir = dy < 0 ? -1 : 1;
       for (let k = 1; k <= n; k++) {
         const ty = dir * k * 4, tx = Math.round(Math.sin(k * 0.3) * 2);
         tun.rect(tx - 4, ty - 1, 9, 5).fill(0x6b6152).rect(tx - 3, ty, 7, 3).fill(0x2b2722).rect(tx - 1, ty + 1, 3, 1).fill(0x0e0d0c); // pás čerstvé hlíny nad tunelem s tmavým středem
@@ -132,6 +132,6 @@ export async function initMines({ world, anchor, roster, map, theme, tex, openX0
       for (const b of it.bits) { b.x += b.vx * dt; b.vy += 0.00018 * dt; b.y += b.vy * dt; it.fx.rect(Math.round(b.x), Math.round(b.y), 2, 2).fill(0x524a3f); }
     }
   }
-  const sites = items.filter((it) => it.m.status === 'digging').map((it) => ({ faction: it.m.faction, x: it.box.x, y: it.box.y }));
+  const sites = items.filter((it) => it.m.status === 'digging').map((it) => ({ faction: it.m.faction, x: it.box.x, y: it.box.y, head: { x: it.box.x, y: it.box.y + (it.box.dyHead || 0) } }));
   return { update, items, sites };
 }
