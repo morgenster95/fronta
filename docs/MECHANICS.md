@@ -718,3 +718,4 @@ Bez závodu o vrak: v novinách 3. 12. 13:00 UTC je celá zpráva pro všechny (
 ## 2026-12-05 · Pauza mezi závody · NASAZENO
 - **Proč:** uživatel nechce, aby se po výhře hned otevřel další závod („ať to není pořád dokola“).
 - **Jak:** po výhře `state.race.startAt` = den výbuchu miny (`mine.at`), u jiných odměn `day + theme.race.pauseDays` (výchozí 2). Do té doby `raceStatus.paused`, žádné počítání ani výhra; pak se počítadlo vynuluje a závod běží. Web ukazuje „the front rests“.
+- **5. 12. (uživatel): žádný náhled dalšího závodu.** Web po výhře nic nezobrazuje (ani v horním panelu, ani ve Válečné místnosti), zpráva v novinách o dalším závodu odpadla. Kóta `orchard` má `hold: true`: závod neběží, dokud se nevymyslí a flag se nesmaže. Do té doby se po Bone Quarry nic neotevře.

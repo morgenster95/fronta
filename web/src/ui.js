@@ -69,11 +69,11 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom }) {
     const fac = theme.factions[f];
     return `<div class="race-row"><span>${esc(fac.name.replace('The ', ''))}</span><span class="bar"><i style="width:${Math.min(100, (r.counts[f] / r.need) * 100)}%;background:${fac.color}"></i></span><span class="muted">${r.counts[f]}/${r.need}</span></div>`;
   }).join('');
-  if (race) {
+  if (race && !race.paused) {
     $('dispatch').hidden = false;
     const el = document.createElement('div');
     el.className = 'unlock';
-    el.innerHTML = race.paused ? `<span class="d">Next: ${esc(race.name)} · the front rests</span>` : `<span class="d">The race for ${esc(race.name)}</span>${raceBars(race)}`;
+    el.innerHTML = `<span class="d">The race for ${esc(race.name)}</span>${raceBars(race)}`;
     el.onclick = (ev) => { ev.stopPropagation(); show('warroom'); };
     $('dispatch').appendChild(el);
   }

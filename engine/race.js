@@ -43,6 +43,7 @@ export function raceStatus(state, theme) {
   const o = raceObjective(theme, state.race.idx);
   const type = o.type || 'recruits';
   // pauza po výhře (5. 12., uživatel): další kóta se otevře až po výbuchu miny / po pár dnech; pak se počítadlo vynuluje
+  if (o.hold) return { id: o.id, name: o.name, type, need: o.need || theme.race.need, counts: [0, 0], paused: true, hold: true, reward: '', rewardKind: 'barrage' }; // kóta bez vymyšleného závodu (5. 12.): závod neběží
   if (state.race.startAt != null) {
     if (state.day < state.race.startAt) return { id: o.id, name: o.name, type, need: o.need || theme.race.need, counts: [0, 0], paused: true, startAt: state.race.startAt, reward: o.rewardText || theme.race.reward, rewardKind: o.reward || 'barrage' };
     state.race = { idx: state.race.idx, base: counts(state, theme), startDay: state.day, killsFrom: Object.fromEntries(state.soldiers.filter((x) => x.kills).map((x) => [x.handle, x.kills])) };
