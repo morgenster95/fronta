@@ -719,3 +719,7 @@ Bez závodu o vrak: v novinách 3. 12. 13:00 UTC je celá zpráva pro všechny (
 - **Proč:** uživatel nechce, aby se po výhře hned otevřel další závod („ať to není pořád dokola“).
 - **Jak:** po výhře `state.race.startAt` = den výbuchu miny (`mine.at`), u jiných odměn `day + theme.race.pauseDays` (výchozí 2). Do té doby `raceStatus.paused`, žádné počítání ani výhra; pak se počítadlo vynuluje a závod běží. Web ukazuje „the front rests“.
 - **5. 12. (uživatel): žádný náhled dalšího závodu.** Web po výhře nic nezobrazuje (ani v horním panelu, ani ve Válečné místnosti), zpráva v novinách o dalším závodu odpadla. Kóta `orchard` má `hold: true`: závod neběží, dokud se nevymyslí a flag se nesmaže. Do té doby se po Bone Quarry nic neotevře.
+
+## 2026-12-05 · Zkušenosti: 8 úrovní a proužky na mapě · NASAZENO
+- Úrovně: Recruit 0 · Private 20 (×1,04) · Seasoned 50 (×1,10) · Veteran 110 (×1,18) · Hardened 200 (×1,28) · Elite 350 (×1,40) · Legend 600 (×1,50) · Marshal's Own 1000 (×1,60). Průměrný bonus fronty zůstává ~×1,04 (dřív ×1,057). XP patří vojákovi, ne rodu (nástupce začíná od 0).
+- **Na mapě se zkušenosti NEZOBRAZUJÍ** (uživatel 5. 12.), jen na kartě vojáka a v deníku (řádek „Experience“). Proužky na rukávu byly zkoušené a vyřazené.
