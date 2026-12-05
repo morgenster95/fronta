@@ -714,3 +714,7 @@ Bez závodu o vrak: v novinách 3. 12. 13:00 UTC je celá zpráva pro všechny (
 ## 2026-12-04 · Zabití dřívějších generací (NASAZENO jednorázovým příkazem `backfillKills`)
 - Karta generace v House ukazuje zabití (`kills`). Životy padlé před zavedením počítání (29. 11.) pole neměly (1 729 ze 3 093).
 - Příkaz `backfillKills` je dopočítá z příčin smrti ostatních vojáků (`cause.by` + den smrti): zabití se přiřadí generaci zabijáka, která v ten den žila. Existující hodnoty se nemění. Při kontrole na záznamech, které pole mají, vyšlo shodně 95 % (1 302 z 1 364), takže jde o dobrý odhad, ne o přesné číslo.
+
+## 2026-12-05 · Pauza mezi závody · NASAZENO
+- **Proč:** uživatel nechce, aby se po výhře hned otevřel další závod („ať to není pořád dokola“).
+- **Jak:** po výhře `state.race.startAt` = den výbuchu miny (`mine.at`), u jiných odměn `day + theme.race.pauseDays` (výchozí 2). Do té doby `raceStatus.paused`, žádné počítání ani výhra; pak se počítadlo vynuluje a závod běží. Web ukazuje „the front rests“.

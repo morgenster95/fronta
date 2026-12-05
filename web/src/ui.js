@@ -73,7 +73,7 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom }) {
     $('dispatch').hidden = false;
     const el = document.createElement('div');
     el.className = 'unlock';
-    el.innerHTML = `<span class="d">The race for ${esc(race.name)}</span>${raceBars(race)}`;
+    el.innerHTML = race.paused ? `<span class="d">Next: ${esc(race.name)} · the front rests</span>` : `<span class="d">The race for ${esc(race.name)}</span>${raceBars(race)}`;
     el.onclick = (ev) => { ev.stopPropagation(); show('warroom'); };
     $('dispatch').appendChild(el);
   }

@@ -42,6 +42,11 @@ export function raceStatus(state, theme) {
   state.race ??= { idx: 0, base: theme.factions.map(() => 0) };
   const o = raceObjective(theme, state.race.idx);
   const type = o.type || 'recruits';
+  // pauza po výhře (5. 12., uživatel): další kóta se otevře až po výbuchu miny / po pár dnech; pak se počítadlo vynuluje
+  if (state.race.startAt != null) {
+    if (state.day < state.race.startAt) return { id: o.id, name: o.name, type, need: o.need || theme.race.need, counts: [0, 0], paused: true, startAt: state.race.startAt, reward: o.rewardText || theme.race.reward, rewardKind: o.reward || 'barrage' };
+    state.race = { idx: state.race.idx, base: counts(state, theme), startDay: state.day, killsFrom: Object.fromEntries(state.soldiers.filter((x) => x.kills).map((x) => [x.handle, x.kills])) };
+  }
   const cnt = type === 'kills' ? killCounts(state, theme) : counts(state, theme).map((n, f) => n - state.race.base[f]);
   return { id: o.id, name: o.name, type, need: o.need || theme.race.need, counts: cnt, reward: o.rewardText || theme.race.reward, rewardKind: o.reward || 'barrage' };
 }
@@ -49,7 +54,7 @@ export function raceStatus(state, theme) {
 // Volá se po každém narukování. Vrací vítězství nebo null.
 export function checkRace(state, theme, story, recruit) {
   const st = raceStatus(state, theme);
-  if (!st) return null;
+  if (!st || st.paused) return null;
   if (st.type === 'kills') return null; // závod o zabití se vyhodnocuje po boji (checkKillRace)
   const f = recruit.faction;
   if (st.counts[f] < st.need) return null;
@@ -60,7 +65,7 @@ export function checkRace(state, theme, story, recruit) {
 // Hrdina = voják vítězné strany, který od začátku závodu zabil nejvíc (s.kills; při shodě kdo střílel naposled).
 export function checkKillRace(state, theme, story) {
   const st = raceStatus(state, theme);
-  if (!st || st.type !== 'kills') return null;
+  if (!st || st.paused || st.type !== 'kills') return null;
   const ok = st.counts.map((n) => n >= st.need);
   if (!ok.some(Boolean)) return null;
   // obě strany přes N týž den: vyhrává ta, která zabila víc; při přesné shodě nikdo, závod běží dál (19. 11., uživatel)
@@ -75,6 +80,7 @@ export function checkKillRace(state, theme, story) {
 function winRace(state, theme, story, st, f, recruit) {
   const R = theme.race;
   const day = state.day;
+  let mineAt = null;
   const v = {
     id: st.id, name: st.name, faction: f, day, hero: recruit.handle,
     from: day + 1, to: day + R.days, counts: st.counts,
@@ -84,7 +90,7 @@ function winRace(state, theme, story, st, f, recruit) {
   if (v.reward === 'observation') v.obsTo = day + (R.observation?.days || 3);
   else if (v.reward === 'logistics') { v.logTo = day + (R.logistics?.days || 3); v.to = day; } // lepší zásobování (19. 11.): jen zásoby, žádná výšina ani bezpečnější týden
   else if (v.reward === 'gun') { v.to = day; grantGun(state, f, st.id, (R.gun?.name || 'The {objective} gun').replace('{objective}', st.name), day); } // těžké dělo natrvalo (20. 11.), žádný bezpečnější týden
-  else if (v.reward === 'mine') { v.to = day; grantMine(state, theme, f, st.id, st.name, day); } // mina pod frontou (21. 11.): den kopání, pak výbuch, žádný bezpečnější týden
+  else if (v.reward === 'mine') { v.to = day; mineAt = grantMine(state, theme, f, st.id, st.name, day); } // mina pod frontou (21. 11.): den kopání, pak výbuch, žádný bezpečnější týden
   else v.barrageTo = day + R.barrageDays;
   Object.assign(v, victoryQuote(theme, story, v) || {}); // citát vůdce (29. 11.)
   state.victories = [...(state.victories || []), v];
@@ -114,10 +120,10 @@ function winRace(state, theme, story, st, f, recruit) {
         : v.reward === 'mine' ? `${(R.mine?.victory || '').replaceAll('{objective}', st.name).replaceAll('{us}', short(theme, f)).replaceAll('{them}', short(theme, 1 - f))} `
         : v.reward === 'gun' ? `${(R.gun?.victory || '').replaceAll('{objective}', st.name).replaceAll('{us}', short(theme, f)).replaceAll('{them}', short(theme, 1 - f))} `
       : `For ${R.barrageDays} days the guns on the heights will pound the ${short(theme, 1 - f)} lines, `}` +
-      `${v.reward === 'logistics' || v.reward === 'gun' || v.reward === 'mine' ? '' : `and for ${R.days} days the high ground keeps the ${short(theme, f)} safer. `}The race for ${raceObjective(theme, state.race.idx + 1).name} begins now: ${raceGoal(theme, state.race.idx + 1)}.`,
+      `${v.reward === 'logistics' || v.reward === 'gun' || v.reward === 'mine' ? '' : `and for ${R.days} days the high ground keeps the ${short(theme, f)} safer. `}The race for ${raceObjective(theme, state.race.idx + 1).name} ${mineAt ? 'opens after the blast' : 'begins in ' + (R.pauseDays ?? 2) + ' days'}: ${raceGoal(theme, state.race.idx + 1)}.`,
   }];
   if (v.quote) { const nw = state.news.at(-1); nw.text = `\u201c${v.quote}\u201d \u2014 ${v.quoteBy}. ${nw.text}`; } // citát vůdce hned v hlášení
-  state.race = { idx: state.race.idx + 1, base: counts(state, theme), startDay: day, killsFrom: Object.fromEntries(state.soldiers.filter((s) => s.kills).map((s) => [s.handle, s.kills])) };
+  state.race = { idx: state.race.idx + 1, startAt: mineAt?.at ?? day + (R.pauseDays ?? 2), base: counts(state, theme), startDay: day, killsFrom: Object.fromEntries(state.soldiers.filter((s) => s.kills).map((s) => [s.handle, s.kills])) };
   return v;
 }
 
