@@ -58,6 +58,8 @@ export async function initMines({ world, anchor, roster, map, theme, tex, openX0
   if (!mines.length) return { update() {} };
   const T = map.tile;
   const crater = await loadTexture(`/assets/props/crater_huge.png${V}`).catch(() => null);
+  const adit = await loadTexture(`/assets/props/mine_adit.png${V}`).catch(() => null); // vstup do štoly zepředu (PixelLab, 5. 12.)
+  const aditCol = await loadTexture(`/assets/props/mine_adit_collapsed.png${V}`).catch(() => null);
   const layer = new Container();
   world.addChildAt(layer, world.getChildIndex(anchor) + 1);
   const lineY = (f, line) => { const ys = map.slots[f].filter((sl) => sl.line === line).map((sl) => sl.y); return ys.length ? ys.reduce((a, b) => a + b, 0) / ys.length : null; };
@@ -83,7 +85,8 @@ export async function initMines({ world, anchor, roster, map, theme, tex, openX0
     const g = new Graphics();
     // vytěžená hlína v pytlích (hromada roste s časem kopání)
     for (let k = 0; k < 14; k++) { const bx = -38 + (k % 7) * 7 - ((k / 7) | 0) * 3, by = 10 - ((k / 7) | 0) * 4; g.rect(bx, by, 7, 4).fill(0x3d3730).rect(bx + 1, by, 5, 3).fill(k % 2 ? 0x857a68 : 0x6b6152).rect(bx + 1, by, 5, 1).fill(0xa39782); }
-    if (m.status === 'collapsed') {
+    const aditTex = m.status === 'collapsed' ? aditCol : adit;
+    if (aditTex) { /* vstup je sprite (níž) */ } else if (m.status === 'collapsed') {
       g.rect(-10, -8, 20, 14).fill(0x2b2722); for (let k = 0; k < 10; k++) g.rect(-10 + ((k * 7) % 20), -8 + ((k * 5) % 14), 4, 3).fill(0x524a3f); // zasypáno
       g.rect(-12, -10, 2, 6).fill(0x6b6152).rect(8, -12, 2, 5).fill(0x6b6152); // zlomené trámy
     } else {
@@ -110,6 +113,7 @@ export async function initMines({ world, anchor, roster, map, theme, tex, openX0
     }
     box.addChild(tun);
     box.addChild(g);
+    if (aditTex) { const a = new Sprite(aditTex); a.anchor.set(0.5, 1); a.y = 8; box.addChild(a); }
     const set = tex[theme.factions[f].sprite];
     if (set && m.status !== 'collapsed') { const sp = new Sprite(set.west || set.south); sp.anchor.set(0.5, 30 / 32); sp.x = 40; sp.y = 4; box.addChild(sp); }
     const fx = new Graphics(); box.addChild(fx);
