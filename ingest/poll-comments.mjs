@@ -212,6 +212,10 @@ async function main() {
         let n = 0; for (const e of state.chronicle || []) if (e.day === c.day) for (const b of e.blocks || []) if (b.h === c.h && typeof b.text === 'string' && b.text.includes(c.old)) { b.text = b.text.replace(c.old, c.text); n++; }
         console.log(`📰 oprava zprávy „${c.h}“: ${n}×`);
       }
+      if (c.cmd === 'dropNews') { // jednorázové odstranění už vydané zprávy z kroniky (výjimka na pokyn uživatele): { day, h }
+        let n = 0; for (const e of state.chronicle || []) if (e.day === c.day) { const k = (e.blocks || []).length; e.blocks = (e.blocks || []).filter((b) => b?.h !== c.h); n += k - e.blocks.length; }
+        console.log(`📰 odstraněna zpráva „${c.h}“: ${n}×`);
+      }
       if (c.cmd === 'backfillKills') console.log(`⌖ zabití dřívějších generací dopočítána: ${backfillKills(state)} životů`);
       if (c.cmd === 'rewriteSupport') console.log(`🎗 přepis War Bonds @${c.handle}: ${rewriteSupport(state, theme, c.handle, c.old)} zápis(ů)`);
       if (c.cmd === 'support') {

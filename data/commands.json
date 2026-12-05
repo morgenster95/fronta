@@ -1013,5 +1013,26 @@
  {
   "id": "backfill-kills-20261204",
   "cmd": "backfillKills"
+ },
+ {
+  "id": "fixnews-orchard-20261205",
+  "cmd": "rewriteNews",
+  "day": 27,
+  "h": "Hegemony took the Bone Quarry",
+  "old": "They will dig for a day. The day after, the mine goes up. The race for the Weeping Orchard opens after the blast: the first side to bring 300 new soldiers takes it.",
+  "text": "They will dig for two days. The mine goes up in the paper after tomorrow's. Sappers of both sides can join: comment DIG under the call.",
+  "_note": "5. 12. (uživatel): bez náhledu dalšího závodu, bez jmen kopáčů, mina podle skutečnosti"
+ },
+ {
+  "id": "dropnews-picks-20261205",
+  "cmd": "dropNews",
+  "day": 27,
+  "h": "Picks under the Concord line"
+ },
+ {
+  "id": "dropnews-orchard-20261205",
+  "cmd": "dropNews",
+  "day": 27,
+  "h": "The race for the Weeping Orchard"
  }
 ]
