@@ -92,12 +92,6 @@ export function levelOf(theme, s) {
   for (const l of L) if ((s.xp || 0) >= l.xp) lv = l;
   return lv;
 }
-export function levelIndex(theme, s) {
-  const L = B(theme).xp.levels;
-  let k = 0;
-  L.forEach((l, i) => { if ((s.xp || 0) >= l.xp) k = i; });
-  return k;
-}
 const mult = (theme, s) => levelOf(theme, s).mult;
 const gainXp = (theme, s, n) => { if (s && n) s.xp = (s.xp || 0) + n; };
 
