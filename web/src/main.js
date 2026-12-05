@@ -870,10 +870,11 @@ async function boot() {
         if (!q.xplv || q.vacant || q.status === 2 || q.x < view.x0 - 20 || q.x > view.x1 + 20 || q.y < view.y0 - 50 || q.y > view.y1 + 20) continue;
         const lv = q.xplv, gold = lv >= 4, n = gold ? Math.min(3, lv - 3) : lv, col = gold ? 0xe8b84a : 0xe3d9c3;
         const bx = Math.round(q.x) - 7, by = Math.round(q.y) - 21; // levý rukáv
+        const off = [0, 1, 2, 3, 2, 1, 0]; // chevron 7 px široký, 2 px silný (čitelný i při menším přiblížení)
         for (let c = 0; c < n; c++) {
-          const y = by + c * 3;
-          for (let k = 0; k < 5; k++) { const yy = y + (k < 3 ? k : 4 - k); rankLayer.rect(bx + k, yy + 1, 1, 1).fill(0x0e0d0c); }
-          for (let k = 0; k < 5; k++) { const yy = y + (k < 3 ? k : 4 - k); rankLayer.rect(bx + k, yy, 1, 1).fill(col); }
+          const y = by + c * 5;
+          for (let k = 0; k < 7; k++) rankLayer.rect(bx + k, y + off[k] + 1, 1, 2).fill(0x0e0d0c);
+          for (let k = 0; k < 7; k++) rankLayer.rect(bx + k, y + off[k], 1, 2).fill(col);
         }
         if (lv === 7) rankLayer.rect(bx + 2, by - 3, 2, 2).fill(0xa33b2b);
       }
