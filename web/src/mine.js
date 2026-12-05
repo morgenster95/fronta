@@ -112,8 +112,9 @@ export async function initMines({ world, anchor, roster, map, theme, tex, openX0
       tun.alpha = 0.9;
     }
     box.addChild(tun);
+    g.visible = !aditTex; // násep ze spritu má pytle sám
     box.addChild(g);
-    if (aditTex) { const a = new Sprite(aditTex); a.anchor.set(0.5, 1); a.y = 8; box.addChild(a); }
+    if (aditTex) { const a = new Sprite(aditTex); a.anchor.set(0.5, 1); a.y = 10; box.addChild(a); }
     const set = tex[theme.factions[f].sprite];
     if (set && m.status !== 'collapsed') { const sp = new Sprite(set.west || set.south); sp.anchor.set(0.5, 30 / 32); sp.x = 40; sp.y = 4; box.addChild(sp); }
     const fx = new Graphics(); box.addChild(fx);
