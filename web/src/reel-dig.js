@@ -69,7 +69,7 @@ export async function startDigReel({ cam, soldiers, tex, anims }) {
     slam($('#dg-t4'), t, tt.counter + 0.2, tt.call - 0.1, 1.2, 0);
     slam($('#dg-t5'), t, tt.rule + 0.2, tt.cta - 0.1, 1.2, 0);
     slam($('#dg-cta'), t, tt.call + 0.2, tt.rule - 0.2, 1.2, 0);
-    slam($('#dg-cta2'), t, tt.cta + 3.2, END - 1.3, 1.25, -2);
+    slam($('#dg-cta2'), t, tt.cta + 1.9, END - 1.3, 1.25, -2);
     const logo = t >= END - 1.3, bigEl = $('#rd-big');
     bigEl.style.opacity = logo ? Math.min(1, (t - END + 1.3) / 0.3) : 0;
     if (logo && !bigEl.dataset.on) { bigEl.dataset.on = 1; bigEl.className = 'logo'; bigEl.innerHTML = '<span>MUD <i>&amp;</i> IRON</span><span>@mudandiron · mudandiron.app</span>'; }

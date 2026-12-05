@@ -134,7 +134,7 @@ export async function makeDigScenes(tex = {}, anims = {}) {
     // ---- výbuch v řezu zemí (135×240): nálož, záblesk, zvednutá zem, kráter ----
     blast(t) {
       size(135, 240);
-      const GY = 90, T0 = 2.2;
+      const GY = 90, T0 = 0.7;
       field(0, 0, W, GY, [P.navy, P.dusk, P.rust, P.fire], (x, y) => (y / GY) ** 1.2 + 0.04 * hash(x >> 2, y >> 1, 3));
       const lift = t < T0 ? 0 : Math.min(26, (t - T0) * 40) * (t < T0 + 1.2 ? 1 : Math.max(0, 1 - (t - T0 - 1.2) * 0.6));
       for (let x = 0; x < W; x++) {
