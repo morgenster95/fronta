@@ -57,7 +57,7 @@ export function moveFromScars(soldiers, scars) {
 
 export async function initMines({ world, anchor, roster, map, theme, tex, openX0, openX1, V = '' }) {
   const mines = listMines(roster, openX0, openX1);
-  if (!mines.length) return { update() {} };
+  if (!mines.length) return { update() {}, sites: [] };
   const T = map.tile;
   const crater = await loadTexture(`/assets/props/crater_huge.png${V}`).catch(() => null);
   const adit = await loadTexture(`/assets/props/mine_adit.png${V}`).catch(() => null); // vstup do štoly zepředu (PixelLab, 5. 12.)
@@ -132,5 +132,6 @@ export async function initMines({ world, anchor, roster, map, theme, tex, openX0
       for (const b of it.bits) { b.x += b.vx * dt; b.vy += 0.00018 * dt; b.y += b.vy * dt; it.fx.rect(Math.round(b.x), Math.round(b.y), 2, 2).fill(0x524a3f); }
     }
   }
-  return { update, items };
+  const sites = items.filter((it) => it.m.status === 'digging').map((it) => ({ faction: it.m.faction, x: it.box.x, y: it.box.y }));
+  return { update, items, sites };
 }

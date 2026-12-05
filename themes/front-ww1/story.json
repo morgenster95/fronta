@@ -4203,6 +4203,13 @@
     "A flare, boots, a short fight in the dark at {sector}. {name} was killed before the rest of the squad was even awake.",
     "The {side} raiders were in and out in two minutes. At {sector} they left {name} behind, dead on the duckboards."
   ],
+  "nightRaidInside": [
+    "{name} slid into the {side} trench with the others. A sentry shouted, a lamp swung, and there was no time to see who was hit. {name} turned and ran for the wire.",
+    "In the dark of the {side} trench {name} swung the shovel at a shape and hit only a post. Men were waking up around the dugouts. The raiders pulled back.",
+    "{name} reached the {side} trench but found it crowded. A flare lit the parapet and the raid broke up before anyone could land a blow.",
+    "The {side} trench was full of men with rifles. {name} dropped in, took one look, and climbed straight back out into the mud.",
+    "{name} cut through the {side} wire and jumped into the trench. A gun opened up from the next bay. The raiders fought for a minute, got nowhere, and went home."
+  ],
   "nightRaidHurt": [
     "On the way back from the night raid a flare went up. {name} was caught in the open and hit before reaching the wire.",
     "{name} made it into the enemy trench and out again, but a machine gun swept no man's land on the way home. {name} crawled the last yards.",

@@ -5,25 +5,30 @@ import { Container, Graphics } from 'pixi.js';
 const BADGE_FROM = 1.15, BADGE_TO = 1.6; // pod BADGE_FROM plný odznak, nad BADGE_TO už je vidět nemocnice sama
 const EDGE = { top: 78, bottom: 96, left: 14, right: 62 }; // okraje bez HUD, lišty a tlačítek zoomu
 
-function badge(color) {
+function badge(color, kind) {
   const g = new Graphics();
   g.roundRect(-12, -12, 24, 24, 4).fill({ color: 0x0e0d0c });
   g.roundRect(-10, -10, 20, 20, 3).fill({ color: 0xe3d9c3 });
-  g.rect(-2.5, -7, 5, 14).fill({ color: 0x9a2f22 });
-  g.rect(-7, -2.5, 14, 5).fill({ color: 0x9a2f22 });
+  if (kind === 'mine') { // krumpáč: topůrko a hlava
+    g.rect(-1.5, -7, 3, 15).fill({ color: 0x524a3f });
+    g.rect(-8, -8, 16, 3).fill({ color: 0x2b2722 }); g.rect(-8, -5, 3, 3).fill({ color: 0x2b2722 }); g.rect(5, -5, 3, 3).fill({ color: 0x2b2722 });
+  } else {
+    g.rect(-2.5, -7, 5, 14).fill({ color: 0x9a2f22 });
+    g.rect(-7, -2.5, 14, 5).fill({ color: 0x9a2f22 });
+  }
   g.roundRect(-12, -12, 24, 24, 4).stroke({ color, width: 2 });
   g.poly([-5, 12, 5, 12, 0, 18]).fill({ color: 0x0e0d0c }); // špička dolů (ukazuje na místo)
   return g;
 }
 
-export function hospitalNav({ world, cam, sites, theme, soldiers, hidden = false, badgesHidden = false }) {
+export function hospitalNav({ world, cam, sites, theme, soldiers, hidden = false, badgesHidden = false, kind = 'hospital' }) {
   if (!sites?.length) return { update() {} };
   const color = (f) => parseInt(theme.factions[f].dot.slice(1), 16);
   // odznaky ve světě
   const layer = new Container();
   world.addChild(layer);
   const badges = sites.map((s) => {
-    const b = badge(color(s.faction));
+    const b = badge(color(s.faction), kind);
     b.x = s.x;
     b.y = s.y;
     layer.addChild(b);
@@ -31,7 +36,7 @@ export function hospitalNav({ world, cam, sites, theme, soldiers, hidden = false
   });
   // směrovky v DOM (jedna na stranu, ukazují na první nemocnici strany)
   const firstOf = theme.factions.map((_, f) => sites.find((s) => s.faction === f)).filter(Boolean);
-  const label = (s) => ((s.beds?.length ?? s.beds) >= 4 ? 'HOSPITAL' : 'AID POST'); // sites z buildHospitals mají beds = pozice lůžek
+  const label = (s) => kind === 'mine' ? 'MINE' : ((s.beds?.length ?? s.beds) >= 4 ? 'HOSPITAL' : 'AID POST'); // sites z buildHospitals mají beds = pozice lůžek
   const ptrs = firstOf.map((s) => {
     const el = document.createElement('button');
     el.type = 'button';
@@ -40,7 +45,7 @@ export function hospitalNav({ world, cam, sites, theme, soldiers, hidden = false
     el.style.setProperty('--c', theme.factions[s.faction].dot);
     const side = theme.factions[s.faction].name.replace(/^The /, '');
     el.setAttribute('aria-label', `Go to the ${side} ${label(s).toLowerCase()}`);
-    el.innerHTML = `<span class="arr"></span><span class="ic">✚</span><span class="lb">${label(s)}</span>`;
+    el.innerHTML = `<span class="arr"></span><span class="ic">${kind === 'mine' ? '⛏' : '✚'}</span><span class="lb">${label(s)}</span>`;
     el.addEventListener('click', (e) => { e.stopPropagation(); cam.flyTo(s.x, s.y, Math.max(cam.zoom, 3.6)); });
     el.addEventListener('pointerdown', (e) => e.stopPropagation());
     document.body.appendChild(el);

@@ -734,3 +734,7 @@ Bez závodu o vrak: v novinách 3. 12. 13:00 UTC je celá zpráva pro všechny (
 - Zpráva o dobytí kóty s odměnou MINA **neříká nic o dalším závodu**, když je další kóta `hold` (Orchard); rubrika „The race for …“ se při pauze závodu nezobrazuje (`st.paused`).
 - Zprávy o minách **nejmenují kopáče** (hlásí se komentářem DIG, počet určuje, jak velký bude výbuch). Zpráva „Picks under the … line“ se v den dobytí nevydává (shodovala se s hlavní zprávou); první den ji dostane až další vydání, výbuch je v novinách po zítřejších (`at = won + 2`).
 - Pravidlo uživatele: texty novin vždy ověřit proti skutečnému stavu hry (kdy mina opravdu vybuchne, co se opravdu dá hlásit) a proti dřívějším pokynům, než vyjdou.
+
+## 2026-12-05: značka dolu na mapě a deník raidera (NASAZENO, pokyn uživatele)
+- Směrovka u okraje obrazovky a odznak na oddálené mapě ukazují **na důl (krumpáč, „MINE“)** místo nemocnic (`hospital-nav.js`, `kind: 'mine'`, jen dokud se kope). Nemocnice značku nemají.
+- Raider, který v zákopu nikoho nezasáhl a pak byl raněn nebo padl, dostane do deníku i zápis o tom, co se stalo uvnitř (`nightRaidInside`, 5 šablon). Dřív deník řekl jen „šel dovnitř a ven, pak ho zasáhli“ (hlášení hráče).
