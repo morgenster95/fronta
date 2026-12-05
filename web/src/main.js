@@ -17,7 +17,7 @@ import { initPlanes } from './planes.js';
 import { initWire, placeVolunteers } from './wire.js';
 import { initObservation } from './observation.js';
 import { initGuns } from './guns.js';
-import { initMines } from './mine.js';
+import { initMines, applyMineScars, moveFromScars } from './mine.js';
 import { initWreck } from './wreck.js';
 import { getJson, loadTexture, loadImage, loadAtlas } from './assets.js';
 import { setDayShift } from './day.js';
@@ -148,6 +148,8 @@ async function boot() {
     }
   }
 
+  const mineScars = applyMineScars({ map, roster, openX0, openX1, T }); // zničený zákop a pytle v kráteru po výbuchu miny
+
   const app = new Application();
   await app.init({
     resizeTo: window,
@@ -247,6 +249,7 @@ async function boot() {
       y: slot ? slot.y : null,
     };
   });
+  moveFromScars(soldiers, mineScars);
   // Neobsazená stanoviště: dokud je narukovaných málo, drží linii bezejmenní vojáci. Karta každého z nich zve k naverbování
   // a místo připadne prvnímu, kdo napíše frakci do komentáře (pořadí plnění je stejné jako u skutečných vojáků).
   const vacantTarget = Number(new URLSearchParams(location.search).get('vacant')) || theme.vacantPosts || 0;
