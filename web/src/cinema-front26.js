@@ -1,6 +1,6 @@
 // Filmové scény Day reelu Day 26 (5. 12. 2026). Kreslené v kódu, sprity ze hry 1:1 (voják 19×30 px).
 //  • plan  – inženýři v lomu (90×160): břidlicová tabule na stojanu, křídou plán tunelu pod nepřátelský zákop, lampa, dva ženisti
-//  • night – noční raid (135×240): země nikoho, drát, světlice, plazící se raideři obou stran, záblesky střelby
+//  • night – noční raid (135×240): země nikoho, drát, světlice, plazící se raideři Hegemonie (plazí se čelem k nepříteli), záblesky střelby
 import { off } from './cinema.js';
 import { P, hash, by, clamp, sprite, loadAny } from './cinema-leaders.js';
 import lanternSrc from '../../art/cine/prop_lantern_post.png';
@@ -53,7 +53,6 @@ export async function makeFront26Scenes(tex = {}, anims = {}) {
       px(P.ink, 21, 100 - Math.round(Math.sin(t * 2) * 1), 1, 22); px(P.sand, 21, 100, 1, 22);                       // ukazovátko
       if (R.crates) g.drawImage(R.crates, 52, 130 - R.crates.height);
       // lampa: tlumené světlo a prach
-      if (R.lantern) g.drawImage(R.lantern, 70, 106 - R.lantern.height);
       glow(78, 86, 34 + 2 * Math.sin(t * 8), 0.32, '240,170,70');
       for (let k = 0; k < 10; k++) px(P.pale, Math.round(((hash(k, 1, 6) + t * 0.02 * (1 + k % 3)) % 1) * W), 20 + Math.round(hash(k, 2, 6) * 80), 1, 1);
       vignette(0.5);
@@ -73,8 +72,7 @@ export async function makeFront26Scenes(tex = {}, anims = {}) {
       for (const [cx, cy] of [[30, 88], [96, 150], [60, 160], [105, 80]]) { for (let a = 0; a < 20; a++) px(P.mud3, cx + Math.round(Math.cos(a / 3.2) * 9), cy + Math.round(Math.sin(a / 3.2) * 4), 2, 1); px(P.ink, cx - 6, cy - 1, 12, 3); }
       // raideři: Hegemonie se plazí na jih (dolů), Concord na sever (nahoru); každý se jen posouvá, nikdo nemizí
       const u = clamp(t / dur);
-      for (let k = 0; k < 4; k++) put(at(sp.crH, t, 5, k), 20 + k * 30 + (k % 2) * 6, FY + 22 + u * (70 + k * 8));
-      for (let k = 0; k < 4; k++) put(at(sp.crC, t, 5, k * 2), 36 + k * 28 - (k % 2) * 5, CY - 8 - u * (72 + k * 6));
+      for (let k = 0; k < 5; k++) put(at(sp.crH, t, 5, k), 14 + k * 26 + (k % 2) * 6, FY + 22 + u * (70 + k * 8)); // jen Hegemonie, plazí se na jih (dolů) čelem k nepříteli
       // záblesky střelby ze zákopů (výměna střel)
       for (let k = 0; k < 6; k++) { const ph = (t * 1.6 + k * 0.37) % 1; if (ph < 0.12) { const f = k % 2; px(P.gold, 10 + k * 22, (f ? CY - 4 : FY + 14), 3, 2); px(P.white, 11 + k * 22, (f ? CY - 4 : FY + 14), 1, 1); } }
       // svítící světlice nahoře
