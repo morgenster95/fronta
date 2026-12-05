@@ -46,6 +46,20 @@ export async function initMines({ world, anchor, roster, map, theme, tex, openX0
       g.rect(18, -12, 2, 14).fill(0x524a3f).rect(30, -12, 2, 14).fill(0x524a3f).rect(18, -13, 14, 2).fill(0x857a68).circle(25, -12, 3).fill(0x3d3730); // rumpál
       g.rect(24, -12, 1, 10).fill(0xa39782); // lano
     }
+    // tunel pod zemí nikoho (5. 12.): tmavý pruh s tečkami a větracími šachtami od vstupu k nepřátelské první linii, roste s kopáním
+    const tun = new Graphics();
+    if (m.status === 'digging') {
+      const dy = (frontY(e) - y) * 0.7, n = Math.floor(Math.abs(dy) / 5), dir = dy < 0 ? -1 : 1;
+      for (let k = 1; k <= n; k++) {
+        const ty = dir * k * 4, tx = Math.round(Math.sin(k * 0.3) * 2);
+        tun.rect(tx - 1, ty, 3, 2).fill(0x2b2722).rect(tx, ty, 1, 1).fill(0x0e0d0c); // tmavá čára tunelu pod zemí
+        if (k % 2) tun.rect(tx - 3, ty + 1, 1, 1).fill(0x857a68).rect(tx + 3, ty + 1, 1, 1).fill(0x857a68); // zvlněná hlína po stranách
+        if (k % 9 === 0) tun.rect(tx - 2, ty - 1, 5, 4).fill(0x6b6152).rect(tx - 1, ty, 3, 2).fill(0x0e0d0c); // větrací šachta
+      }
+      tun.rect(-2, dy - 1, 5, 3).fill(0xa39782); // čelba: kde se právě kope
+      tun.alpha = 0.9;
+    }
+    box.addChild(tun);
     box.addChild(g);
     const set = tex[theme.factions[f].sprite];
     if (set && m.status !== 'collapsed') { const sp = new Sprite(set.west || set.south); sp.anchor.set(0.5, 30 / 32); sp.x = 40; sp.y = 4; box.addChild(sp); }
