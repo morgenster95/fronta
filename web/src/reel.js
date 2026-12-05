@@ -281,6 +281,14 @@ export function startReel({ name, app, cam, life, map, theme, soldiers, ui, tick
       window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
     });
   }
+  if (name === 'dig') {
+    // reel o kopání miny (5. 12.): Hegemonie kope, Concord ji brání, ženisti DIG (reel-dig.js)
+    return import('./reel-dig.js').then(async ({ startDigReel }) => {
+      await startDigReel({ cam, life, map, theme, soldiers, tex, anims });
+      const frame = window.__reel.frame;
+      window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
+    });
+  }
   if (name === 'front25') {
     // Day reel Day 25 (4. 12.): Mess Hall, reakce generálů na Kharsun, poděkování patronům (reel-front25.js)
     return import('./reel-front25.js').then(async ({ startDay25Reel }) => {
