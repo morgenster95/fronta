@@ -29,7 +29,7 @@ export async function makeDigScenes(tex = {}, anims = {}) {
   const R = { adit: await loadAny(aditSrc), crates: await loadAny(cratesSrc), lantern: await loadAny(lanternSrc), barrels: await loadAny(barrelsSrc) };
   const sp = { hegS: await S('hegemony', 'south'), hegE: await S('hegemony', 'east'), hegW: await S('hegemony', 'west'), conS: await S('concord', 'south'), conW: await S('concord', 'west'), conE: await S('concord', 'east'), conN: await S('concord', 'north'),
     sapE: await S('hegemony_sapper', 'east'), sapS: await S('hegemony_sapper', 'south'), csapW: await S('concord_sapper', 'west'), csapS: await S('concord_sapper', 'south'), csapN: await S('concord_sapper', 'north'),
-    walkH: A('hegemony', 'walk', 'east'), walkHS: A('hegemony', 'walk', 'south') };
+    walkH: A('hegemony', 'walk', 'east'), crH: A('hegemony', 'crawl', 'east'), crC: A('concord', 'crawl', 'west'), walkHS: A('hegemony', 'walk', 'south') };
   // vlajka (kreslená v kódu): Hegemonie = ocelově šedá s rezavým pruhem, Concord = olivová se žlutou hvězdou
   const flag = (x, y, side, t) => { px(P.ink, x - 1, y, 2, 30); px(P.mud3, x, y, 1, 30); for (let yy = 0; yy < 9; yy++) for (let xx = 0; xx < 15; xx++) { const w = Math.round(Math.sin(t * 3 + xx * 0.45) * 1); const rust = side === 0 && yy >= 3 && yy < 6; px(yy === 0 || yy === 8 || xx === 14 ? P.ink : side === 0 ? (rust ? P.rust : P.steel) : P.olive2, x + 1 + xx, y + 1 + yy + w); } if (side === 1) px(P.yellow, x + 7, y + 4, 2, 2); };
   const scenes = {
@@ -89,22 +89,24 @@ export async function makeDigScenes(tex = {}, anims = {}) {
       flag(118, GY - 34, 1, t); put(sp.conN || sp.conS, 112, GY + 1); put(sp.conN || sp.conS, 126, GY + 1);
       for (let x = 44; x < 100; x += 6) { px(P.ink, x, GY - 8, 1, 8); px(P.mud3, x, GY - 7, 1, 6); if (x < 94) px(P.steel, x, GY - 5, 6, 1); }                  // drát v zemi nikoho
       // tunel Hegemonie: vodorovná chodba v hloubce, roste zleva doprava
+
+      const ladder = (x, y0, y1) => { px(P.ink, x - 1, y0, 10, y1 - y0); px(P.dark, x, y0, 8, y1 - y0); px(P.mud3, x + 1, y0, 1, y1 - y0); px(P.mud3, x + 6, y0, 1, y1 - y0); for (let y = y0 + 2; y < y1 - 1; y += 4) { px(P.sand, x + 1, y, 6, 1); px(P.mud1, x + 1, y + 1, 6, 1); } };
       const tunnelY = 138, tx0 = 14, grow = ph === 'plan' ? clamp(t / 5) : 1, tx1 = tx0 + Math.round(grow * 88);
       const tun = (x0, x1, y, h) => { px(P.ink, x0, y - 3, x1 - x0, h + 6); px(P.dark, x0, y, x1 - x0, h); for (let x = x0; x < x1; x += 7) { px(P.mud3, x, y - 1, 2, h + 1); px(P.sand, x, y - 1, 2, 1); px(P.ink, x + 2, y, 1, h); } px(P.mud3, x0, y - 2, x1 - x0, 2); px(P.sand, x0, y - 2, x1 - x0, 1); px(P.ink, x0, y + h, x1 - x0, 2); };
-      px(P.ink, 11, GY, 8, tunnelY - GY + 6); px(P.dark, 12, GY, 6, tunnelY - GY + 4);                                                       // šachta dolů
-      tun(14, tx1, tunnelY, 34);
-      glow(tx1 - 6, tunnelY + 18, 22 + 2 * Math.sin(t * 9), 0.45, '240,170,70');
+      ladder(11, GY, tunnelY + 20);                                                       // šachta dolů
+      tun(14, tx1, tunnelY, 20);
+      glow(tx1 - 6, tunnelY + 10, 22 + 2 * Math.sin(t * 9), 0.45, '240,170,70');
       // kopáči Hegemonie (od hlavy tunelu dozadu), vozík s hlínou
       const nD = ph === 'rule' ? 5 : 3;
-      for (let k = 0; k < nD; k++) put(sp.sapE || sp.hegE, tx1 - 10 - k * 14, tunnelY + 33);
-      px(P.ink, tx1 - 6, tunnelY + 30, 4, 4);
-      if (ph === 'rule') { const sz = 16 + 10 * clamp((t - 0.5) / 2.5); px(P.ink, tx1 + 2, tunnelY + 32 - sz, 18, sz + 1); px(P.rust, tx1 + 3, tunnelY + 33 - sz, 16, sz - 1); px(P.gold, tx1 + 3, tunnelY + 33 - sz, 16, 2); }   // nálož roste
+      for (let k = 0; k < nD; k++) put(at(sp.crH, t, 6, k * 2) || sp.sapE || sp.hegE, tx1 - 12 - k * 16, tunnelY + 19);
+      px(P.ink, tx1 - 6, tunnelY + 16, 4, 4);
+      if (ph === 'rule') { const sz = 8 + 10 * clamp((t - 0.5) / 2.5); px(P.ink, tx1 + 2, tunnelY + 18 - sz, 18, sz + 1); px(P.rust, tx1 + 3, tunnelY + 19 - sz, 16, sz - 1); px(P.gold, tx1 + 3, tunnelY + 19 - sz, 16, 2); }   // nálož roste
       if (ph !== 'plan') {                                                                                                          // zpětný tunel Concordu zprava
-        const cx1 = 116 - Math.round((ph === 'rule' ? 0.55 : clamp(t / 4)) * 62), cy = tunnelY + 56;
-        px(P.ink, 117, GY, 8, cy - GY + 6); px(P.dark, 118, GY, 6, cy - GY + 4);
-        tun(cx1, 120, cy, 34);
-        put(sp.csapW || sp.conW, cx1 + 8, cy + 33); put(sp.csapW || sp.conW, cx1 + 24, cy + 33);
-        glow(cx1 + 4, cy + 18, 16, 0.35, '240,170,70');
+        const cx1 = 116 - Math.round((ph === 'rule' ? 0.55 : clamp(t / 4)) * 62), cy = tunnelY + 40;
+        ladder(117, GY, cy + 20);
+        tun(cx1, 120, cy, 20);
+        for (let k = 0; k < 2; k++) put(at(sp.crC, t, 6, k * 3) || sp.csapW || sp.conW, cx1 + 10 + k * 18, cy + 19);
+        glow(cx1 + 4, cy + 10, 16, 0.35, '240,170,70');
       }
       vignette(0.5);
     },
