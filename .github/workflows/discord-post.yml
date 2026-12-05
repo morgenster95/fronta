@@ -1,0 +1,15 @@
+name: discord-post
+# Ruční: zveřejní zprávu podle data/discord-post.json. Tajemství DISCORD_TOKEN a GUILD_ID jsou v Secrets.
+on:
+  workflow_dispatch:
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node tools/discord-post.mjs
+        env:
+          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+          GUILD_ID: ${{ secrets.GUILD_ID }}
