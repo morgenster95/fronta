@@ -770,26 +770,14 @@
         "scar": 10
       },
       "levels": [
-        {
-          "name": "Recruit",
-          "xp": 0,
-          "mult": 1
-        },
-        {
-          "name": "Seasoned",
-          "xp": 60,
-          "mult": 1.25
-        },
-        {
-          "name": "Veteran",
-          "xp": 180,
-          "mult": 1.5
-        },
-        {
-          "name": "Elite",
-          "xp": 400,
-          "mult": 1.8
-        }
+        { "name": "Recruit", "xp": 0, "mult": 1 },
+        { "name": "Private", "xp": 20, "mult": 1.04 },
+        { "name": "Seasoned", "xp": 50, "mult": 1.1 },
+        { "name": "Veteran", "xp": 110, "mult": 1.18 },
+        { "name": "Hardened", "xp": 200, "mult": 1.28 },
+        { "name": "Elite", "xp": 350, "mult": 1.4 },
+        { "name": "Legend", "xp": 600, "mult": 1.5 },
+        { "name": "Marshal's Own", "xp": 1000, "mult": 1.6 }
       ],
       "_": "mult násobí hlavní schopnost role: palbu, práci medika, opravy ženisty"
     },

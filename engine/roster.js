@@ -18,7 +18,7 @@ import { raidCall, joinRaid } from './nightraid.js';
 import { gasCall, joinGas, gasPublic } from './gas.js';
 import { thirdNews } from './third.js';
 import { announceNews } from './announce.js';
-import { battleTick, battlePublic, fillBeds, build as buildStructure, ensureBattle, levelOf, gunsSilent } from './battle.js';
+import { battleTick, battlePublic, fillBeds, build as buildStructure, ensureBattle, levelOf, levelIndex, gunsSilent } from './battle.js';
 import { awardHouseBadges, awardServiceMedals, noticeDeath } from './house.js';
 import { ensureValley, valleyTick, valleyDanger, valleyRecover, raidKeyword, volunteer, valleyPublic } from './valley.js';
 
@@ -799,7 +799,7 @@ export function buildPublic(state, theme) {
     shells: state.shells ? { counts: state.shells.counts, target: state.shells.target, openedAt: state.shells.openedAt } : null, // souboj komentářů: živé počty granátů
     updated: new Date().toISOString(),
     nextEdition: nextEdition(state, theme),
-    fields: ['handle', 'faction', 'x', 'y', 'dir', 'line', 'medals', 'archetype', 'rank', 'status', 'variant', 'claimed', 'generation', 'name', 'dog'],
+    fields: ['handle', 'faction', 'x', 'y', 'dir', 'line', 'medals', 'archetype', 'rank', 'status', 'variant', 'claimed', 'generation', 'name', 'dog', 'xplv'],
     soldiers: state.soldiers.map((s) => [
       s.handle,
       s.faction,
@@ -816,6 +816,7 @@ export function buildPublic(state, theme) {
       s.generation,
       s.name,
       s.dog?.breed || '', // plemeno psa (Trench Dog), prázdné = bez psa
+      theme.battle ? levelIndex(theme, s) : 0, // úroveň zkušeností 0..7 (proužky na rukávu na mapě)
     ]),
   };
   const NS = shardCount(state.soldiers.length);

@@ -647,9 +647,9 @@ test('zkušenosti: úroveň zvyšuje hlavní schopnost (palba, práce medika)', 
   m.archetype = 'medic';
   assert.equal(levelOf(theme, m).name, 'Recruit');
   const w0 = medicCover(s, theme, 0).supply;
-  m.xp = 200;
-  assert.equal(levelOf(theme, m).name, 'Veteran');
-  assert.ok(medicCover(s, theme, 0).supply > w0 * 1.4);
+  m.xp = 350;
+  assert.equal(levelOf(theme, m).name, 'Elite');
+  assert.ok(medicCover(s, theme, 0).supply > w0 * 1.3);
 });
 
 test('pojistka: nejvýš maxDeaths padlých za den na stranu, ostatní přežijí do zítřka', () => {

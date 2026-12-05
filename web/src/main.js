@@ -219,6 +219,8 @@ async function boot() {
   // hvězdy Officers' Mess (Patreon 10 USD): zlatá hvězda nad vojákem, stejně velká na obrazovce při každém přiblížení (i v přehledu s tečkami)
   const starLayer = new Graphics();
   world.addChild(starLayer);
+  const rankLayer = new Graphics(); // proužky zkušeností na rukávu (úroveň 1–7), jen při přiblížení
+  world.addChild(rankLayer);
   const devStar = import.meta.env.DEV ? Number(new URLSearchParams(location.search).get('stars')) || 0 : 0; // náhled: /?stars=20
   // neprozkoumané sektory po stranách: tma a mlha
   const uncharted = new Graphics();
@@ -243,12 +245,14 @@ async function boot() {
       generation: row[F.generation],
       name: row[F.name],
       dog: F.dog != null ? row[F.dog] || null : null, // plemeno psa (Trench Dog)
+      xplv: F.xplv != null ? row[F.xplv] || 0 : 0, // úroveň zkušeností (proužky na rukávu)
       medals: row[F.medals] ? row[F.medals].split(',') : [],
       slot,
       x: slot ? slot.x : null,
       y: slot ? slot.y : null,
     };
   });
+  if (import.meta.env.DEV && new URLSearchParams(location.search).has('xplv')) soldiers.forEach((q, i) => { q.xplv = i % 8; }); // náhled proužků: /?xplv=1
   moveFromScars(soldiers, mineScars);
   // Neobsazená stanoviště: dokud je narukovaných málo, drží linii bezejmenní vojáci. Karta každého z nich zve k naverbování
   // a místo připadne prvnímu, kdo napíše frakci do komentáře (pořadí plnění je stejné jako u skutečných vojáků).
@@ -856,6 +860,22 @@ async function boot() {
         for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + (i * Math.PI) / 5, rr = i % 2 ? r * 0.45 : r; pts.push(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); }
         starLayer.poly(pts.map((v) => v + k)).fill({ color: 0x0e0d0c });
         starLayer.poly(pts).fill({ color: 0xe8b84a });
+      }
+    }
+
+    // proužky zkušeností: tan 1–3 (Private–Veteran), zlaté 1–3 (Hardened–Legend), Marshal's Own 3 zlaté + červená tečka
+    rankLayer.clear();
+    if (showSprites) {
+      for (const q of soldiers) {
+        if (!q.xplv || q.vacant || q.status === 2 || q.x < view.x0 - 20 || q.x > view.x1 + 20 || q.y < view.y0 - 50 || q.y > view.y1 + 20) continue;
+        const lv = q.xplv, gold = lv >= 4, n = gold ? Math.min(3, lv - 3) : lv, col = gold ? 0xe8b84a : 0xe3d9c3;
+        const bx = Math.round(q.x) - 7, by = Math.round(q.y) - 21; // levý rukáv
+        for (let c = 0; c < n; c++) {
+          const y = by + c * 3;
+          for (let k = 0; k < 5; k++) { const yy = y + (k < 3 ? k : 4 - k); rankLayer.rect(bx + k, yy + 1, 1, 1).fill(0x0e0d0c); }
+          for (let k = 0; k < 5; k++) { const yy = y + (k < 3 ? k : 4 - k); rankLayer.rect(bx + k, yy, 1, 1).fill(col); }
+        }
+        if (lv === 7) rankLayer.rect(bx + 2, by - 3, 2, 2).fill(0xa33b2b);
       }
     }
 
