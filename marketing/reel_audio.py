@@ -534,6 +534,8 @@ def build_story(name="story"):
         music = war_score(dur, cue, hits=("day", "gun", "fell", "race", "joined", "cta")) * 1.1 + rain(dur) * 0.25
     elif name in ("trialD",):  # akviziční trial D: rychlá bojová hudba, výrazné údery
         music = war_score(dur, cue, hits=("hook", "spawn", "real", "raid", "wire", "south", "news", "cta")) * 1.25 + rain(dur) * 0.1
+    elif name in ("dig",):  # reel o kopání miny: napětí, údery u zlomů
+        music = war_score(dur, cue, hits=("quarry", "plan", "counter", "call", "cta")) * 1.15 + rain(dur) * 0.1
     elif name in ("trialC",):  # akviziční trial: rychlá bojová hudba
         music = war_score(dur, cue, hits=("hook", "real", "gun", "dogs", "mine", "cta")) * 1.2 + rain(dur) * 0.1
     elif name in ("dogs",):  # novinka Trench Dogs: jemná, teplá hudba (tklivá melodie + rain), bez válečných bubnů

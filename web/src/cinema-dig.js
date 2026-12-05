@@ -90,9 +90,9 @@ export async function makeDigScenes(tex = {}, anims = {}) {
       for (let x = 44; x < 100; x += 6) { px(P.ink, x, GY - 8, 1, 8); px(P.mud3, x, GY - 7, 1, 6); if (x < 94) px(P.steel, x, GY - 5, 6, 1); }                  // drát v zemi nikoho
       // tunel Hegemonie: vodorovná chodba v hloubce, roste zleva doprava
       const tunnelY = 138, tx0 = 14, grow = ph === 'plan' ? clamp(t / 5) : 1, tx1 = tx0 + Math.round(grow * 88);
-      const tun = (x0, x1, y, h) => { px(P.ink, x0, y - 2, x1 - x0, h + 4); px(P.dark, x0, y, x1 - x0, h); for (let x = x0; x < x1; x += 8) { px(P.mud3, x, y - 1, 2, h + 2); px(P.sand, x, y - 1, 2, 1); } px(P.mud3, x0, y - 2, x1 - x0, 1); };
+      const tun = (x0, x1, y, h) => { px(P.ink, x0, y - 3, x1 - x0, h + 6); px(P.dark, x0, y, x1 - x0, h); for (let x = x0; x < x1; x += 7) { px(P.mud3, x, y - 1, 2, h + 1); px(P.sand, x, y - 1, 2, 1); px(P.ink, x + 2, y, 1, h); } px(P.mud3, x0, y - 2, x1 - x0, 2); px(P.sand, x0, y - 2, x1 - x0, 1); px(P.ink, x0, y + h, x1 - x0, 2); };
       px(P.ink, 11, GY, 8, tunnelY - GY + 6); px(P.dark, 12, GY, 6, tunnelY - GY + 4);                                                       // šachta dolů
-      tun(14, tx1, tunnelY, 16);
+      tun(14, tx1, tunnelY, 13);
       glow(tx1 - 6, tunnelY + 8, 22 + 2 * Math.sin(t * 9), 0.45, '240,170,70');
       // kopáči Hegemonie (od hlavy tunelu dozadu), vozík s hlínou
       const nD = ph === 'rule' ? 5 : 3;
@@ -102,11 +102,56 @@ export async function makeDigScenes(tex = {}, anims = {}) {
       if (ph !== 'plan') {                                                                                                          // zpětný tunel Concordu zprava
         const cx1 = 116 - Math.round((ph === 'rule' ? 0.55 : clamp(t / 4)) * 62), cy = tunnelY + 40;
         px(P.ink, 117, GY, 8, cy - GY + 6); px(P.dark, 118, GY, 6, cy - GY + 4);
-        tun(cx1, 120, cy, 14);
+        tun(cx1, 120, cy, 12);
         put(sp.csapW || sp.conW, cx1 + 8, cy + 14); put(sp.csapW || sp.conW, cx1 + 24, cy + 14);
         glow(cx1 + 4, cy + 8, 16, 0.35, '240,170,70');
       }
       vignette(0.5);
+    },
+    // ---- „old wars“ (90×160): pergamen s tahem tuší, pevnost a podkop (jen kresba, žádná skutečná bitva) ----
+    old(t) {
+      size(90, 160);
+      field(0, 0, W, H, [P.mud1, P.mud2, P.mud1, P.mud3], (x, y) => 0.4 + 0.25 * hash(x >> 1, y >> 1, 41) + 0.12 * Math.sin(x / 9 + y / 7));
+      for (let k = 0; k < 40; k++) px(P.sand, Math.round(hash(k, 1, 42) * W), Math.round(hash(k, 2, 42) * H), 2, 1);
+      // okraj pergamenu
+      px(P.mud3, 0, 0, W, 2); px(P.mud3, 0, H - 2, W, 2); px(P.mud3, 0, 0, 2, H); px(P.mud3, W - 2, 0, 2, H);
+      // kamenná pevnost vpravo nahoře (cihly tahem tuší)
+      const wx = 46, wy = 40; for (let y = 0; y < 38; y++) for (let x = 0; x < 38; x++) px((x % 8 === 0 || y % 6 === 0) ? P.mud2 : P.sand, wx + x, wy + y);
+      for (let x = 0; x < 38; x += 8) { px(P.mud2, wx + x, wy - 6, 6, 6); px(P.sand, wx + x + 1, wy - 5, 4, 5); }
+      px(P.mud1, wx, wy, 38, 1); px(P.mud1, wx, wy + 37, 38, 1);
+      // zem a tunel zleva doprava pod hradbu
+      const GY = 78; px(P.mud2, 0, GY, W, 2); for (let x = 0; x < W; x += 3) px(P.mud3, x, GY + 3 + ((x >> 2) % 3), 2, 1);
+      const u = clamp(t / 6), tx1 = 8 + Math.round(u * 66);
+      px(P.mud1, 6, GY + 12, tx1 - 6, 11); px(P.mud0, 6, GY + 13, tx1 - 6, 9);
+      for (let x = 8; x < tx1; x += 6) { px(P.mud2, x, GY + 11, 2, 12); }
+      for (let k = 0; k < 3; k++) { const mx = tx1 - 6 - k * 12; if (mx > 8) { px(P.ink, mx, GY + 13, 4, 8); px(P.ink, mx + 1, GY + 11, 2, 2); px(P.mud1, mx + 4, GY + 14, 4, 1); } }
+      glow(tx1, GY + 18, 12, 0.35, '240,170,70');
+      for (let y = 100; y < 130; y += 5) for (let x = 6; x < W - 6; x += 5) if (hash(x, y, 43) > 0.55) px(P.sand, x, y, 2, 1);
+      vignette(0.35);
+    },
+    // ---- výbuch v řezu zemí (135×240): nálož, záblesk, zvednutá zem, kráter ----
+    blast(t) {
+      size(135, 240);
+      const GY = 90, T0 = 2.2;
+      field(0, 0, W, GY, [P.navy, P.dusk, P.rust, P.fire], (x, y) => (y / GY) ** 1.2 + 0.04 * hash(x >> 2, y >> 1, 3));
+      const lift = t < T0 ? 0 : Math.min(26, (t - T0) * 40) * (t < T0 + 1.2 ? 1 : Math.max(0, 1 - (t - T0 - 1.2) * 0.6));
+      for (let x = 0; x < W; x++) {
+        const d = Math.abs(x - 78), bump = t < T0 ? 0 : Math.max(0, lift * (1 - d / 46)), top = Math.round(GY - bump);
+        const crater = t > T0 + 1.2 ? Math.max(0, 12 * (1 - d / 30)) : 0;
+        for (let y = top + Math.round(crater); y < H; y++) { const n = by(x, y), v = 0.15 + 0.3 * hash(x >> 1, y >> 1, 14) + 0.25 * ((y - top) / 150); px(v + (n - 0.5) * 0.3 > 0.45 ? P.mud2 : v > 0.3 ? P.mud1 : P.mud0, x, y); }
+        px(P.ink, x, top + Math.round(crater), 1, 1);
+      }
+      // zákop Concordu nad náloží se vojáky (zvedají se a padají)
+      for (let k = 0; k < 4; k++) { const x = 58 + k * 12, up = t < T0 ? 0 : Math.round(Math.max(0, lift * (1 - Math.abs(x - 78) / 46)) + Math.sin(t * 9 + k) * 2); if (t < T0 + 1.6) put(sp.conS, x, GY + 1 - up); }
+      // tunel Hegemonie zleva a nálož
+      px(P.ink, 0, 160, 70, 17); px(P.dark, 0, 162, 70, 13); px(P.mud3, 0, 160, 70, 2);
+      px(P.ink, 66, 154, 28, 28); px(P.rust, 68, 156, 24, 24); px(P.gold, 68, 156, 24, 3);
+      if (t < T0) glow(80, 168, 18 + 3 * Math.sin(t * 20), 0.5, '240,170,70');
+      if (t >= T0 && t < T0 + 0.5) { const a = 1 - (t - T0) / 0.5; g.fillStyle = `rgba(255,236,170,${0.85 * a})`; g.fillRect(0, 0, W, H); }
+      // úlomky
+      if (t >= T0) for (let k = 0; k < 46; k++) { const u = t - T0, vx = (hash(k, 1, 51) - 0.5) * 60, vy = -(20 + hash(k, 2, 51) * 70); const x = 78 + vx * u * 0.9, y = GY - 4 + vy * u + 55 * u * u; if (y < H) px(k % 3 ? P.mud3 : P.sand, x, y, 2, 2); }
+      if (t >= T0 + 0.2) for (let k = 0; k < 12; k++) { const u = clamp((t - T0 - 0.2) / 3), x = 78 + (hash(k, 1, 52) - 0.5) * (30 + u * 50), y = GY - 8 - u * 60 - hash(k, 2, 52) * 20; const r = 6 + Math.round(u * 10); for (let yy = -r; yy <= r; yy++) for (let xx = -r; xx <= r; xx++) if (xx * xx + yy * yy <= r * r && by(Math.round(x + xx), Math.round(y + yy)) < 0.7 - u * 0.4) px(P.dark, x + xx, y + yy); }
+      vignette(0.45);
     },
     // ---- zákop Concordu: odposlech (90×160) ----
     listen(t) {
