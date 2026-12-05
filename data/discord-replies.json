@@ -1,0 +1,37 @@
+[
+ {
+  "channel": "ask-command",
+  "match": "counts as the second raid",
+  "text": "No, DIG does not count as a raid. A raid is the night raid: you sign up with the word RAID under the raid post. DIG is the sappers' job on the mine. Three night raids give you the Raider medal."
+ },
+ {
+  "channel": "ask-command",
+  "match": "Do runners do anything",
+  "text": "Yes, quietly. A runner carries orders to the men around them. When no lieutenant is close, those men fight better. It works in the background, so you will not see a story about it every day."
+ },
+ {
+  "channel": "ask-command",
+  "match": "What’s a signaller",
+  "text": "A signaller keeps the telephone lines alive. The men near a signaller take fewer hits from stray fire and from shells."
+ },
+ {
+  "channel": "ask-command",
+  "match": "did i make a mistakes",
+  "text": "No mistake. Every role can go on a raid, and the raid counts on your record like for anyone else. Riflemen have a small edge in the fight, but a signaller is welcome."
+ },
+ {
+  "channel": "ask-command",
+  "match": "What year/month/day",
+  "text": "The war runs in real time: one game day is one real day, and the paper comes out every day at 13:00 UTC. Today is Day 26. We do not name the year."
+ },
+ {
+  "channel": "ask-command",
+  "match": "Do signallers actually do anything",
+  "text": "Fair question. Most of what a signaller does works in the background: the men near you take fewer hits. The diary only shows it now and then. Thanks for saying it, we will keep it in mind."
+ },
+ {
+  "channel": "bugs",
+  "match": "doesn't say what actually happened",
+  "text": "Thanks for the report. It was a gap, not a feature: when a raider hit nobody inside the enemy trench, the diary skipped that part. Raid diaries now say what happened inside. It starts with the next raid."
+ }
+]
