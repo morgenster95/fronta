@@ -99,6 +99,7 @@ export function writeChronicle(state, day, { theme, story, weather, events = [],
   // stav závodu o kótu
   const race = theme.race && state.race ? (() => {
     const st = raceStatus(state, theme), need = st.need, c = st.counts, name = st.name;
+    if (st.paused) return null; // pauza mezi závody / další závod ještě není vymyšlený: žádný náhled (uživatel 5. 12.)
     const lead = c[0] === c[1] ? null : c[0] > c[1] ? 0 : 1;
     const unit = st.type === 'kills' ? ' enemy dead' : '';
     return { h: `The race for ${name}`, text: `${theme.factions.map((_, f) => `${short(f)} ${c[f]}/${need}${unit}`).join(' · ')}. ` +

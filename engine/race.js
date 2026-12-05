@@ -121,7 +121,7 @@ function winRace(state, theme, story, st, f, recruit) {
         : v.reward === 'mine' ? `${(R.mine?.victory || '').replaceAll('{objective}', st.name).replaceAll('{us}', short(theme, f)).replaceAll('{them}', short(theme, 1 - f))} `
         : v.reward === 'gun' ? `${(R.gun?.victory || '').replaceAll('{objective}', st.name).replaceAll('{us}', short(theme, f)).replaceAll('{them}', short(theme, 1 - f))} `
       : `For ${R.barrageDays} days the guns on the heights will pound the ${short(theme, 1 - f)} lines, `}` +
-      `${v.reward === 'logistics' || v.reward === 'gun' || v.reward === 'mine' ? '' : `and for ${R.days} days the high ground keeps the ${short(theme, f)} safer. `}The race for ${raceObjective(theme, state.race.idx + 1).name} ${mineAt ? 'opens after the blast' : 'begins in ' + (R.pauseDays ?? 2) + ' days'}: ${raceGoal(theme, state.race.idx + 1)}.`,
+      `${v.reward === 'logistics' || v.reward === 'gun' || v.reward === 'mine' ? '' : `and for ${R.days} days the high ground keeps the ${short(theme, f)} safer. `}${raceObjective(theme, state.race.idx + 1).hold ? '' : `The race for ${raceObjective(theme, state.race.idx + 1).name} ${mineAt ? 'opens after the blast' : 'begins in ' + (R.pauseDays ?? 2) + ' days'}: ${raceGoal(theme, state.race.idx + 1)}.`}`,
   }];
   if (v.quote) { const nw = state.news.at(-1); nw.text = `\u201c${v.quote}\u201d \u2014 ${v.quoteBy}. ${nw.text}`; } // citát vůdce hned v hlášení
   state.race = { idx: state.race.idx + 1, startAt: mineAt?.at ?? day + (R.pauseDays ?? 2), base: counts(state, theme), startDay: day, killsFrom: Object.fromEntries(state.soldiers.filter((s) => s.kills).map((s) => [s.handle, s.kills])) };

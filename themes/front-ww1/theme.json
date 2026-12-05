@@ -342,14 +342,14 @@
       "_": "20. 11. (uživatel): odměna Grey Mill = jedno těžké dělo natrvalo s opotřebením (engine/gun.js, theme.battle.gun)"
     },
     "mine": {
-      "victory": "From the quarry, {us} sappers started a tunnel under the {them} line. They will dig for a day. The day after, the mine goes up.",
+      "victory": "From the quarry, {us} sappers started a tunnel under the {them} line. They will dig for two days. The mine goes up in the paper after tomorrow's. Sappers of both sides can join: comment DIG under the call.",
       "h": "The mine under the {them} line",
-      "text": "At dawn the ground under the {them} trench lifted and fell back. The {us} sappers had dug from {name} all night, and the mine went up under sectors {from} to {to}. {hit} {them} men were caught in it, {killed} of them killed outright. The crater will stay. Tunnellers: {diggers}.",
+      "text": "At dawn the ground under the {them} trench lifted and fell back. The {us} sappers had dug from {name} all night, and the mine went up under sectors {from} to {to}. {hit} {them} men were caught in it, {killed} of them killed outright. The crater will stay.",
       "collapsedH": "The {them} heard them digging",
-      "collapsed": "The {us} sappers were digging a tunnel from {name} under the {them} line. {listeners} {them} sappers took turns listening at the wall of their own trench. They heard the picks, blew a small charge, and the tunnel caved in. The {us} diggers ({diggers}) got out alive. The mine never went off.",
+      "collapsed": "The {us} sappers were digging a tunnel from {name} under the {them} line. {listeners} {them} sappers took turns listening at the wall of their own trench. They heard the picks, blew a small charge, and the tunnel caved in. The {us} diggers got out alive. The mine never went off.",
       "_": "21. 11. (uživatel): odměna Bone Quarry = mina, kopou jeden den (engine/mine.js, theme.battle.mine)",
       "diggingH": "Picks under the {them} line",
-      "digging": "All day and all night the {us} sappers dug from {name} toward the {them} trench, passing sacks of clay back by hand and keeping the candles low. The tunnel is almost under them. Tomorrow the charge goes in. Diggers: {diggers}."
+      "digging": "All day and all night the {us} sappers dug from {name} toward the {them} trench, passing sacks of clay back by hand and keeping the candles low. The tunnel is almost under them. Tomorrow the charge goes in. Sappers: comment DIG under the call, if you have not yet."
     }
   },
   "honors": {},

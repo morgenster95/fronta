@@ -729,3 +729,8 @@ Bez závodu o vrak: v novinách 3. 12. 13:00 UTC je celá zpráva pro všechny (
 - **Jak:** post s `dig: true` (`ingest/publish.mjs` → `openDig`) otevře přihlášky u právě kopané miny. Komentář DIG od ženisty: strana, která minu vyhrála = kopač navíc, druhá strana = zpětný tunel / odposlech. Jiné role bot odmítne („only sappers dig“).
 - **Výbuch:** okno = 16 + 2 × (6 základních + přihlášení navíc) vojáků, **bez stropu** (kráter na mapě roste s √(n/24), max ×2,4). Šance zavalení = 5 % + 0,1 % za každého zdravého nepřátelského ženistu + 2 % za každého DIG-ženistu soupeře − 0,4 % za každého DIG-ženistu vítěze, nejvýš 35 %, nejméně 0.
 - Zdroj čísel: `theme.battle.mine.dig`. Test v `engine.test.js` (DIG). Video `reel-dig` zatím není (scénář čeká na schválení).
+
+## 2026-12-05: noviny po dobytí kóty s minou (NASAZENO, pokyn uživatele)
+- Zpráva o dobytí kóty s odměnou MINA **neříká nic o dalším závodu**, když je další kóta `hold` (Orchard); rubrika „The race for …“ se při pauze závodu nezobrazuje (`st.paused`).
+- Zprávy o minách **nejmenují kopáče** (hlásí se komentářem DIG, počet určuje, jak velký bude výbuch). Zpráva „Picks under the … line“ se v den dobytí nevydává (shodovala se s hlavní zprávou); první den ji dostane až další vydání, výbuch je v novinách po zítřejších (`at = won + 2`).
+- Pravidlo uživatele: texty novin vždy ověřit proti skutečnému stavu hry (kdy mina opravdu vybuchne, co se opravdu dá hlásit) a proti dřívějším pokynům, než vyjdou.
