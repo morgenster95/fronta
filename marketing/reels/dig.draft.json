@@ -1,0 +1,56 @@
+{
+ "seconds": 42,
+ "auto": true,
+ "drums": [
+  "hook",
+  [],
+  "cta"
+ ],
+ "lines": [
+  [
+   0.2,
+   "The Hegemony has taken the Bone Quarry.",
+   "quarry"
+  ],
+  [
+   0.1,
+   "Its stone is theirs now. And with it come timber, rails and picks.",
+   "train"
+  ],
+  [
+   0.1,
+   "Tunnellers are arriving at the line.",
+   "tunnellers"
+  ],
+  [
+   0.1,
+   "In the old wars, men dug under the enemy and blew the ground apart.",
+   "history"
+  ],
+  [
+   0.1,
+   "Now the Hegemony will do the same. A mine. Under the Concord trench.",
+   "plan"
+  ],
+  [
+   0.1,
+   "But Concord will not just wait. Their sappers can listen at the wall, dig back, and bury the tunnel.",
+   "counter"
+  ],
+  [
+   0.1,
+   "This fight belongs to the sappers. Sappers of both sides: comment DIG.",
+   "call"
+  ],
+  [
+   0.1,
+   "Hegemony diggers make the blast bigger. Concord diggers try to stop it.",
+   "rule"
+  ],
+  [
+   0.1,
+   "The paper tells you in two days. Comment DIG. Now.",
+   "cta"
+  ]
+ ]
+}
