@@ -738,3 +738,7 @@ Bez závodu o vrak: v novinách 3. 12. 13:00 UTC je celá zpráva pro všechny (
 ## 2026-12-05: značka dolu na mapě a deník raidera (NASAZENO, pokyn uživatele)
 - Směrovka u okraje obrazovky a odznak na oddálené mapě ukazují **na důl (krumpáč, „MINE“)** místo nemocnic (`hospital-nav.js`, `kind: 'mine'`, jen dokud se kope). Nemocnice značku nemají.
 - Raider, který v zákopu nikoho nezasáhl a pak byl raněn nebo padl, dostane do deníku i zápis o tom, co se stalo uvnitř (`nightRaidInside`, 5 šablon). Dřív deník řekl jen „šel dovnitř a ven, pak ho zasáhli“ (hlášení hráče).
+
+## 2026-12-05: další závody nebudou o nových vojácích (ROZHODNUTÍ uživatele, návrh čeká)
+- Dosavadní závody o kóty (300 nových vojáků, u Blackwater Canal 100 zabití) **končí**. Další závody půjdou jiným směrem; nový návrh je na uživateli (Orchard zůstává `hold`, nic se nezobrazuje).
+- Veřejně lze říct jen, že se směr mění; žádné podrobnosti ani termín slíbit nelze (zatím nic nevymyšleno).
