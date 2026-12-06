@@ -748,3 +748,6 @@ Bez závodu o vrak: v novinách 3. 12. 13:00 UTC je celá zpráva pro všechny (
 - **Zápis do deníku** (`nickEarned_<kind>`, typ události `nick`); noviny ho berou do „From the service records“ (`PRIORITY.nick = 7`, vysoká).
 - **Přehřátí kulometu** (`overheat_machinegunner`, 5 vět, `battle.nick.overheat` = 0,1 na zásah kulometčíka): jen příběh, boj se nemění.
 - Důvod: hráči na Discordu (`#ideas`), „přezdívky za skutky“ (👆3), „kulomety se občas přehřejí“.
+
+## 2026-12-06: Mina Bone Quarry kope 2 dny (oprava posunu o den)
+**NASAZENO.** Kód vybuchl už v novinách 6. 12. (`m.at = 28`), ale vydané noviny 5. 12. i reel DIG slibují „dva dny kopání, výbuch v novinách po zítřejších“ (7. 12.) a uživatel to tak čekal. Oprava: `battle.mine.digDays` 1 → 2 (nové miny: výhra, den kopání, další den kopání, pak výbuch) a jednorázový příkaz `mineAt {mine, at}` (`data/commands.json`) posunul existující minu `quarry` na den 29. Dnešní noviny (6. 12.) tedy ohlásí kopání, výbuch a případné zavalení přijde 7. 12.
