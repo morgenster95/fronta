@@ -85,7 +85,7 @@ export async function startNewsGenReel(N, { cam, life, map, soldiers, tex, anims
   function frame(t) {
     const f = fx(t);
     fight.update(t);
-    for (const q of soldiers) if (q.sprite) { if (q.vacant && q.sprite.alpha < 1) q.sprite.alpha = 1; q.sprite.visible = shownAt(q, t); }
+    for (const q of soldiers) if (q.sprite) { if (q.vacant && q.sprite.alpha < 1) q.sprite.alpha = 1; q.sprite.visible = shownAt(q, t); if (q.dogSprite) q.dogSprite.visible = q.sprite.visible; }
     const [x, y, z] = camK(Math.max(t, 0.001));
     cam.set(x, y, z);
     while (si < shells.length && shells[si][0] <= t) { const [, dx, dy, big] = shells[si]; life.debug.shell?.(x + dx * 420, hRef.y + 10 - dy * 70, big); si++; }
