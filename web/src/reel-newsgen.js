@@ -28,7 +28,7 @@ export async function startNewsGenReel(N, { cam, life, map, soldiers, tex, anims
   const fH = side(0), fC = side(1);
   const hRef = fH[Math.floor(fH.length * 0.55)] || real[0], cRef = fC[Math.floor(fC.length * 0.45)] || real[0];
   const by = (h) => soldiers.find((s) => s.handle === h);
-  const who = (k) => (k === 'H' ? hRef : k === 'C' ? cRef : k === 'M' ? { x: hRef.x, y: mid } : by(k) || hRef);
+  const who = (k) => (k === 'T' ? (window.__front?.obsFx || hRef) : k === 'H' ? hRef : k === 'C' ? cRef : k === 'M' ? { x: hRef.x, y: mid } : by(k) || hRef);
 
   const joinAt = new Map(data.joins.map(([t, h]) => [h, Date.parse(t)]));
   const clk = cfg.clock, T0 = Date.parse(clk.t0), T1 = Date.parse(clk.t1);
