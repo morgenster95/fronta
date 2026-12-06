@@ -754,3 +754,6 @@ Bez závodu o vrak: v novinách 3. 12. 13:00 UTC je celá zpráva pro všechny (
 
 ## 2026-12-06: Zprávy ze světa k mině (NASAZENO)
 Témata `mineDigging` (dnes: maršál podpoří kopání, president věří svým posluchačům, Wray neutrálně), `mineBlown` (výbuch) a `mineCollapsed` (zavalení: maršál hledá zrádce, president děkuje posluchačům) v `story.world.topics`, tři díly jako u `kharsun` (`multi`). Spouští je zpráva `kind: 'mine'` s polem `mine` (`engine/world.js`), mají přednost před ostatními tématy.
+
+## 2026-12-06: Tunel na mapě roste od výhry do výbuchu a živě (NASAZENO)
+`web/src/mine.js`: délka tunelu = čas od novin s výhrou (`won + 1`) do novin s výbuchem (`at`), plynule po hodinách (0 % → 92 % vzdálenosti k nepřátelské linii), přepočet každou minutu i při otevřené hře. Dřív se počítalo od `won` a jen při načtení.
