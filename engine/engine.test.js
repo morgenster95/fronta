@@ -1476,8 +1476,10 @@ test('mina z kóty: den kopání, pak výbuch v nepřátelské první linii (neb
   for (let i = 0; i < 160; i++) applyComment(s, { id: `m${i}`, userId: `mu${i}`, username: `miner${i}`, text: i % 2 ? 'CONCORD sapper' : 'HEGEMONY' }, theme, story, map);
   const day = s.day;
   const m = grantMine(s, theme, 1, 'quarry', 'the Bone Quarry', day);
-  assert.equal(m.at, day + 2); // jeden den kopání, druhý den výbuch
+  assert.equal(m.at, day + 3); // dva dny kopání (digDays 2), třetí den výbuch
   assert.ok(m.diggers.length > 0 && m.diggers.length <= 6);
+  dailyTick(s, theme, story);
+  assert.equal(s.mines[0].status, 'digging');
   dailyTick(s, theme, story);
   assert.equal(s.mines[0].status, 'digging');
   dailyTick(s, theme, story);
@@ -1500,7 +1502,7 @@ test('DIG: ženisti obou stran se hlásí pod postem; kopáči vítěze zvětšu
   assert.equal(joinDig(s, ours[0], 'POST1'), 'already');
   const medic = s.soldiers.find((x) => x.archetype !== 'sapper');
   assert.equal(joinDig(s, medic, 'POST1'), 'notSapper');
-  dailyTick(s, theme, story); dailyTick(s, theme, story);
+  dailyTick(s, theme, story); dailyTick(s, theme, story); dailyTick(s, theme, story);
   const m = s.mines[0];
   if (m.status === 'blown') assert.ok(m.blown.n >= 16 + 2 * 6, 'výbuch roste s počtem kopáčů');
   assert.ok(m.digCount.ours >= 20);
