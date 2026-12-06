@@ -1034,5 +1034,12 @@
   "cmd": "dropNews",
   "day": 27,
   "h": "The race for the Weeping Orchard"
+ },
+ {
+  "id": "mineat-quarry-20261206",
+  "cmd": "mineAt",
+  "mine": "quarry",
+  "at": 29,
+  "_note": "6. 12. (uživatel): kopou 2 dny, výbuch až v novinách 7. 12."
  }
 ]

@@ -216,6 +216,10 @@ async function main() {
         let n = 0; for (const e of state.chronicle || []) if (e.day === c.day) { const k = (e.blocks || []).length; e.blocks = (e.blocks || []).filter((b) => b?.h !== c.h); n += k - e.blocks.length; }
         console.log(`📰 odstraněna zpráva „${c.h}“: ${n}×`);
       }
+      if (c.cmd === 'mineAt') { // jednorázový posun výbuchu miny (výjimka na pokyn uživatele): { mine, at }
+        const m = (state.mines || []).find((x) => x.id === c.mine && x.status === 'digging'); if (m) m.at = c.at;
+        console.log(`⛏ mina ${c.mine}: výbuch ve dni ${c.at} (${m ? 'ok' : 'nenalezena'})`);
+      }
       if (c.cmd === 'backfillKills') console.log(`⌖ zabití dřívějších generací dopočítána: ${backfillKills(state)} životů`);
       if (c.cmd === 'rewriteSupport') console.log(`🎗 přepis War Bonds @${c.handle}: ${rewriteSupport(state, theme, c.handle, c.old)} zápis(ů)`);
       if (c.cmd === 'support') {
