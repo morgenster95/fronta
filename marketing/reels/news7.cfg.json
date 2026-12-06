@@ -1,7 +1,7 @@
 {
  "day": 7,
- "ticker": "DAY 7 \u00b7 BOTH ARMIES VOTE PILLBOXES \u00b7 OBSERVATION TREE: 32 HIT \u00b7 HEGEMONY WIRE 33% \u00b7 FELIX KAGR, FIRST CONCORD SOLDIER, FALLS \u00b7 HEGEMONY 7 FALLEN \u00b7 CONCORD 10 \u00b7 BLACKWATER CANAL: CONCORD 28 \u00b7 HEGEMONY 14 \u00b7 ENLIST: COMMENT HEGEMONY OR CONCORD ON @MUDANDIRON \u00b7 PLAY FREE: MUDANDIRON.APP \u00b7 ",
- "date": "NOVEMBER 15 \u00b7 DAY 7 OF THE WAR",
+ "ticker": "DAY 7 · BOTH ARMIES VOTE PILLBOXES · OBSERVATION TREE: 32 HIT · HEGEMONY WIRE 33% · FELIX KAGR, FIRST CONCORD SOLDIER, FALLS · HEGEMONY 7 FALLEN · CONCORD 10 · BLACKWATER CANAL: CONCORD 28 · HEGEMONY 14 · ENLIST: COMMENT HEGEMONY OR CONCORD ON @MUDANDIRON · PLAY FREE: MUDANDIRON.APP · ",
+ "date": "NOVEMBER 15 · DAY 7 OF THE WAR",
  "next": "NEXT: THE GUNS ANSWER",
  "clock": {
   "from": "new",
@@ -75,10 +75,10 @@
   [
    "tree",
    "wire",
-   "H",
-   2.2,
-   -260,
-   60
+   "T",
+   3.2,
+   -80,
+   30
   ],
   [
    "wire",
@@ -147,6 +147,12 @@
  ],
  "films": [
   [
+   "cold",
+   "ident",
+   "picket",
+   {}
+  ],
+  [
    "fall2",
    "fall3",
    "duelB",
@@ -178,26 +184,26 @@
    "fall2+0.5",
    "fall3-0.2",
    "FELIX KAGR",
-   "@k4a.gr \u00b7 CONCORD \u00b7 THE FIRST TO ANSWER"
+   "@k4a.gr · CONCORD · THE FIRST TO ANSWER"
   ],
   [
    "fall3",
    "fall4-0.3",
    "WENDEL \"MOLE\" FREDDIE",
-   "@0__freddie__0 \u00b7 HEGEMONY SNIPER"
+   "@0__freddie__0 · HEGEMONY SNIPER"
   ],
   [
    "fall4",
    "ward-0.2",
    "KONRAD \"CROW\" KAGR",
-   "@k4a.gr \u00b7 CONCORD \u00b7 THE NEXT KAGR"
+   "@k4a.gr · CONCORD · THE NEXT KAGR"
   ]
  ],
  "boards": [
   [
    "vote2+0.2",
    "tree-0.2",
-   "<div class=\"t\">WHAT DOES YOUR SIDE NEED MOST?</div><div class=\"row\"><span>HEGEMONY: PILLBOXES</span><b>46 \u00b7 23 \u00b7 6</b></div><div class=\"row\"><span>CONCORD: PILLBOXES</span><b>46 \u00b7 7 \u00b7 5</b></div><div class=\"note\">concrete along both lines</div>"
+   "<div class=\"t\">WHAT DOES YOUR SIDE NEED MOST?</div><div class=\"row\"><span>HEGEMONY: PILLBOXES</span><b>46 · 23 · 6</b></div><div class=\"row\"><span>CONCORD: PILLBOXES</span><b>46 · 7 · 5</b></div><div class=\"note\">concrete along both lines</div>"
   ],
   [
    "wire+3.5",
@@ -207,7 +213,7 @@
   [
    "fall+0.8",
    "fall2-0.2",
-   "<div class=\"t\">THE FALLEN \u00b7 DAY 7</div><div class=\"row\"><span>HEGEMONY</span><b>7</b></div><div class=\"row\"><span>CONCORD</span><b>10</b></div><div class=\"names\">Felix Kagr \u00b7 Silas Samhatespeac \u00b7 Rafael Superfeisty<br>Tobias Hawkenram \u00b7 Jakub Cocac \u00b7 Gustav Raptor<br>and 4 more for the Concord</div>"
+   "<div class=\"t\">THE FALLEN · DAY 7</div><div class=\"row\"><span>HEGEMONY</span><b>7</b></div><div class=\"row\"><span>CONCORD</span><b>10</b></div><div class=\"names\">Felix Kagr · Silas Samhatespeac · Rafael Superfeisty<br>Tobias Hawkenram · Jakub Cocac · Gustav Raptor<br>and 4 more for the Concord</div>"
   ],
   [
    "ward+0.3",
@@ -229,5 +235,6 @@
    "race",
    "drum"
   ]
- ]
+ ],
+ "q": "obs=0&wire=0:0.33&orders=0:PILLBOXES,1:PILLBOXES"
 }

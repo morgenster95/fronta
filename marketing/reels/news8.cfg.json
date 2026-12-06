@@ -1,7 +1,7 @@
 {
  "day": 8,
- "ticker": "DAY 8 \u00b7 THE GUNS ANSWERED: HEGEMONY 383 SHELLS \u00b7 CONCORD 301 \u00b7 41% OF CONCORD PILLBOXES DESTROYED \u00b7 OBSERVATION TREE: LAST DAY, 54 HIT \u00b7 CONCORD 18 FALLEN \u00b7 HEGEMONY 1 \u00b7 LUCIEN JRO, HUNDREDTH CONCORD SOLDIER, FALLS \u00b7 BLACKWATER CANAL: HEGEMONY 32 \u00b7 CONCORD 29 \u00b7 ENLIST: COMMENT HEGEMONY OR CONCORD ON @MUDANDIRON \u00b7 PLAY FREE: MUDANDIRON.APP \u00b7 ",
- "date": "NOVEMBER 16 \u00b7 DAY 8 OF THE WAR",
+ "ticker": "DAY 8 · THE GUNS ANSWERED: HEGEMONY 383 SHELLS · CONCORD 301 · 41% OF CONCORD PILLBOXES DESTROYED · OBSERVATION TREE: LAST DAY, 54 HIT · CONCORD 18 FALLEN · HEGEMONY 1 · LUCIEN JRO, HUNDREDTH CONCORD SOLDIER, FALLS · BLACKWATER CANAL: HEGEMONY 32 · CONCORD 29 · ENLIST: COMMENT HEGEMONY OR CONCORD ON @MUDANDIRON · PLAY FREE: MUDANDIRON.APP · ",
+ "date": "NOVEMBER 16 · DAY 8 OF THE WAR",
  "next": "NEXT: PILOTS",
  "clock": {
   "from": "new",
@@ -70,10 +70,10 @@
   [
    "tree",
    "fall",
-   "H",
-   2.2,
-   -200,
-   60
+   "T",
+   3.2,
+   -80,
+   30
   ],
   [
    "fall",
@@ -134,6 +134,12 @@
  ],
  "films": [
   [
+   "cold",
+   "ident",
+   "battery",
+   {}
+  ],
+  [
    "guns",
    "guns2",
    "battery",
@@ -171,19 +177,19 @@
    "fall2+0.5",
    "fall4-0.3",
    "LUCIEN \"SHADOW\" JRO",
-   "@jro_se11 \u00b7 CONCORD \u00b7 THE HUNDREDTH MAN"
+   "@jro_se11 · CONCORD · THE HUNDREDTH MAN"
   ],
   [
    "fall4",
    "ward-0.2",
    "GIDEON \"MUD\" CUBES",
-   "@sugar_cubes745 \u00b7 HEGEMONY RIFLEMAN"
+   "@sugar_cubes745 · HEGEMONY RIFLEMAN"
   ],
   [
    "guns3",
    "tree-0.2",
    "OTTO TYNER",
-   "@tyner_1776 \u00b7 HEGEMONY \u00b7 83 SHELLS"
+   "@tyner_1776 · HEGEMONY · 83 SHELLS"
   ]
  ],
  "boards": [
@@ -195,7 +201,7 @@
   [
    "fall+0.8",
    "fall2-0.2",
-   "<div class=\"t\">THE FALLEN \u00b7 DAY 8</div><div class=\"row\"><span>HEGEMONY</span><b>1</b></div><div class=\"row\"><span>CONCORD</span><b>18</b></div><div class=\"names\">Lucien Jro \u00b7 Ivo Lettersabcd \u00b7 Clement Tsanev<br>Oskar Guyy \u00b7 Edmund Fts \u00b7 Edmund Rry<br>and 12 more</div>"
+   "<div class=\"t\">THE FALLEN · DAY 8</div><div class=\"row\"><span>HEGEMONY</span><b>1</b></div><div class=\"row\"><span>CONCORD</span><b>18</b></div><div class=\"names\">Lucien Jro · Ivo Lettersabcd · Clement Tsanev<br>Oskar Guyy · Edmund Fts · Edmund Rry<br>and 12 more</div>"
   ],
   [
    "ward+0.3",
@@ -217,5 +223,6 @@
    "race",
    "drum"
   ]
- ]
+ ],
+ "q": "obs=0&orders=0:PILLBOXES,1:PILLBOXES&ruin=1:0.41"
 }
