@@ -1041,5 +1041,14 @@
   "mine": "quarry",
   "at": 29,
   "_note": "6. 12. (uživatel): kopou 2 dny, výbuch až v novinách 7. 12."
+ },
+ {
+  "id": "opendig-front26-27-20261206",
+  "cmd": "openDig",
+  "media": [
+   "17930379492437149",
+   "18121991846012362"
+  ],
+  "_note": "DIG pod reel-front27 a reel-front26 (neměly dig:true); komentáře s DIG se zpětně projdou jednou"
  }
 ]

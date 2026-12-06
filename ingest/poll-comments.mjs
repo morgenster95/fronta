@@ -22,6 +22,7 @@ import { volunteer, raidReply } from '../engine/valley.js';
 import { wiringReturns, joinWiring } from '../engine/wiring.js';
 import { joinGas } from '../engine/gas.js';
 import { joinRaid } from '../engine/nightraid.js';
+import { digCall } from '../engine/mine.js';
 import { build, fillBeds } from '../engine/battle.js';
 import { rewriteWorld } from '../engine/world.js';
 import { convertReward } from '../engine/race.js';
@@ -216,6 +217,11 @@ async function main() {
         let n = 0; for (const e of state.chronicle || []) if (e.day === c.day) { const k = (e.blocks || []).length; e.blocks = (e.blocks || []).filter((b) => b?.h !== c.h); n += k - e.blocks.length; }
         console.log(`📰 odstraněna zpráva „${c.h}“: ${n}×`);
       }
+      if (c.cmd === 'openDig') { // DIG pod dalšími posty (reel-front26/27 neměly `dig: true`): { media: [...] }; jednou se znovu projdou už viděné komentáře s DIG
+        const m = (state.mines || []).find((x) => x.status === 'digging' && x.dig);
+        if (m) { const add = [].concat(c.media || []); m.dig.medias = [...new Set([...(m.dig.medias || []), ...add])]; m.dig.replay = [...new Set([...(m.dig.replay || []), ...add])]; }
+        console.log(`⛏ DIG otevřen pod ${[].concat(c.media || []).join(', ')} (${m ? 'ok' : 'mina nenalezena'})`);
+      }
       if (c.cmd === 'mineAt') { // jednorázový posun výbuchu miny (výjimka na pokyn uživatele): { mine, at }
         const m = (state.mines || []).find((x) => x.id === c.mine && x.status === 'digging'); if (m) m.at = c.at;
         console.log(`⛏ mina ${c.mine}: výbuch ve dni ${c.at} (${m ? 'ok' : 'nenalezena'})`);
@@ -341,7 +347,8 @@ async function main() {
     const fullVote = voteMedia.has(mid) && !voices.scanned?.[mid]; // první průchod hlasováním: projít i už viděné komentáře
     // běžící hlasování: jednou projít i už zpracované komentáře (hlasy napsané před otevřením nebo jiným tvarem hesla)
     const recount = state.vote?.mediaId === mid && state.vote.perFaction && state.vote.recounted !== 1;
-    const changed = count === undefined || state.mediaCounts?.[mid] !== count || fullVote || recount;
+    const digReplay = (state.mines || []).some((m) => m.dig?.replay?.includes(mid));
+    const changed = count === undefined || state.mediaCounts?.[mid] !== count || fullVote || recount || digReplay;
     for await (const c of comments(mid, seen, changed)) {
       if (voteMedia.has(mid)) keepVoice(c, mid);
       if (letterMedia.includes(mid)) c.letter = true;
@@ -351,6 +358,7 @@ async function main() {
         const own = state.soldiers.find((s) => s.id === c.userId);
         if (own && !own.reply && parseComment(c.text, theme)?.type === 'enlist') own.reply = c.replyTo || c.id;
       }
+      if (digReplay && seen.has(c.id) && digCall(state, theme, c)) { const k = state.seenComments.indexOf(c.id); if (k >= 0) state.seenComments.splice(k, 1); }
       const res = applyComment(state, c, theme, story, map);
       // souboj komentářů (engine/shells.js): každý komentář vojáka pod postem = granát pro jeho stranu (i nováčka, který tím narukoval); bot na granáty neodpovídá
       if (state.shells?.mediaId === mid) {
@@ -498,6 +506,7 @@ async function main() {
     }
     // post zpracován: zapamatovat počet komentářů (příště se stáhne jen při změně)
     if (count !== undefined) state.mediaCounts[mid] = count;
+    for (const m of state.mines || []) if (m.dig?.replay?.includes(mid)) m.dig.replay = m.dig.replay.filter((x) => x !== mid); // DIG zpětně projit jen jednou
   }
 
   // opakování odpovědí novým rekrutům, které se napoprvé nepodařilo odeslat (max. 12 pokusů, jen 2 dny)
