@@ -751,3 +751,6 @@ Bez závodu o vrak: v novinách 3. 12. 13:00 UTC je celá zpráva pro všechny (
 
 ## 2026-12-06: Mina Bone Quarry kope 2 dny (oprava posunu o den)
 **NASAZENO.** Kód vybuchl už v novinách 6. 12. (`m.at = 28`), ale vydané noviny 5. 12. i reel DIG slibují „dva dny kopání, výbuch v novinách po zítřejších“ (7. 12.) a uživatel to tak čekal. Oprava: `battle.mine.digDays` 1 → 2 (nové miny: výhra, den kopání, další den kopání, pak výbuch) a jednorázový příkaz `mineAt {mine, at}` (`data/commands.json`) posunul existující minu `quarry` na den 29. Dnešní noviny (6. 12.) tedy ohlásí kopání, výbuch a případné zavalení přijde 7. 12.
+
+## 2026-12-06: Zprávy ze světa k mině (NASAZENO)
+Témata `mineDigging` (dnes: maršál podpoří kopání, president věří svým posluchačům, Wray neutrálně), `mineBlown` (výbuch) a `mineCollapsed` (zavalení: maršál hledá zrádce, president děkuje posluchačům) v `story.world.topics`, tři díly jako u `kharsun` (`multi`). Spouští je zpráva `kind: 'mine'` s polem `mine` (`engine/world.js`), mají přednost před ostatními tématy.

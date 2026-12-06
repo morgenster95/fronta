@@ -29,7 +29,10 @@ export function worldNews(state, theme, story, day, { weather, events = [], news
   const took = news.find((n) => !n.kind && / took /.test(n.h || ''));
   // plynový poplach (30. 11., uživatel): obě strany se dozví o plynu a generálové rozdají masky; po útoku reagují (engine/gas.js)
   // 4. 12.: den po vraku Kharsunu (engine/third.js) se vůdci a Wray vyjádří k papírům z letadla (jednou)
-  if (state.third && !state.third.reacted && state.third.day === day - 1 && story.world.topics.kharsun) {
+  const mn = news.find((n) => n.kind === 'mine' && n.mine);
+  if (mn) { // 6. 12. (uživatel): mina Bone Quarry: kopání (generál Hegemonie ji podpoří, Concord věří svým posluchačům), výbuch, zavalení
+    topic = mn.mine === 'digging' ? 'mineDigging' : mn.mine === 'blown' ? 'mineBlown' : 'mineCollapsed'; who = 'wray';
+  } else if (state.third && !state.third.reacted && state.third.day === day - 1 && story.world.topics.kharsun) {
     topic = 'kharsun'; who = 'wray'; state.third.reacted = true;
   } else if (state.gas?.open) {
     topic = 'gasWarning'; who = 'wray';
@@ -68,6 +71,13 @@ export function worldNews(state, theme, story, day, { weather, events = [], news
   const last = (state.chronicle || []).at(-1)?.blocks?.find((b) => b.kind === 'world');
   if (last && last.topic === topic && topic !== 'hillWin' && topic !== 'hillLose' && rand() < 0.8) return null;
 
+  if (W.topics[topic]?.multi) { // zpráva ze tří dílů (vůdce Hegemonie, president, Wray)
+    const K = W.topics[topic], hk = { seen: state.worldSeen || [] }, tk = new Set();
+    const part = (w) => pickVaried(rand, K[w].t.map((x) => [x, 1]), hk, tk);
+    state.worldSeen = hk.seen.slice(-260);
+    const bk = pickVaried(rand, W.datelines.wray.map((x) => [x, 1]), hk, tk);
+    return { day, kind: 'world', routine: true, topic, who, by: `${WHO_NAME.wray} · ${bk}`, h: pick(rand, K.wray.h), text: `${part('vane')} ${part('hale')} ${part('wray')}` };
+  }
   if (topic === 'kharsun') { // jedna zpráva ze tří dílů: maršál přijímá jednání, Hale odpovídá Zahranem, Wray hlásí nepokoje na jihu
     const K = W.topics.kharsun, holderK = { seen: state.worldSeen || [] }, todayK = new Set();
     const part = (w) => pickVaried(rand, K[w].t.map((t) => [t, 1]), holderK, todayK);

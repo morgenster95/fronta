@@ -5263,6 +5263,88 @@
             "Tomas Wray reports that the gas cloud thinned by midday and the birds came back to the wire. The men who wore masks laughed too loudly. The men who did not were carried past them. Both headquarters ordered new masks the same afternoon."
           ]
         }
+      },
+      "mineDigging": {
+        "multi": true,
+        "vane": {
+          "t": [
+            "Marshal von Brandt visited the tunnel mouth at the Bone Quarry and praised the sappers. \"Every stroke of the pick is a shell the enemy will never hear,\" he said. He told the line that the earth itself is now fighting for the Hegemony.",
+            "Marshal von Brandt told the army that the Hegemony will not wait for the enemy to move. \"We will go under him,\" he said. He has ordered the sappers to be fed first, before the guns."
+          ],
+          "h": []
+        },
+        "hale": {
+          "t": [
+            "President Hale told the league that the Concord can trust its army. \"Our sappers listen at the trench wall night and day,\" he said. \"If the enemy digs, we will hear him.\" He asked the citizens to stay calm.",
+            "President Hale said the soldiers of the Concord have earned the nation's confidence. He is sure the listeners will find any enemy work under the line. The league voted extra bread for the listening posts."
+          ],
+          "h": []
+        },
+        "wray": {
+          "t": [
+            "Our correspondent notes that both capitals sound very sure of themselves. Only the men with the picks, and the men with their ears to the wall, know who is right.",
+            "Our correspondent could not visit the quarry. He was told that the quiet down there is professional, not peaceful."
+          ],
+          "h": [
+            "The ground has ears",
+            "Picks and listeners",
+            "What the earth will say"
+          ]
+        }
+      },
+      "mineBlown": {
+        "multi": true,
+        "vane": {
+          "t": [
+            "Marshal von Brandt called the blast under the Concord line the voice of the Hegemony. He thanked the sappers by name and the dead of the enemy not at all.",
+            "The marshal said the mine proves that no trench is safe from the Hegemony. He has ordered the tunnellers to start the next one."
+          ],
+          "h": []
+        },
+        "hale": {
+          "t": [
+            "President Hale told the league that the blast was a hard blow, and that the soldiers who held the line did their duty. He ordered an inquiry into how the tunnel was missed.",
+            "President Hale visited the wounded at the aid posts. He said the Concord will answer, and that the families will be told the truth."
+          ],
+          "h": []
+        },
+        "wray": {
+          "t": [
+            "Our correspondent heard the blast from the capital. He says the windows shook and nobody could say whose cause it was meant to help.",
+            "Our correspondent reports that both capitals now blame the other for the noise."
+          ],
+          "h": [
+            "The ground spoke",
+            "A hole in the line"
+          ]
+        }
+      },
+      "mineCollapsed": {
+        "multi": true,
+        "vane": {
+          "t": [
+            "Marshal von Brandt said the tunnel was betrayed. He has ordered an inquiry and a double guard at the quarry. He promised that the next one would not be heard.",
+            "The marshal blamed bad timber and a traitor, in that order. The sappers got out alive, and he says that is the only part that matters."
+          ],
+          "h": []
+        },
+        "hale": {
+          "t": [
+            "President Hale thanked the listeners of the Concord by name. \"Ordinary sappers heard what the generals could not,\" he said. He called their work a service to the nation.",
+            "President Hale told the league that the army kept its promise. The enemy dug, the Concord listened, and the tunnel is gone. He asked that the listeners be given leave."
+          ],
+          "h": []
+        },
+        "wray": {
+          "t": [
+            "Our correspondent notes that both sides now say the same thing: the ground is quiet. Only one of them is pleased.",
+            "Our correspondent was shown the filled-in hole. It looked like any other hole, he says, only more embarrassing for one side."
+          ],
+          "h": [
+            "The tunnel did not hold",
+            "Heard in time"
+          ]
+        }
       }
     },
     "quotes": {

@@ -562,11 +562,11 @@ export function battleTick(state, theme, story, day, ctx = {}) {
     const fill = (t) => (t || '').replaceAll('{name}', m.name).replaceAll('{us}', short(theme, m.faction)).replaceAll('{them}', short(theme, 1 - m.faction))
       .replaceAll('{diggers}', m.diggers.map((h) => '@' + h).join(', ') || 'the sappers').replaceAll('{listeners}', String(m.collapsed?.listeners ?? 0))
       .replaceAll('{from}', mb.secs?.[0] || '').replaceAll('{to}', mb.secs?.at(-1) || '').replaceAll('{hit}', String(mb.res?.hit || 0)).replaceAll('{killed}', String(mb.res?.killed || 0));
-    if (mb.digging) { if (day === m.won) continue; out.news.push({ day, kind: 'mine', h: fill(T.diggingH), text: fill(T.digging) }); continue; }
-    if (mb.collapsed) { out.news.push({ day, kind: 'mine', h: fill(T.collapsedH), text: fill(T.collapsed) }); continue; }
+    if (mb.digging) { if (day === m.won) continue; out.news.push({ day, kind: 'mine', mine: 'digging', h: fill(T.diggingH), text: fill(T.digging) }); continue; }
+    if (mb.collapsed) { out.news.push({ day, kind: 'mine', mine: 'collapsed', h: fill(T.collapsedH), text: fill(T.collapsed) }); continue; }
     m.blown = { day, target: mb.target, secs: mb.secs, x0: mb.x0, x1: mb.x1, hit: mb.res.hit, killed: mb.res.killed, n: mb.ids.size, diggers: m.digCount?.ours };
     stats[m.faction].mine = m.blown;
-    out.news.push({ day, kind: 'mine', h: fill(T.h), text: fill(T.text) });
+    out.news.push({ day, kind: 'mine', mine: 'blown', h: fill(T.h), text: fill(T.text) });
   }
   // klidný den bez raněných nebývá: aspoň D.min zásahů z pozadí na stranu (vybráni podle vystavení, přední linie častěji)
   if (D?.min) theme.factions.forEach((_, f) => {
