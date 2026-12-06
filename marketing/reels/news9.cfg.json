@@ -1,7 +1,7 @@
 {
  "day": 9,
- "ticker": "DAY 9 \u00b7 TWO PILOTS CHOSEN \u00b7 KONRAD SEBS, PROPAGANDIST OF THE HEGEMONY \u00b7 HEGEMONY WIRE 41% \u00b7 HEGEMONY 13 FALLEN \u00b7 CONCORD 20 \u00b7 +101 NEW SOLDIERS \u00b7 BLACKWATER CANAL: HEGEMONY 52 \u00b7 CONCORD 42 \u00b7 ENLIST: COMMENT HEGEMONY OR CONCORD ON @MUDANDIRON \u00b7 PLAY FREE: MUDANDIRON.APP \u00b7 ",
- "date": "NOVEMBER 17 \u00b7 DAY 9 OF THE WAR",
+ "ticker": "DAY 9 · TWO PILOTS CHOSEN · KONRAD SEBS, PROPAGANDIST OF THE HEGEMONY · HEGEMONY WIRE 41% · HEGEMONY 13 FALLEN · CONCORD 20 · +101 NEW SOLDIERS · BLACKWATER CANAL: HEGEMONY 52 · CONCORD 42 · ENLIST: COMMENT HEGEMONY OR CONCORD ON @MUDANDIRON · PLAY FREE: MUDANDIRON.APP · ",
+ "date": "NOVEMBER 17 · DAY 9 OF THE WAR",
  "next": "NEXT: THE CANAL FALLS",
  "clock": {
   "from": "new",
@@ -66,9 +66,9 @@
    "cold",
    "ident",
    "H",
-   2.0,
-   -200,
-   60
+   2.6,
+   -120,
+   120
   ],
   [
    "pilots",
@@ -190,37 +190,37 @@
    "pilots+0.5",
    "pilots2-0.2",
    "DORIAN \"OWL\" EUROTRASHHHH",
-   "@eurotrashhhhhh \u00b7 HEGEMONY PILOT"
+   "@eurotrashhhhhh · HEGEMONY PILOT"
   ],
   [
    "pilots2+0.3",
    "voice-0.3",
    "NILS ANTONIOO",
-   "@antonioo_sg \u00b7 CONCORD PILOT"
+   "@antonioo_sg · CONCORD PILOT"
   ],
   [
    "voice+0.5",
    "wire-0.3",
    "KONRAD SEBS",
-   "@_sebs.c_ \u00b7 PROPAGANDIST OF THE HEGEMONY"
+   "@_sebs.c_ · PROPAGANDIST OF THE HEGEMONY"
   ],
   [
    "fall2+0.5",
    "fall4-0.2",
    "EDMUND OWENHART",
-   "@owenhart247 \u00b7 CONCORD \u00b7 SECOND OF HIS FAMILY"
+   "@owenhart247 · CONCORD · SECOND OF HIS FAMILY"
   ],
   [
    "fall4+0.3",
    "fall5-0.2",
    "MAREK HAM",
-   "@rals.ham \u00b7 CONCORD"
+   "@rals.ham · CONCORD"
   ],
   [
    "fall5+0.3",
    "ward-0.2",
    "CYRIL \"BRICK\" JRO",
-   "@jro_se11 \u00b7 CONCORD \u00b7 SECOND OF HIS FAMILY"
+   "@jro_se11 · CONCORD · SECOND OF HIS FAMILY"
   ]
  ],
  "boards": [
@@ -232,7 +232,7 @@
   [
    "fall+0.8",
    "fall2-0.2",
-   "<div class=\"t\">THE FALLEN \u00b7 DAY 9</div><div class=\"row\"><span>HEGEMONY</span><b>13</b></div><div class=\"row\"><span>CONCORD</span><b>20</b></div><div class=\"names\">Edmund Owenhart \u00b7 Marek Ham \u00b7 Cyril Jro<br>Albin Zaza \u00b7 Gustav Scottjseale \u00b7 Nils Mas<br>and 14 more for the Concord</div>"
+   "<div class=\"t\">THE FALLEN · DAY 9</div><div class=\"row\"><span>HEGEMONY</span><b>13</b></div><div class=\"row\"><span>CONCORD</span><b>20</b></div><div class=\"names\">Edmund Owenhart · Marek Ham · Cyril Jro<br>Albin Zaza · Gustav Scottjseale · Nils Mas<br>and 14 more for the Concord</div>"
   ],
   [
    "ward+0.3",
@@ -254,5 +254,6 @@
    "race",
    "drum"
   ]
- ]
+ ],
+ "q": "planes=0,1&wire=0:0.41&orders=0:PILLBOXES,1:PILLBOXES"
 }

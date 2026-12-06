@@ -1,7 +1,7 @@
 {
  "day": 10,
- "ticker": "DAY 10 \u00b7 HEGEMONY TAKES BLACKWATER CANAL \u00b7 120 : 100 \u00b7 FIRST NIGHT RAID: 87 HEGEMONY \u00b7 99 CONCORD \u00b7 126 FALLEN IN ONE DAY \u00b7 SECOND HOSPITAL FOR EACH SIDE \u00b7 +791 NEW SOLDIERS \u00b7 RACE FOR GREY MILL BEGINS \u00b7 ENLIST: COMMENT HEGEMONY OR CONCORD ON @MUDANDIRON \u00b7 PLAY FREE: MUDANDIRON.APP \u00b7 ",
- "date": "NOVEMBER 18 \u00b7 DAY 10 OF THE WAR",
+ "ticker": "DAY 10 · HEGEMONY TAKES BLACKWATER CANAL · 120 : 100 · FIRST NIGHT RAID: 87 HEGEMONY · 99 CONCORD · 126 FALLEN IN ONE DAY · SECOND HOSPITAL FOR EACH SIDE · +791 NEW SOLDIERS · RACE FOR GREY MILL BEGINS · ENLIST: COMMENT HEGEMONY OR CONCORD ON @MUDANDIRON · PLAY FREE: MUDANDIRON.APP · ",
+ "date": "NOVEMBER 18 · DAY 10 OF THE WAR",
  "next": "NEXT: GREY MILL",
  "clock": {
   "from": "new",
@@ -57,10 +57,10 @@
   [
    "cold",
    "ident",
-   "H",
-   2.0,
-   -200,
-   60
+   "C",
+   3.4,
+   -120,
+   40
   ],
   [
    "canal",
@@ -163,13 +163,13 @@
    "canal+0.5",
    "supply-0.3",
    "GIDEON \"MUD\" CUBES",
-   "@sugar_cubes745 \u00b7 HEGEMONY \u00b7 THE DEADLIEST RIFLE"
+   "@sugar_cubes745 · HEGEMONY · THE DEADLIEST RIFLE"
   ],
   [
    "raid3",
    "raid4-0.2",
    "ZENO OWENHART",
-   "@owenhart247 \u00b7 CONCORD RAIDER"
+   "@owenhart247 · CONCORD RAIDER"
   ]
  ],
  "boards": [
@@ -186,7 +186,7 @@
   [
    "fall+0.8",
    "ward-0.2",
-   "<div class=\"t\">THE FALLEN \u00b7 DAY 10</div><div class=\"row\"><span>HEGEMONY</span><b>58</b></div><div class=\"row\"><span>CONCORD</span><b>68</b></div><div class=\"row\"><span>WOUNDED</span><b>156</b></div>"
+   "<div class=\"t\">THE FALLEN · DAY 10</div><div class=\"row\"><span>HEGEMONY</span><b>58</b></div><div class=\"row\"><span>CONCORD</span><b>68</b></div><div class=\"row\"><span>WOUNDED</span><b>156</b></div>"
   ],
   [
    "ward+0.5",
@@ -208,5 +208,6 @@
    "raid",
    "drum"
   ]
- ]
+ ],
+ "q": "wire=0:0.5&orders=0:PILLBOXES,1:PILLBOXES"
 }
