@@ -1,0 +1,71 @@
+{
+ "seconds": 86,
+ "auto": true,
+ "drums": [
+  "day",
+  [],
+  "cta"
+ ],
+ "lines": [
+  [
+   0,
+   "Day twenty seven. Under the Bone Quarry, the tunnel is still growing. Nobody knows how it ends.",
+   "day"
+  ],
+  [
+   0,
+   "Gideon Chloe, Hegemony sniper, was the sixth of his house to hold sector S F eight. He took the place of his brother Wendel, who was lost to the gas.",
+   "hero"
+  ],
+  [
+   0,
+   "On night watch he hummed an old song. Across the wire, somebody hummed it back.",
+   "hum"
+  ],
+  [
+   0,
+   "Two nights later, a Concord raider jumped into his trench. Gideon took a shovel blow, and stayed on his feet.",
+   "shovel"
+  ],
+  [
+   0,
+   "Today, one shot from the Concord line hit him high in the shoulder. The man next to him only saw the helmet roll.",
+   "shot"
+  ],
+  [
+   0,
+   "Konrad Chloe, the next of the house, reached S F eight on a wet evening. He took the rifle.",
+   "heir"
+  ],
+  [
+   0,
+   "Back at the quarry, the sappers dig all night. Sack by sack, the tunnel creeps toward the Concord trench.",
+   "mapmine"
+  ],
+  [
+   0,
+   "On the other side, Concord listeners lie with an ear on the ground. They hear something. They do not know what.",
+   "listen"
+  ],
+  [
+   0,
+   "Marshal von Brandt says the earth fights for the Hegemony. President Hale says Concord can trust its army. One of them is wrong.",
+   "generals"
+  ],
+  [
+   0,
+   "Sixty nine Hegemony soldiers fell today. Sixty eight from Concord. About two hundred wounded on each side.",
+   "count"
+  ],
+  [
+   0,
+   "Fifteen new soldiers joined the front. Twelve hundred nineteen for the Hegemony. Thirteen hundred thirty eight for Concord.",
+   "new"
+  ],
+  [
+   0,
+   "Sappers, comment DIG. Everyone else, comment HEGEMONY or CONCORD, and your soldier joins the war.",
+   "cta"
+  ]
+ ]
+}
