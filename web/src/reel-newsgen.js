@@ -50,7 +50,19 @@ export async function startNewsGenReel(N, { cam, life, map, soldiers, tex, anims
   let si = 0;
 
   const K = [[0, hRef.x - 300, mid - 20, 1.3, 'cut']];
-  for (const [a, b, k, z, dx0 = -240, dx1 = 60] of [...cfg.cams].sort((p, q) => T(p[0]) - T(q[0]))) { const r = who(k), yy = k === 'M' ? r.y - 30 : r.y - 14; K.push([T(a), r.x + dx0, yy, z, 'cut'], [T(b) - 0.01, r.x + dx1, yy, z + 0.1]); }
+  // 6. 12. (uživatel): kamera sleduje úseky, kde vojáci v dané době opravdu jsou (dřív pevný bod, často prázdný zákop); úsek se střídá podle scény a dílu
+  const shownMs = (q, ms) => (joinAt.has(q.handle) ? joinAt.get(q.handle) <= ms : true);
+  const cluster = (f, ms, rank) => {
+    const arr = side(f).filter((q) => shownMs(q, ms));
+    if (!arr.length) return null;
+    const W = 700, wins = arr.map((q) => ({ x0: q.x, n: arr.filter((r) => r.x >= q.x && r.x < q.x + W).length })).sort((a, b) => b.n - a.n);
+    const picks = [];
+    for (const w of wins) if (picks.every((p) => Math.abs(p.x0 - w.x0) > W * 1.2)) picks.push(w);
+    const w = picks[rank % picks.length], inW = arr.filter((r) => r.x >= w.x0 && r.x < w.x0 + W);
+    return { x: w.x0 + W / 2, y: inW.map((r) => r.y).sort((a, b) => a - b)[Math.floor(inW.length / 2)] };
+  };
+  let ci = 0;
+  for (const [a, b, k, z, dx0 = -240, dx1 = 60] of [...cfg.cams].sort((p, q) => T(p[0]) - T(q[0]))) { ci++; const ms = clockOf((T(a) + T(b)) / 2); const dyn = k === 'H' ? cluster(0, ms, ci + N) : k === 'C' ? cluster(1, ms, ci + N) : null; const r = dyn || who(k), yy = k === 'M' ? r.y - 30 : r.y - 14; K.push([T(a), r.x + dx0, yy, z, 'cut'], [T(b) - 0.01, r.x + dx1, yy, z + 0.1]); }
   const camK = camPath(K);
   const sub = subtitles(vo);
   const cuts = [[tt.ident, 'black', 0.5], ...cfg.chapters.map(([id]) => [tt[id], 'black', 0.5]), ...(cfg.whips || []).map((id) => [tt[id], 'whip']), [tt.out, 'black', 0.6]];
