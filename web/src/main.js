@@ -19,6 +19,7 @@ import { initObservation } from './observation.js';
 import { initGuns } from './guns.js';
 import { initMines, applyMineScars, moveFromScars } from './mine.js';
 import { initWreck } from './wreck.js';
+import { initGraves } from './graves.js';
 import { getJson, loadTexture, loadImage, loadAtlas } from './assets.js';
 import { setDayShift } from './day.js';
 
@@ -387,6 +388,7 @@ async function boot() {
   if (import.meta.env.DEV && new URLSearchParams(location.search).get('reel') === 'front11') roster.guns = [{ id: 'teaser', faction: 0, cond: 1, destroyed: false, last: null }]; // Day reel 11: ukázka odměny za Grey Mill
   const mineFx = await initMines({ world, anchor: terrainLayer, roster, map, theme, tex, openX0, openX1, V }); // mina z kóty (odměna Bone Quarry, web/src/mine.js)
   const wreckFx = await initWreck({ world, anchor: terrainLayer, roster, map, openX0, openX1, V }); // vrak třetí mocnosti v zemi nikoho (3. 12., web/src/wreck.js)
+  const gravesFx = await initGraves({ world, anchor: terrainLayer, roster, map, anims, theme, openX0, openX1 }); // hřbitovy za frontou a pohřeb (web/src/graves.js, zatím jen dev náhled)
   const convoy = await initConvoy({ world, anchor: terrainLayer, map, openX0, openX1, V }); // zásobovací auta a povozy za zálohami (web/src/convoy.js)
   const gunFx = await initGuns({ world, anchor: terrainLayer, roster, map, theme, tex, life: { debug: { shell: (...a) => life.debug.shell(...a) } }, openX0, openX1, V }); // těžké dělo (odměna Grey Mill, web/src/guns.js)
 
@@ -761,7 +763,7 @@ async function boot() {
   const hospNav = hospitalNav({ world, cam, sites: mineFx?.sites, kind: 'mine', theme, soldiers, hidden: !!reelParam && reelParam !== 'news' });
 
   // --- smyčka ---
-  if (import.meta.env.DEV) window.__front = { tankFx, convoy, planeFx, obsFx, gunFx, mineFx, life, cam, soldiers, tex, anims, hospitals, orderFx, open: (s) => ui.openSoldier(s) }; // ladění v konzoli
+  if (import.meta.env.DEV) window.__front = { gravesFx, tankFx, convoy, planeFx, obsFx, gunFx, mineFx, life, cam, soldiers, tex, anims, hospitals, orderFx, open: (s) => ui.openSoldier(s) }; // ladění v konzoli
   const visibleSoldiers = [];
   // ?slow=N zpomalí animace a efekty N× (jen pro kontrolu výstřelů na snímcích obrazovky)
   const slow = Math.max(1, Number(new URLSearchParams(location.search).get('slow')) || 1);
@@ -830,6 +832,7 @@ async function boot() {
     }
     mineFx?.update(now, app.ticker.deltaMS);
     wreckFx?.update(now, app.ticker.deltaMS);
+    gravesFx?.update(now, app.ticker.deltaMS);
     wireFx?.update(now);
     const sh = life.update(now, reelTime != null ? app.ticker.deltaMS : app.ticker.deltaMS / slow, view, visibleSoldiers, showSprites);
     if (sh) world.position.set(world.position.x + Math.round(sh.x), world.position.y + Math.round(sh.y));
@@ -849,7 +852,7 @@ async function boot() {
     if (starred.length) {
       const k = 1 / z, r = 7 * k;
       for (const q of starred) {
-        if (q.status === 2 || q.x < view.x0 - 20 || q.x > view.x1 + 20 || q.y < view.y0 - 60 || q.y > view.y1 + 20) continue;
+        if (q.status === 2 || (q.sprite && q.sprite.visible === false) || q.x < view.x0 - 20 || q.x > view.x1 + 20 || q.y < view.y0 - 60 || q.y > view.y1 + 20) continue;
         const bob = Math.sin(now / 400 + q.x) * 1.5 * k;
         const cx = q.x, cy = q.y - (showSprites ? 34 : 4) - 10 * k + bob;
         const pts = [];

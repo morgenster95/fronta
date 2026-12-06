@@ -28,7 +28,7 @@ export async function startNewsGenReel(N, { cam, life, map, soldiers, tex, anims
   const fH = side(0), fC = side(1);
   const hRef = fH[Math.floor(fH.length * 0.55)] || real[0], cRef = fC[Math.floor(fC.length * 0.45)] || real[0];
   const by = (h) => soldiers.find((s) => s.handle === h);
-  const who = (k) => (k === 'H' ? hRef : k === 'C' ? cRef : k === 'M' ? { x: hRef.x, y: mid } : by(k) || hRef);
+  const who = (k) => (k === 'T' ? (window.__front?.obsFx || hRef) : k === 'H' ? hRef : k === 'C' ? cRef : k === 'M' ? { x: hRef.x, y: mid } : by(k) || hRef);
 
   const joinAt = new Map(data.joins.map(([t, h]) => [h, Date.parse(t)]));
   const clk = cfg.clock, T0 = Date.parse(clk.t0), T1 = Date.parse(clk.t1);
@@ -50,7 +50,19 @@ export async function startNewsGenReel(N, { cam, life, map, soldiers, tex, anims
   let si = 0;
 
   const K = [[0, hRef.x - 300, mid - 20, 1.3, 'cut']];
-  for (const [a, b, k, z, dx0 = -240, dx1 = 60] of [...cfg.cams].sort((p, q) => T(p[0]) - T(q[0]))) { const r = who(k), yy = k === 'M' ? r.y - 30 : r.y - 14; K.push([T(a), r.x + dx0, yy, z, 'cut'], [T(b) - 0.01, r.x + dx1, yy, z + 0.1]); }
+  // 6. 12. (uživatel): kamera sleduje úseky, kde vojáci v dané době opravdu jsou (dřív pevný bod, často prázdný zákop); úsek se střídá podle scény a dílu
+  const shownMs = (q, ms) => (joinAt.has(q.handle) ? joinAt.get(q.handle) <= ms : true);
+  const cluster = (f, ms, rank) => {
+    const arr = side(f).filter((q) => shownMs(q, ms));
+    if (!arr.length) return null;
+    const W = 700, wins = arr.map((q) => ({ x0: q.x, n: arr.filter((r) => r.x >= q.x && r.x < q.x + W).length })).sort((a, b) => b.n - a.n);
+    const picks = [];
+    for (const w of wins) if (picks.every((p) => Math.abs(p.x0 - w.x0) > W * 1.2)) picks.push(w);
+    const w = picks[rank % picks.length], inW = arr.filter((r) => r.x >= w.x0 && r.x < w.x0 + W);
+    return { x: w.x0 + W / 2, y: inW.map((r) => r.y).sort((a, b) => a - b)[Math.floor(inW.length / 2)] };
+  };
+  let ci = 0;
+  for (const [a, b, k, z, dx0 = -240, dx1 = 60] of [...cfg.cams].sort((p, q) => T(p[0]) - T(q[0]))) { ci++; const ms = clockOf((T(a) + T(b)) / 2); const dyn = k === 'H' ? cluster(0, ms, ci + N) : k === 'C' ? cluster(1, ms, ci + N) : null; const r = dyn || who(k), yy = k === 'M' ? r.y - 30 : r.y - 14; K.push([T(a), r.x + dx0, yy, z, 'cut'], [T(b) - 0.01, r.x + dx1, yy, z + 0.1]); }
   const camK = camPath(K);
   const sub = subtitles(vo);
   const cuts = [[tt.ident, 'black', 0.5], ...cfg.chapters.map(([id]) => [tt[id], 'black', 0.5]), ...(cfg.whips || []).map((id) => [tt[id], 'whip']), [tt.out, 'black', 0.6]];
@@ -85,7 +97,7 @@ export async function startNewsGenReel(N, { cam, life, map, soldiers, tex, anims
   function frame(t) {
     const f = fx(t);
     fight.update(t);
-    for (const q of soldiers) if (q.sprite) { if (q.vacant && q.sprite.alpha < 1) q.sprite.alpha = 1; q.sprite.visible = shownAt(q, t); }
+    for (const q of soldiers) if (q.sprite) { if (q.vacant && q.sprite.alpha < 1) q.sprite.alpha = 1; q.sprite.visible = shownAt(q, t); if (q.dogSprite) q.dogSprite.visible = q.sprite.visible; }
     const [x, y, z] = camK(Math.max(t, 0.001));
     cam.set(x, y, z);
     while (si < shells.length && shells[si][0] <= t) { const [, dx, dy, big] = shells[si]; life.debug.shell?.(x + dx * 420, hRef.y + 10 - dy * 70, big); si++; }

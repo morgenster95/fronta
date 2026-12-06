@@ -1,7 +1,7 @@
 {
  "day": 6,
- "ticker": "DAY 6 \u00b7 HEGEMONY TAKES HILL 304 \u00b7 100 : 80 \u00b7 OBSERVATION TREE: 26 HIT \u00b7 HEGEMONY WIRE 29% \u00b7 21 HEGEMONY FALLEN \u00b7 4 CONCORD \u00b7 BLACKWATER CANAL: CONCORD 21 \u00b7 HEGEMONY 4 \u00b7 ENLIST: COMMENT HEGEMONY OR CONCORD ON @MUDANDIRON \u00b7 PLAY FREE: MUDANDIRON.APP \u00b7 ",
- "date": "NOVEMBER 14 \u00b7 DAY 6 OF THE WAR",
+ "ticker": "DAY 6 · HEGEMONY TAKES HILL 304 · 100 : 80 · OBSERVATION TREE: 26 HIT · HEGEMONY WIRE 29% · 21 HEGEMONY FALLEN · 4 CONCORD · BLACKWATER CANAL: CONCORD 21 · HEGEMONY 4 · ENLIST: COMMENT HEGEMONY OR CONCORD ON @MUDANDIRON · PLAY FREE: MUDANDIRON.APP · ",
+ "date": "NOVEMBER 14 · DAY 6 OF THE WAR",
  "next": "NEXT: THE FRONT VOTES",
  "clock": {
   "from": "new",
@@ -58,10 +58,10 @@
   [
    "cold",
    "ident",
-   "H",
-   2.0,
-   -200,
-   60
+   "T",
+   3.0,
+   -80,
+   40
   ],
   [
    "hill",
@@ -74,10 +74,10 @@
   [
    "tree",
    "wire",
-   "H",
-   2.2,
-   -260,
-   60
+   "T",
+   3.4,
+   -60,
+   30
   ],
   [
    "wire",
@@ -90,7 +90,7 @@
   [
    "fall",
    "fall3",
-   "da_moovin",
+   "donaldgregory334",
    4.4,
    -2,
    2
@@ -171,19 +171,19 @@
    "hill+0.5",
    "tree-0.3",
    "MAREK \"BUTTON\" GERGELY",
-   "@gergely.v_ \u00b7 HEGEMONY \u00b7 THE HUNDREDTH MAN"
+   "@gergely.v_ · HEGEMONY · THE HUNDREDTH MAN"
   ],
   [
    "fall3",
    "fall4-0.3",
    "LEOPOLD \"BRICK\" MOOVIN",
-   "@da_moovin \u00b7 CONCORD SNIPER"
+   "@da_moovin · CONCORD SNIPER"
   ],
   [
    "fall4+0.3",
    "ward-0.2",
    "RAFAEL \"LUCKY\" DONALDGREGOR",
-   "@donaldgregory334 \u00b7 HEGEMONY \u00b7 FELL AT S-F18"
+   "@donaldgregory334 · HEGEMONY · FELL AT S-F18"
   ]
  ],
  "boards": [
@@ -200,7 +200,7 @@
   [
    "fall+0.8",
    "fall2-0.2",
-   "<div class=\"t\">THE FALLEN \u00b7 DAY 6</div><div class=\"row\"><span>HEGEMONY</span><b>21</b></div><div class=\"row\"><span>CONCORD</span><b>4</b></div><div class=\"names\">Rafael Donaldgregor \u00b7 Isidor Acquillae \u00b7 Isidor Lowelleast<br>Hugo Serreno \u00b7 Felix Menezes \u00b7 Edmund Somosmagios<br>Jakub Ebrrrvole \u00b7 Cyril Mateorekon \u00b7 Anselm Tom and 12 more</div>"
+   "<div class=\"t\">THE FALLEN · DAY 6</div><div class=\"row\"><span>HEGEMONY</span><b>21</b></div><div class=\"row\"><span>CONCORD</span><b>4</b></div><div class=\"names\">Rafael Donaldgregor · Isidor Acquillae · Isidor Lowelleast<br>Hugo Serreno · Felix Menezes · Edmund Somosmagios<br>Jakub Ebrrrvole · Cyril Mateorekon · Anselm Tom and 12 more</div>"
   ],
   [
    "ward2+0.3",
@@ -222,5 +222,6 @@
    "race",
    "drum"
   ]
- ]
+ ],
+ "q": "obs=0&wire=0:0.29"
 }
