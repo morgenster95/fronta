@@ -7,7 +7,7 @@ import { rngFor, pick } from './rng.js';
 import { fill } from './story.js';
 
 // Pořadí důležitosti událostí do kroniky (nejvýš = nejdřív)
-const PRIORITY = { raid: -1, captured: 6, fallen: 9, heir: 8, 'arc-end': 7, missing: 6, enemy: 6, returned: 5, promotion: 5, wounded: 4, comrade: 4, 'arc-start': 3, recovered: 2, arc: 1 };
+const PRIORITY = { nick: 7, raid: -1, captured: 6, fallen: 9, heir: 8, 'arc-end': 7, missing: 6, enemy: 6, returned: 5, promotion: 5, wounded: 4, comrade: 4, 'arc-start': 3, recovered: 2, arc: 1 };
 const MAX_HIGHLIGHTS = 5;
 
 const list = (handles, max = 8) => {

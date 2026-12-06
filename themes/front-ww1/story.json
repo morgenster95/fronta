@@ -5387,5 +5387,30 @@
     "The cloud was gone by dawn. {name} was not. The men at {place} stood a minute in silence and went back to work.",
     "{name} fought the gas at {sector} with a wet rag and a shout. Both were not enough. The squad said afterward {he} had been the loudest of them all.",
     "{name} fell at {place} with {his} hand on the gas gong. The warning went out. {He} did not hear it end."
+  ],
+  "nickEarned_sniper": [
+    "One shot across no man's land, and the line went quiet. The men said it was clean as a needle. From today, {name} is {nick} to the whole trench.",
+    "{name} put a round exactly where nobody believed it could go. Somebody started calling {name} {nick}, and it stuck by dinner.",
+    "The squad watched {name} take the shot through field glasses. Nobody spoke for a while. Then someone said {nick}, and that was that."
+  ],
+  "nickEarned_mg": [
+    "The gun never stopped for {name}. By morning the loader said the barrel was too hot to touch, and the squad had a new name: {nick}.",
+    "{name} held the line with the machine gun all day. The men started saying {nick}, first as a joke, then as a name."
+  ],
+  "nickEarned_raid": [
+    "{name} came out of the enemy trench with blood on the knife and a calm face. The men looked and said {nick}. It stayed.",
+    "In the dark of the enemy trench {name} did what the others could not. Back home a corporal wrote down a new name: {nick}.",
+    "Nobody saw {name} go in, and nobody saw {name} come out. The men called it {nick}, and the name followed {name} back to the dugout."
+  ],
+  "nickEarned_medic": [
+    "{name} has carried more wounded out of the mud than anyone can count. The men started saying {nick}, and nobody tells them to stop.",
+    "The stretcher never stopped for {name}. A wounded man said {nick} in his sleep. By morning the whole aid post used it."
+  ],
+  "overheat_machinegunner": [
+    "The barrel of the machine gun glowed red. {name} poured the last of the water over it and kept firing.",
+    "The gun jammed in the middle of the night. {name} cleared it with a knife and a lot of swearing.",
+    "Steam rose from the water jacket. {name} fed the belt with one hand and held the hot pipe away with a cloth.",
+    "{name} fired until the paint on the barrel started to smoke. The loader cursed and ran for more water.",
+    "The gun began to cough and spit. {name} stopped, counted to sixty, and started again. It took a minute that felt like an hour."
   ]
 }

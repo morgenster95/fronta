@@ -21,7 +21,7 @@ import { rngFor } from './rng.js';
 import { eventEntry } from './story.js';
 import { activeBarrage, activeObservation } from './race.js';
 import { orderStretchers, orderMedics, orderGuns, orderBarrage, orderTank } from './orders.js';
-import { fallSoldier, addEntry } from './soldier.js';
+import { fallSoldier, addEntry, displayName } from './soldier.js';
 import { gunTargets, gunUpkeep } from './gun.js';
 import { mineBlasts } from './mine.js';
 import { findCard, cardsNewsLine } from './cards.js';
@@ -151,6 +151,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
   const R = cfg.roles, range = R.range;
   const busy = ctx.busy || new Set();
   const today = new Set();
+  const nickCands = []; // kandidáti na zasloužené přezdívky (theme.battle.nick), vyhodnotí se na konci tahu
   // tpl = klíč šablony, kterou eventEntry právě vybral (poslední v s.seen): kronika podle něj nedá stejnou historku dvakrát do jednoho vydání
   const ev = (s, type, text) => {
     out.events.push({ type, handle: s.handle, faction: s.faction, text, tpl: s.seen?.at(-1) });
@@ -338,7 +339,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
         const prev = t.wound;
         wound(t, prev ? 'crit' : sev, { by: { handle: s.handle, name: s.name, role: s.archetype, faction: f }, raid: true });
         const dies = (t.wound.sev === 'crit' && rand() < (RC.kill ?? 0.8)) || (t.wound.sev === 'heavy' && rand() < (RC.killHeavy ?? 0.5));
-        if (dies) { t.wound.outright = 'raid'; r.kills++; r.best[s.handle] = (r.best[s.handle] || 0) + 1; }
+        if (dies) { t.wound.outright = 'raid'; r.kills++; r.best[s.handle] = (r.best[s.handle] || 0) + 1; if (r.best[s.handle] === 2) nickCands.push({ s, kind: 'raid' }); }
         else r.wounded++;
         stats[f].hits.fire.raider = (stats[f].hits.fire.raider || 0) + 1;
         s.hits = (s.hits || 0) + 1;
@@ -505,6 +506,11 @@ export function battleTick(state, theme, story, day, ctx = {}) {
     // texty role (story.shotHit_<role>) se přimíchají k obecným: jeden společný balík, takže se nic neopakuje, dokud se nevyčerpá celý
     const own = story[`shotHit_${s.archetype}`];
     ev(s, 'shot', eventEntry('shotHit', s, day, theme, own?.length ? { ...story, shotHit: [...story.shotHit, ...own] } : story, { target: t.name, targetHandle: t.handle, how: { light: 'grazed', heavy: 'badly wounded', crit: 'gravely wounded' }[sev] }, today));
+    if (s.archetype === 'sniper' && t.wound?.outright) nickCands.push({ s, kind: 'sniper' });
+    if (s.archetype === 'machinegunner') {
+      if (sev === 'crit') nickCands.push({ s, kind: 'mg' });
+      if (cfg.nick?.overheat && rngFor(s.id, 'overheat', day)() < cfg.nick.overheat) ev(s, 'shot', eventEntry('overheat_machinegunner', s, day, theme, story, {}, today)); // jen příběh, boj se nemění
+    }
   }
 
   // 2) pozadí: dělostřelectvo, granáty, miny; bombardování po výhře
@@ -664,6 +670,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
       if (g > 0 && medics.length) {
         const m = medics[Math.floor(rngFor(s.id, 'medic', day)() * medics.length)];
         m.treated = (m.treated || 0) + 1;
+        if (cfg.nick?.medicAt && m.treated === cfg.nick.medicAt) nickCands.push({ s: m, kind: 'medic' });
         gainXp(theme, m, cfg.xp.gain.treat * g);
       }
     }
@@ -873,6 +880,23 @@ export function battleTick(state, theme, story, day, ctx = {}) {
   });
   const hosp = theme.factions.map((_, f) => hospital(state, theme, f).dugout);
   out.news.push({ day, h: hosp.every(Boolean) ? 'The hospitals' : hosp.some(Boolean) ? 'Hospitals and aid posts' : 'The aid posts', text: lines.join(' '), kind: 'hospital', routine: true });
+
+  // zasloužené přezdívky (6. 12., uživatel: vzácné): jen voják bez přezdívky, nejvýš cfg.nick.perDay za den v celé hře, šance podle činu
+  if (cfg.nick?.perDay) {
+    const NK = cfg.nick, nr = rngFor(theme.id, 'nick', day);
+    const order = nickCands.filter((c) => !c.s.nick && c.s.status === 'active').map((c) => [nr(), c]).sort((a, z) => a[0] - z[0]).map(([, c]) => c);
+    let given = 0;
+    for (const c of order) {
+      if (given >= NK.perDay) break;
+      if (c.s.nick || nr() >= (NK.chance?.[c.kind] ?? 0)) continue;
+      const pool = NK.pools?.[c.kind] || [];
+      if (!pool.length) continue;
+      const nick = pool[Math.floor(nr() * pool.length)];
+      ev(c.s, 'nick', eventEntry(`nickEarned_${c.kind}`, c.s, day, theme, story, { nick: `“${nick}”` }, today));
+      c.s.nick = nick; c.s.name = displayName(c.s);
+      given++;
+    }
+  }
 
   // denní metriky (ladění, upozornění v ostrém provozu)
   out.stats = { day, balance: cfg.balance ?? 1, sides: stats };

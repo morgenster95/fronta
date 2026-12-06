@@ -742,3 +742,9 @@ Bez závodu o vrak: v novinách 3. 12. 13:00 UTC je celá zpráva pro všechny (
 ## 2026-12-05: další závody nebudou o nových vojácích (ROZHODNUTÍ uživatele, návrh čeká)
 - Dosavadní závody o kóty (300 nových vojáků, u Blackwater Canal 100 zabití) **končí**. Další závody půjdou jiným směrem; nový návrh je na uživateli (Orchard zůstává `hold`, nic se nezobrazuje).
 - Veřejně lze říct jen, že se směr mění; žádné podrobnosti ani termín slíbit nelze (zatím nic nevymyšleno).
+
+## 2026-12-06: zasloužené přezdívky a přehřátí kulometu (NASAZENO, pokyn uživatele)
+- **Přezdívka za čin (vzácná):** jen voják, který žádnou nemá (náhodná z narukování zůstává). Nejvýš `battle.nick.perDay` = 2 za den v celé hře. Šance podle činu (`battle.nick.chance`): odstřelovač zabil na místě (0,15), kulometčík kritický zásah (0,04), raider 2 zabití za noc (0,25), medik ošetřil 25. raněného (0,5). Přezdívka se vybere z `battle.nick.pools[kind]`, jméno `s.name` se přepočítá (starší zápisy zůstávají se starým jménem). Nástupce ji nezdědí.
+- **Zápis do deníku** (`nickEarned_<kind>`, typ události `nick`); noviny ho berou do „From the service records“ (`PRIORITY.nick = 7`, vysoká).
+- **Přehřátí kulometu** (`overheat_machinegunner`, 5 vět, `battle.nick.overheat` = 0,1 na zásah kulometčíka): jen příběh, boj se nemění.
+- Důvod: hráči na Discordu (`#ideas`), „přezdívky za skutky“ (👆3), „kulomety se občas přehřejí“.
