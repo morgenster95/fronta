@@ -427,7 +427,7 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom }) {
     $('card-transfer').hidden = !(s.claimed && s.archetype?.id !== 'officer' && h && h === s.handle);
     $('card-move').hidden = !(s.claimed && s.status !== 4 && h && h === s.handle); // status je číslo (4 = padl): dřív porovnání s textem tlačítko skrylo vždy
     // dopis domů: jen majitel, jednou za den (denně znovu; kdo ho neodešle, buff nemá)
-    const L = $('card-letter'), mine = !!(h && h === s.handle && s.status !== 'fallen');
+    const L = $('card-letter'), mine = !!(h && h === s.handle && s.status !== 4); // status je číslo: 0 na linii, 1 raněn, 2 nezvěstný, 3 zajat, 4 padl
     L.hidden = !mine;
     if (mine) {
       // jeden dopis na noc: odeslaný dnes (den vydání) platí v příštím tahu; další jde poslat po ranním vydání ve 13:00 UTC
@@ -474,14 +474,14 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom }) {
         let done = false;
         try { done = localStorage.getItem(key) === '1'; } catch { /* bez úložiště */ }
         if ((roster.signed?.[kind] || []).includes(s.handle)) done = true; // stav ze serveru (jiné zařízení, komentář)
-        const hurt = kind === 'RAID' && !!s.wounded; // ostatní kontroly (těžce raněný na drát) udělá smyčka stejně jako u komentáře
+        const hurt = kind === 'RAID' && s.status !== 0; // ostatní kontroly (těžce raněný na drát) udělá smyčka stejně jako u komentáře
         const b = document.createElement('button');
         b.className = 'primary';
         const label = () => { b.textContent = done ? `\u2713 You\u2019re on the list (${LBL[kind][1]}). The front confirms in a few minutes.` : LBL[kind][0]; };
         label();
         b.onclick = async () => {
           if (done) { toast('Your name is on the list. The front confirms it within a few minutes. You can check the Trench Gazette at 13:00 UTC.'); return; }
-          if (hurt) { toast('Wounded soldiers stay with the medics. Get well first, soldier.'); return; }
+          if (hurt) { toast(s.status === 1 ? 'Wounded soldiers stay with the medics. Get well first, soldier.' : 'Only soldiers on the line can go on a raid.'); return; }
           b.disabled = true; b.textContent = 'Sending\u2026';
           const owner = await signInAsOwner(s, toast).catch(() => null);
           if (!owner) { b.disabled = false; label(); return; }
