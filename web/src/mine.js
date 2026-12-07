@@ -46,7 +46,7 @@ export function makeCraterTexture(r) {
     if (typeof c === 'string') put(x, y, c); else if (c >= 0) put(x, y, c);
   }
   const tex = Texture.from(cv); if (tex.source) tex.source.scaleMode = 'nearest';
-  return { tex, scale: C };
+  return { tex, scale: C, canvas: cv };
 }
 
 // Jizva po výbuchu (5. 12.): v kráteru zmizí zákop, pytle, dřevěné kryty i drát, stanoviště se zruší a vojáci se přesunou k okraji.
