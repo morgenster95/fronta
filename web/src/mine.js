@@ -9,7 +9,7 @@ import { loadTexture } from './assets.js';
 export function listMines(roster, openX0, openX1) {
   let mines = roster.mines || [];
   const dev = import.meta.env.DEV ? new URLSearchParams(location.search).get('mine') : null;
-  if (dev) mines = dev.split(',').map((p) => { const [f, st, pr] = p.split(':'); const fx = Number(f); const mid = (openX0 + openX1) / 2; return { id: `dev${fx}`, faction: fx, status: st || 'digging', devProgress: pr != null ? Number(pr) : null, blown: st === 'blown' ? { x0: mid - 531, x1: mid + 531, n: 81, crater: { x: mid, y: null, r: 240 } } : null }; });
+  if (dev) mines = dev.split(',').map((p) => { const [f, st, pr] = p.split(':'); const fx = Number(f); const mid = (openX0 + openX1) / 2; return { id: `dev${fx}`, faction: fx, status: st || 'digging', devProgress: pr != null ? Number(pr) : null, blown: st === 'blown' ? { x0: mid - 531, x1: mid + 531, n: 81, crater: { x: mid, y: null, r: 160 } } : null }; });
   return mines;
 }
 const CRATER_RX = 110, CRATER_RY = 62; // poloosy kráteru v px (sprite 96×64 ×2,2 + okraj) při 24 mužích
@@ -37,8 +37,8 @@ export function makeCraterTexture(r) {
       const v = (rr - 0.3) / 0.6, band = v * 4.2 + (hs(x >> 2, y >> 2, 7) - 0.5) * 0.7 + lit * 0.35 * v;
       c = Math.max(1, Math.min(5, 1 + Math.floor(band + b * 0.85)));
     } else if (rr < 1.13) { // hrana: nasypaná hlína, světlá zleva shora, stín vpravo dole
-      const t = 4.4 + lit * 2.1 + (hs(x, y, 8) - 0.5) * 1.0;
-      c = Math.max(2, Math.min(7, Math.floor(t + b * 0.9)));
+      const t = 3.4 + lit * 1.6 + (hs(x, y, 8) - 0.5) * 1.0;
+      c = Math.max(2, Math.min(6, Math.floor(t + b * 0.9)));
     } else if (rr < 1.6) { // rozhozená hlína: paprsky od středu, tmavá hlína na sněhu
       const ray = 0.55 + 0.45 * Math.sin(17 * a + ph[3]) * Math.sin(7 * a + ph[0]), p = (1.6 - rr) / 0.47;
       if (hs(x, y, 9) < p * p * 0.5 * ray + (rr < 1.22 ? 0.35 : 0)) { const q = hs(x, y, 10); c = q < 0.35 ? 1 : q < 0.65 ? 2 : q < 0.9 ? 3 : 4; }

@@ -950,7 +950,7 @@
       "_": "mina: hit = šance zásahu každého v zasaženém úseku/okně; kill = smrt na místě u kritického zásahu (jen mina z kóty); men/tries = okno nejhustší první linie; counter* = šance, že nepřátelští ženisti tunel zavalí (5 % + 0,1 % za ženistu, max 25 %)",
       "men": 24,
       "tries": 8,
-      "crater": { "r": 420, "perDigger": 3, "max": 620, "ring": 1.6, "depth": 0.44, "vis": 0.4 },
+      "crater": { "r": 420, "perDigger": 3, "max": 620, "ring": 1.6, "depth": 0.44, "vis": 0.26 },
       "coreHit": 0.95,
       "coreKill": 0.8,
       "ringHit": 0.55,

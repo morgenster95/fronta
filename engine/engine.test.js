@@ -1504,7 +1504,7 @@ test('DIG: ženisti obou stran se hlásí pod postem; kopáči vítěze zvětšu
   assert.equal(joinDig(s, medic, 'POST1'), 'notSapper');
   dailyTick(s, theme, story); dailyTick(s, theme, story); dailyTick(s, theme, story);
   const m = s.mines[0];
-  if (m.status === 'blown') assert.ok(m.blown.crater.r >= Math.round(0.4 * (420 + 3 * 20)), 'kráter roste s počtem kopáčů');
+  if (m.status === 'blown') assert.ok(m.blown.crater.r >= Math.round(0.26 * (420 + 3 * 20)), 'kráter roste s počtem kopáčů');
   assert.ok(m.digCount.ours >= 20);
 });
 
