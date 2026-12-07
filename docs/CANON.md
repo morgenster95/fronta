@@ -44,6 +44,7 @@ Po každé nové věci (zpráva ze světa, příběh, video, nová postava, nov�
 ## Deník rozhodnutí (nové nahoru)
 | Datum | Rozhodnutí | Zdroj |
 |---|---|---|
+| 7. 12. | Day reel Day 28: bezejmenný „Concord general“ (nový hlas, bez jména) říká, že linie vydrží a nepřítel zaplatí; jednostranně a bez jména, ať neroste kánon. | uživatel 7. 12., `reel-front28.js` |
 | 7. 12. | Po výbuchu Hegemonie mina: o ztrátě Concordu mluví jen President Hale (smutek země, spojenci zůstávají, těžká technika na frontu: lodě v přístavu Zahranu a ocel z Port Ember). Maršál ani Wray nic. | uživatel 7. 12., `story.json` mineBlown (`only: hale`) |
 | 4. 12. | Kharsun žádá zbraně, Hegemonie dostává přístav hned; Concord podporuje Zahran (který má taky přístav); Wray neutrální o nepokojích. Dvě protichůdné propagandy. | uživatel 4. 12., `themes/front-ww1/story.json` world.topics.kharsun |
 | 4. 12. | „The Mess Hall is open“: lore vysvětlení Discordu (stan s kamny). | `theme.announce` |

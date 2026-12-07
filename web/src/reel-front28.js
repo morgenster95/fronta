@@ -40,6 +40,27 @@ function plumeFrame(f, N) {
   }
   return c;
 }
+// ohnivá koule: žlutý střed, oranžový a červený okraj, tmavý kouřový lem; roste rychle a pak hasne (Trench-24 barvy s ditheringem)
+function fireFrame(f, N) {
+  const s = f / (N - 1), r = Math.round(40 + 190 * Math.sin(Math.min(1, s * 1.15) * Math.PI / 2)), W = r * 2 + 30, H = Math.round(r * 1.7) + 30;
+  const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  const cols = ['#fff1b8', '#f4d27a', '#e8a33d', '#d98f3f', '#c8553d', '#7e3b2a', '#3d3730'];
+  const cell = 3, burn = 1 - Math.pow(s, 1.6); // jak moc ještě hoří
+  for (let y = 0; y < H; y += cell) for (let x = 0; x < W; x += cell) {
+    const dx = (x - W / 2) / r, dy = (y - H * 0.62) / (r * 0.82), d = Math.hypot(dx, dy) + (rnd(x >> 1, y >> 1, 31) - 0.5) * 0.45 + 0.25 * Math.sin(Math.atan2(dy, dx) * 7 + f);
+    if (d > 1) continue;
+    const heat = (1 - d) * burn + (rnd(x, y, 33) - 0.5) * 0.25 - 0.18 * s;
+    g.fillStyle = cols[Math.max(0, Math.min(6, Math.floor((1 - heat) * 5.2)))];
+    g.fillRect(x, y, cell, cell);
+  }
+  return c;
+}
+// plamínek na okraji kráteru (2 snímky) a sloupek černého kouře
+function flameFrame(k) { const c = document.createElement('canvas'); c.width = 12; c.height = 18; const g = c.getContext('2d'); const h = k ? 14 : 11;
+  g.fillStyle = '#c8553d'; g.fillRect(3, 18 - h, 6, h); g.fillStyle = '#e8a33d'; g.fillRect(4, 18 - h + 3, 4, h - 3); g.fillStyle = '#f4d27a'; g.fillRect(5, 18 - 6, 2, 6); g.fillStyle = '#7e3b2a'; g.fillRect(k ? 2 : 8, 18 - h + 4, 2, 4); return c; }
+function smokeFrame(s) { const w = Math.round(30 + 60 * s), h = Math.round(60 + 190 * s), c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); const pal = ['#0e0d0c', '#1c1a17', '#2b2722', '#3d3730'];
+  for (let y = 0; y < h; y += 3) for (let x = 0; x < w; x += 3) { const u = y / h, lim = 0.3 + 0.7 * (1 - u) * (1 - u) + 0.15 * Math.sin(y / 9 + s * 4); const dx = Math.abs(x - w / 2) / (w / 2) - 0.2 * Math.sin(y / 14 + s * 6); if (dx > lim || rnd(x, y, 41) < 0.2 + 0.4 * u) continue; g.fillStyle = pal[Math.min(3, Math.floor(rnd(x, y, 43) * 2 + u * 2))]; g.fillRect(x, y, 3, 3); }
+  return c; }
 function ringFrame(f, N, R) {
   const r = Math.round(R * (0.2 + 0.8 * f / (N - 1))), S = Math.ceil(2 * R + 8), c = document.createElement('canvas'); c.width = S; c.height = S; const g = c.getContext('2d');
   g.fillStyle = f < N - 1 ? '#e3d9c3' : '#a39782';
@@ -61,8 +82,8 @@ export async function startDay28Reel({ cam, life, map, theme, soldiers, tex, ani
   const fr = () => window.__front;
   const sub = subtitles(vo);
   const T_BOOM = tt.boom + 0.2; // okamžik výbuchu: uprostřed věty „Then the earth went up.“
-  const fx = transitions([[T_BOOM, 'flash'], [T_BOOM, 'punch'], [tt.count, 'black', 0.4], [tt.hale, 'black', 0.5], [tt.fell, 'black', 0.5], [tt.cta, 'black', 0.5]].sort((a, b) => a[0] - b[0]));
-  const SFX = [[tt.day, 'drum', 0], [T_BOOM, 'boom', 1], [T_BOOM + 0.35, 'boom', 1], [tt.count, 'bell', 0], [tt.fell, 'bell', 0], [tt.cta, 'drum', 0], [END - 1.3, 'end', 0]];
+  const fx = transitions([[T_BOOM, 'flash'], [T_BOOM, 'punch'], [tt.count, 'black', 0.4], [tt.hale, 'black', 0.5], [tt.general, 'black', 0.4], [tt.fell, 'black', 0.5], [tt.cta, 'black', 0.5]].sort((a, b) => a[0] - b[0]));
+  const SFX = [[tt.day, 'drum', 0], [T_BOOM, 'boom', 1], [T_BOOM + 0.35, 'boom', 1], [tt.count, 'bell', 0], [tt.general, 'drum', 0], [tt.fell, 'bell', 0], [tt.cta, 'drum', 0], [END - 1.3, 'end', 0]];
 
   document.body.classList.add('reel');
   const style = document.createElement('style'); style.textContent = CSS; document.head.appendChild(style);
@@ -71,6 +92,7 @@ export async function startDay28Reel({ cam, life, map, theme, soldiers, tex, ani
     <div id="f28-count" class="f28-stamp" style="top:14%">CAUGHT IN THE BLAST<b>${D.hit}</b><small>${D.killed} KILLED OUTRIGHT · CONCORD</small></div>
     <div id="f28-names" class="f28-card" style="top:12%;border-color:#8a9295"><div class="k">THE SAPPERS · HEGEMONY</div><div class="nm">${D.sappers.join('<br>')}</div></div>
     <div id="f28-hale" class="f28-card" style="top:14%;border-color:#c9c26a"><div class="k">PRESIDENT HALE · CONCORD</div><div class="t">The country mourns for every one of them. Our friends in the south have promised ships. Heavy guns are on the way.</div></div>
+    <div id="f28-gen" class="f28-card" style="top:14%;border-color:#c9c26a"><div class="k">A CONCORD GENERAL</div><div class="t">The enemy dug under our men because it cannot beat them above ground. The line will hold. We will answer.</div></div>
     <div id="f28-fell" class="f28-stamp" style="top:20%">FELL TODAY<b style="font-size:70px">${D.fellH} · ${D.fellC}</b><small>HEGEMONY · CONCORD</small></div>
     <div id="f28-new" class="f28-stamp" style="top:56%;font-size:30px">ON THE FRONT<b style="font-size:48px">${D.strH} · ${D.strC}</b><small>+${D.newH} · +${D.newC} new today</small></div>
     <div id="f28-dim" style="position:absolute;inset:0;background:#0e0d0c;opacity:0"></div>
@@ -117,6 +139,15 @@ export async function startDay28Reel({ cam, life, map, theme, soldiers, tex, ani
   // sloup hlíny, tlaková vlna a trosky
   const NP = 14, plumes = Array.from({ length: NP }, (_, f) => plumeFrame(f, NP));
   plumes.forEach((c, f) => fight.prop({ canvas: c, from: T_BOOM + f * 0.12, to: f === NP - 1 ? T_BOOM + 6 : T_BOOM + (f + 1) * 0.12, pos: () => [CX, CY + 40 - c.height / 2 + 10] }));
+  const NF = 10; for (let f = 0; f < NF; f++) { const c = fireFrame(f, NF); fight.prop({ canvas: c, from: T_BOOM + f * 0.09, to: T_BOOM + (f + 1) * 0.09, pos: () => [CX, CY + 30 - c.height / 2 + 40] }); } // ohnivá koule nad kráterem
+  for (let k = 0; k < 9; k++) { // plameny na okraji, hoří do konce videa
+    const a = (k / 9) * Math.PI * 2 + 0.3, fx0 = CX + Math.cos(a) * cr0.r * 0.9, fy0 = CY + Math.sin(a) * cr0.r * 0.6, f0 = flameFrame(0), f1 = flameFrame(1);
+    for (let q = 0; q < 2; q++) fight.prop({ canvas: q ? f1 : f0, from: T_BOOM + 0.9 + k * 0.07, to: END, pos: (t) => (Math.floor(t * (6 + k % 3)) % 2 === q ? [fx0, fy0 - 9] : null) });
+  }
+  for (let k = 0; k < 4; k++) { // kouř ze zbytků, stoupá od okraje
+    const a = k * 1.7 + 0.8, sx = CX + Math.cos(a) * cr0.r * 0.55, sy = CY + Math.sin(a) * cr0.r * 0.4, NS = 7;
+    for (let q = 0; q < NS; q++) { const c = smokeFrame(q / (NS - 1)); fight.prop({ canvas: c, from: T_BOOM + 1.2 + k * 0.4 + q * 0.7, to: q === NS - 1 ? END : T_BOOM + 1.2 + k * 0.4 + (q + 1) * 0.7, pos: () => [sx, sy - c.height / 2 - 6] }); }
+  }
   const NR = 6; for (let f = 0; f < NR; f++) { const c = ringFrame(f, NR, 520); fight.prop({ canvas: c, from: T_BOOM + f * 0.09, to: T_BOOM + (f + 1) * 0.09, pos: () => [CX, CY] }); }
   for (let k = 0; k < 70; k++) { // trosky: hroudy, prkna, pytle
     const a = rnd(k, 1, 20) * Math.PI * 2, v = 80 + rnd(k, 2, 20) * 380, hgt = 120 + rnd(k, 3, 20) * 380, dur = 1.0 + rnd(k, 4, 20) * 1.8;
@@ -143,8 +174,9 @@ export async function startDay28Reel({ cam, life, map, theme, soldiers, tex, ani
     day(t, { n: D.label, sub: 'BEFORE DAWN', from: 0.2, to: tt.quiet - 0.2, subAt: 1.0 });
     slam($('#f28-count'), t, tt.count + 0.1, tt.names - 0.1, 1.3, -1);
     { const el = $('#f28-names'); el.style.opacity = win(t, tt.names, tt.after - 0.1, 0.25); }
-    { const el = $('#f28-hale'); el.style.opacity = win(t, tt.hale + 0.1, tt.fell - 0.2, 0.25); }
-    show('#f28-dim', t < tt.hale - 0.3 ? 0 : Math.min(0.6, (t - tt.hale + 0.3) / 0.5));
+    { const el = $('#f28-hale'); el.style.opacity = win(t, tt.hale + 0.1, tt.general - 0.2, 0.25); }
+    { const el = $('#f28-gen'); el.style.opacity = win(t, tt.general + 0.1, tt.fell - 0.2, 0.25); }
+    show('#f28-dim', t < tt.hale - 0.3 || t > tt.fell + 0.3 ? 0 : Math.min(0.6, (t - tt.hale + 0.3) / 0.5));
     slam($('#f28-fell'), t, tt.fell + 0.1, tt.cta - 0.2, 1.3, -1);
     slam($('#f28-new'), t, tt.new + 0.1, tt.cta - 0.2, 1.3, -1);
     slam($('#f28-cta'), t, tt.cta + 0.2, END - 1.3, 1.25, -2);
