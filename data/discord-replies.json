@@ -33,5 +33,10 @@
   "channel": "bugs",
   "match": "doesn't say what actually happened",
   "text": "Thanks for the report. It was a gap, not a feature: when a raider hit nobody inside the enemy trench, the diary skipped that part. Raid diaries now say what happened inside. It starts with the next raid."
+ },
+ {
+  "channel": "bugs",
+  "match": "did not receive a reply to the comment",
+  "text": "Thanks for the report. We checked your soldier: he is enlisted and claimed, but none of those comments reached our records. Instagram sometimes hides or delays comments from the API, so the bot never saw them. RAID, WIRE and MASK can also be joined with a button on your soldier card (open mudandiron.app and tap your soldier) while the call is open. That does not depend on Instagram. DIG is comment-only for now. Calls that already closed cannot be joined late. Sorry about that."
  }
 ]
