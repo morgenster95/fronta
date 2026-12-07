@@ -191,7 +191,7 @@
  ],
  "front28": {
   "scenes": [
-   "dig: řez zemí, ženisté Hegemonie kopou tunel (cinema-front28.js)",
+   "map: tunel roste na mapě hry od Hegemonie pod zákop Concordu (reel-front28.js) + dig: dva ženisté v řezu (cinema-front28.js)",
    "speech: President Hale u pultíku v síni ligy, vlajky v smutku, svíčky, novináři (cinema-front28.js)",
    "výbuch miny na mapě hry: ohnivá koule, sloup kouře, letící vojáci (reel-front28.js)"
   ]

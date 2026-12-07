@@ -1995,6 +1995,26 @@
         "permalink": "https://www.instagram.com/stories/mudandiron/4046339838739015070",
         "at": "2026-12-06T18:22:10.201Z"
       }
+    },
+    {
+      "id": "reel-front28",
+      "type": "reel",
+      "files": [
+        "reel_front28.mp4"
+      ],
+      "caption": "DAY 28 💥 THE EARTH WENT UP\n\nFor three days the Hegemony sappers dug under the Concord line. Meter by meter, the tunnel crept forward. Above it, Concord men heard the digging.\n\nThen the mine blew. 80 Concord men were caught in it. 48 did not get up. The survivors were moved to new posts. The crater will stay.\n\nIn the capital, President Hale spoke to the league: \"The country mourns for every one of them. Heavy guns and ships are on the way. The line will hold. We will answer.\"\n\n62 Hegemony and 113 Concord soldiers fell today. 214 and 332 were wounded.\n\nOn the front now: Hegemony 1224 · Concord 1344.\n\nPick a side: comment HEGEMONY or CONCORD under any post, and your soldier joins the war.\n\nmudandiron.app\n\n#ww1 #pixelart #indiegame #browsergame #freetoplay",
+      "publishAt": "2026-12-07T17:50:00Z",
+      "_note": "Day reel Day 28 (mina vybuchla, prezident Hale), schváleno uživatelem 7. 12. („Nasaď“)."
+    },
+    {
+      "id": "story-reel-front28",
+      "type": "story",
+      "files": [
+        "reel_front28.mp4"
+      ],
+      "caption": "",
+      "publishAt": "2026-12-07T18:00:00Z",
+      "_note": "Story k položce reel-front28 (pravidlo: ke každé novince i story). "
     }
   ]
 }
