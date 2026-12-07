@@ -2,18 +2,55 @@
 // kopání (status digging): vstup do štoly v první linii vítěze (rám z trámů, rumpál), hromada vytěžené hlíny v pytlích, ženista u rumpálu, z tunelu občas vyletí hlína.
 // výbuch (status blown): obří kráter natrvalo uprostřed zasaženého úseku nepřátelské první linie (props/crater_huge.png, okraje z rozházené hlíny).
 // zavalená (collapsed): jen zasypaný vstup. Náhled: /?mine=0 (kope Hegemonie), /?mine=0:blown, /?mine=1:collapsed (jen dev).
-import { Container, Graphics, Sprite } from 'pixi.js';
+import { Container, Graphics, Sprite, Texture } from 'pixi.js';
 import { loadTexture } from './assets.js';
 
 // Seznam min pro mapu (v dev náhledu ?mine=1:blown). Společné pro jizvy terénu i kreslení.
 export function listMines(roster, openX0, openX1) {
   let mines = roster.mines || [];
   const dev = import.meta.env.DEV ? new URLSearchParams(location.search).get('mine') : null;
-  if (dev) mines = dev.split(',').map((p) => { const [f, st, pr] = p.split(':'); const fx = Number(f); const mid = (openX0 + openX1) / 2; return { id: `dev${fx}`, faction: fx, status: st || 'digging', devProgress: pr != null ? Number(pr) : null, blown: st === 'blown' ? { x0: mid - 200, x1: mid + 200 } : null }; });
+  if (dev) mines = dev.split(',').map((p) => { const [f, st, pr] = p.split(':'); const fx = Number(f); const mid = (openX0 + openX1) / 2; return { id: `dev${fx}`, faction: fx, status: st || 'digging', devProgress: pr != null ? Number(pr) : null, blown: st === 'blown' ? { x0: mid - 531, x1: mid + 531, n: 81, crater: { x: mid, y: null, r: 531 } } : null }; });
   return mines;
 }
 const CRATER_RX = 110, CRATER_RY = 62; // poloosy kráteru v px (sprite 96×64 ×2,2 + okraj) při 24 mužích
 const craterScale = (m) => (m.blown?.crater ? m.blown.crater.r / CRATER_RX : Math.max(0.9, Math.min(2.4, Math.sqrt((m.blown?.n || 24) / 24)))); // velká mina = větší kráter
+
+// Kráter kreslený v kódu (7. 12., uživatel: natažený sprite vypadá divně): kruh o poloměru r px ve světových pixelech, buňky 2×2 px, paleta Trench-24 s ditheringem.
+// Dno s vodou, svah, hrana vyhozené hlíny a rozházené hroudy za okrajem. Osvětlení zleva shora. Deterministický (stejný vzhled každému hráči).
+const CP = ['#0e0d0c', '#1c1a17', '#2b2722', '#3d3730', '#524a3f', '#6b6152', '#857a68', '#a39782'];
+const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+const hs = (x, y, k) => { let h = (x * 374761393 + y * 668265263 + k * 2147483647) | 0; h = (h ^ (h >>> 13)) * 1274126177; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+export function makeCraterTexture(r) {
+  const C = 2, R = Math.round(r / C), S = Math.ceil(R * 3.3), cx = S / 2, cy = S / 2;
+  const cv = document.createElement('canvas'); cv.width = S; cv.height = S;
+  const g = cv.getContext('2d'), put = (x, y, c, w = 1) => { g.fillStyle = CP[c] || c; g.fillRect(x, y, w, w); };
+  const ph = [hs(1, 1, 5) * 6.28, hs(2, 2, 5) * 6.28, hs(3, 3, 5) * 6.28, hs(4, 4, 5) * 6.28];
+  const edge = (a) => 1 + 0.07 * Math.sin(3 * a + ph[0]) + 0.05 * Math.sin(5 * a + ph[1]) + 0.03 * Math.sin(9 * a + ph[2]);
+  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+    const dx = x - cx, dy = y - cy, d = Math.hypot(dx, dy), a = Math.atan2(dy, dx), rr = d / R / edge(a), b = BAYER[(y & 3) * 4 + (x & 3)] / 16;
+    const lit = -(dx / (d || 1)) * 0.7 - (dy / (d || 1)) * 0.7; // světlo zleva shora: + = osvětlená strana
+    let c = -1;
+    if (rr < 0.3) { // dno: tmavá voda s odleskem
+      const wx = x - cx + R * 0.05, wy = y - cy - R * 0.03, wr = Math.hypot(wx, wy) / (R * 0.27);
+      c = wr < 0.95 ? (hs(x >> 1, y >> 1, 12) > 0.93 ? '#4a5560' : (wr < 0.7 && b > 0.5 ? '#222a31' : '#2b343b')) : 0;
+    } else if (rr < 0.9) { // svah: tmavé terasy, ke kraji světlejší, dithering mezi pásy
+      const v = (rr - 0.3) / 0.6, band = v * 4.2 + (hs(x >> 2, y >> 2, 7) - 0.5) * 0.7 + lit * 0.35 * v;
+      c = Math.max(1, Math.min(5, 1 + Math.floor(band + b * 0.85)));
+    } else if (rr < 1.13) { // hrana: nasypaná hlína, světlá zleva shora, stín vpravo dole
+      const t = 4.4 + lit * 2.1 + (hs(x, y, 8) - 0.5) * 1.0;
+      c = Math.max(2, Math.min(7, Math.floor(t + b * 0.9)));
+    } else if (rr < 1.6) { // rozhozená hlína: paprsky od středu, tmavá hlína na sněhu
+      const ray = 0.55 + 0.45 * Math.sin(17 * a + ph[3]) * Math.sin(7 * a + ph[0]), p = (1.6 - rr) / 0.47;
+      if (hs(x, y, 9) < p * p * 0.5 * ray + (rr < 1.22 ? 0.35 : 0)) { const q = hs(x, y, 10); c = q < 0.35 ? 1 : q < 0.65 ? 2 : q < 0.9 ? 3 : 4; }
+    }
+    if (typeof c === 'string') put(x, y, c); else if (c >= 0) put(x, y, c);
+  }
+  // trosky v kráteru: pár prken a smyček drátu
+  for (let k = 0; k < 14; k++) { const a = hs(k, 1, 11) * 6.28, d = (0.35 + hs(k, 2, 11) * 0.5) * R, x = Math.round(cx + Math.cos(a) * d), y = Math.round(cy + Math.sin(a) * d), len = 3 + Math.floor(hs(k, 3, 11) * 4), wire = k % 3 === 0;
+    for (let i = 0; i < len; i++) put(x + (hs(k, 4, 11) > 0.5 ? i : 0), y + (hs(k, 4, 11) > 0.5 ? 0 : i), wire ? '#8a9295' : '#7e3b2a'); }
+  const tex = Texture.from(cv); if (tex.source) tex.source.scaleMode = 'nearest';
+  return { tex, scale: C };
+}
 
 // Jizva po výbuchu (5. 12.): v kráteru zmizí zákop, pytle, dřevěné kryty i drát, stanoviště se zruší a vojáci se přesunou k okraji.
 // Volá se PŘED vykreslením terénu (mění map.grid a map.slots) a PŘED rozdělením neobsazených stanovišť.
@@ -24,7 +61,7 @@ export function applyMineScars({ map, roster, openX0, openX1, T }) {
     const e = 1 - m.faction, tile = map.tile;
     const ys = map.slots[e].filter((sl) => sl.line === 'front').map((sl) => sl.y);
     let cy = ys.length ? ys.reduce((a, b) => a + b, 0) / ys.length : map.front[e] * tile;
-    if (m.blown.crater) cy = m.blown.crater.y;
+    if (m.blown.crater) cy = m.blown.crater.y ?? cy + 250 * (map.front[e] > map.front[1 - e] ? 1 : -1); // dev: střed mezi řadami
     const cr = m.blown.crater; // kruhový kráter ze serveru (7. 12.): stejný střed a poloměr jako přesun vojáků v enginu
     const cx = cr ? cr.x : Math.round((m.blown.x0 + m.blown.x1) / 2);
     const sc = craterScale(m), RX = cr ? cr.r : CRATER_RX * sc, RY = cr ? cr.r : CRATER_RY * sc;
@@ -74,8 +111,10 @@ export async function initMines({ world, anchor, roster, map, theme, tex, openX0
     const toEnemy = map.front[f] < map.front[e] ? 1 : -1;
     if (m.status === 'blown' && m.blown && crater) {
       // kráter v nepřátelské první linii, natrvalo
-      const box = new Container(); box.x = m.blown.crater ? m.blown.crater.x : Math.round((m.blown.x0 + m.blown.x1) / 2); box.y = m.blown.crater ? m.blown.crater.y : Math.round(frontY(e)); layer.addChild(box);
-      const c = new Sprite(crater); c.anchor.set(0.5); c.scale.set(2.2 * craterScale(m)); box.addChild(c);
+      const box = new Container(); box.x = m.blown.crater ? m.blown.crater.x : Math.round((m.blown.x0 + m.blown.x1) / 2); box.y = m.blown.crater ? (m.blown.crater.y ?? Math.round(frontY(e) + 250 * (map.front[e] > map.front[f] ? 1 : -1))) : Math.round(frontY(e)); layer.addChild(box);
+      let c;
+      if (m.blown.crater) { const ct = makeCraterTexture(m.blown.crater.r); c = new Sprite(ct.tex); c.anchor.set(0.5); c.scale.set(ct.scale); box.addChild(c); items.push({ m, box, fx: null, bits: [] }); continue; } // kruhový kráter z kódu
+      c = new Sprite(crater); c.anchor.set(0.5); c.scale.set(2.2 * craterScale(m)); box.addChild(c);
       const lip = new Graphics();
       for (let k = 0; k < 40; k++) { const a = (k / 40) * Math.PI * 2, r = (70 + ((k * 37) % 23)) * craterScale(m); lip.rect(Math.round(Math.cos(a) * r * 1.3), Math.round(Math.sin(a) * r * 0.75), 3 + (k % 3), 2 + (k % 2)).fill(k % 3 ? 0x3d3730 : 0x524a3f); }
       box.addChildAt(lip, 0);

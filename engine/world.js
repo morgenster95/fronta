@@ -76,6 +76,7 @@ export function worldNews(state, theme, story, day, { weather, events = [], news
     const part = (w) => pickVaried(rand, K[w].t.map((x) => [x, 1]), hk, tk);
     state.worldSeen = hk.seen.slice(-260);
     const bk = pickVaried(rand, W.datelines.wray.map((x) => [x, 1]), hk, tk);
+    if (K.only) return { day, kind: 'world', routine: true, topic, who: K.only, by: `${WHO_NAME[K.only]} · reported by Tomas Wray · ${bk}`, h: pick(rand, K[K.only].h), text: part(K.only) }; // 7. 12. (uživatel): po výbuchu jen president Concordu (smutek)
     return { day, kind: 'world', routine: true, topic, who, by: `${WHO_NAME.wray} · ${bk}`, h: pick(rand, K.wray.h), text: `${part('vane')} ${part('hale')} ${part('wray')}` };
   }
   if (topic === 'kharsun') { // jedna zpráva ze tří dílů: maršál přijímá jednání, Hale odpovídá Zahranem, Wray hlásí nepokoje na jihu

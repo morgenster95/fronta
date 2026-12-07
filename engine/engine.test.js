@@ -1589,7 +1589,7 @@ test('News from the world: citáty vůdců a zprávy ze světa bez nevyplněnýc
     assert.ok(!/[{}]/.test(q.quote), q.quote);
     assert.equal(q.quoteBy, f === 0 ? 'Marshal von Brandt' : 'President Hale');
   }
-  for (const [, pools] of Object.entries(story.world.topics)) for (const who of Object.values(pools)) for (const p of (who.t ? [who] : Object.values(who))) for (const t of p.t.concat(p.h)) assert.ok(!/\{(?!hill\}|fallen\})/.test(t), t);
+  for (const [, pools] of Object.entries(story.world.topics)) for (const who of Object.values(pools)) for (const p of (who.t ? [who] : Object.values(who)).filter((v) => v && typeof v === 'object' && v.t)) for (const t of p.t.concat(p.h || [])) assert.ok(!/\{(?!hill\}|fallen\})/.test(t), t);
 });
 
 test('autoPilot: uvolněné místo pilota se losuje z nově narukovaných', async () => {
