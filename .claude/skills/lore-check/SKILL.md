@@ -8,6 +8,7 @@ description: Hlídá koherenci lore a příběhů MUD & IRON. Použij VŽDY pře
 Uživatel to chce jako stálé pravidlo (4. 12.): **nikdy nedělat věci protichůdně, hlídat co kdo má, co jsme psali a co kdo komu slíbil.**
 
 ## Postup (vždy, i u „drobné“ věty)
+0. **Nejdřív `docs/canon/WORLD_BIBLE_user.md`** = světová bible uživatele, nejvyšší zdroj pravdy (7. 12.). Co se jí tluče, je chyba; kontroluj jména, strany světa, příčiny války, zásobování (Korsk, Valen, Port Ember), Kharsun a Zahran. Žádné roky a „třetí zima“, hra je začátek války.
 1. **Přečti `docs/CANON.md`** (výtah platných faktů, vůdců, třetí mocnosti, otevřených vláken, deník rozhodnutí).
 2. **Zjisti, co už o tématu padlo**: `node tools/lore-grep.mjs <slova…>` (noviny/kronika, zprávy ze světa, oznámení, `docs/LORE.md`, `LEADERS.md`, `WORLD_NEWS.md`, `THIRD_POWER.md`, `MECHANICS.md`). Hledej všechna jména a místa, která tvůj text zmiňuje (stát, přístav, vůdce, událost).
 3. **Napiš text** a pak ho projdi kontrolním seznamem níž.
