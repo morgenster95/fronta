@@ -9,7 +9,7 @@ import { loadTexture } from './assets.js';
 export function listMines(roster, openX0, openX1) {
   let mines = roster.mines || [];
   const dev = import.meta.env.DEV ? new URLSearchParams(location.search).get('mine') : null;
-  if (dev) mines = dev.split(',').map((p) => { const [f, st, pr] = p.split(':'); const fx = Number(f); const mid = (openX0 + openX1) / 2; return { id: `dev${fx}`, faction: fx, status: st || 'digging', devProgress: pr != null ? Number(pr) : null, blown: st === 'blown' ? { x0: mid - 531, x1: mid + 531, n: 81, crater: { x: mid, y: null, r: 160 } } : null }; });
+  if (dev) mines = dev.split(',').map((p) => { const [f, st, pr] = p.split(':'); const fx = Number(f); const mid = (openX0 + openX1) / 2; return { id: `dev${fx}`, faction: fx, status: st || 'digging', devProgress: pr != null ? Number(pr) : null, blown: st === 'blown' ? { x0: mid - 531, x1: mid + 531, n: 81, crater: { x: mid, y: null, r: 125 } } : null }; });
   return mines;
 }
 const CRATER_RX = 110, CRATER_RY = 62; // poloosy kráteru v px (sprite 96×64 ×2,2 + okraj) při 24 mužích
@@ -61,7 +61,7 @@ export function applyMineScars({ map, roster, openX0, openX1, T }) {
     const e = 1 - m.faction, tile = map.tile;
     const ys = map.slots[e].filter((sl) => sl.line === 'front').map((sl) => sl.y);
     let cy = ys.length ? ys.reduce((a, b) => a + b, 0) / ys.length : map.front[e] * tile;
-    if (m.blown.crater) cy = m.blown.crater.y ?? cy + 250 * (map.front[e] > map.front[1 - e] ? 1 : -1); // dev: střed mezi řadami
+    if (m.blown.crater) cy = m.blown.crater.y ?? cy; // dev: střed mezi řadami
     const cr = m.blown.crater; // kruhový kráter ze serveru (7. 12.): stejný střed a poloměr jako přesun vojáků v enginu
     const cx = cr ? cr.x : Math.round((m.blown.x0 + m.blown.x1) / 2);
     const sc = craterScale(m), RX = cr ? cr.r : CRATER_RX * sc, RY = cr ? cr.r : CRATER_RY * sc;
@@ -111,7 +111,7 @@ export async function initMines({ world, anchor, roster, map, theme, tex, openX0
     const toEnemy = map.front[f] < map.front[e] ? 1 : -1;
     if (m.status === 'blown' && m.blown && crater) {
       // kráter v nepřátelské první linii, natrvalo
-      const box = new Container(); box.x = m.blown.crater ? m.blown.crater.x : Math.round((m.blown.x0 + m.blown.x1) / 2); box.y = m.blown.crater ? (m.blown.crater.y ?? Math.round(frontY(e) + 250 * (map.front[e] > map.front[f] ? 1 : -1))) : Math.round(frontY(e)); layer.addChild(box);
+      const box = new Container(); box.x = m.blown.crater ? m.blown.crater.x : Math.round((m.blown.x0 + m.blown.x1) / 2); box.y = m.blown.crater ? (m.blown.crater.y ?? Math.round(frontY(e))) : Math.round(frontY(e)); layer.addChild(box);
       let c;
       if (m.blown.crater) { const ct = makeCraterTexture(m.blown.crater.r); c = new Sprite(ct.tex); c.anchor.set(0.5); c.scale.set(ct.scale); box.addChild(c); items.push({ m, box, fx: null, bits: [] }); continue; } // kruhový kráter z kódu
       c = new Sprite(crater); c.anchor.set(0.5); c.scale.set(2.2 * craterScale(m)); box.addChild(c);
