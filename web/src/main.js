@@ -387,7 +387,7 @@ async function boot() {
   propImages.snow = winter.snow;
   const obsFx = await initObservation({ world, anchor: terrainLayer, over: overLayer, roster, map, theme, tex, openX0, openX1, V }); // pozorovatelna na kótě (odměna)
   if (import.meta.env.DEV && new URLSearchParams(location.search).get('reel') === 'front11') roster.guns = [{ id: 'teaser', faction: 0, cond: 1, destroyed: false, last: null }]; // Day reel 11: ukázka odměny za Grey Mill
-  const mineFx = await initMines({ world, anchor: terrainLayer, roster, map, theme, tex, openX0, openX1, V }); // mina z kóty (odměna Bone Quarry, web/src/mine.js)
+  const mineFx = await initMines({ world, anchor: terrainLayer, over: overLayer, roster, map, theme, tex, openX0, openX1, V }); // mina z kóty (odměna Bone Quarry, web/src/mine.js)
   const wreckFx = await initWreck({ world, anchor: terrainLayer, roster, map, openX0, openX1, V }); // vrak třetí mocnosti v zemi nikoho (3. 12., web/src/wreck.js)
   const gravesFx = await initGraves({ world, anchor: terrainLayer, roster, map, anims, theme, openX0, openX1 }); // hřbitovy za frontou a pohřeb (web/src/graves.js, zatím jen dev náhled)
   const convoy = await initConvoy({ world, anchor: terrainLayer, map, openX0, openX1, V }); // zásobovací auta a povozy za zálohami (web/src/convoy.js)
