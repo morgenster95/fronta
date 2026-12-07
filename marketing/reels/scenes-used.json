@@ -188,5 +188,12 @@
  "front26": [
   "plan (inženýři u břidlicové tabule s křídovým plánem tunelu)",
   "night (noční raid: země nikoho, drát, světlice, plazící se raideři obou stran)"
- ]
+ ],
+ "front28": {
+  "scenes": [
+   "dig: řez zemí, ženisté Hegemonie kopou tunel (cinema-front28.js)",
+   "speech: President Hale u pultíku v síni ligy, vlajky v smutku, svíčky, novináři (cinema-front28.js)",
+   "výbuch miny na mapě hry: ohnivá koule, sloup kouře, letící vojáci (reel-front28.js)"
+  ]
+ }
 }

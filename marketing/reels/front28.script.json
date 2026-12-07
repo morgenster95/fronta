@@ -1,5 +1,5 @@
 {
- "seconds": 80,
+ "seconds": 55,
  "auto": true,
  "drums": [
   "day",
@@ -9,12 +9,12 @@
  "lines": [
   [
    0,
-   "Day twenty eight. Before dawn, the ground under the Concord line began to hum.",
+   "Day twenty eight. For three days, every sapper of the Hegemony dug under the Concord line. Meter by meter, the tunnel crept forward.",
    "day"
   ],
   [
    0,
-   "The men in the trench could hear the digging. Nobody knew how deep it was.",
+   "Above it, the Concord men could hear the digging.",
    "quiet"
   ],
   [
@@ -24,7 +24,7 @@
   ],
   [
    0,
-   "The mine tore the trench apart. Men, beams and sandbags flew into the air.",
+   "Men, beams and sandbags flew into the air.",
    "fly"
   ],
   [
@@ -34,23 +34,13 @@
   ],
   [
    0,
-   "Six Hegemony sappers dug that tunnel. Gustav Hodnepijumal. Norbert Kubawoj. Bram Caique. Karel Flyer. Henrik Rlhaight. And Jonas Dilloncoll.",
-   "names"
-  ],
-  [
-   0,
    "The survivors were moved to new posts. The crater will stay.",
    "after"
   ],
   [
    0,
-   "President Hale told the country to mourn. Ships and heavy guns, he said, are on the way.",
+   "In the capital, President Hale spoke to the league. The country mourns for every one of them. Heavy guns and ships are on the way. The line will hold. We will answer.",
    "hale"
-  ],
-  [
-   0,
-   "A Concord general said the line will hold. The enemy dug under our men, he said, because it cannot beat them above ground. We will answer.",
-   "general"
   ],
   [
    0,
@@ -59,12 +49,7 @@
   ],
   [
    0,
-   "Twelve hundred Hegemony and thirteen hundred Concord are still on the line.",
-   "new"
-  ],
-  [
-   0,
-   "The war goes on. Pick a side. Comment Hegemony or Concord.",
+   "Pick a side. Comment Hegemony or Concord.",
    "cta"
   ]
  ]
