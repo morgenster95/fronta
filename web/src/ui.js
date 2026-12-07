@@ -339,7 +339,7 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom }) {
     const rec = await loadRecord(s.handle);
     if (!rec) return;
     $('card-transfer').onclick = () => openTransfer(s, rec);
-    $('card-move').onclick = () => openMove(s);
+    $('card-move').onclick = () => openMove(s, rec);
     $('card-unit').textContent = rec.unit;
     $('card-sector').textContent = `${rec.sector} · ${theme.lines[rec.line] ?? rec.line}`;
     $('card-enlisted').textContent = dayLabel(rec.enlisted);
@@ -558,8 +558,13 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom }) {
   }
 
   // změna místa u kamaráda (7. 12.): majitel napíše handle kamaráda ze stejné strany; smyčka ho do ~5 minut přesune na nejbližší volné místo vedle něj (jednou za 3 dny)
-  async function openMove(s) {
+  async function openMove(s, rec) {
     const box = $('card-transfer-box');
+    const say = (m) => { box.innerHTML = `<p>${m}</p>`; box.hidden = false; box.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); };
+    if (s.status !== 0) return say(s.status === 1 ? 'Wounded soldiers stay with the medics. Ask again when you are back on the line.' : 'Only a soldier on the line can be moved.');
+    if (rec?.nextMove != null && rec.nextMove > roster.day) return say(`You moved recently. The sergeant allows one move every 3 days. You can ask again on Day ${dayNo(rec.nextMove)}.`);
+    let sentAt = null; try { sentAt = Number(localStorage.getItem(`move:${s.handle}`)); } catch { /* bez úložiště */ }
+    if (sentAt && sentAt >= roster.day - 1 && !(rec?.nextMove != null && rec.nextMove > sentAt)) return say('Your orders are already with the sergeant. The front reads orders every 5 minutes, then the map updates. Check your diary in a few minutes.');
     const owner = await signInAsOwner(s, toast).catch(() => null);
     if (!owner || $('card-name').dataset.handle !== s.handle) return;
     box.innerHTML = '<h3>Move next to a friend</h3><p class="muted">Start typing your friend\u2019s Instagram name and pick them from the list. They must serve on your side and still be alive. Your sergeant finds the nearest free place beside them. One move per 3 days. Your role and rank stay.</p>' +
@@ -567,7 +572,7 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom }) {
     box.hidden = false;
     const inp = $('move-friend'), ul = $('move-suggest'), msg = $('move-msg'), go = $('move-go');
     let picked = null;
-    const same = (x) => x.faction === s.faction && x.handle && x.handle !== s.handle && x.status !== 4;
+    const same = (x) => x.faction === s.faction && x.handle && x.slot && x.handle !== s.handle && x.status !== 4;
     const pick = (x) => { picked = x; inp.value = `@${x.handle}`; ul.hidden = true; go.disabled = false; msg.textContent = `${x.name} \u00b7 ${x.sector || 'on the line'}`; };
     inp.addEventListener('input', () => {
       picked = null; go.disabled = true;
@@ -591,7 +596,7 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom }) {
       if (!picked) { msg.textContent = 'Pick your friend from the list first.'; return; }
       go.disabled = true;
       const ok = await sendMove(owner, picked.handle.toLowerCase(), roster.day).catch(() => false);
-      if (ok) { box.innerHTML = `<p><b>Orders received. Nothing moves yet.</b> The front reads orders every 5 minutes and the map updates a few minutes after that, so allow up to 10 minutes. Your sergeant then writes in your diary (on this card): either you stand beside ${esc(picked.name)}, or exactly why not. Close and reopen your card in about 10 minutes to see the answer.</p>`; toast('Orders received. Allow up to 10 minutes.'); }
+      if (ok) { try { localStorage.setItem(`move:${s.handle}`, String(roster.day)); } catch { /* bez úložiště */ } box.innerHTML = `<p><b>Orders received. Nothing moves yet.</b> The front reads orders every 5 minutes and the map updates a few minutes after that, so allow up to 10 minutes. When it is done, your diary on this card says you moved beside ${esc(picked.name)}. Close and reopen your card in about 10 minutes.</p>`; toast('Orders received. Allow up to 10 minutes.'); }
       else { go.disabled = false; toast('Orders could not be sent. Try again.'); }
     };
     box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });

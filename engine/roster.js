@@ -758,20 +758,7 @@ export const MOVE_COOLDOWN = 3; // změna místa u kamaráda: jednou za 3 dny (7
 // Přesun vojáka na nejbližší volné místo vedle kamaráda (jeho handle zná každý, souhlas není potřeba). Role, XP, medaile zůstanou.
 // Vrací { ok, reason }; reason: self | notfound | side | cooldown | nofriend | full | ok.
 export function moveToFriend(state, theme, map, s, friend, day = state.day) {
-  const r = moveToFriendRaw(state, theme, map, s, friend, day);
-  if (!r.ok && s) {
-    const who = String(friend || '').replace(/^@/, '');
-    const why = {
-      notfound: `nobody named ${who} serves on the front. Check the spelling of the Instagram name and ask again.`,
-      side: `${who} serves in the other army. You can only stand beside a soldier of your own side.`,
-      nofriend: `${who} is not on the line right now (fallen, captured or at the rear camp). Ask again when ${who} is back.`,
-      cooldown: `the sergeant allows one move every ${MOVE_COOLDOWN} days. You can ask again on Day ${showDay(theme, (s.moveDay ?? day) + MOVE_COOLDOWN)}.`,
-      full: 'there is no free place near your friend. Ask again later.',
-      self: s.status === 'active' ? 'you cannot stand beside yourself.' : 'wounded soldiers stay with the medics. Ask again after you are back on the line.',
-    }[r.reason];
-    if (why) addEntry(s, day, `You asked the sergeant to move you next to ${who}, but ${why}`);
-  }
-  return r;
+  return moveToFriendRaw(state, theme, map, s, friend, day); // odmítnutí řeší web předem (našeptávač, lhůta, raněný); do deníku patří jen skutečný přesun
 }
 function moveToFriendRaw(state, theme, map, s, friend, day = state.day) {
   const h = String(friend || '').toLowerCase().replace(/^@/, '');
@@ -801,7 +788,7 @@ function moveToFriendRaw(state, theme, map, s, friend, day = state.day) {
   if (!best) return { ok: false, reason: 'full' };
   place(s, best);
   s.moveDay = day;
-  addEntry(s, day, `You asked the sergeant to move you next to ${f.name}. The sergeant found you a place in ${best.label}. Friends hold the line better together.`);
+  addEntry(s, day, `You asked the sergeant to put you beside ${f.name}, and the sergeant made room. You moved to ${best.label}. Friends hold the line better together.`);
   return { ok: true, reason: 'ok', to: best.label };
 }
 export function requestTransfer(state, s, role, theme) {
@@ -912,6 +899,7 @@ export function buildPublic(state, theme) {
       background: backgroundLine(s),
       titles: s.titles || [],
       nextTransfer: s.transferDay != null ? s.transferDay + TRANSFER_COOLDOWN : null,
+      nextMove: s.moveDay != null ? s.moveDay + MOVE_COOLDOWN : null, // web zkontroluje lhůtu hned, bez zápisu do deníku
       raids: s.raids || 0,
       xp: Math.round(s.xp || 0), level: theme.battle ? levelOf(theme, s).name : null, // zkušenosti a úroveň (karta vojáka, 5. 12.)
       kills: s.kills || 0, // zabití v tomto životě (karta vojáka a House; dřív chybělo ve shardu, proto 0)

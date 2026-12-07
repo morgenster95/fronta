@@ -602,12 +602,6 @@ async function main() {
         } else if (open && open.day === day) {
           const r = kind === 'RAID' ? joinRaid(state, s) : kind === 'WIRE' ? joinWiring(state, s, theme) : joinGas(state, s);
           console.log(`🔘 přihláška (web) ${kind} @${s.handle}: ${r}`);
-          // žádné tiché odmítnutí: voják dostane do deníku důvod (7. 12.)
-          const NAME = { RAID: 'tonight\u2019s raid', WIRE: 'the wiring party', MASK: 'the gas mask line' }[kind];
-          const WHY = { wounded: 'wounded soldiers stay with the medics', pilot: 'pilots do not go over the top', captured: 'a prisoner cannot go out', fallen: 'the dead do not sign up', closed: 'the call was already closed' }[r];
-          if (WHY && fresh) addEntry(s, state.day, `You signed up for ${NAME}, but ${WHY}. Your name was not taken.`);
-        } else if (fresh && ['RAID', 'WIRE', 'MASK', 'PILOT'].includes(kind)) {
-          addEntry(s, state.day, `You signed up for the ${kind === 'PILOT' ? 'pilot call' : kind.toLowerCase() + ' call'}, but it is closed. The next call will be announced in the Trench Gazette.`);
         }
       }
       // dobrovolník na výpravu z webu (tlačítko Volunteer), platí jen pro právě otevřenou výpravu
