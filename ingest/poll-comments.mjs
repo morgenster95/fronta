@@ -228,6 +228,7 @@ async function main() {
       }
       if (c.cmd === 'backfillKills') console.log(`⌖ zabití dřívějších generací dopočítána: ${backfillKills(state)} životů`);
       if (c.cmd === 'rewriteSupport') console.log(`🎗 přepis War Bonds @${c.handle}: ${rewriteSupport(state, theme, c.handle, c.old)} zápis(ů)`);
+      if (c.cmd === 'fixEntry') { const x = state.soldiers.find((o) => o.handle === c.handle); let n = 0; for (const r of x?.record || []) if (r[0] === c.day && typeof r[1] === 'string' && r[1].includes(c.from)) { r[1] = r[1].replace(c.from, c.to ?? '').trim(); n++; } console.log(`✎ oprava zápisu @${c.handle} den ${c.day}: ${n}`); } // jednorázově na pokyn uživatele (staré hlášky o odmítnutí v deníku)
       if (c.cmd === 'rewriteMine') { const f = JSON.parse(fs.readFileSync(c.file, 'utf8')); console.log(`💥 přepis zápisů obětí miny: ${rewriteMine(state, f.items, f.story)} zápisů`); }
       if (c.cmd === 'support') {
         const r = grantSupport(state, theme, c.handle);
