@@ -425,7 +425,7 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom }) {
     const h = a?.handle;
     if (h) house.setMe(h); // přihlášený hráč: jeho rod (pamětní listina „My house“, žebříčky „You“)
     $('card-transfer').hidden = !(s.claimed && s.archetype?.id !== 'officer' && h && h === s.handle);
-    $('card-move').hidden = !(s.claimed && s.status === 'active' && h && h === s.handle);
+    $('card-move').hidden = !(s.claimed && s.status !== 4 && h && h === s.handle); // status je číslo (4 = padl): dřív porovnání s textem tlačítko skrylo vždy
     // dopis domů: jen majitel, jednou za den (denně znovu; kdo ho neodešle, buff nemá)
     const L = $('card-letter'), mine = !!(h && h === s.handle && s.status !== 'fallen');
     L.hidden = !mine;
@@ -571,7 +571,7 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom }) {
       if (f === s.handle) { toast('That is you, soldier.'); return; }
       $('move-go').disabled = true;
       const ok = await sendMove(owner, f, roster.day).catch(() => false);
-      if (ok) { box.innerHTML = `<p><b>Orders sent.</b> If ${esc(f)} serves on your side and is alive, you move beside them within minutes. Open your card again to see your new post.</p>`; toast('Move requested'); }
+      if (ok) { box.innerHTML = `<p><b>Orders sent.</b> Within a few minutes your sergeant answers in your diary: either you stand beside ${esc(f)}, or it tells you exactly why not. Open your card again to read it.</p>`; toast('Move requested'); }
       else { $('move-go').disabled = false; toast('Orders could not be sent. Try again.'); }
     };
     box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
