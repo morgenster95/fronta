@@ -45,9 +45,6 @@ export function makeCraterTexture(r) {
     }
     if (typeof c === 'string') put(x, y, c); else if (c >= 0) put(x, y, c);
   }
-  // trosky v kráteru: pár prken a smyček drátu
-  for (let k = 0; k < 14; k++) { const a = hs(k, 1, 11) * 6.28, d = (0.35 + hs(k, 2, 11) * 0.5) * R, x = Math.round(cx + Math.cos(a) * d), y = Math.round(cy + Math.sin(a) * d), len = 3 + Math.floor(hs(k, 3, 11) * 4), wire = k % 3 === 0;
-    for (let i = 0; i < len; i++) put(x + (hs(k, 4, 11) > 0.5 ? i : 0), y + (hs(k, 4, 11) > 0.5 ? 0 : i), wire ? '#8a9295' : '#7e3b2a'); }
   const tex = Texture.from(cv); if (tex.source) tex.source.scaleMode = 'nearest';
   return { tex, scale: C };
 }
