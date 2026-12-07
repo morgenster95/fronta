@@ -252,6 +252,25 @@ export function rewriteSupport(state, theme, handle, old) {
   return n;
 }
 
+
+// Jednorázový přepis zápisů obětí miny na nové minové texty + zpráva do novin (výjimka na výslovný pokyn uživatele 7. 12.).
+// Položky {id, old, new}: přepíše se jen zápis, který se přesně shoduje se starým textem. Zpráva `story` se přidá do posledního vydání novin za zprávu o minách.
+export function rewriteMine(state, items, story) {
+  let n = 0;
+  const by = new Map(state.soldiers.map((s) => [s.id, s]));
+  for (const it of items || []) { const s = by.get(it.id); const r = s?.record?.find((x) => x[1] === it.old); if (r) { r[1] = it.new; n++; } }
+  const c = state.chronicle?.at(-1), m = (state.mines || []).find((x) => x.status === 'blown');
+  if (story && c && m?.blown && !c.blocks.some((b) => b.h === 'Dug out of the crater')) {
+    const s = by.get(story.id), t = s?.record?.find((x) => x[1] === (items.find((i) => i.id === story.id)?.new))?.[1];
+    if (s && t) {
+      const male = /\b(his|he|him)\b/i.test(t), who = male ? 'He' : /\b(her|she)\b/i.test(t) ? 'She' : 'The soldier';
+      const lived = (m.blown.hit || 0) - (m.blown.killed || 0), i = c.blocks.findIndex((b) => /mine under/i.test(b.h || ''));
+      c.blocks.splice(i < 0 ? 1 : i + 1, 0, { h: 'Dug out of the crater', text: `${s.name} was one of the ${lived} who lived through it. ${t} ${who} is in the field hospital now, and ${male ? 'he' : 'the soldier'} has asked for a pencil to write home.` });
+    }
+  }
+  return n;
+}
+
 // Vyrovnání poručíků (theme.officerBalance, od 2026-11-12): poručík se losuje jen při narukování, a tak měla jedna strana 6 a druhá 1.
 // Nováček strany, která má méně živých poručíků než druhá strana, je poručík (když si napíše roli, dostane ji: wishRole ho přepíše).
 // Strana, která jich má víc, nového poručíka nedostane. Při rovnosti platí běžné losování (váha role). Vrací true, když se role změnila.

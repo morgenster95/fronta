@@ -533,7 +533,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
     const k2 = mine && story[`mine${kind.slice(3)}`] ? `mine${kind.slice(3)}`
       : underShells && story[`shell${kind.slice(3)}`] ? `shell${kind.slice(3)}`
       : silent && story[bullet] && rngFor(s.id, 'quiet', day)() < 0.5 ? bullet : kind;
-    ev(s, sev === 'light' ? 'hit' : 'wounded', eventEntry(k2, s, day, theme, story, {}, today));
+    if (mine !== 'quiet') ev(s, sev === 'light' ? 'hit' : 'wounded', eventEntry(k2, s, day, theme, story, {}, today)); // mine === 'quiet': zabit na místě, zápis o zranění by si protiřečil
   };
   const order = state.soldiers.map((s) => [rngFor(s.id, 'order', day)(), s]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
   for (const s of order) {
@@ -553,7 +553,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
       ? cfg.shell.hit * (cfg.line[s.line] ?? 1) * (1 - cfg.buildings.sandbags.cover * count(side, 'sandbags')) * (1 - (R.signaller.counterShell || 0) * sig) * (ctx.shellOf?.(s) ?? 1)
       : cfg.hit * coverOf(s) * (ctx.dangerOf?.(s) ?? 1) * (barrage?.target === s.faction ? cfg.barrage : 1) * (1 - own); // spojař poblíž: telefon k vlastnímu dělostřelectvu, protipalba
     if (rand() >= p) continue;
-    if (core && rand() < (cfg.mine.coreKill ?? 0)) { bgHit(s, 'crit', true, true); s.wound.outright = 'shell'; s.wound.mine = true; mf.res.hit++; mf.res.killed++; continue; } // střed kráteru: smrt na místě
+    if (core && rand() < (cfg.mine.coreKill ?? 0)) { bgHit(s, 'crit', true, 'quiet'); s.wound.outright = 'shell'; s.wound.mine = true; mf.res.hit++; mf.res.killed++; continue; } // střed kráteru: smrt na místě
     bgHit(s, severity(s, underShells ? cfg.shell.severity : cfg.severity, rand, underShells), underShells, !!mf);
     // přímý zásah granátem (battle.shell.kill): kritický zásah pod granáty může zabít na místě, lůžko ani medik nepomůže
     if (underShells && s.wound?.sev === 'crit' && cfg.shell.kill && rand() < (mf ? cfg.mine.kill ?? cfg.shell.kill : gf ? cfg.gun.kill ?? cfg.shell.kill : cfg.shell.kill)) s.wound.outright = 'shell';
