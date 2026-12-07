@@ -773,3 +773,8 @@ Zasažení minou dostávají vlastní texty: `mineLight/mineHeavy/mineCrit` (ran
 - **Když je u kamaráda plno** (volné místo dál než 160 px): voják si prohodí místo s nejbližším vojákem **bez účtu** (hráč s účtem se bez ptaní nepřesouvá); prohozený dostane zápis do deníku.
 - Jednou za **3 dny** (`MOVE_COOLDOWN`), role, XP a medaile zůstávají, zápis do deníku „You asked the sergeant to move you next to …“. Žádost platí jen v den odeslání nebo další den. Cizí strana, mrtvý kamarád nebo neexistující jméno: tiše se nic nestane (log smyčky `👥`).
 - Zatím NENÍ: tlačítko „do přední linie“ (víc zabití i rizika), potvrzení kamarádem.
+
+### 2026-12-07 Tlačítka na kartě: oprava a pravidlo „žádné tiché selhání“ (NASAZENO)
+- **Chyba:** web porovnával `s.status` s textem (`'active'`, `'fallen'`), ale v `roster.json` je to číslo (0 na linii, 1 raněn, 2 nezvěstný, 3 zajat, 4 padl). „Move next to a friend“ se proto nikomu neukázalo; u RAID/WIRE/MASK/dopisu se kontrola „padlý“ nikdy neuplatnila a pole `s.wounded` v rosteru neexistuje (varování pro raněné u RAID tak nešlo). Opraveno na číselné porovnání.
+- **Přihlášky RAID/WIRE/MASK/PILOT z webu:** když je server odmítne (raněný, pilot, zajatý, mrtvý, výzva už zavřená), voják dostane zápis do deníku s důvodem; dřív se to jen zalogovalo. Jeden zápis na žádost (`signupSeen`).
+- **Změna místa u kamaráda:** každé odmítnutí má zápis do deníku s důvodem (`moveToFriend`), jedna žádost = jedno vyřízení (`moveSeen`).
