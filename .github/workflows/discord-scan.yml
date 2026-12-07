@@ -1,0 +1,14 @@
+name: discord-scan
+# Ruční: přečte celý Discord (bez autorů) a uloží text jako artefakt běhu (v logu jen názvy kanálů).
+on: { workflow_dispatch: {} }
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node tools/discord-scan.mjs
+        env: { DISCORD_TOKEN: '${{ secrets.DISCORD_TOKEN }}', GUILD_ID: '${{ secrets.GUILD_ID }}' }
+      - uses: actions/upload-artifact@v4
+        with: { name: discord-scan, path: out/discord-scan.txt, retention-days: 1 }
