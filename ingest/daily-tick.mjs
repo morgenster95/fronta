@@ -1,6 +1,6 @@
 // Denní tah: nový den na frontě, zápisy do služebních záznamů, osudy, nástupci padlých. Spouští se 1× denně (GitHub Actions).
-import { loadTheme, loadState, saveState, writePublic } from '../tools/lib.mjs';
-import { dailyTick } from '../engine/roster.js';
+import { loadTheme, loadMap, loadState, saveState, writePublic } from '../tools/lib.mjs';
+import { dailyTick, relocateFromCraters } from '../engine/roster.js';
 
 const { theme, story } = loadTheme();
 const state = loadState(theme);
@@ -23,6 +23,8 @@ if (key <= state.lastTickKey && !process.env.FORCE) {
 const before = state.soldiers.reduce((n, s) => n + s.record.length, 0);
 // TODO: danger a aktivní hráči z výsledku hlasování a návštěv (zatím výchozí)
 dailyTick(state, theme, story, { now: Date.now(), activeIds: state.soldiers.filter((s) => s.claimed).map((s) => s.id) });
+const relocated = relocateFromCraters(state, theme, loadMap(theme));
+if (relocated) console.log(`💥 kráter: ${relocated} přeživších přesunuto na nová místa`);
 const after = state.soldiers.reduce((n, s) => n + s.record.length, 0);
 console.log(`den ${state.day}: ${after - before} nových zápisů, ${state.soldiers.length} vojáků`);
 state.lastTickKey = key;

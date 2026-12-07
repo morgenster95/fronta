@@ -547,10 +547,12 @@ export function battleTick(state, theme, story, day, ctx = {}) {
     const sig = share(near(signallers[s.faction], X(s), range).length, R.signaller.covers, near(targetsOf[s.faction], X(s), range).length);
     const own = R.signaller.counter * sig;
     // roles.signaller.counterShell: spojař navádí protipalbu i proti bombardování (snižuje zásahy granátem v jeho okolí, podle pokrytí)
-    const p = underMine ? cfg.mine.hit : gf ? cfg.gun.hit * gf.power * (cfg.line[s.line] ?? 1) * (1 - (R.signaller.counterShell || 0) * sig) : underShells
+    const core = mf?.core?.has(s.id);
+    const p = underMine ? (mf?.core ? (core ? cfg.mine.coreHit ?? cfg.mine.hit : cfg.mine.ringHit ?? cfg.mine.hit) : cfg.mine.hit) : gf ? cfg.gun.hit * gf.power * (cfg.line[s.line] ?? 1) * (1 - (R.signaller.counterShell || 0) * sig) : underShells
       ? cfg.shell.hit * (cfg.line[s.line] ?? 1) * (1 - cfg.buildings.sandbags.cover * count(side, 'sandbags')) * (1 - (R.signaller.counterShell || 0) * sig) * (ctx.shellOf?.(s) ?? 1)
       : cfg.hit * coverOf(s) * (ctx.dangerOf?.(s) ?? 1) * (barrage?.target === s.faction ? cfg.barrage : 1) * (1 - own); // spojař poblíž: telefon k vlastnímu dělostřelectvu, protipalba
     if (rand() >= p) continue;
+    if (core && rand() < (cfg.mine.coreKill ?? 0)) { bgHit(s, 'crit', true); s.wound.outright = 'shell'; mf.res.hit++; mf.res.killed++; continue; } // střed kráteru: smrt na místě
     bgHit(s, severity(s, underShells ? cfg.shell.severity : cfg.severity, rand, underShells), underShells);
     // přímý zásah granátem (battle.shell.kill): kritický zásah pod granáty může zabít na místě, lůžko ani medik nepomůže
     if (underShells && s.wound?.sev === 'crit' && cfg.shell.kill && rand() < (mf ? cfg.mine.kill ?? cfg.shell.kill : gf ? cfg.gun.kill ?? cfg.shell.kill : cfg.shell.kill)) s.wound.outright = 'shell';
@@ -564,7 +566,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
       .replaceAll('{from}', mb.secs?.[0] || '').replaceAll('{to}', mb.secs?.at(-1) || '').replaceAll('{hit}', String(mb.res?.hit || 0)).replaceAll('{killed}', String(mb.res?.killed || 0));
     if (mb.digging) { if (day === m.won) continue; out.news.push({ day, kind: 'mine', mine: 'digging', h: fill(T.diggingH), text: fill(T.digging) }); continue; }
     if (mb.collapsed) { out.news.push({ day, kind: 'mine', mine: 'collapsed', h: fill(T.collapsedH), text: fill(T.collapsed) }); continue; }
-    m.blown = { day, target: mb.target, secs: mb.secs, x0: mb.x0, x1: mb.x1, hit: mb.res.hit, killed: mb.res.killed, n: mb.ids.size, diggers: m.digCount?.ours };
+    m.blown = { day, target: mb.target, secs: mb.secs, x0: mb.x0, x1: mb.x1, hit: mb.res.hit, killed: mb.res.killed, n: mb.core ? mb.core.size : mb.ids.size, diggers: m.digCount?.ours, ...(mb.crater ? { crater: mb.crater } : {}) };
     stats[m.faction].mine = m.blown;
     out.news.push({ day, kind: 'mine', mine: 'blown', h: fill(T.h), text: fill(T.text) });
   }

@@ -15,7 +15,7 @@ import { findCard } from './cards.js';
 import { resolvePilotCall, autoPilot, pilotFire, pilotShoots, pilotSortie, pilotsPublic } from './pilots.js';
 import { wiringKeyword, joinWiring } from './wiring.js';
 import { raidCall, joinRaid } from './nightraid.js';
-import { digCall, joinDig } from './mine.js';
+import { digCall, joinDig, craters, inCrater } from './mine.js';
 import { gasCall, joinGas, gasPublic } from './gas.js';
 import { thirdNews } from './third.js';
 import { announceNews } from './announce.js';
@@ -321,7 +321,7 @@ export function placeSoldier(s, map, state) {
   for (;;) {
     const [from, to] = openRange(map, state.openSectors ?? 8);
     const open = map.slots[s.faction].filter((x) => x.sector >= from && x.sector < to);
-    const free = open.filter((x) => !taken.has(`${x.x},${x.y}`));
+    const free = open.filter((x) => !taken.has(`${x.x},${x.y}`) && !inCrater(state, s.faction, x.x, x.y, 1.05));
     // 19. 11. (uživatel): nováčci jdou do PŘEDNÍ linie; když je v otevřené části plná, fronta se rozšíří o další sektory (vypadá to lépe)
     const frontFree = free.filter((x) => x.line === 'front');
     if (frontFree.length) { slot = frontFree[0]; break; }
@@ -784,7 +784,7 @@ export function buildPublic(state, theme) {
     victories: (state.victories || []).slice(-10).reverse(),
     barrage: activeBarrage(state, state.day, true),
     observation: activeObservation(state, state.day, true), // pozorovatelna na kótě (web: falešný strom za linií vítěze)
-    mines: (state.mines || []).map((m) => ({ id: m.id, name: m.name, faction: m.faction, status: m.status, won: m.won, at: m.at, blown: m.blown ? { x0: m.blown.x0, x1: m.blown.x1, hit: m.blown.hit, killed: m.blown.killed, day: m.blown.day, n: m.blown.n } : null })), // mina z kóty (web/src/mine.js)
+    mines: (state.mines || []).map((m) => ({ id: m.id, name: m.name, faction: m.faction, status: m.status, won: m.won, at: m.at, blown: m.blown ? { crater: m.blown.crater || null, x0: m.blown.x0, x1: m.blown.x1, hit: m.blown.hit, killed: m.blown.killed, day: m.blown.day, n: m.blown.n } : null })), // mina z kóty (web/src/mine.js)
     guns: (state.guns || []).map((g) => ({ id: g.id, name: g.name, faction: g.faction, cond: g.cond, destroyed: !!g.destroyed, since: g.since, last: g.last ? { x0: g.last.x0, x1: g.last.x1, secs: g.last.secs, hit: g.last.hit, killed: g.last.killed } : null })), // těžká děla (web/src/guns.js)
     history: (state.events || []).slice(-30).reverse(),
     valley: valley.roster,
@@ -889,4 +889,32 @@ export function inheritMedals(state, theme) {
     for (const m of had) if (!(s.medals || []).includes(m)) { s.medals = [...(s.medals || []), m]; n++; }
   }
   return n;
+}
+
+// 7. 12. (uživatel): po výbuchu miny se přeživší z kráteru přesunou na nejbližší volná místa mimo něj (na kteroukoli řadu, střílí všichni).
+// Volá se jednou po denním tahu (ingest/daily-tick.mjs); kráter už je v state.mines[].blown.crater.
+export function relocateFromCraters(state, theme, map, day = state.day) {
+  let moved = 0;
+  for (const m of state.mines || []) {
+    const c = m.status === 'blown' && m.blown?.crater;
+    if (!c || m.blown.moved != null) continue;
+    const f = m.blown.target;
+    const alive = state.soldiers.filter((s) => s.faction === f && s.status !== 'fallen');
+    const taken = new Set(alive.filter((s) => s.pos).map((s) => `${s.pos[0]},${s.pos[1]}`));
+    const [from, to] = openRange(map, state.openSectors ?? 8);
+    const free = map.slots[f].filter((x) => x.sector >= from && x.sector < to && !taken.has(`${x.x},${x.y}`) && !inCrater(state, f, x.x, x.y, 1.05));
+    const victims = alive.filter((s) => s.pos && Math.hypot(s.pos[0] - c.x, s.pos[1] - c.y) <= c.r).sort((a, b) => Math.hypot(a.pos[0] - c.x, a.pos[1] - c.y) - Math.hypot(b.pos[0] - c.x, b.pos[1] - c.y));
+    const used = new Set();
+    for (const s of victims) {
+      let best = null, bd = Infinity;
+      for (const x of free) { if (used.has(x.id)) continue; const d = Math.hypot(x.x - s.pos[0], x.y - s.pos[1]); if (d < bd) { bd = d; best = x; } }
+      if (!best) { s.slot = null; s.pos = null; s.sector = 'Rear camp'; s.line = 'camp'; continue; }
+      used.add(best.id);
+      s.slot = best.id; s.pos = [best.x, best.y, best.d]; s.sector = best.label; s.line = best.line; s.unit = unitName(s.order);
+      addEntry(s, day, 'The mine tore up the ground under your place in the trench. The sergeant moved you to a new post.');
+      moved++;
+    }
+    m.blown.moved = victims.length;
+  }
+  return moved;
 }
