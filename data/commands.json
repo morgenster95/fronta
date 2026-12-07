@@ -1,1054 +1,1059 @@
 [
- {
-  "id": "switch-solyommadar11-20261112",
-  "cmd": "switchFaction",
-  "handle": "solyommadar11",
-  "faction": 0,
-  "_note": "hráč chtěl k Hegemonii (2026-11-12)"
- },
- {
-  "id": "support-v01py-20261112",
-  "cmd": "support",
-  "handle": "v01py",
-  "_note": "dar na Ko-fi (2026-11-12), War Bonds"
- },
- {
-  "id": "rewrite-support-v01py-20261112",
-  "cmd": "rewriteSupport",
-  "handle": "v01py",
-  "old": "Word came from home: War Bonds were bought in the name of {name}. The ribbon came up the line with the mail.",
-  "_note": "výjimka na pokyn uživatele: hezčí text odměny v deníku dárce"
- },
- {
-  "id": "support-0__freddie__0-20261113",
-  "cmd": "support",
-  "handle": "0__freddie__0",
-  "_note": "dar na Ko-fi (2026-11-13), War Bonds"
- },
- {
-  "id": "support-jwessels530-20261113",
-  "cmd": "support",
-  "handle": "jwessels530",
-  "_note": "dar na Ko-fi (2026-11-13), War Bonds"
- },
- {
-  "id": "star-v01py-20261115",
-  "cmd": "star",
-  "handle": "v01py",
-  "_note": "Patreon Officers' Mess (2026-11-15): hvězda nad vojákem"
- },
- {
-  "id": "unstar-v01py-20261115",
-  "cmd": "unstar",
-  "handle": "v01py",
-  "_note": "na přání patrona: hvězdu nad hlavou nechce ukazovat (zůstává patronem Officers' Mess)"
- },
- {
-  "id": "support-vis.acquillae-20261115",
-  "cmd": "support",
-  "handle": "vis.acquillae",
-  "_note": "Patreon War Bonds (2026-11-15)"
- },
- {
-  "id": "link-support-vis.acquillae-20261116",
-  "cmd": "linkSupport",
-  "handle": "vis.acquillae",
-  "day": 8,
-  "_note": "výjimka na pokyn uživatele 16. 11.: doplnit @handle do poděkování za War Bonds v novinách Day 7 (vnitřní den 8)"
- },
- {
-  "id": "star-zidane_mcnamara-20261116",
-  "cmd": "star",
-  "handle": "zidane_mcnamara",
-  "_note": "Patreon Officers' Mess (2026-11-16): hvězda nad vojákem + stužka War Bonds; poděkování v novinách 17. 11."
- },
- {
-  "id": "star-flying_wizzerd-20261117",
-  "cmd": "star",
-  "handle": "flying_wizzerd",
-  "_note": "Patreon Officers' Mess (2026-11-17): hvězda nad vojákem + stužka War Bonds; poděkování v novinách 17. 11."
- },
- {
-  "id": "undo-pilots-20261117",
-  "cmd": "undoPilots",
-  "day": 9,
-  "call": {
-   "mediaId": "17874365934647147",
-   "openedAt": "2026-11-17T12:17:37.976Z",
-   "minHours": 24,
-   "apps": {
-    "1135287759353271": {
-     "f": 0,
-     "handle": "haydnburrell_9thky"
-    },
-    "1778799323172667": {
-     "f": 0,
-     "handle": "hodnepijumaloctu"
-    },
-    "1947226139990677": {
-     "f": 0,
-     "handle": "eurotrashhhhhh"
-    },
-    "1116229824519918": {
-     "f": 1,
-     "handle": "ewalters120"
-    },
-    "1473888404880321": {
-     "f": 0,
-     "handle": "mateorekon"
-    },
-    "2129017278488440": {
-     "f": 1,
-     "handle": "joha123477"
-    },
-    "2319914265476908": {
-     "f": 0,
-     "handle": "austintress"
-    },
-    "1442583970763060": {
-     "f": 1,
-     "handle": "mightbe_chris"
-    },
-    "4526509880898031": {
-     "f": 1,
-     "handle": "ghai.gpt"
-    },
-    "28325103277164067": {
-     "f": 1,
-     "handle": "urfavv__j"
-    },
-    "1436233081460516": {
-     "f": 1,
-     "handle": "geronimoleysen"
-    },
-    "1455519110058491": {
-     "f": 1,
-     "handle": "a_k_biwott"
-    },
-    "2214320299516495": {
-     "f": 1,
-     "handle": "vinnie2shoes"
-    },
-    "1894995241493335": {
-     "f": 1,
-     "handle": "autistic_monkey3"
-    },
-    "2012947952722617": {
-     "f": 0,
-     "handle": "dependentkink_____"
-    },
-    "1688659379618586": {
-     "f": 0,
-     "handle": "carlingiti"
-    },
-    "2105084056831725": {
-     "f": 1,
-     "handle": "makinekivanc"
-    },
-    "1110625755111400": {
-     "f": 0,
-     "handle": "slade_2233"
-    },
-    "1182493740876328": {
-     "f": 1,
-     "handle": "pavla.9_"
-    },
-    "1635655378051073": {
-     "f": 0,
-     "handle": "kirov_34"
-    },
-    "1075947335483984": {
-     "f": 1,
-     "handle": "jameson.308"
-    }
-   },
-   "ids": [
-    "17917353198517017",
-    "17967972705230181",
-    "17999012067078005",
-    "17936956128144376",
-    "18122139685757482",
-    "18131056207895606",
-    "18098811188406778",
-    "18290200864290434",
-    "18133200838699424",
-    "18273496534305369",
-    "18080757005426212",
-    "18004039428033455",
-    "18212509693366144",
-    "18181986010431894",
-    "18083014526715647",
-    "18084079730359821",
-    "17969829336234594",
-    "18616903291067327",
-    "18128881109511147",
-    "18120815110792266",
-    "17988496524107828"
-   ]
+  {
+    "id": "switch-solyommadar11-20261112",
+    "cmd": "switchFaction",
+    "handle": "solyommadar11",
+    "faction": 0,
+    "_note": "hráč chtěl k Hegemonii (2026-11-12)"
   },
-  "_note": "pokyn uživatele 17. 11.: los pilotů proběhl o den dřív (chyba s časem v resolvePilotCall); vrátit role, smazat zprávy z novin Day 8, obnovit nábor, los 18. 11."
- },
- {
-  "id": "title-_sebs.c_-20261117",
-  "cmd": "title",
-  "handle": "_sebs.c_",
-  "title": "Propagandist of the Hegemony",
-  "entry": "The colonel pinned {name}'s posters to the dugout wall and read his words out at the dawn watch. From today he is the Propagandist of the Hegemony. He still keeps his rifle.",
-  "newsHead": "The Hegemony has a voice",
-  "newsText": "{name} (@{handle}) draws posters and rallies his comrades under every order. The colonel named him Propagandist of the Hegemony. \"Iron endures,\" his latest poster says. The men believe it.",
-  "_note": "pokyn uživatele 17. 11.: odměna za plakáty a šíření (čestný titul, bez herní výhody)"
- },
- {
-  "id": "enlist-wyatt_r_25-20261118",
-  "cmd": "enlist",
-  "handle": "wyatt_r_25",
-  "faction": 1,
-  "_note": "pokyn uživatele 18. 11.: napsal „concorrrrd“, bot překlep nepoznal (opraveno týž den)"
- },
- {
-  "id": "support-cwilliam357-20261118",
-  "cmd": "support",
-  "handle": "cwilliam357",
-  "_note": "Patreon War Bonds (2026-11-18): stužka + zápis do deníku hned, poděkování v novinách 19. 11."
- },
- {
-  "id": "inherit-medals-20261118",
-  "cmd": "inheritMedals",
-  "_note": "pokyn uživatele 18. 11.: nástupci padlých podporovatelů dostanou stužku/hvězdu zpět (např. 0__freddie__0)"
- },
- {
-  "id": "star-thatdudesicarius-20261119",
-  "cmd": "star",
-  "handle": "thatdudesicarius",
-  "_note": "Patreon Officers' Mess (2026-11-19): hvězda nad vojákem + stužka War Bonds; poděkování v novinách 20. 11."
- },
- {
-  "id": "support-dtbutikof-20261119",
-  "cmd": "support",
-  "handle": "dtbutikof",
-  "_note": "Patreon War Bonds (2026-11-19)"
- },
- {
-  "id": "support-gndr_bliss-20261119",
-  "cmd": "support",
-  "handle": "gndr_bliss",
-  "_note": "Patreon War Bonds (2026-11-19)"
- },
- {
-  "id": "build-dugout-0-20261119",
-  "cmd": "build",
-  "faction": 0,
-  "kind": "dugout",
-  "newsHead": "A second hospital for each side",
-  "newsText": "Orders came down for both armies: dig a second hospital dugout behind the reserve line. Four more beds on each side, and room for more stretchers. The surgeons will be busy.",
-  "_note": "pokyn uživatele 19. 11.: každé straně jednu nemocnici navíc"
- },
- {
-  "id": "build-dugout-1-20261119",
-  "cmd": "build",
-  "faction": 1,
-  "kind": "dugout",
-  "newsHead": "A second hospital for each side",
-  "newsText": "",
-  "_note": "pokyn uživatele 19. 11.: každé straně jednu nemocnici navíc (zpráva jen jednou, u první strany)"
- },
- {
-  "id": "convert-canal-logistics-20261119",
-  "cmd": "convertReward",
-  "id_obj": "canal",
-  "reward": "logistics",
-  "_note": "pokyn uživatele 19. 11.: kanál nedává bombardování, ale lepší logistiku (Hegemonie 3 dny střílí 2× denně; hráčům jen „better supplies“); oprava do novin 20. 11. Oprava přímo v novinách 19. 11. (amendChronicle), žádná zvláštní zpráva.",
-  "noNews": true
- },
- {
-  "id": "amend-canal-20261119",
-  "cmd": "amendChronicle",
-  "day": 11,
-  "find": "For 3 days the guns on the heights will pound the Concord lines, ",
-  "replace": "For 3 days fresh supplies come up the canal: every Hegemony rifle fires 2 times a day, ",
-  "_note": "pokyn uživatele 19. 11.: oprava odměny kanálu přímo v dnešních novinách (výjimka z nedotknutelné kroniky)"
- },
- {
-  "id": "amend-canal2-20261119",
-  "cmd": "amendChronicle",
-  "day": 11,
-  "find": "For 3 days fresh supplies come up the canal: every Hegemony rifle fires 2 times a day, ",
-  "replace": "For 3 days better supplies come up Blackwater Canal to the Hegemony line, ",
-  "_note": "pokyn uživatele 19. 11.: hráčům jen „lepší logistika“, ne že střílí víc"
- },
- {
-  "id": "amend-canal3-20261119",
-  "cmd": "amendChronicle",
-  "day": 11,
-  "find": "For 3 days better supplies come up Blackwater Canal to the Hegemony line, and for 7 days the high ground keeps the Hegemony safer. ",
-  "replace": "For 3 days better supplies come up Blackwater Canal to the Hegemony line. ",
-  "_note": "pokyn uživatele 19. 11.: u kanálu žádná výšina, jen 3 dny zásob"
- },
- {
-  "id": "canal-no-safety-20261119",
-  "cmd": "convertReward",
-  "id_obj": "canal",
-  "reward": "logistics",
-  "noNews": true,
-  "_note": "znovu převést kanál: v.to = den dobytí (žádný bezpečnější týden), logTo zůstává 14"
- },
- {
-  "id": "fix-cbour57-20261119",
-  "cmd": "fixEntry",
-  "handle": "cbour57_",
-  "day": 11,
-  "find": "The {side} raiders were in and out in two minutes. At R-S4 they left Konrad Cbour behind, dead on the duckboards.",
-  "replace": "Konrad Cbour went over with the night raiders and never came back. The flare caught Konrad Cbour on the wire, halfway home.",
-  "_note": "pokyn uživatele 19. 11.: oprava rozbitého zápisu (raider dostal text obránce s nevyplněným {side})"
- },
- {
-  "id": "amend-mill300-20261119",
-  "cmd": "amendChronicle",
-  "day": 11,
-  "find": "the first side to bring 100 new soldiers takes it.",
-  "replace": "the first side to bring 300 new soldiers takes it.",
-  "_note": "uživatel 19. 11.: Grey Mill na 300 nováčků, srovnat text v dnešních novinách"
- },
- {
-  "id": "endsafer-hill304-20261119",
-  "cmd": "endSafer",
-  "id_obj": "hill304"
- },
- {
-  "id": "support-sebastiano_maccario-20261119",
-  "cmd": "support",
-  "handle": "sebastiano_maccario"
- },
- {
-  "id": "star-rakan_1027-20261119",
-  "cmd": "star",
-  "handle": "rakan_1027"
- },
- {
-  "id": "support-scottjseale-20261119",
-  "cmd": "support",
-  "handle": "scottjseale"
- },
- {
-  "id": "star-theimperialracoon-20261120",
-  "cmd": "star",
-  "handle": "theimperialracoon"
- },
- {
-  "id": "support-edheadl-20261120",
-  "cmd": "support",
-  "handle": "edheadl"
- },
- {
-  "id": "restore-role-donaldgregory334-20261120",
-  "cmd": "restoreRole",
-  "handle": "donaldgregory334",
-  "role": "sniper"
- },
- {
-  "id": "title-flying_wizzerd-20261120",
-  "cmd": "title",
-  "handle": "flying_wizzerd",
-  "title": "Propagandist of the Concord",
-  "entry": "The major nailed {name}'s posters to every dugout door and had the words read out at the dawn watch. From today {name} is the Propagandist of the Concord. The rifle stays too.",
-  "newsHead": "The Concord has a voice",
-  "newsText": "{name} (@{handle}) spreads the word of the front further than any other soldier. The major named {name} Propagandist of the Concord. \"Together, or not at all,\" the posters say. The men believe it.",
-  "_note": "pokyn uživatele 20. 11.: největší propagandista, stejný titul jako _sebs.c_ za Hegemonii (čestný, bez herní výhody)"
- },
- {
-  "id": "inherit-medals-20261120",
-  "cmd": "inheritMedals",
-  "_note": "First Wave nově přechází na nástupce (20. 11.)"
- },
- {
-  "id": "first-thousand-20261120",
-  "cmd": "firstThousand",
-  "newsHead": "The First Thousand",
-  "newsText": "A thousand soldiers answered the call before the first snow. From today each of them, and each heir who carries the family name, wears the ribbon of the First Thousand."
- },
- {
-  "id": "title-jro_se11-ridge-20261121",
-  "cmd": "title",
-  "handle": "jro_se11",
-  "title": "Hero of Verdel Ridge",
-  "entry": "The medal for Verdel Ridge finally came up the line. On Day 3, Lucien \"Shadow\" Jro was the hundredth man of the Concord, and with him the ridge was theirs. Lucien is gone now, and Cyril after him. The major pinned the medal on {name}: \"It belongs to the family. Wear it for both of them.\"",
-  "newsHead": "A medal for the Jro family",
-  "newsText": "On Day 3, Lucien \"Shadow\" Jro was the hundredth man of the Concord, and Verdel Ridge fell to them. The title never reached him. Lucien and Cyril Jro have both fallen since. Today {name} (@{handle}) carries it for the family: Hero of Verdel Ridge.",
-  "_note": "pokyn uživatele 21. 11.: hrdina první kóty titul nedostal (Verdel Ridge ho ještě nedávala), dodán rodu Jro"
- },
- {
-  "id": "dog-zidane_mcnamara-20261121",
-  "cmd": "dog",
-  "handle": "zidane_mcnamara",
-  "_note": "Trench Dog, Patreon Officers' Mess (pokyn uživatele 21. 11.)"
- },
- {
-  "id": "dog-flying_wizzerd-20261121",
-  "cmd": "dog",
-  "handle": "flying_wizzerd",
-  "_note": "Trench Dog, Patreon Officers' Mess (pokyn uživatele 21. 11.)"
- },
- {
-  "id": "dog-thatdudesicarius-20261121",
-  "cmd": "dog",
-  "handle": "thatdudesicarius",
-  "_note": "Trench Dog, Patreon Officers' Mess (pokyn uživatele 21. 11.)"
- },
- {
-  "id": "dog-rakan_1027-20261121",
-  "cmd": "dog",
-  "handle": "rakan_1027",
-  "_note": "Trench Dog, Patreon Officers' Mess (pokyn uživatele 21. 11.)"
- },
- {
-  "id": "dog-theimperialracoon-20261121",
-  "cmd": "dog",
-  "handle": "theimperialracoon",
-  "_note": "Trench Dog, Patreon Officers' Mess (pokyn uživatele 21. 11.)"
- },
- {
-  "id": "dog-v01py-20261121",
-  "cmd": "dog",
-  "handle": "v01py",
-  "_note": "Trench Dog, Patreon Officers' Mess (bez hvězdy, pes ano) (pokyn uživatele 21. 11.)"
- },
- {
-  "id": "dog-sebastiano_maccario-20261121",
-  "cmd": "dog",
-  "handle": "sebastiano_maccario",
-  "_note": "Trench Dog, Patreon Field Post (pokyn uživatele 21. 11.)"
- },
- {
-  "id": "dog-scottjseale-20261121",
-  "cmd": "dog",
-  "handle": "scottjseale",
-  "_note": "Trench Dog, Patreon Field Post (pokyn uživatele 21. 11.)"
- },
- {
-  "id": "star-w0lfer2210-20261121",
-  "cmd": "star",
-  "handle": "w0lfer2210",
-  "_note": "Patreon Officers' Mess 21. 11. (hvězda + stužka)"
- },
- {
-  "id": "dog-w0lfer2210-20261121",
-  "cmd": "dog",
-  "handle": "w0lfer2210",
-  "_note": "Trench Dog, Officers' Mess 21. 11."
- },
- {
-  "id": "news-trenchdogs-20261121",
-  "cmd": "news",
-  "h": "Trench dogs reach the front",
-  "text": "Today the first trench dogs came up the line. An Airedale, a German shepherd, Jack Russells, collies and a dachshund now sit beside their soldiers on both sides of the wire. Blue, Spot, Socks, Gyp, Ginger, Bess and Scout have already learned where the rations are kept. The men say a trench with a dog in it feels less like a grave."
- },
- {
-  "id": "news-bigger-army-20261121",
-  "cmd": "news",
-  "h": "Why the bigger army bleeds",
-  "text": "The Concord holds the line with more men than the Hegemony, and still loses more of them. Half of its new soldiers came up this week and have not learned where to keep their heads. Crates of Hegemony ammunition come up Blackwater Canal every night, so their gunners never stop to count rounds. And the Concord medics cannot reach every stretcher: too many wounded, too few hands. Numbers alone do not hold a trench. Medics, gunners and luck do."
- },
- {
-  "id": "newsedit-mill-300-20261121",
-  "cmd": "newsEdit",
-  "find": "the first side to bring 100 new soldiers takes it",
-  "replace": "the first side to bring 300 new soldiers takes it"
- },
- {
-  "id": "logto-canal-20261121",
-  "cmd": "setLogTo",
-  "id_victory": "canal",
-  "to": 13,
-  "_note": "pokyn uživatele 21. 11.: dvojitá palba Hegemonie končí po dnešních novinách (dnes poslední), v novinách nehlásit"
- },
- {
-  "id": "newsdrop-jro-20261121",
-  "cmd": "newsDrop",
-  "h": "A medal for the Jro family",
-  "_note": "uživatel: zpětné, do novin nepatří (titul v deníku zůstává)"
- },
- {
-  "id": "newsdrop-first1000-20261121",
-  "cmd": "newsDrop",
-  "h": "The First Thousand",
-  "_note": "uživatel: oznámeno včera jinde, při 2 000 hráčích je to zbytečné (odznak zůstává)"
- },
- {
-  "id": "star-lewis_edwardss-20261121",
-  "cmd": "star",
-  "handle": "lewis_edwardss",
-  "_note": "Patreon Officers' Mess (2026-11-21): hvězda + stužka"
- },
- {
-  "id": "dog-lewis_edwardss-20261121",
-  "cmd": "dog",
-  "handle": "lewis_edwardss",
-  "_note": "Patreon Officers' Mess (2026-11-21): Trench Dog, plemeno a jméno losuje hra"
- },
- {
-  "id": "star-viti_w02-20261121",
-  "cmd": "star",
-  "handle": "viti_w02",
-  "_note": "Patreon Officers' Mess (2026-11-21): hvězda + stužka"
- },
- {
-  "id": "dog-viti_w02-20261121",
-  "cmd": "dog",
-  "handle": "viti_w02",
-  "_note": "Patreon Officers' Mess (2026-11-21): Trench Dog, plemeno a jméno losuje hra"
- },
- {
-  "id": "switch-oran__rozenband-20261121",
-  "cmd": "switchFaction",
-  "handle": "oran__rozenband",
-  "faction": 0,
-  "_note": "Hráč chce k Hegemonii (2026-11-21), chce být ženista: roli si změní převelením po převzetí"
- },
- {
-  "id": "star-hawkenram-20261121",
-  "cmd": "star",
-  "handle": "hawkenram",
-  "_note": "Patreon Officers' Mess (2026-11-21): hvězda + stužka"
- },
- {
-  "id": "dog-hawkenram-20261121",
-  "cmd": "dog",
-  "handle": "hawkenram",
-  "_note": "Patreon Officers' Mess (2026-11-21): Trench Dog, plemeno a jméno losuje hra"
- },
- {
-  "id": "support-rmr7015-20261121",
-  "cmd": "support",
-  "handle": "rmr7015",
-  "_note": "Patreon Field Post (2026-11-21): stužka"
- },
- {
-  "id": "dog-rmr7015-20261121",
-  "cmd": "dog",
-  "handle": "rmr7015",
-  "_note": "Patreon Field Post (2026-11-21): Trench Dog, plemeno a jméno losuje hra"
- },
- {
-  "id": "news-first-snow-20261122",
-  "cmd": "news",
-  "h": "First snow on the front",
-  "text": "Snow began to fall over no man's land in the night. By dawn the wire was white and the craters had a thin crust of ice. The old hands say this is only the start: more snow next week, and real winter after that. Keep your feet dry and your rifle oiled. The cold kills too."
- },
- {
-  "id": "star-countdooku04-20261122",
-  "cmd": "star",
-  "handle": "countdooku04",
-  "_note": "Patreon Officers' Mess (2026-11-22): hvězda + stužka"
- },
- {
-  "id": "dog-countdooku04-20261122",
-  "cmd": "dog",
-  "handle": "countdooku04",
-  "_note": "Patreon Officers' Mess (2026-11-22): Trench Dog, plemeno a jméno losuje hra"
- },
- {
-  "id": "claim-kq.erenn-2026-11-22",
-  "cmd": "claim",
-  "handle": "kq.erenn",
-  "code": "ENLIST-X25H"
- },
- {
-  "id": "star-catatfire-20261123",
-  "cmd": "star",
-  "handle": "catatfire",
-  "_note": "Patreon Officers' Mess (2026-11-23): hvězda + stužka"
- },
- {
-  "id": "dog-catatfire-20261123",
-  "cmd": "dog",
-  "handle": "catatfire",
-  "_note": "Patreon Officers' Mess (2026-11-23): Trench Dog, plemeno a jméno losuje hra"
- },
- {
-  "id": "amend-wiring-names-d15",
-  "cmd": "amendChronicle",
-  "day": 15,
-  "find": " Caught in the flares: Viktor Mohawk (@sgt.mohawk), badly, Teodor Rozenband (@oran__rozenband), Tobias Flyerz (@flyerz108), badly, Emil Axelnahumury (@axelnahumury), badly, Severin Benson (@moose_benson), Silas Robertdpayne (@robertdpayneiv), gravely, Teodor \"Spark\" Box (@invisible_polish_box), Dietrich Rudransh (@11.rudransh), Felix Dougc (@dougc117), Tobias Vandahinten (@vandahinten), Bastian Fly (@some_like_it_fly), badly, Teodor Joshhposh (@joshhposh), Florian Hunnery (@hunnery707), badly, Bastian Totaltbecksv (@totaltbecksvart), gravely, Walter \"Bones\" Boccadifuoco (@boccadifuocoandrea), Clement \"Spark\" Cbour (@cbour57_), Clement Seif (@slim_seif), badly, Ulrich Ljuliolemosl (@ljuliolemosl), Teodor Jimmysparrow (@jimmysparrow17), badly, Matthias Cashbandicoo (@cashbandicoot3), gravely, Hugo Jonesmann (@jonesmann829), Ivo Fous (@le_photographe_fous), gravely, Henrik \"Shadow\" Hume (@hunnnter_hume), gravely, Dorian \"Lucky\" Ihatethis (@ihatethis1988), gravely, Gideon Hayden (@hayden.dt), Bram \"Parson\" Wyatthohbein (@wyatthohbein), Otto Elitecelebs (@elitecelebs_), badly, Tobias Euphoria (@gndr_euphoria), Konrad Dorf (@hunter_dorf0629), badly, Jonas Kieran (@kim_jong_un_kieran), badly, Hugo Williamagrah (@williamagrah2021), Albin \"Tin\" Thatguy (@thatguy8954), Wendel \"Crow\" Bangnbreach (@bangnbreach), Roland \"Spark\" Nothing (@emir.nothing), badly, Dorian Austintress (@austintress), Bastian Enjoyer (@autism_enjoyer_08), gravely, Emil Galvanooooo (@galvanooooo), Emil Jitzewijnia (@jitzewijnia), Pavel Schizophreni (@schizophrenicwizard), Norbert \"Ghost\" Thembamstel (@thembamstel), Florian Joshbanaka (@joshbanaka), Bastian Vigneaux (@le_vigneaux), Florian Damiendeberr (@damiendeberry), Matthias Cheese (@meme4cheese), badly, Severin Hjansen (@hjansen2024), badly, Silas \"Owl\" Monkeycool (@monkeycool2), badly, Leopold Bohme (@marek.bohme), badly, Jonas Reed (@adam.reed.505523), Emil \"Lucky\" Macwigger (@macwigger2214), badly, Clement Truth (@akshat_truth), Zeno Yjr (@dar_yjr), badly, Quentin \"Crow\" Bannerlordsa (@bannerlordsarp), badly, Walter Nvd (@_nvd87_), Konrad Summer (@summer.l_21), Anselm Romanbhassel (@romanbhassell), badly, Marek Bigpipguy (@bigpipguy), gravely, Jonas Fabian (@itz_fabian0120), gravely, Otto Carlingiti (@carlingiti), badly, Matthias Fejobo (@fejobo), Jakub \"Doc\" Banach (@jordi_banach), Arno Posting (@clussy_posting), Bastian \"Parson\" Wamble (@josh.wamble), Albin Travismac (@travismac78), badly, Roland Jester (@jester.404), badly, Wendel \"Whistle\" Gonzo (@undead_gonzo66), Dorian Procyon (@user_procyon), Marek Dream (@initial_dream8.6), Tobias Jeeves (@jeeves2121), Casimir \"Rabbit\" Murilmoore (@murilmoore.06), Roland Tony (@patriot_tony), Bram Toaster (@glorified_toaster), badly, Lucien Universal (@chamra_universal), Karel Woobster (@woobster1000), badly, Bastian Deltascourge (@deltascourge1), Gideon \"Hollow\" Jokes (@fully_automatic_dark_jokes), badly, Viktor Gazda (@_jakub_gazda_), badly, Leopold Irl (@ragman.irl2), gravely, Oskar \"Spark\" Person (@local_distinguished_person), gravely, Isidor Lcamillo (@lcamillo02), badly, Zeno Hammerthyste (@hammerthysteel), badly, Nils \"Mud\" Tacomeister (@tacomeister), Florian Ldn (@nath_.ldn), Quentin Caeleboldake (@caeleboldaker), Viktor Madhornet (@madhornet70), badly, Otto Sababrouwer (@sababrouwer), badly, Clement List (@list.e.r), Otto Sabrina (@sabrina2000z), badly, Albin Itbebobo (@itbebobo), Cyril Catatfire (@catatfire), gravely, Gideon Ztardvst (@_ztardvst), badly, Leopold \"Tin\" Jake (@jake_81590), Marek Punchworth (@lord_punchworth), Ulrich Alessiosanto (@alessiosantori), Felix Whereewegoin (@whereewegoing), Yann Mixtapethepy (@mixtapethepyromancer), badly, Pavel Chaser (@chaser143), badly, Clement \"Saint\" Xoromevert (@xoromevert), badly, Teodor \"Mud\" Oliverthemag (@oliverthemagicalcheesewizard), Wendel Thewilliampo (@thewilliampoole), gravely, Viktor Eleisson (@kyrie_eleisson), Gustav Clarke (@clarke_070), Oskar Kyamites (@kalamitous_kyamites), Tobias Georgia (@channel17georgia), badly, Benedikt Lzed (@lzed003), gravely, Quentin Alfeo (@ryan.alfeo), gravely, Nils Ewalters (@ewalters120), gravely, Ulrich Pospisilikto (@pospisiliktonda), badly, Jonas \"Shadow\" Edwin (@krielow.edwin), gravely, Norbert Alsnafe (@alsnafe7490), gravely, Lucien Carlson (@nicholas_carlson), gravely, Hugo \"Bones\" Squared (@ez.squared), Severin \"Rabbit\" Hecktic (@hecktic_1), badly, Clement \"Ash\" Norcalz (@norcalz), Otto Taylocirapto (@taylociraptor), Casimir Stgenrex (@1stgenrex), Pavel Hawkenram (@hawkenram), Marek \"Lucky\" Matho (@matho_461), Gideon Phosphor (@white__phosphor), Cyril Ramaci (@dino_ramaci), badly, Benedikt \"Owl\" Valiantlyval (@valiantlyvaliancy), gravely, Wendel Bartdrent (@bartdrent), badly, Marek Paulohwa (@_paulohwa), Karel Sonkeixrp (@sonkeixrp_), badly, Tobias Realvirtuali (@realvirtuality), badly, Dorian Connorgarnoc (@connorgarnock), badly, Viktor Nekopatata (@nekopatata), Oskar \"Crow\" Speckyjp (@speckyjp), Benedikt Daremiamor (@daremiamor), badly, Walter \"Brick\" Tomidonofrio (@tomidonofrio_), Jonas \"Brick\" Ware (@grizzly_ware), Henrik \"Smokes\" Kobold (@tech_kobold), Jonas \"Brick\" Chieftain (@chieftain2155), Severin Bjl (@bjl710), badly, Emil Adxxm (@adxxm), Viktor \"Button\" Chasserant (@axel_chasserant), gravely.",
-  "replace": " Caught in the flares: 90 Hegemony (44 badly), 45 Concord (22 badly).",
-  "_note": "uživatel 23. 11.: noviny bez seznamu jmen"
- },
- {
-  "id": "support-undead_gonzo66-20261123",
-  "cmd": "support",
-  "handle": "undead_gonzo66",
-  "_note": "Patreon Field Post (2026-11-23): stužka"
- },
- {
-  "id": "dog-undead_gonzo66-20261123",
-  "cmd": "dog",
-  "handle": "undead_gonzo66",
-  "_note": "Patreon Field Post (2026-11-23): Trench Dog, plemeno a jméno losuje hra"
- },
- {
-  "id": "star-dale.coop-20261123",
-  "cmd": "star",
-  "handle": "dale.coop",
-  "_note": "Patreon Officers' Mess (2026-11-23): hvězda + stužka"
- },
- {
-  "id": "dog-dale.coop-20261123",
-  "cmd": "dog",
-  "handle": "dale.coop",
-  "_note": "Patreon Officers' Mess (2026-11-23): Trench Dog, plemeno a jméno losuje hra"
- },
- {
-  "id": "support-ewalters120-20261123",
-  "cmd": "support",
-  "handle": "ewalters120",
-  "_note": "Patreon Field Post (2026-11-23): stužka"
- },
- {
-  "id": "dog-ewalters120-20261123",
-  "cmd": "dog",
-  "handle": "ewalters120",
-  "_note": "Patreon Field Post (2026-11-23): Trench Dog, plemeno a jméno losuje hra"
- },
- {
-  "id": "star-hay_ant_hud-20261124",
-  "cmd": "star",
-  "handle": "hay_ant_hud",
-  "_note": "Patreon Officers' Mess (2026-11-24): hvězda + stužka"
- },
- {
-  "id": "dog-hay_ant_hud-20261124",
-  "cmd": "dog",
-  "handle": "hay_ant_hud",
-  "_note": "Patreon Officers' Mess (2026-11-24): Trench Dog, plemeno a jméno losuje hra"
- },
- {
-  "id": "star-hunter_dorf0629-20261124",
-  "cmd": "star",
-  "handle": "hunter_dorf0629",
-  "_note": "Patreon Officers' Mess (2026-11-24): hvězda + stužka"
- },
- {
-  "id": "dog-hunter_dorf0629-20261124",
-  "cmd": "dog",
-  "handle": "hunter_dorf0629",
-  "_note": "Patreon Officers' Mess (2026-11-24): Trench Dog, plemeno a jméno losuje hra"
- },
- {
-  "id": "raid-jesus.gr9-20261124",
-  "cmd": "raid",
-  "handle": "jesus.gr9",
-  "_note": "ruční přihláška na raid: Instagram jeho komentáře skrývá, API je nevrátí (2026-11-24)"
- },
- {
-  "id": "fix-edheadl-letter-d12",
-  "cmd": "fixEntry",
-  "handle": "edheadl",
-  "day": 12,
-  "find": "A letter from home reached Lucien Edheadl before dusk. Lucien Edheadl read it twice and slept a little easier.",
-  "replace": "The mail bag came up with the soup. There was a letter for Lucien Edheadl, and the soup went cold while Lucien Edheadl read it.",
-  "_note": "pokyn uživatele 24. 11.: dopis se v deníku opakoval stejnou větou (naše chyba), přepis na různé věty"
- },
- {
-  "id": "fix-edheadl-letter-d13",
-  "cmd": "fixEntry",
-  "handle": "edheadl",
-  "day": 13,
-  "find": "A letter from home reached Lucien Edheadl before dusk. Lucien Edheadl read it twice and slept a little easier.",
-  "replace": "A letter for Lucien Edheadl came up the line that evening. The corporal did not send it back. He put it in his own pocket and said he would hand it over himself.",
-  "_note": "pokyn uživatele 24. 11.: dopis se v deníku opakoval stejnou větou (naše chyba), přepis na různé věty"
- },
- {
-  "id": "fix-edheadl-letter-d14",
-  "cmd": "fixEntry",
-  "handle": "edheadl",
-  "day": 14,
-  "find": "A letter from home reached Lucien Edheadl before dusk. Lucien Edheadl read it twice and slept a little easier.",
-  "replace": "The corporal kept his word. The letter he had carried for two days was handed to Lucien Edheadl, who read it standing up, still covered in mud.",
-  "_note": "pokyn uživatele 24. 11.: dopis se v deníku opakoval stejnou větou (naše chyba), přepis na různé věty"
- },
- {
-  "id": "fix-edheadl-letter-d15",
-  "cmd": "fixEntry",
-  "handle": "edheadl",
-  "day": 15,
-  "find": "A letter from home reached Lucien Edheadl before dusk. Lucien Edheadl read it twice and slept a little easier.",
-  "replace": "A letter reached Lucien Edheadl in the rain. The ink ran a little, but every word that mattered was still there.",
-  "_note": "pokyn uživatele 24. 11.: dopis se v deníku opakoval stejnou větou (naše chyba), přepis na různé věty"
- },
- {
-  "id": "fix-edheadl-letter-d16",
-  "cmd": "fixEntry",
-  "handle": "edheadl",
-  "day": 16,
-  "find": "A letter from home reached Lucien Edheadl before dusk. Lucien Edheadl read it twice and slept a little easier.",
-  "replace": "Lucien Edheadl kept the new letter in a breast pocket all day, and touched the pocket now and then to check it was there.",
-  "_note": "pokyn uživatele 24. 11.: dopis se v deníku opakoval stejnou větou (naše chyba), přepis na různé věty"
- },
- {
-  "id": "fix-edheadl-letter-d14b",
-  "cmd": "fixEntry",
-  "handle": "edheadl",
-  "day": 14,
-  "find": "The corporal kept his word. The letter he had carried for two days was handed to Lucien Edheadl, who read it standing up, still covered in mud. ",
-  "replace": "",
-  "_note": "pokyn uživatele 24. 11.: pořadí v zápisu dne 14 (dopis až po návratu)"
- },
- {
-  "id": "fix-edheadl-letter-d14c",
-  "cmd": "fixEntry",
-  "handle": "edheadl",
-  "day": 14,
-  "find": "The sergeant crossed the name off the missing list.",
-  "replace": "The sergeant crossed the name off the missing list. The corporal kept his word: the letter he had carried for two days went straight into Lucien Edheadl's muddy hands.",
-  "_note": "pokyn uživatele 24. 11.: pořadí v zápisu dne 14 (dopis až po návratu)"
- },
- {
-  "id": "star-iamthreatnotyou-20261125",
-  "cmd": "star",
-  "handle": "iamthreatnotyou",
-  "_note": "Patreon Officers' Mess (2026-11-25): hvězda + War Bonds"
- },
- {
-  "id": "dog-iamthreatnotyou-20261125",
-  "cmd": "dog",
-  "handle": "iamthreatnotyou",
-  "_note": "Patreon Officers' Mess (2026-11-25): Trench Dog, plemeno a jméno losuje hra"
- },
- {
-  "id": "star-eversonae-20261125",
-  "cmd": "star",
-  "handle": "eversonae",
-  "_note": "Patreon Officers' Mess (2026-11-25): hvězda + War Bonds"
- },
- {
-  "id": "dog-eversonae-20261125",
-  "cmd": "dog",
-  "handle": "eversonae",
-  "_note": "Patreon Officers' Mess (2026-11-25): Trench Dog, plemeno a jméno losuje hra"
- },
- {
-  "id": "star-gunny1717-20261125",
-  "cmd": "star",
-  "handle": "gunny1717",
-  "_note": "Patreon Officers' Mess (2026-11-25): hvězda + War Bonds"
- },
- {
-  "id": "dog-gunny1717-20261125",
-  "cmd": "dog",
-  "handle": "gunny1717",
-  "_note": "Patreon Officers' Mess (2026-11-25): Trench Dog, plemeno a jméno losuje hra"
- },
- {
-  "id": "dog-vis.acquillae-20261125",
-  "cmd": "dog",
-  "handle": "vis.acquillae",
-  "_note": "pokyn uživatele 25. 11.: má mít psa (plemeno a jméno losuje hra)"
- },
- {
-  "id": "support-grebegue-20261125",
-  "cmd": "support",
-  "handle": "grebegue",
-  "_note": "Patreon Field Post (2026-11-25): stužka"
- },
- {
-  "id": "dog-grebegue-20261125",
-  "cmd": "dog",
-  "handle": "grebegue",
-  "_note": "Patreon Field Post (2026-11-25): Trench Dog, plemeno a jméno losuje hra"
- },
- {
-  "id": "star-dominicanknght-20261125",
-  "cmd": "star",
-  "handle": "dominicanknght",
-  "_note": "Patreon Officers' Mess (2026-11-25): hvězda + stužka"
- },
- {
-  "id": "dog-dominicanknght-20261125",
-  "cmd": "dog",
-  "handle": "dominicanknght",
-  "_note": "Patreon Officers' Mess (2026-11-25): Trench Dog, plemeno a jméno losuje hra"
- },
- {
-  "id": "support-dan1hand-20261126",
-  "cmd": "support",
-  "handle": "dan1hand",
-  "_note": "Patreon Field Post (2026-11-26): stužka"
- },
- {
-  "id": "dog-dan1hand-20261126",
-  "cmd": "dog",
-  "handle": "dan1hand",
-  "_note": "Patreon Field Post (2026-11-26): Trench Dog, plemeno a jméno losuje hra"
- },
- {
-  "id": "endGun-mill-20261126",
-  "cmd": "endGun",
-  "id_gun": "mill",
-  "_note": "Grey Mill gun: naposledy střílí v tahu 26. 11., pak odjede (pokyn uživatele)"
- },
- {
-  "id": "fillBeds-20261126",
-  "cmd": "fillBeds",
-  "_note": "Polní nemocnice dostavěna po tahu 26. 11.: nová lůžka obsadí ranění z nosítek"
- },
- {
-  "id": "amend-hosp-beds-1-d18",
-  "cmd": "amendChronicle",
-  "day": 18,
-  "find": "10 beds, an operating table",
-  "replace": "20 beds, an operating table",
-  "_note": "uživatel 26. 11.: polní nemocnice má 20 lůžek"
- },
- {
-  "id": "amend-hosp-beds-2-d18",
-  "cmd": "amendChronicle",
-  "day": 18,
-  "find": "10 beds, an operating table",
-  "replace": "20 beds, an operating table",
-  "_note": "uživatel 26. 11.: polní nemocnice má 20 lůžek"
- },
- {
-  "id": "fillBeds-20261126b",
-  "cmd": "fillBeds",
-  "_note": "po zvětšení polní nemocnice na 20 lůžek obsadit nová lůžka z nosítek"
- },
- {
-  "id": "amend-hosp-beds30-1-d18",
-  "cmd": "amendChronicle",
-  "day": 18,
-  "find": "20 beds, an operating table",
-  "replace": "30 beds, an operating table",
-  "_note": "uživatel 26. 11.: polní nemocnice má 30 lůžek"
- },
- {
-  "id": "amend-hosp-beds30-2-d18",
-  "cmd": "amendChronicle",
-  "day": 18,
-  "find": "20 beds, an operating table",
-  "replace": "30 beds, an operating table",
-  "_note": "uživatel 26. 11.: polní nemocnice má 30 lůžek"
- },
- {
-  "id": "fillBeds-20261126c",
-  "cmd": "fillBeds",
-  "_note": "30 lůžek: obsadit nová lůžka z nosítek"
- },
- {
-  "id": "support-winters_ist_hier-20261126",
-  "cmd": "support",
-  "handle": "winters_ist_hier",
-  "_note": "Patreon Officers' Mess (2026-11-26): stužka"
- },
- {
-  "id": "star-winters_ist_hier-20261126",
-  "cmd": "star",
-  "handle": "winters_ist_hier",
-  "_note": "Patreon Officers' Mess (2026-11-26): hvězda + stužka"
- },
- {
-  "id": "dog-winters_ist_hier-20261126",
-  "cmd": "dog",
-  "handle": "winters_ist_hier",
-  "_note": "Patreon Officers' Mess (2026-11-26): Trench Dog, plemeno a jméno losuje hra"
- },
- {
-  "id": "support-hughesjack02-20261126",
-  "cmd": "support",
-  "handle": "hughesjack02",
-  "_note": "Patreon War Bonds (2026-11-26): stužka; voják nalezen přes Google účet (e-mail se nezapisuje)"
- },
- {
-  "id": "support-matt.thatoneguy-20261128",
-  "cmd": "support",
-  "handle": "matt.thatoneguy",
-  "_note": "Patreon War Bonds (2026-11-28): stužka"
- },
- {
-  "id": "support-zeaglermkt-20261128",
-  "cmd": "support",
-  "handle": "zeaglermkt",
-  "_note": "Patreon Officers' Mess (2026-11-28): stužka"
- },
- {
-  "id": "star-zeaglermkt-20261128",
-  "cmd": "star",
-  "handle": "zeaglermkt",
-  "_note": "Patreon Officers' Mess (2026-11-28): hvězda"
- },
- {
-  "id": "dog-zeaglermkt-20261128",
-  "cmd": "dog",
-  "handle": "zeaglermkt",
-  "_note": "Patreon Officers' Mess (2026-11-28): Trench Dog, plemeno a jméno losuje hra"
- },
- {
-  "id": "support-mszertao-20261128",
-  "cmd": "support",
-  "handle": "mszertao",
-  "_note": "Patreon Officers' Mess (2026-11-28): stužka"
- },
- {
-  "id": "star-mszertao-20261128",
-  "cmd": "star",
-  "handle": "mszertao",
-  "_note": "Patreon Officers' Mess (2026-11-28): hvězda"
- },
- {
-  "id": "dog-mszertao-20261128",
-  "cmd": "dog",
-  "handle": "mszertao",
-  "_note": "Patreon Officers' Mess (2026-11-28): Trench Dog, plemeno a jméno losuje hra"
- },
- {
-  "id": "support-iron__from__ice_-20261129",
-  "cmd": "support",
-  "handle": "iron__from__ice_",
-  "_note": "Patreon Officers' Mess (2026-11-29): Walter Ice, nalezen přes Google účet (e-mail se nezapisuje)"
- },
- {
-  "id": "star-iron__from__ice_-20261129",
-  "cmd": "star",
-  "handle": "iron__from__ice_",
-  "_note": "Patreon Officers' Mess (2026-11-29): Walter Ice, nalezen přes Google účet (e-mail se nezapisuje)"
- },
- {
-  "id": "dog-iron__from__ice_-20261129",
-  "cmd": "dog",
-  "handle": "iron__from__ice_",
-  "_note": "Patreon Officers' Mess (2026-11-29): Walter Ice, nalezen přes Google účet (e-mail se nezapisuje)"
- },
- {
-  "id": "support-daytripper__47-20261129",
-  "cmd": "support",
-  "handle": "daytripper__47",
-  "_note": "Patreon Officers' Mess (2026-11-29)"
- },
- {
-  "id": "star-daytripper__47-20261129",
-  "cmd": "star",
-  "handle": "daytripper__47",
-  "_note": "Patreon Officers' Mess (2026-11-29)"
- },
- {
-  "id": "dog-daytripper__47-20261129",
-  "cmd": "dog",
-  "handle": "daytripper__47",
-  "_note": "Patreon Officers' Mess (2026-11-29)"
- },
- {
-  "id": "support-a_k_biwott-20261129",
-  "cmd": "support",
-  "handle": "a_k_biwott",
-  "_note": "Patreon Field Post (2026-11-29): stužka + pes"
- },
- {
-  "id": "dog-a_k_biwott-20261129",
-  "cmd": "dog",
-  "handle": "a_k_biwott",
-  "_note": "Patreon Field Post (2026-11-29): stužka + pes"
- },
- {
-  "id": "rewriteWorld-21-20261129",
-  "cmd": "rewriteWorld",
-  "day": 21,
-  "topic": "planeDown",
-  "_note": "29. 11. (uživatel): dnešní zpráva ze světa nahrazena novými texty (téma sestřelené letadlo)"
- },
- {
-  "id": "rewrite-third-1",
-  "cmd": "rewriteNews",
-  "day": 25,
-  "h": "The wind carried the papers",
-  "old": "the southern republic that broke away from the Hegemony two years ago.",
-  "text": "a southern colony of Concord that threw off its masters two years ago and has stood alone since."
- },
- {
-  "id": "rewrite-third-2",
-  "cmd": "rewriteNews",
-  "day": 25,
-  "h": "What the pages say",
-  "old": "It will join the Hegemony and send its Sand Corps north.",
-  "text": "It will join the Hegemony, the sworn enemy of the lords it fled, and send its Sand Corps north."
- },
- {
-  "id": "rewrite-third-3",
-  "cmd": "rewriteNews",
-  "day": 25,
-  "h": "What the pages say",
-  "old": "Its coin and its oil are promised to Concord.",
-  "text": "It has long traded with Concord, and its coin and its oil are promised to Concord now."
- },
- {
-  "id": "support-monty.mace-2026-12-04",
-  "cmd": "support",
-  "handle": "monty.mace"
- },
- {
-  "id": "dog-monty.mace-2026-12-04",
-  "cmd": "dog",
-  "handle": "monty.mace",
-  "breed": "jackrussell"
- },
- {
-  "id": "support-matho_461-2026-12-04",
-  "cmd": "support",
-  "handle": "matho_461"
- },
- {
-  "id": "star-matho_461-2026-12-04",
-  "cmd": "star",
-  "handle": "matho_461",
-  "_note": "Patreon Officers' Mess (2026-12-04): hvězda + stužka + pes"
- },
- {
-  "id": "dog-matho_461-2026-12-04",
-  "cmd": "dog",
-  "handle": "matho_461",
-  "_note": "Patreon Officers' Mess (2026-12-04): hvězda + stužka + pes"
- },
- {
-  "id": "raid-peter_moodster__moodie-20261204",
-  "cmd": "raid",
-  "handle": "peter_moodster__moodie"
- },
- {
-  "id": "backfill-kills-20261204",
-  "cmd": "backfillKills"
- },
- {
-  "id": "fixnews-orchard-20261205",
-  "cmd": "rewriteNews",
-  "day": 27,
-  "h": "Hegemony took the Bone Quarry",
-  "old": "They will dig for a day. The day after, the mine goes up. The race for the Weeping Orchard opens after the blast: the first side to bring 300 new soldiers takes it.",
-  "text": "They will dig for two days. The mine goes up in the paper after tomorrow's. Sappers of both sides can join: comment DIG under the call.",
-  "_note": "5. 12. (uživatel): bez náhledu dalšího závodu, bez jmen kopáčů, mina podle skutečnosti"
- },
- {
-  "id": "dropnews-picks-20261205",
-  "cmd": "dropNews",
-  "day": 27,
-  "h": "Picks under the Concord line"
- },
- {
-  "id": "dropnews-orchard-20261205",
-  "cmd": "dropNews",
-  "day": 27,
-  "h": "The race for the Weeping Orchard"
- },
- {
-  "id": "mineat-quarry-20261206",
-  "cmd": "mineAt",
-  "mine": "quarry",
-  "at": 29,
-  "_note": "6. 12. (uživatel): kopou 2 dny, výbuch až v novinách 7. 12."
- },
- {
-  "id": "opendig-front26-27-20261206",
-  "cmd": "openDig",
-  "media": [
-   "17930379492437149",
-   "18121991846012362"
-  ],
-  "_note": "DIG pod reel-front27 a reel-front26 (neměly dig:true); komentáře s DIG se zpětně projdou jednou"
- }
+  {
+    "id": "support-v01py-20261112",
+    "cmd": "support",
+    "handle": "v01py",
+    "_note": "dar na Ko-fi (2026-11-12), War Bonds"
+  },
+  {
+    "id": "rewrite-support-v01py-20261112",
+    "cmd": "rewriteSupport",
+    "handle": "v01py",
+    "old": "Word came from home: War Bonds were bought in the name of {name}. The ribbon came up the line with the mail.",
+    "_note": "výjimka na pokyn uživatele: hezčí text odměny v deníku dárce"
+  },
+  {
+    "id": "support-0__freddie__0-20261113",
+    "cmd": "support",
+    "handle": "0__freddie__0",
+    "_note": "dar na Ko-fi (2026-11-13), War Bonds"
+  },
+  {
+    "id": "support-jwessels530-20261113",
+    "cmd": "support",
+    "handle": "jwessels530",
+    "_note": "dar na Ko-fi (2026-11-13), War Bonds"
+  },
+  {
+    "id": "star-v01py-20261115",
+    "cmd": "star",
+    "handle": "v01py",
+    "_note": "Patreon Officers' Mess (2026-11-15): hvězda nad vojákem"
+  },
+  {
+    "id": "unstar-v01py-20261115",
+    "cmd": "unstar",
+    "handle": "v01py",
+    "_note": "na přání patrona: hvězdu nad hlavou nechce ukazovat (zůstává patronem Officers' Mess)"
+  },
+  {
+    "id": "support-vis.acquillae-20261115",
+    "cmd": "support",
+    "handle": "vis.acquillae",
+    "_note": "Patreon War Bonds (2026-11-15)"
+  },
+  {
+    "id": "link-support-vis.acquillae-20261116",
+    "cmd": "linkSupport",
+    "handle": "vis.acquillae",
+    "day": 8,
+    "_note": "výjimka na pokyn uživatele 16. 11.: doplnit @handle do poděkování za War Bonds v novinách Day 7 (vnitřní den 8)"
+  },
+  {
+    "id": "star-zidane_mcnamara-20261116",
+    "cmd": "star",
+    "handle": "zidane_mcnamara",
+    "_note": "Patreon Officers' Mess (2026-11-16): hvězda nad vojákem + stužka War Bonds; poděkování v novinách 17. 11."
+  },
+  {
+    "id": "star-flying_wizzerd-20261117",
+    "cmd": "star",
+    "handle": "flying_wizzerd",
+    "_note": "Patreon Officers' Mess (2026-11-17): hvězda nad vojákem + stužka War Bonds; poděkování v novinách 17. 11."
+  },
+  {
+    "id": "undo-pilots-20261117",
+    "cmd": "undoPilots",
+    "day": 9,
+    "call": {
+      "mediaId": "17874365934647147",
+      "openedAt": "2026-11-17T12:17:37.976Z",
+      "minHours": 24,
+      "apps": {
+        "1135287759353271": {
+          "f": 0,
+          "handle": "haydnburrell_9thky"
+        },
+        "1778799323172667": {
+          "f": 0,
+          "handle": "hodnepijumaloctu"
+        },
+        "1947226139990677": {
+          "f": 0,
+          "handle": "eurotrashhhhhh"
+        },
+        "1116229824519918": {
+          "f": 1,
+          "handle": "ewalters120"
+        },
+        "1473888404880321": {
+          "f": 0,
+          "handle": "mateorekon"
+        },
+        "2129017278488440": {
+          "f": 1,
+          "handle": "joha123477"
+        },
+        "2319914265476908": {
+          "f": 0,
+          "handle": "austintress"
+        },
+        "1442583970763060": {
+          "f": 1,
+          "handle": "mightbe_chris"
+        },
+        "4526509880898031": {
+          "f": 1,
+          "handle": "ghai.gpt"
+        },
+        "28325103277164067": {
+          "f": 1,
+          "handle": "urfavv__j"
+        },
+        "1436233081460516": {
+          "f": 1,
+          "handle": "geronimoleysen"
+        },
+        "1455519110058491": {
+          "f": 1,
+          "handle": "a_k_biwott"
+        },
+        "2214320299516495": {
+          "f": 1,
+          "handle": "vinnie2shoes"
+        },
+        "1894995241493335": {
+          "f": 1,
+          "handle": "autistic_monkey3"
+        },
+        "2012947952722617": {
+          "f": 0,
+          "handle": "dependentkink_____"
+        },
+        "1688659379618586": {
+          "f": 0,
+          "handle": "carlingiti"
+        },
+        "2105084056831725": {
+          "f": 1,
+          "handle": "makinekivanc"
+        },
+        "1110625755111400": {
+          "f": 0,
+          "handle": "slade_2233"
+        },
+        "1182493740876328": {
+          "f": 1,
+          "handle": "pavla.9_"
+        },
+        "1635655378051073": {
+          "f": 0,
+          "handle": "kirov_34"
+        },
+        "1075947335483984": {
+          "f": 1,
+          "handle": "jameson.308"
+        }
+      },
+      "ids": [
+        "17917353198517017",
+        "17967972705230181",
+        "17999012067078005",
+        "17936956128144376",
+        "18122139685757482",
+        "18131056207895606",
+        "18098811188406778",
+        "18290200864290434",
+        "18133200838699424",
+        "18273496534305369",
+        "18080757005426212",
+        "18004039428033455",
+        "18212509693366144",
+        "18181986010431894",
+        "18083014526715647",
+        "18084079730359821",
+        "17969829336234594",
+        "18616903291067327",
+        "18128881109511147",
+        "18120815110792266",
+        "17988496524107828"
+      ]
+    },
+    "_note": "pokyn uživatele 17. 11.: los pilotů proběhl o den dřív (chyba s časem v resolvePilotCall); vrátit role, smazat zprávy z novin Day 8, obnovit nábor, los 18. 11."
+  },
+  {
+    "id": "title-_sebs.c_-20261117",
+    "cmd": "title",
+    "handle": "_sebs.c_",
+    "title": "Propagandist of the Hegemony",
+    "entry": "The colonel pinned {name}'s posters to the dugout wall and read his words out at the dawn watch. From today he is the Propagandist of the Hegemony. He still keeps his rifle.",
+    "newsHead": "The Hegemony has a voice",
+    "newsText": "{name} (@{handle}) draws posters and rallies his comrades under every order. The colonel named him Propagandist of the Hegemony. \"Iron endures,\" his latest poster says. The men believe it.",
+    "_note": "pokyn uživatele 17. 11.: odměna za plakáty a šíření (čestný titul, bez herní výhody)"
+  },
+  {
+    "id": "enlist-wyatt_r_25-20261118",
+    "cmd": "enlist",
+    "handle": "wyatt_r_25",
+    "faction": 1,
+    "_note": "pokyn uživatele 18. 11.: napsal „concorrrrd“, bot překlep nepoznal (opraveno týž den)"
+  },
+  {
+    "id": "support-cwilliam357-20261118",
+    "cmd": "support",
+    "handle": "cwilliam357",
+    "_note": "Patreon War Bonds (2026-11-18): stužka + zápis do deníku hned, poděkování v novinách 19. 11."
+  },
+  {
+    "id": "inherit-medals-20261118",
+    "cmd": "inheritMedals",
+    "_note": "pokyn uživatele 18. 11.: nástupci padlých podporovatelů dostanou stužku/hvězdu zpět (např. 0__freddie__0)"
+  },
+  {
+    "id": "star-thatdudesicarius-20261119",
+    "cmd": "star",
+    "handle": "thatdudesicarius",
+    "_note": "Patreon Officers' Mess (2026-11-19): hvězda nad vojákem + stužka War Bonds; poděkování v novinách 20. 11."
+  },
+  {
+    "id": "support-dtbutikof-20261119",
+    "cmd": "support",
+    "handle": "dtbutikof",
+    "_note": "Patreon War Bonds (2026-11-19)"
+  },
+  {
+    "id": "support-gndr_bliss-20261119",
+    "cmd": "support",
+    "handle": "gndr_bliss",
+    "_note": "Patreon War Bonds (2026-11-19)"
+  },
+  {
+    "id": "build-dugout-0-20261119",
+    "cmd": "build",
+    "faction": 0,
+    "kind": "dugout",
+    "newsHead": "A second hospital for each side",
+    "newsText": "Orders came down for both armies: dig a second hospital dugout behind the reserve line. Four more beds on each side, and room for more stretchers. The surgeons will be busy.",
+    "_note": "pokyn uživatele 19. 11.: každé straně jednu nemocnici navíc"
+  },
+  {
+    "id": "build-dugout-1-20261119",
+    "cmd": "build",
+    "faction": 1,
+    "kind": "dugout",
+    "newsHead": "A second hospital for each side",
+    "newsText": "",
+    "_note": "pokyn uživatele 19. 11.: každé straně jednu nemocnici navíc (zpráva jen jednou, u první strany)"
+  },
+  {
+    "id": "convert-canal-logistics-20261119",
+    "cmd": "convertReward",
+    "id_obj": "canal",
+    "reward": "logistics",
+    "_note": "pokyn uživatele 19. 11.: kanál nedává bombardování, ale lepší logistiku (Hegemonie 3 dny střílí 2× denně; hráčům jen „better supplies“); oprava do novin 20. 11. Oprava přímo v novinách 19. 11. (amendChronicle), žádná zvláštní zpráva.",
+    "noNews": true
+  },
+  {
+    "id": "amend-canal-20261119",
+    "cmd": "amendChronicle",
+    "day": 11,
+    "find": "For 3 days the guns on the heights will pound the Concord lines, ",
+    "replace": "For 3 days fresh supplies come up the canal: every Hegemony rifle fires 2 times a day, ",
+    "_note": "pokyn uživatele 19. 11.: oprava odměny kanálu přímo v dnešních novinách (výjimka z nedotknutelné kroniky)"
+  },
+  {
+    "id": "amend-canal2-20261119",
+    "cmd": "amendChronicle",
+    "day": 11,
+    "find": "For 3 days fresh supplies come up the canal: every Hegemony rifle fires 2 times a day, ",
+    "replace": "For 3 days better supplies come up Blackwater Canal to the Hegemony line, ",
+    "_note": "pokyn uživatele 19. 11.: hráčům jen „lepší logistika“, ne že střílí víc"
+  },
+  {
+    "id": "amend-canal3-20261119",
+    "cmd": "amendChronicle",
+    "day": 11,
+    "find": "For 3 days better supplies come up Blackwater Canal to the Hegemony line, and for 7 days the high ground keeps the Hegemony safer. ",
+    "replace": "For 3 days better supplies come up Blackwater Canal to the Hegemony line. ",
+    "_note": "pokyn uživatele 19. 11.: u kanálu žádná výšina, jen 3 dny zásob"
+  },
+  {
+    "id": "canal-no-safety-20261119",
+    "cmd": "convertReward",
+    "id_obj": "canal",
+    "reward": "logistics",
+    "noNews": true,
+    "_note": "znovu převést kanál: v.to = den dobytí (žádný bezpečnější týden), logTo zůstává 14"
+  },
+  {
+    "id": "fix-cbour57-20261119",
+    "cmd": "fixEntry",
+    "handle": "cbour57_",
+    "day": 11,
+    "find": "The {side} raiders were in and out in two minutes. At R-S4 they left Konrad Cbour behind, dead on the duckboards.",
+    "replace": "Konrad Cbour went over with the night raiders and never came back. The flare caught Konrad Cbour on the wire, halfway home.",
+    "_note": "pokyn uživatele 19. 11.: oprava rozbitého zápisu (raider dostal text obránce s nevyplněným {side})"
+  },
+  {
+    "id": "amend-mill300-20261119",
+    "cmd": "amendChronicle",
+    "day": 11,
+    "find": "the first side to bring 100 new soldiers takes it.",
+    "replace": "the first side to bring 300 new soldiers takes it.",
+    "_note": "uživatel 19. 11.: Grey Mill na 300 nováčků, srovnat text v dnešních novinách"
+  },
+  {
+    "id": "endsafer-hill304-20261119",
+    "cmd": "endSafer",
+    "id_obj": "hill304"
+  },
+  {
+    "id": "support-sebastiano_maccario-20261119",
+    "cmd": "support",
+    "handle": "sebastiano_maccario"
+  },
+  {
+    "id": "star-rakan_1027-20261119",
+    "cmd": "star",
+    "handle": "rakan_1027"
+  },
+  {
+    "id": "support-scottjseale-20261119",
+    "cmd": "support",
+    "handle": "scottjseale"
+  },
+  {
+    "id": "star-theimperialracoon-20261120",
+    "cmd": "star",
+    "handle": "theimperialracoon"
+  },
+  {
+    "id": "support-edheadl-20261120",
+    "cmd": "support",
+    "handle": "edheadl"
+  },
+  {
+    "id": "restore-role-donaldgregory334-20261120",
+    "cmd": "restoreRole",
+    "handle": "donaldgregory334",
+    "role": "sniper"
+  },
+  {
+    "id": "title-flying_wizzerd-20261120",
+    "cmd": "title",
+    "handle": "flying_wizzerd",
+    "title": "Propagandist of the Concord",
+    "entry": "The major nailed {name}'s posters to every dugout door and had the words read out at the dawn watch. From today {name} is the Propagandist of the Concord. The rifle stays too.",
+    "newsHead": "The Concord has a voice",
+    "newsText": "{name} (@{handle}) spreads the word of the front further than any other soldier. The major named {name} Propagandist of the Concord. \"Together, or not at all,\" the posters say. The men believe it.",
+    "_note": "pokyn uživatele 20. 11.: největší propagandista, stejný titul jako _sebs.c_ za Hegemonii (čestný, bez herní výhody)"
+  },
+  {
+    "id": "inherit-medals-20261120",
+    "cmd": "inheritMedals",
+    "_note": "First Wave nově přechází na nástupce (20. 11.)"
+  },
+  {
+    "id": "first-thousand-20261120",
+    "cmd": "firstThousand",
+    "newsHead": "The First Thousand",
+    "newsText": "A thousand soldiers answered the call before the first snow. From today each of them, and each heir who carries the family name, wears the ribbon of the First Thousand."
+  },
+  {
+    "id": "title-jro_se11-ridge-20261121",
+    "cmd": "title",
+    "handle": "jro_se11",
+    "title": "Hero of Verdel Ridge",
+    "entry": "The medal for Verdel Ridge finally came up the line. On Day 3, Lucien \"Shadow\" Jro was the hundredth man of the Concord, and with him the ridge was theirs. Lucien is gone now, and Cyril after him. The major pinned the medal on {name}: \"It belongs to the family. Wear it for both of them.\"",
+    "newsHead": "A medal for the Jro family",
+    "newsText": "On Day 3, Lucien \"Shadow\" Jro was the hundredth man of the Concord, and Verdel Ridge fell to them. The title never reached him. Lucien and Cyril Jro have both fallen since. Today {name} (@{handle}) carries it for the family: Hero of Verdel Ridge.",
+    "_note": "pokyn uživatele 21. 11.: hrdina první kóty titul nedostal (Verdel Ridge ho ještě nedávala), dodán rodu Jro"
+  },
+  {
+    "id": "dog-zidane_mcnamara-20261121",
+    "cmd": "dog",
+    "handle": "zidane_mcnamara",
+    "_note": "Trench Dog, Patreon Officers' Mess (pokyn uživatele 21. 11.)"
+  },
+  {
+    "id": "dog-flying_wizzerd-20261121",
+    "cmd": "dog",
+    "handle": "flying_wizzerd",
+    "_note": "Trench Dog, Patreon Officers' Mess (pokyn uživatele 21. 11.)"
+  },
+  {
+    "id": "dog-thatdudesicarius-20261121",
+    "cmd": "dog",
+    "handle": "thatdudesicarius",
+    "_note": "Trench Dog, Patreon Officers' Mess (pokyn uživatele 21. 11.)"
+  },
+  {
+    "id": "dog-rakan_1027-20261121",
+    "cmd": "dog",
+    "handle": "rakan_1027",
+    "_note": "Trench Dog, Patreon Officers' Mess (pokyn uživatele 21. 11.)"
+  },
+  {
+    "id": "dog-theimperialracoon-20261121",
+    "cmd": "dog",
+    "handle": "theimperialracoon",
+    "_note": "Trench Dog, Patreon Officers' Mess (pokyn uživatele 21. 11.)"
+  },
+  {
+    "id": "dog-v01py-20261121",
+    "cmd": "dog",
+    "handle": "v01py",
+    "_note": "Trench Dog, Patreon Officers' Mess (bez hvězdy, pes ano) (pokyn uživatele 21. 11.)"
+  },
+  {
+    "id": "dog-sebastiano_maccario-20261121",
+    "cmd": "dog",
+    "handle": "sebastiano_maccario",
+    "_note": "Trench Dog, Patreon Field Post (pokyn uživatele 21. 11.)"
+  },
+  {
+    "id": "dog-scottjseale-20261121",
+    "cmd": "dog",
+    "handle": "scottjseale",
+    "_note": "Trench Dog, Patreon Field Post (pokyn uživatele 21. 11.)"
+  },
+  {
+    "id": "star-w0lfer2210-20261121",
+    "cmd": "star",
+    "handle": "w0lfer2210",
+    "_note": "Patreon Officers' Mess 21. 11. (hvězda + stužka)"
+  },
+  {
+    "id": "dog-w0lfer2210-20261121",
+    "cmd": "dog",
+    "handle": "w0lfer2210",
+    "_note": "Trench Dog, Officers' Mess 21. 11."
+  },
+  {
+    "id": "news-trenchdogs-20261121",
+    "cmd": "news",
+    "h": "Trench dogs reach the front",
+    "text": "Today the first trench dogs came up the line. An Airedale, a German shepherd, Jack Russells, collies and a dachshund now sit beside their soldiers on both sides of the wire. Blue, Spot, Socks, Gyp, Ginger, Bess and Scout have already learned where the rations are kept. The men say a trench with a dog in it feels less like a grave."
+  },
+  {
+    "id": "news-bigger-army-20261121",
+    "cmd": "news",
+    "h": "Why the bigger army bleeds",
+    "text": "The Concord holds the line with more men than the Hegemony, and still loses more of them. Half of its new soldiers came up this week and have not learned where to keep their heads. Crates of Hegemony ammunition come up Blackwater Canal every night, so their gunners never stop to count rounds. And the Concord medics cannot reach every stretcher: too many wounded, too few hands. Numbers alone do not hold a trench. Medics, gunners and luck do."
+  },
+  {
+    "id": "newsedit-mill-300-20261121",
+    "cmd": "newsEdit",
+    "find": "the first side to bring 100 new soldiers takes it",
+    "replace": "the first side to bring 300 new soldiers takes it"
+  },
+  {
+    "id": "logto-canal-20261121",
+    "cmd": "setLogTo",
+    "id_victory": "canal",
+    "to": 13,
+    "_note": "pokyn uživatele 21. 11.: dvojitá palba Hegemonie končí po dnešních novinách (dnes poslední), v novinách nehlásit"
+  },
+  {
+    "id": "newsdrop-jro-20261121",
+    "cmd": "newsDrop",
+    "h": "A medal for the Jro family",
+    "_note": "uživatel: zpětné, do novin nepatří (titul v deníku zůstává)"
+  },
+  {
+    "id": "newsdrop-first1000-20261121",
+    "cmd": "newsDrop",
+    "h": "The First Thousand",
+    "_note": "uživatel: oznámeno včera jinde, při 2 000 hráčích je to zbytečné (odznak zůstává)"
+  },
+  {
+    "id": "star-lewis_edwardss-20261121",
+    "cmd": "star",
+    "handle": "lewis_edwardss",
+    "_note": "Patreon Officers' Mess (2026-11-21): hvězda + stužka"
+  },
+  {
+    "id": "dog-lewis_edwardss-20261121",
+    "cmd": "dog",
+    "handle": "lewis_edwardss",
+    "_note": "Patreon Officers' Mess (2026-11-21): Trench Dog, plemeno a jméno losuje hra"
+  },
+  {
+    "id": "star-viti_w02-20261121",
+    "cmd": "star",
+    "handle": "viti_w02",
+    "_note": "Patreon Officers' Mess (2026-11-21): hvězda + stužka"
+  },
+  {
+    "id": "dog-viti_w02-20261121",
+    "cmd": "dog",
+    "handle": "viti_w02",
+    "_note": "Patreon Officers' Mess (2026-11-21): Trench Dog, plemeno a jméno losuje hra"
+  },
+  {
+    "id": "switch-oran__rozenband-20261121",
+    "cmd": "switchFaction",
+    "handle": "oran__rozenband",
+    "faction": 0,
+    "_note": "Hráč chce k Hegemonii (2026-11-21), chce být ženista: roli si změní převelením po převzetí"
+  },
+  {
+    "id": "star-hawkenram-20261121",
+    "cmd": "star",
+    "handle": "hawkenram",
+    "_note": "Patreon Officers' Mess (2026-11-21): hvězda + stužka"
+  },
+  {
+    "id": "dog-hawkenram-20261121",
+    "cmd": "dog",
+    "handle": "hawkenram",
+    "_note": "Patreon Officers' Mess (2026-11-21): Trench Dog, plemeno a jméno losuje hra"
+  },
+  {
+    "id": "support-rmr7015-20261121",
+    "cmd": "support",
+    "handle": "rmr7015",
+    "_note": "Patreon Field Post (2026-11-21): stužka"
+  },
+  {
+    "id": "dog-rmr7015-20261121",
+    "cmd": "dog",
+    "handle": "rmr7015",
+    "_note": "Patreon Field Post (2026-11-21): Trench Dog, plemeno a jméno losuje hra"
+  },
+  {
+    "id": "news-first-snow-20261122",
+    "cmd": "news",
+    "h": "First snow on the front",
+    "text": "Snow began to fall over no man's land in the night. By dawn the wire was white and the craters had a thin crust of ice. The old hands say this is only the start: more snow next week, and real winter after that. Keep your feet dry and your rifle oiled. The cold kills too."
+  },
+  {
+    "id": "star-countdooku04-20261122",
+    "cmd": "star",
+    "handle": "countdooku04",
+    "_note": "Patreon Officers' Mess (2026-11-22): hvězda + stužka"
+  },
+  {
+    "id": "dog-countdooku04-20261122",
+    "cmd": "dog",
+    "handle": "countdooku04",
+    "_note": "Patreon Officers' Mess (2026-11-22): Trench Dog, plemeno a jméno losuje hra"
+  },
+  {
+    "id": "claim-kq.erenn-2026-11-22",
+    "cmd": "claim",
+    "handle": "kq.erenn",
+    "code": "ENLIST-X25H"
+  },
+  {
+    "id": "star-catatfire-20261123",
+    "cmd": "star",
+    "handle": "catatfire",
+    "_note": "Patreon Officers' Mess (2026-11-23): hvězda + stužka"
+  },
+  {
+    "id": "dog-catatfire-20261123",
+    "cmd": "dog",
+    "handle": "catatfire",
+    "_note": "Patreon Officers' Mess (2026-11-23): Trench Dog, plemeno a jméno losuje hra"
+  },
+  {
+    "id": "amend-wiring-names-d15",
+    "cmd": "amendChronicle",
+    "day": 15,
+    "find": " Caught in the flares: Viktor Mohawk (@sgt.mohawk), badly, Teodor Rozenband (@oran__rozenband), Tobias Flyerz (@flyerz108), badly, Emil Axelnahumury (@axelnahumury), badly, Severin Benson (@moose_benson), Silas Robertdpayne (@robertdpayneiv), gravely, Teodor \"Spark\" Box (@invisible_polish_box), Dietrich Rudransh (@11.rudransh), Felix Dougc (@dougc117), Tobias Vandahinten (@vandahinten), Bastian Fly (@some_like_it_fly), badly, Teodor Joshhposh (@joshhposh), Florian Hunnery (@hunnery707), badly, Bastian Totaltbecksv (@totaltbecksvart), gravely, Walter \"Bones\" Boccadifuoco (@boccadifuocoandrea), Clement \"Spark\" Cbour (@cbour57_), Clement Seif (@slim_seif), badly, Ulrich Ljuliolemosl (@ljuliolemosl), Teodor Jimmysparrow (@jimmysparrow17), badly, Matthias Cashbandicoo (@cashbandicoot3), gravely, Hugo Jonesmann (@jonesmann829), Ivo Fous (@le_photographe_fous), gravely, Henrik \"Shadow\" Hume (@hunnnter_hume), gravely, Dorian \"Lucky\" Ihatethis (@ihatethis1988), gravely, Gideon Hayden (@hayden.dt), Bram \"Parson\" Wyatthohbein (@wyatthohbein), Otto Elitecelebs (@elitecelebs_), badly, Tobias Euphoria (@gndr_euphoria), Konrad Dorf (@hunter_dorf0629), badly, Jonas Kieran (@kim_jong_un_kieran), badly, Hugo Williamagrah (@williamagrah2021), Albin \"Tin\" Thatguy (@thatguy8954), Wendel \"Crow\" Bangnbreach (@bangnbreach), Roland \"Spark\" Nothing (@emir.nothing), badly, Dorian Austintress (@austintress), Bastian Enjoyer (@autism_enjoyer_08), gravely, Emil Galvanooooo (@galvanooooo), Emil Jitzewijnia (@jitzewijnia), Pavel Schizophreni (@schizophrenicwizard), Norbert \"Ghost\" Thembamstel (@thembamstel), Florian Joshbanaka (@joshbanaka), Bastian Vigneaux (@le_vigneaux), Florian Damiendeberr (@damiendeberry), Matthias Cheese (@meme4cheese), badly, Severin Hjansen (@hjansen2024), badly, Silas \"Owl\" Monkeycool (@monkeycool2), badly, Leopold Bohme (@marek.bohme), badly, Jonas Reed (@adam.reed.505523), Emil \"Lucky\" Macwigger (@macwigger2214), badly, Clement Truth (@akshat_truth), Zeno Yjr (@dar_yjr), badly, Quentin \"Crow\" Bannerlordsa (@bannerlordsarp), badly, Walter Nvd (@_nvd87_), Konrad Summer (@summer.l_21), Anselm Romanbhassel (@romanbhassell), badly, Marek Bigpipguy (@bigpipguy), gravely, Jonas Fabian (@itz_fabian0120), gravely, Otto Carlingiti (@carlingiti), badly, Matthias Fejobo (@fejobo), Jakub \"Doc\" Banach (@jordi_banach), Arno Posting (@clussy_posting), Bastian \"Parson\" Wamble (@josh.wamble), Albin Travismac (@travismac78), badly, Roland Jester (@jester.404), badly, Wendel \"Whistle\" Gonzo (@undead_gonzo66), Dorian Procyon (@user_procyon), Marek Dream (@initial_dream8.6), Tobias Jeeves (@jeeves2121), Casimir \"Rabbit\" Murilmoore (@murilmoore.06), Roland Tony (@patriot_tony), Bram Toaster (@glorified_toaster), badly, Lucien Universal (@chamra_universal), Karel Woobster (@woobster1000), badly, Bastian Deltascourge (@deltascourge1), Gideon \"Hollow\" Jokes (@fully_automatic_dark_jokes), badly, Viktor Gazda (@_jakub_gazda_), badly, Leopold Irl (@ragman.irl2), gravely, Oskar \"Spark\" Person (@local_distinguished_person), gravely, Isidor Lcamillo (@lcamillo02), badly, Zeno Hammerthyste (@hammerthysteel), badly, Nils \"Mud\" Tacomeister (@tacomeister), Florian Ldn (@nath_.ldn), Quentin Caeleboldake (@caeleboldaker), Viktor Madhornet (@madhornet70), badly, Otto Sababrouwer (@sababrouwer), badly, Clement List (@list.e.r), Otto Sabrina (@sabrina2000z), badly, Albin Itbebobo (@itbebobo), Cyril Catatfire (@catatfire), gravely, Gideon Ztardvst (@_ztardvst), badly, Leopold \"Tin\" Jake (@jake_81590), Marek Punchworth (@lord_punchworth), Ulrich Alessiosanto (@alessiosantori), Felix Whereewegoin (@whereewegoing), Yann Mixtapethepy (@mixtapethepyromancer), badly, Pavel Chaser (@chaser143), badly, Clement \"Saint\" Xoromevert (@xoromevert), badly, Teodor \"Mud\" Oliverthemag (@oliverthemagicalcheesewizard), Wendel Thewilliampo (@thewilliampoole), gravely, Viktor Eleisson (@kyrie_eleisson), Gustav Clarke (@clarke_070), Oskar Kyamites (@kalamitous_kyamites), Tobias Georgia (@channel17georgia), badly, Benedikt Lzed (@lzed003), gravely, Quentin Alfeo (@ryan.alfeo), gravely, Nils Ewalters (@ewalters120), gravely, Ulrich Pospisilikto (@pospisiliktonda), badly, Jonas \"Shadow\" Edwin (@krielow.edwin), gravely, Norbert Alsnafe (@alsnafe7490), gravely, Lucien Carlson (@nicholas_carlson), gravely, Hugo \"Bones\" Squared (@ez.squared), Severin \"Rabbit\" Hecktic (@hecktic_1), badly, Clement \"Ash\" Norcalz (@norcalz), Otto Taylocirapto (@taylociraptor), Casimir Stgenrex (@1stgenrex), Pavel Hawkenram (@hawkenram), Marek \"Lucky\" Matho (@matho_461), Gideon Phosphor (@white__phosphor), Cyril Ramaci (@dino_ramaci), badly, Benedikt \"Owl\" Valiantlyval (@valiantlyvaliancy), gravely, Wendel Bartdrent (@bartdrent), badly, Marek Paulohwa (@_paulohwa), Karel Sonkeixrp (@sonkeixrp_), badly, Tobias Realvirtuali (@realvirtuality), badly, Dorian Connorgarnoc (@connorgarnock), badly, Viktor Nekopatata (@nekopatata), Oskar \"Crow\" Speckyjp (@speckyjp), Benedikt Daremiamor (@daremiamor), badly, Walter \"Brick\" Tomidonofrio (@tomidonofrio_), Jonas \"Brick\" Ware (@grizzly_ware), Henrik \"Smokes\" Kobold (@tech_kobold), Jonas \"Brick\" Chieftain (@chieftain2155), Severin Bjl (@bjl710), badly, Emil Adxxm (@adxxm), Viktor \"Button\" Chasserant (@axel_chasserant), gravely.",
+    "replace": " Caught in the flares: 90 Hegemony (44 badly), 45 Concord (22 badly).",
+    "_note": "uživatel 23. 11.: noviny bez seznamu jmen"
+  },
+  {
+    "id": "support-undead_gonzo66-20261123",
+    "cmd": "support",
+    "handle": "undead_gonzo66",
+    "_note": "Patreon Field Post (2026-11-23): stužka"
+  },
+  {
+    "id": "dog-undead_gonzo66-20261123",
+    "cmd": "dog",
+    "handle": "undead_gonzo66",
+    "_note": "Patreon Field Post (2026-11-23): Trench Dog, plemeno a jméno losuje hra"
+  },
+  {
+    "id": "star-dale.coop-20261123",
+    "cmd": "star",
+    "handle": "dale.coop",
+    "_note": "Patreon Officers' Mess (2026-11-23): hvězda + stužka"
+  },
+  {
+    "id": "dog-dale.coop-20261123",
+    "cmd": "dog",
+    "handle": "dale.coop",
+    "_note": "Patreon Officers' Mess (2026-11-23): Trench Dog, plemeno a jméno losuje hra"
+  },
+  {
+    "id": "support-ewalters120-20261123",
+    "cmd": "support",
+    "handle": "ewalters120",
+    "_note": "Patreon Field Post (2026-11-23): stužka"
+  },
+  {
+    "id": "dog-ewalters120-20261123",
+    "cmd": "dog",
+    "handle": "ewalters120",
+    "_note": "Patreon Field Post (2026-11-23): Trench Dog, plemeno a jméno losuje hra"
+  },
+  {
+    "id": "star-hay_ant_hud-20261124",
+    "cmd": "star",
+    "handle": "hay_ant_hud",
+    "_note": "Patreon Officers' Mess (2026-11-24): hvězda + stužka"
+  },
+  {
+    "id": "dog-hay_ant_hud-20261124",
+    "cmd": "dog",
+    "handle": "hay_ant_hud",
+    "_note": "Patreon Officers' Mess (2026-11-24): Trench Dog, plemeno a jméno losuje hra"
+  },
+  {
+    "id": "star-hunter_dorf0629-20261124",
+    "cmd": "star",
+    "handle": "hunter_dorf0629",
+    "_note": "Patreon Officers' Mess (2026-11-24): hvězda + stužka"
+  },
+  {
+    "id": "dog-hunter_dorf0629-20261124",
+    "cmd": "dog",
+    "handle": "hunter_dorf0629",
+    "_note": "Patreon Officers' Mess (2026-11-24): Trench Dog, plemeno a jméno losuje hra"
+  },
+  {
+    "id": "raid-jesus.gr9-20261124",
+    "cmd": "raid",
+    "handle": "jesus.gr9",
+    "_note": "ruční přihláška na raid: Instagram jeho komentáře skrývá, API je nevrátí (2026-11-24)"
+  },
+  {
+    "id": "fix-edheadl-letter-d12",
+    "cmd": "fixEntry",
+    "handle": "edheadl",
+    "day": 12,
+    "find": "A letter from home reached Lucien Edheadl before dusk. Lucien Edheadl read it twice and slept a little easier.",
+    "replace": "The mail bag came up with the soup. There was a letter for Lucien Edheadl, and the soup went cold while Lucien Edheadl read it.",
+    "_note": "pokyn uživatele 24. 11.: dopis se v deníku opakoval stejnou větou (naše chyba), přepis na různé věty"
+  },
+  {
+    "id": "fix-edheadl-letter-d13",
+    "cmd": "fixEntry",
+    "handle": "edheadl",
+    "day": 13,
+    "find": "A letter from home reached Lucien Edheadl before dusk. Lucien Edheadl read it twice and slept a little easier.",
+    "replace": "A letter for Lucien Edheadl came up the line that evening. The corporal did not send it back. He put it in his own pocket and said he would hand it over himself.",
+    "_note": "pokyn uživatele 24. 11.: dopis se v deníku opakoval stejnou větou (naše chyba), přepis na různé věty"
+  },
+  {
+    "id": "fix-edheadl-letter-d14",
+    "cmd": "fixEntry",
+    "handle": "edheadl",
+    "day": 14,
+    "find": "A letter from home reached Lucien Edheadl before dusk. Lucien Edheadl read it twice and slept a little easier.",
+    "replace": "The corporal kept his word. The letter he had carried for two days was handed to Lucien Edheadl, who read it standing up, still covered in mud.",
+    "_note": "pokyn uživatele 24. 11.: dopis se v deníku opakoval stejnou větou (naše chyba), přepis na různé věty"
+  },
+  {
+    "id": "fix-edheadl-letter-d15",
+    "cmd": "fixEntry",
+    "handle": "edheadl",
+    "day": 15,
+    "find": "A letter from home reached Lucien Edheadl before dusk. Lucien Edheadl read it twice and slept a little easier.",
+    "replace": "A letter reached Lucien Edheadl in the rain. The ink ran a little, but every word that mattered was still there.",
+    "_note": "pokyn uživatele 24. 11.: dopis se v deníku opakoval stejnou větou (naše chyba), přepis na různé věty"
+  },
+  {
+    "id": "fix-edheadl-letter-d16",
+    "cmd": "fixEntry",
+    "handle": "edheadl",
+    "day": 16,
+    "find": "A letter from home reached Lucien Edheadl before dusk. Lucien Edheadl read it twice and slept a little easier.",
+    "replace": "Lucien Edheadl kept the new letter in a breast pocket all day, and touched the pocket now and then to check it was there.",
+    "_note": "pokyn uživatele 24. 11.: dopis se v deníku opakoval stejnou větou (naše chyba), přepis na různé věty"
+  },
+  {
+    "id": "fix-edheadl-letter-d14b",
+    "cmd": "fixEntry",
+    "handle": "edheadl",
+    "day": 14,
+    "find": "The corporal kept his word. The letter he had carried for two days was handed to Lucien Edheadl, who read it standing up, still covered in mud. ",
+    "replace": "",
+    "_note": "pokyn uživatele 24. 11.: pořadí v zápisu dne 14 (dopis až po návratu)"
+  },
+  {
+    "id": "fix-edheadl-letter-d14c",
+    "cmd": "fixEntry",
+    "handle": "edheadl",
+    "day": 14,
+    "find": "The sergeant crossed the name off the missing list.",
+    "replace": "The sergeant crossed the name off the missing list. The corporal kept his word: the letter he had carried for two days went straight into Lucien Edheadl's muddy hands.",
+    "_note": "pokyn uživatele 24. 11.: pořadí v zápisu dne 14 (dopis až po návratu)"
+  },
+  {
+    "id": "star-iamthreatnotyou-20261125",
+    "cmd": "star",
+    "handle": "iamthreatnotyou",
+    "_note": "Patreon Officers' Mess (2026-11-25): hvězda + War Bonds"
+  },
+  {
+    "id": "dog-iamthreatnotyou-20261125",
+    "cmd": "dog",
+    "handle": "iamthreatnotyou",
+    "_note": "Patreon Officers' Mess (2026-11-25): Trench Dog, plemeno a jméno losuje hra"
+  },
+  {
+    "id": "star-eversonae-20261125",
+    "cmd": "star",
+    "handle": "eversonae",
+    "_note": "Patreon Officers' Mess (2026-11-25): hvězda + War Bonds"
+  },
+  {
+    "id": "dog-eversonae-20261125",
+    "cmd": "dog",
+    "handle": "eversonae",
+    "_note": "Patreon Officers' Mess (2026-11-25): Trench Dog, plemeno a jméno losuje hra"
+  },
+  {
+    "id": "star-gunny1717-20261125",
+    "cmd": "star",
+    "handle": "gunny1717",
+    "_note": "Patreon Officers' Mess (2026-11-25): hvězda + War Bonds"
+  },
+  {
+    "id": "dog-gunny1717-20261125",
+    "cmd": "dog",
+    "handle": "gunny1717",
+    "_note": "Patreon Officers' Mess (2026-11-25): Trench Dog, plemeno a jméno losuje hra"
+  },
+  {
+    "id": "dog-vis.acquillae-20261125",
+    "cmd": "dog",
+    "handle": "vis.acquillae",
+    "_note": "pokyn uživatele 25. 11.: má mít psa (plemeno a jméno losuje hra)"
+  },
+  {
+    "id": "support-grebegue-20261125",
+    "cmd": "support",
+    "handle": "grebegue",
+    "_note": "Patreon Field Post (2026-11-25): stužka"
+  },
+  {
+    "id": "dog-grebegue-20261125",
+    "cmd": "dog",
+    "handle": "grebegue",
+    "_note": "Patreon Field Post (2026-11-25): Trench Dog, plemeno a jméno losuje hra"
+  },
+  {
+    "id": "star-dominicanknght-20261125",
+    "cmd": "star",
+    "handle": "dominicanknght",
+    "_note": "Patreon Officers' Mess (2026-11-25): hvězda + stužka"
+  },
+  {
+    "id": "dog-dominicanknght-20261125",
+    "cmd": "dog",
+    "handle": "dominicanknght",
+    "_note": "Patreon Officers' Mess (2026-11-25): Trench Dog, plemeno a jméno losuje hra"
+  },
+  {
+    "id": "support-dan1hand-20261126",
+    "cmd": "support",
+    "handle": "dan1hand",
+    "_note": "Patreon Field Post (2026-11-26): stužka"
+  },
+  {
+    "id": "dog-dan1hand-20261126",
+    "cmd": "dog",
+    "handle": "dan1hand",
+    "_note": "Patreon Field Post (2026-11-26): Trench Dog, plemeno a jméno losuje hra"
+  },
+  {
+    "id": "endGun-mill-20261126",
+    "cmd": "endGun",
+    "id_gun": "mill",
+    "_note": "Grey Mill gun: naposledy střílí v tahu 26. 11., pak odjede (pokyn uživatele)"
+  },
+  {
+    "id": "fillBeds-20261126",
+    "cmd": "fillBeds",
+    "_note": "Polní nemocnice dostavěna po tahu 26. 11.: nová lůžka obsadí ranění z nosítek"
+  },
+  {
+    "id": "amend-hosp-beds-1-d18",
+    "cmd": "amendChronicle",
+    "day": 18,
+    "find": "10 beds, an operating table",
+    "replace": "20 beds, an operating table",
+    "_note": "uživatel 26. 11.: polní nemocnice má 20 lůžek"
+  },
+  {
+    "id": "amend-hosp-beds-2-d18",
+    "cmd": "amendChronicle",
+    "day": 18,
+    "find": "10 beds, an operating table",
+    "replace": "20 beds, an operating table",
+    "_note": "uživatel 26. 11.: polní nemocnice má 20 lůžek"
+  },
+  {
+    "id": "fillBeds-20261126b",
+    "cmd": "fillBeds",
+    "_note": "po zvětšení polní nemocnice na 20 lůžek obsadit nová lůžka z nosítek"
+  },
+  {
+    "id": "amend-hosp-beds30-1-d18",
+    "cmd": "amendChronicle",
+    "day": 18,
+    "find": "20 beds, an operating table",
+    "replace": "30 beds, an operating table",
+    "_note": "uživatel 26. 11.: polní nemocnice má 30 lůžek"
+  },
+  {
+    "id": "amend-hosp-beds30-2-d18",
+    "cmd": "amendChronicle",
+    "day": 18,
+    "find": "20 beds, an operating table",
+    "replace": "30 beds, an operating table",
+    "_note": "uživatel 26. 11.: polní nemocnice má 30 lůžek"
+  },
+  {
+    "id": "fillBeds-20261126c",
+    "cmd": "fillBeds",
+    "_note": "30 lůžek: obsadit nová lůžka z nosítek"
+  },
+  {
+    "id": "support-winters_ist_hier-20261126",
+    "cmd": "support",
+    "handle": "winters_ist_hier",
+    "_note": "Patreon Officers' Mess (2026-11-26): stužka"
+  },
+  {
+    "id": "star-winters_ist_hier-20261126",
+    "cmd": "star",
+    "handle": "winters_ist_hier",
+    "_note": "Patreon Officers' Mess (2026-11-26): hvězda + stužka"
+  },
+  {
+    "id": "dog-winters_ist_hier-20261126",
+    "cmd": "dog",
+    "handle": "winters_ist_hier",
+    "_note": "Patreon Officers' Mess (2026-11-26): Trench Dog, plemeno a jméno losuje hra"
+  },
+  {
+    "id": "support-hughesjack02-20261126",
+    "cmd": "support",
+    "handle": "hughesjack02",
+    "_note": "Patreon War Bonds (2026-11-26): stužka; voják nalezen přes Google účet (e-mail se nezapisuje)"
+  },
+  {
+    "id": "support-matt.thatoneguy-20261128",
+    "cmd": "support",
+    "handle": "matt.thatoneguy",
+    "_note": "Patreon War Bonds (2026-11-28): stužka"
+  },
+  {
+    "id": "support-zeaglermkt-20261128",
+    "cmd": "support",
+    "handle": "zeaglermkt",
+    "_note": "Patreon Officers' Mess (2026-11-28): stužka"
+  },
+  {
+    "id": "star-zeaglermkt-20261128",
+    "cmd": "star",
+    "handle": "zeaglermkt",
+    "_note": "Patreon Officers' Mess (2026-11-28): hvězda"
+  },
+  {
+    "id": "dog-zeaglermkt-20261128",
+    "cmd": "dog",
+    "handle": "zeaglermkt",
+    "_note": "Patreon Officers' Mess (2026-11-28): Trench Dog, plemeno a jméno losuje hra"
+  },
+  {
+    "id": "support-mszertao-20261128",
+    "cmd": "support",
+    "handle": "mszertao",
+    "_note": "Patreon Officers' Mess (2026-11-28): stužka"
+  },
+  {
+    "id": "star-mszertao-20261128",
+    "cmd": "star",
+    "handle": "mszertao",
+    "_note": "Patreon Officers' Mess (2026-11-28): hvězda"
+  },
+  {
+    "id": "dog-mszertao-20261128",
+    "cmd": "dog",
+    "handle": "mszertao",
+    "_note": "Patreon Officers' Mess (2026-11-28): Trench Dog, plemeno a jméno losuje hra"
+  },
+  {
+    "id": "support-iron__from__ice_-20261129",
+    "cmd": "support",
+    "handle": "iron__from__ice_",
+    "_note": "Patreon Officers' Mess (2026-11-29): Walter Ice, nalezen přes Google účet (e-mail se nezapisuje)"
+  },
+  {
+    "id": "star-iron__from__ice_-20261129",
+    "cmd": "star",
+    "handle": "iron__from__ice_",
+    "_note": "Patreon Officers' Mess (2026-11-29): Walter Ice, nalezen přes Google účet (e-mail se nezapisuje)"
+  },
+  {
+    "id": "dog-iron__from__ice_-20261129",
+    "cmd": "dog",
+    "handle": "iron__from__ice_",
+    "_note": "Patreon Officers' Mess (2026-11-29): Walter Ice, nalezen přes Google účet (e-mail se nezapisuje)"
+  },
+  {
+    "id": "support-daytripper__47-20261129",
+    "cmd": "support",
+    "handle": "daytripper__47",
+    "_note": "Patreon Officers' Mess (2026-11-29)"
+  },
+  {
+    "id": "star-daytripper__47-20261129",
+    "cmd": "star",
+    "handle": "daytripper__47",
+    "_note": "Patreon Officers' Mess (2026-11-29)"
+  },
+  {
+    "id": "dog-daytripper__47-20261129",
+    "cmd": "dog",
+    "handle": "daytripper__47",
+    "_note": "Patreon Officers' Mess (2026-11-29)"
+  },
+  {
+    "id": "support-a_k_biwott-20261129",
+    "cmd": "support",
+    "handle": "a_k_biwott",
+    "_note": "Patreon Field Post (2026-11-29): stužka + pes"
+  },
+  {
+    "id": "dog-a_k_biwott-20261129",
+    "cmd": "dog",
+    "handle": "a_k_biwott",
+    "_note": "Patreon Field Post (2026-11-29): stužka + pes"
+  },
+  {
+    "id": "rewriteWorld-21-20261129",
+    "cmd": "rewriteWorld",
+    "day": 21,
+    "topic": "planeDown",
+    "_note": "29. 11. (uživatel): dnešní zpráva ze světa nahrazena novými texty (téma sestřelené letadlo)"
+  },
+  {
+    "id": "rewrite-third-1",
+    "cmd": "rewriteNews",
+    "day": 25,
+    "h": "The wind carried the papers",
+    "old": "the southern republic that broke away from the Hegemony two years ago.",
+    "text": "a southern colony of Concord that threw off its masters two years ago and has stood alone since."
+  },
+  {
+    "id": "rewrite-third-2",
+    "cmd": "rewriteNews",
+    "day": 25,
+    "h": "What the pages say",
+    "old": "It will join the Hegemony and send its Sand Corps north.",
+    "text": "It will join the Hegemony, the sworn enemy of the lords it fled, and send its Sand Corps north."
+  },
+  {
+    "id": "rewrite-third-3",
+    "cmd": "rewriteNews",
+    "day": 25,
+    "h": "What the pages say",
+    "old": "Its coin and its oil are promised to Concord.",
+    "text": "It has long traded with Concord, and its coin and its oil are promised to Concord now."
+  },
+  {
+    "id": "support-monty.mace-2026-12-04",
+    "cmd": "support",
+    "handle": "monty.mace"
+  },
+  {
+    "id": "dog-monty.mace-2026-12-04",
+    "cmd": "dog",
+    "handle": "monty.mace",
+    "breed": "jackrussell"
+  },
+  {
+    "id": "support-matho_461-2026-12-04",
+    "cmd": "support",
+    "handle": "matho_461"
+  },
+  {
+    "id": "star-matho_461-2026-12-04",
+    "cmd": "star",
+    "handle": "matho_461",
+    "_note": "Patreon Officers' Mess (2026-12-04): hvězda + stužka + pes"
+  },
+  {
+    "id": "dog-matho_461-2026-12-04",
+    "cmd": "dog",
+    "handle": "matho_461",
+    "_note": "Patreon Officers' Mess (2026-12-04): hvězda + stužka + pes"
+  },
+  {
+    "id": "raid-peter_moodster__moodie-20261204",
+    "cmd": "raid",
+    "handle": "peter_moodster__moodie"
+  },
+  {
+    "id": "backfill-kills-20261204",
+    "cmd": "backfillKills"
+  },
+  {
+    "id": "fixnews-orchard-20261205",
+    "cmd": "rewriteNews",
+    "day": 27,
+    "h": "Hegemony took the Bone Quarry",
+    "old": "They will dig for a day. The day after, the mine goes up. The race for the Weeping Orchard opens after the blast: the first side to bring 300 new soldiers takes it.",
+    "text": "They will dig for two days. The mine goes up in the paper after tomorrow's. Sappers of both sides can join: comment DIG under the call.",
+    "_note": "5. 12. (uživatel): bez náhledu dalšího závodu, bez jmen kopáčů, mina podle skutečnosti"
+  },
+  {
+    "id": "dropnews-picks-20261205",
+    "cmd": "dropNews",
+    "day": 27,
+    "h": "Picks under the Concord line"
+  },
+  {
+    "id": "dropnews-orchard-20261205",
+    "cmd": "dropNews",
+    "day": 27,
+    "h": "The race for the Weeping Orchard"
+  },
+  {
+    "id": "mineat-quarry-20261206",
+    "cmd": "mineAt",
+    "mine": "quarry",
+    "at": 29,
+    "_note": "6. 12. (uživatel): kopou 2 dny, výbuch až v novinách 7. 12."
+  },
+  {
+    "id": "opendig-front26-27-20261206",
+    "cmd": "openDig",
+    "media": [
+      "17930379492437149",
+      "18121991846012362"
+    ],
+    "_note": "DIG pod reel-front27 a reel-front26 (neměly dig:true); komentáře s DIG se zpětně projdou jednou"
+  },
+  {
+    "id": "rewrite-mine-20261207",
+    "cmd": "rewriteMine",
+    "file": "data/mine-fix.json"
+  }
 ]
