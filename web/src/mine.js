@@ -9,7 +9,7 @@ import { loadTexture } from './assets.js';
 export function listMines(roster, openX0, openX1) {
   let mines = roster.mines || [];
   const dev = import.meta.env.DEV ? new URLSearchParams(location.search).get('mine') : null;
-  if (dev) mines = dev.split(',').map((p) => { const [f, st, pr] = p.split(':'); const fx = Number(f); const mid = (openX0 + openX1) / 2; return { id: `dev${fx}`, faction: fx, status: st || 'digging', devProgress: pr != null ? Number(pr) : null, blown: st === 'blown' ? { x0: mid - 531, x1: mid + 531, n: 81, crater: { x: mid, y: null, r: 531 } } : null }; });
+  if (dev) mines = dev.split(',').map((p) => { const [f, st, pr] = p.split(':'); const fx = Number(f); const mid = (openX0 + openX1) / 2; return { id: `dev${fx}`, faction: fx, status: st || 'digging', devProgress: pr != null ? Number(pr) : null, blown: st === 'blown' ? { x0: mid - 531, x1: mid + 531, n: 81, crater: { x: mid, y: null, r: 240 } } : null }; });
   return mines;
 }
 const CRATER_RX = 110, CRATER_RY = 62; // poloosy kráteru v px (sprite 96×64 ×2,2 + okraj) při 24 mužích

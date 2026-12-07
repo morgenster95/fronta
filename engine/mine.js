@@ -86,7 +86,7 @@ export function mineBlasts(state, theme, day, X, able) {
       const core = new Set(), ids = new Set();
       for (const s of alive) { const d = Math.hypot(s.pos[0] - cx, s.pos[1] - cy); if (d <= ring && able(s)) { ids.add(s.id); if (d <= R) core.add(s.id); } }
       const secs = [...new Set(alive.filter((s) => s.line === 'front' && Math.hypot(s.pos[0] - cx, s.pos[1] - cy) <= R && s.sector).sort((a, b) => a.pos[0] - b.pos[0]).map((s) => s.sector))];
-      out.push({ mine: m, target: e, ids, core, secs, x0: cx - R, x1: cx + R, crater: { x: cx, y: cy, r: Math.round(R) }, res: { hit: 0, killed: 0 } });
+      out.push({ mine: m, target: e, ids, core, secs, x0: cx - R, x1: cx + R, crater: { x: cx, y: cy, r: Math.round(R * (Cr.vis ?? 0.4)) }, res: { hit: 0, killed: 0 } });
       continue;
     }
     out.push({ mine: m, target: e, ids: new Set(win.map((s) => s.id)), secs: [...new Set(win.map((s) => s.sector))], x0: X(win[0]), x1: X(win.at(-1)), res: { hit: 0, killed: 0 } });
