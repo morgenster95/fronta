@@ -289,6 +289,14 @@ export function startReel({ name, app, cam, life, map, theme, soldiers, ui, tick
       window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
     });
   }
+  if (name === 'front28') {
+    // Day reel Day 28 (7. 12.): výbuch miny pod linií Concordu (reel-front28.js)
+    return import('./reel-front28.js').then(async ({ startDay28Reel }) => {
+      await startDay28Reel({ cam, life, map, theme, soldiers, tex, anims });
+      const frame = window.__reel.frame;
+      window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
+    });
+  }
   if (name === 'front27') {
     // Day reel Day 27 (6. 12.): Gideon Chloe, mina roste, padlí (reel-front27.js)
     return import('./reel-front27.js').then(async ({ startDay27Reel }) => {

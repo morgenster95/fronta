@@ -478,7 +478,7 @@ def build_story(name="story"):
         music = war_score(dur, cue, hits=("state", "cta")) * 0.9 + rain(dur) * 0.3
     elif name in ("storm", "storm2"):  # výzva RAID + Storm Platoon: tichá noc, bubny při výpadu a při jménu čety
         music = war_score(dur, cue, hits=("hook", "jump", "storm", "cta")) * 0.9 + drone(dur) * 0.4 + rain(dur) * 0.05
-    elif name in ("front26", "front27"):  # Day reel Day 26: dobytí lomu, tunel a raid: bubny na zlomech, dron, dopad u výzvy
+    elif name in ("front26", "front27", "front28"):  # Day reel Day 26: dobytí lomu, tunel a raid: bubny na zlomech, dron, dopad u výzvy
         music = war_score(dur, cue, hits=("day", "plan", "raid", "cta")) * 0.85 + drone(dur) * 0.45 + rain(dur) * 0.05
     elif name in ("front25",):  # Day reel Day 25: Mess Hall (teplo), pak jih (napětí): lament + dron, bubny na výzvě
         music = lament(dur) * 0.6 + drone(dur) * 0.5 + war_score(dur, cue, hits=("south", "thanks", "cta")) * 0.7 + rain(dur) * 0.04

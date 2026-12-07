@@ -45,7 +45,7 @@ export async function makeFight({ anims, soldiers, tex = {} }) {
     return { sp, keys: [] };
   }
   // úsek animace: od t0, snímky `fr` rychlostí fps (loop nebo poslední snímek drží), pohyb z (x0,y0) do (x1,y1) za dur
-  const seg = (a, t0, fr, fps, { foot = null, loop = false, from = null, to = null, dur = 0 } = {}) => a.keys.push({ t0, fr, fps, foot, loop, from, to, dur });
+  const seg = (a, t0, fr, fps, { foot = null, loop = false, from = null, to = null, dur = 0, spin = null } = {}) => a.keys.push({ t0, fr, fps, foot, loop, from, to, dur, spin });
 
   return {
     // souboj lopatek: raider strany `side` stojí u obránce už od prvního snímku (žádný pád z nebe), oba se rozmáchnou;
@@ -108,7 +108,7 @@ export async function makeFight({ anims, soldiers, tex = {} }) {
       for (const k of keys) {
         const fr = k.anim ? A(k.key, k.anim, k.dir) : [tex[k.key]?.[k.dir]].filter(Boolean);
         const mv = k.move ? { from: [px, py], to: [k.move[0], k.move[1]], dur: k.move[2] } : { from: [px, py], to: [px, py], dur: 0 };
-        seg(a, k.t0, fr, k.fps || 8, { loop: !!k.loop, ...mv });
+        seg(a, k.t0, fr, k.fps || 8, { loop: !!k.loop, spin: k.spin ?? null, ...mv });
         if (k.move) { px = k.move[0]; py = k.move[1]; }
       }
       a.from = from; a.to = to;
@@ -117,19 +117,20 @@ export async function makeFight({ anims, soldiers, tex = {} }) {
       return a;
     },
     // rekvizita z malého obrázku (canvas), poloha z funkce pos(t) → [x, y] nebo null (neviditelná)
-    prop({ canvas, from, to, pos }) {
+    prop({ canvas, from, to, pos, z = null }) {
       const sp = new Sprite(Texture.from(canvas));
       if (sp.texture.source) sp.texture.source.scaleMode = 'nearest';
       sp.anchor.set(0.5, 0.5); sp.visible = false;
-      props.push({ sp, from, to, pos });
+      props.push({ sp, from, to, pos, z });
     },
+    layer: () => par(), // vrstva herců (reel může nad ni dát vlastní věci)
     update(t) {
       for (const [s, a, b] of hidden) if (s.sprite) s.sprite.visible = !(t >= a && t < b); // skutečný voják ustoupí herci (žádní dva na jednom místě)
       for (const p of props) {
         if (!p.sp.parent) par()?.addChild(p.sp);
         const q = t >= p.from && t < p.to ? p.pos(t) : null;
         p.sp.visible = !!q;
-        if (q) { p.sp.position.set(q[0], q[1]); p.sp.zIndex = q[1] + 50; }
+        if (q) { p.sp.position.set(q[0], q[1]); p.sp.zIndex = p.z ?? q[1] + 50; }
       }
       for (const a of acts) {
         if (!a.sp.parent) par()?.addChild(a.sp); // vrstva vojáků vzniká až se sprity
@@ -140,7 +141,9 @@ export async function makeFight({ anims, soldiers, tex = {} }) {
         if (!k?.fr?.length) { a.sp.visible = false; continue; }
         const i = Math.floor((t - k.t0) * k.fps);
         const tx = k.fr[k.loop ? ((i % k.fr.length) + k.fr.length) % k.fr.length : Math.max(0, Math.min(k.fr.length - 1, i))];
-        if (a.sp.texture !== tx) { a.sp.texture = tx; a.sp.anchor.set(...anchorOf(tx, k.foot)); }
+        if (a.sp.texture !== tx) a.sp.texture = tx;
+        a.sp.anchor.set(...(k.spin != null ? [0.5, 0.6] : anchorOf(tx, k.foot))); // letící voják (spin) se otáčí kolem těžiště
+        a.sp.rotation = k.spin == null ? 0 : Array.isArray(k.spin) ? k.spin[0] + (k.spin[1] - k.spin[0]) * Math.min(1, (t - k.t0) / (k.dur || 1)) : k.spin * Math.min(1, (t - k.t0) / (k.dur || 1));
         if (k.from && k.to) { const u = k.dur ? Math.min(1, (t - k.t0) / k.dur) : 1; a.sp.position.set(k.from[0] + (k.to[0] - k.from[0]) * u, k.from[1] + (k.to[1] - k.from[1]) * u); a.sp.zIndex = a.sp.y + 0.5; }
       }
     },

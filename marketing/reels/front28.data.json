@@ -1,0 +1,22 @@
+{
+ "_": "Day reel Day 28 – noviny 7. 12. 13:00 UTC (state.day 29). Mina Hegemonie pod linii Concordu: 80 zasažených, 48 mrtvých, kráter; padlých 62 H + 113 C (z toho 48 mina), raněných 214 + 332, nováčci 5+6, síla 1224/1344.",
+ "label": 28,
+ "fellH": 62,
+ "fellC": 113,
+ "woundH": 214,
+ "woundC": 332,
+ "strH": 1224,
+ "strC": 1344,
+ "newH": 5,
+ "newC": 6,
+ "hit": 80,
+ "killed": 48,
+ "sappers": [
+  "Gustav Hodnepijumal",
+  "Norbert \"Mole\" Kubawoj",
+  "Bram Caique",
+  "Karel Flyer",
+  "Henrik \"Saint\" Rlhaight",
+  "Jonas Dilloncoll"
+ ]
+}

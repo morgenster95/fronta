@@ -149,7 +149,8 @@ async function boot() {
     }
   }
 
-  const mineScars = applyMineScars({ map, roster, openX0, openX1, T }); // zničený zákop a pytle v kráteru po výbuchu miny
+  const noScars = new URLSearchParams(location.search).get('reel') === 'front28'; // Day reel Day 28: před výbuchem je zákop celý, kráter se objeví ve scéně
+  const mineScars = noScars ? [] : applyMineScars({ map, roster, openX0, openX1, T }); // zničený zákop a pytle v kráteru po výbuchu miny
 
   const app = new Application();
   await app.init({
