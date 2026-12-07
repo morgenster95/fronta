@@ -1,6 +1,6 @@
 # MUD & IRON: světová bible v2 (NÁVRH k odsouhlasení, 7. 12. 2026)
 
-Stav: **NÁVRH**. Páteř je PDF uživatele „Světová bible / World Bible“ (7. 12.); k tomu je přidána kultura a tajemství z prvního návrhu. Nic z toho není ve hře ani v `docs/CANON.md`, dokud to uživatel neodsouhlasí.
+Stav: pracovní odvozenina z `docs/canon/WORLD_BIBLE_user.md` (ta platí vždy před touto). **NÁVRH**. Páteř je PDF uživatele „Světová bible / World Bible“ (7. 12.); k tomu je přidána kultura a tajemství z prvního návrhu. Nic z toho není ve hře ani v `docs/CANON.md`, dokud to uživatel neodsouhlasí.
 **Rozhodnutí uživatele 7. 12.:** hra JE začátek války (Den 1 = první výstřely). Proto **žádné přesné roky ani „třetí zima zákopů“**; minulost je jen relativní („před generacemi“, „v posledních letech před válkou“, „zimu před prvními výstřely“). Kharsun a Zahran se do války připojují teď (děj Dne 4 a dál).
 Texty pro hru jsou anglicky, jednoduchou angličtinou. Pravidla: žádné skutečné země, osoby, roky ani náboženské symboly; ton vážný; nepřítel není zlý; obě strany mají svou pravdu i křivdu.
 Obrázky: mapy v PDF jsou malované (lore ilustrace); pixelové verze pro hru a Gazette až po schválení (vždy náhled před PixelLabem). Skica v naší grafice: `docs/world/world_map.png`.

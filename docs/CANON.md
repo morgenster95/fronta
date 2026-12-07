@@ -1,5 +1,7 @@
 # CANON: co v příbězích MUD & IRON platí (zdroj pravdy pro skill `lore-check`)
 
+> **NEJVYŠŠÍ ZDROJ PRAVDY (uživatel 7. 12.): `docs/canon/WORLD_BIBLE_user.md` (PDF `WORLD_BIBLE_user.pdf`).** Celý canon světa je jeho PDF „Světová bible“. Všechno ostatní (tento soubor, `LORE.md`, `WORLD_BIBLE.md`, `THIRD_POWER.md`) se jí musí podřídit; při konfliktu vyhrává PDF a uživateli se konflikt hlásí. Hra JE začátek války: žádné přesné roky ani „třetí zima zákopů“. Rok se nepíše (v PDF je pod mapou 1916, do textů hry nepatří).
+
 Tohle je **krátký výtah** toho, co je ve hře a v novinách OPRAVDU napsáno a rozhodnuto. Podrobnosti: `docs/LORE.md`, `docs/LEADERS.md`, `docs/WORLD_NEWS.md`, `docs/THIRD_POWER.md`, `docs/MECHANICS.md`.
 Co je tu v sekci „Rozhodnutí“, se nemění bez výslovného pokynu uživatele. Při konfliktu mezi dokumenty platí **později datovaný záznam** a tento soubor; konflikt se uživateli hlásí, ne tiše řeší.
 Po každé nové věci (zpráva ze světa, příběh, video, nová postava, nový stát) připiš řádek do „Deník rozhodnutí“ a do „Otevřená vlákna“, co se musí později splnit.
@@ -8,7 +10,7 @@ Po každé nové věci (zpráva ze světa, příběh, video, nová postava, nov�
 - Fiktivní Velká válka, **Blackwater Basin**, kanál **Blackwater Canal** (jediná vodní cesta mezi severními doly a jižními přístavy). Kóty: Verdel Ridge, Hill 304, Grey Mill, Blackwater Canal, Bone Quarry.
 - **Žádné skutečné země, osoby ani náboženské symboly.** Ton vážný, humor jen drobný a vojenský, nikdy na úkor mrtvých. Nepřítel není „zlý“, je jen na druhé straně drátu.
 - Angličtina jednoduchá, krátké věty, bez britských slov pro US publikum (viz `CLAUDE.md`).
-- **Zeměpis, pozor:** lore říká Hegemonie = průmyslová říše na JIHU, Concord = svaz měst na SEVERU. Hra: Hegemonie je na mapě nahoře (sever), Concord dole (jih). Při psaní **neuváděj světové strany obou domovských zemí**; jižní jsou jen Kharsun, Zahran a „daleký jih“.
+- **Zeměpis (PDF 7. 12.):** Hegemonie na SEVERU, Concord na JIHU (starý `LORE.md` s opačným zněním je přepsán). Východně Korsk (stepi, spižírna Hegemonie), západně za oceánem Valen (zbrojovka Concordu), jihozápad Kharsun, jihovýchod Zahran, Port Ember neutrální ostrov v Nordhaven Sound.
 - Port Ember = neutrální přístav, obchoduje s oběma uhlím a ocelí; přes něj jde i obchod Concordu se Zahranem. Nordhaven Sound = moře, ponorky.
 
 ## Strany a lidé
