@@ -5295,29 +5295,24 @@
       "mineBlown": {
         "multi": true,
         "vane": {
-          "t": [
-            "Marshal von Brandt called the blast under the Concord line the voice of the Hegemony. He thanked the sappers by name and the dead of the enemy not at all.",
-            "The marshal said the mine proves that no trench is safe from the Hegemony. He has ordered the tunnellers to start the next one."
-          ],
+          "t": [],
           "h": []
         },
         "hale": {
           "t": [
-            "President Hale told the league that the blast was a hard blow, and that the soldiers who held the line did their duty. He ordered an inquiry into how the tunnel was missed.",
-            "President Hale visited the wounded at the aid posts. He said the Concord will answer, and that the families will be told the truth."
-          ],
-          "h": []
-        },
-        "wray": {
-          "t": [
-            "Our correspondent heard the blast from the capital. He says the windows shook and nobody could say whose cause it was meant to help.",
-            "Our correspondent reports that both capitals now blame the other for the noise."
+            "President Hale spoke to the league. The blast under the line was a heavy blow, he said, and the whole country mourns every man who fell, by name. He confirmed that the Concord stands with all its allies and will not step back. Ships with iron for the factories have already left the harbor of Zahran, and more steel is ordered through Port Ember. Heavy equipment will now go to the front.",
+            "President Hale told the league that the country mourns for each one of the dead. He thanked the men who held the line, and the families who wait. The alliances of the Concord stand, he said, and its friends in the south have promised ships. Heavy guns and iron for the factories are on the way, and more is ordered through Port Ember."
           ],
           "h": [
-            "The ground spoke",
-            "A hole in the line"
+            "The country mourns",
+            "A day of mourning"
           ]
-        }
+        },
+        "wray": {
+          "t": [],
+          "h": []
+        },
+        "only": "hale"
       },
       "mineCollapsed": {
         "multi": true,
