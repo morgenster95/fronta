@@ -1,0 +1,60 @@
+{
+ "seconds": 46.5,
+ "voice": "en-GB-RyanNeural",
+ "lines": [
+  [
+   0,
+   8.71,
+   "Day twenty eight. For three days, every sapper of the Hegemony dug under the Concord line. Meter by meter, the tunnel crept forward.",
+   "day"
+  ],
+  [
+   8.96,
+   2.3,
+   "Above it, the Concord men could hear the digging.",
+   "quiet"
+  ],
+  [
+   11.51,
+   1.01,
+   "Then the earth went up.",
+   "boom"
+  ],
+  [
+   12.77,
+   2.68,
+   "Men, beams and sandbags flew into the air.",
+   "fly"
+  ],
+  [
+   15.7,
+   3.87,
+   "Eighty Concord men were caught in it. Forty eight did not get up.",
+   "count"
+  ],
+  [
+   19.82,
+   3.8,
+   "The survivors were moved to new posts. The crater will stay.",
+   "after"
+  ],
+  [
+   23.87,
+   11.2,
+   "In the capital, President Hale spoke to the league. The country mourns for every one of them. Heavy guns and ships are on the way. The line will hold. We will answer.",
+   "hale"
+  ],
+  [
+   35.32,
+   4.36,
+   "Today the front lost sixty two Hegemony men, and one hundred thirteen from Concord.",
+   "fell"
+  ],
+  [
+   39.93,
+   3.15,
+   "Pick a side. Comment Hegemony or Concord.",
+   "cta"
+  ]
+ ]
+}
