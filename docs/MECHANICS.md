@@ -767,3 +767,9 @@ Témata `mineDigging` (dnes: maršál podpoří kopání, president věří svý
 
 ### 2026-12-07 Deníkové zápisy obětí miny (NASAZENO)
 Zasažení minou dostávají vlastní texty: `mineLight/mineHeavy/mineCrit` (raněný v zóně zásahu) a `killedMine` (zabit na místě; `wound.mine`) místo textů o granátu. Dnešní výbuch (Day 28) už proběhl se starými texty; staré zápisy se nepřepisují bez výslovného pokynu uživatele.
+
+## 2026-12-07: Změna místa u kamaráda „Move next to a friend“ (NASAZENO, pokyn uživatele; nápad z Discordu #ideas)
+- Karta vlastního vojáka (jen převzatý, živý): tlačítko **Move next to a friend**, hráč napíše IG jméno kamaráda (stejná strana, živý). Web zapíše do profilu `moveTo: "handle:den"` (Firestore pravidla: nové pole `moveTo`, **je nutné je znovu vložit v konzoli**), smyčka (`ingest/poll-comments.mjs`, ~5 min) zavolá `moveToFriend` (`engine/roster.js`): nejbližší volné místo vedle kamaráda (stejná řada má přednost, jinak o 400 px dál), v otevřených sektorech, mimo kráter.
+- **Když je u kamaráda plno** (volné místo dál než 160 px): voják si prohodí místo s nejbližším vojákem **bez účtu** (hráč s účtem se bez ptaní nepřesouvá); prohozený dostane zápis do deníku.
+- Jednou za **3 dny** (`MOVE_COOLDOWN`), role, XP a medaile zůstávají, zápis do deníku „You asked the sergeant to move you next to …“. Žádost platí jen v den odeslání nebo další den. Cizí strana, mrtvý kamarád nebo neexistující jméno: tiše se nic nestane (log smyčky `👥`).
+- Zatím NENÍ: tlačítko „do přední linie“ (víc zabití i rizika), potvrzení kamarádem.

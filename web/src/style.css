@@ -502,3 +502,4 @@ body.reel:not(.show-nav) .hosp-ptr { display: none; }
 #gas-alert em { color: #fff; font-style: normal; font-family: 'Silkscreen', monospace; font-size: 12px; background: #7e3b2a; padding: 0 4px; }
 @keyframes gas-blink { 0% { border-color: #c9c26a; } 100% { border-color: #a33b2b; } }
 body.reel #gas-alert { display: none !important; }
+#card-transfer-box input[type="text"] { font: inherit; padding: 8px 10px; background: var(--panel, #1b1a17); color: inherit; border: 1px solid var(--muted, #6b6152); }

@@ -17,7 +17,7 @@ import { addShell } from '../engine/shells.js';
 import { addPilotApp, undoPilots } from '../engine/pilots.js';
 import { addEntry } from '../engine/soldier.js';
 import { grantDog, revokeDog, renameDog } from '../engine/dog.js';
-import { awardFirstThousand, inheritMedals, switchFaction, grantSupport, grantStar, revokeStar, rewriteSupport, rewriteMine, backfillKills, linkSupport, grantTitle, lateVote, applyComment, parseComment, requestTransfer, applyTransfers, parseRole, wishRole, roleReply, findOwnSoldier, TAKEN } from '../engine/roster.js';
+import { awardFirstThousand, inheritMedals, switchFaction, grantSupport, grantStar, revokeStar, rewriteSupport, rewriteMine, backfillKills, linkSupport, grantTitle, lateVote, applyComment, parseComment, requestTransfer, moveToFriend, applyTransfers, parseRole, wishRole, roleReply, findOwnSoldier, TAKEN } from '../engine/roster.js';
 import { volunteer, raidReply } from '../engine/valley.js';
 import { wiringReturns, joinWiring } from '../engine/wiring.js';
 import { joinGas } from '../engine/gas.js';
@@ -582,6 +582,11 @@ async function main() {
       const p = d.data();
       if (typeof p.bio === 'string') s.bio = p.bio.slice(0, 280);
       if (['he', 'she', 'they'].includes(p.pronoun)) s.pronoun = p.pronoun;
+      // změna místa u kamaráda (7. 12.): „handle:den“, platí jen pro právě běžící den nebo včerejšek; jednou za 3 dny (engine)
+      if (typeof p.moveTo === 'string' && s.status === 'active') {
+        const [fh, dS] = p.moveTo.split(':'), d = Number(dS);
+        if (d === state.day || d === state.day - 1) { const r = moveToFriend(state, theme, loadMap(theme), s, fh); if (r.reason !== 'cooldown') console.log(`👥 přesun k kamarádovi @${s.handle} → @${fh}: ${r.reason}`); }
+      }
       if (typeof p.role === 'string' && requestTransfer(state, s, p.role, theme)) console.log(`žádost o převelení @${s.handle} → ${p.role}`);
       // dopis domů: platí jen den, který právě běží (den války při odeslání); engine ho uplatní v příštím tahu (-15 % zásahů)
       if (Number.isInteger(p.letterDay) && p.letterDay === state.day && s.status !== 'fallen') s.letter = p.letterDay;
