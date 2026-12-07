@@ -1,6 +1,6 @@
 // DOM vrstva: počty, hledání @handle, karta vojáka se služebním záznamem, panel „Enlist“, sdílení.
 import { shardOf } from '../../engine/roster.js';
-import { startClaim, sendTransfer, sendLetter, sendSignup, signInAsOwner, myAccount, signOutHere, signInHere, warmAuth } from './claim.js';
+import { startClaim, sendTransfer, sendMove, sendLetter, sendSignup, signInAsOwner, myAccount, signOutHere, signInHere, warmAuth } from './claim.js';
 import { shareCard } from './share.js';
 import { paperTexture, tornClip } from './paper.js';
 import { initValley } from './valley.js';
@@ -296,6 +296,7 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom }) {
       $('card-share').textContent = 'How to enlist';
       $('card-claim').hidden = true;
       $('card-transfer').hidden = true;
+      $('card-move').hidden = true;
       $('card-transfer-box').hidden = true;
       $('card-transfer-box').innerHTML = '';
       $('card-account').hidden = true;
@@ -328,6 +329,7 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom }) {
     $('card-claim').onclick = () => startClaim(s, theme, toast);
     // převelení: jen převzatý voják, ne důstojník
     $('card-transfer').hidden = true;
+    $('card-move').hidden = true;
     $('card-transfer-box').hidden = true;
     $('card-transfer-box').innerHTML = '';
     $('card-account').hidden = true;
@@ -337,6 +339,7 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom }) {
     const rec = await loadRecord(s.handle);
     if (!rec) return;
     $('card-transfer').onclick = () => openTransfer(s, rec);
+    $('card-move').onclick = () => openMove(s);
     $('card-unit').textContent = rec.unit;
     $('card-sector').textContent = `${rec.sector} · ${theme.lines[rec.line] ?? rec.line}`;
     $('card-enlisted').textContent = dayLabel(rec.enlisted);
@@ -422,6 +425,7 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom }) {
     const h = a?.handle;
     if (h) house.setMe(h); // přihlášený hráč: jeho rod (pamětní listina „My house“, žebříčky „You“)
     $('card-transfer').hidden = !(s.claimed && s.archetype?.id !== 'officer' && h && h === s.handle);
+    $('card-move').hidden = !(s.claimed && s.status === 'active' && h && h === s.handle);
     // dopis domů: jen majitel, jednou za den (denně znovu; kdo ho neodešle, buff nemá)
     const L = $('card-letter'), mine = !!(h && h === s.handle && s.status !== 'fallen');
     L.hidden = !mine;
@@ -549,6 +553,26 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom }) {
         box.innerHTML = `<p><b>Orders sent.</b> If this is your soldier, the transfer to ${role} comes through ${wait ? `in ${days(wait)}` : 'within minutes'}.</p>`;
         toast('Transfer requested');
       }
+    };
+    box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  // změna místa u kamaráda (7. 12.): majitel napíše handle kamaráda ze stejné strany; smyčka ho do ~5 minut přesune na nejbližší volné místo vedle něj (jednou za 3 dny)
+  async function openMove(s) {
+    const box = $('card-transfer-box');
+    const owner = await signInAsOwner(s, toast).catch(() => null);
+    if (!owner || $('card-name').dataset.handle !== s.handle) return;
+    box.innerHTML = '<h3>Move next to a friend</h3><p class="muted">Type your friend\u2019s Instagram name. They must serve on your side. Your sergeant finds the nearest free place beside them. One move per 3 days. Your role and rank stay.</p>' +
+      '<input id="move-friend" type="text" maxlength="31" placeholder="friend\u2019s name, e.g. jane_doe" autocomplete="off" autocapitalize="off" spellcheck="false"><button id="move-go" class="primary">Send orders</button>';
+    box.hidden = false;
+    $('move-go').onclick = async () => {
+      const f = $('move-friend').value.trim().toLowerCase().replace(/^@/, '');
+      if (!/^[a-z0-9._]{1,30}$/.test(f)) { toast('Type your friend\u2019s Instagram name.'); return; }
+      if (f === s.handle) { toast('That is you, soldier.'); return; }
+      $('move-go').disabled = true;
+      const ok = await sendMove(owner, f, roster.day).catch(() => false);
+      if (ok) { box.innerHTML = `<p><b>Orders sent.</b> If ${esc(f)} serves on your side and is alive, you move beside them within minutes. Open your card again to see your new post.</p>`; toast('Move requested'); }
+      else { $('move-go').disabled = false; toast('Orders could not be sent. Try again.'); }
     };
     box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }

@@ -158,6 +158,13 @@ export async function sendTransfer(owner, role) {
   return true;
 }
 
+// Změna místa u kamaráda (7. 12.): zapíše „handle:den“ do profilu majitele; smyčka vojáka přesune na nejbližší volné místo vedle kamaráda (jednou za 3 dny).
+export async function sendMove(owner, friend, day) {
+  const { getFirestore, doc, setDoc, serverTimestamp } = await import('firebase/firestore');
+  await setDoc(doc(getFirestore(owner.app), 'profiles', owner.user.uid), { moveTo: `${friend}:${day}`, updatedAt: serverTimestamp() }, { merge: true });
+  return true;
+}
+
 // Dopis domů (retence): zapíše den války do profilu majitele; smyčka ho přijme jen pro právě běžící den a voják má další noc o 15 % menší riziko zranění.
 // Jeden zápis na hráče a den (~100–1000 zápisů denně, limit Firestore Spark je 20 000).
 export async function sendLetter(owner, day) {

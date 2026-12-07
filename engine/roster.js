@@ -753,6 +753,40 @@ export function rollOfHonour(state, n = 300) {
 // Statická data pro web: kompaktní soupiska + záznamy rozdělené do shardů (načítají se až po kliknutí).
 // --- převelení (výběr povolání převzatým hráčem) ---
 export const TRANSFER_COOLDOWN = 7;
+export const MOVE_COOLDOWN = 3; // změna místa u kamaráda: jednou za 3 dny (7. 12., pokyn uživatele)
+// Přesun vojáka na nejbližší volné místo vedle kamaráda (jeho handle zná každý, souhlas není potřeba). Role, XP, medaile zůstanou.
+// Vrací { ok, reason }; reason: self | notfound | side | cooldown | nofriend | full | ok.
+export function moveToFriend(state, theme, map, s, friend, day = state.day) {
+  const h = String(friend || '').toLowerCase().replace(/^@/, '');
+  const f = state.soldiers.find((o) => o.handle?.toLowerCase() === h);
+  if (!s || s.status !== 'active' || !s.pos) return { ok: false, reason: 'self' };
+  if (!f) return { ok: false, reason: 'notfound' };
+  if (f.id === s.id) return { ok: false, reason: 'self' };
+  if (f.faction !== s.faction) return { ok: false, reason: 'side' };
+  if (f.status === 'fallen' || !f.pos) return { ok: false, reason: 'nofriend' };
+  if (s.moveDay != null && day - s.moveDay < MOVE_COOLDOWN) return { ok: false, reason: 'cooldown' };
+  const taken = new Set(state.soldiers.filter((o) => o.faction === s.faction && o.pos && o.id !== s.id).map((o) => `${o.pos[0]},${o.pos[1]}`));
+  const [from, to] = openRange(map, state.openSectors ?? 8);
+  const free = map.slots[s.faction].filter((x) => x.sector >= from && x.sector < to && !taken.has(`${x.x},${x.y}`) && !inCrater(state, s.faction, x.x, x.y, 1.05));
+  let best = null, bd = Infinity;
+  for (const x of free) { const d = Math.hypot(x.x - f.pos[0], x.y - f.pos[1]) + (x.line === f.line ? 0 : 400); if (d < bd) { bd = d; best = x; } }
+  const place = (o, x) => { o.slot = x.id; o.pos = [x.x, x.y, x.d]; o.sector = x.label; o.line = x.line; o.unit = unitName(o.order); };
+  if (!best || bd > 160) {
+    // u kamaráda je plno: prohoď si místo s nejbližším vojákem bez účtu (hráč s účtem se nepřesouvá bez ptaní)
+    const sw = state.soldiers.filter((o) => o.faction === s.faction && o.status === 'active' && o.pos && !o.ownerUid && o.id !== s.id && o.id !== f.id).sort((p, q) => Math.hypot(p.pos[0] - f.pos[0], p.pos[1] - f.pos[1]) - Math.hypot(q.pos[0] - f.pos[0], q.pos[1] - f.pos[1]))[0];
+    if (sw && (!best || Math.hypot(sw.pos[0] - f.pos[0], sw.pos[1] - f.pos[1]) < bd)) {
+      const mine = { id: s.slot, x: s.pos[0], y: s.pos[1], d: s.pos[2], label: s.sector, line: s.line };
+      best = { id: sw.slot, x: sw.pos[0], y: sw.pos[1], d: sw.pos[2], label: sw.sector, line: sw.line };
+      place(sw, mine);
+      addEntry(sw, day, 'The sergeant swapped your post with a soldier who wanted to serve beside a friend. Same trench, new neighbors.');
+    }
+  }
+  if (!best) return { ok: false, reason: 'full' };
+  place(s, best);
+  s.moveDay = day;
+  addEntry(s, day, `You asked the sergeant to move you next to ${f.name}. The sergeant found you a place in ${best.label}. Friends hold the line better together.`);
+  return { ok: true, reason: 'ok', to: best.label };
+}
 export function requestTransfer(state, s, role, theme) {
   const ok = theme.archetypes.some((a) => a.id === role && a.id !== 'officer' && !a.special);
   if (!ok || !s || !s.claimed || s.archetype === 'officer' || s.archetype === 'pilot') return false;
