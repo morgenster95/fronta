@@ -503,3 +503,8 @@ body.reel:not(.show-nav) .hosp-ptr { display: none; }
 @keyframes gas-blink { 0% { border-color: #c9c26a; } 100% { border-color: #a33b2b; } }
 body.reel #gas-alert { display: none !important; }
 #card-transfer-box input[type="text"] { font: inherit; padding: 8px 10px; background: var(--panel, #1b1a17); color: inherit; border: 1px solid var(--muted, #6b6152); }
+.friend-pick { position: relative; }
+#move-suggest { position: absolute; top: 100%; left: 0; right: 0; margin: 2px 0 0; padding: 0; list-style: none; background: var(--panel); border: 2px solid var(--line); max-height: 30vh; overflow: auto; z-index: 5; }
+#move-suggest li { padding: 6px 10px; cursor: pointer; display: flex; justify-content: space-between; gap: 8px; }
+#move-suggest li:hover { background: #3d3730; }
+#card-transfer-box input[type="text"] { width: 100%; box-sizing: border-box; }

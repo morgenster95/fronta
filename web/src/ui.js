@@ -562,17 +562,37 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom }) {
     const box = $('card-transfer-box');
     const owner = await signInAsOwner(s, toast).catch(() => null);
     if (!owner || $('card-name').dataset.handle !== s.handle) return;
-    box.innerHTML = '<h3>Move next to a friend</h3><p class="muted">Type your friend\u2019s Instagram name. They must serve on your side. Your sergeant finds the nearest free place beside them. One move per 3 days. Your role and rank stay.</p>' +
-      '<input id="move-friend" type="text" maxlength="31" placeholder="friend\u2019s name, e.g. jane_doe" autocomplete="off" autocapitalize="off" spellcheck="false"><button id="move-go" class="primary">Send orders</button>';
+    box.innerHTML = '<h3>Move next to a friend</h3><p class="muted">Start typing your friend\u2019s Instagram name and pick them from the list. They must serve on your side and still be alive. Your sergeant finds the nearest free place beside them. One move per 3 days. Your role and rank stay.</p>' +
+      '<div class="friend-pick"><input id="move-friend" type="text" maxlength="31" placeholder="@friend\u2019s name" autocomplete="off" autocapitalize="off" spellcheck="false"><ul id="move-suggest" hidden></ul></div><p id="move-msg" class="muted"></p><button id="move-go" class="primary" disabled>Send orders</button>';
     box.hidden = false;
-    $('move-go').onclick = async () => {
-      const f = $('move-friend').value.trim().toLowerCase().replace(/^@/, '');
-      if (!/^[a-z0-9._]{1,30}$/.test(f)) { toast('Type your friend\u2019s Instagram name.'); return; }
-      if (f === s.handle) { toast('That is you, soldier.'); return; }
-      $('move-go').disabled = true;
-      const ok = await sendMove(owner, f, roster.day).catch(() => false);
-      if (ok) { box.innerHTML = `<p><b>Orders sent.</b> Within a few minutes your sergeant answers in your diary: either you stand beside ${esc(f)}, or it tells you exactly why not. Open your card again to read it.</p>`; toast('Move requested'); }
-      else { $('move-go').disabled = false; toast('Orders could not be sent. Try again.'); }
+    const inp = $('move-friend'), ul = $('move-suggest'), msg = $('move-msg'), go = $('move-go');
+    let picked = null;
+    const same = (x) => x.faction === s.faction && x.handle && x.handle !== s.handle && x.status !== 4;
+    const pick = (x) => { picked = x; inp.value = `@${x.handle}`; ul.hidden = true; go.disabled = false; msg.textContent = `${x.name} \u00b7 ${x.sector || 'on the line'}`; };
+    inp.addEventListener('input', () => {
+      picked = null; go.disabled = true;
+      const q = inp.value.trim().toLowerCase().replace(/^@/, '');
+      ul.innerHTML = ''; msg.textContent = '';
+      if (q.length < 2) { ul.hidden = true; return; }
+      const hits = [];
+      for (const x of soldiers) if (hits.length < 8 && same(x) && x.handle.toLowerCase().startsWith(q)) hits.push(x);
+      for (const x of soldiers) if (hits.length < 8 && same(x) && !x.handle.toLowerCase().startsWith(q) && x.handle.toLowerCase().includes(q)) hits.push(x);
+      for (const x of hits) { const li = document.createElement('li'); li.innerHTML = `<span>@${esc(x.handle)}</span><span class="muted">${esc(x.name)}</span>`; li.onpointerdown = (e) => { e.preventDefault(); pick(x); }; ul.appendChild(li); }
+      if (!hits.length) {
+        const other = soldiers.find((x) => x.handle?.toLowerCase() === q);
+        msg.textContent = !other ? 'No soldier with that name on your side. Check the spelling and pick from the list.'
+          : other.handle === s.handle ? 'That is you, soldier.'
+          : other.faction !== s.faction ? 'That soldier serves in the other army. Pick someone from your own side.'
+          : 'That soldier has fallen. Pick someone who is alive.';
+      }
+      ul.hidden = !hits.length;
+    });
+    go.onclick = async () => {
+      if (!picked) { msg.textContent = 'Pick your friend from the list first.'; return; }
+      go.disabled = true;
+      const ok = await sendMove(owner, picked.handle.toLowerCase(), roster.day).catch(() => false);
+      if (ok) { box.innerHTML = `<p><b>Orders sent.</b> Within a few minutes your sergeant answers in your diary: either you stand beside ${esc(picked.name)}, or it tells you exactly why not. Open your card again to read it.</p>`; toast('Move requested'); }
+      else { go.disabled = false; toast('Orders could not be sent. Try again.'); }
     };
     box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
