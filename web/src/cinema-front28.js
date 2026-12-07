@@ -45,11 +45,11 @@ export async function makeFront28Scenes(tex = {}, anims = {}) {
       glow(wx(face) - 4, 116, 26, 0.34 + 0.05 * Math.sin(t * 11), '240,170,70');
       px(P.mud2, wx(face) - 3, 101, 4, 28);
       for (let k = 0; k < 7; k++) px(P.sand, wx(face) - 2 + Math.round(hash(k, Math.floor(t * 5), 3) * 6), 104 + Math.round(hash(k, 4, 3) * 24), 1, 1);
-      // ženisté v řadě: všichni kopou a předávají si kbelíky
-      for (let k = 0; k < 6; k++) {
-        const x = face - 8 - k * 17, sx = wx(x); if (sx < -10 || sx > W + 10 || x < 8) continue;
+      // dva ženisté u čelby, oba čelem ke směru kopání (na východ, k Concordu); druhý předává kbelík
+      for (let k = 0; k < 2; k++) {
+        const x = face - 9 - k * 20, sx = wx(x); if (sx < -10 || sx > W + 10 || x < 8) continue;
         const bob = Math.sin(t * 7 + k * 1.7) > 0.6 ? -1 : 0;
-        put(k % 2 ? sp.sapW : sp.sapE, sx, 131 + bob);
+        put(sp.sapE, sx, 131 + bob);
       }
       for (let k = 0; k < 5; k++) { const x = face - 14 - ((t * 24 + k * 31) % 110), sx = wx(x); if (x > 8 && sx > 0 && sx < W) { px(P.ink, sx, 118, 4, 3); px(P.mud3, sx + 1, 116, 2, 2); } } // kbelíky s hlínou míří zpět
       // Concord nahoře naslouchá, až čelba dojde pod jeho zákop

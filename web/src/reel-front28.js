@@ -2,7 +2,7 @@
 // počty obětí, ženisté, zpráva Halea, ztráty a síla fronty, výzva. Herci = puppety (fight-fx.js), sloup hlíny a trosky kreslené v kódu.
 import { CSS as BASE } from './reel-day1.js';
 import { FX_CSS, cues, subtitles, transitions, fxLayers, slam, clamp01, easeOut, dayTitle, win } from './reel-kit.js';
-import { Container, Sprite } from 'pixi.js';
+import { Container, Graphics, Sprite } from 'pixi.js';
 import { makeFight } from './fight-fx.js';
 import { makeCraterTexture } from './mine.js';
 import { makeFront28Scenes } from './cinema-front28.js';
@@ -86,7 +86,7 @@ export async function startDay28Reel({ cam, life, map, theme, soldiers, tex, ani
   const fr = () => window.__front;
   const sub = subtitles(vo);
   const T_BOOM = tt.boom + 0.2; // okamžik výbuchu: uprostřed věty „Then the earth went up.“
-  const fx = transitions([[tt.quiet, 'black', 0.4], [T_BOOM, 'flash'], [T_BOOM, 'punch'], [tt.count, 'black', 0.4], [tt.hale, 'black', 0.6], [tt.fell, 'black', 0.6], [tt.cta, 'black', 0.5]].sort((a, b) => a[0] - b[0]));
+  const fx = transitions([[tt.quiet * 0.62, 'black', 0.3], [tt.quiet, 'black', 0.4], [T_BOOM, 'flash'], [T_BOOM, 'punch'], [tt.count, 'black', 0.4], [tt.hale, 'black', 0.6], [tt.fell, 'black', 0.6], [tt.cta, 'black', 0.5]].sort((a, b) => a[0] - b[0]));
   const SFX = [[tt.day, 'drum', 0], [T_BOOM, 'boom', 1], [T_BOOM + 0.35, 'boom', 1], [tt.count, 'bell', 0], [tt.hale, 'bell', 0], [tt.fell, 'bell', 0], [tt.cta, 'drum', 0], [END - 1.3, 'end', 0]];
 
   document.body.classList.add('reel');
@@ -159,12 +159,22 @@ export async function startDay28Reel({ cam, life, map, theme, soldiers, tex, ani
     fight.prop({ canvas: c, from: T_BOOM + 0.03, to: T_BOOM + 0.03 + dur, pos: (t) => { const u = (t - T_BOOM - 0.03) / dur; return [CX + Math.cos(a) * v * u, CY + Math.sin(a) * v * u * 0.6 - hgt * 4 * u * (1 - u)]; } });
   }
 
+  const T_MAP = tt.quiet * 0.62, EX = CX - 250, EY = 1010; // část 1: tunel roste na mapě od vchodu Hegemonie k zákopu Concordu; část 2: zblízka kopou dva ženisté
+  let tun = null;
+  const tunnel = (t) => { // podzemní chodba nakreslená nad mapou: trámy po 24 px, žhavý konec
+    if (!tun) return; const u = clamp01(t / (T_MAP - 0.5)), len = Math.hypot(CX - EX, CY - EY), n = Math.floor(len * u / 5);
+    tun.clear(); tun.rect(EX - 18, EY - 10, 36, 20).fill(0xb48a55); tun.rect(EX - 12, EY - 6, 24, 12).fill(0x1a1612); // vchod a hromada hlíny
+    for (let i = 0; i < n; i++) { const q = (i * 5) / len, x = EX + (CX - EX) * q, yy = EY + (CY - EY) * q; tun.rect(x - 5, yy - 5, 10, 10).fill(0xb48a55); tun.rect(x - 3, yy - 3, 6, 6).fill(0x1a1612); if (i % 5 === 0) tun.rect(x - 9, yy - 1, 18, 3).fill(0xe2c58a); }
+    const hq = u, hx = EX + (CX - EX) * hq, hy = EY + (CY - EY) * hq; tun.circle(hx, hy, 11 + 2 * Math.sin(t * 9)).fill({ color: 0xd98f3f, alpha: 0.35 }); tun.circle(hx, hy, 5).fill(0xf4d27a);
+    tun.visible = t < T_MAP + 0.1;
+  };
   let shot = 0;
   function frame(t) {
     const f = fx(t);
     // kamera: úsvit nad úsekem, tlak před výbuchem (třas), ráz a odjezd, kráter, přejezd
     let x = CX, y = CY - 30, z = 1.05;
-    if (t < T_BOOM) { const u = clamp01((t - tt.quiet) / (T_BOOM - tt.quiet)); z = 1.05 + 0.35 * u; y = CY - 30 + 20 * u; const tr = Math.max(0, (t - tt.quiet) / (T_BOOM - tt.quiet)); x += (Math.sin(t * 61) + Math.sin(t * 37)) * 2.2 * tr * tr; y += Math.sin(t * 53) * 2.2 * tr * tr; }
+    if (t < T_MAP) { const u = easeOut(clamp01(t / (T_MAP - 0.5))) * 0.6 + 0.4 * clamp01(t / (T_MAP - 0.5)); x = EX + (CX - EX) * u; y = EY + (CY - EY) * u + 40; z = 1.1; }
+    else if (t >= T_MAP && t < T_BOOM) { const u = clamp01((t - tt.quiet) / (T_BOOM - tt.quiet)); z = 1.05 + 0.35 * u; y = CY - 30 + 20 * u; const tr = Math.max(0, (t - tt.quiet) / (T_BOOM - tt.quiet)); x += (Math.sin(t * 61) + Math.sin(t * 37)) * 2.2 * tr * tr; y += Math.sin(t * 53) * 2.2 * tr * tr; }
     else if (t < tt.count) { const u = clamp01((t - T_BOOM) / 4); z = 1.4 - 0.5 * easeOut(u); y = CY - 30 - 60 * easeOut(u); x += Math.sin((t - T_BOOM) * 70) * 5 * Math.exp(-(t - T_BOOM) * 2.4); }
     else { z = 0.8; y = CY; }
     cam.set(x, y, z * (1 + 0.04 * f.punch));
@@ -172,16 +182,21 @@ export async function startDay28Reel({ cam, life, map, theme, soldiers, tex, ani
     const it = site(); if (it) it.box.visible = false; // kráter kreslí rekvizita výš
     if (t >= T_BOOM && !shot) { shot = 1; for (let k = 0; k < 9; k++) setTimeout(() => life.debug?.shell?.(CX + (rnd(k, 1, 40) - 0.5) * 220, CY + (rnd(k, 2, 40) - 0.5) * 120, true), 0); }
     fight.update(t);
-    if (!top) { const L = fight.layer(); if (L?.parent) { top = new Container(); L.parent.parent.addChild(top); top.addChild(craterSp); top.addChild(L); } }
+    if (!top) { const L = fight.layer(); if (L?.parent) { top = new Container(); L.parent.parent.addChild(top); tun = new Graphics(); top.addChild(tun); top.addChild(craterSp); top.addChild(L); } }
     craterSp.visible = t >= T_BOOM + 0.05;
+    tunnel(t);
     paint({ ...f, black: Math.max(f.black, t > END - 0.6 ? clamp01((t - END + 0.6) / 0.5) : 0) }, 0);
     day(t, { n: D.label, sub: 'THE MINE', from: 0.2, to: 2.4, subAt: 1.0 });
     slam($('#f28-count'), t, tt.count + 0.1, tt.after - 0.1, 1.3, -1);
-    const sceneName = t < tt.quiet ? 'dig' : t >= tt.hale && t < tt.fell ? 'speech' : null;
-    if (sceneName === 'dig') { const u = clamp01(t / (tt.quiet - 0.4)); sc.draw('dig', t, u); const k = u < 0.34 ? 0 : u < 0.67 ? 1 : 2, el = $('#f28-dig'); const txt = ['DAY 26<small>THE DIGGING BEGINS</small>', 'DAY 27<small>EVERYONE DIGS</small>', 'DAY 28<small>BEFORE DAWN</small>'][k]; if (el.dataset.k !== String(k)) { el.dataset.k = k; el.innerHTML = txt; } el.style.opacity = t > 2.6 ? win(t, 2.6, tt.quiet - 0.3, 0.3) : 0; }
+    const sceneName = t >= T_MAP && t < tt.quiet ? 'dig' : t >= tt.hale && t < tt.fell ? 'speech' : null;
+    { const el = $('#f28-dig'); let txt = null, k = 0;
+      if (t < T_MAP) { const u = clamp01(t / (T_MAP - 0.5)); k = u < 0.34 ? 0 : u < 0.67 ? 1 : 2; const m = Math.round(Math.hypot(CX - EX, CY - EY) * u * 0.058); txt = [`DAY 26<small>THE DIGGING BEGINS · ${m} M</small>`, `DAY 27<small>EVERYONE DIGS · ${m} M</small>`, `DAY 28<small>${m} M · UNDER THE CONCORD LINE</small>`][k]; }
+      else if (sceneName === 'dig') { k = 3; txt = 'DAY 28<small>BEFORE DAWN</small>'; }
+      if (txt && el.dataset.k !== `${k}:${txt}`) { el.dataset.k = `${k}:${txt}`; el.innerHTML = txt; }
+      el.style.opacity = txt ? (t < T_MAP ? win(t, 2.4, T_MAP - 0.2, 0.3) : win(t, T_MAP, tt.quiet - 0.2, 0.3)) : 0; }
+    if (sceneName === 'dig') sc.draw('dig', t - T_MAP, 0.7 + 0.28 * clamp01((t - T_MAP) / (tt.quiet - T_MAP)));
     else if (sceneName === 'speech') sc.draw('speech', t - tt.hale);
     show('#f28-art', sceneName ? 1 : 0);
-    if (sceneName !== 'dig') $('#f28-dig').style.opacity = 0;
     show('#f28-pres', sceneName === 'speech' ? win(t, tt.hale + 0.3, tt.fell - 0.3, 0.3) : 0);
     slam($('#f28-fell'), t, tt.fell + 0.1, tt.cta - 0.2, 1.3, -1);
     slam($('#f28-new'), t, tt.new + 0.1, tt.cta - 0.2, 1.3, -1);
