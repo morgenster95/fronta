@@ -10,13 +10,5 @@
  "newH": 5,
  "newC": 6,
  "hit": 80,
- "killed": 48,
- "sappers": [
-  "Gustav Hodnepijumal",
-  "Norbert \"Mole\" Kubawoj",
-  "Bram Caique",
-  "Karel Flyer",
-  "Henrik \"Saint\" Rlhaight",
-  "Jonas Dilloncoll"
- ]
+ "killed": 48
 }
