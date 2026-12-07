@@ -1,0 +1,78 @@
+{
+ "seconds": 69.5,
+ "voice": "en-GB-RyanNeural",
+ "lines": [
+  [
+   0,
+   4.9,
+   "Day twenty eight. Before dawn, the ground under the Concord line began to hum.",
+   "day"
+  ],
+  [
+   5.15,
+   4.07,
+   "The men in the trench could hear the digging. Nobody knew how deep it was.",
+   "quiet"
+  ],
+  [
+   9.47,
+   1.01,
+   "Then the earth went up.",
+   "boom"
+  ],
+  [
+   10.73,
+   5.12,
+   "The mine tore the trench apart. Men, beams and sandbags flew into the air.",
+   "fly"
+  ],
+  [
+   16.1,
+   3.87,
+   "Eighty Concord men were caught in it. Forty eight did not get up.",
+   "count"
+  ],
+  [
+   20.22,
+   13.49,
+   "Six Hegemony sappers dug that tunnel. Gustav Hodnepijumal. Norbert Kubawoj. Bram Caique. Karel Flyer. Henrik Rlhaight. And Jonas Dilloncoll.",
+   "names"
+  ],
+  [
+   33.96,
+   3.8,
+   "The survivors were moved to new posts. The crater will stay.",
+   "after"
+  ],
+  [
+   38.01,
+   5.54,
+   "President Hale told the country to mourn. Ships and heavy guns, he said, are on the way.",
+   "hale"
+  ],
+  [
+   43.8,
+   8.75,
+   "A Concord general said the line will hold. The enemy dug under our men, he said, because it cannot beat them above ground. We will answer.",
+   "general"
+  ],
+  [
+   52.8,
+   4.36,
+   "Today the front lost sixty two Hegemony men, and one hundred thirteen from Concord.",
+   "fell"
+  ],
+  [
+   57.41,
+   3.44,
+   "Twelve hundred Hegemony and thirteen hundred Concord are still on the line.",
+   "new"
+  ],
+  [
+   61.1,
+   4.94,
+   "The war goes on. Pick a side. Comment Hegemony or Concord.",
+   "cta"
+  ]
+ ]
+}
