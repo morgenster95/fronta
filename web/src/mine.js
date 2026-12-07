@@ -91,7 +91,7 @@ export function moveFromScars(soldiers, scars) {
   }
 }
 
-export async function initMines({ world, anchor, roster, map, theme, tex, openX0, openX1, V = '' }) {
+export async function initMines({ world, anchor, over, roster, map, theme, tex, openX0, openX1, V = '' }) {
   const mines = listMines(roster, openX0, openX1);
   if (!mines.length) return { update() {}, sites: [] };
   const T = map.tile;
@@ -100,6 +100,8 @@ export async function initMines({ world, anchor, roster, map, theme, tex, openX0
   const aditCol = await loadTexture(`/assets/props/mine_adit_collapsed.png${V}`).catch(() => null);
   const layer = new Container();
   world.addChildAt(layer, world.getChildIndex(anchor) + 1);
+  const craterTop = new Container(); // kráter nad horní vrstvou zákopů: jinak sněhové okraje a pytle z over-vrstvy svítí přes něj jako bílé obdélníky
+  if (over) world.addChildAt(craterTop, world.getChildIndex(over) + 1); else world.addChild(craterTop);
   const lineY = (f, line) => { const ys = map.slots[f].filter((sl) => sl.line === line).map((sl) => sl.y); return ys.length ? ys.reduce((a, b) => a + b, 0) / ys.length : null; };
   const frontY = (f) => { const ys = map.slots[f].filter((sl) => sl.line === 'front').map((sl) => sl.y); return ys.length ? ys.reduce((a, b) => a + b, 0) / ys.length : map.front[f] * T; };
   const items = [];
@@ -108,7 +110,7 @@ export async function initMines({ world, anchor, roster, map, theme, tex, openX0
     const toEnemy = map.front[f] < map.front[e] ? 1 : -1;
     if (m.status === 'blown' && m.blown && crater) {
       // kráter v nepřátelské první linii, natrvalo
-      const box = new Container(); box.x = m.blown.crater ? m.blown.crater.x : Math.round((m.blown.x0 + m.blown.x1) / 2); box.y = m.blown.crater ? (m.blown.crater.y ?? Math.round(frontY(e))) : Math.round(frontY(e)); layer.addChild(box);
+      const box = new Container(); box.x = m.blown.crater ? m.blown.crater.x : Math.round((m.blown.x0 + m.blown.x1) / 2); box.y = m.blown.crater ? (m.blown.crater.y ?? Math.round(frontY(e))) : Math.round(frontY(e)); (m.blown.crater ? craterTop : layer).addChild(box);
       let c;
       if (m.blown.crater) { const ct = makeCraterTexture(m.blown.crater.r); c = new Sprite(ct.tex); c.anchor.set(0.5); c.scale.set(ct.scale); box.addChild(c); items.push({ m, box, fx: null, bits: [] }); continue; } // kruhový kráter z kódu
       c = new Sprite(crater); c.anchor.set(0.5); c.scale.set(2.2 * craterScale(m)); box.addChild(c);
