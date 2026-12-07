@@ -594,7 +594,7 @@ async function main() {
       // přihláška tlačítkem z webu (4. 12.): „RAID:26“ / „WIRE:26“ / „MASK:26“, platí jen pro právě otevřenou výzvu téhož dne
       if (typeof p.signup === 'string' && s.status !== 'fallen') {
         const [kind, dayS] = p.signup.split(':'), day = Number(dayS);
-        const fresh = s.signupSeen !== p.signup; s.signupSeen = p.signup; // vysvětlení do deníku jen jednou za žádost
+        const fresh = s.signupSeen !== p.signup && day >= state.day - 1; s.signupSeen = p.signup; // vysvětlení do deníku jen jednou za žádost
         const open = { RAID: state.raid?.open, WIRE: state.wiring?.open, MASK: state.gas?.open, PILOT: state.pilotCall ? { day: state.day } : null }[kind];
         if (kind === 'PILOT' && open && open.day === day) {
           const ok = addPilotApp(state, { commentId: `web-${s.id}-${day}`, userId: s.id, handle: s.handle, faction: s.faction, text: 'PILOT' });
