@@ -1,5 +1,6 @@
 // Stav světa (soupiska) a jeho změny: komentář → narukování, kód → převzetí, denní tah, export statických dat pro web.
 
+import { showDay } from './day.js';
 import { createSoldier, tickSoldier, heir, selectForStory, addEntry, fallSoldier } from './soldier.js';
 import { dogStories } from './dog.js';
 import { enlistEntry, weatherFor, eventEntry, tplKey, makeBackground, backgroundLine, silenceGuns } from './story.js';
@@ -757,6 +758,22 @@ export const MOVE_COOLDOWN = 3; // změna místa u kamaráda: jednou za 3 dny (7
 // Přesun vojáka na nejbližší volné místo vedle kamaráda (jeho handle zná každý, souhlas není potřeba). Role, XP, medaile zůstanou.
 // Vrací { ok, reason }; reason: self | notfound | side | cooldown | nofriend | full | ok.
 export function moveToFriend(state, theme, map, s, friend, day = state.day) {
+  const r = moveToFriendRaw(state, theme, map, s, friend, day);
+  if (!r.ok && s) {
+    const who = String(friend || '').replace(/^@/, '');
+    const why = {
+      notfound: `nobody named ${who} serves on the front. Check the spelling of the Instagram name and ask again.`,
+      side: `${who} serves in the other army. You can only stand beside a soldier of your own side.`,
+      nofriend: `${who} is not on the line right now (fallen, captured or at the rear camp). Ask again when ${who} is back.`,
+      cooldown: `the sergeant allows one move every ${MOVE_COOLDOWN} days. You can ask again on Day ${showDay(theme, (s.moveDay ?? day) + MOVE_COOLDOWN)}.`,
+      full: 'there is no free place near your friend. Ask again later.',
+      self: s.status === 'active' ? 'you cannot stand beside yourself.' : 'wounded soldiers stay with the medics. Ask again after you are back on the line.',
+    }[r.reason];
+    if (why) addEntry(s, day, `You asked the sergeant to move you next to ${who}, but ${why}`);
+  }
+  return r;
+}
+function moveToFriendRaw(state, theme, map, s, friend, day = state.day) {
   const h = String(friend || '').toLowerCase().replace(/^@/, '');
   const f = state.soldiers.find((o) => o.handle?.toLowerCase() === h);
   if (!s || s.status !== 'active' || !s.pos) return { ok: false, reason: 'self' };

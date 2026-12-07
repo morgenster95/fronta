@@ -583,9 +583,10 @@ async function main() {
       if (typeof p.bio === 'string') s.bio = p.bio.slice(0, 280);
       if (['he', 'she', 'they'].includes(p.pronoun)) s.pronoun = p.pronoun;
       // změna místa u kamaráda (7. 12.): „handle:den“, platí jen pro právě běžící den nebo včerejšek; jednou za 3 dny (engine)
-      if (typeof p.moveTo === 'string' && s.status === 'active') {
+      if (typeof p.moveTo === 'string' && s.status !== 'fallen' && s.moveSeen !== p.moveTo) {
         const [fh, dS] = p.moveTo.split(':'), d = Number(dS);
-        if (d === state.day || d === state.day - 1) { const r = moveToFriend(state, theme, loadMap(theme), s, fh); if (r.reason !== 'cooldown') console.log(`👥 přesun k kamarádovi @${s.handle} → @${fh}: ${r.reason}`); }
+        s.moveSeen = p.moveTo; // každá žádost se vyřídí jednou a vždy dostane odpověď v deníku (úspěch i důvod odmítnutí)
+        if (d === state.day || d === state.day - 1) { const r = moveToFriend(state, theme, loadMap(theme), s, fh); console.log(`👥 přesun k kamarádovi @${s.handle} → @${fh}: ${r.reason}`); }
       }
       if (typeof p.role === 'string' && requestTransfer(state, s, p.role, theme)) console.log(`žádost o převelení @${s.handle} → ${p.role}`);
       // dopis domů: platí jen den, který právě běží (den války při odeslání); engine ho uplatní v příštím tahu (-15 % zásahů)
