@@ -591,7 +591,7 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom }) {
       if (!picked) { msg.textContent = 'Pick your friend from the list first.'; return; }
       go.disabled = true;
       const ok = await sendMove(owner, picked.handle.toLowerCase(), roster.day).catch(() => false);
-      if (ok) { box.innerHTML = `<p><b>Orders sent.</b> Within a few minutes your sergeant answers in your diary: either you stand beside ${esc(picked.name)}, or it tells you exactly why not. Open your card again to read it.</p>`; toast('Move requested'); }
+      if (ok) { box.innerHTML = `<p><b>Orders received. Nothing moves yet.</b> The front reads orders every 5 minutes and the map updates a few minutes after that, so allow up to 10 minutes. Your sergeant then writes in your diary (on this card): either you stand beside ${esc(picked.name)}, or exactly why not. Close and reopen your card in about 10 minutes to see the answer.</p>`; toast('Orders received. Allow up to 10 minutes.'); }
       else { go.disabled = false; toast('Orders could not be sent. Try again.'); }
     };
     box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
