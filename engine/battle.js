@@ -525,12 +525,13 @@ export function battleTick(state, theme, story, day, ctx = {}) {
   const scale = (f) => (D?.per ? Math.max(1, size[f] / D.per) : 1);
   const maxOf = (f) => (!D ? Infinity : Math.round((barrage?.target === f && shelled.size ? D.shellMax ?? Infinity : D.max ?? Infinity) * scale(f)));
   const minOf = (f) => Math.round((D?.min || 0) * scale(f));
-  const bgHit = (s, sev, underShells) => {
+  const bgHit = (s, sev, underShells, mine = false) => {
     wound(s, sev, underShells ? { shell: true } : {});
     if (underShells) { shellHits.push(s); stats[s.faction].hits.shell++; } else stats[s.faction].hits.bg++;
     const kind = hitKind(sev);
     const bullet = `bullet${kind.slice(3)}`;
-    const k2 = underShells && story[`shell${kind.slice(3)}`] ? `shell${kind.slice(3)}`
+    const k2 = mine && story[`mine${kind.slice(3)}`] ? `mine${kind.slice(3)}`
+      : underShells && story[`shell${kind.slice(3)}`] ? `shell${kind.slice(3)}`
       : silent && story[bullet] && rngFor(s.id, 'quiet', day)() < 0.5 ? bullet : kind;
     ev(s, sev === 'light' ? 'hit' : 'wounded', eventEntry(k2, s, day, theme, story, {}, today));
   };
@@ -552,11 +553,11 @@ export function battleTick(state, theme, story, day, ctx = {}) {
       ? cfg.shell.hit * (cfg.line[s.line] ?? 1) * (1 - cfg.buildings.sandbags.cover * count(side, 'sandbags')) * (1 - (R.signaller.counterShell || 0) * sig) * (ctx.shellOf?.(s) ?? 1)
       : cfg.hit * coverOf(s) * (ctx.dangerOf?.(s) ?? 1) * (barrage?.target === s.faction ? cfg.barrage : 1) * (1 - own); // spojař poblíž: telefon k vlastnímu dělostřelectvu, protipalba
     if (rand() >= p) continue;
-    if (core && rand() < (cfg.mine.coreKill ?? 0)) { bgHit(s, 'crit', true); s.wound.outright = 'shell'; mf.res.hit++; mf.res.killed++; continue; } // střed kráteru: smrt na místě
-    bgHit(s, severity(s, underShells ? cfg.shell.severity : cfg.severity, rand, underShells), underShells);
+    if (core && rand() < (cfg.mine.coreKill ?? 0)) { bgHit(s, 'crit', true, true); s.wound.outright = 'shell'; s.wound.mine = true; mf.res.hit++; mf.res.killed++; continue; } // střed kráteru: smrt na místě
+    bgHit(s, severity(s, underShells ? cfg.shell.severity : cfg.severity, rand, underShells), underShells, !!mf);
     // přímý zásah granátem (battle.shell.kill): kritický zásah pod granáty může zabít na místě, lůžko ani medik nepomůže
     if (underShells && s.wound?.sev === 'crit' && cfg.shell.kill && rand() < (mf ? cfg.mine.kill ?? cfg.shell.kill : gf ? cfg.gun.kill ?? cfg.shell.kill : cfg.shell.kill)) s.wound.outright = 'shell';
-    if (mf) { mf.res.hit++; if (s.wound?.outright) mf.res.killed++; } else if (gf) { gf.res.hit++; if (s.wound?.outright) gf.res.killed++; }
+    if (mf) { mf.res.hit++; if (s.wound?.outright) { mf.res.killed++; s.wound.mine = true; } } else if (gf) { gf.res.hit++; if (s.wound?.outright) gf.res.killed++; }
   }
   // zprávy o minách z kóty (theme.race.mine)
   for (const mb of mineFire) {
@@ -607,7 +608,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
     for (const s of state.soldiers.filter((x) => x.faction === f && x.wound?.outright)) {
       const how = s.wound.outright, by = s.wound.by;
       delete s.wound.outright;
-      const key = how === 'raid' ? (s.wound.back ? 'nightRaidFell' : 'nightRaidKilled') : how === 'shot' ? 'killedShot' : how === 'gas' ? 'killedGas' : 'killedShell'; // raider padlý na cestě zpět má vlastní texty (19. 11.: dřív dostal text obránce)
+      const key = how === 'raid' ? (s.wound.back ? 'nightRaidFell' : 'nightRaidKilled') : how === 'shot' ? 'killedShot' : how === 'gas' ? 'killedGas' : s.wound.mine && story.killedMine ? 'killedMine' : 'killedShell'; // raider padlý na cestě zpět má vlastní texty (19. 11.: dřív dostal text obránce)
       die(s, story[key] ? key : 'diedNoBed', how === 'raid' ? 'shot' : how, by ? { target: by.name, targetHandle: by.handle, side: short(theme, by.faction) } : {}, how === 'raid');
     }
     const place = () => {

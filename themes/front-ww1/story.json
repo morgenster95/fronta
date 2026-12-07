@@ -5489,5 +5489,31 @@
     "Steam rose from the water jacket. {name} fed the belt with one hand and held the hot pipe away with a cloth.",
     "{name} fired until the paint on the barrel started to smoke. The loader cursed and ran for more water.",
     "The gun began to cough and spit. {name} stopped, counted to sixty, and started again. It took a minute that felt like an hour."
+  ],
+  "mineLight": [
+    "Before dawn the ground under {sector} jumped. {name} was thrown against the wall of the trench. {He} came round with a ringing head, dirt in {his} mouth and a cut across the hand. {He} stayed at {his} post.",
+    "The enemy mine went up under the line near {sector}. {name} was knocked flat by the shock, and the whole trench shook around {him}. Bruised and deaf, {he} got up and picked up {his} rifle.",
+    "The earth heaved and a wall of dirt came down on {name} at {sector}. The men pulled {him} out by the coat. {He} could not hear for a day, but {he} could still hold a rifle.",
+    "{name} was asleep at {sector} when the mine went off. {He} woke up in the dark under a fallen beam, bruised all over, and crawled out on {his} own."
+  ],
+  "mineHeavy": [
+    "The mine tore the ground open near {sector}. {name} was buried to the chest when the trench wall fell in. The men dug with their hands and carried {him} out with a broken leg.",
+    "A great blast lifted the trench at {sector}. {name} was thrown into the air and landed hard. The bearers took {him} away on a groundsheet, and {he} did not say a word.",
+    "The mine went up at dawn and {name} was caught at {sector}. {His} legs were pinned under a beam. It took six men to lift it, and {he} was carried to the aid post white as chalk.",
+    "{name} was hurt when the ground blew up under {sector}. Splinters, stones and frozen earth hit {him} like a hail of iron. {He} was taken to the stretchers, awake and shaking."
+  ],
+  "mineCrit": [
+    "The mine blew up under {sector}, and {name} was lifted out of the trench with the sandbags. The men found {him} in the churned earth, barely alive. Every minute counts now.",
+    "The ground fell away under {sector}. {name} was buried when the walls came down. They dug {him} out alive, but the medics did not like what they saw.",
+    "A mine under the line at {sector}. {name} was thrown against a beam and buried under the planks. {He} was pulled out breathing, and the bearers ran.",
+    "The blast came from below, with no warning. {name} was at {sector} when the trench opened. The men found {him} in the dirt, hurt in many places, still holding on."
+  ],
+  "killedMine": [
+    "The mine went up at dawn under {sector}. {name} was in the trench when the ground opened. The men dug for hours and found nothing but {his} helmet.",
+    "A mine blew the line apart at {sector}. {name} was killed in the blast. Nothing was left of the dugout, and the bearers had no one to carry.",
+    "The earth lifted under {sector} and came down again as a crater. {name} was gone before the dust settled. The sergeant wrote {his} name in the book that night.",
+    "{name} died when the enemy mine went off under {sector}. The trench, the dugout and the men in it were thrown into the air. The crater is where {his} post used to be.",
+    "The ground opened without a sound at first. {name} was at {sector}, and the mine took {him} with the whole stretch of trench. Only the crater is left.",
+    "The enemy had dug under {sector} for days. When the mine went up, {name} did not have time to run. The squad stood at the edge of the crater and said nothing."
   ]
 }
