@@ -7,7 +7,8 @@
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { ROOT, loadTheme, loadState, stateFromGit } from './lib.mjs';
-import { dailyTick } from '../engine/roster.js';
+import { dailyTick, relocateFromCraters } from '../engine/roster.js';
+import { loadMap } from './lib.mjs';
 import { battlePublic } from '../engine/battle.js';
 import { activeObservation, activeBarrage } from '../engine/race.js';
 
@@ -31,6 +32,8 @@ const snap = (f) => {
 };
 const pre = [snap(0), snap(1)];
 dailyTick(s, theme, story);
+const relocated = relocateFromCraters(s, theme, loadMap(theme));
+if (relocated) console.log(`💥 kráter: ${relocated} přeživších přesunuto`);
 const short = (f) => theme.factions[f].name.replace(/^The /, '');
 const out = [];
 const p = (l = '') => out.push(l);

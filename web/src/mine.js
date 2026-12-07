@@ -13,7 +13,7 @@ export function listMines(roster, openX0, openX1) {
   return mines;
 }
 const CRATER_RX = 110, CRATER_RY = 62; // poloosy kráteru v px (sprite 96×64 ×2,2 + okraj) při 24 mužích
-const craterScale = (m) => Math.max(0.9, Math.min(2.4, Math.sqrt((m.blown?.n || 24) / 24))); // velká mina = větší kráter
+const craterScale = (m) => (m.blown?.crater ? m.blown.crater.r / CRATER_RX : Math.max(0.9, Math.min(2.4, Math.sqrt((m.blown?.n || 24) / 24)))); // velká mina = větší kráter
 
 // Jizva po výbuchu (5. 12.): v kráteru zmizí zákop, pytle, dřevěné kryty i drát, stanoviště se zruší a vojáci se přesunou k okraji.
 // Volá se PŘED vykreslením terénu (mění map.grid a map.slots) a PŘED rozdělením neobsazených stanovišť.
@@ -23,9 +23,11 @@ export function applyMineScars({ map, roster, openX0, openX1, T }) {
     if (m.status !== 'blown' || !m.blown) continue;
     const e = 1 - m.faction, tile = map.tile;
     const ys = map.slots[e].filter((sl) => sl.line === 'front').map((sl) => sl.y);
-    const cy = ys.length ? ys.reduce((a, b) => a + b, 0) / ys.length : map.front[e] * tile;
-    const cx = Math.round((m.blown.x0 + m.blown.x1) / 2);
-    const sc = craterScale(m), RX = CRATER_RX * sc, RY = CRATER_RY * sc;
+    let cy = ys.length ? ys.reduce((a, b) => a + b, 0) / ys.length : map.front[e] * tile;
+    if (m.blown.crater) cy = m.blown.crater.y;
+    const cr = m.blown.crater; // kruhový kráter ze serveru (7. 12.): stejný střed a poloměr jako přesun vojáků v enginu
+    const cx = cr ? cr.x : Math.round((m.blown.x0 + m.blown.x1) / 2);
+    const sc = craterScale(m), RX = cr ? cr.r : CRATER_RX * sc, RY = cr ? cr.r : CRATER_RY * sc;
     scars.push({ e, cx, cy, rx: RX, ry: RY });
     for (let ty = Math.floor((cy - RY) / tile); ty <= Math.ceil((cy + RY) / tile); ty++) {
       for (let tx = Math.floor((cx - RX) / tile); tx <= Math.ceil((cx + RX) / tile); tx++) {
@@ -72,7 +74,7 @@ export async function initMines({ world, anchor, roster, map, theme, tex, openX0
     const toEnemy = map.front[f] < map.front[e] ? 1 : -1;
     if (m.status === 'blown' && m.blown && crater) {
       // kráter v nepřátelské první linii, natrvalo
-      const box = new Container(); box.x = Math.round((m.blown.x0 + m.blown.x1) / 2); box.y = Math.round(frontY(e)); layer.addChild(box);
+      const box = new Container(); box.x = m.blown.crater ? m.blown.crater.x : Math.round((m.blown.x0 + m.blown.x1) / 2); box.y = m.blown.crater ? m.blown.crater.y : Math.round(frontY(e)); layer.addChild(box);
       const c = new Sprite(crater); c.anchor.set(0.5); c.scale.set(2.2 * craterScale(m)); box.addChild(c);
       const lip = new Graphics();
       for (let k = 0; k < 40; k++) { const a = (k / 40) * Math.PI * 2, r = (70 + ((k * 37) % 23)) * craterScale(m); lip.rect(Math.round(Math.cos(a) * r * 1.3), Math.round(Math.sin(a) * r * 0.75), 3 + (k % 3), 2 + (k % 2)).fill(k % 3 ? 0x3d3730 : 0x524a3f); }

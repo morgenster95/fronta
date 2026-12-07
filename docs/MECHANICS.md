@@ -757,3 +757,10 @@ Témata `mineDigging` (dnes: maršál podpoří kopání, president věří svý
 
 ## 2026-12-06: Tunel na mapě roste od výhry do výbuchu a živě (NASAZENO)
 `web/src/mine.js`: délka tunelu = čas od novin s výhrou (`won + 1`) do novin s výbuchem (`at`), plynule po hodinách (0 % → 92 % vzdálenosti k nepřátelské linii), přepočet každou minutu i při otevřené hře. Dřív se počítalo od `won` a jen při načtení.
+
+## 2026-12-07 Kruhový kráter miny a přesun přeživších (NASAZENO, uživatel: „dnes po rollu už musí být kráter a přesuny“)
+- **Kráter je kruh** (`theme.battle.mine.crater`): střed = střed nejhustšího okna první linie, posunutý o 44 % cesty k záloze (aby pokryl všechny čtyři řady: přední, podpora, spoje, záloha), poloměr 420 px (24 m) + 3 px za kopáče vítěze (max 620). Zasahuje všechny řady, střílí stejně všichni.
+- **Jádro** (≤ poloměr): zásah 95 %, z toho 80 % smrt na místě (`coreHit`, `coreKill`). **Prstenec** (do 1,6× poloměru): zásah 55 % (`ringHit`) běžnou závažností. Cíl uživatele ~60 mrtvých; nanečisto (stav 7. 12.): 80 zasažených, ~49–57 zabito na místě, Concord celkem ~110 padlých za den (zbytek běžný boj).
+- **Přesun:** zničená místa v kráteru zanikají (nikdo tam nenarukuje, `placeSoldier`), přeživší se v `relocateFromCraters` (roster.js, volá `ingest/daily-tick.mjs` po denním tahu) přesunou na nejbližší volné místo mimo kráter na libovolné řadě (v praxi spoje a záloha; přední linie je kolem plná). Zápis do deníku „The mine tore up the ground under your place in the trench. The sergeant moved you to a new post.“ Sektor se v textech nemění.
+- **Web:** kráter se kreslí ve středu a s poloměrem ze serveru (`blown.crater`), terén a stanoviště uvnitř zanikají (`web/src/mine.js`).
+- **Návrh (NENÍ postaveno):** změna místa u kamaráda: karta „Move next to a friend“, nejbližší volné místo vedle něj, stejná řada, jednou za 3 dny, XP a role zůstanou. Tlačítko „do přední linie“ (víc zabití i rizika) taky jen návrh.
