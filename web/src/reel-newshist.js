@@ -82,7 +82,9 @@ export async function startNewsHistReel({ cam, life, map, soldiers, tex = {}, an
   // ---- sprity hry pro scény
   const NIGHT = 'rgba(30,36,72,0.34)', LAMP = 'rgba(150,90,30,0.14)';
   const A = (k, a, d, tint) => (anims[k]?.[a]?.[d] || []).map((t) => sprite(t, tint));
-  const SP = { walkW: A('hegemony', 'walk', 'west', NIGHT), standS: sprite(tex.hegemony?.south, LAMP), standN: sprite(tex.concord?.north, LAMP) };
+  const SP = { walkW: A('hegemony', 'walk', 'west', NIGHT), standS: sprite(tex.hegemony?.south, LAMP), standN: sprite(tex.concord?.north, LAMP),
+    heg: { idle: A('hegemony', 'idle', 'south', NIGHT), duck: A('hegemony', 'duck', 'south', NIGHT), walkE: A('hegemony', 'walk', 'east', NIGHT), walkW: A('hegemony', 'walk', 'west', NIGHT) },
+    con: { idle: A('concord', 'idle', 'north', NIGHT), duck: A('concord', 'duck', 'north', NIGHT), walkE: A('concord', 'walk', 'east', NIGHT), walkW: A('concord', 'walk', 'west', NIGHT) } };
   const prop = async (u, tint) => tinted(await loadImage(u).catch(() => null), tint);
   const PR = { wire: await Promise.all([0, 1, 2, 3].map((i) => prop(`/assets/props/wire_broken_${i}.png`, 'rgba(30,36,72,0.12)'))), crater: await prop('/assets/props/crater_m.png', NIGHT), craterS: await prop('/assets/props/crater_s.png', NIGHT), craterW: await prop('/assets/props/crater_water.png', NIGHT), picket: await prop('/assets/props/screw_picket_0.png', NIGHT) };
   const plane = tinted(planeKh, NIGHT);
@@ -142,12 +144,12 @@ export async function startNewsHistReel({ cam, life, map, soldiers, tex = {}, an
   const root = document.createElement('div'); root.id = 'rh';
   root.innerHTML = `<canvas id="rh-c" width="${RW}" height="${RH}"></canvas><div id="rh-vig"></div>
 <div id="rh-day"></div>
-<div id="rh-title"><div class="a">MUD <b>&amp;</b> IRON</div><div class="b">WHY THIS WAR STARTED</div></div>
+<div id="rh-title"><div class="a">MUD <b>AND</b> IRON</div><div class="b">WHY THIS WAR STARTED</div></div>
 <div id="rh-card"></div><div id="rh-sub"></div>
-<div id="rh-end"><div class="logo">MUD <b>&amp;</b> IRON</div>
+<div id="rh-end"><div class="logo">MUD <b>AND</b> IRON</div>
  <div class="sides"><div class="side heg"><div class="emb">&#9632;</div><div class="n">THE HEGEMONY</div><div class="m">Order holds the line.</div></div>
  <div class="side con"><div class="emb">&#9733;</div><div class="n">THE CONCORD</div><div class="m">Together we hold.</div></div></div>
- <div class="url">mudandiron.app</div><div class="how">Follow &amp; comment HEGEMONY or CONCORD to enlist</div></div>`;
+ <div class="url">mudandiron.app</div><div class="how">Follow and comment HEGEMONY or CONCORD to enlist</div></div>`;
   document.body.appendChild(root);
   const cv = root.querySelector('#rh-c'), g = cv.getContext('2d');
   const paint = fxLayers(root);
@@ -251,8 +253,17 @@ export async function startNewsHistReel({ cam, life, map, soldiers, tex = {}, an
     // zákopy nahoře (Hegemonie) a dole (Concord): pytle a vojáci, kteří jen sledují oheň
     const bags = (y) => { for (let x = 0; x < 240; x += 6) { g.fillStyle = '#0e0d0c'; g.fillRect(x, y, 6, 4); g.fillStyle = (x / 6) % 2 ? '#857a68' : '#6b6152'; g.fillRect(x + 1, y + 1, 4, 2); } };
     bags(0); bags(131);
-    if (SP.standS) for (let k = 0; k < 8; k++) g.drawImage(SP.standS, 20 + k * 28, -10);
-    if (SP.standN) for (let k = 0; k < 8; k++) g.drawImage(SP.standN, 34 + k * 28, 112);
+    // vojáci v obou zákopech se hýbou: střídají stání, krčení a chůzi podél zákopu (nikdo nestojí zkamenělý), po zřícení letadla se otáčejí k vraku a krčí
+    const alive = (set, k, x0, y0, seed, dirE) => {
+      const ph = t * 0.35 + seed * 1.7, mode = Math.floor(ph) % 4, pu = ph - Math.floor(ph);
+      const walkers = seed % 3 === 0, fw = walkers ? (Math.floor(ph / 4) % 2 ? set.walkW : set.walkE) : null;
+      let frames, x = x0;
+      if (walkers && fw.length) { frames = fw; x = x0 + (Math.floor(ph / 4) % 2 ? -1 : 1) * (pu + (mode % 4) * 1) * 6; }
+      else if (t > tt.plane + 0.4 && mode === 1 && set.duck.length) frames = set.duck; else frames = set.idle;
+      if (!frames?.length) return;
+      const f = frames[Math.floor(t * 6 + seed) % frames.length]; g.drawImage(f, Math.round(x), y0 - f.height + 30 + (set === SP.heg ? -4 : 2));
+    };
+    for (let k = 0; k < 8; k++) { alive(SP.heg, k, 20 + k * 28, 10, k, 1); alive(SP.con, k, 34 + k * 28, 116, k + 3, 0); }
     // vrak: letadlo se sklopeným křídlem, kouř a plameny, světlo ohně
     g.save(); g.translate(PX + 48, PY + 48); g.rotate(-0.38); g.drawImage(plane, -48, -48); g.restore();
     g.globalCompositeOperation = 'lighter'; for (let r = 8; r < 70; r += 8) { g.fillStyle = `rgba(217,143,63,${(0.045 * fire * (70 - r)) / 40})`; g.fillRect(PX + 48 - r, PY + 48 - r, r * 2, r * 2); } g.globalCompositeOperation = 'source-over';
