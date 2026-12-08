@@ -1,0 +1,102 @@
+{
+ "seconds": 164.5,
+ "voice": "en-GB-ThomasNeural",
+ "lines": [
+  [
+   1.2,
+   7.94,
+   "Before the trenches, there was a canal. One waterway linking two worlds that never liked each other, but could not live without each other.",
+   "canal"
+  ],
+  [
+   9.39,
+   15.95,
+   "The Hegemony had coal, iron, and steel. The Concord had grain, ports, and ships. For eighty years, barges moved coal one way, and bread the other. Both sides grew rich. Both sides got trapped.",
+   "trade"
+  ],
+  [
+   25.59,
+   10.93,
+   "Two years ago, the Concord lost its colony in the far south, fell into debt, and raised the tolls. Then, one winter night, the League voted to shut the locks for thirty days.",
+   "locks"
+  ],
+  [
+   36.77,
+   9.24,
+   "To them, it was leverage. To Marshal von Brandt and the Hegemony, it was a death sentence. If the Machine stops, its cities starve.",
+   "locks2"
+  ],
+  [
+   46.26,
+   5.99,
+   "Von Brandt did not negotiate. He sent divisions into the fog to open the locks by force.",
+   "force"
+  ],
+  [
+   52.5,
+   9.64,
+   "The Concord blew the bridges and flooded the basin. The iron army sank into the mud. Both sides dug in. That was Day One.",
+   "mud"
+  ],
+  [
+   62.39,
+   15.78,
+   "Thirty days later, the line has barely moved. Men freeze and die over the only dry ground left. Verdel Ridge. Hill 304. Bone Quarry. And the broken locks of Blackwater Canal.",
+   "now"
+  ],
+  [
+   78.42,
+   5.25,
+   "Neither side is evil. Both sides are just trapped on opposite sides of the wire.",
+   "neutral"
+  ],
+  [
+   83.92,
+   6.16,
+   "If the canal is dead, how are both sides still fighting? Because the world is bigger than the basin.",
+   "world"
+  ],
+  [
+   90.33,
+   4.23,
+   "The Hegemony buys expensive grain from the distant eastern steppes, by rail.",
+   "east"
+  ],
+  [
+   94.81,
+   5.38,
+   "The Concord buys rifles across the ocean, and loses ships to submarines in Nordhaven Sound.",
+   "west"
+  ],
+  [
+   100.44,
+   11.85,
+   "And in the middle sits Port Ember. A neutral island port that sells coal, steel, and debt to both sides. Nobody dares to bomb it. So the war keeps bleeding.",
+   "ember"
+  ],
+  [
+   112.54,
+   14.98,
+   "Then came December third. A sand-yellow plane with a red sun on its wings crashed into no-man's-land. Nobody went to the wreck. Nobody had to. The wind carried its secret papers into both trenches.",
+   "plane"
+  ],
+  [
+   127.77,
+   11.49,
+   "Kharsun, the Concord's former colony in the far south, offered its port and its men to the Hegemony, in exchange for rifles. In answer, the rich Emirate of Zahran stood behind the Concord.",
+   "south"
+  ],
+  [
+   139.51,
+   9.18,
+   "Two small powers in the far south have chosen sides. Two armies in the basin now have new backers. The war is bigger than the canal.",
+   "bigger"
+  ],
+  [
+   148.94,
+   12.11,
+   "We are only thirty days in. Every soldier in this mud is a real follower. Pick your side. Join the front. And see how long you last in Mud and Iron.",
+   "cta"
+  ]
+ ]
+}
