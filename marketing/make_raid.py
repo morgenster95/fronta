@@ -26,6 +26,17 @@ def prop(n):
     im = Image.open(os.path.join(PROPS, n)).convert("RGBA"); return im.crop(im.split()[3].getbbox())
 
 
+def dirt(im, box, seed):
+    """dno zákopu: hlína (mud) s tečkami a drobnými kameny, žádná prázdnota"""
+    r = random.Random(seed); x0, y0, x1, y1 = box; d = ImageDraw.Draw(im)
+    grad(im, box, [P["mud1"], P["mud2"], P["mud1"]])
+    d = ImageDraw.Draw(im)
+    for _ in range((x1 - x0) * (y1 - y0) // 6):
+        d.point((r.randrange(x0, x1), r.randrange(y0, y1)), fill=r.choice([P["mud0"], P["mud3"], P["mud0"], P["sand"]]))
+    for _ in range((x1 - x0) * (y1 - y0) // 400):
+        x, y = r.randrange(x0, x1 - 2), r.randrange(y0, y1 - 1); d.rectangle((x, y, x + 1, y), fill=P["bone"])
+
+
 def make():
     rnd = random.Random(4)
     im = canvas()
@@ -40,16 +51,13 @@ def make():
     for i in range(7):
         w = prop(f"wire_broken_{i % 4}.png"); im.alpha_composite(w, (-6 + i * 33, 106 + (i % 3) * 2))
     # zákop Hegemonie nahoře: tmavé dno s prkny, vojáci (idle south) nad valem; val na jižní hraně
-    d.rectangle((0, TOP, W, HW), fill=P["dark"])
-    for x in range(0, W, 4): d.line((x, TOP + 6, x, HW - 14), fill=P["mud0"])
-    d.line((0, TOP + 5, W, TOP + 5), fill=P["mud2"])
+    dirt(im, (0, TOP, W, HW), 1); d = ImageDraw.Draw(im)
     for x in (6, 36, 66, 96, 126, 156, 186):
         s = spr("hegemony@idle_south_0.png", (0.8, 0.8, 0.9)); im.alpha_composite(s, (x, HW - s.height + 3))
     sandbag_wall(im, (0, HW - 2, W, HW + 12), 5)
     # zákop Concordu dole: val na severu (CW), vojáci POD valem, zády k divákovi, hledí na sever (fire_north)
     d = ImageDraw.Draw(im)
-    d.rectangle((0, CW, W, SEA), fill=P["dark"]); d.line((0, SEA - 1, W, SEA - 1), fill=P["ink"])
-    for x in range(0, W, 4): d.line((x, CW + 14, x, SEA), fill=P["mud0"])
+    dirt(im, (0, CW, W, SEA), 2); d = ImageDraw.Draw(im)
     for x, f in ((10, 3), (46, 5), (84, 2), (122, 6), (160, 4), (196, 1)):
         s = spr(f"concord@fire_north_{f}.png", (1.25, 1.25, 1.2)); im.alpha_composite(s, (x, CW + 13))
     sandbag_wall(im, (0, CW, W, CW + 14), 9)
