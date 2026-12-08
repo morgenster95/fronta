@@ -51,7 +51,7 @@ def make():
     d.rectangle((0, CW, W, SEA), fill=P["dark"]); d.line((0, SEA - 1, W, SEA - 1), fill=P["ink"])
     for x in range(0, W, 4): d.line((x, CW + 14, x, SEA), fill=P["mud0"])
     for x, f in ((10, 3), (46, 5), (84, 2), (122, 6), (160, 4), (196, 1)):
-        s = spr(f"concord@fire_north_{f}.png", (1.25, 1.25, 1.2)); im.alpha_composite(s, (x, CW + 6))
+        s = spr(f"concord@fire_north_{f}.png", (1.25, 1.25, 1.2)); im.alpha_composite(s, (x, CW + 13))
     sandbag_wall(im, (0, CW, W, CW + 14), 9)
     # raideři Hegemonie běží na jih (run_south, 8 snímků), z valu k drátu: různé fáze kroku
     for (x, y, f) in ((10, 60, 1), (44, 74, 4), (78, 62, 6), (112, 80, 0), (146, 66, 2), (180, 78, 5), (60, 92, 3), (130, 96, 7)):

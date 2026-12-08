@@ -66,3 +66,4 @@ Kreslené rekvizity vedle sprite vojáků (PixelLab, víc stínování a obrysy)
 - **Žádné vymyšlené efekty** (zelené/žluté „paprsky“ stopovek, špatné záblesky, tmavé siluety na tmavém): když to hra nemá, nekreslit. Zeď a zákop musí být čitelné (světlo na ně, ne tma).
 - **Jedna strana v záběru**, stejné měřítko všech spritů (1 herní px = stejný počet px v obrázku), sprity nikdy neměnit na siluety.
 - **Před poslechnutím uživatele si skill načíst** (`Skill mud-iron-art`) a projít „Nejlepší technika: snímek přímo ze hry“. Neodesílat náhled, který jsem sám neprošel proti tomuto seznamu.
+- **Vrstvy (8. 12.):** val z pytlů se kreslí vždy přes nohy/pas vojáka, NIKDY přes hlavu. Hlava a ramena musí být celé vidět. Po vykreslení výřez zblízka (crop) a zkontrolovat hlavy u všech vojáků u valu.
