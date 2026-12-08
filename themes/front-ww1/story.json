@@ -5292,6 +5292,30 @@
           ]
         }
       },
+      "reinforce": {
+        "multi": true,
+        "vane": {
+          "t": [
+            "Marshal von Brandt praised the soldiers of the Hegemony in one order, read out at every post. The sappers dug, the guns answered, the line held. He called it \"work done in the right order\". He added that trains from the east are bringing bread and fresh divisions to the front, and that the steel works run on a third shift."
+          ],
+          "h": []
+        },
+        "hale": {
+          "t": [
+            "President Hale told the league that the front is not forgotten. Factories in the Concord are being fired up again. Steel and rifles are ordered from the western republics, and ships from Zahran are already loading. \"Help is moving,\" he said. \"The front can expect reinforcements.\""
+          ],
+          "h": []
+        },
+        "wray": {
+          "t": [
+            "Our correspondent notes that both capitals promise more men, more steel and more bread. Trains are late in the north. Ships are slow in the south. The soldiers say they will believe it when they hear the wheels."
+          ],
+          "h": [
+            "Both capitals promise help",
+            "The trains and the ships"
+          ]
+        }
+      },
       "mineBlown": {
         "multi": true,
         "vane": {

@@ -188,6 +188,7 @@ async function main() {
         if (v) v.to = Math.min(v.to, state.day);
         console.log(`🛡 bezpečnější týden ${c.id_obj} ukončen: ${v ? `to = ${v.to}` : 'kóta nenalezena'}`);
       }
+      if (c.cmd === 'worldTopic') { (state.worldQueue ||= []).push(c.topic); console.log(`📰 téma ze světa ve frontě: ${c.topic}`); }
       if (c.cmd === 'fixEntry') { // oprava jednoho zápisu v deníku vojáka (jen na výslovný pokyn uživatele; výjimka z nedotknutelných deníků)
         const x = state.soldiers.find((y) => y.handle === c.handle);
         let n = 0;
