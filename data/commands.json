@@ -1064,5 +1064,11 @@
     "from": " You asked the sergeant to move you next to karelpavla, but nobody named karelpavla serves on the front. Check the spelling of the Instagram name and ask again. You signed up for the raid call, but it is closed. The next call will be announced in the Trench Gazette.",
     "to": "",
     "_note": "smazat staré hlášky o odmítnutí z deníku (pokyn uživatele 7. 12.); přesun zůstává"
+  },
+  {
+    "id": "world-reinforce-20261208",
+    "cmd": "worldTopic",
+    "topic": "reinforce",
+    "_note": "zprávy ze světa 8. 12.: maršál chválí vojáky, Hale slibuje výrobu, dovoz a posily (pokyn uživatele 8. 12.)"
   }
 ]

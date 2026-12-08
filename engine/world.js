@@ -30,7 +30,9 @@ export function worldNews(state, theme, story, day, { weather, events = [], news
   // plynový poplach (30. 11., uživatel): obě strany se dozví o plynu a generálové rozdají masky; po útoku reagují (engine/gas.js)
   // 4. 12.: den po vraku Kharsunu (engine/third.js) se vůdci a Wray vyjádří k papírům z letadla (jednou)
   const mn = news.find((n) => n.kind === 'mine' && n.mine);
-  if (mn) { // 6. 12. (uživatel): mina Bone Quarry: kopání (generál Hegemonie ji podpoří, Concord věří svým posluchačům), výbuch, zavalení
+  if (state.worldQueue?.length && story.world.topics[state.worldQueue[0]]) { // ručně zadané téma (uživatel 8. 12.): vyjde v nejbližších novinách, jednou
+    topic = state.worldQueue.shift(); who = 'wray';
+  } else if (mn) { // 6. 12. (uživatel): mina Bone Quarry: kopání (generál Hegemonie ji podpoří, Concord věří svým posluchačům), výbuch, zavalení
     topic = mn.mine === 'digging' ? 'mineDigging' : mn.mine === 'blown' ? 'mineBlown' : 'mineCollapsed'; who = 'wray';
   } else if (state.third && !state.third.reacted && state.third.day === day - 1 && story.world.topics.kharsun) {
     topic = 'kharsun'; who = 'wray'; state.third.reacted = true;
