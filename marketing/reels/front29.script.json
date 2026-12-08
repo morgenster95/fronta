@@ -1,0 +1,46 @@
+{
+ "seconds": 34,
+ "auto": true,
+ "drums": [
+  "fell",
+  [],
+  "cta"
+ ],
+ "lines": [
+  [
+   0.3,
+   "Day twenty-nine. Fog on the front.",
+   "day"
+  ],
+  [
+   0,
+   "Seventy-four Concord soldiers fell. Fifty-nine from the Hegemony.",
+   "fell"
+  ],
+  [
+   0,
+   "Four hundred sixty-seven were hit. Both hospitals are full.",
+   "hit"
+  ],
+  [
+   0,
+   "Both capitals promised help. But the trains from the east are late.",
+   "help"
+  ],
+  [
+   0,
+   "Tonight, a night raid. Comment RAID, or press RAID on your soldier card.",
+   "raid"
+  ],
+  [
+   0,
+   "Two thousand six hundred forty-four soldiers hold the line.",
+   "army"
+  ],
+  [
+   0,
+   "Comment Concord, or Hegemony. Link in bio.",
+   "cta"
+  ]
+ ]
+}
