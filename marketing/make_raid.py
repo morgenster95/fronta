@@ -4,7 +4,7 @@ světlice na obloze, siluety ze spritů hry. Výzva: komentář RAID. python mar
 import math, os, random, sys
 from PIL import Image, ImageDraw
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from make_posts import P, W, H, K, canvas, font, text_c, up, frame  # noqa: E402
+from make_posts import P, W, H, K, canvas, font, text_c, up, frame, sprite  # noqa: E402
 from make_wiring import silhouette, concertina  # noqa: E402
 from day_art import grad, light  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -38,14 +38,20 @@ def make():
     d = ImageDraw.Draw(im)
     # raideři: velký v popředí zády (běží k nepříteli), dva menší dál; lopatka v ruce
     def put(name, k, cx, feet, col, rim, dx):
-        sp = silhouette(name, k, P["ink"], rim=rim, rim_dx=dx); sp = sp.crop(sp.split()[3].getbbox())
+        sp = up(sprite(name), k); sp = sp.crop(sp.split()[3].getbbox()); px = sp.load(); al = sp.split()[3].load()
+        for y in range(sp.height):
+            for x in range(sp.width):
+                r, g_, b, a = px[x, y]
+                if a < 128: continue
+                edge = (not (0 <= x + dx < sp.width)) or al[x + dx, y] < 128 or (y > 0 and al[x, y - 1] < 128)
+                px[x, y] = rim + (255,) if edge else (int(r * .78), int(g_ * .74), int(b_ * .7) if False else int(b * .86), 255)
         im.alpha_composite(sp, (cx - sp.width // 2, feet - sp.height)); return sp
     put("hegemony@run_north_1.png", 1, 196, 146, None, P["fire"], 1)
     put("concord@run_north_5.png", 1, 160, 152, None, P["gold"], 1)
-    put("hegemony@run_north_3.png", 2, 112, 168, None, P["fire"], 1)
-    put("concord@run_north_2.png", 3, 50, 186, None, P["gold"], -1)
+    put("hegemony@run_north_3.png", 2, 118, 160, None, P["fire"], 1)
+    put("concord@run_north_2.png", 2, 56, 184, None, P["gold"], -1)
     d = ImageDraw.Draw(im)
-    d.line((70, 124, 92, 92), fill=P["ink"], width=2); d.polygon([(88, 94), (98, 90), (96, 100)], fill=P["ink"]); d.point((98, 90), fill=P["gold"])  # lopatka
+    d.line((66, 142, 86, 112), fill=P["ink"], width=2); d.polygon([(82, 114), (92, 110), (90, 120)], fill=P["ink"]); d.point((92, 110), fill=P["gold"])  # lopatka
     # nápis
     d.rectangle((0, 186, W, 270), fill=P["ink"])
     d.line((0, 186, W, 186), fill=P["rust"])
