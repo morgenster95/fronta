@@ -9,6 +9,7 @@ Uživatel to chce jako stálé pravidlo (4. 12.): **nikdy nedělat věci protich
 
 ## Postup (vždy, i u „drobné“ věty)
 0. **Nejdřív `docs/canon/WORLD_BIBLE_user.md`** = světová bible uživatele, nejvyšší zdroj pravdy (7. 12.). Co se jí tluče, je chyba; kontroluj jména, strany světa, příčiny války, zásobování (Korsk, Valen, Port Ember), Kharsun a Zahran. Žádné roky a „třetí zima“, hra je začátek války.
+0. **Světová bible (pravidlo uživatele 8. 12.): u KAŽDÉHO scénáře videa, popisku nebo zprávy o dějinách světa čti `docs/canon/WORLD_BIBLE_user.md` (PDF uživatele, platí vždy) a `docs/WORLD_BIBLE.md` (odvozenina) a porovnej text VĚTU PO VĚTĚ**: příčiny války (ztráta Kharsunu, celní válka, noc zavřených stavidel), kdo co udělal a proč, žádné přesné roky („two years ago“ je zakázané, jen „v posledních letech před válkou“). Do zprávy uživateli napiš, kterou větu jsi s kterou částí bible porovnal. Dokud to není hotové, neříkej, že je text v pořádku.
 1. **Přečti `docs/CANON.md`** (výtah platných faktů, vůdců, třetí mocnosti, otevřených vláken, deník rozhodnutí).
 2. **Zjisti, co už o tématu padlo**: `node tools/lore-grep.mjs <slova…>` (noviny/kronika, zprávy ze světa, oznámení, `docs/LORE.md`, `LEADERS.md`, `WORLD_NEWS.md`, `THIRD_POWER.md`, `MECHANICS.md`). Hledej všechna jména a místa, která tvůj text zmiňuje (stát, přístav, vůdce, událost).
 3. **Napiš text** a pak ho projdi kontrolním seznamem níž.
