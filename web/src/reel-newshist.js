@@ -233,15 +233,13 @@ export async function startNewsHistReel({ cam, life, map, soldiers, tex = {}, an
     g.fillStyle = 'rgba(30,36,72,0.20)'; g.fillRect(0, 0, 240, 135);
   }
   // ---- scéna letadla (320×180, ×6, pohled shora jako ve hře): Hegemonie nahoře (val POD vojáky, hledí na jih), Concord dole (val NAD vojáky, hledí na sever),
-  // široká země nikoho s vrakem, ohněm a papíry. Vojáci jen stojí/krčí se a pomalu chodí podél svého zákopu (tam a zpět, správným směrem).
+  // samotná země nikoho s vrakem, ohněm a papíry (zákopy jsou daleko, žádní vojáci; uživatel 8. 12.).
   const PW = 320, PH = 180, PS = 6;
   function drawPlane(t) {
-    g.setTransform(PS, 0, 0, PS, 0, 0); g.imageSmoothingEnabled = false;
+    const zk = 1 + 0.06 * clamp01((t - tt.plane) / 12); g.setTransform(PS * zk, 0, 0, PS * zk, -PW * PS * (zk - 1) / 2, -PH * PS * (zk - 1) / 2); g.imageSmoothingEnabled = false;
     for (let y = 0; y < PH; y++) for (let x = 0; x < PW; x++) { const v = 0.35 + 0.25 * Math.sin(x * 0.07 + y * 0.11) * Math.sin(y * 0.05 - x * 0.03) + hash(x * 3 + y * 131) * 0.15; g.fillStyle = dith(x, y, v) ? '#3d3730' : (dith(x + 2, y + 1, v * 0.7) ? '#2b2722' : '#1c1a17'); g.fillRect(x, y, 1, 1); }
-    // zákopové pásy (tmavší hlína) nahoře a dole
-    for (let y = 0; y < PH; y++) { const band = y < 44 ? 1 : y > PH - 58 ? 1 : 0; if (!band) continue; for (let x = 0; x < PW; x++) { g.fillStyle = dith(x, y, 0.5) ? '#2b2722' : '#1c1a17'; g.fillRect(x, y, 1, 1); } }
     const fire = 0.6 + 0.4 * Math.sin(t * 11) * Math.sin(t * 4.3);
-    const PX = 112, PY = 28; // střed vraku (160, 76)
+    const PX = 112, PY = 42; // střed vraku (160, 90)
     for (const [im, x, y] of [[PR.crater, 28, 66], [PR.craterW, 230, 84], [PR.crater, 250, 56], [PR.craterS, 70, 96], [PR.craterS, 190, 98], [PR.craterW, 20, 92], [PR.craterS, 120, 54]]) if (im) g.drawImage(im, x, y);
     for (let k = 0; k < 15; k++) { const im = PR.wire[k % 4]; if (im) g.drawImage(im, 8 + k * 22, 52 + (k % 3) * 2); if (PR.picket && k % 2 === 0) g.drawImage(PR.picket, 12 + k * 22, 48); }
     for (let k = 0; k < 15; k++) { const im = PR.wire[(k + 1) % 4]; if (im) g.drawImage(im, 4 + k * 22, PH - 84 + (k % 2) * 2); }
@@ -257,10 +255,6 @@ export async function startNewsHistReel({ cam, life, map, soldiers, tex = {}, an
       const f = frames[Math.floor(t * 8 + seed) % frames.length];
       g.drawImage(f, Math.round(x), footY - f.height + 14);
     };
-    for (let k = 0; k < 9; k++) alive(SP.heg, k, 6 + k * 34, 30, k);
-    bags(33);
-    bags(PH - 60);
-    for (let k = 0; k < 9; k++) alive(SP.con, k, 20 + k * 34, PH - 27, k + 3);
     g.save(); g.translate(PX + 48, PY + 48); g.rotate(-0.38); g.drawImage(plane, -48, -48); g.restore();
     g.globalCompositeOperation = 'lighter'; for (let r = 8; r < 70; r += 8) { g.fillStyle = `rgba(217,143,63,${(0.045 * fire * (70 - r)) / 40})`; g.fillRect(PX + 48 - r, PY + 48 - r, r * 2, r * 2); } g.globalCompositeOperation = 'source-over';
     for (let k = 0; k < 40; k++) { const ph = (t * 1.6 + k * 0.17) % 1, fx = PX + 48 + (hash(k) - 0.5) * 22, fy = PY + 52 - ph * 34; g.fillStyle = ph < 0.4 ? '#e3d9c3' : ph < 0.7 ? '#d98f3f' : '#a85a36'; g.fillRect(Math.round(fx + Math.sin(t * 3 + k) * 2), Math.round(fy), 3 - (ph > 0.6), 3 - (ph > 0.6)); }
