@@ -1085,5 +1085,13 @@
     "id": "dog-peter_moodster__moodie-20261208",
     "cmd": "dog",
     "handle": "peter_moodster__moodie"
+  },
+  {
+    "id": "enlist-harry_dubois41-20261208",
+    "cmd": "enlist",
+    "handle": "harry_dubois41",
+    "faction": 0,
+    "text": "HEGEMONY chaplain",
+    "_note": "pokyn uživatele 8. 12.: hráč nedostával odpovědi bota (IG mu skrývá komentáře), Hegemonie, kaplan"
   }
 ]
