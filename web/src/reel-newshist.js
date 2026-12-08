@@ -10,7 +10,7 @@ import basinUrl from '../../art/world/hist_basin.png';
 import planeKhUrl from '../../art/cine/hist_plane_kh.png';
 import { loadImage } from './assets.js';
 
-const icons = import.meta.glob('../../art/cine/hist_icon_*.png', { eager: true, import: 'default' });
+const icons = import.meta.glob('../../art/cine/hist_{icon,barge}_*.png', { eager: true, import: 'default' });
 const files = import.meta.glob('../../marketing/reels/newshist.vo.json', { eager: true, import: 'default' });
 const RW = 1920, RH = 1080, GM = 4, GS = 8; // mapy 480×238 (×4), scény 240×135 (×8)
 // souřadnice z mřížek snímků správných map uživatele (docs/canon, 2000 px šířky) -> pixely pixelartu (480 px šířky, ořez make_hist_maps_from_jpeg.py)
@@ -62,7 +62,7 @@ const hash = (n) => { let x = Math.sin(n * 127.1) * 43758.5453; return x - Math.
 export async function startNewsHistReel({ cam, life, map, soldiers, tex = {}, anims = {} }) {
   const [worldImg, basinImg, planeKh] = await Promise.all([loadImage(worldUrl), loadImage(basinUrl), loadImage(planeKhUrl)]);
   const IC = {};
-  for (const [k, u] of Object.entries(icons)) IC[k.match(/hist_icon_(\w+)\.png/)[1]] = await loadImage(u);
+  for (const [k, u] of Object.entries(icons)) IC[k.match(/hist_((?:icon|barge)_\w+)\.png/)[1].replace(/^icon_/, '')] = await loadImage(u);
   let vo = files['../../marketing/reels/newshist.vo.json'];
   if (!vo) {
     let c = 0;
@@ -213,23 +213,16 @@ export async function startNewsHistReel({ cam, life, map, soldiers, tex = {}, an
       g.globalCompositeOperation = 'lighter'; for (let r = 6; r < 22; r += 4) { g.fillStyle = `rgba(217,143,63,${(0.05 * fl * (22 - r)) / 16})`; g.fillRect(lx + 1 - r, 28 - r, r * 2, r * 2); } g.globalCompositeOperation = 'source-over';
       
     }
-    // pramice ZEZADU (pohled od zádi) pluje k bráně: s přibližováním se zmenšuje, před branou zastaví a čeká
+    // pramice ZEZADU (PixelLab, art/cine/hist_barge_1.png: uhlí) pluje otevřenou bránou pryč od kamery: zmenšuje se, zmizí v tmě za branou, pak se brána zavře
     {
-      const pu = ease(clamp01(u0 / 7)), sc = lerp(1, 0.72, pu), cx0 = 120, by = Math.round(lerp(126, 108, pu)) + Math.round(Math.sin(t * 1.4)), hw = Math.round(15 * sc), hh = Math.round(9 * sc);
-      g.fillStyle = 'rgba(14,13,12,0.55)'; g.fillRect(cx0 - hw - 2, by, hw * 2 + 4, 2);   // stín na vodě
-      g.fillStyle = '#0e0d0c'; g.fillRect(cx0 - hw, by - hh, hw * 2, hh);                 // trup (zadní stěna) s obrysem
-      g.fillStyle = '#524a3f'; g.fillRect(cx0 - hw + 1, by - hh + 1, hw * 2 - 2, hh - 2);
-      for (let y = by - hh + 2; y < by - 1; y += 2) { g.fillStyle = '#3d3730'; g.fillRect(cx0 - hw + 1, y, hw * 2 - 2, 1); }
-      g.fillStyle = '#7e3b2a'; g.fillRect(cx0 - hw, by - hh, hw * 2, 1);                  // pás barvy u hrany
-      const cw = Math.round(10 * sc), ch = Math.round(8 * sc);                           // kabina kormidelníka
-      g.fillStyle = '#0e0d0c'; g.fillRect(cx0 - cw, by - hh - ch, cw * 2, ch); g.fillStyle = '#6b6152'; g.fillRect(cx0 - cw + 1, by - hh - ch + 1, cw * 2 - 2, ch - 1);
-      g.fillStyle = '#d98f3f'; g.fillRect(cx0 - 2, by - hh - ch + 2, 4, 3);              // okénko se světlem
-      g.fillStyle = '#0e0d0c'; g.fillRect(cx0 + cw - 4, by - hh - ch - Math.round(8 * sc), 3, Math.round(8 * sc)); // komín
-      for (let k = 0; k < 6; k++) { g.fillStyle = k % 2 ? '#8a9295' : '#c4b8a0'; g.fillRect(cx0 + cw - 4 + Math.round(Math.sin(t + k) * 2), by - hh - ch - Math.round(8 * sc) - 3 - ((t * 4 + k * 5) % 22), 3 + (k >> 1), 3); }
-      g.fillStyle = '#0e0d0c'; g.fillRect(cx0 - 1, by - hh - ch - 6, 1, 6); g.fillStyle = '#d98f3f'; g.fillRect(cx0 - 2, by - hh - ch - 8, 3, 3); // zadní lucerna
-      g.fillStyle = 'rgba(255,255,255,0.18)'; for (let i = -hw; i < hw; i += 3) g.fillRect(cx0 + i, by + 2 + (i & 3), 2, 1);  // vlnky za zádí
-      // pěna za lodí v kanálu (zůstává stopa směrem k divákovi)
-      g.fillStyle = 'rgba(196,184,160,0.35)'; for (let k = 0; k < 8; k++) g.fillRect(cx0 - hw + k * 4 + ((t * 6) | 0) % 3, by + 3 + (k % 3), 3, 1);
+      const bi = IC.barge_1, p0 = tt.locks + 0.4, p1 = tt.locks2 - 0.5, pu = ease(clamp01((t - p0) / Math.max(0.5, p1 - p0)));
+      if (bi) {
+        const sc = lerp(1.6, 0.5, pu), bw = Math.round(bi.width * sc), bh = Math.round(bi.height * sc), by = Math.round(lerp(124, 86, pu) + Math.sin(t * 1.4) * 0.8), cx0 = 120;
+        g.save(); g.imageSmoothingEnabled = sc < 1.5; g.globalAlpha = 1 - clamp01((pu - 0.82) / 0.18);
+        g.fillStyle = 'rgba(14,13,12,0.45)'; g.fillRect(cx0 - bw / 2 - 2, by - 1, bw + 4, 2);
+        g.drawImage(bi, cx0 - bw / 2, by - bh, bw, bh);
+        g.restore();
+      }
     }
     // vojáci Hegemonie v mlze pochodují po nábřeží (zbraně vzhůru ke zdymadlu)
     if (t >= tt.force - 0.5) {
