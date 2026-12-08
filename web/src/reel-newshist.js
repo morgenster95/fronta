@@ -346,5 +346,5 @@ export async function startNewsHistReel({ cam, life, map, soldiers, tex = {}, an
     $('#rh-end').style.opacity = t >= CARD ? 1 : 0;
     paint({ ...f, black: Math.max(f.black, t > END - 0.8 ? clamp01((t - END + 0.8) / 0.7) : 0) }, 0);
   }
-  window.__reel = { seconds: END, sfx: SFX, frame, ready: true };
+  window.__reel = { seconds: END, sfx: SFX, frame, ready: true, tt, cam, hRef, cRef };
 }
