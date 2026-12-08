@@ -59,3 +59,10 @@ Kreslené rekvizity vedle sprite vojáků (PixelLab, víc stínování a obrysy)
 - Mapa ve hře: `web/src/orders-fx.js` (kryty, lékař, sklad munice), `hospital.js`, `life.js`; dev náhled `/?orders=0:DUGOUTS,0:DOCTOR,0:AMMO`.
 - **Story ke každému příspěvku:** `node tools/story-for.mjs <id> [--still snimek.png]` (`marketing/make_story.py`); u reelu čistý snímek záběru bez titulků, banner mimo spodní lištu IG.
 - Kalendář příspěvků a úkoly: soukromý Artifact „Štáb fronty“ (viz CLAUDE.md), ne veřejná stránka.
+
+## Poučení z 8. 12. (post Night raid, 6 oprav): CHYBY, KTERÉ NESMÍ OPAKOVAT
+- **Nejdřív snímek hry, ne kresba.** Sprity v kreslené scéně vždy vypadají „divně“ (siluety, rozmazané rekvizity, zlé měřítko, divná perspektiva). Statický post o frontě = výřez ze hry (`tools/shoot-game.mjs`, varianta Concord `tools/shoot-game-raid.mjs`), případně noční tón na hrubém rastru. Kreslit jen text a rám.
+- **Strana valu:** val z pytlů je k nepříteli. Hegemonie (sever): vojáci nad valem. Concord (jih): vojáci POD valem, zády k divákovi. Zkontrolovat hned po prvním náhledu.
+- **Žádné vymyšlené efekty** (zelené/žluté „paprsky“ stopovek, špatné záblesky, tmavé siluety na tmavém): když to hra nemá, nekreslit. Zeď a zákop musí být čitelné (světlo na ně, ne tma).
+- **Jedna strana v záběru**, stejné měřítko všech spritů (1 herní px = stejný počet px v obrázku), sprity nikdy neměnit na siluety.
+- **Před poslechnutím uživatele si skill načíst** (`Skill mud-iron-art`) a projít „Nejlepší technika: snímek přímo ze hry“. Neodesílat náhled, který jsem sám neprošel proti tomuto seznamu.
