@@ -1070,5 +1070,20 @@
     "cmd": "worldTopic",
     "topic": "reinforce",
     "_note": "zprávy ze světa 8. 12.: maršál chválí vojáky, Hale slibuje výrobu, dovoz a posily (pokyn uživatele 8. 12.)"
+  },
+  {
+    "id": "support-peter_moodster__moodie-20261208",
+    "cmd": "support",
+    "handle": "peter_moodster__moodie"
+  },
+  {
+    "id": "star-peter_moodster__moodie-20261208",
+    "cmd": "star",
+    "handle": "peter_moodster__moodie"
+  },
+  {
+    "id": "dog-peter_moodster__moodie-20261208",
+    "cmd": "dog",
+    "handle": "peter_moodster__moodie"
   }
 ]
