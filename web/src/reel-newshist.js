@@ -5,14 +5,33 @@
 import { cues, subtitles, transitions, fxLayers, FX_CSS, clamp01, ease, win } from './reel-kit.js';
 import { off } from './cinema.js';
 import script from '../../marketing/reels/newshist.script.json';
-import mapUrl from '../../art/world/hist_map.png';
-import PL from '../../art/world/hist_map.json';
+import worldUrl from '../../art/world/hist_map.png';
+import basinUrl from '../../art/world/hist_basin.png';
 import planeKhUrl from '../../art/cine/hist_plane_kh.png';
 import { loadImage } from './assets.js';
 
-const icons = import.meta.glob('../../art/cine/hist_icon_*.png', { eager: true, import: 'default' });
+const icons = import.meta.glob('../../art/cine/hist_{icon,barge}_*.png', { eager: true, import: 'default' });
 const files = import.meta.glob('../../marketing/reels/newshist.vo.json', { eager: true, import: 'default' });
-const RW = 1920, RH = 1080, GM = 4, GS = 8; // mapa 480×270 (×4), scény 240×135 (×8)
+const RW = 1920, RH = 1080, GM = 4, GS = 8; // mapy 480×238 (×4), scény 240×135 (×8)
+// souřadnice z mřížek snímků správných map uživatele (docs/canon, 2000 px šířky) -> pixely pixelartu (480 px šířky, ořez make_hist_maps_from_jpeg.py)
+const gG = ([x, y]) => [(x * 1.25 - 65) * 480 / 1870, (y * 1.25 - 135) * 480 / 1870];
+const gB = ([x, y]) => [(x * 1.25 - 65) * 480 / 1875, (y * 1.25 - 135) * 480 / 1875];
+const WORLD = {
+  W: 480, H: 238,
+  places: { brenhold: gG([535, 271]), cinderfell: gG([892, 254]), hollenwerk: gG([1066, 289]), portember: gG([407, 372]), valen: gG([178, 524]), aldermere: gG([547, 603]), fenwick: gG([812, 673]), saltmarsh: gG([1021, 680]), dharkesh: gG([481, 744]), kharsun: gG([410, 775]), zahran: gG([1095, 767]), mill: gG([1065, 519]), steppe: gG([1350, 380]) },
+  canal: [[935, 95], [900, 200], [890, 260], [885, 330], [878, 410], [868, 470], [855, 540], [840, 600], [830, 650], [815, 685]].map(gG),
+  rail: [[1545, 463], [1420, 475], [1330, 490], [1215, 480], [1150, 430], [1130, 360], [1066, 289], [960, 275], [892, 254], [740, 265], [640, 262], [535, 271]].map(gG),
+  sea: [[178, 524], [260, 525], [380, 560], [480, 600], [547, 603]].map(gG),
+  khar: [[481, 744], [470, 680], [465, 560], [450, 450], [410, 380], [350, 330], [535, 271]].map(gG),
+  zah: [[1095, 767], [1060, 730], [1021, 680]].map(gG),
+  subs: [[337, 277], [545, 402], [233, 552]].map(gG),
+};
+const BASIN = {
+  W: 480, H: 238,
+  canal: [[865, 110], [850, 205], [840, 250], [835, 290], [820, 370], [805, 430], [790, 490], [775, 520], [765, 560], [750, 620], [725, 700], [700, 790], [685, 855]].map(gB),
+  locks: [[838, 282], [807, 425], [785, 515], [765, 578], [755, 620]].map(gB),
+  front: [[205, 527], [250, 490], [300, 487], [370, 460], [430, 460], [500, 470], [560, 485], [620, 488], [700, 500], [785, 525], [850, 545], [900, 535], [960, 515], [1040, 500], [1100, 490], [1130, 483], [1180, 470], [1260, 455], [1330, 425]].map(gB),
+};
 const COL = { steel: '#8a9295', dsteel: '#666d70', gold: '#d98f3f', yellow: '#c9c26a', olive: '#8c8a5c', rust: '#a85a36', red: '#b5402c', ink: '#0e0d0c', white: '#e3d9c3', pale: '#c4b8a0', water: '#6a8fa8' };
 const lerp = (a, b, u) => a + (b - a) * u;
 function along(pts, u) {
@@ -41,9 +60,9 @@ const dith = (x, y, v) => v > (BAY[y & 3][x & 3] + 0.5) / 16;
 const hash = (n) => { let x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
 
 export async function startNewsHistReel({ cam, life, map, soldiers, tex = {}, anims = {} }) {
-  const [mapImg, planeKh] = await Promise.all([loadImage(mapUrl), loadImage(planeKhUrl)]);
+  const [worldImg, basinImg, planeKh] = await Promise.all([loadImage(worldUrl), loadImage(basinUrl), loadImage(planeKhUrl)]);
   const IC = {};
-  for (const [k, u] of Object.entries(icons)) IC[k.match(/hist_icon_(\w+)\.png/)[1]] = await loadImage(u);
+  for (const [k, u] of Object.entries(icons)) IC[k.match(/hist_((?:icon|barge)_\w+)\.png/)[1].replace(/^icon_/, '')] = await loadImage(u);
   let vo = files['../../marketing/reels/newshist.vo.json'];
   if (!vo) {
     let c = 0;
@@ -57,29 +76,34 @@ export async function startNewsHistReel({ cam, life, map, soldiers, tex = {}, an
   const SFX = [[tt.canal, 'drum', 0], [tt.locks2 + 0.1, 'stamp', 0], [tt.mud + 1.2, 'stamp', 0], [tt.plane, 'drum', 0], [tt.cta + 1.0, 'shoot', 0], [tt.cta + 2.4, 'shoot', 0], [tt.cta + 4.0, 'shoot', 0], [END - 3.5, 'end', 0]];
 
   // ---- předpřipravené bitmapy (zvětšené ×GM, ať se kamera hýbe plynule a bez chvění)
-  const mapBig = up(mapImg, GM);
+  WORLD.big = up(worldImg, GM); BASIN.big = up(basinImg, GM);
   const ICB = Object.fromEntries(Object.entries(IC).map(([k, v]) => [k, up(v, GM)]));
-  const SC = { ...PL.places };
+  const SC = { ...WORLD.places, eagser: WORLD.places.aldermere };
   // ---- sprity hry pro scény
   const NIGHT = 'rgba(30,36,72,0.34)', LAMP = 'rgba(150,90,30,0.14)';
   const A = (k, a, d, tint) => (anims[k]?.[a]?.[d] || []).map((t) => sprite(t, tint));
-  const SP = { walkW: A('hegemony', 'walk', 'west', NIGHT), standS: sprite(tex.hegemony?.south, LAMP), standN: sprite(tex.concord?.north, LAMP) };
+  const SP = { walkW: A('hegemony', 'walk', 'west', NIGHT), standS: sprite(tex.hegemony?.south, LAMP), standN: sprite(tex.concord?.north, LAMP),
+    heg: { idle: A('hegemony', 'idle', 'south', NIGHT), duck: A('hegemony', 'duck', 'south', NIGHT), walkE: A('hegemony', 'walk', 'east', NIGHT), walkW: A('hegemony', 'walk', 'west', NIGHT) },
+    con: { idle: A('concord', 'idle', 'north', NIGHT), duck: A('concord', 'duck', 'north', NIGHT), walkE: A('concord', 'walk', 'east', NIGHT), walkW: A('concord', 'walk', 'west', NIGHT) } };
   const prop = async (u, tint) => tinted(await loadImage(u).catch(() => null), tint);
   const PR = { wire: await Promise.all([0, 1, 2, 3].map((i) => prop(`/assets/props/wire_broken_${i}.png`, 'rgba(30,36,72,0.12)'))), crater: await prop('/assets/props/crater_m.png', NIGHT), craterS: await prop('/assets/props/crater_s.png', NIGHT), craterW: await prop('/assets/props/crater_water.png', NIGHT), picket: await prop('/assets/props/screw_picket_0.png', NIGHT) };
   const plane = tinted(planeKh, NIGHT);
 
   // ---- časování
-  const K = [[0, 262, 100, 1.35], [tt.trade + 1, 240, 135, 1], [tt.locks, 240, 135, 1, 'cut'],
-    [tt.mud, 262, 105, 1.45, 'cut'], [tt.now - 0.01, 262, 112, 1.6],
-    [tt.world, 250, 120, 1.3, 'cut'], [tt.east, 240, 135, 1], [tt.plane - 0.01, 240, 135, 1],
-    [tt.south, 240, 140, 1, 'cut'], [tt.cta - 0.01, 240, 150, 1.12]];
+  const B_ = (x, y) => gB([x, y]), G_ = (x, y) => gG([x, y]);
+  const K = [[0, ...B_(560, 400), 1.15], [tt.trade, ...B_(830, 300), 1.3], [tt.locks - 0.01, ...B_(840, 520), 1.2],
+    [tt.mud, ...B_(800, 320), 1.25, 'cut'], [tt.now - 0.01, ...B_(760, 500), 1.5],
+    [tt.world, ...G_(900, 420), 1.15, 'cut'], [tt.east, ...G_(1150, 380), 1.3], [tt.west, ...G_(520, 520), 1.3], [tt.ember, ...G_(420, 440), 1.4], [tt.plane - 0.01, ...G_(420, 440), 1.4],
+    [tt.south, ...G_(800, 780), 1.15, 'cut'], [tt.cta - 0.01, ...G_(800, 700), 1.22]];
   K.sort((a, b) => a[0] - b[0]);
   const camAt = (t) => {
     let i = 0; while (i < K.length - 2 && t >= K[i + 1][0]) i++;
     const [t0, x0, y0, z0] = K[i], [t1, x1, y1, z1, kind] = K[i + 1];
-    if (kind === 'cut') return [x0, y0, z0];
-    const u = ease(clamp01((t - t0) / Math.max(0.01, t1 - t0)));
-    return [lerp(x0, x1, u), lerp(y0, y1, u), lerp(z0, z1, u)];
+    let r;
+    if (kind === 'cut') r = [x0, y0, z0];
+    else { const u = ease(clamp01((t - t0) / Math.max(0.01, t1 - t0))); r = [lerp(x0, x1, u), lerp(y0, y1, u), lerp(z0, z1, u)]; }
+    const z = Math.max(1.14, r[2]);
+    return [Math.min(480 - 240 / z, Math.max(240 / z, r[0])), Math.min(238 - 135 / z, Math.max(135 / z, r[1])), z];
   };
   const mapOn = (t) => t < tt.locks - 0.1 || (t >= tt.mud && t < tt.now - 0.01 - 0 && false) || (t >= tt.mud && t < tt.now) || (t >= tt.world && t < tt.plane) || (t >= tt.south && t < tt.cta);
   const GAME = (t) => (t >= tt.now && t < tt.world) || (t >= tt.cta && t < CARD);
@@ -120,24 +144,25 @@ export async function startNewsHistReel({ cam, life, map, soldiers, tex = {}, an
   const root = document.createElement('div'); root.id = 'rh';
   root.innerHTML = `<canvas id="rh-c" width="${RW}" height="${RH}"></canvas><div id="rh-vig"></div>
 <div id="rh-day"></div>
-<div id="rh-title"><div class="a">MUD <b>&amp;</b> IRON</div><div class="b">WHY THIS WAR STARTED</div></div>
+<div id="rh-title"><div class="a">MUD <b>AND</b> IRON</div><div class="b">WHY THIS WAR STARTED</div></div>
 <div id="rh-card"></div><div id="rh-sub"></div>
-<div id="rh-end"><div class="logo">MUD <b>&amp;</b> IRON</div>
+<div id="rh-end"><div class="logo">MUD <b>AND</b> IRON</div>
  <div class="sides"><div class="side heg"><div class="emb">&#9632;</div><div class="n">THE HEGEMONY</div><div class="m">Order holds the line.</div></div>
  <div class="side con"><div class="emb">&#9733;</div><div class="n">THE CONCORD</div><div class="m">Together we hold.</div></div></div>
- <div class="url">mudandiron.app</div><div class="how">Follow &amp; comment HEGEMONY or CONCORD to enlist</div></div>`;
+ <div class="url">mudandiron.app</div><div class="how">Follow and comment HEGEMONY or CONCORD to enlist</div></div>`;
   document.body.appendChild(root);
   const cv = root.querySelector('#rh-c'), g = cv.getContext('2d');
   const paint = fxLayers(root);
   const $ = (s) => root.querySelector(s);
   const LB = [
-    [SC.brenhold[0] + 30, SC.brenhold[1] - 10, 'THE HEGEMONY', 'coal · iron · steel', tt.trade + 0.4, tt.locks - 0.6, COL.steel], [SC.fenwick[0] - 70, SC.fenwick[1] - 12, 'THE CONCORD', 'grain · ports · ships', tt.trade + 1.6, tt.locks - 0.6, COL.olive],
-    [SC.fenwick[0] + 36, 118, 'BLACKWATER CANAL', '', tt.canal + 1, tt.trade + 6, COL.white],
-    [SC.fenwick[0] + 30, 100, 'BLACKWATER BASIN', '', tt.mud + 3.4, tt.now - 0.2, COL.white],
-    [440, 40, 'KORSK', 'grain by rail', tt.east + 0.3, tt.west, COL.pale], [30, 118, 'VALEN', 'rifles by sea', tt.west + 0.3, tt.ember, COL.pale],
-    [100, 96, 'NORDHAVEN SOUND', 'submarines', tt.west + 1.2, tt.ember, COL.water], [SC.portember[0], SC.portember[1] - 28, 'PORT EMBER', 'neutral', tt.ember + 0.4, tt.plane - 0.4, COL.gold],
-    [SC.kharsun[0], SC.kharsun[1] - 34, 'KHARSUN', 'Sand Corps', tt.south + 0.5, tt.cta - 0.5, COL.gold], [SC.zahran[0], SC.zahran[1] - 34, 'ZAHRAN', 'the Emirate', tt.south + 3.0, tt.cta - 0.5, COL.yellow],
-    [SC.brenhold[0] + 20, 60, 'HEGEMONY ARMY', '+ Kharsun', tt.bigger + 0.2, tt.cta - 0.5, COL.steel], [SC.fenwick[0] - 40, 150, 'CONCORD ARMY', '+ Zahran', tt.bigger + 1.4, tt.cta - 0.5, COL.olive],
+    [...B_(820, 175), 'THE HEGEMONY', 'coal · iron · steel', tt.trade + 0.4, tt.locks - 0.6, COL.steel], [...B_(790, 830), 'THE CONCORD', 'grain · ports · ships', tt.trade + 1.6, tt.locks - 0.6, COL.olive],
+    [...B_(940, 360), 'BLACKWATER CANAL', '', tt.canal + 1, tt.trade + 6, COL.white],
+    [...B_(610, 380), 'BLACKWATER BASIN', '', tt.mud + 0.3, tt.now - 0.2, COL.white],
+    [...B_(870, 282), 'LOCK 5', '', tt.mud + 1.1, tt.now - 0.2, COL.pale], [...B_(840, 425), 'LOCK 6', '', tt.mud + 1.6, tt.now - 0.2, COL.pale], [...B_(820, 515), 'LOCK 7', '', tt.mud + 2.1, tt.now - 0.2, COL.pale],
+    [...G_(1700, 420), 'KORSK', 'grain by rail', tt.east + 0.3, tt.west, COL.pale], [...G_(178, 590), 'VALEN', 'rifles by sea', tt.west + 0.3, tt.ember, COL.pale],
+    [...G_(360, 470), 'NORDHAVEN SOUND', 'submarines', tt.west + 1.2, tt.ember, COL.water], [SC.portember[0], SC.portember[1] - 22, 'PORT EMBER', 'neutral', tt.ember + 0.4, tt.plane - 0.4, COL.gold],
+    [SC.kharsun[0], SC.kharsun[1] - 22, 'KHARSUN', 'Sand Corps', tt.south + 0.5, tt.cta - 0.5, COL.gold], [SC.zahran[0], SC.zahran[1] - 22, 'ZAHRAN', 'the Emirate', tt.south + 3.0, tt.cta - 0.5, COL.yellow],
+    [...G_(820, 190), 'HEGEMONY ARMY', '+ Kharsun', tt.bigger + 0.2, tt.cta - 0.5, COL.steel], [...G_(800, 640), 'CONCORD ARMY', '+ Zahran', tt.bigger + 1.4, tt.cta - 0.5, COL.olive],
   ];
   const lbEls = LB.map(([, , a, b, , , c]) => { const d = document.createElement('div'); d.className = 'rh-l'; d.style.color = c; d.innerHTML = a + (b ? `<small>${b}</small>` : ''); root.insertBefore(d, $('#rh-day')); return d; });
 
@@ -149,7 +174,7 @@ export async function startNewsHistReel({ cam, life, map, soldiers, tex = {}, an
   const burst = (x, y, u, c) => { const r = 3 + u * 14; g.strokeStyle = c; g.globalAlpha = 1 - u; g.lineWidth = 0.7; g.strokeRect(q(x - r), q(y - r), r * 2, r * 2); g.globalAlpha = 1; rect(x - 1.5, y - 1.5, 3, 3, COL.yellow); };
   // ikona: střed dole (x, y) = kotva, měřítko k
   const icon = (k, x, y, sc = 0.5, flip = false) => { const im = ICB[k]; if (!im) return; const w = im.width / GM * sc, h = im.height / GM * sc; g.save(); g.translate(q(x), q(y)); if (flip) g.scale(-1, 1); g.drawImage(im, -w / 2, -h, w, h); g.restore(); };
-  const CAN = PL.canal, FRONT = PL.front, RAIL = PL.routes.rail, SEA = PL.routes.sea, KHAR = PL.routes.khar, ZAH = PL.routes.zah, SUBS = PL.subs;
+  const CANB = BASIN.canal, FRONTB = BASIN.front, RAIL = WORLD.rail, SEA = WORLD.sea, KHAR = WORLD.khar, ZAH = WORLD.zah, SUBS = WORLD.subs, CANW = WORLD.canal;
   const hs = soldiers.filter((s) => !s.vacant && s.handle && s.faction === 0 && s.slot?.line === 'front' && s.y > 1000 && s.y < 1300).sort((a, b) => a.x - b.x);
   const cs = soldiers.filter((s) => !s.vacant && s.handle && s.faction === 1 && s.slot?.line === 'front' && s.y > 1300).sort((a, b) => a.x - b.x);
   const hRef = hs[Math.floor(hs.length * 0.5)] || soldiers[0], cRef = cs[Math.floor(cs.length * 0.5)] || hRef;
@@ -188,9 +213,17 @@ export async function startNewsHistReel({ cam, life, map, soldiers, tex = {}, an
       g.globalCompositeOperation = 'lighter'; for (let r = 6; r < 22; r += 4) { g.fillStyle = `rgba(217,143,63,${(0.05 * fl * (22 - r)) / 16})`; g.fillRect(lx + 1 - r, 28 - r, r * 2, r * 2); } g.globalCompositeOperation = 'source-over';
       
     }
-    // pramice před branou (uhlí), pomalu se houpe
-    const bi = IC.barge; const bob = Math.round(Math.sin(t * 1.4) * 1), bx = Math.round(lerp(40, 82, ease(clamp01(u0 / 5))));
-    if (bi) { g.drawImage(bi, bx, 80 + bob); g.fillStyle = 'rgba(14,13,12,0.5)'; for (let i = 0; i < bi.width; i += 2) g.fillRect(bx + i, 80 + bob + bi.height, 1, 1 + (i % 4 === 0)); for (let k = 0; k < 5; k++) { g.fillStyle = k % 2 ? '#8a9295' : '#c4b8a0'; const sx = bx + 29 + Math.round(Math.sin(t + k) * 2); g.fillRect(sx, 80 + bob - 8 - ((t * 4 + k * 5) % 22), 3 + (k >> 1), 3); } }
+    // pramice ZEZADU (PixelLab, art/cine/hist_barge_1.png: uhlí) pluje otevřenou bránou pryč od kamery: zmenšuje se, zmizí v tmě za branou, pak se brána zavře
+    {
+      const bi = IC.barge_1, p0 = tt.locks + 0.4, p1 = tt.locks2 - 0.5, pu = ease(clamp01((t - p0) / Math.max(0.5, p1 - p0)));
+      if (bi) {
+        const sc = lerp(1.6, 0.5, pu), bw = Math.round(bi.width * sc), bh = Math.round(bi.height * sc), by = Math.round(lerp(124, 86, pu) + Math.sin(t * 1.4) * 0.8), cx0 = 120;
+        g.save(); g.imageSmoothingEnabled = sc < 1.5; g.globalAlpha = 1 - clamp01((pu - 0.82) / 0.18);
+        g.fillStyle = 'rgba(14,13,12,0.45)'; g.fillRect(cx0 - bw / 2 - 2, by - 1, bw + 4, 2);
+        g.drawImage(bi, cx0 - bw / 2, by - bh, bw, bh);
+        g.restore();
+      }
+    }
     // vojáci Hegemonie v mlze pochodují po nábřeží (zbraně vzhůru ke zdymadlu)
     if (t >= tt.force - 0.5) {
       const w = SP.walkW; if (w.length) for (let k = 0; k < 7; k++) { const x = 250 - ((t - tt.force + 0.5) * 22) + k * 20 - 20, y = 134; const f = w[Math.floor((t * 8 + k * 2) % w.length)]; if (x > -20 && x < 250) g.drawImage(f, Math.round(x), y - f.height); }
@@ -213,8 +246,17 @@ export async function startNewsHistReel({ cam, life, map, soldiers, tex = {}, an
     // zákopy nahoře (Hegemonie) a dole (Concord): pytle a vojáci, kteří jen sledují oheň
     const bags = (y) => { for (let x = 0; x < 240; x += 6) { g.fillStyle = '#0e0d0c'; g.fillRect(x, y, 6, 4); g.fillStyle = (x / 6) % 2 ? '#857a68' : '#6b6152'; g.fillRect(x + 1, y + 1, 4, 2); } };
     bags(0); bags(131);
-    if (SP.standS) for (let k = 0; k < 8; k++) g.drawImage(SP.standS, 20 + k * 28, -10);
-    if (SP.standN) for (let k = 0; k < 8; k++) g.drawImage(SP.standN, 34 + k * 28, 112);
+    // vojáci v obou zákopech se hýbou: střídají stání, krčení a chůzi podél zákopu (nikdo nestojí zkamenělý), po zřícení letadla se otáčejí k vraku a krčí
+    const alive = (set, k, x0, y0, seed, dirE) => {
+      const ph = t * 0.35 + seed * 1.7, mode = Math.floor(ph) % 4, pu = ph - Math.floor(ph);
+      const walkers = seed % 3 === 0, fw = walkers ? (Math.floor(ph / 4) % 2 ? set.walkW : set.walkE) : null;
+      let frames, x = x0;
+      if (walkers && fw.length) { frames = fw; x = x0 + (Math.floor(ph / 4) % 2 ? -1 : 1) * (pu + (mode % 4) * 1) * 6; }
+      else if (t > tt.plane + 0.4 && mode === 1 && set.duck.length) frames = set.duck; else frames = set.idle;
+      if (!frames?.length) return;
+      const f = frames[Math.floor(t * 6 + seed) % frames.length]; g.drawImage(f, Math.round(x), y0 - f.height + 30 + (set === SP.heg ? -4 : 2));
+    };
+    for (let k = 0; k < 8; k++) { alive(SP.heg, k, 20 + k * 28, 10, k, 1); alive(SP.con, k, 34 + k * 28, 116, k + 3, 0); }
     // vrak: letadlo se sklopeným křídlem, kouř a plameny, světlo ohně
     g.save(); g.translate(PX + 48, PY + 48); g.rotate(-0.38); g.drawImage(plane, -48, -48); g.restore();
     g.globalCompositeOperation = 'lighter'; for (let r = 8; r < 70; r += 8) { g.fillStyle = `rgba(217,143,63,${(0.045 * fire * (70 - r)) / 40})`; g.fillRect(PX + 48 - r, PY + 48 - r, r * 2, r * 2); } g.globalCompositeOperation = 'source-over';
@@ -235,28 +277,28 @@ export async function startNewsHistReel({ cam, life, map, soldiers, tex = {}, an
     if (isMap) {
       g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
       g.setTransform(GM * z, 0, 0, GM * z, RW / 2 - cx * GM * z, RH / 2 - cy * GM * z);
-      g.drawImage(mapBig, 0, 0, 480, 270);
-      // ikony míst
-      const base = t < tt.locks;
-      if (base || t >= tt.world) { icon('factory', SC.brenhold[0], SC.brenhold[1] + 14, 0.5); icon('factory', SC.hollenwerk[0], SC.hollenwerk[1] + 14, 0.45); icon('harbor', SC.eagser[0] - 2, SC.eagser[1] + 8, 0.42); icon('harbor', SC.saltmarsh[0], SC.saltmarsh[1] + 6, 0.42); }
-      if (t >= tt.south) { icon('fort', SC.kharsun[0], SC.kharsun[1] + 6, 0.62); icon('palace', SC.zahran[0], SC.zahran[1] + 6, 0.62); }
-      // 1) kanál: obchod
+      const useB = t < tt.world, M = useB ? BASIN : WORLD;
+      g.drawImage(M.big, 0, 0, 480, M.H);
+      if (!useB) { icon('factory', SC.brenhold[0], SC.brenhold[1] + 14, 0.5); icon('factory', SC.hollenwerk[0], SC.hollenwerk[1] + 14, 0.45); icon('harbor', SC.eagser[0] - 2, SC.eagser[1] + 8, 0.42); icon('harbor', SC.saltmarsh[0], SC.saltmarsh[1] + 6, 0.42); }
+      if (t >= tt.south && !useB) { icon('fort', SC.kharsun[0], SC.kharsun[1] + 6, 0.62); icon('palace', SC.zahran[0], SC.zahran[1] + 6, 0.62); }
+      // 1) kanál: obchod (pramice proti sobě po kanálu)
       if (t >= tt.canal && t < tt.locks) {
         const p = Math.max(0, t - tt.trade);
-        if (t >= tt.trade - 0.5) for (let k = 0; k < 6; k++) {
-          const u = (p * 0.1 + k / 6) % 1, a = along(CAN, u), b = along(CAN, 1 - u);
-          rect(a[0] - 3, a[1] - 1, 3, 3, COL.ink); rect(a[0] - 2.5, a[1] - 0.5, 2, 2, COL.dsteel);
-          rect(b[0] + 1, b[1] - 1, 3, 3, COL.ink); rect(b[0] + 1.5, b[1] - 0.5, 2, 2, COL.gold);
+        if (t >= tt.trade - 0.5) for (let k = 0; k < 4; k++) {
+          const u = (p * 0.07 + k / 4) % 1, a = along(CANB, u), b = along(CANB, 1 - u);
+          icon('barge', a[0], a[1] + 6, 0.3); rect(a[0] - 1, a[1] - 5, 2, 2, COL.dsteel);
+          icon('barge', b[0], b[1] + 6, 0.3, true); rect(b[0] - 1, b[1] - 5, 2, 2, COL.gold);
         }
       }
-      // 2) Den 1: postup Hegemonie se zastaví, mosty vybuchují, povodeň, zákopová linie
+      // 2) Den 1: postup Hegemonie se zastaví na zdymadlech, mosty vybuchují, povodeň, zákopová linie
       if (t >= tt.mud && t < tt.now) {
-        const p = clamp01((t - tt.mud) / 2.4), a = [SC.brenhold[0] + 20, 40], b = [CAN[2][0] - 4, CAN[2][1] - 10];
-        for (let i = 0; i < 40 * ease(p); i++) { const k = i / 40; rect(lerp(a[0], b[0], k), lerp(a[1], b[1], k), 2, 2, COL.steel); }
+        const p = clamp01((t - tt.mud) / 2.4), a = B_(700, 190), b = BASIN.locks[2];
+        for (let i = 0; i < 40 * ease(p); i++) { const k = i / 40; rect(lerp(a[0], b[0], k), lerp(a[1], b[1], k), 1.6, 1.6, COL.steel); }
         rect(lerp(a[0], b[0], ease(p)) - 2, lerp(a[1], b[1], ease(p)) - 2, 5, 5, COL.ink); rect(lerp(a[0], b[0], ease(p)) - 1, lerp(a[1], b[1], ease(p)) - 1, 3, 3, COL.steel);
-        for (const [dt, bx, by] of [[1.0, CAN[1][0], CAN[1][1] + 6], [1.5, CAN[2][0] - 6, CAN[2][1]], [2.0, CAN[3][0], CAN[3][1] - 8]]) { const u = (t - tt.mud - dt) / 0.7; if (u > 0 && u < 1) burst(bx, by, u, COL.gold); }
-        const fl = clamp01((t - tt.mud - 2.2) / 2.0); g.fillStyle = 'rgba(63,98,128,0.35)'; g.fillRect(FRONT[2][0] - 20, CAN[2][1] - 20, 120, 40 * fl);
-        const ln = clamp01((t - tt.mud - 3.0) / 2.2); dash(FRONT.map((p) => [p[0], p[1] - 0.5]), ln, COL.rust, 1.2);
+        [[1.0, 0], [1.5, 1], [2.0, 2]].forEach(([dt, i]) => { const u = (t - tt.mud - dt) / 0.7; if (u > 0 && u < 1) burst(BASIN.locks[i][0], BASIN.locks[i][1], u, COL.gold); });
+        const fl = clamp01((t - tt.mud - 2.2) / 2.0);
+        if (fl > 0) { g.strokeStyle = 'rgba(100,150,190,0.55)'; g.lineWidth = 2 + 5 * fl; g.beginPath(); CANB.slice(5).forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.stroke(); }
+        const ln = clamp01((t - tt.mud - 3.0) / 2.2); dash(FRONTB.map((p) => [p[0], p[1] - 0.3]), ln, COL.red, 1.2);
       }
       // 3) svět: železnice, konvoje a ponorky, Port Ember
       if (t >= tt.world && t < tt.plane) {
@@ -269,11 +311,11 @@ export async function startNewsHistReel({ cam, life, map, soldiers, tex = {}, an
         if (t >= tt.ember) { ring(SC.portember[0], SC.portember[1], t, COL.gold, 1.8, 18); for (const e of [SC.brenhold, SC.eagser]) dash([[SC.portember[0], SC.portember[1]], e], 1, COL.gold); }
       }
       // 4) jih: Kharsun a Zahran vybírají strany
-      if (t >= tt.south && t < tt.cta) {
+      if (t >= tt.south && t < tt.cta && t >= tt.world) {
         const a = clamp01((t - tt.south - 0.8) / 2.5), b = clamp01((t - tt.south - 3.2) / 2.5);
         ring(SC.kharsun[0], SC.kharsun[1], t, COL.gold, 1.6, 16); dash(KHAR, a, COL.steel, 1.6);
         if (t > tt.south + 3.0) { ring(SC.zahran[0], SC.zahran[1], t, COL.yellow, 1.6, 16); dash(ZAH, b, COL.yellow, 1.6); }
-        if (t >= tt.bigger) ring(CAN[2][0], CAN[2][1] + 20, t, COL.rust, 1.4, 20);
+        if (t >= tt.bigger) ring(...gG([840, 600]), t, COL.rust, 1.4, 20);
       }
       g.setTransform(1, 0, 0, 1, 0, 0);
     } else if (locksOn) drawLocks(t);
@@ -308,5 +350,5 @@ export async function startNewsHistReel({ cam, life, map, soldiers, tex = {}, an
     $('#rh-end').style.opacity = t >= CARD ? 1 : 0;
     paint({ ...f, black: Math.max(f.black, t > END - 0.8 ? clamp01((t - END + 0.8) / 0.7) : 0) }, 0);
   }
-  window.__reel = { seconds: END, sfx: SFX, frame, ready: true };
+  window.__reel = { seconds: END, sfx: SFX, frame, ready: true, tt, cam, hRef, cRef };
 }
