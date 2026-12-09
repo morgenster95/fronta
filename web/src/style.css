@@ -599,3 +599,4 @@ body.ui2m #card.full { max-height: calc(100dvh - var(--nav) - env(safe-area-inse
 #card-orders .actions #card-signups { grid-column: 1 / -1; }
 body:not(.ui2) #card-tabs { margin-right: 44px; }
 @media (max-width: 420px) { body.ui2m #bar button { font-size: 14px; letter-spacing: -0.3px; } }
+.role-desc { display: block; color: var(--muted); font-size: 0.85em; line-height: 1.15; margin-top: 2px; }

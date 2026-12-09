@@ -812,3 +812,8 @@ Zasažení minou dostávají vlastní texty: `mineLight/mineHeavy/mineCrit` (ran
 
 ## 2026-12-09 Plachty nad raněnými na nosítkách (NASAZENO, jen vzhled)
 - Hráč na Discordu (#ideas): ranění, kteří čekají na lůžko, „vypadají, že jim je zima“. Nad každou řadou nosítek za nemocnicí je polní stan (`tarpArt` v `web/src/hospital.js`), ve vrstvě střech: při přiblížení zmizí stejně jako střecha nemocnice.
+
+## 2026-12-09 Spojař: přirozený rozkaz MEND (NASAZENO, uživatel)
+- Základ (beze změny): každý spojař kryje až `roles.signaller.covers` = 10 vojáků v dosahu; podle pokrytí jim ubere zásahy z pozadí o `counter` 20 %, granáty a těžké dělo o `counterShell` 40 % a nepřátelským střelcům v okolí ubere přesnost o `counterFire` 25 %. Víc spojařů = větší pokrytí, strop 100 %.
+- MEND u spojaře: místo drátu opravuje telefonní linku k dělům, počítá se jako `stance.mend.signaller` = 1,5 spojaře (kryje 15 mužů místo 10). Účinek se nesčítá nad strop.
+- Web: na kartě pod rolí je popis, co role dělá; v Orders u Mend vysvětlení pro spojaře. 8 nových denních zápisů spojaře o navádění děl.

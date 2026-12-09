@@ -358,6 +358,7 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
     $('card-handle').href = `https://instagram.com/${encodeURIComponent(s.handle)}`;
     $('card-faction').innerHTML = `<span style="color:${f.color}">■</span> ${esc(f.name)}`;
     $('card-role').textContent = s.archetype?.name ?? '';
+    { const d = (theme.archetypes || []).find((x) => x.id === s.archetype?.id)?.desc; if (d && s.archetype?.id !== 'officer') $('card-role').insertAdjacentHTML('beforeend', `<span class="role-desc">${esc(d)}</span>`); } // co role dělá (9. 12.: hráči se ptali, k čemu je spojař)
     $('card-status').textContent = s.onWire ? 'Out on the wire tonight (wiring party)' : STATUS[s.status] ?? '';
     $('card-unit').textContent = '…';
     $('card-sector').textContent = '…';
@@ -498,7 +499,7 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
     ['AIM', 'aim', 'Aim', 'Fires more and hits more often. Riflemen, machine gunners and snipers gain the most.'],
     ['DIGIN', 'digin', 'Dig in', 'Stays low behind the sandbags. Much harder to hit.'],
     ['HELP', 'help', 'Help', 'Carries the wounded to the aid post. Medics treat even more.'],
-    ['MEND', 'mend', 'Mend', 'Fixes the barbed wire in his sector. Sappers fix even more.'],
+    ['MEND', 'mend', 'Mend', 'Fixes the barbed wire in his sector. Sappers fix even more. Signallers fix the phone line to the guns instead and protect more men around them.'],
     ['DRILL', 'drill', 'Drill', 'Trains between shifts. +2 XP every day.'],
   ];
   function renderStances(s, rec, owner) {

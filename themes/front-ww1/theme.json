@@ -139,7 +139,7 @@
       "id": "signaller",
       "name": "Signaller",
       "weight": 5,
-      "desc": "Keeps the wires alive. Hears what others don't.",
+      "desc": "Phones the guns behind the line. The men near a signaller take fewer hits from enemy fire and shells.",
       "aliases": [
         "signaler",
         "signalman",
@@ -814,7 +814,7 @@
       "aim": { "fire": 0.3 },
       "digin": { "hit": 0.35 },
       "help": { "work": 1, "medic": 1.5 },
-      "mend": { "repair": 0.08, "sapper": 1.5 },
+      "mend": { "repair": 0.08, "sapper": 1.5, "signaller": 1.5 },
       "drill": { "xp": 2 },
       "natural": { "aim": ["rifleman", "machinegunner", "sniper"] },
       "naturalMult": 1.5,

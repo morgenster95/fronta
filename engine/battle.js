@@ -17,7 +17,8 @@
 // voják: s.wound = { sev, day, place: 'bed'|'stretcher'|'trench', by?, shell? }, s.xp, s.hits, s.tough, s.scars, s.treated
 
 import { GS } from './gas.js';
-import { helpWork, mendRepair, drillXp } from './stance.js';
+import { helpWork, mendRepair, drillXp, signalWeight } from './stance.js';
+const sigW = (theme, list) => list.reduce((a, x) => a + signalWeight(theme, x), 0); // počet spojařů vážený postojem MEND
 import { rngFor } from './rng.js';
 import { eventEntry } from './story.js';
 import { activeBarrage, activeObservation } from './race.js';
@@ -475,7 +476,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
     const sat = R.saturation ? Math.min(1, (R.saturation * foes) / Math.max(1, mates.length)) : 1;
     // pozorovatelna (15. 11., uživatel): pozorovatel hlásí, kde stojí nepřátelské kulomety, takže střelce strany s pozorovatelnou nepotlačí
     // spojař (roles.signaller.counterFire, 24. 11. NÁVRH): telefonem navádí vlastní děla na střelecká hnízda; střelec, u kterého jsou nepřátelští spojaři, trefí méně
-    const cf = R.signaller?.counterFire ? R.signaller.counterFire * share(near(sigFire[e], X(s), range).length, R.signaller.covers, near(targetsOf[e], X(s), range).length) : 0;
+    const cf = R.signaller?.counterFire ? R.signaller.counterFire * share(sigW(theme, near(sigFire[e], X(s), range)), R.signaller.covers, near(targetsOf[e], X(s), range).length) : 0;
     const p = fire * (SL[s.line] ?? 1) * mult(theme, s) * (1 + lead) * (ctx.unsuppressed?.(s) ? 1 : 1 - suppress) * sat * (crowd[f][s.archetype] ?? 1) * (ctx.fireOf?.(s) ?? 1) * tankNear(s, 'fire') * (1 - cf);
     stats[f].shots++;
     const rand = round ? rngFor(s.id, `fire${round}`, day) : rngFor(s.id, 'fire', day);
@@ -552,7 +553,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
     const underMine = !!mineAt.get(s.faction)?.has(s.sector) || !!mf; // mina vybuchla pod jeho úsekem
     const gf = cfg.gun && gunOn(s); // pod palbou těžkého děla
     const underShells = (barrage?.target === s.faction && shelled.has(s.sector)) || underMine || !!gf;
-    const sig = share(near(signallers[s.faction], X(s), range).length, R.signaller.covers, near(targetsOf[s.faction], X(s), range).length);
+    const sig = share(sigW(theme, near(signallers[s.faction], X(s), range)), R.signaller.covers, near(targetsOf[s.faction], X(s), range).length);
     const own = R.signaller.counter * sig;
     // roles.signaller.counterShell: spojař navádí protipalbu i proti bombardování (snižuje zásahy granátem v jeho okolí, podle pokrytí)
     const core = mf?.core?.has(s.id);
