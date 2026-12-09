@@ -152,9 +152,12 @@ async function boot() {
   const noScars = new URLSearchParams(location.search).get('reel') === 'front28'; // Day reel Day 28: před výbuchem je zákop celý, kráter se objeví ve scéně
   const mineScars = noScars ? [] : applyMineScars({ map, roster, openX0, openX1, T }); // zničený zákop a pytle v kráteru po výbuchu miny
 
+  // nové rozložení (9. 12., náhled ?ui=2 nebo theme.ui2): na počítači mapa vlevo, karta vojáka pevně vpravo
+  const ui2 = (new URLSearchParams(location.search).get('ui') === '2' || theme.ui2) && innerWidth >= 1100 && !new URLSearchParams(location.search).has('reel');
+  if (ui2) document.body.classList.add('ui2');
   const app = new Application();
   await app.init({
-    resizeTo: window,
+    resizeTo: ui2 ? document.getElementById('stage') : window,
     background: '#1c1a17',
     antialias: false,
     roundPixels: true,
