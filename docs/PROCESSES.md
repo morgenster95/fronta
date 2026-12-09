@@ -28,7 +28,7 @@
 4. **Náhled lokálně** (`REEL=1 npx vite --port 5187 --strictPort`, puppeteer `window.__reel.frame(t)`), snímky na konci KAŽDÉ sekce.
 5. **Kontrola před renderem** (seznam v kap. 7).
 6. **Render:** `render.json` `{"name":"front<N>","v":n}` na `main` → workflow `reel` (10–20 min) → naplánovat kontrolu (`send_later`).
-   **Lokálně na PC uživatele (RTX 4080, od 9. 12.):** `.\tools\render-local.ps1 front<N>` (Git Bash: `bash tools/render-local.sh`) = totéž co workflow `reel` (hlas, natočení, zvuk, IG verze → Release `media` → workflow `media`), jen JSON podklady necommituje do `main`. Natáčení přes GPU + CDP screencast + NVENC; front29 (31 s) ~1,5–3 min celkem místo ~10 min. `--no-upload` = jen soubor `marketing/promo/reel_<name>.mp4`.
+   **Lokálně na PC uživatele (RTX 4080, od 9. 12.):** `.\tools\render-local.ps1 front<N>` (Git Bash: `bash tools/render-local.sh`; nejdřív sám udělá `git pull`) = totéž co workflow `reel` (hlas, natočení, zvuk, IG verze → Release `media` → workflow `media`), jen JSON podklady necommituje do `main`. Natáčení přes GPU + CDP screencast + NVENC; front29 (31 s) ~1,5–3 min celkem místo ~10 min. `--no-upload` = jen soubor `marketing/promo/reel_<name>.mp4`.
 7. **Po renderu:** stáhnout z Release `media` (REST `gh api`), kontaktní list + koncové snímky, ověřit čísla = hlas = data, duchové, DAY N, závěr → `SendUserFile` uživateli.
 8. **Po schválení** (kap. 3): fronta + story + Patreon.
 
