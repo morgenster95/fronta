@@ -1,6 +1,6 @@
 # CANON: co v příbězích MUD & IRON platí (zdroj pravdy pro skill `lore-check`)
 
-> **NEJVYŠŠÍ ZDROJ PRAVDY (uživatel 7. 12.): `docs/canon/WORLD_BIBLE_user.md` (PDF `WORLD_BIBLE_user.pdf`).** Celý canon světa je jeho PDF „Světová bible“. Všechno ostatní (tento soubor, `LORE.md`, `WORLD_BIBLE.md`, `THIRD_POWER.md`) se jí musí podřídit; při konfliktu vyhrává PDF a uživateli se konflikt hlásí. Hra JE začátek války: žádné přesné roky ani „třetí zima zákopů“. Rok se nepíše (v PDF je pod mapou 1916, do textů hry nepatří).
+> **NEJVYŠŠÍ ZDROJ PRAVDY (uživatel 7. 12.): `docs/canon/WORLD_BIBLE.md` (finální verze 9. 12.; starší PDF a odvozenina jsou v `docs/archive/` a neplatí).** Celý canon světa je tahle „Světová bible“. Všechno ostatní (tento soubor, `LORE.md`, `THIRD_POWER.md`, texty ve hře) se jí musí podřídit; při konfliktu vyhrává bible a uživateli se konflikt hlásí. Hra JE začátek války: žádné přesné roky ani „třetí zima zákopů“. Rok se nepíše (v PDF je pod mapou 1916, do textů hry nepatří).
 
 Tohle je **krátký výtah** toho, co je ve hře a v novinách OPRAVDU napsáno a rozhodnuto. Podrobnosti: `docs/LORE.md`, `docs/LEADERS.md`, `docs/WORLD_NEWS.md`, `docs/THIRD_POWER.md`, `docs/MECHANICS.md`.
 Co je tu v sekci „Rozhodnutí“, se nemění bez výslovného pokynu uživatele. Při konfliktu mezi dokumenty platí **později datovaný záznam** a tento soubor; konflikt se uživateli hlásí, ne tiše řeší.
@@ -46,7 +46,8 @@ Po každé nové věci (zpráva ze světa, příběh, video, nová postava, nov�
 ## Deník rozhodnutí (nové nahoru)
 | Datum | Rozhodnutí | Zdroj |
 |---|---|---|
-| 9. 12. | Bible: Zahran je **dlužník** Concordu (ne věřitel), Concord mu posílá zbraně a válečné půjčky. Ztráta Kharsunu = ztráta příjmů Concordu (ne půjčka u Zahranu). Noc zavřených stavidel = ultimátum Ligy v Aldermere: podepsat nový Celní řád průplavu a stáhnout děla z hřebenů; von Brandt místo podpisu obsadil Verdel Ridge a Hill 304. Nové: Průmyslová komora Hegemonie. | uživatel 9. 12., `docs/canon/WORLD_BIBLE_user.md`, `docs/WORLD_BIBLE.md` |
+| 9. 12. | Bible: Zahran je **dlužník** Concordu (ne věřitel), Concord mu posílá zbraně a válečné půjčky. Ztráta Kharsunu = ztráta příjmů Concordu (ne půjčka u Zahranu). Noc zavřených stavidel = ultimátum Ligy v Aldermere: podepsat nový Celní řád průplavu a stáhnout děla z hřebenů; von Brandt místo podpisu obsadil Verdel Ridge a Hill 304. Nové: Průmyslová komora Hegemonie. | uživatel 9. 12., `docs/canon/WORLD_BIBLE.md`, `docs/WORLD_BIBLE.md` |
+| 9. 12. | **Finální světová bible** od uživatele uložena jako `docs/canon/WORLD_BIBLE.md` (jediný zdroj pravdy; staré verze v `docs/archive/`). Concord kupuje pušky a munici ve **Valenu** a ocel v **Port Ember** („the sums“); Zahran je spojenec a dlužník, dává přístav a lodě. |
 | 7. 12. | Day reel Day 28: po výbuchu miny mluví jen President Hale (smutek, spojenci, těžká technika, „the line will hold, we will answer“); žádný další generál (uživatel myslel prezidenta). | uživatel 7. 12., `reel-front28.js` |
 | 7. 12. | Po výbuchu Hegemonie mina: o ztrátě Concordu mluví jen President Hale (smutek země, spojenci zůstávají, těžká technika na frontu: lodě v přístavu Zahranu a ocel z Port Ember). Maršál ani Wray nic. | uživatel 7. 12., `story.json` mineBlown (`only: hale`) |
 | 4. 12. | Kharsun žádá zbraně, Hegemonie dostává přístav hned; Concord podporuje Zahran (který má taky přístav); Wray neutrální o nepokojích. Dvě protichůdné propagandy. | uživatel 4. 12., `themes/front-ww1/story.json` world.topics.kharsun |

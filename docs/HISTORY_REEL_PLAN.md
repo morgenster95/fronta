@@ -1,6 +1,6 @@
 # Historické video „How the war began“ (NÁVRH, 8. 12. 2026, čeká na schválení)
 
-Podklad: `docs/canon/WORLD_BIBLE_user.md` (PDF uživatele). Bez roků a dat. Délka cíl ~70 s, hlas `en-GB-RyanNeural` (pravidlo 2. 12.), hudba `war_score`.
+Podklad: `docs/canon/WORLD_BIBLE.md`. Bez roků a dat. Délka cíl ~70 s, hlas `en-GB-RyanNeural` (pravidlo 2. 12.), hudba `war_score`.
 Pixelová mapa: `art/world/world_px.png` (270×420, generuje `marketing/make_world_px.py`, kresba v kódu, paleta Trench-24). Popisky a značky dělá video (Silkscreen), mapa je bez textu.
 Pravidla: mapa a scény v kódu (žádné malby z PixelLabu), PixelLab jen malé ikony v archu; sprity vojáků ze hry; před renderem náhled a souhlas.
 

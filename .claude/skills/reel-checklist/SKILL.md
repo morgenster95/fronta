@@ -10,7 +10,7 @@ Podrobné postupy a rozpory v pravidlech: `docs/PROCESSES.md` (nejdřív přečt
 Projdi VŽDY po řadě. Pravidla jsou v CLAUDE.md (Pravidla, Reely z cloudu), tohle je pořadí a odškrtávání. Ve zprávě uživateli stručně napiš, co je ověřeno.
 
 ## 1. Před psaním
-- Lore: spusť skill `lore-check` (krok 0: světová bible `docs/canon/WORLD_BIBLE_user.md` + `docs/WORLD_BIBLE.md`, věta po větě, žádné roky). Uživateli napiš, co s čím sedí.
+- Lore: spusť skill `lore-check` (krok 0: světová bible `docs/canon/WORLD_BIBLE.md`, věta po větě, časové údaje jen podle bible). Uživateli napiš, co s čím sedí.
 - Číslo dne: Day reel ukazuje včerejší den podle kalendáře (Den 1 = 9. 11.), ve zprávách vždy zobrazené číslo (`state.day − 1`).
 - Day reel dneška je KRÁTKÝ a jen podstatné z novin (kolik padlo, ne „přibylo N lidí“), vzor `web/src/reel-front29.js`. Dlouhý jen když je co vyprávět (vzor `front14`).
 - Data z novin (`state.chronicle`) do `marketing/reels/front<N>.data.json`; čísla neber z hlavy.
