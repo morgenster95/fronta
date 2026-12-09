@@ -11,6 +11,7 @@
 6. **Nic nehlásit jako chybu, dokud to není ověřené.** Příklad 8. 12.: snímky uprostřed počítání čísel jsem označil za chyby. Kontrolovat koncový stav.
 7. **Čas:** uživatel mluví v CET (UTC+1). „10 ráno“ = 09:00 UTC. Noviny (Roll call) 13:00 UTC = 14:00 CET. V odpovědi vždy uvést oba časy.
 8. **Chyba uživatele nebo moje = hned pravidlo** do tohoto souboru (a CLAUDE.md jen odkaz).
+10. **VŠE OVĚŘIT V ŽIVÉM ZDROJI, NIKDY Z PAMĚTI (uživatel 9. 12.: „jak mi můžeš dát starou informaci, musíš vše ověřovat“).** Hodnoty mechanik (šance, výstřely, závažnost, trvání rozkazů a bunkrů), stav hry a počty vždy čti přímo z `themes/front-ww1/theme.json`, `data/state.json`, kódu `engine/` a posledních novin, ne z CLAUDE.md, MECHANICS.md ani shrnutí (bývají zastaralé: 9. 12. jsem podle CLAUDE.md uvedl puškaře 40/40/20, ve hře je od 27. 11. 55/33/12 a `fire` 0,18; a že PILLBOXES platí ještě 2 dny, přitom bunkry jsou trvalé s opotřebením). Ve zprávě uveď, odkud číslo je (soubor/klíč). Když narazíš na zastaralý údaj v dokumentaci, hned ho oprav.
 9. **Odpovědi uživateli česky, stručně, bez omlouvání; texty ve hře/videu/IG anglicky** (jednoduchá US angličtina, žádné britské výrazy).
 
 ## 1. Git a nasazení

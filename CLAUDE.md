@@ -16,13 +16,15 @@ U videa se obvykle načítají všechny tři. Skill se načte na začátku úkol
 ## AKTUÁLNÍ STAV HRY (9. 12. 2026; podrobnosti `docs/MECHANICS.md`, historie `docs/HISTORY_CLAUDE.md`)
 - **Provoz:** web https://mudandiron.app (Firebase Hosting na Blaze od 23. 11.), média https://assets.mudandiron.app (GitHub Pages přes Cloudflare), IG @mudandiron. Smyčka `.github/workflows/front-loop.yml` (`tools/loop.sh`) každých ~5 min: komentáře, odpovědi, fronta `marketing/queue.json`, denní tah (noviny) 13:00 UTC, nasazení. Videa v Release `media`. Hlídání `watchdog.yml`.
 - **Číslo dne:** 15. 11. = Day 6, tedy 9. 12. = Day 30 (ranní noviny i Day reel téhož dne mají stejné číslo). Uživateli vždy zobrazené číslo (`state.day − 1`), nikdy `state.day`. Podrobně „ČÍSLO DNE“ v Reely z cloudu.
-- **Boj:** role G3 od 24. 11. (puškař 3 výstřely, kulomet 2, těžký zásah zabije 0,4, kuchař, kaplan, spojař; ~190 padlých denně za obě strany). Noviny jen čísla (ztráty, Roll call, nováčci bez jmen). Noční raid (`raid: true`), drát (WIRE), piloti, mina (Bone Quarry), bunkry, hlasování (jen jedno naráz), zima a sníh.
+- **Boj:** role G3 od 24. 11., upraveno 27. 11. (puškař 3 výstřely, `fire` 0,18, závažnost 55 % lehce / 33 % těžce / 12 % kriticky; kulomet 2; těžký zásah zabije 0,55; **přesné hodnoty vždy z `theme.json` `battle.roles`, ne odsud**; kuchař, kaplan, spojař; ~190 padlých denně za obě strany). Noviny jen čísla (ztráty, Roll call, nováčci bez jmen). Noční raid (`raid: true`), drát (WIRE), piloti, mina (Bone Quarry), bunkry, hlasování (jen jedno naráz), zima a sníh.
 - **Podpora:** Patreon (War Bonds / Field Post / Officers' Mess), stužka, hvězda, Trench Dog, sweetheart cards, medaile podporovatelů. Bojové medaile (`docs/MEDALS.md`) NEZVEŘEJŇOVAT. Seznam patronů `docs/PATRONS.md`.
 - **Výpravy VYPNUTÉ** (`theme.valley.enabled = false`), zapnout jen se souhlasem. Závody o nábor vždy 300 nových hráčů; kóty a odměny v `theme.race.objectives`.
 - **Vůdci:** Hegemonie maršál Ludwig von Brandt, Concord President Elias Hale, neutrální korespondent Tomas Wray (`docs/LEADERS.md`, `docs/CANON.md`).
 - **Čeká na rozhodnutí uživatele (nestavět bez souhlasu):** Storm Platoon (elitní četa za 3 raidy, `docs/MECHANICS.md` 2026-11-28), odměna Grey Mill (medici +50 %, hojení ×2), letadlo 3–4 zásahy denně, útok OVER THE TOP, nápady průzkum SCOUT a „lehce raněný střílí napůl“, vyčištění historie gitu od starých videí, Front News Day 6–10, video `newshist` (text čeká na kontrolu s biblí), zveřejnění `letters-1`, `reel-sides`, `reel-howto`, `reel-claim`, `support-kofi`, Trench Dog jen jako nápad pro další úrovně.
 - **Otevřené drobnosti:** harry_dubois41 (kaplan) čeká na kód od uživatele; Concord letadlo málo kontrastní; workflow `deploy-rules` padá na 403 (pravidla Firestore vkládá uživatel ručně).
 
+
+- **OVĚŘOVAT, NE PAMATOVAT (9. 12.):** čísla mechanik a stavu hry vždy z živého zdroje (`theme.json`, `state.json`, `engine/`), nikdy z tohoto souboru ani shrnutí (`docs/PROCESSES.md` §0 bod 10).
 
 ## Pojmy (domluveno 2026-11-12, drž je ve všech zprávách i v kódu)
 - **Day reel** = denní shrnutí ve videu (reel `day<N>`, např. `ridge` = Day reel Dne 3). **Noviny** = ranní vydání ve 13:00 UTC (Trench Gazette: denní tah, výsledky, zprávy).
