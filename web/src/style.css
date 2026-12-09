@@ -298,7 +298,7 @@ body.reel #card { bottom: 18%; width: 86%; }
 #card-account { margin: 12px 0 0; font-size: 0.85em; }
 
 /* ---------- Rod, oznámení o smrti, pamětní listina, žebříčky (web/src/house.js, náhledy docs/mockups/family) ---------- */
-#house.sheet, #honour.sheet, #boards.sheet { width: min(780px, 100%); max-height: 88vh; }
+#house.sheet, #honour.sheet, #boards.sheet { width: min(780px, 100%); max-height: 88vh; max-height: calc(100dvh - env(safe-area-inset-top) - 56px); }
 .spr { image-rendering: pixelated; display: block; }
 .spr.dead { filter: grayscale(1) brightness(.55) sepia(.25); }
 .sil { font-family: 'Silkscreen', monospace; letter-spacing: .04em; }
@@ -395,13 +395,14 @@ body.reel #card { bottom: 18%; width: 86%; }
 .board-desc { font-size: 17px; color: var(--muted); margin: 10px 0 4px; }
 .podium { display: grid; grid-template-columns: 1fr 1.15fr 1fr; align-items: end; gap: 6px; margin: 14px 0 6px; }
 .pod { text-align: center; background: none; border: 0; padding: 0; }
+/* stupně vítězů: sprity stejně velké, stupně pevně vysoké (1 > 2 > 3), dlouhé jméno se zkrátí na 2 řádky */
 .pod img { width: 64px; height: 64px; margin: 0 auto; }
-.pod.p1 img { width: 84px; height: 84px; }
-.pod .blk { display: block; background: #2b2722; border: 2px solid var(--line); border-bottom: 0; padding: 6px 4px 8px; }
-.pod.p1 .blk { border-color: var(--accent); padding-bottom: 26px; }
-.pod.p2 .blk { padding-bottom: 14px; }
+.pod .blk { display: block; box-sizing: border-box; overflow: hidden; background: #2b2722; border: 2px solid var(--line); border-bottom: 0; padding: 6px 4px 8px; height: 104px; }
+.pod.p1 .blk { border-color: var(--accent); height: 140px; }
+.pod.p2 .blk { height: 122px; }
 .pod .pl { display: block; font-family: 'Silkscreen', monospace; font-size: 18px; color: var(--accent); }
-.pod .nm { display: block; font-size: 17px; line-height: 1; margin: 2px 0; word-break: break-word; }
+.pod .nm { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 17px; line-height: 1; margin: 2px 0; word-break: break-word; }
+.pod .h { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pod .h { display: block; font-size: 14px; }
 .pod .val { display: block; font-family: 'Silkscreen', monospace; font-size: 12px; }
 #boards .rows { list-style: none; padding: 0; margin: 0; }
@@ -585,3 +586,16 @@ body.ui2m #counts { min-width: 130px; }
 body.ui2m #total { font-size: 17px; white-space: nowrap; }
 body.ui2m #dispatch { top: calc(env(safe-area-inset-top) + 84px); }
 @media (max-width: 400px) { body.ui2m #title { font-size: 15px; letter-spacing: 1px; white-space: nowrap; } body.ui2m #card-nav span { font-size: 15px; white-space: nowrap; overflow: hidden; } body.ui2m #bar button { font-size: 15px; } }
+
+/* telefon: vh na iOS počítá s viditelnou lištou prohlížeče, proto okna sahala pod hodiny a baterku a křížek nešel stisknout.
+   dvh = skutečně viditelná výška; křížek je navíc přilepený nahoře, i když se okno posune. */
+.sheet { max-height: 78dvh; }
+.sheet .close { position: sticky; float: right; top: 0; margin: -8px -8px 0 0; z-index: 2; background: var(--panel); }
+body.ui2m .sheet, body.ui2m #house.sheet, body.ui2m #honour.sheet, body.ui2m #boards.sheet { max-height: calc(100dvh - var(--nav) - env(safe-area-inset-top) - 70px); }
+body.ui2m #card { max-height: 44dvh; }
+body.ui2m #card.full { max-height: calc(100dvh - var(--nav) - env(safe-area-inset-top) - 70px); }
+/* Orders: tlačítka ve dvou sloupcích (House, Share, převelení, přesun); záložky nesmí ležet pod přilepeným křížkem */
+#card-orders .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+#card-orders .actions > [hidden] { display: none; }
+#card-orders .actions #card-signups { grid-column: 1 / -1; }
+body:not(.ui2) #card-tabs { margin-right: 44px; }

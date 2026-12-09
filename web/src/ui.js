@@ -343,6 +343,9 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
       $('card-transfer-box').innerHTML = '';
       $('card-account').hidden = true;
       $('card-name').dataset.handle = '';
+      setCardTab('soldier');
+      $('card-tabs').hidden = true;
+      placeActions(false);
       show('card');
       return;
     }
@@ -482,6 +485,14 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
     $('card-orders').hidden = t !== 'orders';
     for (const b of $('card-tabs').querySelectorAll('button')) b.classList.toggle('on', b.dataset.tab === t);
   }
+  // Orders = všechno, co majitel se svým vojákem dělá (9. 12., uživatel): rozkaz, dopis, House, Share, převelení, přesun.
+  // Cizí voják: tlačítka zůstávají pod kartou.
+  const actionsEl = document.querySelector('#card .actions');
+  function placeActions(inOrders) {
+    const els = [actionsEl, $('card-transfer-box'), $('card-account')];
+    if (inOrders) $('card-orders').append(...els);
+    else $('card-main').after(...els);
+  }
   $('card-tabs').onclick = (e) => { const t = e.target.closest('button')?.dataset.tab; if (t) setCardTab(t); };
   const STANCES = [
     ['AIM', 'aim', 'Aim', 'Fires more and hits more often. Riflemen, machine gunners and snipers gain the most.'],
@@ -534,8 +545,12 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
     $('card-tabs').hidden = !ordersOk;
     if (ordersOk) {
       $('card-orders-letter').appendChild(L); // dopis je denní rozkaz: patří do záložky Orders
+      placeActions(true);
       loadRecord(s.handle).then((rec) => { if ($('card-name').dataset.handle === s.handle) renderStances(s, rec, null); }).catch(() => {});
-    } else if (L.parentElement !== $('card-signups').parentElement) $('card-signups').before(L);
+    } else {
+      placeActions(false);
+      if (L.parentElement !== $('card-signups').parentElement) $('card-signups').before(L);
+    }
     if (mine) {
       // jeden dopis na noc: odeslaný dnes (den vydání) platí v příštím tahu; další jde poslat po ranním vydání ve 13:00 UTC
       let sent = a?.letterDay === roster.day;
