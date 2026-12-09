@@ -773,7 +773,7 @@
     "xp": {
       "gain": {
         "dayFront": 2,
-        "dayReserve": 1,
+        "dayReserve": 2,
         "hit": {
           "light": 8,
           "heavy": 12,
