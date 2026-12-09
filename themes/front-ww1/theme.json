@@ -808,6 +808,16 @@
       "repair": 0.08,
       "_cover": "15. 11.: celý drát sníží zásahy o 40 % (dřív 15 %), roztrhaný drát je znát."
     },
+    "stance": {
+      "aim": { "fire": 0.3 },
+      "digin": { "hit": 0.35 },
+      "help": { "work": 1, "medic": 1.5 },
+      "mend": { "repair": 0.08, "sapper": 1.5 },
+      "drill": { "xp": 2 },
+      "natural": { "aim": ["rifleman", "machinegunner", "sniper"] },
+      "naturalMult": 1.5,
+      "_": "9. 12. (uživatel): postoj vojáka na kartě, platí do přepnutí, bez ceny. AIM = šance trefit ×1,3 (puškař, kulomet, odstřelovač ×1,45); DIG IN = šance být zasažen ×0,65; HELP = nenosič +1 práce u raněných (nosič má 2), nosič ×1,5; MEND = +0,08 drátu za den v úseku (= jeden ženista), ženista ×1,5; DRILL = +2 XP denně. Jen převzatí vojáci, ne pilot. engine/stance.js"
+    },
     "letter": {
       "cut": 0.15,
       "_": "dopis z domova (hráč ho na webu pošle svému vojákovi, přihlášený majitel, jednou za den): voják má v příštím tahu o `cut` menší šanci na zásah všeho druhu; neodeslaný dopis = žádný buff (retence)"

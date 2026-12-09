@@ -16,6 +16,7 @@ import { findCard } from './cards.js';
 import { resolvePilotCall, autoPilot, pilotFire, pilotShoots, pilotSortie, pilotsPublic } from './pilots.js';
 import { wiringKeyword, joinWiring } from './wiring.js';
 import { raidCall, joinRaid } from './nightraid.js';
+import { stanceMult } from './stance.js';
 import { digCall, joinDig, craters, inCrater } from './mine.js';
 import { gasCall, joinGas, gasPublic } from './gas.js';
 import { thirdNews } from './third.js';
@@ -619,18 +620,20 @@ export function dailyTick(state, theme, story, ctx = {}) {
   // dopis domů (odeslán ve dne před tahem): -15 % zásahů všeho druhu na jednu noc (theme.battle.letter.cut)
   const letterCut = theme.battle?.letter?.cut ?? 0.15;
   const letterOf = (s) => (s.letter === day - 1 ? 1 - letterCut : 1);
-  const shellOf = (s) => orderShell(state, s.faction, day) * letterOf(s);
+  // postoj vojáka (9. 12., uživatel): nastaví ho majitel na kartě, platí do přepnutí (theme.battle.stance, engine/stance.js)
+  const digOf = (s) => stanceMult(theme, s, 'digin');
+  const shellOf = (s) => orderShell(state, s.faction, day) * letterOf(s) * digOf(s);
   // pozorovatelna na kótě (theme.race.observation): odstřelovači a kulometčíci strany, která ji drží, střílí přesněji
   const obs = theme.race?.observation && activeObservation(state, day);
   const obsOf = (s) => (obs && s.faction === obs.by && (theme.race.observation.roles || []).includes(s.archetype) ? 1 + (theme.race.observation.fire || 0) : 1);
-  const fireOf = (s) => orderFire(state, s.faction, day, s.archetype) * obsOf(s) * (s.archetype === 'rifleman' ? pilotFire(state, theme, s.faction, weather?.id) : 1) * (s.archetype === 'pilot' ? pilotShoots(state, theme, s, weather?.id) : 1); // letecký průzkum zlepšuje puškaře
+  const fireOf = (s) => orderFire(state, s.faction, day, s.archetype) * obsOf(s) * (s.archetype === 'rifleman' ? pilotFire(state, theme, s.faction, weather?.id) : 1) * (s.archetype === 'pilot' ? pilotShoots(state, theme, s, weather?.id) : 1) * stanceMult(theme, s, 'aim'); // letecký průzkum zlepšuje puškaře; postoj AIM
   // pozorovatel hlásí přesné místo: zásah střelce s pozorovatelnou častěji zabije na místě (×(1 + observation.kill))
   const killOf = (s) => (obsOf(s) > 1 ? 1 + (theme.race.observation.kill || 0) : 1);
   const unsuppressed = (s) => !!(obs && s.faction === obs.by);
   const logi = theme.race?.logistics && activeLogistics(state, day);
   const shotsOf = (s) => (logi && s.faction === logi.by ? theme.race.logistics.shots || 2 : null); // lepší logistika: víc výstřelů vítězi // strana s pozorovatelnou: kulomety naproti ji nepotlačí
   const healOf = (s) => orderHeal(state, s.faction, day);
-  const exposedOf = (s) => orderExposed(state, s.faction, day) * letterOf(s);
+  const exposedOf = (s) => orderExposed(state, s.faction, day) * letterOf(s) * digOf(s);
   const dieOf = (s) => orderDie(state, s.faction, day);
   const sorties = pilotSortie(state, theme, day, weather?.id, fallSoldier, (s, sev) => { s.wound = { sev, day }; s.status = 'wounded'; s.woundsTaken = (s.woundsTaken || 0) + 1; }, story); // denní vzlet: bouře/mlha drží na zemi, jinak malá šance sestřelení
   const fight = theme.battle ? battleTick(state, theme, story, day, { busy: raid.ids, dangerOf, careOf, shellOf, fireOf, killOf, unsuppressed, healOf, exposedOf, dieOf, shotsOf }) : { events: [], news: [], ids: new Set() };

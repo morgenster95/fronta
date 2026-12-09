@@ -596,6 +596,8 @@ async function main() {
       if (typeof p.role === 'string' && requestTransfer(state, s, p.role, theme)) console.log(`žádost o převelení @${s.handle} → ${p.role}`);
       // dopis domů: platí jen den, který právě běží (den války při odeslání); engine ho uplatní v příštím tahu (-15 % zásahů)
       if (Number.isInteger(p.letterDay) && p.letterDay === state.day && s.status !== 'fallen') s.letter = p.letterDay;
+      // postoj na kartě (9. 12.): AIM / DIGIN / HELP / MEND / DRILL, NONE = bez postoje; platí do přepnutí (engine/stance.js)
+      if (typeof p.stance === 'string' && /^(AIM|DIGIN|HELP|MEND|DRILL|NONE)$/.test(p.stance) && s.status !== 'fallen') s.stance = p.stance === 'NONE' ? null : p.stance.toLowerCase();
       // přihláška tlačítkem z webu (4. 12.): „RAID:26“ / „WIRE:26“ / „MASK:26“, platí jen pro právě otevřenou výzvu téhož dne
       if (typeof p.signup === 'string' && s.status !== 'fallen') {
         const [kind, dayS] = p.signup.split(':'), day = Number(dayS);

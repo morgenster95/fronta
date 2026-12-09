@@ -17,6 +17,7 @@
 // voják: s.wound = { sev, day, place: 'bed'|'stretcher'|'trench', by?, shell? }, s.xp, s.hits, s.tough, s.scars, s.treated
 
 import { GS } from './gas.js';
+import { helpWork, mendRepair, drillXp } from './stance.js';
 import { rngFor } from './rng.js';
 import { eventEntry } from './story.js';
 import { activeBarrage, activeObservation } from './race.js';
@@ -106,6 +107,11 @@ export function medicWork(state, theme, f, busy = new Set()) {
     if (s.faction !== f || s.archetype !== 'medic' || busy.has(s.id) || s.status === 'fallen') continue;
     if (s.wound && s.wound.sev !== 'light') continue;
     supply += role(B(theme), s, 'work') * mult(theme, s) * (s.wound ? 0.5 : 1);
+  }
+  // postoj HELP (9. 12.): kdokoli zdravý pomáhá raněným, nosič s HELP pracuje víc
+  for (const s of state.soldiers) {
+    if (s.faction !== f || busy.has(s.id) || s.status !== 'active' || s.wound || s.stance !== 'help') continue;
+    supply += helpWork(theme, s, role(B(theme), s, 'work') * mult(theme, s));
   }
   return supply + orderMedics(state, f, state.day); // + ošetřovatelé z rozkazu (MEDICS)
 }
@@ -775,8 +781,9 @@ export function battleTick(state, theme, story, day, ctx = {}) {
     let spare = 0;
     for (const sec of Object.keys(side.wire)) {
       let v = side.wire[sec] - cfg.wire.decay - (barrage?.target === f ? cfg.wire.barrage : 0) - (barrage?.target === f && shelled.has(sec) ? cfg.shell.wire : 0);
-      for (const sp of state.soldiers.filter((s) => s.faction === f && s.archetype === 'sapper' && able(s) && s.sector === sec)) {
-        const add = R.sapper.repair * mult(theme, sp);
+      for (const sp of state.soldiers.filter((s) => s.faction === f && (s.archetype === 'sapper' || s.stance === 'mend') && able(s) && s.sector === sec)) {
+        const add = (sp.archetype === 'sapper' ? R.sapper.repair : 0) * mult(theme, sp) + mendRepair(theme, sp, R.sapper.repair) * mult(theme, sp); // postoj MEND (9. 12.)
+        if (!add) continue;
         const used = v < 1 ? Math.min(1, (1 - v) / add) : 0;
         if (v < 1) gainXp(theme, sp, cfg.xp.gain.repair * used);
         spare += 1 - used;
@@ -835,7 +842,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
   // XP za přežitý den
   for (const s of state.soldiers) {
     if (s.status !== 'active' || busy.has(s.id)) continue;
-    gainXp(theme, s, s.line === 'front' ? cfg.xp.gain.dayFront : cfg.xp.gain.dayReserve);
+    gainXp(theme, s, (s.line === 'front' ? cfg.xp.gain.dayFront : cfg.xp.gain.dayReserve) + drillXp(theme, s)); // postoj DRILL (9. 12.)
   }
 
   if (shelled.size) {
