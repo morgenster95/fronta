@@ -28,7 +28,12 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
     ne.hidden = false;
     const tick = () => { const m = Math.max(0, Math.round((nextEdition() - Date.now()) / 60000)); ne.textContent = `Next edition in ${Math.floor(m / 60)}h ${String(m % 60).padStart(2, '0')}m`; };
     tick(); setInterval(tick, 30000);
-    if (document.body.classList.contains('ui2m')) return;
+    if (document.body.classList.contains('ui2m')) {
+      // skutečná výška hlavičky (výřez displeje, zalomený název, lišta IG prohlížeče): okna končí pod ní, křížek je vždy vidět
+      const hud = $('hud'), setH = () => document.documentElement.style.setProperty('--hud', `${Math.ceil(hud.getBoundingClientRect().bottom)}px`);
+      setH(); new ResizeObserver(setH).observe(hud, { box: 'border-box' }); addEventListener('resize', setH);
+      return;
+    }
     // prázdná karta, dokud hráč nikoho nevybere
     $('card').hidden = false;
     $('card').classList.add('empty');

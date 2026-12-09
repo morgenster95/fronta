@@ -576,7 +576,7 @@ body.ui2m #card.full { max-height: calc(88vh - var(--nav)); }
 body.ui2m #card .card-head { cursor: pointer; }
 body.ui2m #card .card-head::after { content: '▲'; position: absolute; left: 50%; top: 2px; transform: translateX(-50%); font-size: 10px; color: var(--muted); }
 body.ui2m #card.full .card-head::after { content: '▼'; }
-body.ui2m #card-nav { display: flex; align-items: center; gap: 8px; margin: 0 40px 10px 0; }
+body.ui2m #card-nav { display: flex; align-items: center; gap: 8px; margin: 0 54px 10px 0; }
 body.ui2m #card-nav[hidden] { display: none; }
 body.ui2m #zoom { top: 40%; }
 body.ui2m #hud { background: rgba(14, 13, 12, 0.92); padding-bottom: 6px; }
@@ -593,9 +593,10 @@ body.ui2m #dispatch { top: calc(env(safe-area-inset-top) + 84px); }
    dvh = skutečně viditelná výška; křížek je navíc přilepený nahoře, i když se okno posune. */
 .sheet { max-height: 78dvh; }
 .sheet .close { position: sticky; float: right; top: 0; margin: -8px -8px 0 0; z-index: 2; background: var(--panel); }
-body.ui2m .sheet, body.ui2m #house.sheet, body.ui2m #honour.sheet, body.ui2m #boards.sheet { max-height: calc(100dvh - var(--nav) - env(safe-area-inset-top) - 70px); }
+body.ui2m .sheet, body.ui2m #house.sheet, body.ui2m #honour.sheet, body.ui2m #boards.sheet { max-height: calc(100dvh - var(--nav) - var(--hud, calc(env(safe-area-inset-top) + 84px)) - 6px); }
 body.ui2m #card { max-height: 44dvh; }
-body.ui2m #card.full { max-height: calc(100dvh - var(--nav) - env(safe-area-inset-top) - 70px); }
+body.ui2m .sheet .close { font-size: 30px; min-width: 44px; min-height: 40px; }
+body.ui2m #card.full { max-height: calc(100dvh - var(--nav) - var(--hud, calc(env(safe-area-inset-top) + 84px)) - 6px); }
 /* Orders: tlačítka ve dvou sloupcích (House, Share, převelení, přesun); záložky nesmí ležet pod přilepeným křížkem */
 #card-orders .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 #card-orders .actions > [hidden] { display: none; }
