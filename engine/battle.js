@@ -365,7 +365,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
         if ((sev === 'crit' && rr() < (RC.raiderKill ?? 0.6)) || (sev === 'heavy' && rr() < (RC.raiderKillHeavy ?? 0.3))) { s.wound.outright = 'raid'; r.fell++; }
         else r.hurt++;
         if (!s.wound.outright) ev(s, sev === 'light' ? 'hit' : 'wounded', eventEntry('nightRaidHurt', s, day, theme, story, {}, today));
-      } else if (!res[f].best[s.handle] && rr() < 0.5) ev(s, 'raid', eventEntry('nightRaidBack', s, day, theme, story, {}, today));
+      } else if (!won) ev(s, 'raid', eventEntry('nightRaidBack', s, day, theme, story, {}, today)); // vrátil se bez zranění a nikoho nezasáhl: zápis vždy (9. 12., hráč na Discordu: raid v deníku chyběl, dřív jen 50 %)
       const card = findCard(state, theme, s, 'raid', day);
       if (card) cardsFound.push(card);
     }
