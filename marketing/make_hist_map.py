@@ -3,8 +3,8 @@
 import math, json, random
 from PIL import Image, ImageDraw
 W, H = 480, 270
-def T(p):  # souřadnice z mapy světa (2000×1125) -> mřížka 480×270
-    return (p[0] * 0.24, p[1] * 0.24)
+def T(p):  # souřadnice z náhledu mapy (1,4× pohled) -> mřížka
+    return ((p[0] / 1.4 - 25) * 0.498, (p[1] / 1.4 - 25) * 0.498 + 7)
 C = lambda h: tuple(int(h[i:i+2], 16) for i in (1, 3, 5))
 P = dict(ink=C('#0e0d0c'), dark=C('#1c1a17'), mud0=C('#2b2722'), mud1=C('#3d3730'), mud2=C('#524a3f'), mud3=C('#6b6152'), sand=C('#857a68'), bone=C('#a39782'),
          pale=C('#c4b8a0'), white=C('#e3d9c3'), steel=C('#666d70'), grey=C('#8a9295'), water=C('#2a3138'), navy=C('#141a2c'), dusk=C('#4b4560'), rust=C('#7e3b2a'),
@@ -47,21 +47,20 @@ def region(name, upts, warp=3.5):
             sx = int(x + (fbm(x, y, 101) - .5) * warp * 2); sy = int(y + (fbm(x, y, 131) - .5) * warp * 2)
             if 0 <= sx < W and 0 <= sy < H and a[sx, sy]: b[x, y] = 255
     masks[name] = m
-MAIN = [(385,-60),(385,75),(385,110),(430,150),(520,185),(560,240),(520,270),(580,300),(640,325),(680,370),(730,420),(750,470),(770,505),(800,525),
-        (700,580),(640,605),(610,640),(640,700),(690,740),(700,780),(760,820),(800,850),(860,870),(900,890),(960,905),(1010,890),(1100,890),(1180,910),(1240,875),(1285,855),
-        (1340,805),(1400,785),(1445,755),(1420,730),(1370,705),(1420,720),(1520,730),(1600,722),(1700,732),(1780,748),(1860,762),(1930,782),(2060,790),(2060,-60)]
+MAIN = [(612,-80),(612,37),(596,68),(572,98),(548,128),(528,158),(508,190),(500,225),(520,262),(528,300),(520,335),(500,370),(480,405),(472,418),
+        (480,440),(492,470),(486,520),(480,575),(500,608),(560,640),(640,650),(740,655),(840,655),(900,640),(970,600),(1010,570),(1040,552),
+        (1080,520),(1120,500),(1160,470),(1210,460),(1240,450),(1280,440),(1330,430),(1420,425),(1420,-80)]
 region('main', MAIN)
-region('ember', [(470,445),(500,425),(540,435),(560,470),(545,505),(510,520),(475,500)], 1.2)
-region('valen', [(-60,360),(65,370),(130,395),(150,440),(250,430),(300,480),(310,540),(325,570),(300,610),(250,640),(240,690),(240,740),(210,770),(180,740),(140,700),(100,690),(-60,670)])
-region('kha', [(240,1170),(240,935),(300,920),(390,890),(440,840),(470,815),(520,830),(580,890),(620,925),(700,935),(800,950),(860,1000),(880,1170)])
-region('zah', [(1250,1170),(1250,1070),(1300,1010),(1360,960),(1440,930),(1520,900),(1580,880),(1610,930),(1620,1000),(1640,1170)])
-FRONT_U = [(665,600),(750,605),(790,640),(850,655),(930,660),(1000,690),(1040,680),(1100,690),(1160,670),(1230,650),(1290,625),(1335,622)]
+region('ember', [(300,365),(325,362),(350,378),(360,400),(352,420),(340,445),(322,468),(292,468),(276,448),(274,415),(280,385)], 1.5)
+region('kha', [(150,672),(214,640),(260,630),(330,620),(410,630),(470,645),(480,665),(500,700),(520,740),(530,790),(530,950),(150,950)])
+region('zah', [(960,950),(975,760),(1009,690),(1070,640),(1120,615),(1160,600),(1205,585),(1250,580),(1320,555),(1362,545),(1420,540),(1420,950)])
+FRONT_U = [(472,413),(560,413),(610,425),(650,445),(700,455),(720,455),(830,462),(940,445),(1020,430),(1080,390),(1120,372),(1160,375),(1200,395),(1240,392),(1300,360),(1362,335),(1420,322)]
 FRONT = [T(p) for p in FRONT_U]
 def front_y(x):
     for (x0, y0), (x1, y1) in zip(FRONT, FRONT[1:]):
         if x0 <= x <= x1: return y0 + (y1 - y0) * (x - x0) / max(1e-6, x1 - x0)
     return FRONT[0][1] if x < FRONT[0][0] else FRONT[-1][1]
-BASIN = [T(p) for p in [(780,520),(850,420),(960,400),(1060,420),(1180,400),(1260,450),(1300,540),(1300,610),(1200,640),(1100,660),(1000,660),(900,640),(800,610)]]
+BASIN = [T(p) for p in [(575,300),(620,290),(700,285),(780,280),(860,290),(940,300),(1000,300),(1040,330),(1030,385),(980,410),(900,428),(820,440),(720,436),(640,425),(590,400),(570,350)]]
 bm = Image.new('L', (W, H), 0); ImageDraw.Draw(bm).polygon(jag(BASIN, 3, 1.5), fill=255); basin = bm.load()
 def terrain(name, f):
     m = masks[name].load()
@@ -81,45 +80,42 @@ def mainland(x, y):
     if basin[x, y]:
         return mix(['olive2', 'olive4', 'olive2', 'olive', 'olive4'], fbm(x, y, 31), x, y)
     fy = front_y(x)
-    if x > 318 + (fbm(x, y, 7) - .5) * 14 and y < 172 and not basin[x, y]: # východní step
-        return mix(['bone', 'sand', 'pale', 'bone'], fbm(x, y, 21), x, y)
     if y > fy: # Concord: zelená pole
         v = fbm(x, y, 41); return mix(['olive', 'olive3', 'olive', 'olive2', 'olive3'], v, x, y)
-    if False: return mix(['pale', 'bone', 'pale', 'sand'], fbm(x, y, 21), x, y)
+    if x > 270 and fy - y < 20: return mix(['pale', 'bone', 'pale', 'sand'], fbm(x, y, 21), x, y)
     v = fbm(x, y, 11)  # hory Hegemonie: vrstevnice a stín
     c = mix(['dark', 'steel', 'mud3', 'grey', 'steel', 'mud2'], v, x, y)
     if abs(((v * 14) % 1) - .5) < .06: c = 'dark'
     return c
 terrain('main', mainland)
-terrain('valen', lambda x, y: mix(['olive3', 'bone', 'olive', 'sand'], fbm(x, y, 91), x, y))
 terrain('ember', lambda x, y: mix(['mud3', 'sand', 'bone', 'pale'], fbm(x, y, 81), x, y))
 terrain('kha', lambda x, y: mix(['gold', 'bone', 'gold', 'sand', 'pale'], fbm(x, y, 61), x, y))
 terrain('zah', lambda x, y: mix(['bone', 'gold', 'pale', 'gold', 'sand'], fbm(x, y, 71), x, y))
 def inside(name, x, y): return 0 <= x < W and 0 <= y < H and masks[name].getpixel((x, y)) > 0
 # hřebeny: trojúhelníky se sněhem v horách (jen mimo basin a Concord)
 for _ in range(260):
-    x, y = random.randint(100, 310), random.randint(15, 95)
-    if inside('main', x, y) and inside('main', x+5, y+5) and not basin[x, y] and y < 95 and x < 312 and fbm(x, y, 11) < .62:
+    x, y = random.randint(190, 479), random.randint(0, 150)
+    if inside('main', x, y) and inside('main', x+5, y+5) and not basin[x, y] and y < front_y(x) - 24 and fbm(x, y, 11) < .62:
         for i in range(5):
             for j in range(-i, i+1): put(x+j, y+i, 'dark' if j > 0 else ('mud3' if i > 1 else 'white'))
         put(x, y, 'white'); put(x-1, y+1, 'pale')
 # pole Concordu: záplaty
 for _ in range(220):
-    x, y = random.randint(170, 330), random.randint(160, 210)
+    x, y = random.randint(150, 400), random.randint(150, 230)
     if inside('main', x, y) and inside('main', x+10, y+6) and y > front_y(x) + 6 and not basin[x, y]:
         c1, c2 = random.choice([('olive3', 'olive'), ('yellow', 'olive3'), ('olive', 'olive2'), ('gold', 'olive3')])
         for j in range(6):
             for i in range(10):
                 if inside('main', x+i, y+j) and y + j > front_y(x + i) + 4: put(x+i, y+j, c1 if (j % 2) else c2)
 # duny
-for nm, xs, ys in (('kha', (60, 210), (215, 270)), ('zah', (300, 390), (230, 270))):
+for nm, xs, ys in (('kha', (40, 190), (190, 270)), ('zah', (260, 480), (205, 270))):
     for _ in range(90):
         x, y = random.randint(*xs), random.randint(*ys)
         if inside(nm, x, y) and inside(nm, x+8, y):
             for i in range(9): put(x+i, y - (1 if 1 < i < 7 else 0), 'sand')
 # bažiny a jezírka v Basinu
 for _ in range(500):
-    x, y = random.randint(190, 310), random.randint(100, 150)
+    x, y = random.randint(150, 330), random.randint(95, 150)
     if basin[x, y] and basin[x+3, y]: put(x, y, 'olive4'); put(x+1, y, 'olive4'); put(x+1, y-1, 'olive2')
 for (cx, cy, rx, ry) in [(T((1000, 345))[0], T((1000, 345))[1], 8, 4)]:
     for y in range(int(cy-ry), int(cy+ry)+1):
@@ -133,18 +129,20 @@ def line(pts, c, w=1, dash=0):
             x, y = round(x0+(x1-x0)*i/n), round(y0+(y1-y0)*i/n)
             for k in range(w): put(x+k, y, c)
 # Blackwater Canal: rovný svislý kanál přes celou mapu až k jižnímu moři
-CANU = [(1185,100),(1150,200),(1120,300),(1110,360),(1100,440),(1080,520),(1060,600),(1045,650),(1030,720),(1020,800),(1015,842)]
-canal = [T(p) for p in CANU]
-line(canal, 'ink', 4); line(canal, 'steel', 2); line([(a+1, b) for a, b in canal], 'water', 1)
+canal = [T(p) for p in [(783,-80),(783,100),(785,300),(783,450),(783,560),(783,650)]]
+line(canal, 'ink', 6); line(canal, 'steel', 4); line([(a+1, b) for a, b in canal], 'water', 2)
+for y in (T((0, 140))[1], T((0, 300))[1], T((0, 560))[1]):
+    for dx in range(-4, 6): put(round(canal[0][0])+dx, round(y), 'ink')
+    put(round(canal[0][0])-3, round(y)-1, 'bone'); put(round(canal[0][0])+3, round(y)-1, 'bone')
 im.save('art/world/hist_map.png')
 J = lambda p: [round(v, 1) for v in T(p)]
-json.dump(dict(size=[W, H], front=[J(p) for p in FRONT_U], canal=[J(p) for p in CANU],
-  places=dict(brenhold=J((668,340)), cinderfell=J((1115,315)), hollenwerk=J((1332,362)), portember=J((508,470)), eagser=J((683,752)), fenwick=J((1015,842)), saltmarsh=J((1278,850)),
-              dharkesh=J((600,925)), kharsun=J((520,990)), zahran=J((1450,985)), valen=J((222,655)), mill=J((1335,652)), steppe=J((1700,430))),
-  routes=dict(rail=[J(p) for p in [(2010,580),(1850,575),(1700,590),(1540,560),(1420,500),(1332,362),(1200,340),(1115,318),(900,330),(760,350),(668,342)]],
-              sea=[J(p) for p in [(-20,650),(222,655),(380,690),(520,735),(650,760),(683,752)]],
-              khar=[J(p) for p in [(600,925),(560,820),(590,730),(640,600),(600,480),(560,400),(620,350),(668,342)]],
-              zah=[J(p) for p in [(1368,958),(1330,900),(1290,860),(1278,852)]]),
-  subs=[J((420,348)), J((680,500)), J((290,688))]), open('art/world/hist_map.json', 'w'), indent=1)
+json.dump(dict(size=[W, H], front=[J(p) for p in FRONT_U], canal=[J(p) for p in [(783,40),(783,100),(785,300),(783,450),(783,560),(783,645)]],
+  places=dict(brenhold=J((690,80)), cinderfell=J((740,135)), hollenwerk=J((820,135)), portember=J((316,418)), eagser=J((472,418)), fenwick=J((783,640)), saltmarsh=J((1040,552)),
+              dharkesh=J((330,628)), kharsun=J((350,720)), zahran=J((1190,650)), verdel=J((590,432)), hill=J((660,448)), quarry=J((730,470)), mill=J((1020,442))),
+  routes=dict(rail=[J(p) for p in [(1420,300),(1300,290),(1200,270),(1100,250),(1000,230),(900,190),(830,150),(740,135),(690,82)]],
+              sea=[J(p) for p in [(-20,395),(110,380),(190,335),(300,325),(420,330),(470,385),(472,414)]],
+              khar=[J(p) for p in [(330,628),(250,560),(200,470),(195,380),(235,300),(340,215),(470,140),(570,95),(690,82)]],
+              zah=[J(p) for p in [(1190,650),(1130,606),(1080,568),(1042,554)]]),
+  subs=[J((430,298)), J((222,523)), J((100,372))]), open('art/world/hist_map.json', 'w'), indent=1)
 im.resize((W*3, H*3), Image.NEAREST).save('/tmp/claude-0/-home-user-fronta/8e2ad1ee-c25a-564a-9f32-77b64390a1b6/scratchpad/hist_map_x3.png')
 print('ok')
