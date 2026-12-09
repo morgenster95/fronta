@@ -1093,5 +1093,15 @@
     "faction": 0,
     "text": "HEGEMONY chaplain",
     "_note": "pokyn uživatele 8. 12.: hráč nedostával odpovědi bota (IG mu skrývá komentáře), Hegemonie, kaplan"
+  },
+  {
+    "id": "support-tonyhuang000-20261209",
+    "cmd": "support",
+    "handle": "tonyhuang000"
+  },
+  {
+    "id": "dog-tonyhuang000-20261209",
+    "cmd": "dog",
+    "handle": "tonyhuang000"
   }
 ]

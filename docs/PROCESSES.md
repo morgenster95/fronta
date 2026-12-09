@@ -1,6 +1,6 @@
 # PROCESSES: jak se co dělá a jak se to kontroluje (revize 9. 12. 2026)
 
-**Tohle je jediný zdroj „jak postupovat“.** CLAUDE.md je dlouhý deník pravidel a historie (86 KB, řazený podle data, místy si odporuje). Při rozporu platí tenhle soubor a poté nejnovější pokyn uživatele. Každý postup má: kdy, kroky, kontrolu, co poslat uživateli.
+**Tohle je jediný zdroj „jak postupovat“.** CLAUDE.md = trvalá pravidla, pojmy, stav hry a tabulka skillů; historie je v `docs/HISTORY_CLAUDE.md`. Při rozporu platí tenhle soubor a poté nejnovější pokyn uživatele. Každý postup má: kdy, kroky, kontrolu, co poslat uživateli.
 
 ## 0. Zlatá pravidla (platí vždy)
 1. **Nic na Instagram bez výslovného souhlasu uživatele** (reel, story, post). Schválení příspěvku platí i pro jeho story. „Dej to tam, publikuji“ = zařadit do fronty, ne publikovat hned.
@@ -45,7 +45,7 @@ Všechno níže se dělá VŽDY dohromady, bez ptaní:
 `node tools/preview-tick.mjs` (vydání + sekce „Proč“) a `node tools/sim-edition.mjs` ukázat uživateli. U ztrát vždy vysvětlit příčiny. Po novinách ověřit Gazette a očekávané efekty (viz CLAUDE.md „Čeká na ověření“, které je zastaralé: projít a zavřít).
 
 ## 5. Podporovatelé (Patreon)
-Uživatel pošle jméno/handle. Najít vojáka (`tools/find-supporter.mjs` při Google účtu; e-mail ani UID nikdy nezapisovat). Příkazy do `data/commands.json`: War Bonds `support`; Field Post `support`+`dog`; Officers' Mess `support`+`star`+`dog`. Výjimky: v01py bez hvězdy. Zapsat do seznamu patronů v CLAUDE.md. Poděkování vyjde v nejbližších novinách samo. **Dluh:** peter_moodster__moodie (Concord, Emil Moodie, Officers' Mess 2026-12-08) ještě není v seznamu.
+Uživatel pošle jméno/handle. Najít vojáka (`tools/find-supporter.mjs` při Google účtu; e-mail ani UID nikdy nezapisovat). Příkazy do `data/commands.json`: War Bonds `support`; Field Post `support`+`dog`; Officers' Mess `support`+`star`+`dog`. Výjimky: v01py bez hvězdy. Zapsat do `docs/PATRONS.md` (seznam patronů, přesunutý z CLAUDE.md). Ověřit v `state.commandsDone`, že smyčka příkazy provedla. Poděkování vyjde v nejbližších novinách samo.
 
 ## 6. Grafika, PixelLab, scény
 - Skill `mud-iron-art` (styl, paleta Trench-24, mřížky). PixelLab jen přes `tools/pixellab.py` (kontrola duplicit, ledger), malé obrázky v archu 208×140 za 6 generací, před větší dávkou odhad ceny a zůstatek. Náhled před generováním.
@@ -68,14 +68,11 @@ Uživatel pošle jméno/handle. Najít vojáka (`tools/find-supporter.mjs` při 
 - Velké soubory do `web/public/` počítají do limitu přenosu Firebase (měsíční, hosting na Blaze od 23. 11.; „jen zdarma“ platí pro nové služby, ne pro stávající Blaze).
 - Sprity vojáků: `python tools/make-atlas.py`, `npm test`.
 
-## 9. Co je v CLAUDE.md zastaralé nebo si odporuje (zjištěno 9. 12.)
-- Velikost Patreon thumbnailu: 1500×900 (řádek „Ke KAŽDÉMU videu“) vs 1920×1080 (řádek „Rozměry pro Patreon“) → platí **1920×1080**.
-- „Jen zdarma … Firebase Spark“ vs hosting na Blaze od 23. 11. → platí: nové placené služby jen s výslovným souhlasem.
-- „Commity do main“ vs práce na dev větvi → viz kap. 1.
-- Sekce „ČEKÁ NA OVĚŘENÍ (stav 11. 11.)“, „SEZENÍ 16. 11.“, „ROZDĚLANÉ 13. 11.“ jsou historie; ověřit a smazat nebo přesunout do `docs/STATUS.md`. **Návrh:** přesunout historii (sekce s datem v nadpisu) do `docs/HISTORY_CLAUDE.md` a v CLAUDE.md nechat jen odkazy a trvalá pravidla. Čeká na souhlas uživatele (velký zásah).
-- „Štáb fronty (Artifact)“ se nepoužívá; `plan.html` zrušen.
-- Odkazy na `tools/day-reel.mjs` pro `day<N>` reely vs ruční `front<N>` reely (od `front14`): obě cesty existují, nové Day reely jdou přes `front<N>`.
+## 9. Úklid CLAUDE.md (hotovo 9. 12.)
+- Historie sezení (sekce s datem v nadpisu, starý „Stav a plán“, boj v12, škálování) přesunuta do `docs/HISTORY_CLAUDE.md`, seznam patronů do `docs/PATRONS.md`.
+- Opraveny rozpory: Patreon thumbnail **1920×1080**; „jen zdarma“ = nové placené služby jen se souhlasem (hosting už je na Blaze); práce na dev větvi, na `main` jen zadané věci (kap. 1).
+- CLAUDE.md má nahoře tabulku skillů a stručný aktuální stav hry. Stav hry aktualizovat při každé větší změně (nasazení, rozhodnutí uživatele).
 
 ## 10. Skills
-- `lore-check` (lore, bible), `mud-iron-art` (grafika), `reel-checklist` (video od nápadu po frontu; odkazuje sem).
+- `lore-check` (lore, bible), `mud-iron-art` (grafika), `reel-checklist` (video od nápadu po frontu; odkazuje sem). Tabulka „kdy který načíst“ je nahoře v CLAUDE.md; hook `.claude/hooks/skill-reminder.py` při zprávě uživatele o videu/grafice/textu připomene načtení.
 - Když chybí pravidlo, které se opakovaně porušuje: nejdřív sem, pak do skillu.
