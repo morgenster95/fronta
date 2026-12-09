@@ -9,3 +9,5 @@ Přesunuto z CLAUDE.md 9. 12. 2026. Úrovně Patreon: War Bonds 4 $ = stužka (`
 **Doplněno 9. 12.:** peter_moodster__moodie (Emil Moodie, Concord) Officers' Mess 2026-12-08 (stužka + hvězda + pes Buster, `support` + `star` + `dog`; provedeno smyčkou 8. 12.).
 
 **Doplněno 9. 12.:** tonyhuang000 (Zeno Tonyhuang, Hegemonie) Field Post 2026-12-09 (stužka + pes, `support` + `dog`).
+
+**Doplněno 9. 12.:** raden3522024 (Ivo „Hollow“ Raden, Hegemonie, kulometčík) Officers' Mess 2026-12-09 (stužka + hvězda + pes, `support` + `star` + `dog`).

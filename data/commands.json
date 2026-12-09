@@ -1109,5 +1109,20 @@
     "cmd": "restorePilot",
     "handle": "koalaman612",
     "since": 22
+  },
+  {
+    "id": "support-raden3522024-20261209",
+    "cmd": "support",
+    "handle": "raden3522024"
+  },
+  {
+    "id": "star-raden3522024-20261209",
+    "cmd": "star",
+    "handle": "raden3522024"
+  },
+  {
+    "id": "dog-raden3522024-20261209",
+    "cmd": "dog",
+    "handle": "raden3522024"
   }
 ]
