@@ -729,12 +729,14 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom }) {
     }
   }
 
+  // ui2 (pevný sloupec s kartou na počítači): karta zůstává vidět i pod ostatními panely
+  const ui2 = () => document.body.classList.contains('ui2');
   function show(id) {
-    for (const el of document.querySelectorAll('.sheet')) el.hidden = el.id !== id;
+    for (const el of document.querySelectorAll('.sheet')) el.hidden = el.id !== id && !(ui2() && el.id === 'card' && $('card-name').dataset.handle);
     document.body.classList.add('card-open');
   }
   function closeAll() {
-    for (const el of document.querySelectorAll('.sheet')) el.hidden = true;
+    for (const el of document.querySelectorAll('.sheet')) el.hidden = !(ui2() && el.id === 'card' && $('card-name').dataset.handle);
     document.body.classList.remove('card-open');
   }
   function copy(text, msg) {

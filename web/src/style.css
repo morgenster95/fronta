@@ -519,3 +519,13 @@ body.reel #gas-alert { display: none !important; }
 #card-stance-info { min-height: 2.6em; }
 #card-orders-letter button { width: 100%; }
 #card-family canvas.xpbar { display: block; width: 276px; max-width: 100%; height: 27px; image-rendering: pixelated; margin: 4px 0 2px; }
+/* nové rozložení na počítači (9. 12., náhled ?ui=2): mapa vlevo, karta pevně vpravo na prknech */
+body.ui2 #stage { right: 420px; }
+body.ui2 #card { left: auto; right: 0; top: 0; bottom: 0; transform: none; width: 420px; max-height: none; border: 0; border-left: 4px solid #1a1510; box-shadow: none;
+  background: linear-gradient(rgba(20,17,13,.62), rgba(20,17,13,.70)), url(/assets/ui/planks.png) 0 0 / 100% 100%; image-rendering: pixelated; }
+body.ui2 #card > *:not(.close) { image-rendering: auto; }
+body.ui2 #card .close { display: none; }
+body.ui2 #bar { right: 420px; }
+body.ui2 #zoom { right: calc(420px + var(--gap)); }
+body.ui2.card-open #dispatch { display: block; }
+body.ui2 .sheet:not(#card) { left: calc(50% - 210px); }
