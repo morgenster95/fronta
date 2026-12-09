@@ -153,10 +153,14 @@ async function boot() {
   const mineScars = noScars ? [] : applyMineScars({ map, roster, openX0, openX1, T }); // zničený zákop a pytle v kráteru po výbuchu miny
 
   // nové rozložení (9. 12., náhled ?ui=2 nebo theme.ui2): na počítači mapa vlevo, karta vojáka pevně vpravo
-  const ui2on = (new URLSearchParams(location.search).get('ui') === '2' || theme.ui2) && !new URLSearchParams(location.search).has('reel');
+  // pojistka: ?ui=1 vrátí staré rozložení (kdyby se v novém něco rozbilo); vypnutí pro všechny = theme.ui2 false
+  const uiQ = new URLSearchParams(location.search).get('ui');
+  const ui2on = (uiQ === '2' || (theme.ui2 && uiQ !== '1')) && !new URLSearchParams(location.search).has('reel');
   const ui2 = ui2on && innerWidth >= 1100;
   if (ui2) document.body.classList.add('ui2');
   else if (ui2on) document.body.classList.add('ui2m'); // telefon a tablet: spodní navigace, karta jako šuplík nad ní
+  // otočení tabletu přes hranici 1100 px: rozložení se volí při načtení, proto stránku načteme znovu
+  if (ui2on) addEventListener('resize', () => { if ((innerWidth >= 1100) !== ui2) location.reload(); });
   const app = new Application();
   await app.init({
     resizeTo: ui2 ? document.getElementById('stage') : window,
