@@ -10,7 +10,7 @@ if re.search(r"video|reel|story|stories|post|popisek|patreon|render|fronta|queue
     need.append("reel-checklist")
 if re.search(r"obr[aá]z|grafik|sprite|sprit|pixellab|scén|scen|mapa|mapu|kresl|ilustr|post|reel|video|thumbnail", p):
     need.append("mud-iron-art")
-if re.search(r"lore|bible|svět|svet|příběh|pribeh|noviny|gazette|vůdc|vudc|brandt|hale|wray|concord|hegemon|popisek|hlas|voiceover|text", p):
+if re.search(r"lore|bible|svět|svet|příběh|pribeh|noviny|gazette|vůdc|vudc|brandt|hale|wray|concord|hegemon|popisek|hlas|voiceover|text|day reel|reel|video|patreon", p):
     need.append("lore-check")
 if need:
     print("Připomínka (CLAUDE.md, tabulka SKILLY): před prací načti skill(y) " + ", ".join(dict.fromkeys(need)) + " a drž postup z docs/PROCESSES.md. Načti jen ty, které se úkolu opravdu týkají.")
