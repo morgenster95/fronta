@@ -367,7 +367,8 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom }) {
     else if (rec.raids) fam.push(`Night raids: ${rec.raids}`);
     if (rec.level && theme.battle?.xp?.levels) {
       const L = theme.battle.xp.levels, i = L.findIndex((l) => l.name === rec.level), nx = L[i + 1];
-      fam.push(`\u2605 Experience: <b>${esc(rec.level)}</b> \u00b7 ${rec.xp || 0} XP${nx ? ` (next: ${esc(nx.name)} at ${nx.xp})` : ' (top rank)'}`);
+      const cur = L[i]?.xp ?? 0, frac = nx ? Math.max(0, Math.min(1, ((rec.xp || 0) - cur) / (nx.xp - cur))) : 1;
+      fam.push(`\u2605 Experience: <b>${esc(rec.level)}</b> \u00b7 ${rec.xp || 0} XP${nx ? ` (next: ${esc(nx.name)} at ${nx.xp})` : ' (top rank)'}<canvas class="xpbar" width="92" height="9" data-f="${frac}"></canvas>`);
     }
     if (rec.kills > 0) fam.push(`\u2316 Kills: <b>${rec.kills}</b> (enemy soldiers shot in this life, same count as the KILLS board)`);
     for (const m of s.medals || []) {
@@ -387,6 +388,7 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom }) {
       fam.unshift(`<span class="dog-line"><img src="${BASE}/assets/props/dog_${esc(rec.dog.breed)}_sit.png" alt="" width="64" height="64"><span><span class="medal">🐕 ${esc(rec.dog.name)}</span> ${esc(br?.name || 'dog')}, trench dog of the House of ${esc(rec.family)}</span></span>`);
     }
     $('card-family').innerHTML = fam.join('<br>');
+    for (const c of $('card-family').querySelectorAll('canvas.xpbar')) drawXpBar(c, Number(c.dataset.f));
     $('card-kit').innerHTML = cardRows(theme, rec, s.handle); // medaile podpory a kartičky (web/src/keepsakes.js)
     wireKeepsakes($('card-kit'), theme, rec, toast);
     // zápisy téhož dne (starší záznamy z úvodu, smrt a příchod nástupce) se ukážou pod jedním nadpisem dne
@@ -421,6 +423,18 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom }) {
     } else {
       $('card-record').innerHTML = li(rec.record);
     }
+  }
+
+  // Lišta zkušeností (9. 12., varianta A schválená uživatelem): kovový rám s nýty, zlatá výplň po dílcích 10 %, 92×9 herních px.
+  function drawXpBar(c, f) {
+    const g = c.getContext('2d'), w = 92, h = 9, R = (x, y, ww, hh, col) => { g.fillStyle = col; g.fillRect(x, y, ww, hh); };
+    g.clearRect(0, 0, w, h);
+    R(0, 0, w, h, '#0e0d0c'); R(1, 1, w - 2, h - 2, '#666d70'); R(1, 1, w - 2, 1, '#a8aeb0'); R(1, h - 2, w - 2, 1, '#404446');
+    R(3, 2, w - 6, h - 4, '#0e0d0c'); R(4, 3, w - 8, h - 6, '#2b2722');
+    const fx = Math.round((w - 8) * f);
+    if (fx > 0) { R(4, 3, fx, h - 6, '#e0a040'); R(4, 3, fx, 1, '#face78'); R(4, h - 4, fx, 1, '#a86a28'); }
+    for (let x = 14; x < w - 5; x += 10) R(x, 3, 1, h - 6, '#0e0d0c');
+    R(1, 4, 1, 1, '#a8aeb0'); R(w - 2, 4, 1, 1, '#a8aeb0');
   }
 
   // Záložky karty (9. 12.): Soldier | Orders; Orders jen pro přihlášeného majitele živého vojáka.
