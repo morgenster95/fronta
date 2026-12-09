@@ -43,5 +43,25 @@
   "channel": "ideas",
   "match": "select from actions once a day",
   "text": "This is live now! Open your soldier card, sign in, and you will see the Orders tab: AIM, DIG IN, HELP, MEND, DRILL. The order stays until you change it, and the daily letter still works on top of it. Thanks for the idea!"
+ },
+ {
+  "channel": "bugs",
+  "match": "never got to see what happened on that raid",
+  "text": "Thank you for reporting this, it was a real bug. If a raider hit nobody and came back without a scratch, the diary only got a line half of the time. Fixed today: every raider now gets a diary entry about the night, and there are new raid stories too. Old entries stay as they are, but your next raid will show up."
+ },
+ {
+  "channel": "bugs",
+  "match": "no increase in the race",
+  "text": "Not a bug: the race is paused on purpose after the Bone Quarry. The next objective opens a bit later, and we will announce it here and on Instagram when it starts."
+ },
+ {
+  "channel": "ideas",
+  "match": "put a tent or something over the poor wounded",
+  "text": "Done! The wounded waiting for a bed now lie under field tents behind each hospital. Zoom in and the tents fold away, so you can still see every soldier, just like the hospital roof."
+ },
+ {
+  "channel": "ideas",
+  "match": "trench dogs have a little detail",
+  "text": "Yes! Trench dogs now get a story in the diary much more often, and there are 30 new ones: some funny, some sad, some brave."
  }
 ]
