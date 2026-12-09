@@ -17,3 +17,7 @@ marketing/reels/*.mp4
 web/public/promo/
 __pycache__/
 marketing/promo/*.mp4
+
+# lokální výroba reelu (tools/render-local.sh): mezivýsledky hlasu a zvuku
+marketing/reels/_vo/
+marketing/reels/_*.wav
