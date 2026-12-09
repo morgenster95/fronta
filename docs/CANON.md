@@ -46,6 +46,7 @@ Po každé nové věci (zpráva ze světa, příběh, video, nová postava, nov�
 ## Deník rozhodnutí (nové nahoru)
 | Datum | Rozhodnutí | Zdroj |
 |---|---|---|
+| 9. 12. | Bible: Zahran je **dlužník** Concordu (ne věřitel), Concord mu posílá zbraně a válečné půjčky. Ztráta Kharsunu = ztráta příjmů Concordu (ne půjčka u Zahranu). Noc zavřených stavidel = ultimátum Ligy v Aldermere: podepsat nový Celní řád průplavu a stáhnout děla z hřebenů; von Brandt místo podpisu obsadil Verdel Ridge a Hill 304. Nové: Průmyslová komora Hegemonie. | uživatel 9. 12., `docs/canon/WORLD_BIBLE_user.md`, `docs/WORLD_BIBLE.md` |
 | 7. 12. | Day reel Day 28: po výbuchu miny mluví jen President Hale (smutek, spojenci, těžká technika, „the line will hold, we will answer“); žádný další generál (uživatel myslel prezidenta). | uživatel 7. 12., `reel-front28.js` |
 | 7. 12. | Po výbuchu Hegemonie mina: o ztrátě Concordu mluví jen President Hale (smutek země, spojenci zůstávají, těžká technika na frontu: lodě v přístavu Zahranu a ocel z Port Ember). Maršál ani Wray nic. | uživatel 7. 12., `story.json` mineBlown (`only: hale`) |
 | 4. 12. | Kharsun žádá zbraně, Hegemonie dostává přístav hned; Concord podporuje Zahran (který má taky přístav); Wray neutrální o nepokojích. Dvě protichůdné propagandy. | uživatel 4. 12., `themes/front-ww1/story.json` world.topics.kharsun |

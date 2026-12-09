@@ -53,10 +53,12 @@ MUD & IRON — Světová bible (World Bible)                                    
  Republic · Sand         Jižním mořem      (nezávislá 2 roky). Má muže a       nezamrzající jižní přístav v
  Corps                                     přístav (Dhar Kesh), ale žádné      zádech Concordu výměnou za
                                            zbraně ani děla.                    pušky a instruktory.
- Zahran                  Jihovýchod za     Bohatý pouštní emirát (přístavy,    Spojenec Concordu. Financuje
- Emirát                  Jižním mořem      studny, karavany, zlato). Dávný     concordské nákupy zbraní a drží
-                                           nepřítel Kharsunu, věřitel          Kharsun v šachu na jihu.
-                                           Concordu.
+ Zahran                  Pouštní pobřeží   Bohatý emirát (studny, přístavy,    Spojenec Concordu. Concord mu
+ Emirát                  za mořem          karavany). Dávný nepřítel           4. 12. posílá další zbraně a
+                          (východně od      Kharsunu, dlouhodobý obchodní       válečné půjčky, aby vázal
+                          Kharsunu)         partner a dlužník Concordu          Kharsun na jihu a bránil
+                                            (úvěry na nákup pušek přes Port     Hegemonii ovládnout jižní moře.
+                                            Ember).
 
 2. Hluboká historie: Jak vznikla past
 Éra před kanálem (Před 150–80 lety)
@@ -83,18 +85,20 @@ města (Brenhold, Hollenwerk), která se přestala být schopná uživit sama. C
 vlastní zbrojovky, protože ocel ze severu byla levnější než vlastní výroba. Obě země se staly životně
 závislými na jediné vodní tepně.
 Rozpad kolonie a cesta k válce (Před 5–3 lety)
-1. Ztráta Kharsunu (před 2–3 lety): V jižní kolonii vypuklo povstání. Concord, už tehdy nervózní ze
-   zbrojení Hegemonie, stáhl z kolonie většinu vojska i těžké zbraně zpět na sever. Kharsun získal
-   nezávislost — zůstal mu přístav a odhodlaní muži, ale žádné zbraně. Pro Concord to byla rána
-   prestiži i rozpočtu; aby zalepil dluhy, půjčil si u bohatého Emirátu Zahran a v bankách Port
-   Ember.
-2. Celní válka: Zadlužený Concord zvedl poplatky za průplav a začal nakupovat levnější ocel ze
-   západních republik (Valen). Hegemonie to vyhodnotila jako úmyslné ekonomické uškrcení.
-3. Noc zavřených stavidel (začátek války): Liga Concordu těsně odhlasovala 30denní uzavření
-   kanálu jako nátlak na jednání. Maršál Ludwig von Brandt nejednal — poslal v mlze divize
-   obsadit Verdel Ridge a Hill 304, aby „otevřel zdymadla silou“. Concord v panice vyhodil mosty a
-   protrhl hráze kanálu. Voda zaplavila nížiny, těžká technika Hegemonie zapadla do bahna a obě
-   armády se zakopaly.
+1. Ztráta Kharsunu (2 roky před válkou): V jižní kolonii Kharsun vypuklo povstání. Concord stáhl
+   vojsko i těžké zbraně zpět domů. Kharsun získal nezávislost — zůstal mu přístav a odhodlaní
+   muži, ale žádné zbraně. Pro Concord to byla citelná ztráta příjmů; rozpočet navíc zatížily drahé
+   nákupy oceli a munice v Port Ember a zámořských republikách (Valen).
+2. Celní válka a děla nad kanálem: Aby Concord zalepil výpadek příjmů, jednostranně zvedl poplatky
+   za průplav přes Blackwater Canal. Maršál Ludwig von Brandt a Průmyslová komora nový celní řád
+   odmítli uznat, dál posílali čluny se starými sazbami a na výšiny nad kotlinou začali stahovat
+   dělostřelectvo „k ochraně plavby“.
+3. Noc zavřených stavidel (začátek války — Den 1): Liga Concordu v Aldermere těsně odhlasovala
+   30denní uzavření kanálu jako ultimátum: zdymadla se otevřou, až Hegemonie podepíše nový Celní
+   řád průplavu a stáhne děla z hřebenů. Von Brandt to vyhodnotil jako pokus vyhladovět průmyslová
+   města. Místo podpisu poslal v mlze divize obsadit Verdel Ridge a Hill 304, aby vrata otevřel
+   silou. Concord v panice vyhodil mosty a protrhl hráze. Voda zaplavila nížiny a obě armády se
+   zakopaly.
 
 3. Taktická geografie fronty (Blackwater Basin)
 Zákopová fronta běží napříč kotlinou z východu na západ a Blackwater Canal ji protíná kolmo ze
