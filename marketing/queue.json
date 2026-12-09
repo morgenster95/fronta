@@ -2082,6 +2082,26 @@
       "mediaDropped": [
         "reel_front29.mp4"
       ]
+    },
+    {
+      "id": "reel-front30",
+      "type": "reel",
+      "files": [
+        "reel_front30.mp4"
+      ],
+      "caption": "Day 30. Why did this war start?\n\nBefore the trenches, there was a canal. A toll fight, a narrow vote, an ultimatum, and one order signed instead of a treaty. Thirty days later, the line moves only meters, and 2,657 soldiers hold it.\n\nPick yours: comment HEGEMONY or CONCORD to enlist. Every soldier in the mud is a real follower.\n\nmudandiron.app\n\n#pixelart #indiegame #ww1",
+      "publishAt": "2026-12-09T16:30:00Z",
+      "_note": "Day reel Day 30 „Why This War Started“ (renderováno lokálně uživatelem, Release media), schváleno uživatelem 9. 12. Popisek ověřen proti WORLD_BIBLE (celní válka, těsné hlasování Ligy, ultimátum, rozkaz místo podpisu); 2,657 = počet vojáků při renderu (stav 13:07 UTC)."
+    },
+    {
+      "id": "story-reel-front30",
+      "type": "story",
+      "files": [
+        "story_reel-front30.jpg"
+      ],
+      "caption": "",
+      "publishAt": "2026-12-09T16:40:00Z",
+      "_note": "Story k položce reel-front30 (pravidlo: ke každé novince i story). "
     }
   ]
 }
