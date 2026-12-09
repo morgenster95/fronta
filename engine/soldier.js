@@ -108,7 +108,7 @@ export function tickSoldier(s, day, theme, story, ctx = {}) {
   if (s.status === 'wounded') {
     if (ctx.battle) {
       // zranění vede engine/battle.js (lůžka, medici); ležící voják dostane každý den krátký zápis o tom, jak mu je (jeden zápis za den)
-      const kind = s.wound?.sev === 'light' ? 'wardLight' : ({ bed: 'wardBed', stretcher: 'wardStretcher' }[s.wound?.place] || 'wardTrench');
+      const kind = s.archetype === 'pilot' && story.pilotWard ? 'pilotWard' : s.wound?.sev === 'light' ? 'wardLight' : ({ bed: 'wardBed', stretcher: 'wardStretcher' }[s.wound?.place] || 'wardTrench'); // raněný pilot: zápis o letci v nemocnici
       return story[kind] ? [eventEntry(kind, s, day, theme, story, {}, ctx.today)] : out;
     }
     if (rand() < (ctx.recover ?? 0.35)) {
@@ -144,6 +144,7 @@ export function tickSoldier(s, day, theme, story, ctx = {}) {
   const wound = 0.03 * danger;
   const lost = wound + (story.missing ? 0.006 * danger : 0);
   const r = rand();
+  if (ctx.battle && s.archetype === 'pilot' && story.pilotFlight) return [pilotDay(s, day, theme, story, ctx)]; // 9. 12.: pilot má jen pilotní zápisy
   if (ctx.battle) {
     // zásahy a smrt řeší denní boj (engine/battle.js); tady jen nezvěstní, povýšení a příběh
     if (story.missing && r < 0.006 * danger && day - s.enlisted >= 2) {
@@ -176,6 +177,17 @@ export function tickSoldier(s, day, theme, story, ctx = {}) {
     out.push(storyDay(s, day, theme, story, ctx, ev));
   }
   return out;
+}
+
+// Den pilota (9. 12., uživatel: „v deníku musí mít pilotní zápisy, ne ty obyčejné“): los, zalétávání, let, zákaz letu počasím, návrat po pádu.
+function pilotDay(s, day, theme, story, ctx) {
+  const grounded = (theme.pilot?.grounded || ['storm', 'fog']).includes(ctx.weather?.id);
+  let kind = 'pilotFlight';
+  if (s.pilotDay === day && story.pilotChosen) kind = 'pilotChosen';
+  else if (grounded && story.pilotGrounded) kind = 'pilotGrounded';
+  else if (s.pilotDay != null && day <= s.pilotDay + 1 && story.pilotTraining) kind = 'pilotTraining';
+  else if (s.pilotDown != null && story.pilotBack) { kind = 'pilotBack'; s.pilotDown = null; }
+  return eventEntry(kind, s, day, theme, story, {}, ctx.today);
 }
 
 // Běžný den: pokračování příběhové linky > nová linka > příhoda se spolubojovníkem / nepřítelem > zápis dne.

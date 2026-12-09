@@ -194,6 +194,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
   }
 
   const able = (s) => s.status === 'active' && !s.wound && !busy.has(s.id);
+  const onGround = (s) => s.archetype !== 'pilot'; // 9. 12.: pilot je na letišti, v zákopu ho nezasáhne kulka, granát, raid ani mina (jen sestřelení)
   // těžké dělo (reward 'gun', engine/gun.js): každý den nejhustší kus nepřátelské fronty; zásahy jako granát
   const gunFire = gunTargets(state, theme, day, X, able);
   const gunOn = (s) => gunFire.find((g) => g.target === s.faction && g.ids.has(s.id));
@@ -308,7 +309,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
   const raidHits = theme.factions.map(() => 0); // zásahy raiderů do zákopu strany (opotřebení bunkrů)
   const RC = cfg.raid, ro = state.raid?.open;
   if (RC && ro && ro.day < day) {
-    const raiders = ro.ids.map((id) => state.soldiers.find((x) => x.id === id)).filter((x) => x && x.status === 'active' && !x.wound && !busy.has(x.id));
+    const raiders = ro.ids.map((id) => state.soldiers.find((x) => x.id === id)).filter((x) => x && x.status === 'active' && !x.wound && !busy.has(x.id) && onGround(x));
     const res = theme.factions.map(() => ({ n: 0, kills: 0, wounded: 0, fell: 0, hurt: 0, empty: 0, best: {} }));
     const hitByRaid = new Set();
     const cardsFound = [];
@@ -320,7 +321,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
       gainXp(theme, s, RC.xp || 0);
       if (RC.badgeAt && s.raids >= RC.badgeAt && !(s.medals || []).includes('raider')) s.medals = [...(s.medals || []), 'raider'];
       const rand = rngFor(theme.id, s.id, 'raid', day);
-      const defenders = near(lineup(state, e, (x) => able(x) && x.line === 'front'), X(s), range * (RC.reach || 2));
+      const defenders = near(lineup(state, e, (x) => able(x) && onGround(x) && x.line === 'front'), X(s), range * (RC.reach || 2));
       const mgs = defenders.filter((x) => x.archetype === 'machinegunner').length;
       const wire = wireAvg(e) ?? cfg.wire.start;
       const RR = RC.roles?.[s.archetype] || {}; // výhoda role na raidu (24. 11. NÁVRH: puškař): win = násobek šance vyhrát souboj, hurt = násobek rizika na cestě zpět
@@ -433,7 +434,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
   const front = theme.factions.map((_, f) => lineup(state, f, (s) => able(s) && (SL[s.line] ?? 0) > 0 && !resting.has(s.id)));
   // cíle: zdraví vojáci v linii a od 15. 11. i ranění, kteří od včerejška leží v zákopu bez nosítek (uživatel: „taky se na ně střílí“)
   const lying = (s) => s.status === 'wounded' && s.wound?.place === 'trench' && s.wound.day < day && !busy.has(s.id);
-  const targetsOf = theme.factions.map((_, f) => lineup(state, f, (s) => (able(s) || (cfg.hitLying && lying(s))) && (cfg.line[s.line] ?? 0) > 0));
+  const targetsOf = theme.factions.map((_, f) => lineup(state, f, (s) => (able(s) || (cfg.hitLying && lying(s))) && onGround(s) && (cfg.line[s.line] ?? 0) > 0));
   const shooters = theme.factions.flatMap((_, f) => front[f]);
   const sigFire = theme.factions.map((_, f) => lineup(state, f, (s) => s.archetype === 'signaller' && able(s)));
   const taken = new Set(); // každý cíl nejvýš jeden zásah za den
@@ -505,7 +506,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
     fireLog.push({ by: s.handle, byF: f, role: s.archetype, at: t.handle, sev });
     // texty role (story.shotHit_<role>) se přimíchají k obecným: jeden společný balík, takže se nic neopakuje, dokud se nevyčerpá celý
     const own = story[`shotHit_${s.archetype}`];
-    ev(s, 'shot', eventEntry('shotHit', s, day, theme, own?.length ? { ...story, shotHit: [...story.shotHit, ...own] } : story, { target: t.name, targetHandle: t.handle, how: { light: 'grazed', heavy: 'badly wounded', crit: 'gravely wounded' }[sev] }, today));
+    ev(s, 'shot', eventEntry('shotHit', s, day, theme, own?.length ? { ...story, shotHit: s.archetype === 'pilot' ? own : [...story.shotHit, ...own] } : story, { target: t.name, targetHandle: t.handle, how: { light: 'grazed', heavy: 'badly wounded', crit: 'gravely wounded' }[sev] }, today));
     if (s.archetype === 'sniper' && t.wound?.outright) nickCands.push({ s, kind: 'sniper' });
     if (s.archetype === 'machinegunner') {
       if (sev === 'crit') nickCands.push({ s, kind: 'mg' });
@@ -537,7 +538,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
   };
   const order = state.soldiers.map((s) => [rngFor(s.id, 'order', day)(), s]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
   for (const s of order) {
-    if (!able(s)) continue;
+    if (!able(s) || !onGround(s)) continue;
     if (newToday(s.faction) >= maxOf(s.faction)) continue;
     const side = state.battle.sides[s.faction];
     const rand = rngFor(s.id, 'battle', day);
@@ -573,7 +574,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
   }
   // klidný den bez raněných nebývá: aspoň D.min zásahů z pozadí na stranu (vybráni podle vystavení, přední linie častěji)
   if (D?.min) theme.factions.forEach((_, f) => {
-    const pool = lineup(state, f, (s) => able(s) && (cfg.line[s.line] ?? 0) > 0);
+    const pool = lineup(state, f, (s) => able(s) && onGround(s) && (cfg.line[s.line] ?? 0) > 0);
     const r = rngFor(theme.id, `floor${f}`, day);
     while (newToday(f) < minOf(f) && pool.length) {
       const w = pool.map(coverOf);
@@ -826,7 +827,9 @@ export function battleTick(state, theme, story, day, ctx = {}) {
     s.scars = (s.scars || 0) + 1;
     s.tough = Math.min(5, toughOf(s) + 1);
     gainXp(theme, s, cfg.xp.gain.scar);
-    ev(s, 'recovered', eventEntry(kind, s, day, theme, story, {}, today));
+    const pk = s.archetype === 'pilot' && story.pilotBack ? 'pilotBack' : kind; // 9. 12.: pilot se vrací k letadlu, ne do zákopu
+    if (pk === 'pilotBack') s.pilotDown = null;
+    ev(s, 'recovered', eventEntry(pk, s, day, theme, story, {}, today));
   }
 
   // XP za přežitý den

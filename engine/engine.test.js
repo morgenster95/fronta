@@ -1330,10 +1330,15 @@ test('pilot: PILOT se nedá přát ani převelet, los dá jednoho pilota na stra
   const hot = { ...theme, pilot: { ...theme.pilot, shotDown: 1 } };
   const r = P.pilotSortie(st, hot, 5, 'clear', fallSoldier, (s, sev) => { s.wound = { sev, day: 5 }; s.status = 'wounded'; });
   assert.equal(r.filter((x) => x.handle === pil.handle).length, 1);
-  assert.equal(st.pilots[0], null);
   assert.ok(pil.status === 'fallen' || pil.status === 'wounded');
-  if (pil.status === 'wounded') assert.equal(pil.archetype, pil.prevRole ?? pil.archetype); // raněný se vrací do původní role
-  assert.notEqual(pil.archetype, 'pilot');
+  if (pil.status === 'fallen') assert.equal(st.pilots[0], null); // padlý pilot uvolní místo
+  else { // 9. 12. (uživatel, varianta A): pilot nemění roli, leží na lůžku, nelétá a místo zůstává jeho
+    assert.equal(pil.archetype, 'pilot');
+    assert.equal(st.pilots[0].handle, pil.handle);
+    assert.equal(pil.wound.place, 'bed');
+    assert.equal(P.pilotFire(st, theme, 0, 'clear'), 1);
+    assert.equal(P.pilotSortie(st, hot, 6, 'clear', fallSoldier, () => {}).length, 0); // raněný nevzlétá
+  }
 });
 
 test('pilot: za 90 dní je sestřelení vzácné, ale nastane (základ 5 % denně)', async () => {

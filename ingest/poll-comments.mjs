@@ -14,7 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, loadTheme, loadMap, loadState, saveState, writePublic } from '../tools/lib.mjs';
 import { addShell } from '../engine/shells.js';
-import { addPilotApp, undoPilots } from '../engine/pilots.js';
+import { addPilotApp, undoPilots, restorePilot } from '../engine/pilots.js';
 import { addEntry } from '../engine/soldier.js';
 import { grantDog, revokeDog, renameDog } from '../engine/dog.js';
 import { awardFirstThousand, inheritMedals, switchFaction, grantSupport, grantStar, revokeStar, rewriteSupport, rewriteMine, backfillKills, linkSupport, grantTitle, lateVote, applyComment, parseComment, requestTransfer, moveToFriend, applyTransfers, parseRole, wishRole, roleReply, findOwnSoldier, TAKEN } from '../engine/roster.js';
@@ -154,6 +154,9 @@ async function main() {
       if (c.cmd === 'switchFaction') {
         const r = switchFaction(state, theme, map, c.handle, c.faction);
         console.log(r ? `⇄ @${r.handle}: ${r.from} → ${r.to}, ${r.unit}, ${r.sector}` : `⇄ příkaz ${c.id}: nic se nezměnilo`);
+      }
+      if (c.cmd === 'restorePilot') { // 9. 12. (uživatel): pilot nemění roli; sestřelenému, kterému stará pravidla vzala roli, se vrátí místo pilota
+        console.log(`✈ pilot @${c.handle}: ${restorePilot(state, theme, c.handle, c.since ?? null) ? 'znovu pilotem' : 'nic se nezměnilo'}`);
       }
       if (c.cmd === 'raid') { // ruční přihláška na noční raid (24. 11.): Instagram hráčovy komentáře skrývá a API je nevrátí (jesus.gr9)
         const sol = state.soldiers.find((x) => x.handle === String(c.handle || '').toLowerCase().replace(/^@/, ''));
