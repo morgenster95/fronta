@@ -1,6 +1,7 @@
 // Ztráty před vydáním novin: odehraje několik dní (výchozí 3 = 3 noci bombardování) na kopii skutečného stavu, mnohokrát s jiným losem,
 // a ukáže padlé a raněné podle stran (průměr, rozptyl, v kolika bězích má poražený strana víc ztrát než vítěz). Nic neukládá.
 //   node tools/sim-edition.mjs [--runs 30] [--days 3] [--state soubor] [--set battle.shell.kill=0.7 …] (--set jen pro tenhle výpočet, nic se nemění)
+//   [--stances aim=0.4,digin=0.3,help=0.1,mend=0.1,drill=0.1] = zkusmé postoje převzatých vojáků (podíly, zbytek bez postoje), 9. 12.
 import { execFileSync } from 'node:child_process';
 import { ROOT, loadTheme, loadState, stateFromGit } from './lib.mjs';
 import { dailyTick } from '../engine/roster.js';
@@ -25,6 +26,11 @@ const dead = [], hurt = [], perDay = [];
 for (let r = 0; r < RUNS; r++) {
   const s = JSON.parse(JSON.stringify(base));
   for (const x of s.soldiers) x.id = `${x.id}#${r}`; // jiný los v každém běhu
+  const ST = opt('--stances', null);
+  if (ST) { // zkusmé postoje: každý převzatý voják dostane postoj podle podílů (deterministicky podle pořadí)
+    const parts = ST.split(',').map((x) => x.split('=')).map(([k, v]) => [k, Number(v)]);
+    s.soldiers.filter((x) => x.claimed).forEach((x, i) => { let u = ((i * 0.6180339887) % 1), acc = 0; x.stance = null; for (const [k, v] of parts) { acc += v; if (u < acc) { x.stance = k; break; } } });
+  }
   const d = [[0, 0], [0, 0]], w = [[0, 0], [0, 0]];
   for (let k = 0; k < DAYS; k++) {
     dailyTick(s, { ...theme, id: `${theme.id}#${r}` }, story);
