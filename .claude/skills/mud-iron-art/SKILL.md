@@ -44,7 +44,7 @@ Kreslené rekvizity vedle sprite vojáků (PixelLab, víc stínování a obrysy)
 1. Najdi, co už existuje (`make_*.py`, `day_art.py`, `cinema.js`, `cinema-race.js`, `orders-fx.js`) a **používej a rozšiřuj to**, nepiš od nuly.
 2. Kresli do mřížky, vyrenderuj, **koukni se na snímek** (zvětšený, montáž 4 časů u animace: `scratchpad/montage.py`). Hned oprav, co je děsivé (překryvy, nečitelný text, prázdná plocha, černé pruhy).
 3. Po každé opravě znovu pohled, ne jen „mělo by to být dobré“. Animace: kontroluj pohyb postav (žádné skoky, teleporty, pendlování), začátek i konec záběru.
-4. Test `npm test`, commit, push do `main` (smyčka a Pages nasadí). Video i post pošli uživateli ke kontrole (`SendUserFile`), nic nepublikuj bez výslovného souhlasu.
+4. Test `npm test`, commit na dev větev; do `main` jen zadané věci (postup `docs/PROCESSES.md` kap. 1). Video i post pošli uživateli ke kontrole (`SendUserFile`), nic nepublikuj bez výslovného souhlasu.
 
 ## Nové sprity a animace vojáků (atlas)
 - Web bere sprity vojáků z atlasu `web/public/assets/soldiers/atlas.png` + `atlas.json` (rychlé načítání). Po přidání nebo změně spritu: zapsat ho do `manifest.json` (animace do `anims`), spustit `python tools/make-atlas.py`, `npm test`.
@@ -54,11 +54,11 @@ Kreslené rekvizity vedle sprite vojáků (PixelLab, víc stínování a obrysy)
 - **PixelLab (nové sprity a animace):** jen `python tools/pixellab.py` (pojistky proti duplikátům, viz CLAUDE.md), import do hry `python tools/import-anim.py <snímky> <klíč> <animace> <směr> --canvas 64 [--mirror west]`, pak `python tools/make-atlas.py`. Vojáky s puškou animuj ve skeleton-v3 s paletou Trench 24 (šablony přemalují pušku).
 - `python marketing/make_posts.py | make_day.py | make_victory.py | make_letters.py | make_council.py | make_rip.py | make_vote.py` (posty; `make_vote.py` má hotové ilustrace dugouts/doctor/ammo).
 - `node tools/render-cine.mjs <scéna|all> <složka> [--side 0|1 --n N --names A,B --heir X --house Y --fallen Z --gen 2 --day 4]` (filmové záběry march, guns, shelter, ribbon, counter, graves, heir, lineage → mp4 1080×1920).
-- **Day reel:** `render.json` `{"name": "day<N>"}`, podklady `tools/day-reel.mjs` (spustí se sám), přírůstek za včerejšek v `marketing/reels/day<N>.joined.json` (půlnoc–půlnoc UTC, předem z gitu); scénář `web/src/reel-daily.js`. Podrobnosti a **pojistky výroby** (natáčení s `REEL=1`, scénář nesmí sledovat `*.sfx.json`) v CLAUDE.md, „Reely z cloudu“.
+- **Day reel:** dnes ruční scénář `web/src/reel-front<N>.js` (vzor krátký `reel-front29.js`, plný `reel-front14.js`), postup `reel-checklist`. Starší automatická cesta: `render.json` `{"name": "day<N>"}`, podklady `tools/day-reel.mjs` (spustí se sám), přírůstek za včerejšek v `marketing/reels/day<N>.joined.json` (půlnoc–půlnoc UTC, předem z gitu); scénář `web/src/reel-daily.js`. Podrobnosti a **pojistky výroby** (natáčení s `REEL=1`, scénář nesmí sledovat `*.sfx.json`) v CLAUDE.md, „Reely z cloudu“.
 - Reely: `marketing/reels/render.json` → workflow `reel`; podklady `tools/ridge-reel.mjs`, `tools/rip-data.mjs`; hlas `marketing/story_vo.py` (profil vypravěče), hudba `marketing/reel_audio.py` (`epic_score`, lament).
 - Mapa ve hře: `web/src/orders-fx.js` (kryty, lékař, sklad munice), `hospital.js`, `life.js`; dev náhled `/?orders=0:DUGOUTS,0:DOCTOR,0:AMMO`.
-- **Story ke každému příspěvku:** `node tools/story-for.mjs <id> [--still snimek.png]` (`marketing/make_story.py`); u reelu čistý snímek záběru bez titulků, banner mimo spodní lištu IG.
-- Kalendář příspěvků a úkoly: soukromý Artifact „Štáb fronty“ (viz CLAUDE.md), ne veřejná stránka.
+- **Story ke každému příspěvku:** `node tools/story-for.mjs <id> --video` (reel do 60 s = story je rovnou video) nebo `--still snimek.png --title "DAY N"` (delší reel, post); celý postup po schválení ve skillu `reel-checklist`.
+- Plán příspěvků je jen `marketing/queue.json` (Artifact „Štáb fronty“ se nepoužívá).
 
 ## Poučení z 8. 12. (post Night raid, 6 oprav): CHYBY, KTERÉ NESMÍ OPAKOVAT
 - **Nejdřív snímek hry, ne kresba.** Sprity v kreslené scéně vždy vypadají „divně“ (siluety, rozmazané rekvizity, zlé měřítko, divná perspektiva). Statický post o frontě = výřez ze hry (`tools/shoot-game.mjs`, varianta Concord `tools/shoot-game-raid.mjs`), případně noční tón na hrubém rastru. Kreslit jen text a rám.
