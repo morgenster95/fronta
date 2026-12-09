@@ -792,7 +792,7 @@ Zasažení minou dostávají vlastní texty: `mineLight/mineHeavy/mineCrit` (ran
 - **Příkaz `restorePilot` `{ handle, since? }`** (`data/commands.json`): vrátí pilotovi místo, které mu vzala stará pravidla. 9. 12. použit pro Nilse Koalamana (pilot Concordu od Day 21).
 - Nanečisto na stavu Day 30 (6 tahů): piloti v zákopu nezraněni, Koalaman se po uzdravení vrátil k letadlu, sestřelený Luvr dostal pilotní zápis o smrti a místo se uvolnilo.
 
-## 2026-12-09: denní rozkazy (postoje) na kartě vojáka (ENGINE NASAZEN, tlačítka VYPNUTÁ do vložení pravidel Firestore; schváleno uživatelem)
+## 2026-12-09: denní rozkazy (postoje) na kartě vojáka (ENGINE NASAZEN, pravidla nasadil workflow deploy-rules, tlačítka ZAPNUTA 9. 12.; schváleno uživatelem)
 - Jen převzatý voják, jen majitel (přihlášený), ne pilot. Rozkaz platí **až do přepnutí** (žádné denní klikání), nic nestojí. Dopis domů zůstává zvlášť jako denní klik a dá se kombinovat.
 - **AIM:** střelba ×1,30, puškař / kulometčík / ostřelovač ×1,45 (`theme.battle.stance.aim.fire` 0,3 × `naturalMult` 1,5).
 - **DIG IN:** šance být zasažen ×0,65 (`digin.hit` 0,35).
@@ -800,5 +800,5 @@ Zasažení minou dostávají vlastní texty: `mineLight/mineHeavy/mineCrit` (ran
 - **MEND:** +0,08 drátu denně v sektoru (= jeden ženista); ženista ×1,5.
 - **DRILL:** +2 XP denně.
 - Kód `engine/stance.js` (`stanceOn`, `stanceMult`, `helpWork`, `mendRepair`, `drillXp`), háčky v `engine/battle.js` a `engine/roster.js`. Web zapisuje `profiles.stance` (AIM/DIGIN/HELP/MEND/DRILL/NONE), `ingest/poll-comments.mjs` ho do ~5 min nastaví na `s.stance`. Ikony 16×16 `tools/make-stance-icons.py` → `web/public/assets/ui/stance_*.png`, záložka **Orders** na kartě (`web/src/ui.js`, jen majitel, `roster.stances`).
-- **Zapnutí:** `theme.stanceButtons = true` až po vložení `firestore.rules` (pole `stance`).
+- **Zapnuto:** `theme.stanceButtons = true` (9. 12., po úspěšném `deploy-rules`).
 - **Simulace** (`tools/sim-edition.mjs --stances`, 15 běhů × 3 dny, postoj mají jen převzatí ≈ 46 % živých): bez postojů padlí H 206 / C 189; všichni AIM 241 / 232 (+19 %); všichni DIG IN 178 / 167 (−13 %); mix (aim 0,35, digin 0,25, help 0,1, mend 0,1, drill 0,2) 208 / 196 (+2 %). Strany reagují stejně.
