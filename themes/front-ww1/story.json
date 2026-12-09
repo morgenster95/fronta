@@ -2119,6 +2119,46 @@
       "w": 3,
       "line": "reserve",
       "text": "{name} listened to a band play in the square. The tuba was a little flat, and the crowd did not care."
+    },
+    {
+      "w": 3,
+      "archetype": "signaller",
+      "text": "{name} phoned the guns behind the line with the spot of an enemy rifle nest. Two shells later the nest went quiet, and the men at {sector} could lift their heads again."
+    },
+    {
+      "w": 3,
+      "archetype": "signaller",
+      "text": "The enemy shells came in at dusk. {name} called the guns behind the line, and they answered. The enemy battery stopped before the third salvo."
+    },
+    {
+      "w": 3,
+      "archetype": "signaller",
+      "text": "{name} kept the phone to the guns pressed to {his} ear all night. Every time a flare went up, {he} read out the map square. Nobody in {sector} was hit."
+    },
+    {
+      "w": 3,
+      "archetype": "signaller",
+      "text": "A shell cut the phone line to the guns. {name} crawled along the wire in the dark, found the break and joined it with {his} teeth and a bit of tape. The guns spoke again by midnight."
+    },
+    {
+      "w": 3,
+      "archetype": "signaller",
+      "text": "{name} spotted the flash of an enemy gun far behind their line and counted the seconds to the boom. {He} phoned in the numbers. The flashes stopped."
+    },
+    {
+      "w": 3,
+      "archetype": "signaller",
+      "text": "The men at {sector} call {name} 'the voice of the guns'. When {he} picks up the phone, the enemy snipers suddenly get shy."
+    },
+    {
+      "w": 3,
+      "archetype": "signaller",
+      "text": "{name} spent the whole day fixing the phone line to the guns, yard by yard. In the evening the enemy shelled the trench and the guns behind the line answered in a minute. The men said thank you with a cup of tea."
+    },
+    {
+      "w": 3,
+      "archetype": "signaller",
+      "text": "{name} heard the enemy guns before they fired, a faint click on the line where the wires crossed. {He} warned the squad. Everyone was in the dugout when the shells landed."
     }
   ],
   "promotion": [
