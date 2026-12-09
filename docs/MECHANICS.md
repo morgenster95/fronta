@@ -806,3 +806,9 @@ Zasažení minou dostávají vlastní texty: `mineLight/mineHeavy/mineCrit` (ran
 ## 2026-12-09 Noční raid: zápis do deníku vždy (NASAZENO)
 - Hráč na Discordu (#bugs): po raidu v deníku nebylo nic, jen počítadlo raidů stouplo. Příčina: raider, který nikoho nezasáhl a vrátil se bez zranění, dostal zápis `nightRaidBack` jen s pravděpodobností 50 %.
 - Teď ho dostane vždy (`engine/battle.js`), `nightRaidBack` má 8 variant (+4). Starší deníky se nepřepisují.
+
+## 2026-12-09 Psí příběhy častěji (NASAZENO)
+- Uživatel: častěji, ale jen s novými příběhy. `theme.dog.storyChance` 0,12 → 0,3 (~2× týdně), `story.dog` 30 → 60 (vtipné, dojemné, válečné), `dogWard` 6 → 12.
+
+## 2026-12-09 Plachty nad raněnými na nosítkách (NASAZENO, jen vzhled)
+- Hráč na Discordu (#ideas): ranění, kteří čekají na lůžko, „vypadají, že jim je zima“. Nad každou řadou nosítek za nemocnicí je polní stan (`tarpArt` v `web/src/hospital.js`), ve vrstvě střech: při přiblížení zmizí stejně jako střecha nemocnice.

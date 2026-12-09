@@ -309,3 +309,39 @@ export function buildHospitals(sites) {
 export function roofAlpha(zoom, from = 2.4, to = 3.2) {
   return Math.max(0, Math.min(1, (to - zoom) / (to - from)));
 }
+
+// Plachta nad raněnými na nosítkách za nemocnicí (9. 12., hráč na Discordu: „vypadají, že jim je zima“).
+// Pohled shora: jeden stan nad každou řadou nosítek, hřeben po délce (svisle), levý svah ke světlu, pravý ve stínu,
+// lem na koncích, švy napříč, v zimě sníh na hřebeni. Stany stojí těsně vedle sebe jako polní lazaret.
+// Patří do vrstvy střech, takže se při přiblížení odkryje stejně jako střecha nemocnice.
+export function tarpArt(w, h, faction = 0, snow = 0) {
+  const P = 4; // okraj pro provazy a kolíky
+  const c = document.createElement('canvas');
+  c.width = w + 2 * P; c.height = h + 2 * P;
+  const g = c.getContext('2d');
+  const px = (x, y, i) => { g.fillStyle = col(i); g.fillRect(x, y, 1, 1); };
+  const [d0, d1, d2, d3] = faction === 0 ? [17, 14, 15, 16] : [10, 11, 12, 13];
+  const mid = P + Math.floor(w / 2);
+  for (let y = P; y < P + h; y++) for (let x = P; x < P + w; x++) {
+    const ey = Math.min(y - P, P + h - 1 - y), ex = Math.min(x - P, P + w - 1 - x);
+    let i = x < mid ? d3 : d1; // levý svah ke světlu, pravý ve stínu
+    if (x > mid && x < mid + 3) i = d2;
+    if (ex === 0) i = d0; // okraj stanu
+    else if (ey < 2) i = ey === 0 ? d0 : (x < mid ? d2 : d0); // lem na koncích
+    else if ((y - P) % 12 === 0) i = x < mid ? d2 : d0; // švy napříč
+    else if (h2(x >> 1, y >> 1, 41) < 0.05) i = x < mid ? d2 : d0; // skvrny
+    px(x, y, i);
+  }
+  for (let y = P + 1; y < P + h - 1; y++) px(mid, y, h2(1, y, 42) < 0.5 ? 9 : d3); // hřeben
+  if (snow > 0) for (let y = P + 2; y < P + h - 2; y++) for (let x = P + 2; x <= mid; x++) {
+    const v = h2(x >> 1, y >> 1, 43) + (mid - x) * 0.04;
+    if (v < 0.2 + snow * 0.3) px(x, y, v < 0.12 ? 24 : 25);
+  }
+  // tyče na koncích hřebene, provazy ke kolíkům před a za stanem
+  for (const [yy, dy] of [[P, -1], [P + h - 1, 1]]) {
+    px(mid, yy, 4);
+    for (let k = 1; k <= 3; k++) px(mid, yy + dy * k, 6);
+    px(mid, yy + dy * 4, 3);
+  }
+  return { tex: Texture.from(c), pad: P };
+}

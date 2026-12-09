@@ -1305,7 +1305,7 @@
     "downHead": "Plane down"
   },
   "dog": {
-    "storyChance": 0.12,
+    "storyChance": 0.3,
     "breeds": [
       {
         "id": "airedale",

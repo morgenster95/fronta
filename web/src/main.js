@@ -9,7 +9,7 @@ import { initUI } from './ui.js';
 import { createLife } from './life.js';
 import { createSound } from './sound.js';
 import { startReel } from './reel.js';
-import { buildHospitals, roofAlpha, hospitalSize } from './hospital.js';
+import { buildHospitals, roofAlpha, hospitalSize, tarpArt } from './hospital.js';
 import { hospitalNav } from './hospital-nav.js';
 import { initOrderFx } from './orders-fx.js';
 import { initTankFx } from './tank-fx.js';
@@ -356,6 +356,7 @@ async function boot() {
         if (s && beds[i]) Object.assign(s, { x: beds[i].x, y: beds[i].y, hosp: 'bed', bedRight: beds[i].right, sev: b.sev });
       });
       const st = mine[0]?.stretchers || [];
+      const cols = {}; // x řady nosítek -> y obsazených nosítek
       (pub[f]?.stretchers || []).forEach((b, i) => {
         const s = byHandle.get(b.handle);
         const p = st[i % st.length];
@@ -368,7 +369,16 @@ async function boot() {
         g.rect(Math.round(s.x - 13), Math.round(s.y - 3), 26, 7).fill(0xa39782);
         g.rect(Math.round(s.x - 13), Math.round(s.y + 3), 26, 1).fill(0x857a68);
         H.base.addChild(g);
+        (cols[p.x] ??= []).push(s.y);
       });
+      // plachta nad každou řadou nosítek (mizí při přiblížení jako střecha)
+      for (const [x, ys] of Object.entries(cols)) {
+        const y0 = Math.min(...ys) - 10, y1 = Math.max(...ys) + 10, w = 34;
+        const t = tarpArt(w, y1 - y0, f, winter.snow || 0);
+        const sp = new Sprite(t.tex);
+        sp.x = Math.round(+x - w / 2 - t.pad); sp.y = Math.round(y0 - t.pad);
+        H.roofs.addChild(sp);
+      }
     });
     return H;
   })();
