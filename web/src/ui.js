@@ -1,6 +1,6 @@
 // DOM vrstva: počty, hledání @handle, karta vojáka se služebním záznamem, panel „Enlist“, sdílení.
 import { shardOf } from '../../engine/roster.js';
-import { startClaim, sendTransfer, sendMove, sendLetter, sendSignup, signInAsOwner, myAccount, signOutHere, signInHere, warmAuth } from './claim.js';
+import { startClaim, sendTransfer, sendMove, sendLetter, sendSignup, sendStance, signInAsOwner, myAccount, signOutHere, signInHere, warmAuth } from './claim.js';
 import { shareCard } from './share.js';
 import { paperTexture, tornClip } from './paper.js';
 import { initValley } from './valley.js';
@@ -337,6 +337,8 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom }) {
     $('card-transfer-box').innerHTML = '';
     $('card-account').hidden = true;
     $('card-name').dataset.handle = s.handle;
+    setCardTab('soldier');
+    $('card-tabs').hidden = true;
     renderAccount(s);
     show('card');
     const rec = await loadRecord(s.handle);
@@ -421,6 +423,48 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom }) {
     }
   }
 
+  // Záložky karty (9. 12.): Soldier | Orders; Orders jen pro přihlášeného majitele živého vojáka.
+  function setCardTab(t) {
+    $('card-main').hidden = t !== 'soldier';
+    $('card-orders').hidden = t !== 'orders';
+    for (const b of $('card-tabs').querySelectorAll('button')) b.classList.toggle('on', b.dataset.tab === t);
+  }
+  $('card-tabs').onclick = (e) => { const t = e.target.closest('button')?.dataset.tab; if (t) setCardTab(t); };
+  const STANCES = [
+    ['AIM', 'aim', 'Aim', 'Fires more and hits more often. Riflemen, machine gunners and snipers gain the most.'],
+    ['DIGIN', 'digin', 'Dig in', 'Stays low behind the sandbags. Much harder to hit.'],
+    ['HELP', 'help', 'Help', 'Carries the wounded to the aid post. Medics treat even more.'],
+    ['MEND', 'mend', 'Mend', 'Fixes the barbed wire in his sector. Sappers fix even more.'],
+    ['DRILL', 'drill', 'Drill', 'Trains between shifts. +2 XP every day.'],
+  ];
+  function renderStances(s, rec, owner) {
+    const box = $('card-stances');
+    // čerstvě odeslaný rozkaz (do 15 min, smyčka ho ještě nemusela zapsat) má přednost před stavem ze shardu
+    let cur = rec?.stance ? rec.stance.toUpperCase() : 'NONE';
+    try { const [v, t] = (localStorage.getItem(`stance:${s.handle}`) || '').split('|'); if (v && Date.now() - Number(t) < 15 * 60000) cur = v; } catch { /* bez úložiště */ }
+    const info = () => {
+      const st = STANCES.find((x) => x[0] === cur);
+      $('card-stance-info').innerHTML = st ? `<b>${st[2]}.</b> ${st[3]}` : 'No standing order. Pick one: it works every night until you change it.';
+    };
+    const draw = () => {
+      box.innerHTML = STANCES.map(([id, ic, label]) => `<button type="button" data-st="${id}" class="${cur === id ? 'on' : ''}" title="${label}"><img src="${BASE}/assets/ui/stance_${ic}.png" alt="" width="32" height="32"><span>${label}</span></button>`).join('');
+      info();
+    };
+    draw();
+    box.onclick = async (e) => {
+      const b = e.target.closest('button[data-st]');
+      if (!b) return;
+      const want = b.dataset.st === cur ? 'NONE' : b.dataset.st; // druhé kliknutí rozkaz zruší
+      const prev = cur;
+      cur = want; draw();
+      const o = owner || await signInAsOwner(s, toast).catch(() => null);
+      const ok = o && await sendStance(o, want).catch(() => false);
+      if (!ok) { cur = prev; draw(); toast('The order could not be sent. Try again.'); return; }
+      try { localStorage.setItem(`stance:${s.handle}`, `${want}|${Date.now()}`); } catch { /* bez úložiště */ }
+      toast(want === 'NONE' ? 'Order cleared. Your soldier goes back to normal duty.' : `Order received: ${STANCES.find((x) => x[0] === want)[2]}. It reaches your soldier within about 10 minutes and stays until you change it.`);
+    };
+  }
+
   // Řádek účtu pod kartou + co smí přihlášený dělat. Převelení jen když s jistotou víme, že voják je můj.
   async function renderAccount(s) {
     const a = await myAccount();
@@ -432,6 +476,13 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom }) {
     // dopis domů: jen majitel, jednou za den (denně znovu; kdo ho neodešle, buff nemá)
     const L = $('card-letter'), mine = !!(h && h === s.handle && s.status !== 4); // status je číslo: 0 na linii, 1 raněn, 2 nezvěstný, 3 zajat, 4 padl
     L.hidden = !mine;
+    // záložka Orders (9. 12.): jen majitel, jen živý voják mimo piloty, jen když jsou nasazená pravidla (roster.stances)
+    const ordersOk = mine && roster.stances && s.archetype?.id !== 'pilot';
+    $('card-tabs').hidden = !ordersOk;
+    if (ordersOk) {
+      $('card-orders-letter').appendChild(L); // dopis je denní rozkaz: patří do záložky Orders
+      loadRecord(s.handle).then((rec) => { if ($('card-name').dataset.handle === s.handle) renderStances(s, rec, null); }).catch(() => {});
+    } else if (L.parentElement !== $('card-signups').parentElement) $('card-signups').before(L);
     if (mine) {
       // jeden dopis na noc: odeslaný dnes (den vydání) platí v příštím tahu; další jde poslat po ranním vydání ve 13:00 UTC
       let sent = a?.letterDay === roster.day;
