@@ -6,10 +6,26 @@
 // Pilot je voják s `archetype: 'pilot'` (nikdy se nelosuje, nejde si ho přát ani převelet); `s.prevRole` = role před povýšením na pilota.
 import { rngFor } from './rng.js';
 import { findCard } from './cards.js';
+import { addEntry } from './soldier.js';
+import { eventEntry } from './story.js';
 
 const short = (theme, f) => theme.factions[f].name.replace(/^The /, '');
 const alive = (s) => s && s.status !== 'fallen';
 const find = (state, handle) => state.soldiers.find((s) => s.handle === handle);
+// 9. 12. (uživatel): pilot zůstává pilotem až do smrti; místo drží konkrétní voják (id + generace), ne IG jméno (nástupce s týmž jménem dřív
+// „držel“ místo po padlém pilotovi dva dny). Vrací vojáka, nebo null, když pilot padl / místo je neplatné.
+export function pilotSoldier(state, p) {
+  if (!p) return null;
+  const s = p.id ? state.soldiers.find((x) => x.id === p.id) : find(state, p.handle);
+  if (!alive(s) || s.archetype !== 'pilot') return null;
+  if (p.gen != null && (s.generation || 1) !== p.gen) return null;
+  return s;
+}
+// uvolní místa, jejichž pilot padl (nebo ho nahradil nástupce); volá se před losem nového pilota
+export function clearDeadPilots(state, theme) {
+  state.pilots ??= theme.factions.map(() => null);
+  state.pilots.forEach((p, f) => { if (p && !pilotSoldier(state, p)) state.pilots[f] = null; });
+}
 
 export function openPilotCall(state, { mediaId, openedAt, minHours = 24 }) {
   if (!mediaId) return null;
@@ -36,16 +52,26 @@ function makePilot(state, s, f, theme, day) {
   s.prevRole = s.archetype;
   s.archetype = 'pilot';
   s.roleWish = null; s.pendingRole = null;
-  state.pilots[f] = { handle: s.handle, since: day, variant: variantOf(s.handle) };
+  s.pilotDay = day; // deník: v den losu zápis pilotChosen (engine/soldier.js)
+  state.pilots[f] = { handle: s.handle, id: s.id, gen: s.generation || 1, since: day, variant: variantOf(s.handle) };
 }
-function endPilot(state, f, s) {
-  if (s && s.archetype === 'pilot') { s.archetype = s.prevRole && s.prevRole !== 'pilot' ? s.prevRole : 'rifleman'; s.prevRole = null; }
-  state.pilots[f] = null;
+// Ruční návrat pilota na místo (příkaz restorePilot, 9. 12.): sestřelený pilot, kterému stará pravidla vzala roli, je znovu pilotem své strany.
+// Raněný leží na lůžku a létat začne po uzdravení. Neprovede se, když má strana jiného živého pilota.
+export function restorePilot(state, theme, handle, since = null) {
+  clearDeadPilots(state, theme);
+  const s = find(state, String(handle || '').toLowerCase());
+  if (!alive(s) || state.pilots[s.faction]) return false;
+  if (s.archetype !== 'pilot') { s.prevRole = s.archetype; s.archetype = 'pilot'; }
+  s.roleWish = null; s.pendingRole = null;
+  state.pilots[s.faction] = { handle: s.handle, id: s.id, gen: s.generation || 1, since: since ?? state.day, variant: variantOf(s.handle) };
+  if (s.wound && s.wound.sev !== 'light') { s.wound.place = 'bed'; s.wound.bedDay ??= state.day; s.wound.pilot = true; s.pilotDown = s.wound.day; }
+  return true;
 }
 
 // ranní vyhodnocení přihlášek (dailyTick, před přechodem dne): losuje se mezi přihlášenými živými vojáky strany bez pilota.
 export function resolvePilotCall(state, theme, now = null) {
   state.pilots ??= theme.factions.map(() => null);
+  clearDeadPilots(state, theme);
   const C = state.pilotCall;
   if (!C) return null;
   const t = now == null ? Date.now() : typeof now === 'number' ? now : Date.parse(now); // 17. 11.: denní tah posílá číslo (Date.now()), Date.parse(číslo) = NaN → lhůta se přeskočila a losovalo se hned
@@ -68,7 +94,7 @@ export function resolvePilotCall(state, theme, now = null) {
 // Automatický nový pilot (29. 11., uživatel): když strana nemá pilota (padl nebo se vrátil na zem) a neběží žádný nábor komentářem,
 // los z NOVĚ narukovaných posledních dnů (první generace, živí, ne poručík). Bez nováčků se čeká na další den. Zpráva do novin jako u náboru.
 export function autoPilot(state, theme, day) {
-  state.pilots ??= theme.factions.map(() => null);
+  clearDeadPilots(state, theme);
   if (state.pilotCall) return []; // nábor komentářem má přednost
   const out = [];
   for (let f = 0; f < theme.factions.length; f++) {
@@ -91,8 +117,8 @@ export function pilotFire(state, theme, faction, weatherId) {
   const p = state.pilots?.[faction];
   if (!p || !flyable(theme, weatherId)) return 1;
   if (p.since != null && state.day <= p.since + 1) return 1; // 18. 11. (uživatel): v den losu pilot teprve nastoupil, letadlo létá, ale do boje jde až v další bitvě
-  const s = find(state, p.handle);
-  return alive(s) && s.archetype === 'pilot' && s.status !== 'wounded' ? 1 + (theme.pilot?.rifleman ?? 0.12) : 1;
+  const s = pilotSoldier(state, p);
+  return s && s.status !== 'wounded' ? 1 + (theme.pilot?.rifleman ?? 0.12) : 1;
 }
 
 // letadlo střílí (29. 11.): jen v letový den a od druhého dne po losu (stejně jako riziko sestřelení); jinak je pilot jen pasažér
@@ -104,15 +130,18 @@ export function pilotShoots(state, theme, s, weatherId) {
 }
 
 // denní vzlet: bouře a mlha pilota drží na zemi; jinak malá šance sestřelení, roste s počtem nepřátelských kulometčíků.
-// Smrt (50 %) = normální padlý; jinak těžce raněný (nemocnice). Role se uvolní, přihlášky se otevírají novým příspěvkem.
-export function pilotSortie(state, theme, day, weatherId, fall, wound) {
+// 9. 12. (uživatel, varianta A): pilot NIKDY nemění roli. Smrt (deathShare) = padlý pilot, místo se uvolní. Kdo pád přežije, leží těžce raněný
+// na lůžku v nemocnici, nelétá a po uzdravení létá dál (místo zůstává jeho). Raněný pilot nevzlétá. Vrací pole { f, handle, id, dies }.
+export function pilotSortie(state, theme, day, weatherId, fall, wound, story = null) {
   state.pilots ??= theme.factions.map(() => null);
   const out = [];
+  const entry = (s, kind, extra = {}) => { if (story?.[kind]) addEntry(s, day, eventEntry(kind, s, day, theme, story, extra)); };
   for (let f = 0; f < theme.factions.length; f++) {
     const p = state.pilots[f];
     if (!p) continue;
-    const s = find(state, p.handle);
-    if (!alive(s) || s.archetype !== 'pilot') { endPilot(state, f, s && alive(s) ? s : null); continue; } // padl na zemi / převelen
+    const s = pilotSoldier(state, p);
+    if (!s) { state.pilots[f] = null; continue; } // padl (dřív než letěl) / nahrazen nástupcem
+    if (s.status !== 'active' || s.wound) continue; // raněný pilot nelétá
     if (!flyable(theme, weatherId)) continue;
     if (p.since != null && day <= p.since + 1) continue; // první den po losu: zatím jen zalétává za linií, žádné riziko sestřelení
     const cfg = theme.pilot || {};
@@ -122,14 +151,22 @@ export function pilotSortie(state, theme, day, weatherId, fall, wound) {
     if (r() >= risk) { findCard(state, theme, s, 'pilot', day); continue; } // vrátil se z letu: kartička (engine/cards.js, strop cards.cap.pilot)
     const dies = r() < (cfg.deathShare ?? 0.5);
     const name = s.name, handle = s.handle;
-    endPilot(state, f, s);
-    if (dies) fall(s, day, 'pilot'); else wound(s, 'heavy');
+    if (dies) {
+      entry(s, 'pilotKilled');
+      state.pilots[f] = null;
+      fall(s, day, 'pilot');
+    } else {
+      entry(s, 'pilotCrash');
+      wound(s, 'heavy');
+      if (s.wound) { s.wound.place = 'bed'; s.wound.bedDay = day; s.wound.pilot = true; } // rovnou do nemocnice (letiště je v týlu)
+      s.pilotDown = day;
+    }
     const text = dies
-      ? `The ${short(theme, f)} plane was hit from the ground and went down in flames behind the lines. ${name} (@${handle}) did not get out.`
-      : `The ${short(theme, f)} plane was hit from the ground and crash-landed behind the lines. ${name} (@${handle}) was pulled out alive, badly hurt. The aviation post is open again.`;
+      ? `The ${short(theme, f)} plane was hit from the ground and went down in flames behind the lines. ${name} (@${handle}) did not get out. The aviation post is open again.`
+      : `The ${short(theme, f)} plane was hit from the ground and crash-landed behind the lines. ${name} (@${handle}) was pulled out alive, badly hurt, and taken to the hospital. The plane is lost, but the pilot will fly again when the doctors allow it.`;
     state.news = [...(state.news || []), { day, kind: 'pilotDown', h: cfg.downHead || 'Plane down', text }];
     state.crashes = [...(state.crashes || []).filter((c) => day - c.day < 3), { f, day }]; // vrak na mapě pár dní
-    out.push({ f, handle, dies });
+    out.push({ f, handle, id: s.id, dies });
   }
   return out;
 }

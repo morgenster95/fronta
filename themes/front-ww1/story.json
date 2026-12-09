@@ -5574,5 +5574,74 @@
     "{name} walked back into the trench after a wound that kills most men. The squad stared for a moment, then someone said {nick}. It stayed.",
     "The doctors had given up on {name} twice. Now {name} was back on the line with a new scar. The men started calling {name} {nick}.",
     "Nobody thought {name} would come back from the hospital. When {name} did, the sergeant shook {his} hand and called {him} {nick}. The name stuck."
+  ],
+  "pilotChosen": [
+    "A truck came for {name} at noon and drove {him} back to the airfield. The name had been drawn from the new men. {name} is a pilot now. Nobody asked if {he} had ever flown.",
+    "{name} was handed a leather coat, goggles and a map of the front. 'You fly tomorrow,' the captain said. {name} looked at the plane for a long time.",
+    "The order came down the line with {name}'s name on it: report to the airfield. By dusk {name} was sitting in a cockpit, learning where the levers were.",
+    "{name} left the trench with a small bag and walked to the airfield behind the lines. The mechanics shook {his} hand. The last pilot's photo was still pinned to the hangar wall."
+  ],
+  "pilotTraining": [
+    "{name} flew circles over the airfield all day. The mechanics counted the landings. The last one was almost smooth.",
+    "{name} took the plane up behind the lines and practiced turns until {his} stomach gave up. Tomorrow the flights go over the front.",
+    "The instructor shouted from the back seat the whole flight. {name} landed, climbed out and said it was the best day of {his} life.",
+    "{name} flew low along the road behind the lines to learn the landmarks: the church, the river, the broken bridge. Tomorrow they will matter."
+  ],
+  "pilotFlight": [
+    "{name} flew along the front at dawn and marked every enemy gun on the map. The riflemen got the map by noon.",
+    "Bullets came up from the enemy trench like sparks. {name} climbed into the clouds, counted the holes in the wing after landing, and went up again.",
+    "{name} flew over no man's land so low that {he} could see the faces in the enemy trench. Some of them waved. Most of them shot.",
+    "{name} spent four hours in the air. When {he} landed {his} hands were so cold that the mechanic had to open {his} fingers from the stick.",
+    "{name} spotted a new enemy trench being dug at night and dropped a message bag on the command post. The artillery knew where to aim by morning.",
+    "An enemy machine gun followed {name}'s plane across the whole sector. {name} landed with a torn wing and a story for the mess.",
+    "{name} flew the morning patrol and came back with a sketch of the enemy wire. The holes in it were marked in red pencil.",
+    "From the air the front was just two brown lines in the snow. {name} said it looked smaller from up there, and much sadder.",
+    "{name} flew over the enemy reserve line and counted the smoke from their kitchens. The officers wanted to know how many men were eating.",
+    "The engine coughed twice over no man's land. {name} held {his} breath until it caught again, then finished the patrol anyway.",
+    "{name} followed the river to the front and turned along the trench line. Two new enemy machine-gun nests went on the map.",
+    "{name} landed with frost on {his} eyebrows and a list of targets in {his} pocket. The officers read it before {he} took off {his} gloves.",
+    "Smoke from the enemy kitchens showed {name} where the enemy rested. {He} marked every column of smoke on the map.",
+    "{name} flew so high that the front looked like a scratch in the snow. On the way down {he} counted the enemy carts on the road.",
+    "The plane came back with a bullet hole an inch from the fuel tank. {name} stuck a finger in it and laughed too loud.",
+    "{name} took a camera up and photographed the enemy wire. The pictures were dry by evening and pinned on the wall at headquarters.",
+    "Over no man's land {name} saw the men of both sides digging in the same mud. {He} did not write that part in the report.",
+    "{name} flew the evening patrol as the light went red. The riflemen in the trench below waved their helmets when the plane passed."
+  ],
+  "pilotGrounded": [
+    "The weather kept every plane on the ground. {name} sat in the hangar and helped the mechanics patch the wings.",
+    "{name} watched the sky all day from the airfield. It did not open once. The plane stayed under its tarp.",
+    "No flying today. {name} cleaned the plane's gun, wrote a letter home and checked the weather every hour.",
+    "{name} walked out to the plane three times and came back three times. Nobody flies in weather like this.",
+    "Low cloud sat on the airfield all day. {name} played cards with the mechanics and lost every hand.",
+    "{name} spent the grounded day fixing a loose wire in the cockpit. Tomorrow, if the sky opens, the plane will be ready.",
+    "The wind pushed the plane against its ropes all night. {name} checked the knots twice and slept in the hangar.",
+    "{name} studied the map of the front by lamp light, learning every trench by heart for the next clear day.",
+    "{name} wrote the names of the trenches on the inside of {his} goggles case. The sky stayed shut all day.",
+    "Rain drummed on the hangar roof. {name} oiled the engine and listened to the guns far away."
+  ],
+  "pilotWard": [
+    "{name} lay in the hospital with {his} flying coat folded under the bed. Every time a plane flew over, {he} turned {his} head to the window.",
+    "The nurse told {name} to rest. {name} asked when {he} could fly again. The nurse did not answer.",
+    "{name} spent the day in a hospital bed drawing planes in the margins of a newspaper.",
+    "A mechanic from the airfield came to the hospital with a piece of the old plane's propeller. {name} kept it on the blanket all day.",
+    "{name} asked the doctor every hour how long it would take. The doctor said two days. {name} counted them out loud.",
+    "{name} slept most of the day in the hospital. In {his} sleep {his} hands moved like they were holding the stick."
+  ],
+  "pilotCrash": [
+    "Fire from the ground hit {name}'s engine over no man's land. {name} brought the burning plane down behind {his} own lines and was pulled out of the wreck, badly hurt.",
+    "A bullet cut a wire and the plane would not climb. {name} hit the ground hard behind the lines. The men who ran to the wreck found {him} alive.",
+    "{name}'s plane was shot up over the enemy trench and came down in a field behind the lines. {name} was carried to the hospital still holding the map.",
+    "The plane lost a wing at two hundred feet. {name} somehow landed what was left of it and was dragged out before it burned."
+  ],
+  "pilotKilled": [
+    "{name}'s plane was hit from the ground and went down in flames. The men in the trench watched it fall and took off their helmets.",
+    "Fire from the enemy trench caught {name}'s plane low over no man's land. It did not come back. The mechanics waited at the airfield until dark.",
+    "{name} flew the morning patrol and never landed. The plane went down behind the enemy wire, burning.",
+    "The plane came down in a spin over the front. {name} did not get out. At the airfield someone took the photo down from the hangar wall."
+  ],
+  "pilotBack": [
+    "{name} came back from the hospital to a new plane. {He} walked around it twice, patted the engine and took it up before lunch.",
+    "The doctors let {name} go. That same afternoon {name} was back in the air, flying the old route along the front.",
+    "{name} climbed into a new cockpit with a fresh scar and the same goggles. The mechanics cheered when the wheels left the ground."
   ]
 }

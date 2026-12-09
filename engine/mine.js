@@ -65,7 +65,7 @@ export function mineBlasts(state, theme, day, X, able) {
     m.digCount = { ours: m.diggers.length + ours.length, theirs: theirs.length };
     const chance = Math.max(0, Math.min(D.counterMax ?? M.counterMax ?? 0.25, (M.counterBase ?? 0) + listeners * (M.counterPer ?? 0) + theirs.length * (D.counterPerDigger ?? 0) - ours.length * (D.easePerDigger ?? 0)));
     if (r() < chance) { m.status = 'collapsed'; m.collapsed = { day, listeners, theirs: theirs.length }; out.push({ mine: m, collapsed: true }); continue; }
-    const men = state.soldiers.filter((s) => s.faction === e && s.sector && able(s) && s.line === 'front').sort((a, b) => X(a) - X(b));
+    const men = state.soldiers.filter((s) => s.faction === e && s.sector && able(s) && s.archetype !== 'pilot' && s.line === 'front').sort((a, b) => X(a) - X(b));
     const n = Math.min(D.perDigger ? (D.baseMen ?? 16) + D.perDigger * m.digCount.ours : (M.men || 24), men.length);
     if (!n) continue;
     let best = null;
@@ -84,7 +84,7 @@ export function mineBlasts(state, theme, day, X, able) {
       const cx = Math.round((X(win[0]) + X(win.at(-1))) / 2), cy = Math.round(fy + (Cr.depth ?? 0.44) * (ry - fy));
       const R = Math.min(Cr.max ?? 620, (Cr.r ?? 420) + (Cr.perDigger ?? 3) * m.digCount.ours), ring = R * (Cr.ring ?? 1.6);
       const core = new Set(), ids = new Set();
-      for (const s of alive) { const d = Math.hypot(s.pos[0] - cx, s.pos[1] - cy); if (d <= ring && able(s)) { ids.add(s.id); if (d <= R) core.add(s.id); } }
+      for (const s of alive) { const d = Math.hypot(s.pos[0] - cx, s.pos[1] - cy); if (d <= ring && able(s) && s.archetype !== 'pilot') { ids.add(s.id); if (d <= R) core.add(s.id); } }
       const secs = [...new Set(alive.filter((s) => s.line === 'front' && Math.hypot(s.pos[0] - cx, s.pos[1] - cy) <= R && s.sector).sort((a, b) => a.pos[0] - b.pos[0]).map((s) => s.sector))];
       out.push({ mine: m, target: e, ids, core, secs, x0: cx - R, x1: cx + R, crater: { x: cx, y: cy, r: Math.round(R * (Cr.vis ?? 0.4)) }, res: { hit: 0, killed: 0 } });
       continue;
