@@ -5,6 +5,8 @@ description: Kontrolní seznam pro KAŽDÉ video, reel, Day reel, story nebo pos
 
 # reel-checklist: nic nezapomenout (uživatel 9. 12.: „nechci chyby“)
 
+Podrobné postupy a rozpory v pravidlech: `docs/PROCESSES.md` (nejdřív přečti). Tenhle seznam je jeho zkrácená video verze.
+
 Projdi VŽDY po řadě. Pravidla jsou v CLAUDE.md (Pravidla, Reely z cloudu), tohle je pořadí a odškrtávání. Ve zprávě uživateli stručně napiš, co je ověřeno.
 
 ## 1. Před psaním

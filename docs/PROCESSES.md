@@ -1,0 +1,81 @@
+# PROCESSES: jak se co dělá a jak se to kontroluje (revize 9. 12. 2026)
+
+**Tohle je jediný zdroj „jak postupovat“.** CLAUDE.md je dlouhý deník pravidel a historie (86 KB, řazený podle data, místy si odporuje). Při rozporu platí tenhle soubor a poté nejnovější pokyn uživatele. Každý postup má: kdy, kroky, kontrolu, co poslat uživateli.
+
+## 0. Zlatá pravidla (platí vždy)
+1. **Nic na Instagram bez výslovného souhlasu uživatele** (reel, story, post). Schválení příspěvku platí i pro jeho story. „Dej to tam, publikuji“ = zařadit do fronty, ne publikovat hned.
+2. **Když pravidlo říká, co dělat, udělej to bez ptaní** (story, Patreon thumbnail + text). Ptát se jen na skutečné rozhodnutí uživatele (čas, obsah, peníze).
+3. **Číslo = z dat, ne z hlavy.** Fakta z `state.chronicle` / `state.json` / novin. Při pochybnosti znovu načíst, ne tipovat. Uživateli vždy ZOBRAZENÉ číslo dne (`state.day − 1`).
+4. **Svět = světová bible.** Text o dějinách, příčinách války, stranách, vůdcích, místech: `lore-check` (bible `docs/canon/WORLD_BIBLE_user.md` + `docs/WORLD_BIBLE.md`, věta po větě, žádné roky) a uživateli napsat, co s čím sedí.
+5. **Před renderem a před generováním v PixelLabu náhled** (kontaktní list / mockup). Výjimka jen když uživatel výslovně řekne „renderuj“ nebo „generuj“ po ukázce.
+6. **Nic nehlásit jako chybu, dokud to není ověřené.** Příklad 8. 12.: snímky uprostřed počítání čísel jsem označil za chyby. Kontrolovat koncový stav.
+7. **Čas:** uživatel mluví v CET (UTC+1). „10 ráno“ = 09:00 UTC. Noviny (Roll call) 13:00 UTC = 14:00 CET. V odpovědi vždy uvést oba časy.
+8. **Chyba uživatele nebo moje = hned pravidlo** do tohoto souboru (a CLAUDE.md jen odkaz).
+9. **Odpovědi uživateli česky, stručně, bez omlouvání; texty ve hře/videu/IG anglicky** (jednoduchá US angličtina, žádné britské výrazy).
+
+## 1. Git a nasazení
+- Dev větev sezení: `claude/keen-feynman-35erj7`. `main` nasazuje smyčka (každých ~5 min). `data/state.json` a `data/state-records` ručně neupravovat (jen příkazy v `data/commands.json`).
+- Změna pro `main` (render.json, queue.json, kód): `git fetch origin main` → `git checkout -B tmpmain origin/main` → `git checkout <dev> -- <soubory>` nebo úprava → commit → `git push origin tmpmain:main` (max 3 pokusy s `git pull --rebase`) → zpět na dev. Do `main` pouze to, co uživatel zadal nebo schválil.
+- Před commitem kódu `npm test`. Commity končí řádky `Co-Authored-By` a `Claude-Session` podle systémové připomínky.
+- **ROZPOR:** CLAUDE.md říká „commity do main“, systém říká „vyvíjej na dev větvi“. Praxe: práce na dev větvi, na `main` jen výslovně zadané věci (render, fronta, pravidla). Pokud auto-mód push na `main` zamítne, zeptat se uživatele, neobcházet.
+
+## 2. Day reel (denní video)
+**Kdy:** po ranních novinách (13:00 UTC). Číslo dne = včerejší den podle kalendáře (Den 1 = 9. 11.), `reelDay()`.
+**Druh:** krátký (~30 s, vzor `reel-front29.js`) když se toho moc nedělo; plný (vzor `reel-front14.js`, 60–70 s, příběhy hráčů, nové filmové scény) když je co vyprávět. Uživatel (8. 12.): krátký, jen kolik padlo, ne „přibylo N lidí“.
+1. **Podklady:** `state.chronicle` posledních novin → `marketing/reels/front<N>.data.json` (padlí, zasažení, nemocnice, počty na frontě, výzva).
+2. **Lore:** skript `front<N>.script.json` projít `lore-check`. Hlas vždy `en-GB-RyanNeural` (žádný vlastní profil).
+3. **Scénář** `web/src/reel-front<N>.js` + registrace v `web/src/reel.js`; titulek jen `dayTitle()`, „MUD AND IRON“ (žádné „&“); hudba `war_score`.
+4. **Náhled lokálně** (`REEL=1 npx vite --port 5187 --strictPort`, puppeteer `window.__reel.frame(t)`), snímky na konci KAŽDÉ sekce.
+5. **Kontrola před renderem** (seznam v kap. 7).
+6. **Render:** `render.json` `{"name":"front<N>","v":n}` na `main` → workflow `reel` (10–20 min) → naplánovat kontrolu (`send_later`).
+7. **Po renderu:** stáhnout z Release `media` (REST `gh api`), kontaktní list + koncové snímky, ověřit čísla = hlas = data, duchové, DAY N, závěr → `SendUserFile` uživateli.
+8. **Po schválení** (kap. 3): fronta + story + Patreon.
+
+## 3. Zařazení do fronty (po výslovném schválení)
+Všechno níže se dělá VŽDY dohromady, bez ptaní:
+1. Položka v `marketing/queue.json` (`publishAt` v UTC). Výzvy RAID/WIRE/hlasování až PO novinách (≥ 13:20 UTC).
+2. **Story:** `node tools/story-for.mjs <id> --video` (reel ≤ 60 s); delší video: `--still snimek.png --title "DAY N"`. Čas = příspěvek + 10 min.
+3. **Popisek IG:** anglicky, max 5 hashtagů, žádná @označení hráčů (výjimka: autor použitého díla), u Day reelu počet hráčů na frontě.
+4. **Patreon:** thumbnail **1920×1080** (`marketing/make_patreon_thumb.py`, skript už dává 1920×1080; starý údaj 1500×900 v CLAUDE.md je zastaralý) přes `SendUserFile` + text postu anglicky v odpovědi (příběhy dne, čísla, „Behind the scenes“ pro Field Post, poděkování patronům, „Play free: mudandiron.app“).
+5. `marketing/reels/scenes-used.json` (nové filmové scény).
+6. Video z Release se nemaže, dokud čeká i story.
+7. Uživateli shrnout: co je ve frontě, přesný čas CET + UTC.
+
+## 4. Noviny a náhled ztrát (před 13:00 UTC)
+`node tools/preview-tick.mjs` (vydání + sekce „Proč“) a `node tools/sim-edition.mjs` ukázat uživateli. U ztrát vždy vysvětlit příčiny. Po novinách ověřit Gazette a očekávané efekty (viz CLAUDE.md „Čeká na ověření“, které je zastaralé: projít a zavřít).
+
+## 5. Podporovatelé (Patreon)
+Uživatel pošle jméno/handle. Najít vojáka (`tools/find-supporter.mjs` při Google účtu; e-mail ani UID nikdy nezapisovat). Příkazy do `data/commands.json`: War Bonds `support`; Field Post `support`+`dog`; Officers' Mess `support`+`star`+`dog`. Výjimky: v01py bez hvězdy. Zapsat do seznamu patronů v CLAUDE.md. Poděkování vyjde v nejbližších novinách samo. **Dluh:** peter_moodster__moodie (Concord, Emil Moodie, Officers' Mess 2026-12-08) ještě není v seznamu.
+
+## 6. Grafika, PixelLab, scény
+- Skill `mud-iron-art` (styl, paleta Trench-24, mřížky). PixelLab jen přes `tools/pixellab.py` (kontrola duplicit, ledger), malé obrázky v archu 208×140 za 6 generací, před větší dávkou odhad ceny a zůstatek. Náhled před generováním.
+- Strany: Hegemonie sever (val na jih od vojáků), Concord jih (val na sever, vojáci pod ním). Plazení/střelba proti nepříteli (Hegemonie dolů, Concord nahoru). Měřítko rekvizit 1:1 (voják 19×30 px = 1,75 m).
+- Vozidla ve správném úhlu k pohybu. Nikdo ve scéně nestojí zkamenělý, nikdo se neobjeví/nezmizí ze zničehonic, žádní duchové (`alpha < 1`).
+- Za oknem/dveřmi vždy dokreslené prostředí. Filmové scény nikdy nepoužít podruhé.
+
+## 7. Kontrolní seznam před renderem / odesláním videa
+1. Čísla v obraze = hlas = titulky = popisek = data (KONCOVÁ hodnota po dopočítání).
+2. Titulek DAY N a číslo dne správně; závěr MUD AND IRON.
+3. Žádný useknutý nebo na 3 řádky zalomený text; texty v bezpečných pásech IG (nahoře 14 %, dole 20 %); záběr čitelný (jas).
+4. Lore věta po větě proti bibli; žádné roky; jednoduchá angličtina.
+5. Scény po 0,5 s: logika pohybu, směry, nikdo nezkamenělý, žádní duchové, představovaný voják celý vidět.
+6. Čas zveřejnění vhodný (RAID/WIRE/hlasování po novinách).
+7. V odpovědi uživateli uvést, co bylo ověřeno a co ne.
+
+## 8. Změny hry (kód, mechaniky, web)
+- Mechaniku zapsat do `docs/MECHANICS.md` (datum, stav NASAZENO/SCHVÁLENO/NÁVRH, čísla, proč). Neměnit potichu, bez souhlasu neladit čísla.
+- Web: tlačítka ověřit v prohlížeči na živých datech (`status` je číslo!). Cokoli, co web zapisuje do Firestore: upravit `firestore.rules` a HNED uživateli napsat, ať je vloží ručně, a poslat soubor.
+- Velké soubory do `web/public/` počítají do limitu přenosu Firebase (měsíční, hosting na Blaze od 23. 11.; „jen zdarma“ platí pro nové služby, ne pro stávající Blaze).
+- Sprity vojáků: `python tools/make-atlas.py`, `npm test`.
+
+## 9. Co je v CLAUDE.md zastaralé nebo si odporuje (zjištěno 9. 12.)
+- Velikost Patreon thumbnailu: 1500×900 (řádek „Ke KAŽDÉMU videu“) vs 1920×1080 (řádek „Rozměry pro Patreon“) → platí **1920×1080**.
+- „Jen zdarma … Firebase Spark“ vs hosting na Blaze od 23. 11. → platí: nové placené služby jen s výslovným souhlasem.
+- „Commity do main“ vs práce na dev větvi → viz kap. 1.
+- Sekce „ČEKÁ NA OVĚŘENÍ (stav 11. 11.)“, „SEZENÍ 16. 11.“, „ROZDĚLANÉ 13. 11.“ jsou historie; ověřit a smazat nebo přesunout do `docs/STATUS.md`. **Návrh:** přesunout historii (sekce s datem v nadpisu) do `docs/HISTORY_CLAUDE.md` a v CLAUDE.md nechat jen odkazy a trvalá pravidla. Čeká na souhlas uživatele (velký zásah).
+- „Štáb fronty (Artifact)“ se nepoužívá; `plan.html` zrušen.
+- Odkazy na `tools/day-reel.mjs` pro `day<N>` reely vs ruční `front<N>` reely (od `front14`): obě cesty existují, nové Day reely jdou přes `front<N>`.
+
+## 10. Skills
+- `lore-check` (lore, bible), `mud-iron-art` (grafika), `reel-checklist` (video od nápadu po frontu; odkazuje sem).
+- Když chybí pravidlo, které se opakovaně porušuje: nejdřív sem, pak do skillu.
