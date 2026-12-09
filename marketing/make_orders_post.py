@@ -6,6 +6,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from make_posts import P, font, up, text_c, sprite, W, H, K, ROOT  # noqa: E402
 
 UI = os.path.join(ROOT, "web", "public", "assets", "ui")
+OY = 12  # celý blok obsahu svisle na střed (nahoře i dole stejné okraje)
 B4 = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]
 im = Image.open(os.path.join(UI, "planks.png")).convert("RGBA").resize((W, H), Image.NEAREST)
 im = Image.alpha_composite(im, Image.new("RGBA", (W, H), (16, 13, 10, 190)))
@@ -28,15 +29,15 @@ def glow(cx, cy, rx, ry, col, steps=(0.18, 0.36, 0.55)):
             px[x, y] = (int(r + (col[0] - r) * a), int(g + (col[1] - g) * a), int(b + (col[2] - b) * a), 255)
 
 
-cx, cy = W // 2, 118
+cx, cy = W // 2, 118 + OY
 glow(cx, cy - 10, 56, 62, P["fire"])           # lucerna za vojáky
 glow(cx, cy - 10, 28, 34, P["gold"], (0.12, 0.25))
 d = ImageDraw.Draw(im)
 d.rectangle((2, 2, W - 3, H - 3), outline=P["mud2"])
-glow(W // 2, 20, 90, 12, P["gold"], (0.08, 0.16))
+glow(W // 2, 20 + OY, 90, 12, P["gold"], (0.08, 0.16))
 d = ImageDraw.Draw(im)
-text_c(d, W // 2, 12, "NEW: DAILY ORDERS", font(14, True), P["gold"])
-text_c(d, W // 2, 31, "YOUR SOLDIER. YOUR CALL.", font(8), P["white"])
+text_c(d, W // 2, 12 + OY, "NEW: DAILY ORDERS", font(14, True), P["gold"])
+text_c(d, W // 2, 31 + OY, "YOUR SOLDIER. YOUR CALL.", font(8), P["white"])
 
 # stín pod vojáky a vojáci (2×)
 d.ellipse((cx - 48, cy + 18, cx + 48, cy + 26), fill=P["ink"])
@@ -48,7 +49,7 @@ for name, dx in (("hegemony_south.png", -26), ("concord_south.png", 26)):
 
 items = [("aim", "AIM"), ("digin", "DIG IN"), ("help", "HELP"), ("mend", "MEND"), ("drill", "DRILL"), ("letter", "LETTER")]
 # dva sloupce po třech vedle vojáků (spodek zůstane volný pro text výš)
-pos = [(36, 58 + i * 42) for i in range(3)] + [(W - 37, 58 + i * 42) for i in range(3)]
+pos = [(36, 58 + OY + i * 42) for i in range(3)] + [(W - 37, 58 + OY + i * 42) for i in range(3)]
 for (x, y), (ic, _) in zip(pos, items):
     glow(x, y, 20, 20, P["gold"] if ic != "letter" else P["pale"], (0.10, 0.22, 0.34))
 d = ImageDraw.Draw(im)
@@ -64,10 +65,10 @@ for (x, y), (ic, lab) in zip(pos, items):
 
 lines = ["PICK ONE ON YOUR SOLDIER CARD.", "IT STAYS UNTIL YOU CHANGE IT.", "LETTER: SEND ONE EVERY DAY."]
 for i, s in enumerate(lines):
-    text_c(d, W // 2, 183 + i * 11, s, font(8), P["pale"])
-glow(W // 2, 223, 50, 8, P["gold"], (0.1, 0.2))
+    text_c(d, W // 2, 183 + OY + i * 11, s, font(8), P["pale"])
+glow(W // 2, 223 + OY, 50, 8, P["gold"], (0.1, 0.2))
 d = ImageDraw.Draw(im)
-text_c(d, W // 2, 219, "MUDANDIRON.APP", font(8, True), P["gold"])
+text_c(d, W // 2, 219 + OY, "MUDANDIRON.APP", font(8, True), P["gold"])
 out = os.path.join(ROOT, "marketing", "promo", "post_orders.jpg")
 up(im, K).convert("RGB").save(out, quality=95, subsampling=0)
 print(out)
