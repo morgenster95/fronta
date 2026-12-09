@@ -564,7 +564,6 @@ body.ui2m #bar { flex-wrap: nowrap; gap: 0; padding: 0 0 env(safe-area-inset-bot
 body.ui2m #bar button { flex: 1 1 0; min-width: 0; padding: 0 2px; border: 0; border-right: 1px solid #2b2722; background: none; font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 body.ui2m #bar button.primary { background: var(--blood); }
 body.ui2m #bar button[hidden] { display: none; }
-body.ui2m #map-btn { display: none; }
 body.ui2m #search { position: fixed; left: 0; right: 0; bottom: var(--nav); padding: 8px var(--gap); background: #14110d; display: none; z-index: 21; }
 body.ui2m.finding #search { display: block; }
 body.ui2m .sheet { bottom: var(--nav); max-height: calc(88vh - var(--nav)); padding-bottom: 16px; }
@@ -599,3 +598,4 @@ body.ui2m #card.full { max-height: calc(100dvh - var(--nav) - env(safe-area-inse
 #card-orders .actions > [hidden] { display: none; }
 #card-orders .actions #card-signups { grid-column: 1 / -1; }
 body:not(.ui2) #card-tabs { margin-right: 44px; }
+@media (max-width: 420px) { body.ui2m #bar button { font-size: 14px; letter-spacing: -0.3px; } }
