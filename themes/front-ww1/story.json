@@ -2159,6 +2159,66 @@
       "w": 3,
       "archetype": "signaller",
       "text": "{name} heard the enemy guns before they fired, a faint click on the line where the wires crossed. {He} warned the squad. Everyone was in the dugout when the shells landed."
+    },
+    {
+      "w": 3,
+      "archetype": "signaller",
+      "text": "{name} sat by the phone with a map on {his} knees and a pencil behind {his} ear. When the enemy machine gun opened up, {he} had its square ready before the second burst."
+    },
+    {
+      "w": 3,
+      "archetype": "signaller",
+      "text": "The phone line went dead at noon. {name} followed it on {his} belly through the mud until {he} found the break. A rat had chewed it. {name} said some words the rat did not deserve."
+    },
+    {
+      "w": 3,
+      "archetype": "signaller",
+      "text": "{name} called the guns three times tonight. Three times they answered. The men of {sector} slept a little easier."
+    },
+    {
+      "w": 3,
+      "archetype": "signaller",
+      "text": "A recruit asked {name} why {he} never fires {his} rifle. {name} lifted the phone: 'This one shoots farther.'"
+    },
+    {
+      "w": 3,
+      "archetype": "signaller",
+      "text": "{name} ran a new phone wire along the trench wall and tied it high, out of the mud. The sergeant called it the neatest thing in the sector."
+    },
+    {
+      "w": 3,
+      "archetype": "signaller",
+      "text": "An enemy sniper had the squad pinned all morning. {name} phoned in his spot. After that the sniper was quiet, and the squad could eat lunch sitting up."
+    },
+    {
+      "w": 3,
+      "archetype": "signaller",
+      "text": "{name} carries two spools of wire, a knife and a roll of tape everywhere. {He} says a signaller without wire is just a man with a phone and no friends."
+    },
+    {
+      "w": 3,
+      "archetype": "signaller",
+      "text": "The guns behind the line asked {name} to check where their shells were landing. {name} watched through the periscope and called back: 'A bit left.' The next one was right on."
+    },
+    {
+      "w": 3,
+      "archetype": "signaller",
+      "text": "{name} slept with the phone on {his} chest so {he} would wake when it rang. It rang twice. {He} answered both times before the second ring."
+    },
+    {
+      "w": 3,
+      "archetype": "signaller",
+      "text": "Enemy shells walked toward {sector} one crater at a time. {name} gave the guns the enemy battery's spot. The shells stopped one crater short."
+    },
+    {
+      "w": 3,
+      "archetype": "signaller",
+      "text": "{name} taught the squad the call signs of the guns behind the line. Now the men cheer when they hear the shells go over and know whose they are."
+    },
+    {
+      "w": 3,
+      "archetype": "signaller",
+      "text": "The phone buzzed all night with orders, questions and one very long complaint about boots. {name} passed on everything except the boots."
     }
   ],
   "promotion": [
