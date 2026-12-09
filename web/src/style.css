@@ -508,3 +508,13 @@ body.reel #gas-alert { display: none !important; }
 #move-suggest li { padding: 6px 10px; cursor: pointer; display: flex; justify-content: space-between; gap: 8px; }
 #move-suggest li:hover { background: #3d3730; }
 #card-transfer-box input[type="text"] { width: 100%; box-sizing: border-box; }
+/* záložky karty a denní rozkazy (9. 12.) */
+#card-tabs { display: flex; gap: 6px; margin: 10px 0 8px; }
+#card-tabs button { flex: 1; font-family: 'Silkscreen', monospace; font-size: 12px; background: none; color: var(--muted); border: 1px solid var(--line); padding: 6px; cursor: pointer; }
+#card-tabs button.on { color: var(--ink); border-color: var(--accent); }
+#card-stances { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 8px 0; }
+#card-stances button { display: flex; flex-direction: column; align-items: center; gap: 4px; background: #2b2722; border: 2px solid var(--line); color: var(--muted); padding: 6px 2px; cursor: pointer; font-size: 11px; }
+#card-stances button img { image-rendering: pixelated; width: 32px; height: 32px; }
+#card-stances button.on { border-color: #e0a040; color: var(--ink); box-shadow: 0 0 6px #e0a04088; }
+#card-stance-info { min-height: 2.6em; }
+#card-orders-letter button { width: 100%; }

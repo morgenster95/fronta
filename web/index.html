@@ -77,6 +77,14 @@
           <a id="card-handle" target="_blank" rel="noopener"></a>
         </div>
       </div>
+      <div id="card-tabs" hidden><button type="button" data-tab="soldier" class="on">Soldier</button><button type="button" data-tab="orders">Orders</button></div>
+      <div id="card-orders" hidden>
+        <p class="muted">Your standing order. It stays until you change it. Free, change it any time.</p>
+        <div id="card-stances"></div>
+        <p id="card-stance-info"></p>
+        <div id="card-orders-letter"></div>
+      </div>
+      <div id="card-main">
       <dl class="facts">
         <dt>Faction</dt><dd id="card-faction"></dd>
         <dt>Role</dt><dd id="card-role"></dd>
@@ -89,6 +97,7 @@
       <div id="card-family"></div>
       <h3>Service record</h3>
       <ol id="card-record"></ol>
+      </div>
       <div class="actions">
         <button id="card-house">House</button>
         <button id="card-share">Share</button>

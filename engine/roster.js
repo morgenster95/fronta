@@ -858,6 +858,7 @@ export function buildPublic(state, theme) {
     pilots: pilotsPublic(state), // piloti stran pro web (letadlo nad frontou)
     third: state.third || null, // vrak třetí mocnosti (3. 12.): kouřící letadlo v zemi nikoho na mapě
     signups: theme.signupButtons ? { ...(state.raid?.open ? { RAID: state.raid.open.day } : {}), ...(state.wiring?.open ? { WIRE: state.wiring.open.day } : {}), ...(state.gas?.open ? { MASK: state.gas.open.day } : {}), ...(state.pilotCall ? { PILOT: state.day } : {}) } : {}, // vypnuto, dokud nejsou nasazená pravidla Firestore (theme.signupButtons); otevřené přihlášky (tlačítko na kartě, 4. 12.): druh → den otevření
+    stances: !!(theme.stanceButtons && theme.battle?.stance), // záložka Orders na kartě (9. 12.): vypnuto, dokud nejsou nasazená pravidla Firestore s polem stance
     signed: theme.signupButtons ? signedPublic(state) : {}, // kdo je už přihlášen na otevřenou výzvu (jen vojáci s účtem): tlačítko na jiném zařízení ukáže správný stav
     gas: gasPublic(state), // plynový poplach (30. 11.): oblak na mapě a výstraha na webu, dokud se nevyhodnotí v novinách
     shells: state.shells ? { counts: state.shells.counts, target: state.shells.target, openedAt: state.shells.openedAt } : null, // souboj komentářů: živé počty granátů
@@ -908,6 +909,7 @@ export function buildPublic(state, theme) {
       xp: Math.round(s.xp || 0), level: theme.battle ? levelOf(theme, s).name : null, // zkušenosti a úroveň (karta vojáka, 5. 12.)
       kills: s.kills || 0, // zabití v tomto životě (karta vojáka a House; dřív chybělo ve shardu, proto 0)
       wiring: s.wiring || 0,
+      stance: s.stance || null, // denní postoj (9. 12.): záložka Orders na kartě majitele
       // rod: kolikátá generace, odkud v deníku začíná, vztah k předchozímu, vlastní čísla této generace
       generation: s.generation || 1,
       recFrom: s.recFrom || 0,

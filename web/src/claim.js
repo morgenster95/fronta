@@ -66,6 +66,7 @@ async function signIn(soldier, toast, param = 'claim') {
 // Firebase se načte jen tomu, kdo se na tomhle zařízení někdy přihlásil.
 let mine = { known: false };
 export async function myAccount() {
+  if (import.meta.env.DEV) { const as = new URLSearchParams(location.search).get('as'); if (as) return { handle: as, email: 'dev' }; } // jen dev server: náhled karty majitele (?as=handle)
   if (mine.known) return mine.account;
   let flag = null;
   try { flag = localStorage.getItem('mi.auth'); } catch {}
@@ -171,6 +172,13 @@ export async function sendLetter(owner, day) {
   const { getFirestore, doc, setDoc, serverTimestamp } = await import('firebase/firestore');
   await setDoc(doc(getFirestore(owner.app), 'profiles', owner.user.uid), { letterDay: day, updatedAt: serverTimestamp() }, { merge: true });
   if (mine.account) mine.account.letterDay = day;
+  return true;
+}
+
+// Denní postoj (9. 12.): AIM / DIGIN / HELP / MEND / DRILL / NONE do profilu majitele; smyčka ho do ~5 min nastaví vojákovi a platí až do přepnutí.
+export async function sendStance(owner, stance) {
+  const { getFirestore, doc, setDoc, serverTimestamp } = await import('firebase/firestore');
+  await setDoc(doc(getFirestore(owner.app), 'profiles', owner.user.uid), { stance, updatedAt: serverTimestamp() }, { merge: true });
   return true;
 }
 
