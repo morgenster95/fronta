@@ -817,3 +817,9 @@ Zasažení minou dostávají vlastní texty: `mineLight/mineHeavy/mineCrit` (ran
 - Základ (beze změny): každý spojař kryje až `roles.signaller.covers` = 10 vojáků v dosahu; podle pokrytí jim ubere zásahy z pozadí o `counter` 20 %, granáty a těžké dělo o `counterShell` 40 % a nepřátelským střelcům v okolí ubere přesnost o `counterFire` 25 %. Víc spojařů = větší pokrytí, strop 100 %.
 - MEND u spojaře: místo drátu opravuje telefonní linku k dělům, počítá se jako `stance.mend.signaller` = 1,5 spojaře (kryje 15 mužů místo 10). Účinek se nesčítá nad strop.
 - Web: na kartě pod rolí je popis, co role dělá; v Orders u Mend vysvětlení pro spojaře. 8 nových denních zápisů spojaře o navádění děl.
+
+## 2026-12-09 Podpůrné role střílejí (NASAZENO, uživatel)
+- Dotaz z Discordu: runner nikdy nikoho netrefí, dává mu AIM něco? Dřív `battle.roles.default.fire` 0,004 (1 výstřel denně), AIM ×1,3 = prakticky nic.
+- Nově `default.fire` **0,10** (1 výstřel denně, stejný vzorec i závažnost jako puškař, takže může i zabít) pro runnera, ženistu, spojaře a kuchaře. **Kaplan a medik nestřílí** (`fire: 0` u role): beze zbraně (medik pod červeným křížem).
+- Simulace (10 běhů × 3 dny, stav Day 30): padlí obě strany 406 → 425 (+4,6 %), ranění 1 401 → 1 465 (+4,6 %). Varianta 0,18 by dala +17 %.
+- Deník: vlastní věty při zásahu `shotHit_runner`, `shotHit_sapper`, `shotHit_signaller`, `shotHit_cook` (po 4).

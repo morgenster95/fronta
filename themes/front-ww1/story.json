@@ -5783,5 +5783,29 @@
     "{name} came back from the hospital to a new plane. {He} walked around it twice, patted the engine and took it up before lunch.",
     "The doctors let {name} go. That same afternoon {name} was back in the air, flying the old route along the front.",
     "{name} climbed into a new cockpit with a fresh scar and the same goggles. The mechanics cheered when the wheels left the ground."
+  ],
+  "shotHit_runner": [
+    "{name} was running a message along the trench at {sector} when a head showed over the enemy wall. {name} stopped, fired once, and ran on. {target} was {how}.",
+    "Between two messages, {name} borrowed a spot at the parapet. One shot. {target} was {how}. Then the next message.",
+    "{name} came round the corner at {sector} face to face with an open gap in the wire. The rifle came up first: {target}, {how}.",
+    "The officer was busy, so {name} took the shot. {target} was {how}. The message still got there on time."
+  ],
+  "shotHit_sapper": [
+    "{name} climbed out of the tunnel at {sector}, still covered in clay, and saw a man at the enemy wire. One shot: {target}, {how}.",
+    "{name} put down the shovel, picked up the rifle, and fired at a shape in no man's land. {target} was {how}.",
+    "Fixing the wire at {sector}, {name} heard boots on the other side. {name} fired first. {target} was {how}.",
+    "{name} usually listens to the ground. Today {name} listened to the enemy trench, waited, and fired. {target} was {how}."
+  ],
+  "shotHit_signaller": [
+    "{name} was mending the phone line at {sector} when the line went quiet and a helmet came up across the wire. {name} fired. {target} was {how}.",
+    "{name} put the phone down, said 'one moment' to the guns, and fired. {target} was {how}.",
+    "Following the cable through the mud, {name} saw a man crawling toward it. One shot: {target}, {how}.",
+    "{name} had the enemy position on the map. Then {name} had it in the rifle sights: {target}, {how}."
+  ],
+  "shotHit_cook": [
+    "{name} was carrying the soup to {sector} when a head showed over the enemy wall. {name} put the pot down and fired. {target} was {how}. The soup was still warm.",
+    "{name} keeps a rifle by the stove. Today it was needed. {target} was {how}.",
+    "The men at {sector} were eating when {name} saw movement at the enemy wire. One shot from the cook: {target}, {how}.",
+    "'Nobody shoots at my kitchen,' said {name}, and fired back. {target} was {how}."
   ]
 }
