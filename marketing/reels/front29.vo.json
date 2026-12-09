@@ -1,5 +1,5 @@
 {
- "seconds": 31.1,
+ "seconds": 30.8,
  "voice": "en-GB-RyanNeural",
  "lines": [
   [
@@ -28,18 +28,18 @@
   ],
   [
    15.78,
-   5.16,
-   "Tonight, a night raid. Comment RAID, or press RAID on your soldier card.",
+   4.8,
+   "Tonight, a night raid. Comment RAID, or press RAID on your card.",
    "raid"
   ],
   [
-   21.19,
+   20.83,
    2.88,
    "Two thousand six hundred forty-four soldiers hold the line.",
    "army"
   ],
   [
-   24.32,
+   23.96,
    3.38,
    "Comment Concord, or Hegemony. Link in bio.",
    "cta"
