@@ -662,6 +662,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
     const patients = mine().filter((s) => s.wound.place !== 'bed').sort((a, b) => pri(a) - pri(b) || a.wound.day - b.wound.day);
     const need = patients.reduce((a, s) => a + need1(s), 0);
     stats[f].cover = need ? Math.min(1, supply / need) : 1;
+    const patientOf = new Map();
     const medics = state.soldiers.filter((s) => s.faction === f && s.archetype === 'medic' && s.status !== 'fallen' && !(s.wound && s.wound.sev !== 'light') && !busy.has(s.id));
     for (const s of patients) {
       const n = need1(s);
@@ -673,9 +674,18 @@ export function battleTick(state, theme, story, day, ctx = {}) {
       if (g > 0 && medics.length) {
         const m = medics[Math.floor(rngFor(s.id, 'medic', day)() * medics.length)];
         m.treated = (m.treated || 0) + 1;
+        if (!patientOf.has(m.id)) patientOf.set(m.id, s); // 9. 12. (Discord): nosič má v deníku rozhovor s jedním konkrétním pacientem dne
         if (cfg.nick?.medicAt && m.treated === cfg.nick.medicAt) nickCands.push({ s: m, kind: 'medic' });
         gainXp(theme, m, cfg.xp.gain.treat * g);
       }
+    }
+
+    const PS = cfg.care.patientStory ?? 0.7; // šance na zápis rozhovoru s pacientem (jen nosič bez jiné události dne)
+    for (const [mid, p] of patientOf) {
+      const m = medics.find((x) => x.id === mid);
+      const key = { light: 'medicPatientLight', heavy: 'medicPatientHeavy', crit: 'medicPatientCrit' }[p.wound.sev];
+      if (!m || out.ids.has(m.id) || !story[key] || rngFor(m.id, 'patient', day)() >= PS) continue;
+      ev(m, 'patient', eventEntry(key, m, day, theme, story, { target: p.name, targetHandle: p.handle }, today) + ` (@${p.handle})`);
     }
 
     for (const s of mine()) {
@@ -810,6 +820,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
   });
 
   function recover(s, kind) {
+    if (s.wound?.wasCrit || (s.lastCrit != null && day - s.lastCrit <= 6)) nickCands.push({ s, kind: 'survivor' }); // 9. 12. (Discord): přežil kritické zranění
     s.wound = null;
     s.status = 'active';
     s.scars = (s.scars || 0) + 1;

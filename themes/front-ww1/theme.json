@@ -578,13 +578,14 @@
   "battle": {
     "nick": {
       "perDay": 2,
-      "chance": { "sniper": 0.15, "mg": 0.04, "raid": 0.25, "medic": 0.5 },
+      "chance": { "sniper": 0.15, "mg": 0.04, "raid": 0.25, "medic": 0.5, "survivor": 0.08 },
       "medicAt": 25,
       "pools": {
         "sniper": ["Needle", "Hawk", "Dead-Eye", "Crow", "Longshot", "Quiet"],
         "mg": ["Hammer", "Rattle", "Chatter", "Drum", "Thunder", "Hot Barrel"],
         "raid": ["Knife", "Shadow", "Night", "Fox", "Silent", "Cutter"],
-        "medic": ["Doc", "Saint", "Angel", "Steady", "Careful", "Mercy"]
+        "medic": ["Doc", "Saint", "Angel", "Steady", "Careful", "Mercy"],
+        "survivor": ["Lucky", "Iron", "Lazarus", "Second Life", "Tough", "Cat"]
       },
       "overheat": 0.1,
       "_": "6. 12. (uživatel): zasloužené přezdívky jsou VZÁCNÉ: nejvýš perDay za den v celé hře, jen vojákům bez přezdívky, šance podle činu (engine/battle.js awardNicks); overheat = šance denního zápisu o přehřátí kulometu, jen příběh"
