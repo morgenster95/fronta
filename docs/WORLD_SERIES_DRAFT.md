@@ -1,6 +1,6 @@
 # „Road to the Basin“: 5 dílů o tom, jak válka vznikla (NÁVRH textů, 7. 12. 2026)
 
-Stav: **NÁVRH**, nic není v novinách. Podklad `docs/WORLD_BIBLE.md`. Pravidla lore-check: každý díl = dva jednostranné hlasy (von Brandt, Hale) + Wray neutrálně; žádná jména hráčů, žádné roky; jednoduchá angličtina, krátké věty. Formát: zpráva „News from the world“ (max. 3 řádky na hlas). Jeden díl na noviny.
+Stav: **NÁVRH**, nic není v novinách. Podklad `docs/canon/WORLD_BIBLE.md`. Pravidla lore-check: každý díl = dva jednostranné hlasy (von Brandt, Hale) + Wray neutrálně; žádná jména hráčů, žádné roky; jednoduchá angličtina, krátké věty. Formát: zpráva „News from the world“ (max. 3 řádky na hlas). Jeden díl na noviny.
 
 ## 1. The Machine and the Table
 - **Marshal von Brandt:** "The north made iron out of winter. The south made bread out of summer. The canal was built so that both could live. Order holds the line."

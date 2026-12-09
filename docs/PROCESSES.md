@@ -6,7 +6,7 @@
 1. **Nic na Instagram bez výslovného souhlasu uživatele** (reel, story, post). Schválení příspěvku platí i pro jeho story. „Dej to tam, publikuji“ = zařadit do fronty, ne publikovat hned.
 2. **Když pravidlo říká, co dělat, udělej to bez ptaní** (story, Patreon thumbnail + text). Ptát se jen na skutečné rozhodnutí uživatele (čas, obsah, peníze).
 3. **Číslo = z dat, ne z hlavy.** Fakta z `state.chronicle` / `state.json` / novin. Při pochybnosti znovu načíst, ne tipovat. Uživateli vždy ZOBRAZENÉ číslo dne (`state.day − 1`).
-4. **Svět = světová bible.** Text o dějinách, příčinách války, stranách, vůdcích, místech: `lore-check` (bible `docs/canon/WORLD_BIBLE_user.md` + `docs/WORLD_BIBLE.md`, věta po větě, žádné roky) a uživateli napsat, co s čím sedí.
+4. **Svět = světová bible.** Text o dějinách, příčinách války, stranách, vůdcích, místech: `lore-check` (bible `docs/canon/WORLD_BIBLE.md`, věta po větě, časové údaje jen podle bible) a uživateli napsat, co s čím sedí.
 5. **Před renderem a před generováním v PixelLabu náhled** (kontaktní list / mockup). Výjimka jen když uživatel výslovně řekne „renderuj“ nebo „generuj“ po ukázce.
 6. **Nic nehlásit jako chybu, dokud to není ověřené.** Příklad 8. 12.: snímky uprostřed počítání čísel jsem označil za chyby. Kontrolovat koncový stav.
 7. **Čas:** uživatel mluví v CET (UTC+1). „10 ráno“ = 09:00 UTC. Noviny (Roll call) 13:00 UTC = 14:00 CET. V odpovědi vždy uvést oba časy.
@@ -59,7 +59,7 @@ Uživatel pošle jméno/handle. Najít vojáka (`tools/find-supporter.mjs` při 
 1. Čísla v obraze = hlas = titulky = popisek = data (KONCOVÁ hodnota po dopočítání).
 2. Titulek DAY N a číslo dne správně; závěr MUD AND IRON.
 3. Žádný useknutý nebo na 3 řádky zalomený text; texty v bezpečných pásech IG (nahoře 14 %, dole 20 %); záběr čitelný (jas).
-4. Lore věta po větě proti bibli; žádné roky; jednoduchá angličtina.
+4. Lore věta po větě proti bibli; časové údaje jen podle bible; jednoduchá angličtina.
 5. Scény po 0,5 s: logika pohybu, směry, nikdo nezkamenělý, žádní duchové, představovaný voják celý vidět.
 6. Čas zveřejnění vhodný (RAID/WIRE/hlasování po novinách).
 7. V odpovědi uživateli uvést, co bylo ověřeno a co ne.
