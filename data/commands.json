@@ -1103,5 +1103,11 @@
     "id": "dog-tonyhuang000-20261209",
     "cmd": "dog",
     "handle": "tonyhuang000"
+  },
+  {
+    "id": "restorePilot-koalaman612-20261209",
+    "cmd": "restorePilot",
+    "handle": "koalaman612",
+    "since": 22
   }
 ]
