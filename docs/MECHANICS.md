@@ -780,3 +780,8 @@ Zasažení minou dostávají vlastní texty: `mineLight/mineHeavy/mineCrit` (ran
 - **Změna místa u kamaráda:** každé odmítnutí má zápis do deníku s důvodem (`moveToFriend`), jedna žádost = jedno vyřízení (`moveSeen`).
 
 - **Oprava (uživatel 7. 12.):** odmítnutí nepatří do deníku. Web ho řeší předem (našeptávač jen živí vojáci stejné strany, kontrola raněného a lhůty přes `rec.nextMove`, `localStorage` proti dvojímu odeslání) a po odeslání řekne, že to trvá až 10 minut. Deník dostane jen skutečný přesun („You asked the sergeant to put you beside {jméno}, and the sergeant made room…“), bez IG jmen. Přihlášky RAID/WIRE/MASK do deníku nic nepíšou, web varuje předem.
+
+## 2026-12-09: nosič mluví s pacientem, přezdívka za přežití, War Room bez vypnutého závodu (NASAZENO, pokyn uživatele)
+- **Rozhovor nosiče s pacientem** (Discord `#ideas`, 👆5): nosič, který ten den ošetřil raněného a nemá jinou událost, dostane s šancí `battle.care.patientStory` (výchozí 0,7) zápis s krátkým rozhovorem s jedním konkrétním pacientem (`medicPatientLight/Heavy/Crit`, 8 vět na stupeň, odkaz @pacient). Nanečisto na stavu Day 30: 148 z 356 nosičů. Boj se nemění.
+- **Přezdívka za přežití kritického zranění** (`battle.nick.chance.survivor` 0,08, jména Lucky, Iron, Lazarus, Second Life, Tough, Cat; `nickEarned_survivor`): kandidát je, kdo se vrátí na linii po kritickém zranění (`wasCrit` nebo `lastCrit` do 6 dnů). Platí dál strop `perDay` = 2 přezdívky denně v celé hře.
+- **War Room:** při vypnutém závodě (`hold`, `paused`) se už neukazují stojící pruhy 0/300, jen „Ground taken“ s dobytými kótami (hráč na Discordu 8. 12. hlásil, že závod se nehýbe).

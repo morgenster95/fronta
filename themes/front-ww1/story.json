@@ -5539,5 +5539,40 @@
     "{name} died when the enemy mine went off under {sector}. The trench, the dugout and the men in it were thrown into the air. The crater is where {his} post used to be.",
     "The ground opened without a sound at first. {name} was at {sector}, and the mine took {him} with the whole stretch of trench. Only the crater is left.",
     "The enemy had dug under {sector} for days. When the mine went up, {name} did not have time to run. The squad stood at the edge of the crater and said nothing."
+  ],
+  "medicPatientLight": [
+    "{name} cleaned a cut on the arm of {target}. 'Will I get a ribbon for this?' 'You'll get a clean bandage. Same thing out here.'",
+    "{name} wrapped the hand of {target} and tied the knot tight. 'Keep it dry.' 'In this trench?' 'Then keep it less wet.'",
+    "{target} sat on an ammo box while {name} picked a splinter out of a shoulder. 'Hold still.' 'I am holding still.' 'Hold stiller.'",
+    "{name} checked the bandage on {target} at dawn. 'Does it hurt?' 'Only when I laugh.' 'Then nobody tell any jokes today.'",
+    "{name} found {target} with a bleeding ear after the night. 'Can you hear me?' 'What?' 'Good, that was a joke. You'll be fine.'",
+    "{name} washed the mud out of a scrape on the leg of {target}. 'Two days and you can run again.' 'Run where?' 'Back here, sadly.'",
+    "{name} gave {target} a clean dressing and a sip of tea. 'You were lucky.' 'Doesn't feel lucky.' 'It never does. Trust me.'",
+    "{target} tried to walk away before the bandage was done. {name} pulled the coat back down. 'Sit. I'm not finished with you yet.'"
+  ],
+  "medicPatientHeavy": [
+    "{name} carried {target} back to the aid post through the mud. 'Talk to me. Tell me about home.' 'There's a dog there.' 'Tell me about the dog.'",
+    "{name} held pressure on the wound of {target} for an hour. 'Am I going to make it?' 'You're going to complain about this for years.'",
+    "{name} and another bearer lifted {target} onto the stretcher. 'Mind the left side.' 'I know, I know. Breathe slow for me.'",
+    "{target} asked for water. {name} only wet the lips. 'Not yet. The doctor first. Then all the water you want.'",
+    "{name} sat next to {target} at the aid post all night. 'Why are you still here?' 'Someone has to make sure you keep snoring.'",
+    "{name} cut the sleeve off the coat of {target}. 'That was my good coat.' 'It was a terrible coat. You'll get a new one.'",
+    "{name} splinted the leg of {target} with a rifle stock and two belts. 'Does it look bad?' 'It looks like you'll walk again. Slowly.'",
+    "On the way back {target} kept asking for a cigarette. {name} said yes to every one and lit none. It kept both of them busy until the aid post."
+  ],
+  "medicPatientCrit": [
+    "{name} would not let go of the hand of {target} on the stretcher. 'Stay with me. Count the steps out loud.' They counted to four hundred.",
+    "{target} asked {name} to write a letter home, just in case. {name} took the paper and said: 'You'll write it yourself. I'll hold the pencil.'",
+    "{name} worked on {target} by lamp light until the hands shook. 'Are you scared?' 'No. I'm busy. You be scared for both of us.'",
+    "{target} whispered a name {name} did not know. {name} answered as if it were the right one, and kept the bandage pressed tight.",
+    "{name} carried {target} through the communication trench under fire. 'Put me down, save yourself.' 'Not a chance. You owe me a drink.'",
+    "{name} told {target} the same bad joke three times to keep the eyes open. It did not get better. It did not need to.",
+    "{name} said the doctor was the best on the front. It was not true. {target} needed to hear it, and {name} needed to say it.",
+    "{name} wrapped {target} in two blankets and lay close to keep the cold away until the cart came. Neither of them slept."
+  ],
+  "nickEarned_survivor": [
+    "{name} walked back into the trench after a wound that kills most men. The squad stared for a moment, then someone said {nick}. It stayed.",
+    "The doctors had given up on {name} twice. Now {name} was back on the line with a new scar. The men started calling {name} {nick}.",
+    "Nobody thought {name} would come back from the hospital. When {name} did, the sergeant shook {his} hand and called {him} {nick}. The name stuck."
   ]
 }
