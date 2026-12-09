@@ -802,3 +802,7 @@ Zasažení minou dostávají vlastní texty: `mineLight/mineHeavy/mineCrit` (ran
 - Kód `engine/stance.js` (`stanceOn`, `stanceMult`, `helpWork`, `mendRepair`, `drillXp`), háčky v `engine/battle.js` a `engine/roster.js`. Web zapisuje `profiles.stance` (AIM/DIGIN/HELP/MEND/DRILL/NONE), `ingest/poll-comments.mjs` ho do ~5 min nastaví na `s.stance`. Ikony 16×16 `tools/make-stance-icons.py` → `web/public/assets/ui/stance_*.png`, záložka **Orders** na kartě (`web/src/ui.js`, jen majitel, `roster.stances`).
 - **Zapnuto:** `theme.stanceButtons = true` (9. 12., po úspěšném `deploy-rules`).
 - **Simulace** (`tools/sim-edition.mjs --stances`, 15 běhů × 3 dny, postoj mají jen převzatí ≈ 46 % živých): bez postojů padlí H 206 / C 189; všichni AIM 241 / 232 (+19 %); všichni DIG IN 178 / 167 (−13 %); mix (aim 0,35, digin 0,25, help 0,1, mend 0,1, drill 0,2) 208 / 196 (+2 %). Strany reagují stejně.
+
+## 2026-12-09 Noční raid: zápis do deníku vždy (NASAZENO)
+- Hráč na Discordu (#bugs): po raidu v deníku nebylo nic, jen počítadlo raidů stouplo. Příčina: raider, který nikoho nezasáhl a vrátil se bez zranění, dostal zápis `nightRaidBack` jen s pravděpodobností 50 %.
+- Teď ho dostane vždy (`engine/battle.js`), `nightRaidBack` má 8 variant (+4). Starší deníky se nepřepisují.
