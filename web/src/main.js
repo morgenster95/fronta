@@ -153,8 +153,10 @@ async function boot() {
   const mineScars = noScars ? [] : applyMineScars({ map, roster, openX0, openX1, T }); // zničený zákop a pytle v kráteru po výbuchu miny
 
   // nové rozložení (9. 12., náhled ?ui=2 nebo theme.ui2): na počítači mapa vlevo, karta vojáka pevně vpravo
-  const ui2 = (new URLSearchParams(location.search).get('ui') === '2' || theme.ui2) && innerWidth >= 1100 && !new URLSearchParams(location.search).has('reel');
+  const ui2on = (new URLSearchParams(location.search).get('ui') === '2' || theme.ui2) && !new URLSearchParams(location.search).has('reel');
+  const ui2 = ui2on && innerWidth >= 1100;
   if (ui2) document.body.classList.add('ui2');
+  else if (ui2on) document.body.classList.add('ui2m'); // telefon a tablet: spodní navigace, karta jako šuplík nad ní
   const app = new Application();
   await app.init({
     resizeTo: ui2 ? document.getElementById('stage') : window,
@@ -718,7 +720,7 @@ async function boot() {
   });
 
   // o kolik posunout kameru, aby byl voják vidět nad kartou (na telefonu karta zabírá víc než půlku)
-  const cardOffset = () => cam.h * (cam.w < 600 ? 0.3 : 0.22);
+  const cardOffset = () => (ui2 ? 0 : cam.h * (cam.w < 600 ? 0.3 : 0.22)); // v ui2 karta mapu nezakrývá
   let selected = null;
   function select(s) {
     selected = s;
@@ -727,6 +729,7 @@ async function boot() {
   // --- UI ---
   const ui = initUI({
     theme,
+    season: winter.on ? 'Winter' : null,
     roster,
     soldiers,
     tex,

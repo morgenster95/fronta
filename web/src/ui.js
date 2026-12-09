@@ -18,8 +18,43 @@ const oldCache = new Map(); // starší zápisy (records-old), načtou se až na
 
 // Den 0 = mobilizace (nábor před začátkem války)
 
-export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom }) {
+
+export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season }) {
   const [A, B] = theme.factions;
+  function ui2Head() {
+    $('title').textContent = theme.title.replace(/\s*&\s*/, ' AND ').toUpperCase();
+    $('day').textContent = (dayLabel(roster.day) + (season ? ` · ${season}` : '')).toUpperCase();
+    const ne = $('next-ed');
+    ne.hidden = false;
+    const tick = () => { const m = Math.max(0, Math.round((nextEdition() - Date.now()) / 60000)); ne.textContent = `Next edition in ${Math.floor(m / 60)}h ${String(m % 60).padStart(2, '0')}m`; };
+    tick(); setInterval(tick, 30000);
+    if (document.body.classList.contains('ui2m')) return;
+    // prázdná karta, dokud hráč nikoho nevybere
+    $('card').hidden = false;
+    $('card').classList.add('empty');
+    $('card-empty').hidden = false;
+  }
+  // ui2: ◀ ▶ přepíná mezi sousedy na stejné linii a straně (podle polohy na mapě)
+  let navList = [], navIdx = -1, navKeep = false;
+  function navTo(s) {
+    if (!/\bui2m?\b/.test(document.body.className) || !s.slot) return;
+    const keep = navList.indexOf(s);
+    if (keep >= 0 && navKeep) { navIdx = keep; navKeep = false; $('card-nav-lb').textContent = `${navIdx + 1} of ${navList.length} · ${theme.lines[s.slot.line] ?? ''}`; return; }
+    navList = soldiers.filter((o) => o.faction === s.faction && o.slot && o.slot.line === s.slot.line && Math.abs(o.slot.y - s.slot.y) < 40).sort((a, b) => a.slot.x - b.slot.x);
+    navIdx = navList.indexOf(s);
+    $('card-nav').hidden = navIdx < 0;
+    $('card-nav-lb').textContent = `${navIdx + 1} of ${navList.length} · ${theme.lines[s.slot.line] ?? ''}`;
+  }
+  const step = (d) => { if (navList.length) navKeep = true, openSoldier(navList[(navIdx + d + navList.length) % navList.length]); };
+  // ui2m (telefon): tlačítko Find ukáže hledání nad spodní navigací; klepnutí na hlavičku karty ji rozbalí/sbalí
+  if (document.body.classList.contains('ui2m')) {
+    $('find-btn').hidden = false;
+    $('find-btn').onclick = () => { closeAll(); document.body.classList.toggle('finding'); if (document.body.classList.contains('finding')) $('search-input').focus(); };
+    $('search-input').addEventListener('blur', () => setTimeout(() => document.body.classList.remove('finding'), 200));
+    document.querySelector('#card .card-head').addEventListener('click', (e) => { if (!e.target.closest('a')) $('card').classList.toggle('full'); });
+  }
+  $('card-prev').onclick = () => step(-1);
+  $('card-next').onclick = () => step(1);
   // ampersand ve Silkscreenu vypadá jako €, proto ho sázíme písmem VT323
   $('title').innerHTML = esc(theme.title).replace('&amp;', '<span class="amp">&amp;</span>');
   document.title = theme.title;
@@ -156,6 +191,7 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom }) {
     if (t <= n) t.setUTCDate(t.getUTCDate() + 1);
     return t;
   }
+  if (/\bui2m?\b/.test(document.body.className)) ui2Head();
   function editionTime() {
     return nextEdition().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
   }
@@ -279,6 +315,9 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom }) {
   // karta vojáka
   async function openSoldier(s, fly = true) {
     onSelect(s, fly);
+    $('card').classList.remove('empty', 'full');
+    $('card-empty').hidden = true;
+    navTo(s);
     const f = theme.factions[s.faction];
     if (s.vacant) {
       $('card-rank').textContent = 'Nobody yet';
@@ -732,11 +771,11 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom }) {
   // ui2 (pevný sloupec s kartou na počítači): karta zůstává vidět i pod ostatními panely
   const ui2 = () => document.body.classList.contains('ui2');
   function show(id) {
-    for (const el of document.querySelectorAll('.sheet')) el.hidden = el.id !== id && !(ui2() && el.id === 'card' && $('card-name').dataset.handle);
+    for (const el of document.querySelectorAll('.sheet')) el.hidden = el.id !== id && !(ui2() && el.id === 'card');
     document.body.classList.add('card-open');
   }
   function closeAll() {
-    for (const el of document.querySelectorAll('.sheet')) el.hidden = !(ui2() && el.id === 'card' && $('card-name').dataset.handle);
+    for (const el of document.querySelectorAll('.sheet')) el.hidden = !(ui2() && el.id === 'card');
     document.body.classList.remove('card-open');
   }
   function copy(text, msg) {

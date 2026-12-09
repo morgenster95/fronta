@@ -25,6 +25,7 @@
       <div class="brand">
         <h1 id="title">MUD &amp; IRON</h1>
         <div id="day" class="muted">Day 1</div>
+        <div id="next-ed" class="muted" hidden></div>
       </div>
       <div id="counts">
         <div id="total">0 enlisted</div>
@@ -59,6 +60,7 @@
         <input id="search-input" type="search" placeholder="Find a soldier: @handle" spellcheck="false" autocapitalize="off" />
         <ul id="suggest" hidden></ul>
       </form>
+      <button id="find-btn" hidden>Find</button>
       <button id="diary-btn">Diary</button>
       <button id="valley-btn">Valley</button>
       <button id="map-btn">Map</button>
@@ -69,6 +71,8 @@
 
     <section id="card" class="sheet" hidden aria-live="polite">
       <button class="close" data-close aria-label="Close">×</button>
+      <div id="card-nav" hidden><button type="button" id="card-prev" aria-label="Previous soldier">◀</button><span id="card-nav-lb"></span><button type="button" id="card-next" aria-label="Next soldier">▶</button></div>
+      <div id="card-empty" hidden><canvas width="16" height="16" id="card-empty-ic"></canvas><b>No soldier selected</b><p>Click a soldier on the map, or find one by name below.</p><p class="muted">Every soldier here is a real follower. Their record grows every day at 13:00 UTC.</p></div>
       <div class="card-head">
         <canvas id="card-portrait" width="32" height="32"></canvas>
         <div>
