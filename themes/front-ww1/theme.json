@@ -674,8 +674,9 @@
       "_note": "fire = šance za den, že voják v přední linii trefí nepřítele naproti (do roles.range px). severity = závažnost zásahu (jako u pozadí).",
       "range": 160,
       "default": {
-        "fire": 0.004,
-        "_": "podpůrné role (nosič, kuchař, kaplan, spojař, runner, ženista): občas vystřelí"
+        "fire": 0.1,
+        "_": "podpůrné role s puškou (runner, ženista, spojař, kuchař): 1 výstřel denně",
+        "_9": "9. 12. (uživatel): 0,004 → 0,10 (runner téměř nestřílel, AIM mu nic nedával; ve válce měli pušky). Kaplan a medik nestřílí (fire 0 u role): beze zbraně."
       },
       "rifleman": {
         "fire": 0.18,
@@ -745,6 +746,7 @@
         "_24": "24. 11.: lehce raněný u kuchaře potřebuje o polovinu méně práce mediků (relief), kuchař pomáhá hojit i ošetřované (always), pokryje 8 (dřív 4)."
       },
       "chaplain": {
+        "fire": 0,
         "faith": 0.35,
         "covers": 6,
         "_": "kaplan: smrt kritických na nosítkách ×(1 − faith × pokrytí); jeden kaplan pokryje covers umírajících",
@@ -752,6 +754,7 @@
         "_24": "24. 11.: víra 0,35 (dřív 0,2), i u těžce raněných (méně umírají při dlouhém ležení a rozhodnutí po 2 nocích), pokryje 6 (dřív 3)."
       },
       "medic": {
+        "fire": 0,
         "work": 2,
         "_": "práce za den (× úroveň)"
       },
