@@ -39,8 +39,8 @@ export async function startDay29Reel({ cam, life, soldiers }) {
   const root = document.createElement('div'); root.id = 'rd';
   root.innerHTML = `
     <div id="f29-fell" class="f29"><div class="cap">FELL TODAY: <span id="f29-sum">0</span></div><div class="row"><div class="col" style="color:#8a9295"><b id="f29-h">0</b><small>HEGEMONY</small></div><div class="col" style="color:#8c8a5c"><b id="f29-c">0</b><small>CONCORD</small></div></div></div>
-    <div id="f29-hit" class="f29"><div class="cap">HIT: <span id="f29-hs">0</span></div><div class="row"><div class="col" style="color:#c9b99a"><b style="font-size:64px">HOSPITALS<br>FULL</b><small>38/38 BEDS · 38/38 BEDS</small></div></div></div>
-    <div id="f29-raid" class="f29"><div class="big">NIGHT RAID<br>TONIGHT</div><div class="sm">comment RAID<br>or press RAID on your soldier card</div></div>
+    <div id="f29-hit" class="f29"><div class="cap">HIT: <span id="f29-hs">0</span></div><div class="row"><div class="col" style="color:#c9b99a"><b style="font-size:64px">HOSPITALS<br>FULL</b><small>BEDS: 38/38 · 38/38</small></div></div></div>
+    <div id="f29-raid" class="f29"><div class="big">NIGHT RAID<br>TONIGHT</div><div class="sm">comment RAID<br>or press RAID on your card</div></div>
     <div id="f29-army" class="f29"><div class="cap">HOLD THE LINE: <span id="f29-as">0</span></div><div class="row"><div class="col" style="color:#8a9295"><b id="f29-ah" style="font-size:64px">0</b><small>HEGEMONY</small></div><div class="col" style="color:#8c8a5c"><b id="f29-ac" style="font-size:64px">0</b><small>CONCORD</small></div></div></div>
     <div id="f29-cta" class="f29"><div class="big">PICK<br>A SIDE</div><div class="sm">comment HEGEMONY or CONCORD</div><div class="url">mudandiron.app</div></div>
     <div id="rd-big"></div><div id="rd-sub"></div>`;
@@ -60,16 +60,16 @@ export async function startDay29Reel({ cam, life, soldiers }) {
     else if (t < tt.raid) { x = cRef.x - 60 + 30 * u(tt.help, tt.raid); y = cRef.y - 14; }
     else { x = hRef.x - 70 + 70 * u(tt.raid, END); y = hRef.y - 14; z = 3; }
     cam.set(x, y, z);
-    if (game) game.style.filter = 'sepia(0.25) brightness(0.62) contrast(1.1) saturate(0.75)';
+    if (game) game.style.filter = 'sepia(0.25) brightness(0.8) contrast(1.1) saturate(0.75)';
     if (t > tt.help - 0.1 && t < tt.raid && Math.floor(t * 1.5) !== Math.floor((t - 0.04) * 1.5)) life.debug.shell?.(x + 40 + ((t * 53) % 80), y + 8, false);
     paint({ ...f, black: Math.max(f.black, t > END - 0.6 ? clamp01((t - END + 0.6) / 0.5) : 0) }, 0);
     day(t, { n: D.label, sub: 'FOG ON THE FRONT', from: 0.2, to: tt.fell - 0.1, subAt: 1.0 });
     slam($('#f29-fell'), t, tt.fell + 0.1, tt.hit - 0.15, 1.25, 0);
-    num('#f29-h', D.fell[0], t, tt.fell + 0.3); num('#f29-c', D.fell[1], t, tt.fell + 0.3); num('#f29-sum', D.fell[0] + D.fell[1], t, tt.fell + 0.3);
-    slam($('#f29-hit'), t, tt.hit + 0.1, tt.help - 0.15, 1.25, 0); num('#f29-hs', D.hit[0] + D.hit[1], t, tt.hit + 0.3);
+    num('#f29-h', D.fell[0], t, tt.fell + 0.3, 0.7); num('#f29-c', D.fell[1], t, tt.fell + 0.3, 0.7); num('#f29-sum', D.fell[0] + D.fell[1], t, tt.fell + 0.3, 0.7);
+    slam($('#f29-hit'), t, tt.hit + 0.1, tt.help - 0.15, 1.25, 0); num('#f29-hs', D.hit[0] + D.hit[1], t, tt.hit + 0.3, 0.7);
     slam($('#f29-raid'), t, tt.raid + 0.1, tt.army - 0.2, 1.25, -1);
     slam($('#f29-army'), t, tt.army + 0.1, tt.cta - 0.15, 1.25, 0);
-    num('#f29-ah', D.army[0], t, tt.army + 0.3, 1.6); num('#f29-ac', D.army[1], t, tt.army + 0.3, 1.6); num('#f29-as', D.army[0] + D.army[1], t, tt.army + 0.3, 1.6);
+    num('#f29-ah', D.army[0], t, tt.army + 0.3, 0.9); num('#f29-ac', D.army[1], t, tt.army + 0.3, 0.9); num('#f29-as', D.army[0] + D.army[1], t, tt.army + 0.3, 0.9);
     slam($('#f29-cta'), t, tt.cta + 0.2, END - 1.3, 1.25, -2);
     const logo = t >= END - 1.3, bigEl = $('#rd-big');
     bigEl.style.opacity = logo ? Math.min(1, (t - END + 1.3) / 0.3) : 0;
