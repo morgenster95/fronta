@@ -7,7 +7,7 @@ Před prací načti skilly `reel-checklist`, `mud-iron-art`, `lore-check` a `doc
 ## 1. O co jde
 Příběh, který si hráči sami píšou v Discordu (#larp-and-roleplay) a který hra opravdu odehrála:
 tři bratři Joshuové, kaplani Hegemonie na stejném místě **M-F12**, a odstřelovač Walter Ice se psem Pickle.
-Video kombinuje skutečné zápisy ze hry (deník rodu `joshua_b314`, `iron__from__ice_`) a krátké citace z deníků hráčů.
+Video stojí na tom, co hráči sami dopsali (citace §4); hra dodává jen kostru (kdo kdy padl, přijel, kde stál).
 Bůh, modlitba i Vánoce v textu ZŮSTÁVAJÍ (uživatel 9. 12.: válečná tematika, konkrétního boha neřešíme a dál to nerozebíráme).
 
 ## 2. Ověřená fakta (state-records na main, 9. 12.; den = ZOBRAZENÝ den, tj. zápis `e[0] − 1`)
@@ -34,43 +34,83 @@ V #larp-and-roleplay se zeptat autorů (Joshua = `joshua_b314`, Walter Ice = `ir
 
 Bez souhlasu obou nepublikovat. V popisku na IG jednou kredit autorů (výjimka z pravidla o označování: autor použitého díla).
 
-## 4. Hlas (`marketing/reels/joshua.script.json`, en-GB-RyanNeural, ~65 s)
-Formát jako `front29.script.json` (`seconds`, `auto`, `drums`, `lines: [start, text, cue]`). Krátké věty, jednoduchá angličtina.
-| cue | věta |
-|---|---|
-| `title` | Three brothers. One post. |
-| `leo` | Leopold Joshua was a baker. He held the line at M-F12 for eight days. |
-| `leofall` | On Day 25 a bullet found him. He sat down against the trench wall, as if to rest… and did not get up. |
-| `pavel` | That same day his brother Pavel arrived. The sergeant said he had Leopold's eyes. |
-| `walter` | That night Pavel met a sniper, Walter Ice. Walter asked him to look after his dog. Pavel could not promise. He was going over too. |
-| `pray` | He wrote: "May Walter return to his dog. May the Lord watch over us all." |
-| `raid` | Pavel came back from the raid. Then the Concord came for M-F12. |
-| `dawn` | They found him at dawn, by the dugout door. |
-| `pickle` | Walter crawled home through the wire, to Pickle. |
-| `jakub` | The next truck brought the third brother, Jakub. The note from home said only: look after Pavel's post. |
-| `service` | "Not through vengeance," he wrote, "but through service." |
-| `side` | Now Walter stands beside him. Both were hit. Both came back. |
-| `end` | Iron endures. Faith endures. |
-| `cta` | Their story is written by real players. Enlist free at mudandiron.app. |
+## 4. Jádro videa: myšlenky, které hráči dopsali (citace DOSLOVA)
+Video stojí na JEJICH větách; vypravěč je jen spojuje. Citace se nemění ani nezkracují uvnitř věty (vynechání jen „…“ mezi větami).
+Ve hře nic z toho není, napsali to sami (Pavel = deník Day 26, Walter = dopis Day 26, Jakub = deník Day 28; Discord #larp-and-roleplay).
 
-Kontrola po napsání: žádné letopočty ani data („Day 25“ je v pořádku, „Christmas“ jen pokud ho dáme do textu, teď není potřeba), žádná britská slova, čísla dnů = tabulka výš.
+**Tři věci, které se splnily, a na nich stojí příběh:**
+1. Pavel se modlí, aby se Walter vrátil ke psovi → Walter se vrátí, doplazí se k Pickle.
+2. Walter doufá, že ho zachránily Pavlovy modlitby, a neví, že Pavel ráno nežil.
+3. Pavel se bojí, že jeho smrt pošle na frontu dalšího z rodiny → přijede Jakub.
 
-## 5. Scény (`web/src/reel-joshua.js` + `web/src/cinema-joshua.js`), ~65 s, 1080×1920
-Střídat (A) kreslené scény v kódu (plátno 90×160 ×12, vzor `cinema-d17.js`, paleta Trench-24, dithering, sprity a rekvizity 1:1) a (B) scény na mapě hry přes `makeFight().puppet/prop` (`web/src/fight-fx.js`, vzor `reel-front17.js`, `reel-front14.js`). Všechny scény NOVÉ (`marketing/reels/scenes-used.json`).
+**Vybrané citace (pořadí ve videu):**
+| # | kdo | citace |
+|---|---|---|
+| P1 | Pavel | „His death has left an anger in me that prayer alone cannot quiet.“ |
+| P2 | Pavel | „He remarked upon the unusual sight of a chaplain willing to stain his hands with blood.“ |
+| P3 | Pavel | „He then asked that I look after his border collie whilst he went over the top.“ |
+| P4 | Pavel | „I struggled to answer him. … I would be joining the raid myself.“ |
+| P5 | Pavel | „It is not my own death that troubles me, but the thought that my falling may force another of my family to take my place.“ |
+| P6 | Pavel | „Should these pages be found, know that I went with a heavy heart, but willingly.“ |
+| P7 | Pavel | „May Walter return to his dog. May my family be spared this war. May the Lord watch over us all.“ |
+| W1 | Walter | „Hasn't moved an inch for anyone since I dragged myself through that wire and into his soft embrace.“ |
+| W2 | Walter | „Lovely chap by the name of Pavel, full of warmth and determination.“ |
+| W3 | Walter | „I'd like to think his prayers for us are the reason I survived the night run.“ |
+| W4 | Walter | „Maybe I'll see you for Christmas.“ |
+| J1 | Jakub | „I still carry Mother's photograph and her note.“ |
+| J2 | Jakub | „Mother has now lost two sons. I wonder whether she still sets places for us at the table. I imagine she does.“ |
+| J3 | Jakub | „Her faith is stronger than mine.“ |
+| J4 | Jakub | „As a chaplain, I am expected to comfort grieving men and pray over the fallen. Yet tonight, I find myself needing those very words.“ |
+| J5 | Jakub | „I will look after Pavel's post, not through vengeance, but through service.“ |
+| J6 | Jakub | „Iron endures. Faith endures.“ |
 
-1. **Titulek (0–4 s, B):** Jakub na svém místě M-F12 (slot 2340) pod reflektorem (`window.__reelPost`), Walter vedle něj (2339), Pickle u Waltera, sněžení. Psací stroj ve stylu `dayTitle()` (Silkscreen, krémová + zlatá), text **„THE JOSHUA BROTHERS“**, podtitulek „A story our players wrote“, svisle uprostřed na tmavém pruhu; jmenovky POD vojáky.
-2. **Leopold (4–13 s, B):** stejné místo M-F12, den. Herec Leopold (kaplan Hegemonie) stojí u valu OD ZAČÁTKU záběru (skutečný voják na slotu schovaný). Výstřel z jihu (Concord fire = sever), `fall`, pak póza sedu u stěny/`die`; nosiči (2 medici) přijdou, vezmou pušku. Nikdo nestojí nad mrtvým. Animace ze hry: `fire`, `fall`, `die`, `kneel`, `bandage`, `walk`, `crawl`, `idle`, `salute` (manifest `web/public/assets/soldiers/manifest.json`). Jmenovka „LEOPOLD JOSHUA · BAKER“.
-3. **Pavel přijíždí (13–18 s, B):** nákladní auto v zázemí (kolona `__front.convoy` nebo profilové auto z `props/*_anim.png`, jede DO STRANY, z profilu), Pavel seskočí a jde (walk) do zákopu; seržant (důstojník) se otočí. Titulek „PAVEL JOSHUA“.
-4. **Rozhovor s Walterem (18–27 s, A):** noc v zákopu, lucerna, val z pytlů NAHOŘE/jižně od vojáků je k nepříteli (Hegemonie stojí nad valem, kouká na jih), Walter s puškou na zádech, Pickle (`web/src/cine-dogs.js`, plemeno `collie`) sedí u nohy, Pavel s modlitební knížkou (malá rekvizita kreslená v kódu, ~2×3 px). Oba se hýbou (idle, gesta), nikdo zkamenělý. Pak detail deníku při svíčce: rukou psaný řádek „May Walter return to his dog.“ (pixelový text, bez „&“).
-5. **Raid (27–36 s, B):** noc, světlice. Raideři Hegemonie se plazí ze severu NA JIH (hlava a zbraň k Concordu) v zemi nikoho; Pavel udeří lopatou hlídku (úder lopatkou: `art/cine/anim/shovel_hegemony_*.png` přes `fight-fx.js`, plazení animace `crawl`), pak zpět. Kontrola směru plazení po 0,5 s!
-6. **Svítání (36–40 s, A nebo B):** šedé ráno, dveře krytu, Pavel leží sám (`corpse_*`), lucerna zhasíná, sníh. Žádný nepřítel v záběru.
-7. **Walter a Pickle (40–45 s, B):** Walter se plazí posledních pár metrů přes drát na sever do svého zákopu, Pickle mu vyběhne naproti (běh psa), Walter si sedne s obvazem.
-8. **Jakub přijíždí (45–52 s, A):** zadní část nákladního auta (pohled odpovídá pohybu: auto odjíždí OD kamery → zezadu, nebo stojí z profilu), Jakub drží fotku a lístek; detail lístku na papíře „look after Pavel Joshua's post“.
-9. **Jakub s lucernou (52–57 s, B):** večer, jde podél linie M-F12 s lucernou, sousední vojáci (skuteční hráči) kývnou, jeden sklopí hlavu.
-10. **Spolu (57–62 s, B):** Walter a Jakub vedle sebe na M-F12, obvazy (raněné ukazovat jen kartou, pokud by byli ve stavu raněn; v den renderu oba na linii, zkontrolovat stav!), světlice, Pickle zaštěká (malá bublina „!“ nebo skok), Walter mu drží tlamu. Text „IRON ENDURES. FAITH ENDURES.“
-11. **Závěr (62–66 s):** „MUD AND IRON“ (nikdy „&“), „Their story is written by real players“, „Enlist free · mudandiron.app“.
+**Jak citace vypadají:** nejsou to titulky vypravěče. Stránka deníku/dopisu kreslená v kódu (papír, linky, inkoust, pixelové písmo, krátký šoupnutý stín), text se objevuje jako psaný rukou, dole podpis „— Pavel Joshua, field journal“ / „— Walter Ice, letter home“ / „— Jakub Joshua, field journal“. Vypravěč má obyčejné titulky dole (69 %). Hlas čte obojí (jen `en-GB-RyanNeural`, žádný jiný profil).
 
-Titulky vypravěče dole kolem 69 % výšky (bezpečné pásy IG 14 % / 20 %), v kresbách s postavami dole nahoru.
+## 4b. Hlas (`marketing/reels/joshua.script.json`, ~85 s; video nad 60 s → story jako obrázek)
+Formát jako `front29.script.json`. N = vypravěč, citace podle tabulky výš (v JSON jako text v uvozovkách).
+| cue | kdo | text |
+|---|---|---|
+| `title` | N | Three brothers. One post. A story our players wrote. |
+| `leo` | N | Leopold Joshua was a baker. On Day 25, at M-F12, a bullet found him. He sat down against the trench wall… and did not get up. |
+| `pavel` | N | His brother Pavel, a chaplain, arrived the same day. |
+| `p1` | P1 | His death has left an anger in me that prayer alone cannot quiet. |
+| `walter` | N | That night Pavel met a sniper, Walter Ice. |
+| `p2` | P2 + P3 | He remarked upon the unusual sight of a chaplain willing to stain his hands with blood. He then asked that I look after his border collie whilst he went over the top. |
+| `p4` | P4 | I struggled to answer him. I would be joining the raid myself. |
+| `p5` | P5 | It is not my own death that troubles me, but the thought that my falling may force another of my family to take my place. |
+| `p7` | P6 + P7 | Should these pages be found, know that I went with a heavy heart, but willingly. May Walter return to his dog. May the Lord watch over us all. |
+| `raid` | N | They went over together. |
+| `w1` | N + W1 | Walter crawled back. His dog: "Hasn't moved an inch for anyone since I dragged myself through that wire and into his soft embrace." |
+| `w3` | W2 + W3 | Lovely chap by the name of Pavel. I'd like to think his prayers for us are the reason I survived the night run. |
+| `dawn` | N | Walter did not know. Pavel was on watch when the Concord raid came. They found him at dawn, by the dugout door. |
+| `jakub` | N | What Pavel feared came true. The next truck brought the third brother, Jakub. |
+| `j1` | J1 | I still carry Mother's photograph and her note. |
+| `j2` | J2 + J3 | Mother has now lost two sons. I wonder whether she still sets places for us at the table. I imagine she does. Her faith is stronger than mine. |
+| `j4` | J4 | As a chaplain, I am expected to comfort grieving men. Yet tonight, I find myself needing those very words. |
+| `j5` | J5 | I will look after Pavel's post, not through vengeance, but through service. |
+| `side` | N + W4 | Today Walter stands beside him, with his dog. "Maybe I'll see you for Christmas." |
+| `end` | J6 | Iron endures. Faith endures. |
+| `cta` | N | Their journals were written by real players. Enlist free at mudandiron.app. |
+
+Pozn.: u J4 je vynecháno „and pray over the fallen“ jen kvůli délce; na stránce deníku v obraze ať je věta celá. Kontrola: žádné letopočty ani data, jen „Day 25“; Vánoce jen ve Walterově citaci.
+
+## 5. Scény (`web/src/reel-joshua.js` + `web/src/cinema-joshua.js`), ~85 s, 1080×1920
+Střídat (A) kreslené scény v kódu (plátno 90×160 ×12, vzor `cinema-d17.js`, paleta Trench-24, dithering, sprity a rekvizity 1:1) a (B) scény na mapě hry přes `makeFight().puppet/prop` (`web/src/fight-fx.js`, vzor `reel-front17.js`, `reel-front14.js`). Všechny scény NOVÉ (`marketing/reels/scenes-used.json`). Animace ze hry: `fire`, `fall`, `die`, `kneel`, `bandage`, `walk`, `crawl`, `idle`, `salute`, `wave`, `warmhands` (manifest `web/public/assets/soldiers/manifest.json`); pes `web/src/cine-dogs.js`, plemeno `collie`; úder lopatkou `art/cine/anim/shovel_hegemony_*.png` přes `fight-fx.js`.
+Stránka deníku (citace) se kreslí PŘES scénu ve spodní/horní třetině, scéna pod ní dál běží (postavy se hýbou).
+
+1. **`title` (B):** Jakub na M-F12 (slot 2340) pod reflektorem (`window.__reelPost`), Walter vedle (2339), Pickle u Waltera, sněžení. Psací stroj ve stylu `dayTitle()`: „THE JOSHUA BROTHERS“, podtitulek „A story our players wrote“, jmenovky POD vojáky.
+2. **`leo` (B):** den, M-F12. Herec Leopold (kaplan Hegemonie) stojí u valu OD ZAČÁTKU záběru. Výstřel z jihu, `fall`, sedne si ke stěně zákopu; nosiči (2 medici) přijdou, vezmou pušku. Nikdo nestojí nad mrtvým. Jmenovka „LEOPOLD JOSHUA · BAKER“.
+3. **`pavel` + `p1` (B → A):** nákladní auto v zázemí z profilu, Pavel seskočí a jde do zákopu. Pak noc, Pavel sám u stěny zákopu, `kneel` (modlitba), stránka P1.
+4. **`walter` + `p2` + `p4` (A):** noc v zákopu, lucerna. Val z pytlů jižně od vojáků (Hegemonie stojí nad valem, kouká na jih). Walter s puškou, Pickle sedí u nohy, Pavel proti němu. Oba se hýbou (gesto, `idle`, pes vrtí ocasem). Stránky P2+P3, pak P4; Pavel sklopí hlavu.
+5. **`p5` + `p7` (A):** kryt, svíčka, Pavel píše deník (detail ruky/stránky). Stránka se plní větou P5, pak P6 a P7. Svíčka bliká, venku dopady (světlo v otvoru dveří, dokreslené prostředí).
+6. **`raid` (B):** noc, světlice. Raideři Hegemonie (Pavel, Walter a další) se plazí ze severu NA JIH v zemi nikoho; Pavel udeří lopatou hlídku. Kontrola směru plazení po 0,5 s!
+7. **`w1` + `w3` (B):** Walter se plazí posledních pár metrů přes drát NA SEVER do svého zákopu, Pickle mu vyběhne naproti a lehne si k němu; Walter s obvazem, píše dopis na koleně. Stránky W1, pak W2+W3 (dopis jiným papírem než deník, „— Walter Ice, letter home“).
+8. **`dawn` (A):** šedé ráno, dveře krytu, Pavel leží sám (`corpse_*`), lucerna zhasíná, sníh. Žádný nepřítel v záběru. Ticho v hudbě.
+9. **`jakub` + `j1` (A):** nákladní auto stojí z profilu (nebo odjíždí zezadu), Jakub vystoupí, v ruce fotka a lístek; detail: fotka „gone soft at the edges“ + lístek „look after Pavel Joshua's post“. Stránka J1.
+10. **`j2` (A, NOVÁ scéna domova):** kuchyň doma: stůl prostřený pro tři syny, matka (civilní postava kreslená v kódu ve stejném měřítku, nebo jen silueta u kamen ZEZADU), tři talíře, dva prázdné stoly/židle, svíčka, okno se skutečným výhledem (pravidlo 29. 11.: dokreslit, ne obrys: večerní ulice, střechy, komín s kouřem). Rozměry rekvizit podle tabulky (stůl 1,7×0,95 m = 29×16 px …). Stránka J2+J3.
+11. **`j4` + `j5` (B):** večer, Jakub jde s lucernou podél linie M-F12, sousední vojáci (skuteční hráči) kývnou, jeden sklopí hlavu; Jakub se zastaví na Pavlově místě. Stránky J4, J5.
+12. **`side` + `end` (B):** Walter a Jakub vedle sebe na M-F12 (zkontrolovat stav v den renderu; raněného jen kartou), světlice, Pickle zaštěká, Walter mu drží tlamu. Stránka W4, pak velký text „IRON ENDURES. FAITH ENDURES.“
+13. **`cta`:** „MUD AND IRON“ (nikdy „&“), „Journals by our players“, „Enlist free · mudandiron.app“.
 
 ## 6. Zvuk
 `marketing/reel_audio.py`: přidat větev `elif name == "joshua":` → `lament(dur) * 1.3 + drone(dur) * 0.4 + rain(dur) * 0.3`, bubny jen u `raid` a `cta` (vzor `zaza`); výstřel u `leofall`, štěk psa jen pokud je zvuk k dispozici (jinak nic).
