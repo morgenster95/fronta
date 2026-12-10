@@ -315,6 +315,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
   const resting = new Set(); // raideři té noci (ráno nestřílí, když battle.raid.rest)
   const raidHits = theme.factions.map(() => 0); // zásahy raiderů do zákopu strany (opotřebení bunkrů)
   const RC = cfg.raid, ro = state.raid?.open;
+  const patched = theme.factions.map(() => 0); // nové nášivky útočné čety této noci
   if (RC && ro && ro.day < day) {
     const raiders = ro.ids.map((id) => state.soldiers.find((x) => x.id === id)).filter((x) => x && x.status === 'active' && !x.wound && !busy.has(x.id) && onGround(x));
     const res = theme.factions.map(() => ({ n: 0, kills: 0, wounded: 0, fell: 0, hurt: 0, empty: 0, best: {} }));
@@ -326,7 +327,6 @@ export function battleTick(state, theme, story, day, ctx = {}) {
       r.n++;
       s.raids = (s.raids || 0) + 1;
       gainXp(theme, s, RC.xp || 0);
-      if (RC.badgeAt && s.raids >= RC.badgeAt && !(s.medals || []).includes('raider')) s.medals = [...(s.medals || []), 'raider'];
       const rand = rngFor(theme.id, s.id, 'raid', day);
       const defenders = near(lineup(state, e, (x) => able(x) && onGround(x) && x.line === 'front'), X(s), range * (RC.reach || 2));
       const mgs = defenders.filter((x) => x.archetype === 'machinegunner').length;
@@ -367,6 +367,12 @@ export function battleTick(state, theme, story, day, ctx = {}) {
         else r.hurt++;
         if (!s.wound.outright) ev(s, sev === 'light' ? 'hit' : 'wounded', eventEntry('nightRaidHurt', s, day, theme, story, {}, today));
       } else if (!won) ev(s, 'raid', eventEntry('nightRaidBack', s, day, theme, story, {}, today)); // vrátil se bez zranění a nikoho nezasáhl: zápis vždy (9. 12., hráč na Discordu: raid v deníku chyběl, dřív jen 50 %)
+      // nášivka útočné čety (Storm patch, uživatel 10. 12.): kdo PŘEŽIJE třetí raid; osobní, nástupce si ji musí zasloužit sám
+      if (RC.badgeAt && s.raids >= RC.badgeAt && !s.wound?.outright && !(s.medals || []).includes('raider')) {
+        s.medals = [...(s.medals || []), 'raider'];
+        patched[f]++;
+        ev(s, 'raid', eventEntry('stormPatch', s, day, theme, story, {}, today));
+      }
       const card = findCard(state, theme, s, 'raid', day);
       if (card) cardsFound.push(card);
     }
@@ -390,6 +396,20 @@ export function battleTick(state, theme, story, day, ctx = {}) {
     }
     state.raid.nights = [...(state.raid.nights || []), { day, media: ro.media, ids: ro.ids.length, sides: res.map(({ best, ...x }) => x) }].slice(-60);
     state.raid.open = null;
+  }
+  // první dodávka nášivek (10. 12.): vojáci, kteří už 3 raidy přežili dřív, ji dostanou jednou s poštou (zápis do deníku)
+  if (RC?.badgeAt && !state.stormPatches) {
+    state.stormPatches = { day };
+    for (const s of state.soldiers) {
+      if (!(s.medals || []).includes('raider') || s.status === 'fallen' || s.status === 'missing' || s.status === 'captured') continue;
+      patched[s.faction]++;
+      ev(s, 'raid', eventEntry('stormPatchMail', s, day, theme, story, {}, today));
+    }
+  }
+  if (patched.some(Boolean)) { // noviny jen čísla (jména zůstávají v denících)
+    const nm = (f) => short(theme, f);
+    const who = theme.factions.map((_, f) => patched[f] ? `${patched[f]} ${nm(f)}` : null).filter(Boolean).join(' and ');
+    out.news.push({ day, kind: 'stormPatch', h: 'Storm patches for the raiders', text: `A sack of storm patches came up with the mail. ${who} ${patched.reduce((a, b) => a + b, 0) > 1 ? 'men' : 'man'} who came back from three night raids sewed them on their sleeves. The patch cannot be handed down: every man must earn his own.` });
   }
 
   // 0c) plynový útok (theme.battle.gas, engine/gas.js, 30. 11. 2026): přes obě fronty přejde oblak. V zasažených úsecích se voják bez masky otráví

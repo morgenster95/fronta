@@ -823,3 +823,9 @@ Zasažení minou dostávají vlastní texty: `mineLight/mineHeavy/mineCrit` (ran
 - Nově `default.fire` **0,10** (1 výstřel denně, stejný vzorec i závažnost jako puškař, takže může i zabít) pro runnera, ženistu, spojaře a kuchaře. **Kaplan a medik nestřílí** (`fire: 0` u role): beze zbraně (medik pod červeným křížem).
 - Simulace (10 běhů × 3 dny, stav Day 30): padlí obě strany 406 → 425 (+4,6 %), ranění 1 401 → 1 465 (+4,6 %). Varianta 0,18 by dala +17 %.
 - Deník: vlastní věty při zásahu `shotHit_runner`, `shotHit_sapper`, `shotHit_signaller`, `shotHit_cook` (po 4).
+
+## 2026-12-10 · Nášivka útočné čety (Storm patch) za 3 přežité raidy (NASAZENO, uživatel)
+- Kdo **přežije** třetí noční raid (`theme.battle.raid.badgeAt = 3`, padlý na raidu ji nedostane), dostane medaili `raider` = **Storm patch**. Osobní, nedědí se (nástupce začíná s `raids: 0`).
+- Zápis do deníku (`stormPatch`), v novinách blok „Storm patches for the raiders“ jen s počty po stranách (jména v denících).
+- Jednorázová první dodávka (`state.stormPatches`): všichni živí, kdo už medaili měli (52 vojáků), dostanou zápis `stormPatchMail` a noviny to ohlásí.
+- Web: na kartě řádek s obrázkem nášivky strany (`assets/medals/storm-hegemony.png`, `storm-concord.png`, motivy z 29. 11.), v albu rodu „✠ Storm patch“. Titul Stormtrooper a nášivka na spritu na mapě zatím ne (NÁVRH Storm Platoon trvá).

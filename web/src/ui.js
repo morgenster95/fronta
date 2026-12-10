@@ -412,6 +412,7 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
       if (def) fam.unshift(`<span class="medal">🎖 ${esc(def.name)}</span> survived ${def.days} days at the front in a row`);
     }
     if (s.medals?.includes('raiders-cross')) fam.unshift(`<span class="medal">✠ Raider's Cross</span> ${rec.raids || 3} night raids`);
+    else if (s.medals?.includes('raider')) fam.unshift(`<span class="dog-line"><img class="storm-patch" src="${BASE}/assets/medals/storm-${s.faction === 0 ? 'hegemony' : 'concord'}.png" alt="" width="50" height="54"><span><span class="medal">Storm patch</span> came back from ${rec.raids || 3} night raids</span></span>`);
     else if (rec.raids) fam.push(`Night raids: ${rec.raids}`);
     if (rec.level && theme.battle?.xp?.levels) {
       const L = theme.battle.xp.levels, i = L.findIndex((l) => l.name === rec.level), nx = L[i + 1];
