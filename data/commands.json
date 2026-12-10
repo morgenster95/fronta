@@ -1103,5 +1103,11 @@
     "id": "dog-tonyhuang000-20261209",
     "cmd": "dog",
     "handle": "tonyhuang000"
+  },
+  {
+    "id": "world-thirtyDays-20261210",
+    "cmd": "worldTopic",
+    "topic": "thirtyDays",
+    "_note": "uživatel 10. 12.: 30 dní od zavření stavidel (ultimátum Ligy podle bible)"
   }
 ]
