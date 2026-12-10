@@ -46,6 +46,7 @@ Po každé nové věci (zpráva ze světa, příběh, video, nová postava, nov�
 ## Deník rozhodnutí (nové nahoru)
 | Datum | Rozhodnutí | Zdroj |
 |---|---|---|
+| 10. 12. | Délka války: válka trvá jen dny (Den 1 = Noc zavřených stavidel). „Six winters“ a „The Great War ended“ ze startovních materiálů (10. 11.) NEPLATÍ; text na webu (`theme.lore`) přepsán. Kharsun nezávislý 2 roky PŘED válkou (příčina celní války), ne začátek války. | dotaz hráče na Discordu 10. 12., `docs/canon/WORLD_BIBLE.md` |
 | 9. 12. | Bible: Zahran je **dlužník** Concordu (ne věřitel), Concord mu posílá zbraně a válečné půjčky. Ztráta Kharsunu = ztráta příjmů Concordu (ne půjčka u Zahranu). Noc zavřených stavidel = ultimátum Ligy v Aldermere: podepsat nový Celní řád průplavu a stáhnout děla z hřebenů; von Brandt místo podpisu obsadil Verdel Ridge a Hill 304. Nové: Průmyslová komora Hegemonie. | uživatel 9. 12., `docs/canon/WORLD_BIBLE.md`, `docs/WORLD_BIBLE.md` |
 | 9. 12. | **Finální světová bible** od uživatele uložena jako `docs/canon/WORLD_BIBLE.md` (jediný zdroj pravdy; staré verze v `docs/archive/`). Concord kupuje pušky a munici ve **Valenu** a ocel v **Port Ember** („the sums“); Zahran je spojenec a dlužník, dává přístav a lodě. |
 | 7. 12. | Day reel Day 28: po výbuchu miny mluví jen President Hale (smutek, spojenci, těžká technika, „the line will hold, we will answer“); žádný další generál (uživatel myslel prezidenta). | uživatel 7. 12., `reel-front28.js` |
