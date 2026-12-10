@@ -152,3 +152,8 @@ Použití: `web/src/cinema-day8.js` (pára, mlha, výstřel a herní sprite voj�
 | leader_vane_32, leader_hale_32 (`art/cine/`, 32×32, styl jihu vojáka strany) | create_image_pro_flash (`tools/pixellab.py img`) | viz ledger | 2×5 |
 | postavy Leader vane / hale, 8 směrů (v3 + reference) | create_character | f60d04e3-2c6c-4f90-bc21-130e54fd8bf1 (maršál), 51653ac8-3b1b-432a-9c78-a650cc98eba8 (president) | 2×1 |
 Stažení: `https://api.pixellab.ai/mcp/characters/<id>/download` (ZIP, host backblaze je v cloudu zablokovaný). Barvy opraveny kódem (fialová → ocelová, oranžová šerpa → olivová/žlutá), uloženo jako `web/public/assets/soldiers/leader_vane_*.png`, `leader_hale_*.png`, klíče `leader_vane`, `leader_hale` v manifestu. Zatím se ve hře nepoužívají (animace chůze zatím nejsou).
+
+## Chůze poručíka, odstřelovače a kaplana (10. 12. 2026, uživatel)
+`pm` (pixminimax ze schváleného herního spritu, 8+1 snímků), směry východ, sever a jih, západ zrcadlením (`import-anim.py --canvas 64 --mirror west`).
+Poručík Hegemonie jen sever a jih (východ a západ měl z 20. 11.). Celkem 17 generací (339 → 322). Chodidla na řádku 47 plátna 64 jako stávající chůze, výška 30–33 px.
+Kontrolní GIF `marketing/mockups/walk_new_roles.gif`. Ve hře zatím chodí jen zdravotníci (`life.js sendMedic`); animace jsou v `manifest.json` připravené.

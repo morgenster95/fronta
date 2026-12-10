@@ -1,1848 +1,2106 @@
 {
-  "concord": {
-    "south": "concord_south.png",
-    "south-east": "concord_south-east.png",
-    "east": "concord_east.png",
-    "north-east": "concord_north-east.png",
-    "north": "concord_north.png",
-    "north-west": "concord_north-west.png",
-    "west": "concord_west.png",
-    "south-west": "concord_south-west.png",
-    "anims": {
-      "fire": {
-        "north-east": [
-          "concord@fire_north-east_0.png",
-          "concord@fire_north-east_1.png",
-          "concord@fire_north-east_2.png",
-          "concord@fire_north-east_3.png",
-          "concord@fire_north-east_4.png",
-          "concord@fire_north-east_5.png",
-          "concord@fire_north-east_6.png",
-          "concord@fire_north-east_7.png",
-          "concord@fire_north-east_8.png"
-        ],
-        "north": [
-          "concord@fire_north_0.png",
-          "concord@fire_north_1.png",
-          "concord@fire_north_2.png",
-          "concord@fire_north_3.png",
-          "concord@fire_north_4.png",
-          "concord@fire_north_5.png",
-          "concord@fire_north_6.png",
-          "concord@fire_north_7.png",
-          "concord@fire_north_8.png"
-        ]
-      },
-      "fall": {
-        "south": [
-          "concord@fall_south_0.png",
-          "concord@fall_south_1.png",
-          "concord@fall_south_2.png",
-          "concord@fall_south_3.png",
-          "concord@fall_south_4.png",
-          "concord@fall_south_5.png",
-          "concord@fall_south_6.png"
-        ]
-      },
-      "walk": {
-        "east": [
-          "concord@walk_east_0.png",
-          "concord@walk_east_1.png",
-          "concord@walk_east_2.png",
-          "concord@walk_east_3.png",
-          "concord@walk_east_4.png",
-          "concord@walk_east_5.png"
-        ],
-        "west": [
-          "concord@walk_west_0.png",
-          "concord@walk_west_1.png",
-          "concord@walk_west_2.png",
-          "concord@walk_west_3.png",
-          "concord@walk_west_4.png",
-          "concord@walk_west_5.png"
-        ],
-        "south": [
-          "concord@walk_south_0.png",
-          "concord@walk_south_1.png",
-          "concord@walk_south_2.png",
-          "concord@walk_south_3.png",
-          "concord@walk_south_4.png",
-          "concord@walk_south_5.png",
-          "concord@walk_south_6.png",
-          "concord@walk_south_7.png"
-        ],
-        "north": [
-          "concord@walk_north_0.png",
-          "concord@walk_north_1.png",
-          "concord@walk_north_2.png",
-          "concord@walk_north_3.png",
-          "concord@walk_north_4.png",
-          "concord@walk_north_5.png"
-        ]
-      },
-      "idle": {
-        "south": [
-          "concord@idle_south_0.png",
-          "concord@idle_south_1.png",
-          "concord@idle_south_2.png",
-          "concord@idle_south_3.png",
-          "concord@idle_south_4.png",
-          "concord@idle_south_5.png",
-          "concord@idle_south_6.png",
-          "concord@idle_south_7.png"
-        ],
-        "north": [
-          "concord@idle_north_0.png",
-          "concord@idle_north_1.png",
-          "concord@idle_north_2.png",
-          "concord@idle_north_3.png",
-          "concord@idle_north_4.png",
-          "concord@idle_north_5.png",
-          "concord@idle_north_6.png",
-          "concord@idle_north_7.png"
-        ]
-      },
-      "crawl": {
-        "east": [
-          "concord@crawl_east_0.png",
-          "concord@crawl_east_1.png",
-          "concord@crawl_east_2.png",
-          "concord@crawl_east_3.png",
-          "concord@crawl_east_4.png",
-          "concord@crawl_east_5.png",
-          "concord@crawl_east_6.png",
-          "concord@crawl_east_7.png",
-          "concord@crawl_east_8.png"
-        ],
-        "west": [
-          "concord@crawl_west_0.png",
-          "concord@crawl_west_1.png",
-          "concord@crawl_west_2.png",
-          "concord@crawl_west_3.png",
-          "concord@crawl_west_4.png",
-          "concord@crawl_west_5.png",
-          "concord@crawl_west_6.png",
-          "concord@crawl_west_7.png",
-          "concord@crawl_west_8.png"
-        ],
-        "north": [
-          "concord@crawl_north_0.png",
-          "concord@crawl_north_1.png",
-          "concord@crawl_north_2.png",
-          "concord@crawl_north_3.png",
-          "concord@crawl_north_4.png",
-          "concord@crawl_north_5.png",
-          "concord@crawl_north_6.png",
-          "concord@crawl_north_7.png",
-          "concord@crawl_north_8.png"
-        ],
-        "south": [
-          "concord@crawl_south_0.png",
-          "concord@crawl_south_1.png",
-          "concord@crawl_south_2.png",
-          "concord@crawl_south_3.png",
-          "concord@crawl_south_4.png",
-          "concord@crawl_south_5.png",
-          "concord@crawl_south_6.png",
-          "concord@crawl_south_7.png",
-          "concord@crawl_south_8.png"
-        ]
-      },
-      "prone": {
-        "east": [
-          "concord@prone_east_0.png",
-          "concord@prone_east_1.png",
-          "concord@prone_east_2.png",
-          "concord@prone_east_3.png",
-          "concord@prone_east_4.png",
-          "concord@prone_east_5.png",
-          "concord@prone_east_6.png"
-        ],
-        "west": [
-          "concord@prone_west_0.png",
-          "concord@prone_west_1.png",
-          "concord@prone_west_2.png",
-          "concord@prone_west_3.png",
-          "concord@prone_west_4.png",
-          "concord@prone_west_5.png",
-          "concord@prone_west_6.png"
-        ],
-        "north": [
-          "concord@prone_north_0.png",
-          "concord@prone_north_1.png",
-          "concord@prone_north_2.png",
-          "concord@prone_north_3.png",
-          "concord@prone_north_4.png",
-          "concord@prone_north_5.png",
-          "concord@prone_north_6.png",
-          "concord@prone_north_7.png"
-        ],
-        "south": [
-          "concord@prone_south_0.png",
-          "concord@prone_south_1.png",
-          "concord@prone_south_2.png",
-          "concord@prone_south_3.png",
-          "concord@prone_south_4.png",
-          "concord@prone_south_5.png",
-          "concord@prone_south_6.png",
-          "concord@prone_south_7.png",
-          "concord@prone_south_8.png"
-        ]
-      },
-      "run": {
-        "east": [
-          "concord@run_east_3.png",
-          "concord@run_east_4.png",
-          "concord@run_east_5.png",
-          "concord@run_east_6.png",
-          "concord@run_east_7.png",
-          "concord@run_east_8.png"
-        ],
-        "west": [
-          "concord@run_west_3.png",
-          "concord@run_west_4.png",
-          "concord@run_west_5.png",
-          "concord@run_west_6.png",
-          "concord@run_west_7.png",
-          "concord@run_west_8.png"
-        ],
-        "north": [
-          "concord@run_north_0.png",
-          "concord@run_north_1.png",
-          "concord@run_north_2.png",
-          "concord@run_north_3.png",
-          "concord@run_north_4.png",
-          "concord@run_north_5.png",
-          "concord@run_north_6.png",
-          "concord@run_north_7.png"
-        ],
-        "south": [
-          "concord@run_south_0.png",
-          "concord@run_south_1.png",
-          "concord@run_south_2.png",
-          "concord@run_south_3.png",
-          "concord@run_south_4.png",
-          "concord@run_south_5.png",
-          "concord@run_south_6.png",
-          "concord@run_south_7.png"
-        ]
-      },
-      "duck": {
-        "east": [
-          "concord@duck_east_0.png",
-          "concord@duck_east_1.png",
-          "concord@duck_east_2.png",
-          "concord@duck_east_3.png",
-          "concord@duck_east_4.png",
-          "concord@duck_east_5.png",
-          "concord@duck_east_6.png",
-          "concord@duck_east_7.png"
-        ],
-        "west": [
-          "concord@duck_west_0.png",
-          "concord@duck_west_1.png",
-          "concord@duck_west_2.png",
-          "concord@duck_west_3.png",
-          "concord@duck_west_4.png",
-          "concord@duck_west_5.png",
-          "concord@duck_west_6.png",
-          "concord@duck_west_7.png"
-        ],
-        "north": [
-          "concord@duck_north_0.png",
-          "concord@duck_north_1.png",
-          "concord@duck_north_2.png",
-          "concord@duck_north_3.png",
-          "concord@duck_north_4.png",
-          "concord@duck_north_5.png",
-          "concord@duck_north_6.png",
-          "concord@duck_north_7.png"
-        ],
-        "south": [
-          "concord@duck_south_0.png",
-          "concord@duck_south_1.png",
-          "concord@duck_south_2.png",
-          "concord@duck_south_3.png",
-          "concord@duck_south_4.png",
-          "concord@duck_south_5.png",
-          "concord@duck_south_6.png",
-          "concord@duck_south_7.png"
-        ]
-      },
-      "grenade": {
-        "east": [
-          "concord@grenade_east_0.png",
-          "concord@grenade_east_1.png",
-          "concord@grenade_east_2.png",
-          "concord@grenade_east_3.png",
-          "concord@grenade_east_4.png",
-          "concord@grenade_east_5.png",
-          "concord@grenade_east_6.png",
-          "concord@grenade_east_7.png"
-        ],
-        "west": [
-          "concord@grenade_west_0.png",
-          "concord@grenade_west_1.png",
-          "concord@grenade_west_2.png",
-          "concord@grenade_west_3.png",
-          "concord@grenade_west_4.png",
-          "concord@grenade_west_5.png",
-          "concord@grenade_west_6.png",
-          "concord@grenade_west_7.png"
-        ],
-        "north": [
-          "concord@grenade_north_0.png",
-          "concord@grenade_north_1.png",
-          "concord@grenade_north_2.png",
-          "concord@grenade_north_3.png",
-          "concord@grenade_north_4.png",
-          "concord@grenade_north_5.png",
-          "concord@grenade_north_6.png",
-          "concord@grenade_north_7.png"
-        ],
-        "south": [
-          "concord@grenade_south_0.png",
-          "concord@grenade_south_1.png",
-          "concord@grenade_south_2.png",
-          "concord@grenade_south_3.png",
-          "concord@grenade_south_4.png",
-          "concord@grenade_south_5.png",
-          "concord@grenade_south_6.png",
-          "concord@grenade_south_7.png"
-        ]
-      },
-      "work": {
-        "east": [
-          "concord@work_east_0.png",
-          "concord@work_east_1.png",
-          "concord@work_east_2.png",
-          "concord@work_east_3.png",
-          "concord@work_east_4.png",
-          "concord@work_east_5.png",
-          "concord@work_east_6.png",
-          "concord@work_east_7.png"
-        ],
-        "west": [
-          "concord@work_west_0.png",
-          "concord@work_west_1.png",
-          "concord@work_west_2.png",
-          "concord@work_west_3.png",
-          "concord@work_west_4.png",
-          "concord@work_west_5.png",
-          "concord@work_west_6.png",
-          "concord@work_west_7.png"
-        ],
-        "north": [
-          "concord@work_north_0.png",
-          "concord@work_north_1.png",
-          "concord@work_north_2.png",
-          "concord@work_north_3.png",
-          "concord@work_north_4.png",
-          "concord@work_north_5.png",
-          "concord@work_north_6.png",
-          "concord@work_north_7.png",
-          "concord@work_north_8.png"
-        ],
-        "south": [
-          "concord@work_south_0.png",
-          "concord@work_south_1.png",
-          "concord@work_south_2.png",
-          "concord@work_south_3.png",
-          "concord@work_south_4.png",
-          "concord@work_south_5.png",
-          "concord@work_south_6.png",
-          "concord@work_south_7.png"
-        ]
-      },
-      "die": {
-        "east": [
-          "concord@die_east_0.png",
-          "concord@die_east_1.png",
-          "concord@die_east_2.png",
-          "concord@die_east_3.png",
-          "concord@die_east_4.png",
-          "concord@die_east_5.png",
-          "concord@die_east_6.png",
-          "concord@die_east_7.png"
-        ],
-        "west": [
-          "concord@die_west_0.png",
-          "concord@die_west_1.png",
-          "concord@die_west_2.png",
-          "concord@die_west_3.png",
-          "concord@die_west_4.png",
-          "concord@die_west_5.png",
-          "concord@die_west_6.png",
-          "concord@die_west_7.png"
-        ],
-        "north": [
-          "concord@die_north_0.png",
-          "concord@die_north_1.png",
-          "concord@die_north_2.png",
-          "concord@die_north_3.png",
-          "concord@die_north_4.png",
-          "concord@die_north_5.png",
-          "concord@die_north_6.png",
-          "concord@die_north_7.png"
-        ]
-      },
-      "salute": {
-        "east": [
-          "concord@salute_east_0.png",
-          "concord@salute_east_1.png",
-          "concord@salute_east_2.png",
-          "concord@salute_east_3.png",
-          "concord@salute_east_4.png",
-          "concord@salute_east_5.png",
-          "concord@salute_east_6.png",
-          "concord@salute_east_7.png"
-        ],
-        "west": [
-          "concord@salute_west_0.png",
-          "concord@salute_west_1.png",
-          "concord@salute_west_2.png",
-          "concord@salute_west_3.png",
-          "concord@salute_west_4.png",
-          "concord@salute_west_5.png",
-          "concord@salute_west_6.png",
-          "concord@salute_west_7.png"
-        ],
-        "south": [
-          "concord@salute_south_0.png",
-          "concord@salute_south_1.png",
-          "concord@salute_south_2.png",
-          "concord@salute_south_3.png",
-          "concord@salute_south_4.png",
-          "concord@salute_south_5.png",
-          "concord@salute_south_6.png",
-          "concord@salute_south_7.png"
-        ]
-      },
-      "kneel": {
-        "east": [
-          "concord@kneel_east_0.png",
-          "concord@kneel_east_1.png",
-          "concord@kneel_east_2.png",
-          "concord@kneel_east_3.png",
-          "concord@kneel_east_4.png",
-          "concord@kneel_east_5.png",
-          "concord@kneel_east_6.png",
-          "concord@kneel_east_7.png"
-        ],
-        "west": [
-          "concord@kneel_west_0.png",
-          "concord@kneel_west_1.png",
-          "concord@kneel_west_2.png",
-          "concord@kneel_west_3.png",
-          "concord@kneel_west_4.png",
-          "concord@kneel_west_5.png",
-          "concord@kneel_west_6.png",
-          "concord@kneel_west_7.png"
-        ],
-        "north": [
-          "concord@kneel_north_0.png",
-          "concord@kneel_north_1.png",
-          "concord@kneel_north_2.png",
-          "concord@kneel_north_3.png",
-          "concord@kneel_north_4.png",
-          "concord@kneel_north_5.png",
-          "concord@kneel_north_6.png",
-          "concord@kneel_north_7.png"
-        ]
-      },
-      "limp": {
-        "east": [
-          "concord@limp_east_0.png",
-          "concord@limp_east_1.png",
-          "concord@limp_east_2.png",
-          "concord@limp_east_3.png",
-          "concord@limp_east_4.png",
-          "concord@limp_east_5.png",
-          "concord@limp_east_6.png",
-          "concord@limp_east_7.png",
-          "concord@limp_east_8.png"
-        ],
-        "west": [
-          "concord@limp_west_0.png",
-          "concord@limp_west_1.png",
-          "concord@limp_west_2.png",
-          "concord@limp_west_3.png",
-          "concord@limp_west_4.png",
-          "concord@limp_west_5.png",
-          "concord@limp_west_6.png",
-          "concord@limp_west_7.png",
-          "concord@limp_west_8.png"
-        ],
-        "north": [
-          "concord@limp_north_0.png",
-          "concord@limp_north_1.png",
-          "concord@limp_north_2.png",
-          "concord@limp_north_3.png",
-          "concord@limp_north_4.png",
-          "concord@limp_north_5.png",
-          "concord@limp_north_6.png",
-          "concord@limp_north_7.png",
-          "concord@limp_north_8.png"
-        ],
-        "south": [
-          "concord@limp_south_0.png",
-          "concord@limp_south_1.png",
-          "concord@limp_south_2.png",
-          "concord@limp_south_3.png",
-          "concord@limp_south_4.png",
-          "concord@limp_south_5.png",
-          "concord@limp_south_6.png",
-          "concord@limp_south_7.png",
-          "concord@limp_south_8.png"
-        ]
-      },
-      "sit-wounded": {
-        "east": [
-          "concord@sit-wounded_east_0.png",
-          "concord@sit-wounded_east_1.png",
-          "concord@sit-wounded_east_2.png",
-          "concord@sit-wounded_east_3.png",
-          "concord@sit-wounded_east_4.png",
-          "concord@sit-wounded_east_5.png",
-          "concord@sit-wounded_east_6.png",
-          "concord@sit-wounded_east_7.png"
-        ],
-        "west": [
-          "concord@sit-wounded_west_0.png",
-          "concord@sit-wounded_west_1.png",
-          "concord@sit-wounded_west_2.png",
-          "concord@sit-wounded_west_3.png",
-          "concord@sit-wounded_west_4.png",
-          "concord@sit-wounded_west_5.png",
-          "concord@sit-wounded_west_6.png",
-          "concord@sit-wounded_west_7.png"
-        ]
-      },
-      "lying-wounded": {
-        "east": [
-          "concord@lying-wounded_east_0.png",
-          "concord@lying-wounded_east_1.png",
-          "concord@lying-wounded_east_2.png",
-          "concord@lying-wounded_east_3.png",
-          "concord@lying-wounded_east_4.png"
-        ],
-        "west": [
-          "concord@lying-wounded_west_0.png",
-          "concord@lying-wounded_west_1.png",
-          "concord@lying-wounded_west_2.png",
-          "concord@lying-wounded_west_3.png",
-          "concord@lying-wounded_west_4.png"
-        ],
-        "north": [
-          "concord@lying-wounded_north_0.png",
-          "concord@lying-wounded_north_1.png",
-          "concord@lying-wounded_north_2.png",
-          "concord@lying-wounded_north_3.png",
-          "concord@lying-wounded_north_4.png"
-        ]
-      },
-      "smoke": {
-        "north": [
-          "concord@smoke_north_0.png",
-          "concord@smoke_north_1.png",
-          "concord@smoke_north_2.png",
-          "concord@smoke_north_3.png",
-          "concord@smoke_north_4.png",
-          "concord@smoke_north_5.png",
-          "concord@smoke_north_6.png",
-          "concord@smoke_north_7.png",
-          "concord@smoke_north_8.png"
-        ]
-      },
-      "warmhands": {
-        "north": [
-          "concord@warmhands_north_0.png",
-          "concord@warmhands_north_1.png",
-          "concord@warmhands_north_2.png",
-          "concord@warmhands_north_3.png",
-          "concord@warmhands_north_4.png",
-          "concord@warmhands_north_5.png",
-          "concord@warmhands_north_6.png",
-          "concord@warmhands_north_7.png",
-          "concord@warmhands_north_8.png"
-        ]
-      },
-      "eat": {
-        "north": [
-          "concord@eat_north_0.png",
-          "concord@eat_north_1.png",
-          "concord@eat_north_2.png",
-          "concord@eat_north_3.png",
-          "concord@eat_north_4.png",
-          "concord@eat_north_5.png",
-          "concord@eat_north_6.png",
-          "concord@eat_north_7.png",
-          "concord@eat_north_8.png"
-        ]
-      },
-      "stamp": {
-        "north": [
-          "concord@stamp_north_0.png",
-          "concord@stamp_north_1.png",
-          "concord@stamp_north_2.png",
-          "concord@stamp_north_3.png",
-          "concord@stamp_north_4.png",
-          "concord@stamp_north_5.png",
-          "concord@stamp_north_6.png",
-          "concord@stamp_north_7.png",
-          "concord@stamp_north_8.png"
-        ]
-      },
-      "wave": {
-        "north": [
-          "concord@wave_north_0.png",
-          "concord@wave_north_1.png",
-          "concord@wave_north_2.png",
-          "concord@wave_north_3.png",
-          "concord@wave_north_4.png",
-          "concord@wave_north_5.png",
-          "concord@wave_north_6.png",
-          "concord@wave_north_7.png",
-          "concord@wave_north_8.png"
-        ]
-      }
-    }
-  },
-  "hegemony": {
-    "south": "hegemony_south.png",
-    "south-east": "hegemony_south-east.png",
-    "east": "hegemony_east.png",
-    "north-east": "hegemony_north-east.png",
-    "north": "hegemony_north.png",
-    "north-west": "hegemony_north-west.png",
-    "west": "hegemony_west.png",
-    "south-west": "hegemony_south-west.png",
-    "anims": {
-      "fire": {
-        "south-east": [
-          "hegemony@fire_south-east_0.png",
-          "hegemony@fire_south-east_1.png",
-          "hegemony@fire_south-east_2.png",
-          "hegemony@fire_south-east_3.png",
-          "hegemony@fire_south-east_4.png",
-          "hegemony@fire_south-east_5.png",
-          "hegemony@fire_south-east_6.png",
-          "hegemony@fire_south-east_7.png"
-        ],
-        "south": [
-          "hegemony@fire_south_0.png",
-          "hegemony@fire_south_1.png",
-          "hegemony@fire_south_2.png",
-          "hegemony@fire_south_3.png",
-          "hegemony@fire_south_4.png",
-          "hegemony@fire_south_5.png",
-          "hegemony@fire_south_6.png",
-          "hegemony@fire_south_7.png",
-          "hegemony@fire_south_8.png"
-        ]
-      },
-      "idle": {
-        "north": [
-          "hegemony@idle_north_0.png",
-          "hegemony@idle_north_1.png",
-          "hegemony@idle_north_2.png",
-          "hegemony@idle_north_3.png"
-        ],
-        "south": [
-          "hegemony@idle_south_0.png",
-          "hegemony@idle_south_1.png",
-          "hegemony@idle_south_2.png",
-          "hegemony@idle_south_3.png"
-        ]
-      },
-      "walk": {
-        "north": [
-          "hegemony@walk_north_0.png",
-          "hegemony@walk_north_1.png",
-          "hegemony@walk_north_2.png",
-          "hegemony@walk_north_3.png",
-          "hegemony@walk_north_4.png",
-          "hegemony@walk_north_5.png",
-          "hegemony@walk_north_6.png",
-          "hegemony@walk_north_7.png",
-          "hegemony@walk_north_8.png"
-        ],
-        "south": [
-          "hegemony@walk_south_0.png",
-          "hegemony@walk_south_1.png",
-          "hegemony@walk_south_2.png",
-          "hegemony@walk_south_3.png",
-          "hegemony@walk_south_4.png",
-          "hegemony@walk_south_5.png",
-          "hegemony@walk_south_6.png",
-          "hegemony@walk_south_7.png"
-        ],
-        "west": [
-          "hegemony@walk_west_0.png",
-          "hegemony@walk_west_1.png",
-          "hegemony@walk_west_2.png",
-          "hegemony@walk_west_3.png",
-          "hegemony@walk_west_4.png",
-          "hegemony@walk_west_5.png"
-        ],
-        "east": [
-          "hegemony@walk_east_0.png",
-          "hegemony@walk_east_1.png",
-          "hegemony@walk_east_2.png",
-          "hegemony@walk_east_3.png",
-          "hegemony@walk_east_4.png",
-          "hegemony@walk_east_5.png"
-        ]
-      },
-      "fall": {
-        "south": [
-          "hegemony@fall_south_0.png",
-          "hegemony@fall_south_1.png",
-          "hegemony@fall_south_2.png",
-          "hegemony@fall_south_3.png",
-          "hegemony@fall_south_4.png",
-          "hegemony@fall_south_5.png",
-          "hegemony@fall_south_6.png"
-        ]
-      },
-      "crawl": {
-        "east": [
-          "hegemony@crawl_east_0.png",
-          "hegemony@crawl_east_1.png",
-          "hegemony@crawl_east_2.png",
-          "hegemony@crawl_east_3.png",
-          "hegemony@crawl_east_4.png",
-          "hegemony@crawl_east_5.png",
-          "hegemony@crawl_east_6.png",
-          "hegemony@crawl_east_7.png",
-          "hegemony@crawl_east_8.png"
-        ],
-        "west": [
-          "hegemony@crawl_west_0.png",
-          "hegemony@crawl_west_1.png",
-          "hegemony@crawl_west_2.png",
-          "hegemony@crawl_west_3.png",
-          "hegemony@crawl_west_4.png",
-          "hegemony@crawl_west_5.png",
-          "hegemony@crawl_west_6.png",
-          "hegemony@crawl_west_7.png",
-          "hegemony@crawl_west_8.png"
-        ],
-        "north": [
-          "hegemony@crawl_north_0.png",
-          "hegemony@crawl_north_1.png",
-          "hegemony@crawl_north_2.png",
-          "hegemony@crawl_north_3.png",
-          "hegemony@crawl_north_4.png",
-          "hegemony@crawl_north_5.png",
-          "hegemony@crawl_north_6.png",
-          "hegemony@crawl_north_7.png",
-          "hegemony@crawl_north_8.png"
-        ],
-        "south": [
-          "hegemony@crawl_south_0.png",
-          "hegemony@crawl_south_1.png",
-          "hegemony@crawl_south_2.png",
-          "hegemony@crawl_south_3.png",
-          "hegemony@crawl_south_4.png",
-          "hegemony@crawl_south_5.png",
-          "hegemony@crawl_south_6.png",
-          "hegemony@crawl_south_7.png",
-          "hegemony@crawl_south_8.png"
-        ]
-      },
-      "prone": {
-        "east": [
-          "hegemony@prone_east_0.png",
-          "hegemony@prone_east_1.png",
-          "hegemony@prone_east_2.png",
-          "hegemony@prone_east_3.png",
-          "hegemony@prone_east_4.png",
-          "hegemony@prone_east_5.png",
-          "hegemony@prone_east_6.png"
-        ],
-        "west": [
-          "hegemony@prone_west_0.png",
-          "hegemony@prone_west_1.png",
-          "hegemony@prone_west_2.png",
-          "hegemony@prone_west_3.png",
-          "hegemony@prone_west_4.png",
-          "hegemony@prone_west_5.png",
-          "hegemony@prone_west_6.png"
-        ],
-        "north": [
-          "hegemony@prone_north_0.png",
-          "hegemony@prone_north_1.png",
-          "hegemony@prone_north_2.png",
-          "hegemony@prone_north_3.png",
-          "hegemony@prone_north_4.png",
-          "hegemony@prone_north_5.png",
-          "hegemony@prone_north_6.png",
-          "hegemony@prone_north_7.png"
-        ],
-        "south": [
-          "hegemony@prone_south_0.png",
-          "hegemony@prone_south_1.png",
-          "hegemony@prone_south_2.png",
-          "hegemony@prone_south_3.png",
-          "hegemony@prone_south_4.png",
-          "hegemony@prone_south_5.png",
-          "hegemony@prone_south_6.png",
-          "hegemony@prone_south_7.png",
-          "hegemony@prone_south_8.png"
-        ]
-      },
-      "run": {
-        "east": [
-          "hegemony@run_east_0.png",
-          "hegemony@run_east_1.png",
-          "hegemony@run_east_2.png",
-          "hegemony@run_east_3.png",
-          "hegemony@run_east_4.png",
-          "hegemony@run_east_5.png",
-          "hegemony@run_east_6.png",
-          "hegemony@run_east_7.png"
-        ],
-        "west": [
-          "hegemony@run_west_0.png",
-          "hegemony@run_west_1.png",
-          "hegemony@run_west_2.png",
-          "hegemony@run_west_3.png",
-          "hegemony@run_west_4.png",
-          "hegemony@run_west_5.png",
-          "hegemony@run_west_6.png",
-          "hegemony@run_west_7.png"
-        ],
-        "north": [
-          "hegemony@run_north_0.png",
-          "hegemony@run_north_1.png",
-          "hegemony@run_north_2.png",
-          "hegemony@run_north_3.png",
-          "hegemony@run_north_4.png",
-          "hegemony@run_north_5.png",
-          "hegemony@run_north_6.png",
-          "hegemony@run_north_7.png",
-          "hegemony@run_north_8.png"
-        ],
-        "south": [
-          "hegemony@run_south_0.png",
-          "hegemony@run_south_1.png",
-          "hegemony@run_south_2.png",
-          "hegemony@run_south_3.png",
-          "hegemony@run_south_4.png",
-          "hegemony@run_south_5.png",
-          "hegemony@run_south_6.png",
-          "hegemony@run_south_7.png"
-        ]
-      },
-      "duck": {
-        "east": [
-          "hegemony@duck_east_0.png",
-          "hegemony@duck_east_1.png",
-          "hegemony@duck_east_2.png",
-          "hegemony@duck_east_3.png",
-          "hegemony@duck_east_4.png",
-          "hegemony@duck_east_5.png",
-          "hegemony@duck_east_6.png",
-          "hegemony@duck_east_7.png"
-        ],
-        "west": [
-          "hegemony@duck_west_0.png",
-          "hegemony@duck_west_1.png",
-          "hegemony@duck_west_2.png",
-          "hegemony@duck_west_3.png",
-          "hegemony@duck_west_4.png",
-          "hegemony@duck_west_5.png",
-          "hegemony@duck_west_6.png",
-          "hegemony@duck_west_7.png"
-        ],
-        "north": [
-          "hegemony@duck_north_0.png",
-          "hegemony@duck_north_1.png",
-          "hegemony@duck_north_2.png",
-          "hegemony@duck_north_3.png",
-          "hegemony@duck_north_4.png",
-          "hegemony@duck_north_5.png",
-          "hegemony@duck_north_6.png",
-          "hegemony@duck_north_7.png",
-          "hegemony@duck_north_8.png"
-        ],
-        "south": [
-          "hegemony@duck_south_0.png",
-          "hegemony@duck_south_1.png",
-          "hegemony@duck_south_2.png",
-          "hegemony@duck_south_3.png",
-          "hegemony@duck_south_4.png",
-          "hegemony@duck_south_5.png",
-          "hegemony@duck_south_6.png",
-          "hegemony@duck_south_7.png",
-          "hegemony@duck_south_8.png"
-        ]
-      },
-      "grenade": {
-        "east": [
-          "hegemony@grenade_east_0.png",
-          "hegemony@grenade_east_1.png",
-          "hegemony@grenade_east_2.png",
-          "hegemony@grenade_east_3.png",
-          "hegemony@grenade_east_4.png",
-          "hegemony@grenade_east_5.png",
-          "hegemony@grenade_east_6.png",
-          "hegemony@grenade_east_7.png"
-        ],
-        "west": [
-          "hegemony@grenade_west_0.png",
-          "hegemony@grenade_west_1.png",
-          "hegemony@grenade_west_2.png",
-          "hegemony@grenade_west_3.png",
-          "hegemony@grenade_west_4.png",
-          "hegemony@grenade_west_5.png",
-          "hegemony@grenade_west_6.png",
-          "hegemony@grenade_west_7.png"
-        ],
-        "north": [
-          "hegemony@grenade_north_0.png",
-          "hegemony@grenade_north_1.png",
-          "hegemony@grenade_north_2.png",
-          "hegemony@grenade_north_3.png",
-          "hegemony@grenade_north_4.png",
-          "hegemony@grenade_north_5.png",
-          "hegemony@grenade_north_6.png"
-        ],
-        "south": [
-          "hegemony@grenade_south_0.png",
-          "hegemony@grenade_south_1.png",
-          "hegemony@grenade_south_2.png",
-          "hegemony@grenade_south_3.png",
-          "hegemony@grenade_south_4.png",
-          "hegemony@grenade_south_5.png",
-          "hegemony@grenade_south_6.png",
-          "hegemony@grenade_south_7.png"
-        ]
-      },
-      "work": {
-        "east": [
-          "hegemony@work_east_0.png",
-          "hegemony@work_east_1.png",
-          "hegemony@work_east_2.png",
-          "hegemony@work_east_3.png",
-          "hegemony@work_east_4.png",
-          "hegemony@work_east_5.png",
-          "hegemony@work_east_6.png",
-          "hegemony@work_east_7.png"
-        ],
-        "west": [
-          "hegemony@work_west_0.png",
-          "hegemony@work_west_1.png",
-          "hegemony@work_west_2.png",
-          "hegemony@work_west_3.png",
-          "hegemony@work_west_4.png",
-          "hegemony@work_west_5.png",
-          "hegemony@work_west_6.png",
-          "hegemony@work_west_7.png"
-        ],
-        "north": [
-          "hegemony@work_north_0.png",
-          "hegemony@work_north_1.png",
-          "hegemony@work_north_2.png",
-          "hegemony@work_north_3.png",
-          "hegemony@work_north_4.png",
-          "hegemony@work_north_5.png",
-          "hegemony@work_north_6.png",
-          "hegemony@work_north_7.png"
-        ],
-        "south": [
-          "hegemony@work_south_0.png",
-          "hegemony@work_south_1.png",
-          "hegemony@work_south_2.png",
-          "hegemony@work_south_3.png",
-          "hegemony@work_south_4.png",
-          "hegemony@work_south_5.png",
-          "hegemony@work_south_6.png",
-          "hegemony@work_south_7.png",
-          "hegemony@work_south_8.png"
-        ]
-      },
-      "die": {
-        "east": [
-          "hegemony@die_east_0.png",
-          "hegemony@die_east_1.png",
-          "hegemony@die_east_2.png",
-          "hegemony@die_east_3.png",
-          "hegemony@die_east_4.png",
-          "hegemony@die_east_5.png",
-          "hegemony@die_east_6.png",
-          "hegemony@die_east_7.png"
-        ],
-        "west": [
-          "hegemony@die_west_0.png",
-          "hegemony@die_west_1.png",
-          "hegemony@die_west_2.png",
-          "hegemony@die_west_3.png",
-          "hegemony@die_west_4.png",
-          "hegemony@die_west_5.png",
-          "hegemony@die_west_6.png",
-          "hegemony@die_west_7.png"
-        ],
-        "north": [
-          "hegemony@die_north_0.png",
-          "hegemony@die_north_1.png",
-          "hegemony@die_north_2.png",
-          "hegemony@die_north_3.png",
-          "hegemony@die_north_4.png",
-          "hegemony@die_north_5.png",
-          "hegemony@die_north_6.png",
-          "hegemony@die_north_7.png"
-        ]
-      },
-      "salute": {
-        "east": [
-          "hegemony@salute_east_0.png",
-          "hegemony@salute_east_1.png",
-          "hegemony@salute_east_2.png",
-          "hegemony@salute_east_3.png",
-          "hegemony@salute_east_4.png",
-          "hegemony@salute_east_5.png",
-          "hegemony@salute_east_6.png",
-          "hegemony@salute_east_7.png"
-        ],
-        "west": [
-          "hegemony@salute_west_0.png",
-          "hegemony@salute_west_1.png",
-          "hegemony@salute_west_2.png",
-          "hegemony@salute_west_3.png",
-          "hegemony@salute_west_4.png",
-          "hegemony@salute_west_5.png",
-          "hegemony@salute_west_6.png",
-          "hegemony@salute_west_7.png"
-        ],
-        "south": [
-          "hegemony@salute_south_0.png",
-          "hegemony@salute_south_1.png",
-          "hegemony@salute_south_2.png",
-          "hegemony@salute_south_3.png",
-          "hegemony@salute_south_4.png",
-          "hegemony@salute_south_5.png",
-          "hegemony@salute_south_6.png",
-          "hegemony@salute_south_7.png"
-        ]
-      },
-      "kneel": {
-        "east": [
-          "hegemony@kneel_east_0.png",
-          "hegemony@kneel_east_1.png",
-          "hegemony@kneel_east_2.png",
-          "hegemony@kneel_east_3.png",
-          "hegemony@kneel_east_4.png",
-          "hegemony@kneel_east_5.png",
-          "hegemony@kneel_east_6.png",
-          "hegemony@kneel_east_7.png"
-        ],
-        "west": [
-          "hegemony@kneel_west_0.png",
-          "hegemony@kneel_west_1.png",
-          "hegemony@kneel_west_2.png",
-          "hegemony@kneel_west_3.png",
-          "hegemony@kneel_west_4.png",
-          "hegemony@kneel_west_5.png",
-          "hegemony@kneel_west_6.png",
-          "hegemony@kneel_west_7.png"
-        ],
-        "north": [
-          "hegemony@kneel_north_0.png",
-          "hegemony@kneel_north_1.png",
-          "hegemony@kneel_north_2.png",
-          "hegemony@kneel_north_3.png",
-          "hegemony@kneel_north_4.png",
-          "hegemony@kneel_north_5.png",
-          "hegemony@kneel_north_6.png",
-          "hegemony@kneel_north_7.png"
-        ]
-      },
-      "limp": {
-        "east": [
-          "hegemony@limp_east_0.png",
-          "hegemony@limp_east_1.png",
-          "hegemony@limp_east_2.png",
-          "hegemony@limp_east_3.png",
-          "hegemony@limp_east_4.png",
-          "hegemony@limp_east_5.png",
-          "hegemony@limp_east_6.png",
-          "hegemony@limp_east_7.png",
-          "hegemony@limp_east_8.png"
-        ],
-        "west": [
-          "hegemony@limp_west_0.png",
-          "hegemony@limp_west_1.png",
-          "hegemony@limp_west_2.png",
-          "hegemony@limp_west_3.png",
-          "hegemony@limp_west_4.png",
-          "hegemony@limp_west_5.png",
-          "hegemony@limp_west_6.png",
-          "hegemony@limp_west_7.png",
-          "hegemony@limp_west_8.png"
-        ],
-        "north": [
-          "hegemony@limp_north_0.png",
-          "hegemony@limp_north_1.png",
-          "hegemony@limp_north_2.png",
-          "hegemony@limp_north_3.png",
-          "hegemony@limp_north_4.png",
-          "hegemony@limp_north_5.png",
-          "hegemony@limp_north_6.png",
-          "hegemony@limp_north_7.png",
-          "hegemony@limp_north_8.png"
-        ],
-        "south": [
-          "hegemony@limp_south_0.png",
-          "hegemony@limp_south_1.png",
-          "hegemony@limp_south_2.png",
-          "hegemony@limp_south_3.png",
-          "hegemony@limp_south_4.png",
-          "hegemony@limp_south_5.png",
-          "hegemony@limp_south_6.png",
-          "hegemony@limp_south_7.png",
-          "hegemony@limp_south_8.png"
-        ]
-      },
-      "sit-wounded": {
-        "east": [
-          "hegemony@sit-wounded_east_0.png",
-          "hegemony@sit-wounded_east_1.png",
-          "hegemony@sit-wounded_east_2.png",
-          "hegemony@sit-wounded_east_3.png",
-          "hegemony@sit-wounded_east_4.png",
-          "hegemony@sit-wounded_east_5.png",
-          "hegemony@sit-wounded_east_6.png",
-          "hegemony@sit-wounded_east_7.png"
-        ],
-        "west": [
-          "hegemony@sit-wounded_west_0.png",
-          "hegemony@sit-wounded_west_1.png",
-          "hegemony@sit-wounded_west_2.png",
-          "hegemony@sit-wounded_west_3.png",
-          "hegemony@sit-wounded_west_4.png",
-          "hegemony@sit-wounded_west_5.png",
-          "hegemony@sit-wounded_west_6.png",
-          "hegemony@sit-wounded_west_7.png"
-        ]
-      },
-      "lying-wounded": {
-        "east": [
-          "hegemony@lying-wounded_east_0.png",
-          "hegemony@lying-wounded_east_1.png",
-          "hegemony@lying-wounded_east_2.png",
-          "hegemony@lying-wounded_east_3.png",
-          "hegemony@lying-wounded_east_4.png"
-        ],
-        "west": [
-          "hegemony@lying-wounded_west_0.png",
-          "hegemony@lying-wounded_west_1.png",
-          "hegemony@lying-wounded_west_2.png",
-          "hegemony@lying-wounded_west_3.png",
-          "hegemony@lying-wounded_west_4.png"
-        ],
-        "north": [
-          "hegemony@lying-wounded_north_0.png",
-          "hegemony@lying-wounded_north_1.png",
-          "hegemony@lying-wounded_north_2.png",
-          "hegemony@lying-wounded_north_3.png",
-          "hegemony@lying-wounded_north_4.png"
-        ]
-      },
-      "smoke": {
-        "south": [
-          "hegemony@smoke_south_0.png",
-          "hegemony@smoke_south_1.png",
-          "hegemony@smoke_south_2.png",
-          "hegemony@smoke_south_3.png",
-          "hegemony@smoke_south_4.png",
-          "hegemony@smoke_south_5.png",
-          "hegemony@smoke_south_6.png",
-          "hegemony@smoke_south_7.png",
-          "hegemony@smoke_south_8.png"
-        ]
-      },
-      "warmhands": {
-        "south": [
-          "hegemony@warmhands_south_0.png",
-          "hegemony@warmhands_south_1.png",
-          "hegemony@warmhands_south_2.png",
-          "hegemony@warmhands_south_3.png",
-          "hegemony@warmhands_south_4.png",
-          "hegemony@warmhands_south_5.png",
-          "hegemony@warmhands_south_6.png",
-          "hegemony@warmhands_south_7.png",
-          "hegemony@warmhands_south_8.png"
-        ]
-      },
-      "eat": {
-        "south": [
-          "hegemony@eat_south_0.png",
-          "hegemony@eat_south_1.png",
-          "hegemony@eat_south_2.png",
-          "hegemony@eat_south_3.png",
-          "hegemony@eat_south_4.png",
-          "hegemony@eat_south_5.png",
-          "hegemony@eat_south_6.png",
-          "hegemony@eat_south_7.png",
-          "hegemony@eat_south_8.png"
-        ]
-      },
-      "stamp": {
-        "south": [
-          "hegemony@stamp_south_0.png",
-          "hegemony@stamp_south_1.png",
-          "hegemony@stamp_south_2.png",
-          "hegemony@stamp_south_3.png",
-          "hegemony@stamp_south_4.png",
-          "hegemony@stamp_south_5.png",
-          "hegemony@stamp_south_6.png",
-          "hegemony@stamp_south_7.png",
-          "hegemony@stamp_south_8.png"
-        ]
-      },
-      "wave": {
-        "south": [
-          "hegemony@wave_south_0.png",
-          "hegemony@wave_south_1.png",
-          "hegemony@wave_south_2.png",
-          "hegemony@wave_south_3.png",
-          "hegemony@wave_south_4.png",
-          "hegemony@wave_south_5.png",
-          "hegemony@wave_south_6.png",
-          "hegemony@wave_south_7.png",
-          "hegemony@wave_south_8.png"
-        ]
-      }
-    }
-  },
-  "concord_medic": {
-    "south": "concord_medic_south.png",
-    "south-east": "concord_medic_south-east.png",
-    "east": "concord_medic_east.png",
-    "north-east": "concord_medic_north-east.png",
-    "north": "concord_medic_north.png",
-    "north-west": "concord_medic_north-west.png",
-    "west": "concord_medic_west.png",
-    "south-west": "concord_medic_south-west.png",
-    "anims": {
-      "walk": {
-        "west": [
-          "concord_medic@walk_west_0.png",
-          "concord_medic@walk_west_1.png",
-          "concord_medic@walk_west_2.png",
-          "concord_medic@walk_west_3.png",
-          "concord_medic@walk_west_4.png",
-          "concord_medic@walk_west_5.png"
-        ],
-        "south": [
-          "concord_medic@walk_south_0.png",
-          "concord_medic@walk_south_1.png",
-          "concord_medic@walk_south_2.png",
-          "concord_medic@walk_south_3.png",
-          "concord_medic@walk_south_4.png",
-          "concord_medic@walk_south_5.png"
-        ],
-        "east": [
-          "concord_medic@walk_east_0.png",
-          "concord_medic@walk_east_1.png",
-          "concord_medic@walk_east_2.png",
-          "concord_medic@walk_east_3.png",
-          "concord_medic@walk_east_4.png",
-          "concord_medic@walk_east_5.png"
-        ],
-        "north": [
-          "concord_medic@walk_north_0.png",
-          "concord_medic@walk_north_1.png",
-          "concord_medic@walk_north_2.png",
-          "concord_medic@walk_north_3.png",
-          "concord_medic@walk_north_4.png",
-          "concord_medic@walk_north_5.png"
-        ]
-      },
-      "bandage": {
-        "east": [
-          "concord_medic@bandage_east_0.png",
-          "concord_medic@bandage_east_1.png",
-          "concord_medic@bandage_east_2.png",
-          "concord_medic@bandage_east_3.png",
-          "concord_medic@bandage_east_4.png",
-          "concord_medic@bandage_east_5.png",
-          "concord_medic@bandage_east_6.png"
-        ],
-        "west": [
-          "concord_medic@bandage_west_0.png",
-          "concord_medic@bandage_west_1.png",
-          "concord_medic@bandage_west_2.png",
-          "concord_medic@bandage_west_3.png",
-          "concord_medic@bandage_west_4.png",
-          "concord_medic@bandage_west_5.png",
-          "concord_medic@bandage_west_6.png"
-        ],
-        "south": [
-          "concord_medic@bandage_south_0.png",
-          "concord_medic@bandage_south_1.png",
-          "concord_medic@bandage_south_2.png",
-          "concord_medic@bandage_south_3.png",
-          "concord_medic@bandage_south_4.png",
-          "concord_medic@bandage_south_5.png",
-          "concord_medic@bandage_south_6.png"
-        ]
-      }
-    }
-  },
-  "concord_officer": {
-    "south": "concord_officer_south.png",
-    "south-east": "concord_officer_south-east.png",
-    "east": "concord_officer_east.png",
-    "north-east": "concord_officer_north-east.png",
-    "north": "concord_officer_north.png",
-    "north-west": "concord_officer_north-west.png",
-    "west": "concord_officer_west.png",
-    "south-west": "concord_officer_south-west.png"
-  },
-  "concord_machinegunner": {
-    "south": "concord_machinegunner_south.png",
-    "south-east": "concord_machinegunner_south-east.png",
-    "east": "concord_machinegunner_east.png",
-    "north-east": "concord_machinegunner_north-east.png",
-    "north": "concord_machinegunner_north.png",
-    "north-west": "concord_machinegunner_north-west.png",
-    "west": "concord_machinegunner_west.png",
-    "south-west": "concord_machinegunner_south-west.png",
-    "anims": {
-      "crouch": {
-        "north": [
-          "concord_machinegunner@crouch_north_0.png",
-          "concord_machinegunner@crouch_north_1.png",
-          "concord_machinegunner@crouch_north_2.png",
-          "concord_machinegunner@crouch_north_3.png",
-          "concord_machinegunner@crouch_north_4.png",
-          "concord_machinegunner@crouch_north_5.png",
-          "concord_machinegunner@crouch_north_6.png",
-          "concord_machinegunner@crouch_north_7.png"
-        ]
-      },
-      "fire": {
-        "north": [
-          "concord_machinegunner@fire_north_0.png",
-          "concord_machinegunner@fire_north_1.png",
-          "concord_machinegunner@fire_north_2.png",
-          "concord_machinegunner@fire_north_3.png",
-          "concord_machinegunner@fire_north_4.png",
-          "concord_machinegunner@fire_north_5.png",
-          "concord_machinegunner@fire_north_6.png"
-        ]
-      },
-      "fire-prone": {
-        "east": [
-          "concord_machinegunner@fire-prone_east_0.png",
-          "concord_machinegunner@fire-prone_east_1.png",
-          "concord_machinegunner@fire-prone_east_2.png",
-          "concord_machinegunner@fire-prone_east_3.png"
-        ],
-        "west": [
-          "concord_machinegunner@fire-prone_west_0.png",
-          "concord_machinegunner@fire-prone_west_1.png",
-          "concord_machinegunner@fire-prone_west_2.png",
-          "concord_machinegunner@fire-prone_west_3.png"
-        ]
-      }
-    }
-  },
-  "hegemony_medic": {
-    "south": "hegemony_medic_south.png",
-    "south-east": "hegemony_medic_south-east.png",
-    "east": "hegemony_medic_east.png",
-    "north-east": "hegemony_medic_north-east.png",
-    "north": "hegemony_medic_north.png",
-    "north-west": "hegemony_medic_north-west.png",
-    "west": "hegemony_medic_west.png",
-    "south-west": "hegemony_medic_south-west.png",
-    "anims": {
-      "walk": {
-        "east": [
-          "hegemony_medic@walk_east_0.png",
-          "hegemony_medic@walk_east_1.png",
-          "hegemony_medic@walk_east_2.png",
-          "hegemony_medic@walk_east_3.png",
-          "hegemony_medic@walk_east_4.png",
-          "hegemony_medic@walk_east_5.png"
-        ],
-        "west": [
-          "hegemony_medic@walk_west_0.png",
-          "hegemony_medic@walk_west_1.png",
-          "hegemony_medic@walk_west_2.png",
-          "hegemony_medic@walk_west_3.png",
-          "hegemony_medic@walk_west_4.png",
-          "hegemony_medic@walk_west_5.png"
-        ],
-        "north": [
-          "hegemony_medic@walk_north_0.png",
-          "hegemony_medic@walk_north_1.png",
-          "hegemony_medic@walk_north_2.png",
-          "hegemony_medic@walk_north_3.png",
-          "hegemony_medic@walk_north_4.png",
-          "hegemony_medic@walk_north_5.png"
-        ],
-        "south": [
-          "hegemony_medic@walk_south_0.png",
-          "hegemony_medic@walk_south_1.png",
-          "hegemony_medic@walk_south_2.png",
-          "hegemony_medic@walk_south_3.png",
-          "hegemony_medic@walk_south_4.png",
-          "hegemony_medic@walk_south_5.png"
-        ]
-      },
-      "bandage": {
-        "east": [
-          "hegemony_medic@bandage_east_0.png",
-          "hegemony_medic@bandage_east_1.png",
-          "hegemony_medic@bandage_east_2.png",
-          "hegemony_medic@bandage_east_3.png",
-          "hegemony_medic@bandage_east_4.png",
-          "hegemony_medic@bandage_east_5.png",
-          "hegemony_medic@bandage_east_6.png"
-        ],
-        "west": [
-          "hegemony_medic@bandage_west_0.png",
-          "hegemony_medic@bandage_west_1.png",
-          "hegemony_medic@bandage_west_2.png",
-          "hegemony_medic@bandage_west_3.png",
-          "hegemony_medic@bandage_west_4.png",
-          "hegemony_medic@bandage_west_5.png",
-          "hegemony_medic@bandage_west_6.png"
-        ],
-        "south": [
-          "hegemony_medic@bandage_south_0.png",
-          "hegemony_medic@bandage_south_1.png",
-          "hegemony_medic@bandage_south_2.png",
-          "hegemony_medic@bandage_south_3.png",
-          "hegemony_medic@bandage_south_4.png",
-          "hegemony_medic@bandage_south_5.png",
-          "hegemony_medic@bandage_south_6.png"
-        ]
-      }
-    }
-  },
-  "hegemony_officer": {
-    "south": "hegemony_officer_south.png",
-    "south-east": "hegemony_officer_south-east.png",
-    "east": "hegemony_officer_east.png",
-    "north-east": "hegemony_officer_north-east.png",
-    "north": "hegemony_officer_north.png",
-    "north-west": "hegemony_officer_north-west.png",
-    "west": "hegemony_officer_west.png",
-    "south-west": "hegemony_officer_south-west.png",
-    "anims": {
-      "walk": {
-        "east": [
-          "hegemony_officer@walk_east_0.png",
-          "hegemony_officer@walk_east_1.png",
-          "hegemony_officer@walk_east_2.png",
-          "hegemony_officer@walk_east_3.png",
-          "hegemony_officer@walk_east_4.png",
-          "hegemony_officer@walk_east_5.png",
-          "hegemony_officer@walk_east_6.png",
-          "hegemony_officer@walk_east_7.png",
-          "hegemony_officer@walk_east_8.png"
-        ],
-        "west": [
-          "hegemony_officer@walk_west_0.png",
-          "hegemony_officer@walk_west_1.png",
-          "hegemony_officer@walk_west_2.png",
-          "hegemony_officer@walk_west_3.png",
-          "hegemony_officer@walk_west_4.png",
-          "hegemony_officer@walk_west_5.png",
-          "hegemony_officer@walk_west_6.png",
-          "hegemony_officer@walk_west_7.png",
-          "hegemony_officer@walk_west_8.png"
-        ]
-      }
-    }
-  },
-  "hegemony_machinegunner": {
-    "south": "hegemony_machinegunner_south.png",
-    "south-east": "hegemony_machinegunner_south-east.png",
-    "east": "hegemony_machinegunner_east.png",
-    "north-east": "hegemony_machinegunner_north-east.png",
-    "north": "hegemony_machinegunner_north.png",
-    "north-west": "hegemony_machinegunner_north-west.png",
-    "west": "hegemony_machinegunner_west.png",
-    "south-west": "hegemony_machinegunner_south-west.png",
-    "anims": {
-      "crouch": {
-        "south": [
-          "hegemony_machinegunner@crouch_south_0.png",
-          "hegemony_machinegunner@crouch_south_1.png",
-          "hegemony_machinegunner@crouch_south_2.png",
-          "hegemony_machinegunner@crouch_south_3.png",
-          "hegemony_machinegunner@crouch_south_4.png"
-        ]
-      },
-      "fire": {
-        "south": [
-          "hegemony_machinegunner@fire_south_0.png",
-          "hegemony_machinegunner@fire_south_1.png",
-          "hegemony_machinegunner@fire_south_2.png",
-          "hegemony_machinegunner@fire_south_3.png",
-          "hegemony_machinegunner@fire_south_4.png",
-          "hegemony_machinegunner@fire_south_5.png",
-          "hegemony_machinegunner@fire_south_6.png",
-          "hegemony_machinegunner@fire_south_7.png",
-          "hegemony_machinegunner@fire_south_8.png"
-        ]
-      },
-      "fire-prone": {
-        "east": [
-          "hegemony_machinegunner@fire-prone_east_0.png",
-          "hegemony_machinegunner@fire-prone_east_1.png",
-          "hegemony_machinegunner@fire-prone_east_2.png",
-          "hegemony_machinegunner@fire-prone_east_3.png",
-          "hegemony_machinegunner@fire-prone_east_4.png"
-        ],
-        "west": [
-          "hegemony_machinegunner@fire-prone_west_0.png",
-          "hegemony_machinegunner@fire-prone_west_1.png",
-          "hegemony_machinegunner@fire-prone_west_2.png",
-          "hegemony_machinegunner@fire-prone_west_3.png",
-          "hegemony_machinegunner@fire-prone_west_4.png"
-        ]
-      }
-    }
-  },
-  "concord_cook": {
-    "south": "concord_cook_south.png",
-    "south-east": "concord_cook_south-east.png",
-    "east": "concord_cook_east.png",
-    "north-east": "concord_cook_north-east.png",
-    "north": "concord_cook_north.png",
-    "north-west": "concord_cook_north-west.png",
-    "west": "concord_cook_west.png",
-    "south-west": "concord_cook_south-west.png"
-  },
-  "concord_runner": {
-    "south": "concord_runner_south.png",
-    "south-east": "concord_runner_south-east.png",
-    "east": "concord_runner_east.png",
-    "north-east": "concord_runner_north-east.png",
-    "north": "concord_runner_north.png",
-    "north-west": "concord_runner_north-west.png",
-    "west": "concord_runner_west.png",
-    "south-west": "concord_runner_south-west.png"
-  },
-  "concord_sapper": {
-    "south": "concord_sapper_south.png",
-    "south-east": "concord_sapper_south-east.png",
-    "east": "concord_sapper_east.png",
-    "north-east": "concord_sapper_north-east.png",
-    "north": "concord_sapper_north.png",
-    "north-west": "concord_sapper_north-west.png",
-    "west": "concord_sapper_west.png",
-    "south-west": "concord_sapper_south-west.png"
-  },
-  "concord_signaller": {
-    "south": "concord_signaller_south.png",
-    "south-east": "concord_signaller_south-east.png",
-    "east": "concord_signaller_east.png",
-    "north-east": "concord_signaller_north-east.png",
-    "north": "concord_signaller_north.png",
-    "north-west": "concord_signaller_north-west.png",
-    "west": "concord_signaller_west.png",
-    "south-west": "concord_signaller_south-west.png"
-  },
-  "hegemony_chaplain": {
-    "south": "hegemony_chaplain_south.png",
-    "south-east": "hegemony_chaplain_south-east.png",
-    "east": "hegemony_chaplain_east.png",
-    "north-east": "hegemony_chaplain_north-east.png",
-    "north": "hegemony_chaplain_north.png",
-    "north-west": "hegemony_chaplain_north-west.png",
-    "west": "hegemony_chaplain_west.png",
-    "south-west": "hegemony_chaplain_south-west.png"
-  },
-  "hegemony_cook": {
-    "south": "hegemony_cook_south.png",
-    "south-east": "hegemony_cook_south-east.png",
-    "east": "hegemony_cook_east.png",
-    "north-east": "hegemony_cook_north-east.png",
-    "north": "hegemony_cook_north.png",
-    "north-west": "hegemony_cook_north-west.png",
-    "west": "hegemony_cook_west.png",
-    "south-west": "hegemony_cook_south-west.png"
-  },
-  "hegemony_runner": {
-    "south": "hegemony_runner_south.png",
-    "south-east": "hegemony_runner_south-east.png",
-    "east": "hegemony_runner_east.png",
-    "north-east": "hegemony_runner_north-east.png",
-    "north": "hegemony_runner_north.png",
-    "north-west": "hegemony_runner_north-west.png",
-    "west": "hegemony_runner_west.png",
-    "south-west": "hegemony_runner_south-west.png"
-  },
-  "hegemony_sapper": {
-    "south": "hegemony_sapper_south.png",
-    "south-east": "hegemony_sapper_south-east.png",
-    "east": "hegemony_sapper_east.png",
-    "north-east": "hegemony_sapper_north-east.png",
-    "north": "hegemony_sapper_north.png",
-    "north-west": "hegemony_sapper_north-west.png",
-    "west": "hegemony_sapper_west.png",
-    "south-west": "hegemony_sapper_south-west.png"
-  },
-  "hegemony_sniper": {
-    "south": "hegemony_sniper_south.png",
-    "south-east": "hegemony_sniper_south-east.png",
-    "east": "hegemony_sniper_east.png",
-    "north-east": "hegemony_sniper_north-east.png",
-    "north": "hegemony_sniper_north.png",
-    "north-west": "hegemony_sniper_north-west.png",
-    "west": "hegemony_sniper_west.png",
-    "south-west": "hegemony_sniper_south-west.png",
-    "anims": {
-      "fire": {
-        "south-east": [
-          "hegemony_sniper@fire_south-east_0.png",
-          "hegemony_sniper@fire_south-east_1.png",
-          "hegemony_sniper@fire_south-east_2.png",
-          "hegemony_sniper@fire_south-east_3.png",
-          "hegemony_sniper@fire_south-east_4.png",
-          "hegemony_sniper@fire_south-east_5.png",
-          "hegemony_sniper@fire_south-east_6.png",
-          "hegemony_sniper@fire_south-east_7.png",
-          "hegemony_sniper@fire_south-east_8.png"
-        ],
-        "south": [
-          "hegemony_sniper@fire_south_0.png",
-          "hegemony_sniper@fire_south_1.png",
-          "hegemony_sniper@fire_south_2.png",
-          "hegemony_sniper@fire_south_3.png",
-          "hegemony_sniper@fire_south_4.png",
-          "hegemony_sniper@fire_south_5.png",
-          "hegemony_sniper@fire_south_6.png",
-          "hegemony_sniper@fire_south_7.png",
-          "hegemony_sniper@fire_south_8.png"
-        ]
-      },
-      "fire-side": {
-        "east": [
-          "hegemony_sniper@fire-side_east_0.png",
-          "hegemony_sniper@fire-side_east_1.png",
-          "hegemony_sniper@fire-side_east_2.png",
-          "hegemony_sniper@fire-side_east_3.png",
-          "hegemony_sniper@fire-side_east_4.png",
-          "hegemony_sniper@fire-side_east_5.png",
-          "hegemony_sniper@fire-side_east_6.png",
-          "hegemony_sniper@fire-side_east_7.png",
-          "hegemony_sniper@fire-side_east_8.png"
-        ],
-        "west": [
-          "hegemony_sniper@fire-side_west_0.png",
-          "hegemony_sniper@fire-side_west_1.png",
-          "hegemony_sniper@fire-side_west_2.png",
-          "hegemony_sniper@fire-side_west_3.png",
-          "hegemony_sniper@fire-side_west_4.png",
-          "hegemony_sniper@fire-side_west_5.png",
-          "hegemony_sniper@fire-side_west_6.png",
-          "hegemony_sniper@fire-side_west_7.png",
-          "hegemony_sniper@fire-side_west_8.png"
-        ]
-      }
-    }
-  },
-  "hegemony_signaller": {
-    "south": "hegemony_signaller_south.png",
-    "south-east": "hegemony_signaller_south-east.png",
-    "east": "hegemony_signaller_east.png",
-    "north-east": "hegemony_signaller_north-east.png",
-    "north": "hegemony_signaller_north.png",
-    "north-west": "hegemony_signaller_north-west.png",
-    "west": "hegemony_signaller_west.png",
-    "south-west": "hegemony_signaller_south-west.png"
-  },
-  "concord_chaplain": {
-    "south": "concord_chaplain_south.png",
-    "south-east": "concord_chaplain_south-east.png",
-    "east": "concord_chaplain_east.png",
-    "north-east": "concord_chaplain_north-east.png",
-    "north": "concord_chaplain_north.png",
-    "north-west": "concord_chaplain_north-west.png",
-    "west": "concord_chaplain_west.png",
-    "south-west": "concord_chaplain_south-west.png"
-  },
-  "concord_sniper": {
-    "south": "concord_sniper_south.png",
-    "south-east": "concord_sniper_south-east.png",
-    "east": "concord_sniper_east.png",
-    "north-east": "concord_sniper_north-east.png",
-    "north": "concord_sniper_north.png",
-    "north-west": "concord_sniper_north-west.png",
-    "west": "concord_sniper_west.png",
-    "south-west": "concord_sniper_south-west.png",
-    "anims": {
-      "fire": {
-        "north-east": [
-          "concord_sniper@fire_north-east_0.png",
-          "concord_sniper@fire_north-east_1.png",
-          "concord_sniper@fire_north-east_2.png",
-          "concord_sniper@fire_north-east_3.png",
-          "concord_sniper@fire_north-east_4.png",
-          "concord_sniper@fire_north-east_5.png",
-          "concord_sniper@fire_north-east_6.png",
-          "concord_sniper@fire_north-east_7.png",
-          "concord_sniper@fire_north-east_8.png"
-        ],
-        "north": [
-          "concord_sniper@fire_north_0.png",
-          "concord_sniper@fire_north_1.png",
-          "concord_sniper@fire_north_2.png",
-          "concord_sniper@fire_north_3.png",
-          "concord_sniper@fire_north_4.png",
-          "concord_sniper@fire_north_5.png",
-          "concord_sniper@fire_north_6.png",
-          "concord_sniper@fire_north_7.png",
-          "concord_sniper@fire_north_8.png"
-        ]
-      },
-      "fire-side": {
-        "east": [
-          "concord_sniper@fire-side_east_0.png",
-          "concord_sniper@fire-side_east_1.png",
-          "concord_sniper@fire-side_east_2.png",
-          "concord_sniper@fire-side_east_3.png",
-          "concord_sniper@fire-side_east_4.png",
-          "concord_sniper@fire-side_east_5.png",
-          "concord_sniper@fire-side_east_6.png",
-          "concord_sniper@fire-side_east_7.png",
-          "concord_sniper@fire-side_east_8.png"
-        ],
-        "west": [
-          "concord_sniper@fire-side_west_0.png",
-          "concord_sniper@fire-side_west_1.png",
-          "concord_sniper@fire-side_west_2.png",
-          "concord_sniper@fire-side_west_3.png",
-          "concord_sniper@fire-side_west_4.png",
-          "concord_sniper@fire-side_west_5.png",
-          "concord_sniper@fire-side_west_6.png",
-          "concord_sniper@fire-side_west_7.png",
-          "concord_sniper@fire-side_west_8.png"
-        ]
-      }
-    }
-  },
-  "_v": "1a1bbfcce86",
-  "hegemony_pilot": {
-    "south": "hegemony_pilot_south.png",
-    "south-east": "hegemony_pilot_south-east.png",
-    "east": "hegemony_pilot_east.png",
-    "north-east": "hegemony_pilot_north-east.png",
-    "north": "hegemony_pilot_north.png",
-    "north-west": "hegemony_pilot_north-west.png",
-    "west": "hegemony_pilot_west.png",
-    "south-west": "hegemony_pilot_south-west.png",
-    "anims": {
-      "walk": {
-        "south": [
-          "hegemony_pilot@walk_south_0.png",
-          "hegemony_pilot@walk_south_1.png",
-          "hegemony_pilot@walk_south_2.png",
-          "hegemony_pilot@walk_south_3.png",
-          "hegemony_pilot@walk_south_4.png",
-          "hegemony_pilot@walk_south_5.png"
-        ],
-        "north": [
-          "hegemony_pilot@walk_north_0.png",
-          "hegemony_pilot@walk_north_1.png",
-          "hegemony_pilot@walk_north_2.png",
-          "hegemony_pilot@walk_north_3.png",
-          "hegemony_pilot@walk_north_4.png",
-          "hegemony_pilot@walk_north_5.png"
-        ],
-        "east": [
-          "hegemony_pilot@walk_east_0.png",
-          "hegemony_pilot@walk_east_1.png",
-          "hegemony_pilot@walk_east_2.png",
-          "hegemony_pilot@walk_east_3.png",
-          "hegemony_pilot@walk_east_4.png",
-          "hegemony_pilot@walk_east_5.png"
-        ],
-        "west": [
-          "hegemony_pilot@walk_west_0.png",
-          "hegemony_pilot@walk_west_1.png",
-          "hegemony_pilot@walk_west_2.png",
-          "hegemony_pilot@walk_west_3.png",
-          "hegemony_pilot@walk_west_4.png",
-          "hegemony_pilot@walk_west_5.png"
-        ]
-      }
-    }
-  },
-  "concord_pilot": {
-    "south": "concord_pilot_south.png",
-    "south-east": "concord_pilot_south-east.png",
-    "east": "concord_pilot_east.png",
-    "north-east": "concord_pilot_north-east.png",
-    "north": "concord_pilot_north.png",
-    "north-west": "concord_pilot_north-west.png",
-    "west": "concord_pilot_west.png",
-    "south-west": "concord_pilot_south-west.png",
-    "anims": {
-      "walk": {
-        "south": [
-          "concord_pilot@walk_south_0.png",
-          "concord_pilot@walk_south_1.png",
-          "concord_pilot@walk_south_2.png",
-          "concord_pilot@walk_south_3.png",
-          "concord_pilot@walk_south_4.png",
-          "concord_pilot@walk_south_5.png"
-        ],
-        "north": [
-          "concord_pilot@walk_north_0.png",
-          "concord_pilot@walk_north_1.png",
-          "concord_pilot@walk_north_2.png",
-          "concord_pilot@walk_north_3.png",
-          "concord_pilot@walk_north_4.png",
-          "concord_pilot@walk_north_5.png"
-        ],
-        "east": [
-          "concord_pilot@walk_east_0.png",
-          "concord_pilot@walk_east_1.png",
-          "concord_pilot@walk_east_2.png",
-          "concord_pilot@walk_east_3.png",
-          "concord_pilot@walk_east_4.png",
-          "concord_pilot@walk_east_5.png"
-        ],
-        "west": [
-          "concord_pilot@walk_west_0.png",
-          "concord_pilot@walk_west_1.png",
-          "concord_pilot@walk_west_2.png",
-          "concord_pilot@walk_west_3.png",
-          "concord_pilot@walk_west_4.png",
-          "concord_pilot@walk_west_5.png"
-        ]
-      }
-    }
-  },
-  "leader_vane": {
-    "south": "leader_vane_south.png",
-    "south-east": "leader_vane_south-east.png",
-    "east": "leader_vane_east.png",
-    "north-east": "leader_vane_north-east.png",
-    "north": "leader_vane_north.png",
-    "north-west": "leader_vane_north-west.png",
-    "west": "leader_vane_west.png",
-    "south-west": "leader_vane_south-west.png"
-  },
-  "leader_hale": {
-    "south": "leader_hale_south.png",
-    "south-east": "leader_hale_south-east.png",
-    "east": "leader_hale_east.png",
-    "north-east": "leader_hale_north-east.png",
-    "north": "leader_hale_north.png",
-    "north-west": "leader_hale_north-west.png",
-    "west": "leader_hale_west.png",
-    "south-west": "leader_hale_south-west.png"
+ "concord": {
+  "south": "concord_south.png",
+  "south-east": "concord_south-east.png",
+  "east": "concord_east.png",
+  "north-east": "concord_north-east.png",
+  "north": "concord_north.png",
+  "north-west": "concord_north-west.png",
+  "west": "concord_west.png",
+  "south-west": "concord_south-west.png",
+  "anims": {
+   "fire": {
+    "north-east": [
+     "concord@fire_north-east_0.png",
+     "concord@fire_north-east_1.png",
+     "concord@fire_north-east_2.png",
+     "concord@fire_north-east_3.png",
+     "concord@fire_north-east_4.png",
+     "concord@fire_north-east_5.png",
+     "concord@fire_north-east_6.png",
+     "concord@fire_north-east_7.png",
+     "concord@fire_north-east_8.png"
+    ],
+    "north": [
+     "concord@fire_north_0.png",
+     "concord@fire_north_1.png",
+     "concord@fire_north_2.png",
+     "concord@fire_north_3.png",
+     "concord@fire_north_4.png",
+     "concord@fire_north_5.png",
+     "concord@fire_north_6.png",
+     "concord@fire_north_7.png",
+     "concord@fire_north_8.png"
+    ]
+   },
+   "fall": {
+    "south": [
+     "concord@fall_south_0.png",
+     "concord@fall_south_1.png",
+     "concord@fall_south_2.png",
+     "concord@fall_south_3.png",
+     "concord@fall_south_4.png",
+     "concord@fall_south_5.png",
+     "concord@fall_south_6.png"
+    ]
+   },
+   "walk": {
+    "east": [
+     "concord@walk_east_0.png",
+     "concord@walk_east_1.png",
+     "concord@walk_east_2.png",
+     "concord@walk_east_3.png",
+     "concord@walk_east_4.png",
+     "concord@walk_east_5.png"
+    ],
+    "west": [
+     "concord@walk_west_0.png",
+     "concord@walk_west_1.png",
+     "concord@walk_west_2.png",
+     "concord@walk_west_3.png",
+     "concord@walk_west_4.png",
+     "concord@walk_west_5.png"
+    ],
+    "south": [
+     "concord@walk_south_0.png",
+     "concord@walk_south_1.png",
+     "concord@walk_south_2.png",
+     "concord@walk_south_3.png",
+     "concord@walk_south_4.png",
+     "concord@walk_south_5.png",
+     "concord@walk_south_6.png",
+     "concord@walk_south_7.png"
+    ],
+    "north": [
+     "concord@walk_north_0.png",
+     "concord@walk_north_1.png",
+     "concord@walk_north_2.png",
+     "concord@walk_north_3.png",
+     "concord@walk_north_4.png",
+     "concord@walk_north_5.png"
+    ]
+   },
+   "idle": {
+    "south": [
+     "concord@idle_south_0.png",
+     "concord@idle_south_1.png",
+     "concord@idle_south_2.png",
+     "concord@idle_south_3.png",
+     "concord@idle_south_4.png",
+     "concord@idle_south_5.png",
+     "concord@idle_south_6.png",
+     "concord@idle_south_7.png"
+    ],
+    "north": [
+     "concord@idle_north_0.png",
+     "concord@idle_north_1.png",
+     "concord@idle_north_2.png",
+     "concord@idle_north_3.png",
+     "concord@idle_north_4.png",
+     "concord@idle_north_5.png",
+     "concord@idle_north_6.png",
+     "concord@idle_north_7.png"
+    ]
+   },
+   "crawl": {
+    "east": [
+     "concord@crawl_east_0.png",
+     "concord@crawl_east_1.png",
+     "concord@crawl_east_2.png",
+     "concord@crawl_east_3.png",
+     "concord@crawl_east_4.png",
+     "concord@crawl_east_5.png",
+     "concord@crawl_east_6.png",
+     "concord@crawl_east_7.png",
+     "concord@crawl_east_8.png"
+    ],
+    "west": [
+     "concord@crawl_west_0.png",
+     "concord@crawl_west_1.png",
+     "concord@crawl_west_2.png",
+     "concord@crawl_west_3.png",
+     "concord@crawl_west_4.png",
+     "concord@crawl_west_5.png",
+     "concord@crawl_west_6.png",
+     "concord@crawl_west_7.png",
+     "concord@crawl_west_8.png"
+    ],
+    "north": [
+     "concord@crawl_north_0.png",
+     "concord@crawl_north_1.png",
+     "concord@crawl_north_2.png",
+     "concord@crawl_north_3.png",
+     "concord@crawl_north_4.png",
+     "concord@crawl_north_5.png",
+     "concord@crawl_north_6.png",
+     "concord@crawl_north_7.png",
+     "concord@crawl_north_8.png"
+    ],
+    "south": [
+     "concord@crawl_south_0.png",
+     "concord@crawl_south_1.png",
+     "concord@crawl_south_2.png",
+     "concord@crawl_south_3.png",
+     "concord@crawl_south_4.png",
+     "concord@crawl_south_5.png",
+     "concord@crawl_south_6.png",
+     "concord@crawl_south_7.png",
+     "concord@crawl_south_8.png"
+    ]
+   },
+   "prone": {
+    "east": [
+     "concord@prone_east_0.png",
+     "concord@prone_east_1.png",
+     "concord@prone_east_2.png",
+     "concord@prone_east_3.png",
+     "concord@prone_east_4.png",
+     "concord@prone_east_5.png",
+     "concord@prone_east_6.png"
+    ],
+    "west": [
+     "concord@prone_west_0.png",
+     "concord@prone_west_1.png",
+     "concord@prone_west_2.png",
+     "concord@prone_west_3.png",
+     "concord@prone_west_4.png",
+     "concord@prone_west_5.png",
+     "concord@prone_west_6.png"
+    ],
+    "north": [
+     "concord@prone_north_0.png",
+     "concord@prone_north_1.png",
+     "concord@prone_north_2.png",
+     "concord@prone_north_3.png",
+     "concord@prone_north_4.png",
+     "concord@prone_north_5.png",
+     "concord@prone_north_6.png",
+     "concord@prone_north_7.png"
+    ],
+    "south": [
+     "concord@prone_south_0.png",
+     "concord@prone_south_1.png",
+     "concord@prone_south_2.png",
+     "concord@prone_south_3.png",
+     "concord@prone_south_4.png",
+     "concord@prone_south_5.png",
+     "concord@prone_south_6.png",
+     "concord@prone_south_7.png",
+     "concord@prone_south_8.png"
+    ]
+   },
+   "run": {
+    "east": [
+     "concord@run_east_3.png",
+     "concord@run_east_4.png",
+     "concord@run_east_5.png",
+     "concord@run_east_6.png",
+     "concord@run_east_7.png",
+     "concord@run_east_8.png"
+    ],
+    "west": [
+     "concord@run_west_3.png",
+     "concord@run_west_4.png",
+     "concord@run_west_5.png",
+     "concord@run_west_6.png",
+     "concord@run_west_7.png",
+     "concord@run_west_8.png"
+    ],
+    "north": [
+     "concord@run_north_0.png",
+     "concord@run_north_1.png",
+     "concord@run_north_2.png",
+     "concord@run_north_3.png",
+     "concord@run_north_4.png",
+     "concord@run_north_5.png",
+     "concord@run_north_6.png",
+     "concord@run_north_7.png"
+    ],
+    "south": [
+     "concord@run_south_0.png",
+     "concord@run_south_1.png",
+     "concord@run_south_2.png",
+     "concord@run_south_3.png",
+     "concord@run_south_4.png",
+     "concord@run_south_5.png",
+     "concord@run_south_6.png",
+     "concord@run_south_7.png"
+    ]
+   },
+   "duck": {
+    "east": [
+     "concord@duck_east_0.png",
+     "concord@duck_east_1.png",
+     "concord@duck_east_2.png",
+     "concord@duck_east_3.png",
+     "concord@duck_east_4.png",
+     "concord@duck_east_5.png",
+     "concord@duck_east_6.png",
+     "concord@duck_east_7.png"
+    ],
+    "west": [
+     "concord@duck_west_0.png",
+     "concord@duck_west_1.png",
+     "concord@duck_west_2.png",
+     "concord@duck_west_3.png",
+     "concord@duck_west_4.png",
+     "concord@duck_west_5.png",
+     "concord@duck_west_6.png",
+     "concord@duck_west_7.png"
+    ],
+    "north": [
+     "concord@duck_north_0.png",
+     "concord@duck_north_1.png",
+     "concord@duck_north_2.png",
+     "concord@duck_north_3.png",
+     "concord@duck_north_4.png",
+     "concord@duck_north_5.png",
+     "concord@duck_north_6.png",
+     "concord@duck_north_7.png"
+    ],
+    "south": [
+     "concord@duck_south_0.png",
+     "concord@duck_south_1.png",
+     "concord@duck_south_2.png",
+     "concord@duck_south_3.png",
+     "concord@duck_south_4.png",
+     "concord@duck_south_5.png",
+     "concord@duck_south_6.png",
+     "concord@duck_south_7.png"
+    ]
+   },
+   "grenade": {
+    "east": [
+     "concord@grenade_east_0.png",
+     "concord@grenade_east_1.png",
+     "concord@grenade_east_2.png",
+     "concord@grenade_east_3.png",
+     "concord@grenade_east_4.png",
+     "concord@grenade_east_5.png",
+     "concord@grenade_east_6.png",
+     "concord@grenade_east_7.png"
+    ],
+    "west": [
+     "concord@grenade_west_0.png",
+     "concord@grenade_west_1.png",
+     "concord@grenade_west_2.png",
+     "concord@grenade_west_3.png",
+     "concord@grenade_west_4.png",
+     "concord@grenade_west_5.png",
+     "concord@grenade_west_6.png",
+     "concord@grenade_west_7.png"
+    ],
+    "north": [
+     "concord@grenade_north_0.png",
+     "concord@grenade_north_1.png",
+     "concord@grenade_north_2.png",
+     "concord@grenade_north_3.png",
+     "concord@grenade_north_4.png",
+     "concord@grenade_north_5.png",
+     "concord@grenade_north_6.png",
+     "concord@grenade_north_7.png"
+    ],
+    "south": [
+     "concord@grenade_south_0.png",
+     "concord@grenade_south_1.png",
+     "concord@grenade_south_2.png",
+     "concord@grenade_south_3.png",
+     "concord@grenade_south_4.png",
+     "concord@grenade_south_5.png",
+     "concord@grenade_south_6.png",
+     "concord@grenade_south_7.png"
+    ]
+   },
+   "work": {
+    "east": [
+     "concord@work_east_0.png",
+     "concord@work_east_1.png",
+     "concord@work_east_2.png",
+     "concord@work_east_3.png",
+     "concord@work_east_4.png",
+     "concord@work_east_5.png",
+     "concord@work_east_6.png",
+     "concord@work_east_7.png"
+    ],
+    "west": [
+     "concord@work_west_0.png",
+     "concord@work_west_1.png",
+     "concord@work_west_2.png",
+     "concord@work_west_3.png",
+     "concord@work_west_4.png",
+     "concord@work_west_5.png",
+     "concord@work_west_6.png",
+     "concord@work_west_7.png"
+    ],
+    "north": [
+     "concord@work_north_0.png",
+     "concord@work_north_1.png",
+     "concord@work_north_2.png",
+     "concord@work_north_3.png",
+     "concord@work_north_4.png",
+     "concord@work_north_5.png",
+     "concord@work_north_6.png",
+     "concord@work_north_7.png",
+     "concord@work_north_8.png"
+    ],
+    "south": [
+     "concord@work_south_0.png",
+     "concord@work_south_1.png",
+     "concord@work_south_2.png",
+     "concord@work_south_3.png",
+     "concord@work_south_4.png",
+     "concord@work_south_5.png",
+     "concord@work_south_6.png",
+     "concord@work_south_7.png"
+    ]
+   },
+   "die": {
+    "east": [
+     "concord@die_east_0.png",
+     "concord@die_east_1.png",
+     "concord@die_east_2.png",
+     "concord@die_east_3.png",
+     "concord@die_east_4.png",
+     "concord@die_east_5.png",
+     "concord@die_east_6.png",
+     "concord@die_east_7.png"
+    ],
+    "west": [
+     "concord@die_west_0.png",
+     "concord@die_west_1.png",
+     "concord@die_west_2.png",
+     "concord@die_west_3.png",
+     "concord@die_west_4.png",
+     "concord@die_west_5.png",
+     "concord@die_west_6.png",
+     "concord@die_west_7.png"
+    ],
+    "north": [
+     "concord@die_north_0.png",
+     "concord@die_north_1.png",
+     "concord@die_north_2.png",
+     "concord@die_north_3.png",
+     "concord@die_north_4.png",
+     "concord@die_north_5.png",
+     "concord@die_north_6.png",
+     "concord@die_north_7.png"
+    ]
+   },
+   "salute": {
+    "east": [
+     "concord@salute_east_0.png",
+     "concord@salute_east_1.png",
+     "concord@salute_east_2.png",
+     "concord@salute_east_3.png",
+     "concord@salute_east_4.png",
+     "concord@salute_east_5.png",
+     "concord@salute_east_6.png",
+     "concord@salute_east_7.png"
+    ],
+    "west": [
+     "concord@salute_west_0.png",
+     "concord@salute_west_1.png",
+     "concord@salute_west_2.png",
+     "concord@salute_west_3.png",
+     "concord@salute_west_4.png",
+     "concord@salute_west_5.png",
+     "concord@salute_west_6.png",
+     "concord@salute_west_7.png"
+    ],
+    "south": [
+     "concord@salute_south_0.png",
+     "concord@salute_south_1.png",
+     "concord@salute_south_2.png",
+     "concord@salute_south_3.png",
+     "concord@salute_south_4.png",
+     "concord@salute_south_5.png",
+     "concord@salute_south_6.png",
+     "concord@salute_south_7.png"
+    ]
+   },
+   "kneel": {
+    "east": [
+     "concord@kneel_east_0.png",
+     "concord@kneel_east_1.png",
+     "concord@kneel_east_2.png",
+     "concord@kneel_east_3.png",
+     "concord@kneel_east_4.png",
+     "concord@kneel_east_5.png",
+     "concord@kneel_east_6.png",
+     "concord@kneel_east_7.png"
+    ],
+    "west": [
+     "concord@kneel_west_0.png",
+     "concord@kneel_west_1.png",
+     "concord@kneel_west_2.png",
+     "concord@kneel_west_3.png",
+     "concord@kneel_west_4.png",
+     "concord@kneel_west_5.png",
+     "concord@kneel_west_6.png",
+     "concord@kneel_west_7.png"
+    ],
+    "north": [
+     "concord@kneel_north_0.png",
+     "concord@kneel_north_1.png",
+     "concord@kneel_north_2.png",
+     "concord@kneel_north_3.png",
+     "concord@kneel_north_4.png",
+     "concord@kneel_north_5.png",
+     "concord@kneel_north_6.png",
+     "concord@kneel_north_7.png"
+    ]
+   },
+   "limp": {
+    "east": [
+     "concord@limp_east_0.png",
+     "concord@limp_east_1.png",
+     "concord@limp_east_2.png",
+     "concord@limp_east_3.png",
+     "concord@limp_east_4.png",
+     "concord@limp_east_5.png",
+     "concord@limp_east_6.png",
+     "concord@limp_east_7.png",
+     "concord@limp_east_8.png"
+    ],
+    "west": [
+     "concord@limp_west_0.png",
+     "concord@limp_west_1.png",
+     "concord@limp_west_2.png",
+     "concord@limp_west_3.png",
+     "concord@limp_west_4.png",
+     "concord@limp_west_5.png",
+     "concord@limp_west_6.png",
+     "concord@limp_west_7.png",
+     "concord@limp_west_8.png"
+    ],
+    "north": [
+     "concord@limp_north_0.png",
+     "concord@limp_north_1.png",
+     "concord@limp_north_2.png",
+     "concord@limp_north_3.png",
+     "concord@limp_north_4.png",
+     "concord@limp_north_5.png",
+     "concord@limp_north_6.png",
+     "concord@limp_north_7.png",
+     "concord@limp_north_8.png"
+    ],
+    "south": [
+     "concord@limp_south_0.png",
+     "concord@limp_south_1.png",
+     "concord@limp_south_2.png",
+     "concord@limp_south_3.png",
+     "concord@limp_south_4.png",
+     "concord@limp_south_5.png",
+     "concord@limp_south_6.png",
+     "concord@limp_south_7.png",
+     "concord@limp_south_8.png"
+    ]
+   },
+   "sit-wounded": {
+    "east": [
+     "concord@sit-wounded_east_0.png",
+     "concord@sit-wounded_east_1.png",
+     "concord@sit-wounded_east_2.png",
+     "concord@sit-wounded_east_3.png",
+     "concord@sit-wounded_east_4.png",
+     "concord@sit-wounded_east_5.png",
+     "concord@sit-wounded_east_6.png",
+     "concord@sit-wounded_east_7.png"
+    ],
+    "west": [
+     "concord@sit-wounded_west_0.png",
+     "concord@sit-wounded_west_1.png",
+     "concord@sit-wounded_west_2.png",
+     "concord@sit-wounded_west_3.png",
+     "concord@sit-wounded_west_4.png",
+     "concord@sit-wounded_west_5.png",
+     "concord@sit-wounded_west_6.png",
+     "concord@sit-wounded_west_7.png"
+    ]
+   },
+   "lying-wounded": {
+    "east": [
+     "concord@lying-wounded_east_0.png",
+     "concord@lying-wounded_east_1.png",
+     "concord@lying-wounded_east_2.png",
+     "concord@lying-wounded_east_3.png",
+     "concord@lying-wounded_east_4.png"
+    ],
+    "west": [
+     "concord@lying-wounded_west_0.png",
+     "concord@lying-wounded_west_1.png",
+     "concord@lying-wounded_west_2.png",
+     "concord@lying-wounded_west_3.png",
+     "concord@lying-wounded_west_4.png"
+    ],
+    "north": [
+     "concord@lying-wounded_north_0.png",
+     "concord@lying-wounded_north_1.png",
+     "concord@lying-wounded_north_2.png",
+     "concord@lying-wounded_north_3.png",
+     "concord@lying-wounded_north_4.png"
+    ]
+   },
+   "smoke": {
+    "north": [
+     "concord@smoke_north_0.png",
+     "concord@smoke_north_1.png",
+     "concord@smoke_north_2.png",
+     "concord@smoke_north_3.png",
+     "concord@smoke_north_4.png",
+     "concord@smoke_north_5.png",
+     "concord@smoke_north_6.png",
+     "concord@smoke_north_7.png",
+     "concord@smoke_north_8.png"
+    ]
+   },
+   "warmhands": {
+    "north": [
+     "concord@warmhands_north_0.png",
+     "concord@warmhands_north_1.png",
+     "concord@warmhands_north_2.png",
+     "concord@warmhands_north_3.png",
+     "concord@warmhands_north_4.png",
+     "concord@warmhands_north_5.png",
+     "concord@warmhands_north_6.png",
+     "concord@warmhands_north_7.png",
+     "concord@warmhands_north_8.png"
+    ]
+   },
+   "eat": {
+    "north": [
+     "concord@eat_north_0.png",
+     "concord@eat_north_1.png",
+     "concord@eat_north_2.png",
+     "concord@eat_north_3.png",
+     "concord@eat_north_4.png",
+     "concord@eat_north_5.png",
+     "concord@eat_north_6.png",
+     "concord@eat_north_7.png",
+     "concord@eat_north_8.png"
+    ]
+   },
+   "stamp": {
+    "north": [
+     "concord@stamp_north_0.png",
+     "concord@stamp_north_1.png",
+     "concord@stamp_north_2.png",
+     "concord@stamp_north_3.png",
+     "concord@stamp_north_4.png",
+     "concord@stamp_north_5.png",
+     "concord@stamp_north_6.png",
+     "concord@stamp_north_7.png",
+     "concord@stamp_north_8.png"
+    ]
+   },
+   "wave": {
+    "north": [
+     "concord@wave_north_0.png",
+     "concord@wave_north_1.png",
+     "concord@wave_north_2.png",
+     "concord@wave_north_3.png",
+     "concord@wave_north_4.png",
+     "concord@wave_north_5.png",
+     "concord@wave_north_6.png",
+     "concord@wave_north_7.png",
+     "concord@wave_north_8.png"
+    ]
+   }
   }
+ },
+ "hegemony": {
+  "south": "hegemony_south.png",
+  "south-east": "hegemony_south-east.png",
+  "east": "hegemony_east.png",
+  "north-east": "hegemony_north-east.png",
+  "north": "hegemony_north.png",
+  "north-west": "hegemony_north-west.png",
+  "west": "hegemony_west.png",
+  "south-west": "hegemony_south-west.png",
+  "anims": {
+   "fire": {
+    "south-east": [
+     "hegemony@fire_south-east_0.png",
+     "hegemony@fire_south-east_1.png",
+     "hegemony@fire_south-east_2.png",
+     "hegemony@fire_south-east_3.png",
+     "hegemony@fire_south-east_4.png",
+     "hegemony@fire_south-east_5.png",
+     "hegemony@fire_south-east_6.png",
+     "hegemony@fire_south-east_7.png"
+    ],
+    "south": [
+     "hegemony@fire_south_0.png",
+     "hegemony@fire_south_1.png",
+     "hegemony@fire_south_2.png",
+     "hegemony@fire_south_3.png",
+     "hegemony@fire_south_4.png",
+     "hegemony@fire_south_5.png",
+     "hegemony@fire_south_6.png",
+     "hegemony@fire_south_7.png",
+     "hegemony@fire_south_8.png"
+    ]
+   },
+   "idle": {
+    "north": [
+     "hegemony@idle_north_0.png",
+     "hegemony@idle_north_1.png",
+     "hegemony@idle_north_2.png",
+     "hegemony@idle_north_3.png"
+    ],
+    "south": [
+     "hegemony@idle_south_0.png",
+     "hegemony@idle_south_1.png",
+     "hegemony@idle_south_2.png",
+     "hegemony@idle_south_3.png"
+    ]
+   },
+   "walk": {
+    "north": [
+     "hegemony@walk_north_0.png",
+     "hegemony@walk_north_1.png",
+     "hegemony@walk_north_2.png",
+     "hegemony@walk_north_3.png",
+     "hegemony@walk_north_4.png",
+     "hegemony@walk_north_5.png",
+     "hegemony@walk_north_6.png",
+     "hegemony@walk_north_7.png",
+     "hegemony@walk_north_8.png"
+    ],
+    "south": [
+     "hegemony@walk_south_0.png",
+     "hegemony@walk_south_1.png",
+     "hegemony@walk_south_2.png",
+     "hegemony@walk_south_3.png",
+     "hegemony@walk_south_4.png",
+     "hegemony@walk_south_5.png",
+     "hegemony@walk_south_6.png",
+     "hegemony@walk_south_7.png"
+    ],
+    "west": [
+     "hegemony@walk_west_0.png",
+     "hegemony@walk_west_1.png",
+     "hegemony@walk_west_2.png",
+     "hegemony@walk_west_3.png",
+     "hegemony@walk_west_4.png",
+     "hegemony@walk_west_5.png"
+    ],
+    "east": [
+     "hegemony@walk_east_0.png",
+     "hegemony@walk_east_1.png",
+     "hegemony@walk_east_2.png",
+     "hegemony@walk_east_3.png",
+     "hegemony@walk_east_4.png",
+     "hegemony@walk_east_5.png"
+    ]
+   },
+   "fall": {
+    "south": [
+     "hegemony@fall_south_0.png",
+     "hegemony@fall_south_1.png",
+     "hegemony@fall_south_2.png",
+     "hegemony@fall_south_3.png",
+     "hegemony@fall_south_4.png",
+     "hegemony@fall_south_5.png",
+     "hegemony@fall_south_6.png"
+    ]
+   },
+   "crawl": {
+    "east": [
+     "hegemony@crawl_east_0.png",
+     "hegemony@crawl_east_1.png",
+     "hegemony@crawl_east_2.png",
+     "hegemony@crawl_east_3.png",
+     "hegemony@crawl_east_4.png",
+     "hegemony@crawl_east_5.png",
+     "hegemony@crawl_east_6.png",
+     "hegemony@crawl_east_7.png",
+     "hegemony@crawl_east_8.png"
+    ],
+    "west": [
+     "hegemony@crawl_west_0.png",
+     "hegemony@crawl_west_1.png",
+     "hegemony@crawl_west_2.png",
+     "hegemony@crawl_west_3.png",
+     "hegemony@crawl_west_4.png",
+     "hegemony@crawl_west_5.png",
+     "hegemony@crawl_west_6.png",
+     "hegemony@crawl_west_7.png",
+     "hegemony@crawl_west_8.png"
+    ],
+    "north": [
+     "hegemony@crawl_north_0.png",
+     "hegemony@crawl_north_1.png",
+     "hegemony@crawl_north_2.png",
+     "hegemony@crawl_north_3.png",
+     "hegemony@crawl_north_4.png",
+     "hegemony@crawl_north_5.png",
+     "hegemony@crawl_north_6.png",
+     "hegemony@crawl_north_7.png",
+     "hegemony@crawl_north_8.png"
+    ],
+    "south": [
+     "hegemony@crawl_south_0.png",
+     "hegemony@crawl_south_1.png",
+     "hegemony@crawl_south_2.png",
+     "hegemony@crawl_south_3.png",
+     "hegemony@crawl_south_4.png",
+     "hegemony@crawl_south_5.png",
+     "hegemony@crawl_south_6.png",
+     "hegemony@crawl_south_7.png",
+     "hegemony@crawl_south_8.png"
+    ]
+   },
+   "prone": {
+    "east": [
+     "hegemony@prone_east_0.png",
+     "hegemony@prone_east_1.png",
+     "hegemony@prone_east_2.png",
+     "hegemony@prone_east_3.png",
+     "hegemony@prone_east_4.png",
+     "hegemony@prone_east_5.png",
+     "hegemony@prone_east_6.png"
+    ],
+    "west": [
+     "hegemony@prone_west_0.png",
+     "hegemony@prone_west_1.png",
+     "hegemony@prone_west_2.png",
+     "hegemony@prone_west_3.png",
+     "hegemony@prone_west_4.png",
+     "hegemony@prone_west_5.png",
+     "hegemony@prone_west_6.png"
+    ],
+    "north": [
+     "hegemony@prone_north_0.png",
+     "hegemony@prone_north_1.png",
+     "hegemony@prone_north_2.png",
+     "hegemony@prone_north_3.png",
+     "hegemony@prone_north_4.png",
+     "hegemony@prone_north_5.png",
+     "hegemony@prone_north_6.png",
+     "hegemony@prone_north_7.png"
+    ],
+    "south": [
+     "hegemony@prone_south_0.png",
+     "hegemony@prone_south_1.png",
+     "hegemony@prone_south_2.png",
+     "hegemony@prone_south_3.png",
+     "hegemony@prone_south_4.png",
+     "hegemony@prone_south_5.png",
+     "hegemony@prone_south_6.png",
+     "hegemony@prone_south_7.png",
+     "hegemony@prone_south_8.png"
+    ]
+   },
+   "run": {
+    "east": [
+     "hegemony@run_east_0.png",
+     "hegemony@run_east_1.png",
+     "hegemony@run_east_2.png",
+     "hegemony@run_east_3.png",
+     "hegemony@run_east_4.png",
+     "hegemony@run_east_5.png",
+     "hegemony@run_east_6.png",
+     "hegemony@run_east_7.png"
+    ],
+    "west": [
+     "hegemony@run_west_0.png",
+     "hegemony@run_west_1.png",
+     "hegemony@run_west_2.png",
+     "hegemony@run_west_3.png",
+     "hegemony@run_west_4.png",
+     "hegemony@run_west_5.png",
+     "hegemony@run_west_6.png",
+     "hegemony@run_west_7.png"
+    ],
+    "north": [
+     "hegemony@run_north_0.png",
+     "hegemony@run_north_1.png",
+     "hegemony@run_north_2.png",
+     "hegemony@run_north_3.png",
+     "hegemony@run_north_4.png",
+     "hegemony@run_north_5.png",
+     "hegemony@run_north_6.png",
+     "hegemony@run_north_7.png",
+     "hegemony@run_north_8.png"
+    ],
+    "south": [
+     "hegemony@run_south_0.png",
+     "hegemony@run_south_1.png",
+     "hegemony@run_south_2.png",
+     "hegemony@run_south_3.png",
+     "hegemony@run_south_4.png",
+     "hegemony@run_south_5.png",
+     "hegemony@run_south_6.png",
+     "hegemony@run_south_7.png"
+    ]
+   },
+   "duck": {
+    "east": [
+     "hegemony@duck_east_0.png",
+     "hegemony@duck_east_1.png",
+     "hegemony@duck_east_2.png",
+     "hegemony@duck_east_3.png",
+     "hegemony@duck_east_4.png",
+     "hegemony@duck_east_5.png",
+     "hegemony@duck_east_6.png",
+     "hegemony@duck_east_7.png"
+    ],
+    "west": [
+     "hegemony@duck_west_0.png",
+     "hegemony@duck_west_1.png",
+     "hegemony@duck_west_2.png",
+     "hegemony@duck_west_3.png",
+     "hegemony@duck_west_4.png",
+     "hegemony@duck_west_5.png",
+     "hegemony@duck_west_6.png",
+     "hegemony@duck_west_7.png"
+    ],
+    "north": [
+     "hegemony@duck_north_0.png",
+     "hegemony@duck_north_1.png",
+     "hegemony@duck_north_2.png",
+     "hegemony@duck_north_3.png",
+     "hegemony@duck_north_4.png",
+     "hegemony@duck_north_5.png",
+     "hegemony@duck_north_6.png",
+     "hegemony@duck_north_7.png",
+     "hegemony@duck_north_8.png"
+    ],
+    "south": [
+     "hegemony@duck_south_0.png",
+     "hegemony@duck_south_1.png",
+     "hegemony@duck_south_2.png",
+     "hegemony@duck_south_3.png",
+     "hegemony@duck_south_4.png",
+     "hegemony@duck_south_5.png",
+     "hegemony@duck_south_6.png",
+     "hegemony@duck_south_7.png",
+     "hegemony@duck_south_8.png"
+    ]
+   },
+   "grenade": {
+    "east": [
+     "hegemony@grenade_east_0.png",
+     "hegemony@grenade_east_1.png",
+     "hegemony@grenade_east_2.png",
+     "hegemony@grenade_east_3.png",
+     "hegemony@grenade_east_4.png",
+     "hegemony@grenade_east_5.png",
+     "hegemony@grenade_east_6.png",
+     "hegemony@grenade_east_7.png"
+    ],
+    "west": [
+     "hegemony@grenade_west_0.png",
+     "hegemony@grenade_west_1.png",
+     "hegemony@grenade_west_2.png",
+     "hegemony@grenade_west_3.png",
+     "hegemony@grenade_west_4.png",
+     "hegemony@grenade_west_5.png",
+     "hegemony@grenade_west_6.png",
+     "hegemony@grenade_west_7.png"
+    ],
+    "north": [
+     "hegemony@grenade_north_0.png",
+     "hegemony@grenade_north_1.png",
+     "hegemony@grenade_north_2.png",
+     "hegemony@grenade_north_3.png",
+     "hegemony@grenade_north_4.png",
+     "hegemony@grenade_north_5.png",
+     "hegemony@grenade_north_6.png"
+    ],
+    "south": [
+     "hegemony@grenade_south_0.png",
+     "hegemony@grenade_south_1.png",
+     "hegemony@grenade_south_2.png",
+     "hegemony@grenade_south_3.png",
+     "hegemony@grenade_south_4.png",
+     "hegemony@grenade_south_5.png",
+     "hegemony@grenade_south_6.png",
+     "hegemony@grenade_south_7.png"
+    ]
+   },
+   "work": {
+    "east": [
+     "hegemony@work_east_0.png",
+     "hegemony@work_east_1.png",
+     "hegemony@work_east_2.png",
+     "hegemony@work_east_3.png",
+     "hegemony@work_east_4.png",
+     "hegemony@work_east_5.png",
+     "hegemony@work_east_6.png",
+     "hegemony@work_east_7.png"
+    ],
+    "west": [
+     "hegemony@work_west_0.png",
+     "hegemony@work_west_1.png",
+     "hegemony@work_west_2.png",
+     "hegemony@work_west_3.png",
+     "hegemony@work_west_4.png",
+     "hegemony@work_west_5.png",
+     "hegemony@work_west_6.png",
+     "hegemony@work_west_7.png"
+    ],
+    "north": [
+     "hegemony@work_north_0.png",
+     "hegemony@work_north_1.png",
+     "hegemony@work_north_2.png",
+     "hegemony@work_north_3.png",
+     "hegemony@work_north_4.png",
+     "hegemony@work_north_5.png",
+     "hegemony@work_north_6.png",
+     "hegemony@work_north_7.png"
+    ],
+    "south": [
+     "hegemony@work_south_0.png",
+     "hegemony@work_south_1.png",
+     "hegemony@work_south_2.png",
+     "hegemony@work_south_3.png",
+     "hegemony@work_south_4.png",
+     "hegemony@work_south_5.png",
+     "hegemony@work_south_6.png",
+     "hegemony@work_south_7.png",
+     "hegemony@work_south_8.png"
+    ]
+   },
+   "die": {
+    "east": [
+     "hegemony@die_east_0.png",
+     "hegemony@die_east_1.png",
+     "hegemony@die_east_2.png",
+     "hegemony@die_east_3.png",
+     "hegemony@die_east_4.png",
+     "hegemony@die_east_5.png",
+     "hegemony@die_east_6.png",
+     "hegemony@die_east_7.png"
+    ],
+    "west": [
+     "hegemony@die_west_0.png",
+     "hegemony@die_west_1.png",
+     "hegemony@die_west_2.png",
+     "hegemony@die_west_3.png",
+     "hegemony@die_west_4.png",
+     "hegemony@die_west_5.png",
+     "hegemony@die_west_6.png",
+     "hegemony@die_west_7.png"
+    ],
+    "north": [
+     "hegemony@die_north_0.png",
+     "hegemony@die_north_1.png",
+     "hegemony@die_north_2.png",
+     "hegemony@die_north_3.png",
+     "hegemony@die_north_4.png",
+     "hegemony@die_north_5.png",
+     "hegemony@die_north_6.png",
+     "hegemony@die_north_7.png"
+    ]
+   },
+   "salute": {
+    "east": [
+     "hegemony@salute_east_0.png",
+     "hegemony@salute_east_1.png",
+     "hegemony@salute_east_2.png",
+     "hegemony@salute_east_3.png",
+     "hegemony@salute_east_4.png",
+     "hegemony@salute_east_5.png",
+     "hegemony@salute_east_6.png",
+     "hegemony@salute_east_7.png"
+    ],
+    "west": [
+     "hegemony@salute_west_0.png",
+     "hegemony@salute_west_1.png",
+     "hegemony@salute_west_2.png",
+     "hegemony@salute_west_3.png",
+     "hegemony@salute_west_4.png",
+     "hegemony@salute_west_5.png",
+     "hegemony@salute_west_6.png",
+     "hegemony@salute_west_7.png"
+    ],
+    "south": [
+     "hegemony@salute_south_0.png",
+     "hegemony@salute_south_1.png",
+     "hegemony@salute_south_2.png",
+     "hegemony@salute_south_3.png",
+     "hegemony@salute_south_4.png",
+     "hegemony@salute_south_5.png",
+     "hegemony@salute_south_6.png",
+     "hegemony@salute_south_7.png"
+    ]
+   },
+   "kneel": {
+    "east": [
+     "hegemony@kneel_east_0.png",
+     "hegemony@kneel_east_1.png",
+     "hegemony@kneel_east_2.png",
+     "hegemony@kneel_east_3.png",
+     "hegemony@kneel_east_4.png",
+     "hegemony@kneel_east_5.png",
+     "hegemony@kneel_east_6.png",
+     "hegemony@kneel_east_7.png"
+    ],
+    "west": [
+     "hegemony@kneel_west_0.png",
+     "hegemony@kneel_west_1.png",
+     "hegemony@kneel_west_2.png",
+     "hegemony@kneel_west_3.png",
+     "hegemony@kneel_west_4.png",
+     "hegemony@kneel_west_5.png",
+     "hegemony@kneel_west_6.png",
+     "hegemony@kneel_west_7.png"
+    ],
+    "north": [
+     "hegemony@kneel_north_0.png",
+     "hegemony@kneel_north_1.png",
+     "hegemony@kneel_north_2.png",
+     "hegemony@kneel_north_3.png",
+     "hegemony@kneel_north_4.png",
+     "hegemony@kneel_north_5.png",
+     "hegemony@kneel_north_6.png",
+     "hegemony@kneel_north_7.png"
+    ]
+   },
+   "limp": {
+    "east": [
+     "hegemony@limp_east_0.png",
+     "hegemony@limp_east_1.png",
+     "hegemony@limp_east_2.png",
+     "hegemony@limp_east_3.png",
+     "hegemony@limp_east_4.png",
+     "hegemony@limp_east_5.png",
+     "hegemony@limp_east_6.png",
+     "hegemony@limp_east_7.png",
+     "hegemony@limp_east_8.png"
+    ],
+    "west": [
+     "hegemony@limp_west_0.png",
+     "hegemony@limp_west_1.png",
+     "hegemony@limp_west_2.png",
+     "hegemony@limp_west_3.png",
+     "hegemony@limp_west_4.png",
+     "hegemony@limp_west_5.png",
+     "hegemony@limp_west_6.png",
+     "hegemony@limp_west_7.png",
+     "hegemony@limp_west_8.png"
+    ],
+    "north": [
+     "hegemony@limp_north_0.png",
+     "hegemony@limp_north_1.png",
+     "hegemony@limp_north_2.png",
+     "hegemony@limp_north_3.png",
+     "hegemony@limp_north_4.png",
+     "hegemony@limp_north_5.png",
+     "hegemony@limp_north_6.png",
+     "hegemony@limp_north_7.png",
+     "hegemony@limp_north_8.png"
+    ],
+    "south": [
+     "hegemony@limp_south_0.png",
+     "hegemony@limp_south_1.png",
+     "hegemony@limp_south_2.png",
+     "hegemony@limp_south_3.png",
+     "hegemony@limp_south_4.png",
+     "hegemony@limp_south_5.png",
+     "hegemony@limp_south_6.png",
+     "hegemony@limp_south_7.png",
+     "hegemony@limp_south_8.png"
+    ]
+   },
+   "sit-wounded": {
+    "east": [
+     "hegemony@sit-wounded_east_0.png",
+     "hegemony@sit-wounded_east_1.png",
+     "hegemony@sit-wounded_east_2.png",
+     "hegemony@sit-wounded_east_3.png",
+     "hegemony@sit-wounded_east_4.png",
+     "hegemony@sit-wounded_east_5.png",
+     "hegemony@sit-wounded_east_6.png",
+     "hegemony@sit-wounded_east_7.png"
+    ],
+    "west": [
+     "hegemony@sit-wounded_west_0.png",
+     "hegemony@sit-wounded_west_1.png",
+     "hegemony@sit-wounded_west_2.png",
+     "hegemony@sit-wounded_west_3.png",
+     "hegemony@sit-wounded_west_4.png",
+     "hegemony@sit-wounded_west_5.png",
+     "hegemony@sit-wounded_west_6.png",
+     "hegemony@sit-wounded_west_7.png"
+    ]
+   },
+   "lying-wounded": {
+    "east": [
+     "hegemony@lying-wounded_east_0.png",
+     "hegemony@lying-wounded_east_1.png",
+     "hegemony@lying-wounded_east_2.png",
+     "hegemony@lying-wounded_east_3.png",
+     "hegemony@lying-wounded_east_4.png"
+    ],
+    "west": [
+     "hegemony@lying-wounded_west_0.png",
+     "hegemony@lying-wounded_west_1.png",
+     "hegemony@lying-wounded_west_2.png",
+     "hegemony@lying-wounded_west_3.png",
+     "hegemony@lying-wounded_west_4.png"
+    ],
+    "north": [
+     "hegemony@lying-wounded_north_0.png",
+     "hegemony@lying-wounded_north_1.png",
+     "hegemony@lying-wounded_north_2.png",
+     "hegemony@lying-wounded_north_3.png",
+     "hegemony@lying-wounded_north_4.png"
+    ]
+   },
+   "smoke": {
+    "south": [
+     "hegemony@smoke_south_0.png",
+     "hegemony@smoke_south_1.png",
+     "hegemony@smoke_south_2.png",
+     "hegemony@smoke_south_3.png",
+     "hegemony@smoke_south_4.png",
+     "hegemony@smoke_south_5.png",
+     "hegemony@smoke_south_6.png",
+     "hegemony@smoke_south_7.png",
+     "hegemony@smoke_south_8.png"
+    ]
+   },
+   "warmhands": {
+    "south": [
+     "hegemony@warmhands_south_0.png",
+     "hegemony@warmhands_south_1.png",
+     "hegemony@warmhands_south_2.png",
+     "hegemony@warmhands_south_3.png",
+     "hegemony@warmhands_south_4.png",
+     "hegemony@warmhands_south_5.png",
+     "hegemony@warmhands_south_6.png",
+     "hegemony@warmhands_south_7.png",
+     "hegemony@warmhands_south_8.png"
+    ]
+   },
+   "eat": {
+    "south": [
+     "hegemony@eat_south_0.png",
+     "hegemony@eat_south_1.png",
+     "hegemony@eat_south_2.png",
+     "hegemony@eat_south_3.png",
+     "hegemony@eat_south_4.png",
+     "hegemony@eat_south_5.png",
+     "hegemony@eat_south_6.png",
+     "hegemony@eat_south_7.png",
+     "hegemony@eat_south_8.png"
+    ]
+   },
+   "stamp": {
+    "south": [
+     "hegemony@stamp_south_0.png",
+     "hegemony@stamp_south_1.png",
+     "hegemony@stamp_south_2.png",
+     "hegemony@stamp_south_3.png",
+     "hegemony@stamp_south_4.png",
+     "hegemony@stamp_south_5.png",
+     "hegemony@stamp_south_6.png",
+     "hegemony@stamp_south_7.png",
+     "hegemony@stamp_south_8.png"
+    ]
+   },
+   "wave": {
+    "south": [
+     "hegemony@wave_south_0.png",
+     "hegemony@wave_south_1.png",
+     "hegemony@wave_south_2.png",
+     "hegemony@wave_south_3.png",
+     "hegemony@wave_south_4.png",
+     "hegemony@wave_south_5.png",
+     "hegemony@wave_south_6.png",
+     "hegemony@wave_south_7.png",
+     "hegemony@wave_south_8.png"
+    ]
+   }
+  }
+ },
+ "concord_medic": {
+  "south": "concord_medic_south.png",
+  "south-east": "concord_medic_south-east.png",
+  "east": "concord_medic_east.png",
+  "north-east": "concord_medic_north-east.png",
+  "north": "concord_medic_north.png",
+  "north-west": "concord_medic_north-west.png",
+  "west": "concord_medic_west.png",
+  "south-west": "concord_medic_south-west.png",
+  "anims": {
+   "walk": {
+    "west": [
+     "concord_medic@walk_west_0.png",
+     "concord_medic@walk_west_1.png",
+     "concord_medic@walk_west_2.png",
+     "concord_medic@walk_west_3.png",
+     "concord_medic@walk_west_4.png",
+     "concord_medic@walk_west_5.png"
+    ],
+    "south": [
+     "concord_medic@walk_south_0.png",
+     "concord_medic@walk_south_1.png",
+     "concord_medic@walk_south_2.png",
+     "concord_medic@walk_south_3.png",
+     "concord_medic@walk_south_4.png",
+     "concord_medic@walk_south_5.png"
+    ],
+    "east": [
+     "concord_medic@walk_east_0.png",
+     "concord_medic@walk_east_1.png",
+     "concord_medic@walk_east_2.png",
+     "concord_medic@walk_east_3.png",
+     "concord_medic@walk_east_4.png",
+     "concord_medic@walk_east_5.png"
+    ],
+    "north": [
+     "concord_medic@walk_north_0.png",
+     "concord_medic@walk_north_1.png",
+     "concord_medic@walk_north_2.png",
+     "concord_medic@walk_north_3.png",
+     "concord_medic@walk_north_4.png",
+     "concord_medic@walk_north_5.png"
+    ]
+   },
+   "bandage": {
+    "east": [
+     "concord_medic@bandage_east_0.png",
+     "concord_medic@bandage_east_1.png",
+     "concord_medic@bandage_east_2.png",
+     "concord_medic@bandage_east_3.png",
+     "concord_medic@bandage_east_4.png",
+     "concord_medic@bandage_east_5.png",
+     "concord_medic@bandage_east_6.png"
+    ],
+    "west": [
+     "concord_medic@bandage_west_0.png",
+     "concord_medic@bandage_west_1.png",
+     "concord_medic@bandage_west_2.png",
+     "concord_medic@bandage_west_3.png",
+     "concord_medic@bandage_west_4.png",
+     "concord_medic@bandage_west_5.png",
+     "concord_medic@bandage_west_6.png"
+    ],
+    "south": [
+     "concord_medic@bandage_south_0.png",
+     "concord_medic@bandage_south_1.png",
+     "concord_medic@bandage_south_2.png",
+     "concord_medic@bandage_south_3.png",
+     "concord_medic@bandage_south_4.png",
+     "concord_medic@bandage_south_5.png",
+     "concord_medic@bandage_south_6.png"
+    ]
+   }
+  }
+ },
+ "concord_officer": {
+  "south": "concord_officer_south.png",
+  "south-east": "concord_officer_south-east.png",
+  "east": "concord_officer_east.png",
+  "north-east": "concord_officer_north-east.png",
+  "north": "concord_officer_north.png",
+  "north-west": "concord_officer_north-west.png",
+  "west": "concord_officer_west.png",
+  "south-west": "concord_officer_south-west.png",
+  "anims": {
+   "walk": {
+    "east": [
+     "concord_officer@walk_east_0.png",
+     "concord_officer@walk_east_1.png",
+     "concord_officer@walk_east_2.png",
+     "concord_officer@walk_east_3.png",
+     "concord_officer@walk_east_4.png",
+     "concord_officer@walk_east_5.png",
+     "concord_officer@walk_east_6.png",
+     "concord_officer@walk_east_7.png",
+     "concord_officer@walk_east_8.png"
+    ],
+    "west": [
+     "concord_officer@walk_west_0.png",
+     "concord_officer@walk_west_1.png",
+     "concord_officer@walk_west_2.png",
+     "concord_officer@walk_west_3.png",
+     "concord_officer@walk_west_4.png",
+     "concord_officer@walk_west_5.png",
+     "concord_officer@walk_west_6.png",
+     "concord_officer@walk_west_7.png",
+     "concord_officer@walk_west_8.png"
+    ],
+    "north": [
+     "concord_officer@walk_north_0.png",
+     "concord_officer@walk_north_1.png",
+     "concord_officer@walk_north_2.png",
+     "concord_officer@walk_north_3.png",
+     "concord_officer@walk_north_4.png",
+     "concord_officer@walk_north_5.png",
+     "concord_officer@walk_north_6.png",
+     "concord_officer@walk_north_7.png",
+     "concord_officer@walk_north_8.png"
+    ],
+    "south": [
+     "concord_officer@walk_south_0.png",
+     "concord_officer@walk_south_1.png",
+     "concord_officer@walk_south_2.png",
+     "concord_officer@walk_south_3.png",
+     "concord_officer@walk_south_4.png",
+     "concord_officer@walk_south_5.png",
+     "concord_officer@walk_south_6.png",
+     "concord_officer@walk_south_7.png",
+     "concord_officer@walk_south_8.png"
+    ]
+   }
+  }
+ },
+ "concord_machinegunner": {
+  "south": "concord_machinegunner_south.png",
+  "south-east": "concord_machinegunner_south-east.png",
+  "east": "concord_machinegunner_east.png",
+  "north-east": "concord_machinegunner_north-east.png",
+  "north": "concord_machinegunner_north.png",
+  "north-west": "concord_machinegunner_north-west.png",
+  "west": "concord_machinegunner_west.png",
+  "south-west": "concord_machinegunner_south-west.png",
+  "anims": {
+   "crouch": {
+    "north": [
+     "concord_machinegunner@crouch_north_0.png",
+     "concord_machinegunner@crouch_north_1.png",
+     "concord_machinegunner@crouch_north_2.png",
+     "concord_machinegunner@crouch_north_3.png",
+     "concord_machinegunner@crouch_north_4.png",
+     "concord_machinegunner@crouch_north_5.png",
+     "concord_machinegunner@crouch_north_6.png",
+     "concord_machinegunner@crouch_north_7.png"
+    ]
+   },
+   "fire": {
+    "north": [
+     "concord_machinegunner@fire_north_0.png",
+     "concord_machinegunner@fire_north_1.png",
+     "concord_machinegunner@fire_north_2.png",
+     "concord_machinegunner@fire_north_3.png",
+     "concord_machinegunner@fire_north_4.png",
+     "concord_machinegunner@fire_north_5.png",
+     "concord_machinegunner@fire_north_6.png"
+    ]
+   },
+   "fire-prone": {
+    "east": [
+     "concord_machinegunner@fire-prone_east_0.png",
+     "concord_machinegunner@fire-prone_east_1.png",
+     "concord_machinegunner@fire-prone_east_2.png",
+     "concord_machinegunner@fire-prone_east_3.png"
+    ],
+    "west": [
+     "concord_machinegunner@fire-prone_west_0.png",
+     "concord_machinegunner@fire-prone_west_1.png",
+     "concord_machinegunner@fire-prone_west_2.png",
+     "concord_machinegunner@fire-prone_west_3.png"
+    ]
+   }
+  }
+ },
+ "hegemony_medic": {
+  "south": "hegemony_medic_south.png",
+  "south-east": "hegemony_medic_south-east.png",
+  "east": "hegemony_medic_east.png",
+  "north-east": "hegemony_medic_north-east.png",
+  "north": "hegemony_medic_north.png",
+  "north-west": "hegemony_medic_north-west.png",
+  "west": "hegemony_medic_west.png",
+  "south-west": "hegemony_medic_south-west.png",
+  "anims": {
+   "walk": {
+    "east": [
+     "hegemony_medic@walk_east_0.png",
+     "hegemony_medic@walk_east_1.png",
+     "hegemony_medic@walk_east_2.png",
+     "hegemony_medic@walk_east_3.png",
+     "hegemony_medic@walk_east_4.png",
+     "hegemony_medic@walk_east_5.png"
+    ],
+    "west": [
+     "hegemony_medic@walk_west_0.png",
+     "hegemony_medic@walk_west_1.png",
+     "hegemony_medic@walk_west_2.png",
+     "hegemony_medic@walk_west_3.png",
+     "hegemony_medic@walk_west_4.png",
+     "hegemony_medic@walk_west_5.png"
+    ],
+    "north": [
+     "hegemony_medic@walk_north_0.png",
+     "hegemony_medic@walk_north_1.png",
+     "hegemony_medic@walk_north_2.png",
+     "hegemony_medic@walk_north_3.png",
+     "hegemony_medic@walk_north_4.png",
+     "hegemony_medic@walk_north_5.png"
+    ],
+    "south": [
+     "hegemony_medic@walk_south_0.png",
+     "hegemony_medic@walk_south_1.png",
+     "hegemony_medic@walk_south_2.png",
+     "hegemony_medic@walk_south_3.png",
+     "hegemony_medic@walk_south_4.png",
+     "hegemony_medic@walk_south_5.png"
+    ]
+   },
+   "bandage": {
+    "east": [
+     "hegemony_medic@bandage_east_0.png",
+     "hegemony_medic@bandage_east_1.png",
+     "hegemony_medic@bandage_east_2.png",
+     "hegemony_medic@bandage_east_3.png",
+     "hegemony_medic@bandage_east_4.png",
+     "hegemony_medic@bandage_east_5.png",
+     "hegemony_medic@bandage_east_6.png"
+    ],
+    "west": [
+     "hegemony_medic@bandage_west_0.png",
+     "hegemony_medic@bandage_west_1.png",
+     "hegemony_medic@bandage_west_2.png",
+     "hegemony_medic@bandage_west_3.png",
+     "hegemony_medic@bandage_west_4.png",
+     "hegemony_medic@bandage_west_5.png",
+     "hegemony_medic@bandage_west_6.png"
+    ],
+    "south": [
+     "hegemony_medic@bandage_south_0.png",
+     "hegemony_medic@bandage_south_1.png",
+     "hegemony_medic@bandage_south_2.png",
+     "hegemony_medic@bandage_south_3.png",
+     "hegemony_medic@bandage_south_4.png",
+     "hegemony_medic@bandage_south_5.png",
+     "hegemony_medic@bandage_south_6.png"
+    ]
+   }
+  }
+ },
+ "hegemony_officer": {
+  "south": "hegemony_officer_south.png",
+  "south-east": "hegemony_officer_south-east.png",
+  "east": "hegemony_officer_east.png",
+  "north-east": "hegemony_officer_north-east.png",
+  "north": "hegemony_officer_north.png",
+  "north-west": "hegemony_officer_north-west.png",
+  "west": "hegemony_officer_west.png",
+  "south-west": "hegemony_officer_south-west.png",
+  "anims": {
+   "walk": {
+    "east": [
+     "hegemony_officer@walk_east_0.png",
+     "hegemony_officer@walk_east_1.png",
+     "hegemony_officer@walk_east_2.png",
+     "hegemony_officer@walk_east_3.png",
+     "hegemony_officer@walk_east_4.png",
+     "hegemony_officer@walk_east_5.png",
+     "hegemony_officer@walk_east_6.png",
+     "hegemony_officer@walk_east_7.png",
+     "hegemony_officer@walk_east_8.png"
+    ],
+    "west": [
+     "hegemony_officer@walk_west_0.png",
+     "hegemony_officer@walk_west_1.png",
+     "hegemony_officer@walk_west_2.png",
+     "hegemony_officer@walk_west_3.png",
+     "hegemony_officer@walk_west_4.png",
+     "hegemony_officer@walk_west_5.png",
+     "hegemony_officer@walk_west_6.png",
+     "hegemony_officer@walk_west_7.png",
+     "hegemony_officer@walk_west_8.png"
+    ],
+    "north": [
+     "hegemony_officer@walk_north_0.png",
+     "hegemony_officer@walk_north_1.png",
+     "hegemony_officer@walk_north_2.png",
+     "hegemony_officer@walk_north_3.png",
+     "hegemony_officer@walk_north_4.png",
+     "hegemony_officer@walk_north_5.png",
+     "hegemony_officer@walk_north_6.png",
+     "hegemony_officer@walk_north_7.png",
+     "hegemony_officer@walk_north_8.png"
+    ],
+    "south": [
+     "hegemony_officer@walk_south_0.png",
+     "hegemony_officer@walk_south_1.png",
+     "hegemony_officer@walk_south_2.png",
+     "hegemony_officer@walk_south_3.png",
+     "hegemony_officer@walk_south_4.png",
+     "hegemony_officer@walk_south_5.png",
+     "hegemony_officer@walk_south_6.png",
+     "hegemony_officer@walk_south_7.png",
+     "hegemony_officer@walk_south_8.png"
+    ]
+   }
+  }
+ },
+ "hegemony_machinegunner": {
+  "south": "hegemony_machinegunner_south.png",
+  "south-east": "hegemony_machinegunner_south-east.png",
+  "east": "hegemony_machinegunner_east.png",
+  "north-east": "hegemony_machinegunner_north-east.png",
+  "north": "hegemony_machinegunner_north.png",
+  "north-west": "hegemony_machinegunner_north-west.png",
+  "west": "hegemony_machinegunner_west.png",
+  "south-west": "hegemony_machinegunner_south-west.png",
+  "anims": {
+   "crouch": {
+    "south": [
+     "hegemony_machinegunner@crouch_south_0.png",
+     "hegemony_machinegunner@crouch_south_1.png",
+     "hegemony_machinegunner@crouch_south_2.png",
+     "hegemony_machinegunner@crouch_south_3.png",
+     "hegemony_machinegunner@crouch_south_4.png"
+    ]
+   },
+   "fire": {
+    "south": [
+     "hegemony_machinegunner@fire_south_0.png",
+     "hegemony_machinegunner@fire_south_1.png",
+     "hegemony_machinegunner@fire_south_2.png",
+     "hegemony_machinegunner@fire_south_3.png",
+     "hegemony_machinegunner@fire_south_4.png",
+     "hegemony_machinegunner@fire_south_5.png",
+     "hegemony_machinegunner@fire_south_6.png",
+     "hegemony_machinegunner@fire_south_7.png",
+     "hegemony_machinegunner@fire_south_8.png"
+    ]
+   },
+   "fire-prone": {
+    "east": [
+     "hegemony_machinegunner@fire-prone_east_0.png",
+     "hegemony_machinegunner@fire-prone_east_1.png",
+     "hegemony_machinegunner@fire-prone_east_2.png",
+     "hegemony_machinegunner@fire-prone_east_3.png",
+     "hegemony_machinegunner@fire-prone_east_4.png"
+    ],
+    "west": [
+     "hegemony_machinegunner@fire-prone_west_0.png",
+     "hegemony_machinegunner@fire-prone_west_1.png",
+     "hegemony_machinegunner@fire-prone_west_2.png",
+     "hegemony_machinegunner@fire-prone_west_3.png",
+     "hegemony_machinegunner@fire-prone_west_4.png"
+    ]
+   }
+  }
+ },
+ "concord_cook": {
+  "south": "concord_cook_south.png",
+  "south-east": "concord_cook_south-east.png",
+  "east": "concord_cook_east.png",
+  "north-east": "concord_cook_north-east.png",
+  "north": "concord_cook_north.png",
+  "north-west": "concord_cook_north-west.png",
+  "west": "concord_cook_west.png",
+  "south-west": "concord_cook_south-west.png"
+ },
+ "concord_runner": {
+  "south": "concord_runner_south.png",
+  "south-east": "concord_runner_south-east.png",
+  "east": "concord_runner_east.png",
+  "north-east": "concord_runner_north-east.png",
+  "north": "concord_runner_north.png",
+  "north-west": "concord_runner_north-west.png",
+  "west": "concord_runner_west.png",
+  "south-west": "concord_runner_south-west.png"
+ },
+ "concord_sapper": {
+  "south": "concord_sapper_south.png",
+  "south-east": "concord_sapper_south-east.png",
+  "east": "concord_sapper_east.png",
+  "north-east": "concord_sapper_north-east.png",
+  "north": "concord_sapper_north.png",
+  "north-west": "concord_sapper_north-west.png",
+  "west": "concord_sapper_west.png",
+  "south-west": "concord_sapper_south-west.png"
+ },
+ "concord_signaller": {
+  "south": "concord_signaller_south.png",
+  "south-east": "concord_signaller_south-east.png",
+  "east": "concord_signaller_east.png",
+  "north-east": "concord_signaller_north-east.png",
+  "north": "concord_signaller_north.png",
+  "north-west": "concord_signaller_north-west.png",
+  "west": "concord_signaller_west.png",
+  "south-west": "concord_signaller_south-west.png"
+ },
+ "hegemony_chaplain": {
+  "south": "hegemony_chaplain_south.png",
+  "south-east": "hegemony_chaplain_south-east.png",
+  "east": "hegemony_chaplain_east.png",
+  "north-east": "hegemony_chaplain_north-east.png",
+  "north": "hegemony_chaplain_north.png",
+  "north-west": "hegemony_chaplain_north-west.png",
+  "west": "hegemony_chaplain_west.png",
+  "south-west": "hegemony_chaplain_south-west.png",
+  "anims": {
+   "walk": {
+    "east": [
+     "hegemony_chaplain@walk_east_0.png",
+     "hegemony_chaplain@walk_east_1.png",
+     "hegemony_chaplain@walk_east_2.png",
+     "hegemony_chaplain@walk_east_3.png",
+     "hegemony_chaplain@walk_east_4.png",
+     "hegemony_chaplain@walk_east_5.png",
+     "hegemony_chaplain@walk_east_6.png",
+     "hegemony_chaplain@walk_east_7.png",
+     "hegemony_chaplain@walk_east_8.png"
+    ],
+    "west": [
+     "hegemony_chaplain@walk_west_0.png",
+     "hegemony_chaplain@walk_west_1.png",
+     "hegemony_chaplain@walk_west_2.png",
+     "hegemony_chaplain@walk_west_3.png",
+     "hegemony_chaplain@walk_west_4.png",
+     "hegemony_chaplain@walk_west_5.png",
+     "hegemony_chaplain@walk_west_6.png",
+     "hegemony_chaplain@walk_west_7.png",
+     "hegemony_chaplain@walk_west_8.png"
+    ],
+    "north": [
+     "hegemony_chaplain@walk_north_0.png",
+     "hegemony_chaplain@walk_north_1.png",
+     "hegemony_chaplain@walk_north_2.png",
+     "hegemony_chaplain@walk_north_3.png",
+     "hegemony_chaplain@walk_north_4.png",
+     "hegemony_chaplain@walk_north_5.png",
+     "hegemony_chaplain@walk_north_6.png",
+     "hegemony_chaplain@walk_north_7.png",
+     "hegemony_chaplain@walk_north_8.png"
+    ],
+    "south": [
+     "hegemony_chaplain@walk_south_0.png",
+     "hegemony_chaplain@walk_south_1.png",
+     "hegemony_chaplain@walk_south_2.png",
+     "hegemony_chaplain@walk_south_3.png",
+     "hegemony_chaplain@walk_south_4.png",
+     "hegemony_chaplain@walk_south_5.png",
+     "hegemony_chaplain@walk_south_6.png",
+     "hegemony_chaplain@walk_south_7.png",
+     "hegemony_chaplain@walk_south_8.png"
+    ]
+   }
+  }
+ },
+ "hegemony_cook": {
+  "south": "hegemony_cook_south.png",
+  "south-east": "hegemony_cook_south-east.png",
+  "east": "hegemony_cook_east.png",
+  "north-east": "hegemony_cook_north-east.png",
+  "north": "hegemony_cook_north.png",
+  "north-west": "hegemony_cook_north-west.png",
+  "west": "hegemony_cook_west.png",
+  "south-west": "hegemony_cook_south-west.png"
+ },
+ "hegemony_runner": {
+  "south": "hegemony_runner_south.png",
+  "south-east": "hegemony_runner_south-east.png",
+  "east": "hegemony_runner_east.png",
+  "north-east": "hegemony_runner_north-east.png",
+  "north": "hegemony_runner_north.png",
+  "north-west": "hegemony_runner_north-west.png",
+  "west": "hegemony_runner_west.png",
+  "south-west": "hegemony_runner_south-west.png"
+ },
+ "hegemony_sapper": {
+  "south": "hegemony_sapper_south.png",
+  "south-east": "hegemony_sapper_south-east.png",
+  "east": "hegemony_sapper_east.png",
+  "north-east": "hegemony_sapper_north-east.png",
+  "north": "hegemony_sapper_north.png",
+  "north-west": "hegemony_sapper_north-west.png",
+  "west": "hegemony_sapper_west.png",
+  "south-west": "hegemony_sapper_south-west.png"
+ },
+ "hegemony_sniper": {
+  "south": "hegemony_sniper_south.png",
+  "south-east": "hegemony_sniper_south-east.png",
+  "east": "hegemony_sniper_east.png",
+  "north-east": "hegemony_sniper_north-east.png",
+  "north": "hegemony_sniper_north.png",
+  "north-west": "hegemony_sniper_north-west.png",
+  "west": "hegemony_sniper_west.png",
+  "south-west": "hegemony_sniper_south-west.png",
+  "anims": {
+   "fire": {
+    "south-east": [
+     "hegemony_sniper@fire_south-east_0.png",
+     "hegemony_sniper@fire_south-east_1.png",
+     "hegemony_sniper@fire_south-east_2.png",
+     "hegemony_sniper@fire_south-east_3.png",
+     "hegemony_sniper@fire_south-east_4.png",
+     "hegemony_sniper@fire_south-east_5.png",
+     "hegemony_sniper@fire_south-east_6.png",
+     "hegemony_sniper@fire_south-east_7.png",
+     "hegemony_sniper@fire_south-east_8.png"
+    ],
+    "south": [
+     "hegemony_sniper@fire_south_0.png",
+     "hegemony_sniper@fire_south_1.png",
+     "hegemony_sniper@fire_south_2.png",
+     "hegemony_sniper@fire_south_3.png",
+     "hegemony_sniper@fire_south_4.png",
+     "hegemony_sniper@fire_south_5.png",
+     "hegemony_sniper@fire_south_6.png",
+     "hegemony_sniper@fire_south_7.png",
+     "hegemony_sniper@fire_south_8.png"
+    ]
+   },
+   "fire-side": {
+    "east": [
+     "hegemony_sniper@fire-side_east_0.png",
+     "hegemony_sniper@fire-side_east_1.png",
+     "hegemony_sniper@fire-side_east_2.png",
+     "hegemony_sniper@fire-side_east_3.png",
+     "hegemony_sniper@fire-side_east_4.png",
+     "hegemony_sniper@fire-side_east_5.png",
+     "hegemony_sniper@fire-side_east_6.png",
+     "hegemony_sniper@fire-side_east_7.png",
+     "hegemony_sniper@fire-side_east_8.png"
+    ],
+    "west": [
+     "hegemony_sniper@fire-side_west_0.png",
+     "hegemony_sniper@fire-side_west_1.png",
+     "hegemony_sniper@fire-side_west_2.png",
+     "hegemony_sniper@fire-side_west_3.png",
+     "hegemony_sniper@fire-side_west_4.png",
+     "hegemony_sniper@fire-side_west_5.png",
+     "hegemony_sniper@fire-side_west_6.png",
+     "hegemony_sniper@fire-side_west_7.png",
+     "hegemony_sniper@fire-side_west_8.png"
+    ]
+   },
+   "walk": {
+    "east": [
+     "hegemony_sniper@walk_east_0.png",
+     "hegemony_sniper@walk_east_1.png",
+     "hegemony_sniper@walk_east_2.png",
+     "hegemony_sniper@walk_east_3.png",
+     "hegemony_sniper@walk_east_4.png",
+     "hegemony_sniper@walk_east_5.png",
+     "hegemony_sniper@walk_east_6.png",
+     "hegemony_sniper@walk_east_7.png",
+     "hegemony_sniper@walk_east_8.png"
+    ],
+    "west": [
+     "hegemony_sniper@walk_west_0.png",
+     "hegemony_sniper@walk_west_1.png",
+     "hegemony_sniper@walk_west_2.png",
+     "hegemony_sniper@walk_west_3.png",
+     "hegemony_sniper@walk_west_4.png",
+     "hegemony_sniper@walk_west_5.png",
+     "hegemony_sniper@walk_west_6.png",
+     "hegemony_sniper@walk_west_7.png",
+     "hegemony_sniper@walk_west_8.png"
+    ],
+    "north": [
+     "hegemony_sniper@walk_north_0.png",
+     "hegemony_sniper@walk_north_1.png",
+     "hegemony_sniper@walk_north_2.png",
+     "hegemony_sniper@walk_north_3.png",
+     "hegemony_sniper@walk_north_4.png",
+     "hegemony_sniper@walk_north_5.png",
+     "hegemony_sniper@walk_north_6.png",
+     "hegemony_sniper@walk_north_7.png",
+     "hegemony_sniper@walk_north_8.png"
+    ],
+    "south": [
+     "hegemony_sniper@walk_south_0.png",
+     "hegemony_sniper@walk_south_1.png",
+     "hegemony_sniper@walk_south_2.png",
+     "hegemony_sniper@walk_south_3.png",
+     "hegemony_sniper@walk_south_4.png",
+     "hegemony_sniper@walk_south_5.png",
+     "hegemony_sniper@walk_south_6.png",
+     "hegemony_sniper@walk_south_7.png",
+     "hegemony_sniper@walk_south_8.png"
+    ]
+   }
+  }
+ },
+ "hegemony_signaller": {
+  "south": "hegemony_signaller_south.png",
+  "south-east": "hegemony_signaller_south-east.png",
+  "east": "hegemony_signaller_east.png",
+  "north-east": "hegemony_signaller_north-east.png",
+  "north": "hegemony_signaller_north.png",
+  "north-west": "hegemony_signaller_north-west.png",
+  "west": "hegemony_signaller_west.png",
+  "south-west": "hegemony_signaller_south-west.png"
+ },
+ "concord_chaplain": {
+  "south": "concord_chaplain_south.png",
+  "south-east": "concord_chaplain_south-east.png",
+  "east": "concord_chaplain_east.png",
+  "north-east": "concord_chaplain_north-east.png",
+  "north": "concord_chaplain_north.png",
+  "north-west": "concord_chaplain_north-west.png",
+  "west": "concord_chaplain_west.png",
+  "south-west": "concord_chaplain_south-west.png",
+  "anims": {
+   "walk": {
+    "east": [
+     "concord_chaplain@walk_east_0.png",
+     "concord_chaplain@walk_east_1.png",
+     "concord_chaplain@walk_east_2.png",
+     "concord_chaplain@walk_east_3.png",
+     "concord_chaplain@walk_east_4.png",
+     "concord_chaplain@walk_east_5.png",
+     "concord_chaplain@walk_east_6.png",
+     "concord_chaplain@walk_east_7.png",
+     "concord_chaplain@walk_east_8.png"
+    ],
+    "west": [
+     "concord_chaplain@walk_west_0.png",
+     "concord_chaplain@walk_west_1.png",
+     "concord_chaplain@walk_west_2.png",
+     "concord_chaplain@walk_west_3.png",
+     "concord_chaplain@walk_west_4.png",
+     "concord_chaplain@walk_west_5.png",
+     "concord_chaplain@walk_west_6.png",
+     "concord_chaplain@walk_west_7.png",
+     "concord_chaplain@walk_west_8.png"
+    ],
+    "north": [
+     "concord_chaplain@walk_north_0.png",
+     "concord_chaplain@walk_north_1.png",
+     "concord_chaplain@walk_north_2.png",
+     "concord_chaplain@walk_north_3.png",
+     "concord_chaplain@walk_north_4.png",
+     "concord_chaplain@walk_north_5.png",
+     "concord_chaplain@walk_north_6.png",
+     "concord_chaplain@walk_north_7.png",
+     "concord_chaplain@walk_north_8.png"
+    ],
+    "south": [
+     "concord_chaplain@walk_south_0.png",
+     "concord_chaplain@walk_south_1.png",
+     "concord_chaplain@walk_south_2.png",
+     "concord_chaplain@walk_south_3.png",
+     "concord_chaplain@walk_south_4.png",
+     "concord_chaplain@walk_south_5.png",
+     "concord_chaplain@walk_south_6.png",
+     "concord_chaplain@walk_south_7.png",
+     "concord_chaplain@walk_south_8.png"
+    ]
+   }
+  }
+ },
+ "concord_sniper": {
+  "south": "concord_sniper_south.png",
+  "south-east": "concord_sniper_south-east.png",
+  "east": "concord_sniper_east.png",
+  "north-east": "concord_sniper_north-east.png",
+  "north": "concord_sniper_north.png",
+  "north-west": "concord_sniper_north-west.png",
+  "west": "concord_sniper_west.png",
+  "south-west": "concord_sniper_south-west.png",
+  "anims": {
+   "fire": {
+    "north-east": [
+     "concord_sniper@fire_north-east_0.png",
+     "concord_sniper@fire_north-east_1.png",
+     "concord_sniper@fire_north-east_2.png",
+     "concord_sniper@fire_north-east_3.png",
+     "concord_sniper@fire_north-east_4.png",
+     "concord_sniper@fire_north-east_5.png",
+     "concord_sniper@fire_north-east_6.png",
+     "concord_sniper@fire_north-east_7.png",
+     "concord_sniper@fire_north-east_8.png"
+    ],
+    "north": [
+     "concord_sniper@fire_north_0.png",
+     "concord_sniper@fire_north_1.png",
+     "concord_sniper@fire_north_2.png",
+     "concord_sniper@fire_north_3.png",
+     "concord_sniper@fire_north_4.png",
+     "concord_sniper@fire_north_5.png",
+     "concord_sniper@fire_north_6.png",
+     "concord_sniper@fire_north_7.png",
+     "concord_sniper@fire_north_8.png"
+    ]
+   },
+   "fire-side": {
+    "east": [
+     "concord_sniper@fire-side_east_0.png",
+     "concord_sniper@fire-side_east_1.png",
+     "concord_sniper@fire-side_east_2.png",
+     "concord_sniper@fire-side_east_3.png",
+     "concord_sniper@fire-side_east_4.png",
+     "concord_sniper@fire-side_east_5.png",
+     "concord_sniper@fire-side_east_6.png",
+     "concord_sniper@fire-side_east_7.png",
+     "concord_sniper@fire-side_east_8.png"
+    ],
+    "west": [
+     "concord_sniper@fire-side_west_0.png",
+     "concord_sniper@fire-side_west_1.png",
+     "concord_sniper@fire-side_west_2.png",
+     "concord_sniper@fire-side_west_3.png",
+     "concord_sniper@fire-side_west_4.png",
+     "concord_sniper@fire-side_west_5.png",
+     "concord_sniper@fire-side_west_6.png",
+     "concord_sniper@fire-side_west_7.png",
+     "concord_sniper@fire-side_west_8.png"
+    ]
+   },
+   "walk": {
+    "east": [
+     "concord_sniper@walk_east_0.png",
+     "concord_sniper@walk_east_1.png",
+     "concord_sniper@walk_east_2.png",
+     "concord_sniper@walk_east_3.png",
+     "concord_sniper@walk_east_4.png",
+     "concord_sniper@walk_east_5.png",
+     "concord_sniper@walk_east_6.png",
+     "concord_sniper@walk_east_7.png",
+     "concord_sniper@walk_east_8.png"
+    ],
+    "west": [
+     "concord_sniper@walk_west_0.png",
+     "concord_sniper@walk_west_1.png",
+     "concord_sniper@walk_west_2.png",
+     "concord_sniper@walk_west_3.png",
+     "concord_sniper@walk_west_4.png",
+     "concord_sniper@walk_west_5.png",
+     "concord_sniper@walk_west_6.png",
+     "concord_sniper@walk_west_7.png",
+     "concord_sniper@walk_west_8.png"
+    ],
+    "north": [
+     "concord_sniper@walk_north_0.png",
+     "concord_sniper@walk_north_1.png",
+     "concord_sniper@walk_north_2.png",
+     "concord_sniper@walk_north_3.png",
+     "concord_sniper@walk_north_4.png",
+     "concord_sniper@walk_north_5.png",
+     "concord_sniper@walk_north_6.png",
+     "concord_sniper@walk_north_7.png",
+     "concord_sniper@walk_north_8.png"
+    ],
+    "south": [
+     "concord_sniper@walk_south_0.png",
+     "concord_sniper@walk_south_1.png",
+     "concord_sniper@walk_south_2.png",
+     "concord_sniper@walk_south_3.png",
+     "concord_sniper@walk_south_4.png",
+     "concord_sniper@walk_south_5.png",
+     "concord_sniper@walk_south_6.png",
+     "concord_sniper@walk_south_7.png",
+     "concord_sniper@walk_south_8.png"
+    ]
+   }
+  }
+ },
+ "_v": "1a1bbfcce86",
+ "hegemony_pilot": {
+  "south": "hegemony_pilot_south.png",
+  "south-east": "hegemony_pilot_south-east.png",
+  "east": "hegemony_pilot_east.png",
+  "north-east": "hegemony_pilot_north-east.png",
+  "north": "hegemony_pilot_north.png",
+  "north-west": "hegemony_pilot_north-west.png",
+  "west": "hegemony_pilot_west.png",
+  "south-west": "hegemony_pilot_south-west.png",
+  "anims": {
+   "walk": {
+    "south": [
+     "hegemony_pilot@walk_south_0.png",
+     "hegemony_pilot@walk_south_1.png",
+     "hegemony_pilot@walk_south_2.png",
+     "hegemony_pilot@walk_south_3.png",
+     "hegemony_pilot@walk_south_4.png",
+     "hegemony_pilot@walk_south_5.png"
+    ],
+    "north": [
+     "hegemony_pilot@walk_north_0.png",
+     "hegemony_pilot@walk_north_1.png",
+     "hegemony_pilot@walk_north_2.png",
+     "hegemony_pilot@walk_north_3.png",
+     "hegemony_pilot@walk_north_4.png",
+     "hegemony_pilot@walk_north_5.png"
+    ],
+    "east": [
+     "hegemony_pilot@walk_east_0.png",
+     "hegemony_pilot@walk_east_1.png",
+     "hegemony_pilot@walk_east_2.png",
+     "hegemony_pilot@walk_east_3.png",
+     "hegemony_pilot@walk_east_4.png",
+     "hegemony_pilot@walk_east_5.png"
+    ],
+    "west": [
+     "hegemony_pilot@walk_west_0.png",
+     "hegemony_pilot@walk_west_1.png",
+     "hegemony_pilot@walk_west_2.png",
+     "hegemony_pilot@walk_west_3.png",
+     "hegemony_pilot@walk_west_4.png",
+     "hegemony_pilot@walk_west_5.png"
+    ]
+   }
+  }
+ },
+ "concord_pilot": {
+  "south": "concord_pilot_south.png",
+  "south-east": "concord_pilot_south-east.png",
+  "east": "concord_pilot_east.png",
+  "north-east": "concord_pilot_north-east.png",
+  "north": "concord_pilot_north.png",
+  "north-west": "concord_pilot_north-west.png",
+  "west": "concord_pilot_west.png",
+  "south-west": "concord_pilot_south-west.png",
+  "anims": {
+   "walk": {
+    "south": [
+     "concord_pilot@walk_south_0.png",
+     "concord_pilot@walk_south_1.png",
+     "concord_pilot@walk_south_2.png",
+     "concord_pilot@walk_south_3.png",
+     "concord_pilot@walk_south_4.png",
+     "concord_pilot@walk_south_5.png"
+    ],
+    "north": [
+     "concord_pilot@walk_north_0.png",
+     "concord_pilot@walk_north_1.png",
+     "concord_pilot@walk_north_2.png",
+     "concord_pilot@walk_north_3.png",
+     "concord_pilot@walk_north_4.png",
+     "concord_pilot@walk_north_5.png"
+    ],
+    "east": [
+     "concord_pilot@walk_east_0.png",
+     "concord_pilot@walk_east_1.png",
+     "concord_pilot@walk_east_2.png",
+     "concord_pilot@walk_east_3.png",
+     "concord_pilot@walk_east_4.png",
+     "concord_pilot@walk_east_5.png"
+    ],
+    "west": [
+     "concord_pilot@walk_west_0.png",
+     "concord_pilot@walk_west_1.png",
+     "concord_pilot@walk_west_2.png",
+     "concord_pilot@walk_west_3.png",
+     "concord_pilot@walk_west_4.png",
+     "concord_pilot@walk_west_5.png"
+    ]
+   }
+  }
+ },
+ "leader_vane": {
+  "south": "leader_vane_south.png",
+  "south-east": "leader_vane_south-east.png",
+  "east": "leader_vane_east.png",
+  "north-east": "leader_vane_north-east.png",
+  "north": "leader_vane_north.png",
+  "north-west": "leader_vane_north-west.png",
+  "west": "leader_vane_west.png",
+  "south-west": "leader_vane_south-west.png"
+ },
+ "leader_hale": {
+  "south": "leader_hale_south.png",
+  "south-east": "leader_hale_south-east.png",
+  "east": "leader_hale_east.png",
+  "north-east": "leader_hale_north-east.png",
+  "north": "leader_hale_north.png",
+  "north-west": "leader_hale_north-west.png",
+  "west": "leader_hale_west.png",
+  "south-west": "leader_hale_south-west.png"
+ }
 }
