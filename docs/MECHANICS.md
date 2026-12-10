@@ -840,3 +840,7 @@ Zasažení minou dostávají vlastní texty: `mineLight/mineHeavy/mineCrit` (ran
 ## 2026-12-10: krátery u zákopů se už nekreslí useknuté (NASAZENO)
 - Hlášeno na Discordu: kráter blízko zákopu byl přes val z pytlů useknutý (kráter je ve spodní vrstvě terénu, pytle v horní).
 - `settleCraters(map)` ve `web/src/terrain.js`: každý kráter (z mapy i z bombardování) se posune svisle na nejbližší místo, kde nezasahuje do zákopu, krytu ani valu, nejdřív směrem do země nikoho (nejvýš 6 dlaždic); jinak se nekreslí. Jen vzhled, engine se nemění.
+
+## 2026-12-10: děla rovně a animace výstřelu děl a tanků (NASAZENO, jen vzhled)
+- Děla byla nakreslená šikmo (3/4), do pohledu hry nesedla. Nová: Hegemonie zepředu (ústí k divákovi), Concord zezadu (lafeta k divákovi, hlaveň na sever).
+- Výstřel děla i tanku přehraje 9 snímků z PixelLabu (záblesk, ráz, kouř); tank za jízdy točí pásy. Engine se nemění.

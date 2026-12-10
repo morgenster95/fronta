@@ -280,3 +280,16 @@
 {"time": "2026-12-10T13:59:44Z", "character": "e6c7fe1f-61d9-43fb-8f2e-8ac7fc270499", "name": "walk", "direction": "east", "group": "65018e0e-c8e0-4160-92f4-618bea1003c4", "cost": 1, "error": null}
 {"time": "2026-12-10T13:59:47Z", "character": "e6c7fe1f-61d9-43fb-8f2e-8ac7fc270499", "name": "walk", "direction": "north", "group": "6c206387-f49a-4724-88ea-c79b9ae6d99f", "cost": 1, "error": null}
 {"time": "2026-12-10T13:59:50Z", "character": "e6c7fe1f-61d9-43fb-8f2e-8ac7fc270499", "name": "walk", "direction": "south", "group": "12509d5b-b896-4dc2-b63b-a095be0c99c1", "cost": 1, "error": null}
+{"kind": "img", "name": "gun_heg_front", "job": "aef5def8-317d-5fc4-b8c9-8a9de1dd056a", "at": "2026-12-10T15:15:00Z", "desc": "(obnoveno po restartu kontejneru; gallery id u heg_front, con_back, heg_front3)"}
+{"kind": "img", "name": "gun_con_back", "job": "8ddb7c9f-8664-5241-970b-4e03cb1a0dbc", "at": "2026-12-10T15:15:00Z", "desc": "(obnoveno po restartu kontejneru; gallery id u heg_front, con_back, heg_front3)"}
+{"kind": "img", "name": "gun_heg_front2", "job": "cfccb85a-96f6-4c69-8c0e-56005823bc92", "at": "2026-12-10T15:15:00Z", "desc": "(obnoveno po restartu kontejneru; gallery id u heg_front, con_back, heg_front3)"}
+{"kind": "img", "name": "gun_heg_front3", "job": "69ca7abb-fcfd-5958-9dd7-1b934db862d8", "at": "2026-12-10T15:15:00Z", "desc": "(obnoveno po restartu kontejneru; gallery id u heg_front, con_back, heg_front3)"}
+{"kind": "aimg", "name": "gun_heg_fire", "frames": 8, "job": "183a439d-1aba-4503-b5b2-8b616f382d49", "at": "2026-12-10T15:20:00Z"}
+{"kind": "aimg", "name": "gun_con_fire", "frames": 8, "job": "fd23cef7-d691-43a4-a57d-3635875c5de6", "at": "2026-12-10T15:20:00Z"}
+{"kind": "aimg", "name": "tank_con_back_drive", "frames": 8, "job": "eb10bf76-b09f-4693-a051-539de7df7cbc", "at": "2026-12-10T15:20:00Z"}
+{"kind": "aimg", "name": "tank_con_back_fire", "frames": 8, "job": "8eb5d84c-d7d5-4a4e-a3cd-b1d62d138267", "at": "2026-12-10T15:20:00Z"}
+{"kind": "aimg", "name": "tank_con_side_drive", "frames": 8, "job": "a1700d3a-bb49-4cd7-9a68-da15df5c7d43", "at": "2026-12-10T15:20:00Z"}
+{"kind": "aimg", "name": "tank_heg_front_drive", "frames": 8, "job": "d0b7f460-048c-42ad-989a-4720cf3d1695", "at": "2026-12-10T15:20:00Z"}
+{"kind": "aimg", "name": "tank_heg_front_fire", "frames": 8, "job": "49fbdbcc-02cd-4f6d-9069-fe10ba30e8a9", "at": "2026-12-10T15:20:00Z"}
+{"kind": "aimg", "name": "tank_heg_side_drive", "frames": 8, "job": "3fd13abb-e397-46c2-8d38-3cffda62dc76", "at": "2026-12-10T15:20:00Z"}
+{"kind": "aimg", "name": "tank_heg_side_fire", "frames": 8, "job": "ac9e4b5f-f950-460e-aca0-45c42ed4cfd2", "at": "2026-12-10T15:20:00Z"}

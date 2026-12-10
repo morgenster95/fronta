@@ -3,7 +3,7 @@
 // v něm houfnice strany (gun_heg zepředu / gun_con zezadu) nebo vrak (gun_wreck), hromádka granátů a obsluha (sprity strany).
 // Výstřel: záblesk u ústí, couvnutí hlavně, kouř; za chvíli dopad v cílovém úseku nepřítele (roster.guns[].last.x0..x1) přes life.debug.shell.
 // Nic neletí přes celou frontu (pravidlo uživatele). Poškozené dělo (<60 %) kouří a je tmavší. Náhled: /?gun=0 nebo /?gun=0:0.4,1:0 (jen dev).
-import { Container, Graphics, Sprite } from 'pixi.js';
+import { Container, Graphics, Rectangle, Sprite, Texture } from 'pixi.js';
 import { loadTexture } from './assets.js';
 
 export async function initGuns({ world, anchor, roster, map, theme, tex, life, openX0, openX1, V = '' }) {
@@ -13,7 +13,11 @@ export async function initGuns({ world, anchor, roster, map, theme, tex, life, o
   if (!guns.length) return { update() {}, guns: [] };
   const T = map.tile;
   const load = (n) => loadTexture(`/assets/props/${n}.png${V}`).catch(() => null);
-  const [pitT, hegT, conT, wreckT] = await Promise.all(['gun_pit', 'gun_heg', 'gun_con', 'gun_wreck'].map(load));
+  const [pitT, hegT, conT, wreckT, hegF, conF] = await Promise.all(['gun_pit', 'gun_heg', 'gun_con', 'gun_wreck', 'gun_heg_fire', 'gun_con_fire'].map(load));
+  // animace výstřelu (PixelLab animate_image, 10. 12.): 9 snímků 64×64, snímek 0 = dělo v klidu; plátno je větší než gun_heg/gun_con,
+  // proto má vlastní kotvu, aby dělo stálo na stejném místě (Hegemonie vloženo na 10,22, Concord na 0,14)
+  const strip = (t) => (t ? Array.from({ length: 9 }, (_, i) => new Texture({ source: t.source, frame: new Rectangle(i * 64, 0, 64, t.height) })) : null);
+  const fireF = [strip(hegF), strip(conF)];
   if (!pitT) return { update() {}, guns: [] };
   const layer = new Container();
   world.addChildAt(layer, world.getChildIndex(anchor) + 1);
@@ -34,14 +38,16 @@ export async function initGuns({ world, anchor, roster, map, theme, tex, life, o
     const set = tex[theme.factions[f].sprite];
     const crew = (dx, dy, d) => { const sp = new Sprite(set[d] || set.south); sp.anchor.set(0.5, 30 / 32); sp.x = dx; sp.y = dy; box.addChild(sp); };
     if (set && !g.destroyed && toEnemy > 0) crew(6, -14, 'south');
-    const gunT = g.destroyed ? wreckT : f === 0 ? hegT : conT;
+    const anim = !g.destroyed && fireF[f];
+    const gunT = g.destroyed ? wreckT : anim ? anim[0] : f === 0 ? hegT : conT;
     const gun = gunT ? new Sprite(gunT) : null;
-    if (gun) { gun.anchor.set(0.5, 0.65); gun.y = -2; if (!g.destroyed && g.cond < 0.6) gun.tint = 0xb0a898; box.addChild(gun); }
-    if (set && !g.destroyed) { crew(-32, 6, 'east'); crew(32, 6, 'west'); if (toEnemy < 0) crew(14, 20, 'north'); }
+    if (gun) { if (anim) gun.anchor.set(0.5, f === 0 ? (22 + 23.4) / 64 : (14 + 31.2) / 64); else gun.anchor.set(0.5, 0.65); gun.y = -2; if (!g.destroyed && g.cond < 0.6) gun.tint = 0xb0a898; box.addChild(gun); }
+    if (set && !g.destroyed) { crew(f === 0 ? -30 : -28, 6, 'east'); crew(f === 0 ? 30 : 28, 6, 'west'); if (toEnemy < 0) crew(20, 20, 'north'); }
     const fx = new Graphics(); box.addChild(fx);
-    // ústí hlavně (podle obrázku: Hegemonie míří dolů vpravo k nepříteli, Concord nahoru vlevo)
-    const muzzle = f === 0 ? [20, 8] : [-22, -18];
-    return { g, f, x, y, box, gun, fx, muzzle, next: 3000 + i * 2500, puffs: [], recoil: 0 };
+    // ústí hlavně (10. 12.: děla rovně podle kamery hry): Hegemonie zepředu, ústí uprostřed štítu míří k divákovi (na jih);
+    // Concord zezadu, lafeta k divákovi, hlaveň míří nahoru (na sever) k nepříteli
+    const muzzle = g.destroyed ? [0, 0] : f === 0 ? [0, -11] : [0, -31];
+    return { g, f, x, y, box, gun, fx, muzzle, anim, shotAt: -1e9, next: 3000 + i * 2500, puffs: [], recoil: 0 };
   });
 
   function update(now, dt, view) {
@@ -53,9 +59,9 @@ export async function initGuns({ world, anchor, roster, map, theme, tex, life, o
         it.next -= dt;
         if (it.next <= 0) {
           it.next = (g.cond >= 0.6 ? 7000 : 14000) + Math.random() * 6000;
-          it.flash = 120; it.recoil = 160;
+          if (it.anim) it.shotAt = now; else { it.flash = 120; it.recoil = 160; } // s animací záblesk, ráz i kouř kreslí snímky
           api.sfx?.cannon?.(it.x + it.muzzle[0], it.y + it.muzzle[1]); // výstřel slyšet podle polohy (22. 11.)
-          for (let k = 0; k < 5; k++) it.puffs.push({ x: it.muzzle[0] + (Math.random() - 0.5) * 6, y: it.muzzle[1] + (Math.random() - 0.5) * 4, r: 2 + Math.random() * 2, a: 0.7, vy: -0.01 - Math.random() * 0.01 });
+          if (!it.anim) for (let k = 0; k < 5; k++) it.puffs.push({ x: it.muzzle[0] + (Math.random() - 0.5) * 6, y: it.muzzle[1] + (Math.random() - 0.5) * 4, r: 2 + Math.random() * 2, a: 0.7, vy: -0.01 - Math.random() * 0.01 });
           // dopad v cílovém úseku nepřítele až po letové době; jen místně, nic neletí přes frontu
           const L = g.last, e = 1 - it.f;
           const tx = L?.x0 != null ? L.x0 + Math.random() * Math.max(10, L.x1 - L.x0) : it.x + (Math.random() - 0.5) * 300;
@@ -64,7 +70,8 @@ export async function initGuns({ world, anchor, roster, map, theme, tex, life, o
         }
       }
       // couvnutí hlavně, záblesk, kouř
-      if (it.gun) it.gun.x = it.recoil > 0 ? (it.f === 0 ? -2 : 2) * (it.recoil / 160) : 0;
+      if (it.anim && it.gun) { const fi = Math.floor((now - it.shotAt) / 85); it.gun.texture = it.anim[fi >= 0 && fi < 9 ? fi : 0]; } // 9 snímků za ~0,8 s, pak klid
+      else if (it.gun) it.gun.y = -2 + (it.recoil > 0 ? (it.f === 0 ? -2 : 2) * (it.recoil / 160) : 0); // zpětný ráz: od nepřítele
       it.recoil = Math.max(0, it.recoil - dt);
       const fx = it.fx; fx.clear();
       if (it.flash > 0) { const [mx, my] = it.muzzle; fx.circle(mx, my, 7).fill({ color: 0xfff6dc, alpha: 0.9 }).circle(mx, my, 12).fill({ color: 0xd98f3f, alpha: 0.35 }); it.flash -= dt; }

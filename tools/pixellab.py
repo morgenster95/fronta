@@ -4,6 +4,8 @@
   python tools/pixellab.py anim <character_id> <název> <směr> '<json dalších parametrů>' [--max-cost N]
   python tools/pixellab.py wait
   python tools/pixellab.py pm <character_id> <název> <směr> <herní snímek .png> "<pohyb>" "<kdo to je>"   ← VÝCHOZÍ POSTUP (oprava 3)
+  python tools/pixellab.py aimg <název> <obrázek.png> "<pohyb>" [snímků=8]   animace volného obrázku (animate_image, 1 generace do 64×64×8 px)
+      snímky do art/anim/<název>/frame_NN.png (00 = vstup), pak tools/prop-anim.py. Pojistka: stejný název v ledgeru = nic se neodešle.
   python tools/pixellab.py img <název> <šířka> <výška> "<popis>" [--bg] [--style rekvizita.png] [--palette map]   jeden obrázek (Pro Flash, paleta Trench-24) do art/cine/<název>.png
       (pozadí filmových scén reelů; mimo web/public, web ho nestahuje). Cena podle delší strany: ≤96 px 5, ≤208 px 6, ≤256 px 9 generací.
       Pojistka: stejný název v ledgeru = nic se neodešle; jedno odeslání, čeká se na výsledek (get_image), žádné opakování.
@@ -155,6 +157,34 @@ if __name__ == "__main__":
                 sys.exit(r[:600])
         else:
             sys.exit("výsledek zatím není, zkus: python tools/pixellab.py get_image '{\"job_id\": \"%s\"}'" % job.group(1))
+    elif a[0] == "aimg":
+        name, src, action = a[1], a[2], a[3]
+        n = int(a[4]) if len(a) > 4 else 8
+        if any(e.get("kind") == "aimg" and e.get("name") == name for e in ledger()):
+            sys.exit(f"{name}: už v ledgeru, nic se neodesílá. Jiný název = vědomě nová animace.")
+        with open(src, "rb") as fh: b64 = base64.b64encode(fh.read()).decode()
+        out = call("animate_image", {"action": action, "frame_count": n, "first_frame_base64": b64})
+        job = re.search(r"\b([0-9a-f]{8}-[0-9a-f-]{27})\b", out)
+        if not job:
+            sys.exit("odmítnuto nebo bez job id (NEOPAKOVAT, zkontrolovat ručně): " + out[:600])
+        with open(LEDGER, "a") as f:
+            f.write(json.dumps({"kind": "aimg", "name": name, "src": src, "frames": n, "job": job.group(1), "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "action": action[:200]}) + "\n")
+        print("job", job.group(1))
+        for _ in range(60):
+            time.sleep(10)
+            r = call("get_image", {"job_id": job.group(1)})
+            if "status: completed" in r:
+                fr = int(re.search(r"frames: (\d+)", r).group(1))
+                d = os.path.join(ROOT, "art", "anim", name); os.makedirs(d, exist_ok=True)
+                for i in range(fr):  # api.pixellab.ai (host backblaze je v cloudu zablokovaný)
+                    rq = urllib.request.Request(f"{URL}/images/{job.group(1)}/download?index={i}", headers={"Authorization": "Bearer proxy-injected"})
+                    with urllib.request.urlopen(rq, timeout=120) as resp, open(os.path.join(d, f"frame_{i:02d}.png"), "wb") as fh: fh.write(resp.read())
+                print("uloženo", fr, "snímků do", d)
+                break
+            if "fail" in r.lower() or "error" in r.lower():
+                sys.exit(r[:600])
+        else:
+            sys.exit("výsledek zatím není: python tools/pixellab.py get_image '{\"job_id\": \"%s\"}'" % job.group(1))
     elif a[0] == "anim":
         mc = int(a[a.index("--max-cost") + 1]) if "--max-cost" in a else 4
         anim(a[1], a[2], a[3], json.loads(a[4]) if len(a) > 4 and not a[4].startswith("--") else {}, mc)

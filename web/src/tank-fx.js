@@ -4,7 +4,7 @@
 // Tank se nikdy neotáčí: vždy míří k nepříteli (Hegemonie čelním pohledem, Concord zadním, jako bunkry), couvání je couvání.
 // Střelba: hlaveň zášlehem, zpětný ráz, kouř, dopad granátu v zákopu nepřítele (life.debug.shell), kulometné dávky, zvuk děla; při jízdě prach a výfuk.
 // V dev režimu jde vyzkoušet bez hlasování: /?orders=0:TANK  (strana:heslo).
-import { Container, Graphics, Sprite, Texture } from 'pixi.js';
+import { Container, Graphics, Rectangle, Sprite, Texture } from 'pixi.js';
 import { loadTexture } from './assets.js';
 
 const NAME = ['heg', 'con'];
@@ -14,6 +14,10 @@ const MUZZLE = { 0: { front: [[-13, 29], [13, 29]], back: [[-13, -31], [13, -31]
 const CYCLE = [['drive', 4200, 'A', 'B'], ['fire', 7000, 'B'], ['drive', 3000, 'B', 'C'], ['fire', 6000, 'C'], ['drive', 3000, 'C', 'A'], ['fire', 4500, 'A']];
 const TOTAL = CYCLE.reduce((a, c) => a + c[1], 0);
 const ease = (u) => u * u * (3 - 2 * u);
+// animace z PixelLabu (10. 12.): pás 9 snímků, snímek 0 = tank v klidu; plátno je větší než statický sprite,
+// kotva drží tank na stejném místě (Hegemonie zepředu vložena na 9,4 do 64×80, Concord zezadu na 7,20 do 64×72)
+const ANIM = { 0: { w: 64, h: 80, anchor: [(9 + 22.5) / 64, (4 + 33.5) / 80] }, 1: { w: 64, h: 72, anchor: [(7 + 25) / 64, (20 + 24.5) / 72] } };
+const strip = (t, w) => Array.from({ length: 9 }, (_, i) => new Texture({ source: t.source, frame: new Rectangle(i * w, 0, w, t.height) }));
 
 export function initTankFx({ world, roster, map, theme, openX0, openX1 }) {
   let orders = (roster.orders || []).filter((o) => o.kw === 'TANK');
@@ -44,8 +48,14 @@ export function initTankFx({ world, roster, map, theme, openX0, openX1 }) {
     const shadow = new Graphics(), body = new Sprite(Texture.EMPTY), fx = new Graphics();
     body.anchor.set(0.5, 0.5);
     layer.addChild(shadow, body, fx);
-    loadTexture(`/assets/props/tank_${NAME[f]}_${view}.png`).then((t) => { body.texture = t; }).catch(() => {});
-    tanks.push({ f, e, x, Y, toEnemy, view, shadow, body, fx, t0: (Math.round(x) * 53) % 9000, puffs: [], nextShot: 0, nextMg: 1200, mgBurst: 0, mgNext: 0, recoil: 0, flash: 0, mgFlash: 0, dust: 0, id: 200 + f });
+    const k0 = { anim: null };
+    loadTexture(`/assets/props/tank_${NAME[f]}_${view}.png`).then((t) => { if (!k0.anim) body.texture = t; }).catch(() => {});
+    const A = ANIM[f], av = f === 0 ? 'front' : 'back';
+    if (view === av) Promise.all(['fire', 'drive'].map((a) => loadTexture(`/assets/props/tank_${NAME[f]}_${view}_${a}.png`))).then(([fi, dr]) => {
+      k0.anim = { fire: strip(fi, A.w), drive: strip(dr, A.w) }; body.anchor.set(...A.anchor); body.texture = k0.anim.fire[0];
+    }).catch(() => {});
+    tanks.push({ k0, tw: f === 0 ? 45 : 50, th: f === 0 ? 67 : 49, // rozměry tanku bez okraje plátna animace (stín, prach, výfuk)
+      f, e, x, Y, toEnemy, view, shadow, body, fx, t0: (Math.round(x) * 53) % 9000, puffs: [], nextShot: 0, nextMg: 1200, mgBurst: 0, mgNext: 0, recoil: 0, flash: 0, mgFlash: 0, dust: 0, id: 200 + f });
   }
   let last = 0;
   function update(now, view) {
@@ -64,22 +74,25 @@ export function initTankFx({ world, roster, map, theme, openX0, openX1 }) {
       k.recoil = Math.max(0, k.recoil - dt);
       const kick = (k.recoil / 180) * 3 * -dir;
       const rumble = driving ? (Math.floor(now / 90) % 2 ? 0.7 : -0.7) : (Math.floor(now / 300) % 2 ? 0.25 : 0);
-      k.body.x = Math.round(k.x); k.body.y = Math.round(y + kick + rumble);
-      k.shadow.clear().ellipse(k.x + 2, y + 6, (k.body.texture.width || 46) * 0.55, (k.body.texture.height || 50) * 0.5).fill({ color: 0x000000, alpha: 0.28 });
+      const an = k.k0.anim;
+      k.body.x = Math.round(k.x); k.body.y = Math.round(y + (an ? 0 : kick) + rumble);
+      // snímky: výstřel (9 snímků za ~0,75 s od posledního výstřelu), za jízdy pásy dokola, jinak klid
+      if (an) { const fi = Math.floor((now - (k.shotAt ?? -1e9)) / 85); k.body.texture = fi >= 0 && fi < 9 ? an.fire[fi] : driving ? an.drive[Math.floor(now / 110) % 8 + 1] : an.fire[0]; }
+      k.shadow.clear().ellipse(k.x + 2, y + 6, k.tw * 0.55, k.th * 0.5).fill({ color: 0x000000, alpha: 0.28 });
       const mz = MUZZLE[k.f][k.view];
       // jízda: prach zpoza pásů, zvuk motoru
       if (driving) {
         k.dust += dt;
-        if (k.dust > 110) { k.dust = 0; for (const sx of [-1, 1]) k.puffs.push({ x: k.x + sx * (k.body.texture.width || 46) * 0.36, y: y - dir * ((k.body.texture.height || 50) * 0.4), vx: sx * 0.004, vy: -dir * 0.006, r: 2.5, a: 0.5, c: 0x6b6152 }); }
+        if (k.dust > 110) { k.dust = 0; for (const sx of [-1, 1]) k.puffs.push({ x: k.x + sx * k.tw * 0.36, y: y - dir * (k.th * 0.4), vx: sx * 0.004, vy: -dir * 0.006, r: 2.5, a: 0.5, c: 0x6b6152 }); }
         api.sfx?.truck?.(k.id, k.x, y, dir);
       }
       // výfuk (vždy, jemně)
-      if (Math.random() < dt / 260) k.puffs.push({ x: k.x + (k.f === 0 ? 8 : -6), y: y - dir * ((k.body.texture.height || 50) * 0.45), vx: 0, vy: -0.012, r: 2, a: 0.35, c: 0x2b2722 });
+      if (Math.random() < dt / 260) k.puffs.push({ x: k.x + (k.f === 0 ? 8 : -6), y: y - dir * (k.th * 0.45), vx: 0, vy: -0.012, r: 2, a: 0.35, c: 0x2b2722 });
       // střelba na stanicích (ne za jízdy)
       if (step[0] === 'fire') {
         if (now >= k.nextShot) {
           k.nextShot = now + 1500 + Math.random() * 800;
-          k.recoil = 180; k.flash = 110;
+          k.recoil = 180; k.shotAt = now; if (!k.k0.anim) k.flash = 110; // s animací záblesk kreslí snímky
           const [mx, my] = mz[Math.floor(Math.random() * mz.length)]; k.mz = [k.x + mx, y + my];
           k.puffs.push({ x: k.mz[0], y: k.mz[1], vx: (Math.random() - 0.5) * 0.01, vy: dir * 0.004, r: 4, a: 0.7, c: 0xc4b8a0 }, { x: k.mz[0], y: k.mz[1], vx: 0, vy: dir * 0.008, r: 3, a: 0.5, c: 0x857a68 });
           api.sfx?.cannon?.(k.x, y);

@@ -157,3 +157,13 @@ Stažení: `https://api.pixellab.ai/mcp/characters/<id>/download` (ZIP, host bac
 `pm` (pixminimax ze schváleného herního spritu, 8+1 snímků), směry východ, sever a jih, západ zrcadlením (`import-anim.py --canvas 64 --mirror west`).
 Poručík Hegemonie jen sever a jih (východ a západ měl z 20. 11.). Celkem 17 generací (339 → 322). Chodidla na řádku 47 plátna 64 jako stávající chůze, výška 30–33 px.
 Kontrolní GIF `marketing/mockups/walk_new_roles.gif`. Ve hře zatím chodí jen zdravotníci (`life.js sendMedic`); animace jsou v `manifest.json` připravené.
+
+## Děla rovně a animace výstřelu a jízdy (10. 12. 2026, uživatel: „dělo nesedí, jak je natočené do mapy“)
+| Co | Nástroj | Cena |
+|---|---|---|
+| gun_heg_front (64×48, moc široké, nepoužito), gun_heg_front3 (44×36 → props/gun_heg.png, Hegemonie přesně zepředu) | create_image_pro_flash + style | 5 + 5 |
+| gun_heg_front2 (omylem odesláno s popisem „x“, nepoužito; chyba, zbytečných 5 generací) | create_image_pro_flash | 5 |
+| gun_con_back (64×48 → props/gun_con.png, Concord přesně zezadu, lafeta k divákovi) | create_image_pro_flash + style | 5 |
+| výstřel děla obou stran (64×64), tank Hegemonie zepředu výstřel a jízda (64×80), Concord zezadu výstřel a jízda (64×72), tank z boku: Hegemonie jízda a výstřel (128×64), Concord jízda (96×64) | animate_image, 8 + 1 snímků (`tools/pixellab.py aimg`) | 9 × 1 |
+Snímky `art/anim/<název>/`, pás do hry `python tools/prop-anim.py <název> [--dust]` (paleta Trench-24, `--dust` = světlé jiskry jízdy na prach) → `web/public/assets/props/<název>.png`.
+Ve hře: `web/src/guns.js` (výstřel děla), `web/src/tank-fx.js` (výstřel a jízda tanku). Boční pohledy tanků jsou zásoba.
