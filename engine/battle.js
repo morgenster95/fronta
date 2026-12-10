@@ -533,7 +533,9 @@ export function battleTick(state, theme, story, day, ctx = {}) {
     fireLog.push({ by: s.handle, byF: f, role: s.archetype, at: t.handle, sev });
     // texty role (story.shotHit_<role>) se přimíchají k obecným: jeden společný balík, takže se nic neopakuje, dokud se nevyčerpá celý
     const own = story[`shotHit_${s.archetype}`];
-    ev(s, 'shot', eventEntry('shotHit', s, day, theme, own?.length ? { ...story, shotHit: s.archetype === 'pilot' ? own : [...story.shotHit, ...own] } : story, { target: t.name, targetHandle: t.handle, how: { light: 'grazed', heavy: 'badly wounded', crit: 'gravely wounded' }[sev] }, today));
+    // zabil na místě → v deníku střelce „killed“ (10. 12., hráč na Discordu: střelec, který ho zabil, o tom v deníku nic neměl)
+    const how = t.wound?.outright ? 'killed' : { light: 'grazed', heavy: 'badly wounded', crit: 'gravely wounded' }[sev];
+    ev(s, 'shot', eventEntry('shotHit', s, day, theme, own?.length ? { ...story, shotHit: s.archetype === 'pilot' ? own : [...story.shotHit, ...own] } : story, { target: t.name, targetHandle: t.handle, how }, today).replace(/, now killed\b/, ', now dead'));
     if (s.archetype === 'sniper' && t.wound?.outright) nickCands.push({ s, kind: 'sniper' });
     if (s.archetype === 'machinegunner') {
       if (sev === 'crit') nickCands.push({ s, kind: 'mg' });
