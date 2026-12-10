@@ -80,6 +80,7 @@ export function createLife({ world, actorLayer, theme, anims, tex, map, dirs, fx
     s.aim = (s.slot.d === 0 || s.slot.d === 4) ? aims[key]?.[dir] : null;
     s.fire = null;
     const baseScale = sp.scale.x;
+    s.restTex = () => { setTex(sp, rest); sp.scale.x = baseScale; sp.x = s.x; sp.y = s.y; };
     const phase = Math.random() * 4000;
     sp.animate = (now) => {
       if (s.nest || s.onWire) return; // kulometčík u hnízda je přikrčený; dobrovolníka u drátu animuje web/src/wire.js
@@ -102,6 +103,7 @@ export function createLife({ world, actorLayer, theme, anims, tex, map, dirs, fx
         setTex(sp, tex[key][dir]);
       }
       if (s.wounded) return;
+      if (s.stroll && strollStep(s, sp, now)) return; // procházka po zákopu (poručík, kaplan, odstřelovač)
       // drobná činnost v zákopu (22. 11.): kouří, jí z konzervy, v zimě si zahřívá ruce a podupává; 2–3 opakování a zpět
       if (s.fidget) {
         const f = s.fidget, k = Math.floor((now - f.t0) / 150);
@@ -114,10 +116,78 @@ export function createLife({ world, actorLayer, theme, anims, tex, map, dirs, fx
     };
   }
 
+  // --- procházky po zákopu (10. 12., uživatel): poručík projde kus zákopu, kaplan dojde k raněnému, odstřelovač změní stanoviště.
+  //     Chodí vojákův VLASTNÍ sprite (žádný dvojník), jen pár políček po zákopu a vrátí se přesně na své místo; engine o tom neví.
+  //     Klepnutí funguje i za chůze (strollers → main.js pickAt). V reelech vypnuto (nikdo se nesmí objevit ani zmizet).
+  const STROLL = { officer: { cells: [3, 6], pause: [2500, 5000] }, sniper: { cells: [2, 4], pause: [3000, 6000] }, chaplain: { cells: [3, 7], pause: [5000, 9000], wounded: true } };
+  const STROLL_SPEED = 0.012; // px/ms, klidná chůze
+  const strollers = new Set();
+  const noStroll = new URLSearchParams(location.search).has('reel');
+  let keep = () => false; // vybraný voják (otevřená karta) nechodí
+  function startStroll(s, now, wounded) {
+    const cfg = STROLL[s.archetype?.id], walk = anims[s.texKey]?.walk;
+    if (!cfg || !walk) return false;
+    const cx = Math.round((s.x - 16) / T), cy = Math.round((s.y - 27) / T);
+    const hit = cellIndex.get(`${cx},${cy}`) || cellIndex.get(`${cx},${cy - 1}`) || cellIndex.get(`${cx},${cy + 1}`);
+    if (!hit) return false;
+    const cells = map.paths[hit.pi].cells;
+    let to = null;
+    if (cfg.wounded) { // kaplan: k nejbližšímu raněnému na stejném zákopu (do 8 políček)
+      for (const w of wounded) {
+        const wh = cellIndex.get(`${Math.round((w.x - 16) / T)},${Math.round((w.y - 27) / T)}`);
+        if (wh && wh.pi === hit.pi && Math.abs(wh.ci - hit.ci) <= 8 && Math.abs(wh.ci - hit.ci) >= 2) { to = wh.ci - Math.sign(wh.ci - hit.ci); break; }
+      }
+    }
+    if (to == null) to = hit.ci + (Math.random() < 0.5 ? -1 : 1) * Math.round(rnd(...cfg.cells));
+    to = Math.max(0, Math.min(cells.length - 1, to));
+    if (Math.abs(to - hit.ci) < 2) return false;
+    const route = [{ x: s.x, y: s.y }];
+    for (let i = hit.ci; i !== to; i += Math.sign(to - hit.ci)) route.push(cellPos(cells[i + Math.sign(to - hit.ci)]));
+    s.stroll = { route, i: 0, x: s.x, y: s.y, phase: 'go', t0: now, last: now, pause: rnd(...cfg.pause), walk, look: dirs[s.slot.d] };
+    strollers.add(s);
+    return true;
+  }
+  function strollStep(s, sp, now) {
+    const a = s.stroll, dt = Math.min(100, now - a.last);
+    a.last = now;
+    if (a.phase === 'pause') {
+      setTex(sp, tex[s.texKey][a.look] || tex[s.texKey].south); sp.scale.x = 1;
+      if (now - a.t0 > a.pause) { a.phase = 'back'; a.route.reverse(); a.i = 0; }
+      return true;
+    }
+    let budget = dt * STROLL_SPEED, dir = a.dir || 'east';
+    while (budget > 0 && a.i < a.route.length - 1) {
+      const n = a.route[a.i + 1], dx = n.x - a.x, dy = n.y - a.y, d = Math.hypot(dx, dy);
+      if (d > 0.01) dir = Math.abs(dx) >= Math.abs(dy) ? (dx > 0 ? 'east' : 'west') : dy > 0 ? 'south' : 'north';
+      if (d <= budget) { a.x = n.x; a.y = n.y; a.i++; budget -= d; } else { a.x += (dx / d) * budget; a.y += (dy / d) * budget; budget = 0; }
+    }
+    a.dir = dir;
+    sp.x = Math.round(a.x); sp.y = Math.round(a.y); sp.scale.x = 1;
+    const fr = a.walk[dir] || a.walk.east;
+    setTex(sp, fr[Math.floor(now / 110) % fr.length]);
+    if (a.i >= a.route.length - 1) {
+      if (a.phase === 'go') { a.phase = 'pause'; a.t0 = now; }
+      else { endStroll(s); }
+    }
+    return true;
+  }
+  function endStroll(s) {
+    s.stroll = null;
+    strollers.delete(s);
+    s.restTex?.();
+  }
+  function strollTick(visible, now) {
+    if (noStroll || quiet || strollers.size >= 2) return;
+    const pool = visible.filter((s) => STROLL[s.archetype?.id] && !s.stroll && !s.action && !s.fidget && !s.wounded && !s.onWire && !s.nest && !s.dog && s.slot && !keep(s) && !(s.sprite && s.sprite.visible === false));
+    if (!pool.length) return;
+    const s = pool[Math.floor(Math.random() * pool.length)];
+    startStroll(s, now, visible.filter((w) => w.wounded && w.faction === s.faction));
+  }
+
   // --- drobné činnosti (nové animace z PixelLabu, jen tam, kde je postava má: puškaři obou stran) ---
   const FIDGETS = winter ? ['warmhands', 'stamp', 'warmhands', 'smoke', 'eat'] : ['smoke', 'eat', 'smoke', 'wave'];
   function fidget(candidates, now) {
-    const pool = candidates.filter((s) => !s.action && !s.fidget && !s.wounded && !s.onWire && !s.nest && s.slot);
+    const pool = candidates.filter((s) => !s.action && !s.fidget && !s.stroll && !s.wounded && !s.onWire && !s.nest && s.slot);
     for (let n = 0; n < 3 && pool.length; n++) {
       const s = pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
       const name = FIDGETS[Math.floor(Math.random() * FIDGETS.length)];
@@ -129,7 +199,7 @@ export function createLife({ world, actorLayer, theme, anims, tex, map, dirs, fx
   // --- výstřely ---
   function shoot(candidates, now) {
     // střílí jen ten, kdo má animaci střelby: záblesk a kouř vždy patří k pohybu postavy
-    const pool = candidates.filter((s) => s.aim && !s.action && !s.wounded && !s.onWire);
+    const pool = candidates.filter((s) => s.aim && !s.action && !s.stroll && !s.wounded && !s.onWire);
     if (!pool.length) return;
     const s = pool[Math.floor(Math.random() * pool.length)];
     // zamíří, chvíli drží, vystřelí, ještě chvíli drží a skloní zbraň
@@ -296,6 +366,9 @@ export function createLife({ world, actorLayer, theme, anims, tex, map, dirs, fx
     t.shell -= dt;
     t.flare -= dt;
     if (quiet) { t.shot = Math.max(t.shot, 400); t.distant = Math.max(t.distant, 400); t.shell = Math.max(t.shell, 400); t.flare = Math.max(t.flare, 400); } // reel řídí palbu sám (Front News)
+    t.stroll = (t.stroll ?? rnd(3000, 8000)) - dt;
+    if (showSprites && t.stroll < 0) { t.stroll = rnd(6000, 14000); strollTick(visibleSoldiers, now); }
+    for (const q of strollers) if (!visibleSoldiers.includes(q)) endStroll(q); // mimo záběr: hned zpět na místo
     t.fidget = (t.fidget ?? 1500) - dt;
     if (showSprites && !quiet && t.fidget < 0) { t.fidget = rnd(1200, 3000); fidget(visibleSoldiers, now); }
     if (showSprites && t.shot < 0) {
@@ -407,6 +480,9 @@ export function createLife({ world, actorLayer, theme, anims, tex, map, dirs, fx
 
   return {
     setupSprite,
+    strollers,
+    setKeep: (fn) => (keep = fn),
+    stopStrolls: () => { for (const q of [...strollers]) endStroll(q); },
     update,
     setBarrage: (b) => (barrage = b),
     setShooters: (list) => (shooters = list),
@@ -414,6 +490,6 @@ export function createLife({ world, actorLayer, theme, anims, tex, map, dirs, fx
     shell,
     flareAt: (x, y) => particles.push({ kind: 'flare', x, y, vy: -0.05, life: 7000, max: 7000 }),
     // ladění v konzoli (jen dev)
-    debug: { quiet: (v) => { quiet = v; }, flare: () => lastView && flare(lastView), shoot: (list) => list.forEach((s) => shoot([s], lastNow)), shell: (x, y, big) => shell(x, y, big), sendMedic: (s) => sendMedic(s, lastNow), burst: () => burst(lastView, lastNow), actors },
+    debug: { quiet: (v) => { quiet = v; if (v) for (const q of [...strollers]) endStroll(q); }, flare: () => lastView && flare(lastView), shoot: (list) => list.forEach((s) => shoot([s], lastNow)), shell: (x, y, big) => shell(x, y, big), sendMedic: (s) => sendMedic(s, lastNow), stroll: (s) => startStroll(s, lastNow, []), burst: () => burst(lastView, lastNow), actors },
   };
 }
