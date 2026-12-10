@@ -167,3 +167,14 @@ Kontrolní GIF `marketing/mockups/walk_new_roles.gif`. Ve hře zatím chodí jen
 | výstřel děla obou stran (64×64), tank Hegemonie zepředu výstřel a jízda (64×80), Concord zezadu výstřel a jízda (64×72), tank z boku: Hegemonie jízda a výstřel (128×64), Concord jízda (96×64) | animate_image, 8 + 1 snímků (`tools/pixellab.py aimg`) | 9 × 1 |
 Snímky `art/anim/<název>/`, pás do hry `python tools/prop-anim.py <název> [--dust]` (paleta Trench-24, `--dust` = světlé jiskry jízdy na prach) → `web/public/assets/props/<název>.png`.
 Ve hře: `web/src/guns.js` (výstřel děla), `web/src/tank-fx.js` (výstřel a jízda tanku). Boční pohledy tanků jsou zásoba.
+
+## Arzenál do zásoby (10. 12. 2026, uživatel: „volné generace, za 3 dny se resetují“)
+Statické (`art/cine/ars_*.png`, create_image_pro_flash, plátno = skutečná velikost, 1 px = 5,8 cm):
+těžká houfnice Hegemonie zepředu 52×44 a Concordu zezadu 64×56; protiletadlové dělo Hegemonie zepředu a Concordu zezadu 48×56;
+obrněné auto 92×44, sanitka 84×44 a štábní auto 72×36 pro obě strany (čistý profil, jedou doprava, zrcadlit);
+železniční dělo Hegemonie 256×80 (bible: „železniční děla“ jsou estetika Hegemonie); pozorovací balon pro obě strany 48×64; minomet Hegemonie zepředu 24×32;
+arch drobností 96×64 (minomet Concordu zezadu, světlomety obou stran, polní telefon, bedny; buňky 1 a 5 vyšly prázdné).
+VYŘAZENO: arch `ars_sheet_weapons` 208×140 (minomet a světlomety 2–3× větší než skutečnost, protiletadlová děla šikmo, na bednách značka podobná hákovému kříži: NIKDY nepoužít).
+Animace (`art/anim/ars_*`, animate_image, 1 generace za kus): výstřel houfnic, protiletadlových děl a minometu, jízda obrněných aut, sanitek a štábních aut, houpání balonů.
+Drobnosti: `ars_aa_heg_fire` snímek 3 a `tank_heg_side_fire` snímek 2 sahají na okraj plátna (záblesk, kouř), před nasazením ořezat nebo zvětšit plátno.
+Přehled: `marketing/mockups/arsenal.gif`. Celkem dnes ~95 generací (279 → 181, část spotřeboval jiný projekt na stejném účtu).
