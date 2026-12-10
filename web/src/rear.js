@@ -12,7 +12,7 @@ const C = { ink: 0x0e0d0c, d: 0x1c1a17, m0: 0x2b2722, m1: 0x3d3730, m2: 0x524a3f
   steel: 0x4a4f52, steel2: 0x666d70, grey: 0x8a9295, brass: 0xd98f3f, brass2: 0xc9c26a, olive: 0x6f7148, olive2: 0x545639, rust: 0x7e3b2a, snow: 0xc9d3d9, snow2: 0x9aa7b1 };
 
 export async function initRear({ world, anchor, map, theme, tex, anims, openX0, openX1, snow = 0, V = '' }) {
-  const q = import.meta.env.DEV ? new URLSearchParams(location.search) : new URLSearchParams();
+  const q = new URLSearchParams(location.search);
   if (!map.rear) return { update() {} };
   const T = map.tile, R = map.rear * T, H = map.H * T;
   const load = (n) => loadTexture(`/assets/props/${n}.png${V}`).catch(() => null);
