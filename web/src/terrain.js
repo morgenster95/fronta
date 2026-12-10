@@ -28,7 +28,8 @@ function vnoise(x, y, seed) {
 export function paintChunk(map, cx, cy, images = {}) {
   const S = map.tile;
   const tw = Math.min(CHUNK, map.W - cx * CHUNK);
-  const th = Math.min(CHUNK, map.H - cy * CHUNK);
+  // týl za nemocnicemi (map.rear dlaždic nahoře i dole, web/src/rear.js): bloky mimo mřížku jsou bahno, g() vrací MUD
+  const th = cy < 0 ? CHUNK : Math.min(CHUNK, map.H + (map.rear || 0) - cy * CHUNK);
   const w = tw * S, h = th * S;
   const canvas = document.createElement('canvas');
   canvas.width = w;

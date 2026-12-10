@@ -17,6 +17,8 @@ import { initPlanes } from './planes.js';
 import { initWire, placeVolunteers } from './wire.js';
 import { initObservation } from './observation.js';
 import { initGuns } from './guns.js';
+import { initRear } from './rear.js';
+import { initTankWrecks } from './tank-wrecks.js';
 import { initMines, applyMineScars, moveFromScars } from './mine.js';
 import { initWreck } from './wreck.js';
 import { initGraves } from './graves.js';
@@ -116,6 +118,11 @@ async function boot() {
   }
   const map = generateFront(theme.map);
   const worldW = map.W * map.tile, worldH = map.H * map.tile;
+  // týl za nemocnicemi (10. 12., NÁVRH): pás map.rear dlaždic nad mapou (Hegemonie) a pod ní (Concord); mřížka ani stav se nemění.
+  // Zapíná theme.rear.enabled, v dev náhledu /?rear=1 (web/src/rear.js)
+  const rearOn = !!theme.rear?.enabled || (import.meta.env.DEV && new URLSearchParams(location.search).has('rear'));
+  map.rear = rearOn ? (theme.rear?.rows ?? 48) : 0;
+  const rearPx = map.rear * map.tile;
   // otevřené sektory; zbytek mapy je „neprozkoumaný“ (ztmavený) a kamera tam nepustí
   const [openFrom, openTo] = openRange(map, roster.openSectors ?? 8);
   const sectorPx = map.sectorW * map.tile;
@@ -233,8 +240,8 @@ async function boot() {
   const devStar = import.meta.env.DEV ? Number(new URLSearchParams(location.search).get('stars')) || 0 : 0; // náhled: /?stars=20
   // neprozkoumané sektory po stranách: tma a mlha
   const uncharted = new Graphics();
-  uncharted.rect(openX0 - sectorPx * 2, 0, sectorPx * 2, worldH).fill({ color: 0x0e0d0c, alpha: 0.75 });
-  uncharted.rect(openX1, 0, sectorPx * 2, worldH).fill({ color: 0x0e0d0c, alpha: 0.75 });
+  uncharted.rect(openX0 - sectorPx * 2, -rearPx, sectorPx * 2, worldH + 2 * rearPx).fill({ color: 0x0e0d0c, alpha: 0.75 });
+  uncharted.rect(openX1, -rearPx, sectorPx * 2, worldH + 2 * rearPx).fill({ color: 0x0e0d0c, alpha: 0.75 });
   world.addChild(uncharted);
 
   // --- vojáci ---
@@ -410,6 +417,9 @@ async function boot() {
   const wreckFx = await initWreck({ world, anchor: terrainLayer, roster, map, openX0, openX1, V }); // vrak třetí mocnosti v zemi nikoho (3. 12., web/src/wreck.js)
   const gravesFx = await initGraves({ world, anchor: terrainLayer, roster, map, anims, theme, openX0, openX1 }); // hřbitovy za frontou a pohřeb (web/src/graves.js, zatím jen dev náhled)
   const convoy = await initConvoy({ world, anchor: terrainLayer, map, openX0, openX1, V }); // zásobovací auta a povozy za zálohami (web/src/convoy.js)
+  const wrecksFx = import.meta.env.DEV && new URLSearchParams(location.search).has('wrecks') ? await initTankWrecks({ world, anchor: terrainLayer, map, openX0, openX1, V }) : null;
+  if (wrecksFx) window.__wrecks = wrecksFx.spots; // fronta po příchodu tanků (náhled)
+  const rearFx = rearOn ? await initRear({ world, anchor: terrainLayer, map, theme, tex, anims, openX0, openX1, snow: winter.snow, V }) : null; // týl za nemocnicemi (web/src/rear.js, náhled /?rear=1)
   const gunFx = await initGuns({ world, anchor: terrainLayer, roster, map, theme, tex, life: { debug: { shell: (...a) => life.debug.shell(...a) } }, openX0, openX1, V }); // těžké dělo (odměna Grey Mill, web/src/guns.js)
 
   const placed = soldiers.filter((s) => s.slot && s.status !== 4 && s.status !== 2 && s.status !== 3);
@@ -721,11 +731,11 @@ async function boot() {
 
   // --- kamera ---
   const openW = openX1 - openX0;
-  const minZoom = Math.min(app.screen.width / openW, app.screen.height / worldH);
+  const minZoom = Math.min(app.screen.width / openW, app.screen.height / (worldH + 2 * rearPx));
   const cam = new Camera(app.canvas, {
     minZoom: Math.max(minZoom, 0.05),
     maxZoom: 6,
-    bounds: { x0: openX0 - sectorPx * 0.25, y0: 0, w: openW + sectorPx * 0.5, h: worldH },
+    bounds: { x0: openX0 - sectorPx * 0.25, y0: -rearPx, w: openW + sectorPx * 0.5, h: worldH + 2 * rearPx },
     onTap: (p) => {
       const s = pickAt(p.x, p.y);
       if (s) ui.openSoldier(s);
@@ -808,7 +818,7 @@ async function boot() {
     terrainLayer.visible = detail;
     const visible = new Set();
     if (detail) {
-      for (let cy = Math.max(0, Math.floor(view.y0 / S)); cy <= Math.min(Math.ceil(map.H / CHUNK) - 1, Math.floor(view.y1 / S)); cy++)
+      for (let cy = Math.max(-Math.ceil(map.rear / CHUNK), Math.floor(view.y0 / S)); cy <= Math.min(Math.ceil((map.H + map.rear) / CHUNK) - 1, Math.floor(view.y1 / S)); cy++)
         for (let cx = Math.max(0, Math.floor(view.x0 / S)); cx <= Math.min(Math.ceil(map.W / CHUNK) - 1, Math.floor(view.x1 / S)); cx++) {
           visible.add(`${cx},${cy}`);
           ensureChunk(cx, cy);
@@ -853,6 +863,8 @@ async function boot() {
     }
     mineFx?.update(now, app.ticker.deltaMS);
     wreckFx?.update(now, app.ticker.deltaMS);
+    rearFx?.update(now, app.ticker.deltaMS);
+    wrecksFx?.update(now, app.ticker.deltaMS);
     gravesFx?.update(now, app.ticker.deltaMS);
     wireFx?.update(now);
     const sh = life.update(now, reelTime != null ? app.ticker.deltaMS : app.ticker.deltaMS / slow, view, visibleSoldiers, showSprites);
