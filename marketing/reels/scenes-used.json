@@ -195,5 +195,14 @@
    "speech: President Hale u pultíku v síni ligy, vlajky v smutku, svíčky, novináři (cinema-front28.js)",
    "výbuch miny na mapě hry: ohnivá koule, sloup kouře, letící vojáci (reel-front28.js)"
   ]
+ },
+ "front31": {
+  "scenes": [
+   "zemljanka (dřevěná zeď, palandy, lucerna): Walter Ice a Pavel před raidem, Pickle (reel-joshua.js, varianta front31)",
+   "deník při svíčce: Pavel píše „May Walter return to his dog“",
+   "dopis z domova na stole: „look after Pavel's post“",
+   "na mapě hry: noční raid Dne 26, Walter se plazí zpět přes drát; nákladní auto na cestě v týlu; hlídka M-F12 se psem"
+  ],
+  "_": "Day reel Day 31 „The Joshua Brothers“, renderováno lokálně na GPU (scénář web/src/reel-joshua.js jen na PC uživatele)."
  }
 }

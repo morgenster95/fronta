@@ -2145,6 +2145,24 @@
         "permalink": "https://www.instagram.com/stories/mudandiron/4048553885849055761",
         "at": "2026-12-09T19:41:07.029Z"
       }
+    },
+    {
+      "id": "reel-front31",
+      "type": "reel",
+      "files": [
+        "reel_front31.mp4"
+      ],
+      "caption": "Day 31. A quiet day on the front, so today we tell a story our players wrote.\n\nThree brothers held one post, M-F12. Leopold fell on Day 25. Pavel took his place the same day and met Walter Ice, a sniper with a border collie called Pickle. Pavel prayed that Walter would come home to his dog. Walter did. Pavel did not. Then the third brother, Jakub, came, and Walter asked to serve beside him.\n\nDay 31 on the front: 153 fell (79 Hegemony, 74 Concord). 2,671 soldiers still hold the line. 🕯️\n\n✍️ Journals by @joshua_b314 and @iron__from__ice_\nPick a side: comment HEGEMONY or CONCORD below.\n\n#pixelart #indiegame #ww1 #gamedev #storytelling",
+      "_note": "Day reel Day 31 „The Joshua Brothers“ (renderováno lokálně na GPU, Release media), schváleno uživatelem 10. 12. Čas zatím není (zeptat se uživatele); před zveřejněním souhlas autorů deníků joshua_b314 a iron__from__ice_ (Discord). Bez publishAt se nezveřejní."
+    },
+    {
+      "id": "story-reel-front31",
+      "type": "story",
+      "files": [
+        "story_reel-front31.jpg"
+      ],
+      "caption": "",
+      "_note": "Story k položce reel-front31 (pravidlo: ke každé novince i story). Bez publishAt se nezveřejní."
     }
   ]
 }
