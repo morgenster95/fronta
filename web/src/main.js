@@ -2,7 +2,7 @@
 import { Application, Container, Graphics, Rectangle, Sprite, Texture, TextureSource, Ticker, TilingSprite } from 'pixi.js';
 import { generateFront, openRange, DIRS, T, connectSite } from '../../engine/mapgen.js';
 import { Camera } from './camera.js';
-import { paintChunk, paintOverview, CHUNK } from './terrain.js';
+import { paintChunk, paintOverview, CHUNK, settleCraters } from './terrain.js';
 import { winterAt, winterFall } from './winter.js';
 import { initConvoy } from './convoy.js';
 import { initUI } from './ui.js';
@@ -155,6 +155,7 @@ async function boot() {
       if (i < shown) map.craters.push({ x, y, r: q < 0.3 ? 1 : q < 0.6 ? 2 : q < 0.82 ? 3 : 4 });
     }
   }
+  settleCraters(map); // žádný kráter přes zákop nebo val (jinak ho pytle z horní vrstvy useknou)
 
   const noScars = new URLSearchParams(location.search).get('reel') === 'front28'; // Day reel Day 28: před výbuchem je zákop celý, kráter se objeví ve scéně
   const mineScars = noScars ? [] : applyMineScars({ map, roster, openX0, openX1, T }); // zničený zákop a pytle v kráteru po výbuchu miny
@@ -805,7 +806,7 @@ async function boot() {
   const hospNav = hospitalNav({ world, cam, sites: mineFx?.sites, kind: 'mine', theme, soldiers, hidden: !!reelParam && reelParam !== 'news' });
 
   // --- smyčka ---
-  if (import.meta.env.DEV) window.__front = { gravesFx, tankFx, convoy, planeFx, obsFx, gunFx, mineFx, life, cam, soldiers, tex, anims, hospitals, orderFx, pick: (x, y) => pickAt(x, y), open: (s) => ui.openSoldier(s) }; // ladění v konzoli
+  if (import.meta.env.DEV) window.__front = { map, gravesFx, tankFx, convoy, planeFx, obsFx, gunFx, mineFx, life, cam, soldiers, tex, anims, hospitals, orderFx, pick: (x, y) => pickAt(x, y), open: (s) => ui.openSoldier(s) }; // ladění v konzoli
   const visibleSoldiers = [];
   // ?slow=N zpomalí animace a efekty N× (jen pro kontrolu výstřelů na snímcích obrazovky)
   const slow = Math.max(1, Number(new URLSearchParams(location.search).get('slow')) || 1);

@@ -16,6 +16,30 @@ export const PAL = [
 
 export const CHUNK = 64; // dlaždic
 
+// krátery u zákopů (10. 12., hlášeno na Discordu): obrázek kráteru je ve spodní vrstvě, pytle valu v horní, takže kráter,
+// který zasahoval do zákopu nebo valu, vypadal useknutý. Kráter se proto posune svisle na nejbližší volné místo
+// (nejdřív do země nikoho), kde nezasahuje do zákopu, krytu ani valu; když takové místo do 6 dlaždic není, nekreslí se.
+const CRATER_PX = [[32, 24], [32, 24], [48, 32], [64, 40], [96, 64]]; // podle r: crater_s, crater_m, crater_water, crater_huge
+export function settleCraters(map) {
+  const S = map.tile, mid = map.H / 2;
+  const hard = (x, y) => { if (x < 0 || y < 0 || x >= map.W || y >= map.H) return false; const t = map.grid[y * map.W + x]; return t === T.TRENCH || t === T.PARAPET || t === T.DUGOUT; };
+  const clear = (cx, cy, w, h) => {
+    const px = cx * S + 8, py = cy * S + 8;
+    const x0 = Math.floor((px - w / 2 + 3) / S), x1 = Math.floor((px + w / 2 - 4) / S);
+    const y0 = Math.floor((py - h / 2 + 2) / S) - 1, y1 = Math.floor((py + h / 2 - 3) / S); // −1: pytle přesahují nad svou dlaždici
+    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if (hard(x, y)) return false;
+    return true;
+  };
+  map.craters = map.craters.filter((cr) => {
+    const [w, h] = CRATER_PX[Math.min(4, cr.r)] || CRATER_PX[1];
+    const toNml = cr.y < mid ? 1 : -1;
+    for (let d = 0; d <= 6; d++) for (const sg of d ? [toNml, -toNml] : [1]) {
+      if (clear(cr.x, cr.y + sg * d, w, h)) { cr.y += sg * d; return true; }
+    }
+    return false;
+  });
+}
+
 // hladký šum z mřížky hodnot (bilineární)
 function vnoise(x, y, seed) {
   const xi = Math.floor(x), yi = Math.floor(y);
