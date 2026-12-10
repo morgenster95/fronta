@@ -5830,5 +5830,17 @@
     "{name} keeps a rifle by the stove. Today it was needed. {target} was {how}.",
     "The men at {sector} were eating when {name} saw movement at the enemy wire. One shot from the cook: {target}, {how}.",
     "'Nobody shoots at my kitchen,' said {name}, and fired back. {target} was {how}."
+  ],
+  "stormPatch": [
+    "That was {name}'s third night raid, and {name} came back from it. In the morning the sergeant handed over a storm patch. {name} sewed it on before breakfast.",
+    "Three raids, three times home. The sergeant gave {name} the storm patch and said nothing else. {name} sewed it on by candlelight.",
+    "{name} came back from a third raid with cold hands and a storm patch waiting at the dugout. The squad watched {name} sew it on and did not make jokes this time.",
+    "After the third raid the sergeant pressed a storm patch into {name}'s hand. Only men who go over three times and come back get one. {name} sewed it on crooked and left it that way."
+  ],
+  "stormPatchMail": [
+    "The storm patches finally came up with the mail. {name} had earned one on three night raids, and sewed it on that evening.",
+    "A sack of storm patches reached the line. The sergeant called out the names of the men with three raids. {name} was one of them.",
+    "{name} got the storm patch today, for three night raids. The squad passed it around before {name} sewed it on.",
+    "The storm patches arrived at last. {name} sewed one on the sleeve and went back to the parapet as if nothing had changed."
   ]
 }

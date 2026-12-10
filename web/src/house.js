@@ -25,6 +25,7 @@ export function initHouse({ theme, roster, soldiers, show, loadRecord, loadOlder
     if (m === 'first-thousand') return ['🎖', 'First Thousand', 'One of the first 1,000 to enlist'];
     if (theme.support && m === theme.support.medal) return ['🎗', theme.support.name, theme.support.line[0].toUpperCase() + theme.support.line.slice(1)];
     if (m === 'raiders-cross') return ['✠', "Raider's Cross", 'Three night raids'];
+    if (m === 'raider') return ['✠', 'Storm patch', 'Came back from three night raids'];
     if (m.startsWith('hero:')) {
       const v = (roster.victories || []).find((x) => x.id === m.slice(5));
       return ['🏅', 'Medal of Valor', `Decided the battle for ${v?.name ?? 'the ridge'}`];
