@@ -836,3 +836,7 @@ Zasažení minou dostávají vlastní texty: `mineLight/mineHeavy/mineCrit` (ran
 - Najednou nejvýš 2, pokus každých 6–14 s, jen v záběru; kdo vyjde ze záběru, je hned zpět. Nechodí raněný, vybraný (otevřená karta), voják se psem, u hnízda ani u drátu.
 - Klepnutí funguje i za chůze (`life.strollers` v `pickAt`, chodící má přednost), značka a hvězda Officers' Mess jdou s ním.
 - V reelech (`?reel=`) a v tichém režimu vypnuto (nikdo se ve scéně neobjeví ani nezmizí).
+
+## 2026-12-10: krátery u zákopů se už nekreslí useknuté (NASAZENO)
+- Hlášeno na Discordu: kráter blízko zákopu byl přes val z pytlů useknutý (kráter je ve spodní vrstvě terénu, pytle v horní).
+- `settleCraters(map)` ve `web/src/terrain.js`: každý kráter (z mapy i z bombardování) se posune svisle na nejbližší místo, kde nezasahuje do zákopu, krytu ani valu, nejdřív směrem do země nikoho (nejvýš 6 dlaždic); jinak se nekreslí. Jen vzhled, engine se nemění.
