@@ -1,67 +1,72 @@
 [
- {
-  "channel": "ask-command",
-  "match": "counts as the second raid",
-  "text": "No, DIG does not count as a raid. A raid is the night raid: you sign up with the word RAID under the raid post. DIG is the sappers' job on the mine. Three night raids give you the Raider medal."
- },
- {
-  "channel": "ask-command",
-  "match": "Do runners do anything",
-  "text": "Yes, quietly. A runner carries orders to the men around them. When no lieutenant is close, those men fight better. It works in the background, so you will not see a story about it every day."
- },
- {
-  "channel": "ask-command",
-  "match": "What’s a signaller",
-  "text": "A signaller keeps the telephone lines alive. The men near a signaller take fewer hits from stray fire and from shells."
- },
- {
-  "channel": "ask-command",
-  "match": "did i make a mistakes",
-  "text": "No mistake. Every role can go on a raid, and the raid counts on your record like for anyone else. Riflemen have a small edge in the fight, but a signaller is welcome."
- },
- {
-  "channel": "ask-command",
-  "match": "What year/month/day",
-  "text": "The war runs in real time: one game day is one real day, and the paper comes out every day at 13:00 UTC. Today is Day 26. We do not name the year."
- },
- {
-  "channel": "ask-command",
-  "match": "Do signallers actually do anything",
-  "text": "Fair question. Most of what a signaller does works in the background: the men near you take fewer hits. The diary only shows it now and then. Thanks for saying it, we will keep it in mind."
- },
- {
-  "channel": "bugs",
-  "match": "doesn't say what actually happened",
-  "text": "Thanks for the report. It was a gap, not a feature: when a raider hit nobody inside the enemy trench, the diary skipped that part. Raid diaries now say what happened inside. It starts with the next raid."
- },
- {
-  "channel": "bugs",
-  "match": "did not receive a reply to the comment",
-  "text": "Thanks for the report. We checked your soldier: he is enlisted and claimed, but none of those comments reached our records. Instagram sometimes hides or delays comments from the API, so the bot never saw them. RAID, WIRE and MASK can also be joined with a button on your soldier card (open mudandiron.app and tap your soldier) while the call is open. That does not depend on Instagram. DIG is comment-only for now. Calls that already closed cannot be joined late. Sorry about that."
- },
- {
-  "channel": "ideas",
-  "match": "select from actions once a day",
-  "text": "This is live now! Open your soldier card, sign in, and you will see the Orders tab: AIM, DIG IN, HELP, MEND, DRILL. The order stays until you change it, and the daily letter still works on top of it. Thanks for the idea!"
- },
- {
-  "channel": "bugs",
-  "match": "never got to see what happened on that raid",
-  "text": "Thank you for reporting this, it was a real bug. If a raider hit nobody and came back without a scratch, the diary only got a line half of the time. Fixed today: every raider now gets a diary entry about the night, and there are new raid stories too. Old entries stay as they are, but your next raid will show up."
- },
- {
-  "channel": "bugs",
-  "match": "no increase in the race",
-  "text": "Not a bug: the race is paused on purpose after the Bone Quarry. The next objective opens a bit later, and we will announce it here and on Instagram when it starts."
- },
- {
-  "channel": "ideas",
-  "match": "put a tent or something over the poor wounded",
-  "text": "Done! The wounded waiting for a bed now lie under field tents behind each hospital. Zoom in and the tents fold away, so you can still see every soldier, just like the hospital roof."
- },
- {
-  "channel": "ideas",
-  "match": "trench dogs have a little detail",
-  "text": "Yes! Trench dogs now get a story in the diary much more often, and there are 30 new ones: some funny, some sad, some brave."
- }
+  {
+    "channel": "ask-command",
+    "match": "counts as the second raid",
+    "text": "No, DIG does not count as a raid. A raid is the night raid: you sign up with the word RAID under the raid post. DIG is the sappers' job on the mine. Three night raids give you the Raider medal."
+  },
+  {
+    "channel": "ask-command",
+    "match": "Do runners do anything",
+    "text": "Yes, quietly. A runner carries orders to the men around them. When no lieutenant is close, those men fight better. It works in the background, so you will not see a story about it every day."
+  },
+  {
+    "channel": "ask-command",
+    "match": "What’s a signaller",
+    "text": "A signaller keeps the telephone lines alive. The men near a signaller take fewer hits from stray fire and from shells."
+  },
+  {
+    "channel": "ask-command",
+    "match": "did i make a mistakes",
+    "text": "No mistake. Every role can go on a raid, and the raid counts on your record like for anyone else. Riflemen have a small edge in the fight, but a signaller is welcome."
+  },
+  {
+    "channel": "ask-command",
+    "match": "What year/month/day",
+    "text": "The war runs in real time: one game day is one real day, and the paper comes out every day at 13:00 UTC. Today is Day 26. We do not name the year."
+  },
+  {
+    "channel": "ask-command",
+    "match": "Do signallers actually do anything",
+    "text": "Fair question. Most of what a signaller does works in the background: the men near you take fewer hits. The diary only shows it now and then. Thanks for saying it, we will keep it in mind."
+  },
+  {
+    "channel": "bugs",
+    "match": "doesn't say what actually happened",
+    "text": "Thanks for the report. It was a gap, not a feature: when a raider hit nobody inside the enemy trench, the diary skipped that part. Raid diaries now say what happened inside. It starts with the next raid."
+  },
+  {
+    "channel": "bugs",
+    "match": "did not receive a reply to the comment",
+    "text": "Thanks for the report. We checked your soldier: he is enlisted and claimed, but none of those comments reached our records. Instagram sometimes hides or delays comments from the API, so the bot never saw them. RAID, WIRE and MASK can also be joined with a button on your soldier card (open mudandiron.app and tap your soldier) while the call is open. That does not depend on Instagram. DIG is comment-only for now. Calls that already closed cannot be joined late. Sorry about that."
+  },
+  {
+    "channel": "ideas",
+    "match": "select from actions once a day",
+    "text": "This is live now! Open your soldier card, sign in, and you will see the Orders tab: AIM, DIG IN, HELP, MEND, DRILL. The order stays until you change it, and the daily letter still works on top of it. Thanks for the idea!"
+  },
+  {
+    "channel": "bugs",
+    "match": "never got to see what happened on that raid",
+    "text": "Thank you for reporting this, it was a real bug. If a raider hit nobody and came back without a scratch, the diary only got a line half of the time. Fixed today: every raider now gets a diary entry about the night, and there are new raid stories too. Old entries stay as they are, but your next raid will show up."
+  },
+  {
+    "channel": "bugs",
+    "match": "no increase in the race",
+    "text": "Not a bug: the race is paused on purpose after the Bone Quarry. The next objective opens a bit later, and we will announce it here and on Instagram when it starts."
+  },
+  {
+    "channel": "ideas",
+    "match": "put a tent or something over the poor wounded",
+    "text": "Done! The wounded waiting for a bed now lie under field tents behind each hospital. Zoom in and the tents fold away, so you can still see every soldier, just like the hospital roof."
+  },
+  {
+    "channel": "ideas",
+    "match": "trench dogs have a little detail",
+    "text": "Yes! Trench dogs now get a story in the diary much more often, and there are 30 new ones: some funny, some sad, some brave."
+  },
+  {
+    "channel": "general",
+    "match": "six winters",
+    "text": "Great catch, thank you! Here is the official timeline:\n1. Kharsun broke free from the Concord **two years before the war**. The Concord lost a lot of money.\n2. To make up for it, the Concord raised the tolls on the Blackwater Canal. The Hegemony refused to pay and moved guns onto the hills.\n3. The Concord League then shut the canal locks for 30 days as an ultimatum. Marshal von Brandt sent his divisions to open them by force, the Concord blew the bridges and flooded the basin, and both armies dug in. **That night is Day 1.** The war is now about 30 days old.\n\nThe \"six winters\" line comes from our very first launch video, made before the world was fully written. It is no longer canon, and we have removed it from the website.\n\nWe also made a longer video about how the war began. It is on Patreon for now, and it will be released on YouTube soon."
+  }
 ]
