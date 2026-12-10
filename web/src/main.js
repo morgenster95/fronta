@@ -120,7 +120,7 @@ async function boot() {
   const worldW = map.W * map.tile, worldH = map.H * map.tile;
   // týl za nemocnicemi (10. 12., NÁVRH): pás map.rear dlaždic nad mapou (Hegemonie) a pod ní (Concord); mřížka ani stav se nemění.
   // Zapíná theme.rear.enabled, v dev náhledu /?rear=1 (web/src/rear.js)
-  const rearOn = !!theme.rear?.enabled || (import.meta.env.DEV && new URLSearchParams(location.search).has('rear'));
+  const rearOn = !!theme.rear?.enabled || new URLSearchParams(location.search).has('rear'); // skrytý náhled i na živém webu (uživatel 10. 12.)
   map.rear = rearOn ? (theme.rear?.rows ?? 48) : 0;
   const rearPx = map.rear * map.tile;
   // otevřené sektory; zbytek mapy je „neprozkoumaný“ (ztmavený) a kamera tam nepustí
@@ -417,7 +417,7 @@ async function boot() {
   const wreckFx = await initWreck({ world, anchor: terrainLayer, roster, map, openX0, openX1, V }); // vrak třetí mocnosti v zemi nikoho (3. 12., web/src/wreck.js)
   const gravesFx = await initGraves({ world, anchor: terrainLayer, roster, map, anims, theme, openX0, openX1 }); // hřbitovy za frontou a pohřeb (web/src/graves.js, zatím jen dev náhled)
   const convoy = await initConvoy({ world, anchor: terrainLayer, map, openX0, openX1, V }); // zásobovací auta a povozy za zálohami (web/src/convoy.js)
-  const wrecksFx = import.meta.env.DEV && new URLSearchParams(location.search).has('wrecks') ? await initTankWrecks({ world, anchor: terrainLayer, map, openX0, openX1, V }) : null;
+  const wrecksFx = new URLSearchParams(location.search).has('wrecks') ? await initTankWrecks({ world, anchor: terrainLayer, map, openX0, openX1, V }) : null;
   if (wrecksFx) window.__wrecks = wrecksFx.spots; // fronta po příchodu tanků (náhled)
   const rearFx = rearOn ? await initRear({ world, anchor: terrainLayer, map, theme, tex, anims, openX0, openX1, snow: winter.snow, V }) : null; // týl za nemocnicemi (web/src/rear.js, náhled /?rear=1)
   const gunFx = await initGuns({ world, anchor: terrainLayer, roster, map, theme, tex, life: { debug: { shell: (...a) => life.debug.shell(...a) } }, openX0, openX1, V }); // těžké dělo (odměna Grey Mill, web/src/guns.js)
@@ -773,7 +773,12 @@ async function boot() {
   const wanted = params.get('s')?.toLowerCase().replace(/^@/, '');
   const start = (wanted && soldiers.find((s) => s.handle === wanted && s.slot)) || null;
   const initZoom = Math.min(4, Math.max(2, app.screen.width / (22 * map.tile)));
-  if (start) {
+  const rearView = rearOn && params.get('rear');
+  if (rearView && rearView !== '1') {
+    // náhled týlu: kamera rovnou na baterii děl (?rear=h Hegemonie, ?rear=c Concord)
+    const z = cam.w < 600 ? 1.3 : 2.5;
+    cam.set((openX0 + openX1) / 2 + (rearView === 'c' ? 260 : -260), rearView === 'c' ? worldH + 230 : -230, z);
+  } else if (start) {
     cam.set(start.x, start.y - 16 + cardOffset() / Math.max(initZoom, 3), Math.max(initZoom, 3));
     select(start);
     setTimeout(() => ui.openSoldier(start, false), 400);
