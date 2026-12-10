@@ -612,6 +612,11 @@ async function boot() {
   }
   function pickAt(wx, wy) {
     let best = null, bd = 22;
+    for (const s of life.strollers) { // procházející se voják: klepnutí na jeho aktuální polohu (web/src/life.js)
+      const d = Math.hypot(s.sprite.x - wx, s.sprite.y - 14 - wy);
+      if (d < 18) return s; // chodící má přednost před vojákem, kolem jehož místa zrovna prochází
+      if (d < bd) { bd = d; best = s; }
+    }
     for (let gx = -1; gx <= 1; gx++)
       for (let gy = -1; gy <= 1; gy++) {
         for (const s of grid.get(gk(wx + gx * 64, wy + gy * 64)) || []) {
@@ -749,6 +754,7 @@ async function boot() {
   function select(s) {
     selected = s;
   }
+  life.setKeep((s) => s === selected); // vybraný voják se nevydá na procházku
 
   // --- UI ---
   const ui = initUI({
@@ -799,7 +805,7 @@ async function boot() {
   const hospNav = hospitalNav({ world, cam, sites: mineFx?.sites, kind: 'mine', theme, soldiers, hidden: !!reelParam && reelParam !== 'news' });
 
   // --- smyčka ---
-  if (import.meta.env.DEV) window.__front = { gravesFx, tankFx, convoy, planeFx, obsFx, gunFx, mineFx, life, cam, soldiers, tex, anims, hospitals, orderFx, open: (s) => ui.openSoldier(s) }; // ladění v konzoli
+  if (import.meta.env.DEV) window.__front = { gravesFx, tankFx, convoy, planeFx, obsFx, gunFx, mineFx, life, cam, soldiers, tex, anims, hospitals, orderFx, pick: (x, y) => pickAt(x, y), open: (s) => ui.openSoldier(s) }; // ladění v konzoli
   const visibleSoldiers = [];
   // ?slow=N zpomalí animace a efekty N× (jen pro kontrolu výstřelů na snímcích obrazovky)
   const slow = Math.max(1, Number(new URLSearchParams(location.search).get('slow')) || 1);
@@ -879,7 +885,7 @@ async function boot() {
     marker.clear();
     if (selected?.slot) {
       const bob = Math.round(Math.sin(now / 250) * 2);
-      const mx = selected.x, my = selected.y - 38 + bob;
+      const mx = selected.stroll ? selected.sprite.x : selected.x, my = (selected.stroll ? selected.sprite.y : selected.y) - 38 + bob;
       const col = parseInt(theme.factions[selected.faction].dot.slice(1), 16);
       const sz = Math.max(1, 2 / Math.min(z, 2));
       marker.poly([mx - 4 * sz, my - 5 * sz, mx + 4 * sz, my - 5 * sz, mx, my]).fill({ color: 0x0e0d0c });
@@ -892,7 +898,7 @@ async function boot() {
       for (const q of starred) {
         if (q.status === 2 || (q.sprite && q.sprite.visible === false) || q.x < view.x0 - 20 || q.x > view.x1 + 20 || q.y < view.y0 - 60 || q.y > view.y1 + 20) continue;
         const bob = Math.sin(now / 400 + q.x) * 1.5 * k;
-        const cx = q.x, cy = q.y - (showSprites ? 34 : 4) - 10 * k + bob;
+        const cx = q.stroll ? q.sprite.x : q.x, cy = (q.stroll ? q.sprite.y : q.y) - (showSprites ? 34 : 4) - 10 * k + bob;
         const pts = [];
         for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + (i * Math.PI) / 5, rr = i % 2 ? r * 0.45 : r; pts.push(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); }
         starLayer.poly(pts.map((v) => v + k)).fill({ color: 0x0e0d0c });

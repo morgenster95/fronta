@@ -829,3 +829,10 @@ Zasažení minou dostávají vlastní texty: `mineLight/mineHeavy/mineCrit` (ran
 - Zápis do deníku (`stormPatch`), v novinách blok „Storm patches for the raiders“ jen s počty po stranách (jména v denících).
 - Jednorázová první dodávka (`state.stormPatches`): všichni živí, kdo už medaili měli (52 vojáků), dostanou zápis `stormPatchMail` a noviny to ohlásí.
 - Web: na kartě řádek s obrázkem nášivky strany (`assets/medals/storm-hegemony.png`, `storm-concord.png`, motivy z 29. 11.), v albu rodu „✠ Storm patch“. Titul Stormtrooper a nášivka na spritu na mapě zatím ne (NÁVRH Storm Platoon trvá).
+
+## 2026-12-10 · Procházky po zákopu: poručík, kaplan, odstřelovač (NASAZENO, jen web, uživatel)
+- Čistě vizuální (`web/src/life.js` `startStroll`/`strollStep`): engine, poloha ani boj se nemění.
+- Chodí vojákův VLASTNÍ sprite (žádný dvojník): odejde po vlastním zákopu, postojí a vrátí se přesně na své místo. Poručík 3–6 políček, odstřelovač 2–4 (mění stanoviště), kaplan 3–7 nebo k nejbližšímu raněnému své strany (do 8 políček) a postojí u něj déle.
+- Najednou nejvýš 2, pokus každých 6–14 s, jen v záběru; kdo vyjde ze záběru, je hned zpět. Nechodí raněný, vybraný (otevřená karta), voják se psem, u hnízda ani u drátu.
+- Klepnutí funguje i za chůze (`life.strollers` v `pickAt`, chodící má přednost), značka a hvězda Officers' Mess jdou s ním.
+- V reelech (`?reel=`) a v tichém režimu vypnuto (nikdo se ve scéně neobjeví ani nezmizí).
