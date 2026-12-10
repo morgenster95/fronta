@@ -1139,5 +1139,11 @@
     "id": "dog-landon_rasberry-20261209",
     "cmd": "dog",
     "handle": "landon_rasberry"
+  },
+  {
+    "id": "world-thirtyDays-20261210",
+    "cmd": "worldTopic",
+    "topic": "thirtyDays",
+    "_note": "uživatel 10. 12.: 30 dní od zavření stavidel (ultimátum Ligy podle bible)"
   }
 ]

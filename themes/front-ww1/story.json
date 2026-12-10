@@ -5504,6 +5504,29 @@
             "Heard in time"
           ]
         }
+      },
+      "thirtyDays": {
+        "multi": true,
+        "vane": {
+          "t": [
+            "Marshal von Brandt had one order read out at every post. Thirty days ago the League shut the locks of the Blackwater Canal and called it a warning: sign the new canal tolls, pull the guns off the ridges, and the gates will open. \"The thirty days are over,\" he said. \"The Hegemony signed nothing. We will not pay for water with our bread.\" The locks, he said, will open when the Hegemony opens them."
+          ],
+          "h": []
+        },
+        "hale": {
+          "t": [
+            "President Hale told the league that the Concord kept its word. The thirty days are over, and the locks could have opened. They stay shut for one reason: the marshal sent divisions into the basin instead of a signature. \"We asked for a pen,\" he said. \"He sent guns.\""
+          ],
+          "h": []
+        },
+        "wray": {
+          "t": [
+            "Our correspondent looked at Lock No. 7 through a trench periscope. There is nothing left to open. The gates are broken, the dikes are cut, and the basin is one wide sheet of water and mud. Engineers on both sides say it would take months to make the canal run again. In both capitals, men talk about the thirty days. At Lock No. 7, nobody does."
+          ],
+          "h": [
+            "The thirty days are over"
+          ]
+        }
       }
     },
     "quotes": {
