@@ -498,7 +498,7 @@ body.reel:not(.show-nav) .hosp-ptr { display: none; }
 #boards .rows .bar i { display: block; height: 100%; }
 
 /* plynový poplach (30. 11., engine/gas.js): malý štítek pod hlavičkou (pod kartou vojáka a novinami, nezakrývá je) a zelenožlutý závoj přes mapu */
-#gas-alert { position: fixed; left: 8px; top: 98px; z-index: 8; display: flex; gap: 8px; align-items: center; padding: 2px 8px; background: rgba(40, 46, 12, 0.92); border: 2px solid #c9c26a; color: #e3d9c3; font-family: 'VT323', monospace; font-size: 17px; line-height: 1.1; pointer-events: none; animation: gas-blink 1.4s steps(2, jump-none) infinite; }
+#gas-alert { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--bar-h, 90px) + 12px); max-width: calc(100% - 120px); z-index: 8; display: flex; gap: 8px; align-items: center; padding: 2px 8px; background: rgba(40, 46, 12, 0.92); border: 2px solid #c9c26a; color: #e3d9c3; font-family: 'VT323', monospace; font-size: 17px; line-height: 1.1; pointer-events: none; animation: gas-blink 1.4s steps(2, jump-none) infinite; }
 #gas-alert b { font-family: 'Silkscreen', monospace; font-size: 12px; letter-spacing: 0.08em; color: #c9c26a; white-space: nowrap; }
 #gas-alert em { color: #fff; font-style: normal; font-family: 'Silkscreen', monospace; font-size: 12px; background: #7e3b2a; padding: 0 4px; }
 @keyframes gas-blink { 0% { border-color: #c9c26a; } 100% { border-color: #a33b2b; } }
