@@ -5,13 +5,14 @@
 // state.gas = { open: { day, media, medias?, ids: [], openedAt }, nights: [...] }
 export const GS = (theme) => theme.battle?.gas || null;
 
-export function openGas(state, mediaId, day, openedAt = new Date().toISOString()) {
+// opts (11. 12., uživatel): { from: strana, ze které plyn jde (oblak jen u druhé strany), cover, exposure } přepíší theme.battle.gas pro tento útok
+export function openGas(state, mediaId, day, openedAt = new Date().toISOString(), opts = null) {
   const o = state.gas?.open;
   if (o && o.day === day) {
     if (!gasMedia(state, mediaId)) o.medias = [...(o.medias || []), mediaId];
     return o;
   }
-  state.gas = { ...(state.gas || {}), open: { day, media: mediaId, ids: [], openedAt } };
+  state.gas = { ...(state.gas || {}), open: { day, media: mediaId, ids: [], openedAt, ...(opts && typeof opts === 'object' ? { opts } : {}) } };
   return state.gas.open;
 }
 
@@ -42,5 +43,5 @@ export function joinGas(state, s) {
 // veřejná data pro web: poplach běží (oblak na mapě + výstraha), do kdy se dá nasadit maska
 export function gasPublic(state) {
   const o = state.gas?.open;
-  return o ? { open: true, day: o.day, masks: o.ids.length, openedAt: o.openedAt || null } : { open: false };
+  return o ? { open: true, day: o.day, masks: o.ids.length, openedAt: o.openedAt || null, ...(o.opts?.from != null ? { from: o.opts.from } : {}) } : { open: false };
 }
