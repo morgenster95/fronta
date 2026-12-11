@@ -594,7 +594,7 @@
     },
     "_note": "Denní boj (engine/battle.js, docs/COMBAT_ROLES.md). Všechna čísla se dají ladit; dopad ukáže node tools/sim-battle.mjs --kpi (a --set klíč=hodnota). Pravděpodobnosti jsou na vojáka a den.",
     "enabled": true,
-    "balance": 14,
+    "balance": 15,
     "_balance": "verze vyvážení: zvyš při každé změně čísel, zapisuje se do denních metrik (state.battle.stats)",
     "hit": 0.015,
     "gunsAfterVictory": true,
@@ -774,6 +774,19 @@
         "_": "29. 11. (uživatel: letadlo musí taky střílet): pilot dosud nestřílel (fire 0). Teď 3 výstřely denně jako puškař, ale s přesností 0,4 a těžšími zásahy (40 % lehce / 25 % těžce / 35 % kriticky); střílí jen když je nebe letové (ne bouře a mlha) a od druhého dne po losu. Zabití se počítá jako u ostatních rolí."
       },
       "_killHeavy24": "24. 11. (návrh G3): těžký zásah zabije na místě 0,4 (dřív 0,7): víc raněných doleží na nosítka, rozhodují medici."
+    },
+    "ranks": {
+      "_": "11. 12. (uživatel: hodnost ať něco dělá, ale jen malé bonusy): místa v četě (1 Lance Corporal… podle čísla hodnosti), povýšení podle XP, malé bonusy; engine/ranks.js, docs/MECHANICS.md 2026-12-11",
+      "squads": 3,
+      "slots": { "1": 3, "2": 3, "3": 1, "4": 1 },
+      "xp": { "1": 20, "2": 50, "3": 110, "4": 200 },
+      "minDays": 3,
+      "squadFire": 0.02,
+      "sergeantFire": 0.01,
+      "raidLead": 0.05,
+      "wireLead": 0.05,
+      "commissionXp": 350,
+      "commissionMax": 1
     },
     "xp": {
       "gain": {

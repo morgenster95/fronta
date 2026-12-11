@@ -2221,6 +2221,17 @@
       "text": "The phone buzzed all night with orders, questions and one very long complaint about boots. {name} passed on everything except the boots."
     }
   ],
+  "promotionStripes": [
+    "{fallen} did not come back from {place}. That evening the sergeant gave the stripes of {fallen} to {name}. {name} is {rank} now.",
+    "The squad lost {fallen} at {place}. Somebody had to take the stripes, and the men chose {name}. {rank}.",
+    "{name} sewed the stripes of {fallen} onto {his} own sleeve by candlelight. {rank}. Nobody said much.",
+    "Word came down that {fallen} was gone. By morning {name} was {rank}, and the squad looked to {him} first."
+  ],
+  "commission": [
+    "The platoon had no officer left. The colonel signed a field commission for {name}, the sergeant who had held it together. {name} is a {rank} now.",
+    "{name} came up the line as a private. Today the colonel pinned an officer's star on {his} collar: {rank}. The men still call {him} Sarge.",
+    "There was no lieutenant to lead the platoon, so the army made one. {name} got a field commission and a revolver. {rank}."
+  ],
   "promotion": [
     "For keeping {his} head when others lost theirs at {place}, {name} was promoted to {rank}.",
     "The old {oldRank} did not come back from the wire. {name} wears {his} stripes now: {rank}.",

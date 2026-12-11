@@ -393,7 +393,7 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
     if (!rec) return;
     $('card-transfer').onclick = () => openTransfer(s, rec);
     $('card-move').onclick = () => openMove(s, rec);
-    $('card-unit').textContent = rec.unit;
+    $('card-unit').textContent = rec.lead ? `${rec.unit} · ${rec.lead}` : rec.unit; // 11. 12.: „leads the 2nd Squad“
     $('card-sector').textContent = `${rec.sector} · ${theme.lines[rec.line] ?? rec.line}`;
     $('card-enlisted').textContent = dayLabel(rec.enlisted);
     const fam = [];

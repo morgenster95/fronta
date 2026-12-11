@@ -17,6 +17,7 @@
 // voják: s.wound = { sev, day, place: 'bed'|'stretcher'|'trench', by?, shell? }, s.xp, s.hits, s.tough, s.scars, s.treated
 
 import { GS, gasCover } from './gas.js';
+import { assignSquads, leadMap, groupLed } from './ranks.js';
 import { helpWork, mendRepair, drillXp, signalWeight } from './stance.js';
 const sigW = (theme, list) => list.reduce((a, x) => a + signalWeight(theme, x), 0); // počet spojařů vážený postojem MEND
 import { rngFor } from './rng.js';
@@ -261,6 +262,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
     const watch = theme.factions.map((_, f) => lineup(state, f, (s) => able(s) && s.line === 'front' && !outside.has(s.id)));
     const wk = WC.weather?.[state.weather] ?? 1;
     const res = theme.factions.map(() => ({ n: 0, yards: 0, hit: [], secs: {} }));
+    const wireLed = theme.factions.map((_, f) => groupLed(vol, f)); // 11. 12.: sergeant na drátě = o kousek menší riziko celé skupiny
     const cardsFound = [];
     for (const s of vol) {
       const f = s.faction, side = state.battle.sides[f];
@@ -269,7 +271,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
       const fire = near(watch[1 - f], X(s), range).reduce((a, m) => a + role(cfg, m, 'fire'), 0);
       const sap = s.archetype === 'sapper';
       const WR = WC.roles?.[s.archetype] || {}; // výhoda role na drátu (24. 11. NÁVRH): risk = násobek rizika (po stropu max), repair = násobek opravy
-      const p = Math.min(WC.max ?? 1, (WC.base + WC.perFire * fire) * wk * (barrage?.target === f ? WC.barrage ?? 1 : 1) * (sap ? WC.sapperRisk ?? 1 : 1)) * (WR.risk ?? 1);
+      const p = Math.min(WC.max ?? 1, (WC.base + WC.perFire * fire) * wk * (barrage?.target === f ? WC.barrage ?? 1 : 1) * (sap ? WC.sapperRisk ?? 1 : 1)) * (WR.risk ?? 1) * (wireLed[f] ? 1 - (cfg.ranks?.wireLead || 0) : 1);
       const add = (sap ? WC.sapperRepair : WC.repair) * mult(theme, s) * (WR.repair ?? 1);
       const before = side.wire[sec] ?? cfg.wire.start;
       side.wire[sec] = Math.round(Math.min(1, before + add) * 100) / 100;
@@ -319,6 +321,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
   if (RC && ro && ro.day < day) {
     const raiders = ro.ids.map((id) => state.soldiers.find((x) => x.id === id)).filter((x) => x && x.status === 'active' && !x.wound && !busy.has(x.id) && onGround(x));
     const res = theme.factions.map(() => ({ n: 0, kills: 0, wounded: 0, fell: 0, hurt: 0, empty: 0, best: {} }));
+    const raidLed = theme.factions.map((_, f) => groupLed(raiders, f)); // 11. 12.: sergeant v raidu = o kousek lepší šance celé skupiny
     const hitByRaid = new Set();
     const cardsFound = [];
     const wk = RC.weather?.[state.weather] ?? 1;
@@ -332,7 +335,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
       const mgs = defenders.filter((x) => x.archetype === 'machinegunner').length;
       const wire = wireAvg(e) ?? cfg.wire.start;
       const RR = RC.roles?.[s.archetype] || {}; // výhoda role na raidu (24. 11. NÁVRH: puškař): win = násobek šance vyhrát souboj, hurt = násobek rizika na cestě zpět
-      const pWin = Math.max(RC.minWin ?? 0.15, Math.min(RC.maxWin ?? 0.85, (RC.base + (RC.perGap || 0) * (1 - wire)) * wk * mult(theme, s) * (RR.win ?? 1) - (RC.perMG || 0) * mgs));
+      const pWin = Math.max(RC.minWin ?? 0.15, Math.min(RC.maxWin ?? 0.85, (RC.base + (RC.perGap || 0) * (1 - wire)) * wk * mult(theme, s) * (RR.win ?? 1) * (raidLed[f] ? 1 + (cfg.ranks?.raidLead || 0) : 1) - (RC.perMG || 0) * mgs));
       if (RC.rest) resting.add(s.id);
       // souboje: až RC.rounds za noc, další jen když raider vyhrál předchozí (19. 11., uživatel: raid má být opravdu smrtící)
       let won = 0;
@@ -356,7 +359,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
       } else if (round === 0) r.empty++;
       }
       // cesta zpátky: světlice, kulomet, drát
-      const pHurt = Math.min(RC.maxHurt ?? 0.6, ((RC.hurt ?? 0.25) + (RC.hurtPerMG || 0) * mgs) * (RR.hurt ?? 1));
+      const pHurt = Math.min(RC.maxHurt ?? 0.6, ((RC.hurt ?? 0.25) + (RC.hurtPerMG || 0) * mgs) * (RR.hurt ?? 1) * (raidLed[f] ? 1 - (cfg.ranks?.raidLead || 0) : 1));
       const rr = rngFor(theme.id, s.id, 'raidBack', day);
       if (rr() < pHurt) {
         if (!won) ev(s, 'raid', eventEntry('nightRaidInside', s, day, theme, story, { side: short(theme, e) }, today)); // co se stalo v zákopu, když raider nikoho nezasáhl (5. 12., hráč)
@@ -481,6 +484,8 @@ export function battleTick(state, theme, story, day, ctx = {}) {
     for (const [r, c] of Object.entries(R)) if (c?.ideal) { const sh = alive.filter((x) => x.archetype === r).length / Math.max(1, alive.length); out[r] = sh > c.ideal ? Math.pow(c.ideal / sh, R.crowdPow ?? 1) : 1; }
     return out;
   });
+  if (cfg.ranks) assignSquads(state, theme);
+  const ncoLead = leadMap(state, theme); // 11. 12.: velitel družstva a sergeant čety: malý bonus k palbě
   for (let round = 0; round < rounds; round++) for (const s of (round ? shooters.filter(able) : shooters).filter((x) => shotsOf(x) > round)) { // v dalším kole střílí jen ti, kdo zůstali zdraví po předchozím (obě strany naráz)
     const f = s.faction, e = 1 - f;
     const fire = role(cfg, s, 'fire');
@@ -500,7 +505,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
     // pozorovatelna (15. 11., uživatel): pozorovatel hlásí, kde stojí nepřátelské kulomety, takže střelce strany s pozorovatelnou nepotlačí
     // spojař (roles.signaller.counterFire, 24. 11. NÁVRH): telefonem navádí vlastní děla na střelecká hnízda; střelec, u kterého jsou nepřátelští spojaři, trefí méně
     const cf = R.signaller?.counterFire ? R.signaller.counterFire * share(sigW(theme, near(sigFire[e], X(s), range)), R.signaller.covers, near(targetsOf[e], X(s), range).length) : 0;
-    const p = fire * (SL[s.line] ?? 1) * mult(theme, s) * (1 + lead) * (ctx.unsuppressed?.(s) ? 1 : 1 - suppress) * sat * (crowd[f][s.archetype] ?? 1) * (ctx.fireOf?.(s) ?? 1) * tankNear(s, 'fire') * (1 - cf);
+    const p = fire * (SL[s.line] ?? 1) * mult(theme, s) * (1 + lead) * (ctx.unsuppressed?.(s) ? 1 : 1 - suppress) * sat * (crowd[f][s.archetype] ?? 1) * (ctx.fireOf?.(s) ?? 1) * tankNear(s, 'fire') * (1 - cf) * (1 + ncoLead(s));
     stats[f].shots++;
     const rand = round ? rngFor(s.id, `fire${round}`, day) : rngFor(s.id, 'fire', day);
     if (rand() >= p) continue;

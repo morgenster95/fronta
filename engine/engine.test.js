@@ -1692,3 +1692,26 @@ test('backfillKills: zabití se dopočítají generaci zabijáka podle dne smrti
   assert.equal(st.soldiers[1].fallen[0].kills, 0);
   assert.equal(backfillKills(st), 0);
 });
+
+test('hodnosti: povýšení podle XP do volných míst čety, bonus velitele (11. 12.)', async () => {
+  const { promoteTick, leadMap, assignSquads, leadText } = await import('./ranks.js');
+  const theme = JSON.parse(fs.readFileSync(new URL('../themes/front-ww1/theme.json', import.meta.url)));
+  const story = JSON.parse(fs.readFileSync(new URL('../themes/front-ww1/story.json', import.meta.url)));
+  const mk = (i, xp, rank = 0) => ({ id: `s${i}`, handle: `h${i}`, name: `N${i}`, faction: 0, unit: '1st Platoon, 1st Company', slot: i, status: 'active', archetype: 'rifleman', rank, xp, enlisted: 0, record: [], pronoun: 'he', first: 'N', family: 'X' });
+  const state = { day: 10, soldiers: Array.from({ length: 30 }, (_, i) => mk(i, i * 5)) };
+  const n = promoteTick(state, theme, story, 10);
+  assert.equal(n, 1); // nejvýš jedno povýšení za četu a den
+  const p = state.soldiers.find((s) => s.rank === 1);
+  assert.equal(p.id, 's29'); // nejzkušenější
+  assert.ok(p.record.length === 1);
+  assert.equal(promoteTick(state, theme, story, 10), 0); // týž den už ne
+  for (let d = 11; d < 30; d++) promoteTick(state, theme, story, d);
+  const c = state.soldiers.reduce((a, s) => ((a[s.rank] = (a[s.rank] || 0) + 1), a), {});
+  assert.ok(c[1] <= 3 && c[2] <= 3 && (c[3] || 0) <= 1);
+  assignSquads(state, theme);
+  const lead = leadMap(state, theme);
+  const cpl = state.soldiers.find((s) => s.rank === 2);
+  const mate = state.soldiers.find((s) => s.squad === cpl.squad && s !== cpl);
+  assert.ok(lead(mate) > 0 && lead(mate) < 0.05); // malý bonus
+  assert.match(leadText(cpl), /leads the \d(st|nd|rd) Squad/);
+});

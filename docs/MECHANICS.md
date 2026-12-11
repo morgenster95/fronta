@@ -850,3 +850,12 @@ Zasažení minou dostávají vlastní texty: `mineLight/mineHeavy/mineCrit` (ran
 - Položka fronty `gas: { from: 1, cover: 0.10, perValve: 0.0005, maxCover: 0.25 }`: oblak jen nad stranou `1 - from`. Hegemonie komentuje MASK (maska jako dřív), Concord komentuje VALVE (ženisté u válců): každý VALVE rozšíří oblak o 0,05 % úseků, nejvýš 25 %. Concord s MASK dostane odpověď „your side is upwind… VALVE“, Hegemonie s VALVE „comment MASK“. Nábor „CONCORD VALVE“ / „HEGEMONY MASK“.
 - Simulace (stav Den 32, 350 masek Hegemonie): 0 ventilů ~70 padlých, 150 ~120, 300 ~170; 200 masek a 300 ventilů ~200 (Den 24 oboustranně 561).
 - Kód: `engine/gas.js` (`gasWord`, `gasCover`, `joinGas(…, word)`), `engine/battle.js` krok 0c (`from`, text novin s počtem ženistů a zasažených úseků), `engine/world.js` téma `gasReturned` (maršál, Hale, Wray), odpovědi `ingest/poll-comments.mjs`, výstraha na webu `web/src/main.js`. Post `marketing/make_gas2.py` → `marketing/promo/gas_2.jpg`. Zveřejnit až PO novinách (13:20 UTC), jinak by vyšla zpráva gasWarning o varování obou stran.
+
+## 2026-12-11: hodnosti podle zásluh (NASAZENO, uživatel: „ať něco dělá, ale jen malé bonusy“)
+- Dřív: náhodné povýšení ~1,5 % denně až do Staff Sergeant, bez účinku ve hře. Teď `engine/ranks.js`, `theme.battle.ranks` (staré losování se s ním vypíná).
+- **Místa:** četa (~30 mužů, `s.unit`) má 3 Lance Corporaly, 3 Corporaly, 1 Sergeanta; rota 1 Staff Sergeanta. Četa má 3 družstva (`s.squad`).
+- **Povýšení:** volné místo dostane nejzkušenější voják o stupeň níž (XP + 5 × raidy + 2 × drát), musí mít XP aspoň 20 / 50 / 110 / 200 a 3 dny na frontě, být na linii a nezraněný. Nejvýš jedno povýšení za četu a den. Když místo uvolnil padlý, deník: „took the stripes of {fallen}“ (`promotionStripes`). Nikomu se hodnost nebere.
+- **Polní patent:** četa bez poručíka, Sergeant+ s XP ≥ 350 → Second Lieutenant (role officer), nejvýš 1 za den (`commission`).
+- **Bonusy (malé):** velitel družstva (Lance Corporal / Corporal) na nohou: palba družstva ×1,02; sergeant čety na nohou: ×1,01 navíc; sergeant v raidu: šance raiderů jeho strany ×1,05, riziko cesty zpět ×0,95; sergeant na drátě: riziko party ×0,95. Simulace 10 dní: padlých celkem +2 % (obě strany stejně).
+- **Noviny:** jen číslo („Field promotions: N soldiers…“). **Karta:** „1st Platoon, 1st Company · leads the 2nd Squad“.
+- Rozběh: první dny ~90 povýšení denně (zaplňují se místa), pak hlavně náhrada padlých.

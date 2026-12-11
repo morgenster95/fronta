@@ -151,7 +151,7 @@ export function tickSoldier(s, day, theme, story, ctx = {}) {
       s.status = 'missing';
       s.missingDay = day;
       out.push(ev('missing', eventEntry('missing', s, day, theme, story, {}, ctx.today)));
-    } else if (r > 0.985 && s.rank < 4) {
+    } else if (r > 0.985 && s.rank < 4 && !theme.battle?.ranks) { // 11. 12.: s theme.battle.ranks povyšuje engine/ranks.js podle zásluh
       const oldRank = theme.ranks[s.rank];
       s.rank++;
       out.push(ev('promotion', eventEntry('promotion', s, day, theme, story, { oldRank }, ctx.today)));
@@ -169,7 +169,7 @@ export function tickSoldier(s, day, theme, story, ctx = {}) {
     s.status = 'missing';
     s.missingDay = day;
     out.push(ev('missing', eventEntry('missing', s, day, theme, story, {}, ctx.today)));
-  } else if (r > 0.985 && s.rank < 4) {
+  } else if (r > 0.985 && s.rank < 4 && !theme.battle?.ranks) {
     const oldRank = theme.ranks[s.rank];
     s.rank++;
     out.push(ev('promotion', eventEntry('promotion', s, day, theme, story, { oldRank }, ctx.today)));

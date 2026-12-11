@@ -1,5 +1,6 @@
 // Stav světa (soupiska) a jeho změny: komentář → narukování, kód → převzetí, denní tah, export statických dat pro web.
 
+import { promoteTick, leadText } from './ranks.js';
 import { showDay } from './day.js';
 import { createSoldier, tickSoldier, heir, selectForStory, addEntry, fallSoldier } from './soldier.js';
 import { dogStories } from './dog.js';
@@ -686,7 +687,9 @@ export function dailyTick(state, theme, story, ctx = {}) {
   dogStories(state, theme, story, day, today); // příběhy psů (Trench Dog): jen vojáci se psem
   awardHouseBadges(state, theme); // odznaky rodu (zůstávají v rodu)
   awardServiceMedals(state, theme); // medaile za čas na frontě (14 / 30 / 60 dní), osobní
+  const promoted = promoteTick(state, theme, story, day, today); // 11. 12.: hodnosti podle zásluh (engine/ranks.js)
   const news = [...(state.news || []).filter((n) => n.day >= day - 1), ...raid.news, ...fight.news]; // zprávy o dobytí kóty jdou první
+  if (promoted) news.push({ day, h: 'Field promotions', text: `${promoted} ${promoted === 1 ? 'soldier was' : 'soldiers were'} given new stripes today, for days at the front and for what they did there.`, kind: 'promotions' });
   // pošta: hráč „posílá“ svému vojákovi dopis z domova; kdo ho včera dostal, má o něm zápis (v novinách se nezmiňuje)
   const readers = state.soldiers.filter((s) => s.letter === day - 1 && s.status !== 'fallen');
   // 24. 11. (edheadl: „v deníku pořád to samé s dopisem“): kdo posílá denně, dostal dřív každý den stejnou větu (výběr jen podle s.order); teď víc vět a střídají se po dnech
@@ -893,6 +896,7 @@ export function buildPublic(state, theme) {
     shards[shardOf(s.handle, NS)][s.handle] = {
       name: s.name,
       unit: s.unit,
+      lead: leadText(s), // 11. 12.: „leads the 2nd Squad“ apod.
       sector: s.sector,
       line: s.line,
       enlisted: s.enlisted,
