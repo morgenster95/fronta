@@ -37,7 +37,7 @@ export function worldNews(state, theme, story, day, { weather, events = [], news
   } else if (state.third && !state.third.reacted && state.third.day === day - 1 && story.world.topics.kharsun) {
     topic = 'kharsun'; who = 'wray'; state.third.reacted = true;
   } else if (state.gas?.open) {
-    topic = 'gasWarning'; who = 'wray';
+    topic = state.gas.open.opts?.from != null && story.world.topics.gasWarningReturned ? 'gasWarningReturned' : 'gasWarning'; who = 'wray'; // 11. 12.: jednostranný plyn má vlastní varování
   } else if (news.some((n) => n.kind === 'gas' && n.from === 1) && story.world.topics.gasReturned) { // 11. 12.: plyn z drátu Concordu, Hale se brání, Wray vysvětluje
     topic = 'gasReturned'; who = 'wray';
   } else if (news.some((n) => n.kind === 'gas')) {

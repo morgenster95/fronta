@@ -2178,6 +2178,32 @@
         "permalink": "https://www.instagram.com/stories/mudandiron/4049264803507527644",
         "at": "2026-12-10T19:13:27.345Z"
       }
+    },
+    {
+      "id": "gas-2",
+      "type": "image",
+      "files": [
+        "gas_2.jpg"
+      ],
+      "publishAt": "2026-12-11T11:31:01Z",
+      "caption": "GAS ALERT ☣️ The wind turned north in the night. Gas cylinders lie in the broken ground by the Concord wire.\n\nONE POST. TWO ORDERS.\nHEGEMONY: comment MASK. Your mask keeps you alive. No mask in the cloud means you will most likely die.\nCONCORD: comment VALVE. You go to the cylinders with the sappers. Every VALVE makes the cloud wider over the Hegemony line.\n\nEach side comments only its own word. The cloud moves in the next Trench Gazette (1 PM UTC). No soldier yet? Comment HEGEMONY MASK or CONCORD VALVE.\n\nmudandiron.app\n\n#ww1 #pixelart #indiegame #browsergame #strategygame",
+      "gas": {
+        "from": 1,
+        "cover": 0.1,
+        "perValve": 0.0005,
+        "maxCover": 0.25
+      },
+      "_note": "Jednostranný plyn Concordu (11. 12.): Hegemonie MASK, Concord VALVE (širší oblak), vyhodnocení noviny Day 33. Schváleno uživatelem 11. 12. („hned teď to vydej“)."
+    },
+    {
+      "id": "story-gas-2",
+      "type": "story",
+      "files": [
+        "story_gas-2.jpg"
+      ],
+      "caption": "",
+      "publishAt": "2026-12-11T11:41:01Z",
+      "_note": "Story k položce gas-2 (pravidlo: ke každé novince i story). "
     }
   ]
 }

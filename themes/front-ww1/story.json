@@ -5505,6 +5505,18 @@
           ]
         }
       },
+      "gasWarningReturned": {
+        "wray": {
+          "h": [
+            "Valves in the Concord wire",
+            "The wind turned north"
+          ],
+          "t": [
+            "Tomas Wray reports that the wind turned north in the night and now blows from the Concord line to the Hegemony line. Hegemony sentries heard a hiss in the broken ground by the Concord wire, where the cylinders from the old warning still lie. Concord sappers were seen going out to them with lanterns. The League says they went to make the cylinders safe. Marshal von Brandt says they went to open them, and ordered every man in the Hegemony trenches to keep his mask on his chest. The cloud, if it comes, comes with the next Gazette. Hegemony: comment MASK. Concord: comment VALVE.",
+            "Tomas Wray writes that the wind changed in the night. It now blows north, over the Hegemony trenches, and the ground by the Concord wire is still torn from the mine. Men on both sides know what is buried there. Concord sappers went out to the cylinders after dark. President Hale says they went to close the valves. Marshal von Brandt says nobody closes a valve at night. The next Gazette will tell who was right about the wind. Hegemony: comment MASK. Concord: comment VALVE."
+          ]
+        }
+      },
       "gasReturned": {
         "multi": true,
         "vane": {
