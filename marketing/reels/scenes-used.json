@@ -204,5 +204,13 @@
    "na mapě hry: noční raid Dne 26, Walter se plazí zpět přes drát; nákladní auto na cestě v týlu; hlídka M-F12 se psem"
   ],
   "_": "Day reel Day 31 „The Joshua Brothers“, renderováno lokálně na GPU (scénář web/src/reel-joshua.js jen na PC uživatele)."
+ },
+ "front32": {
+  "scenes": [
+   "na mapě hry: kráter miny Bone Quarry u drátu Concordu, dva ženisté Concordu s lucernou, zelený oblak nad drátem (titulek DAY 32)",
+   "karty vůdců: Hale, von Brandt, Wray (portréty) přes záběr drátu a kráteru",
+   "přejezd po linii obou stran s počty a výzva GAS ALERT (MASK / VALVE)"
+  ],
+  "_": "Day reel Day 32 „The wind turned north“, renderováno lokálně na GPU (scénář web/src/reel-front32.js jen na PC uživatele)."
  }
 }
