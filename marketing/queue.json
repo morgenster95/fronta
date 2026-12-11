@@ -2223,7 +2223,12 @@
       ],
       "publishAt": "2026-12-11T16:23:42Z",
       "caption": "Day 32. The wind turned north. ☣️\n\nBy the Concord wire lies the ground the Hegemony mine tore open on Day 28. Gas cylinders lie in it. President Hale: the Marshal's mine cracked them, and Concord sappers went to close them. Marshal von Brandt: the Concord buried them there, and nobody closes a valve at night. Tomas Wray saw lanterns at the wire and heard a hiss. Nothing more.\n\n160 fell today (83 Hegemony, 77 Concord). 2,679 soldiers hold the line.\n\nHegemony: comment MASK. Concord: comment VALVE. On our GAS ALERT post, before the next Trench Gazette (1 PM UTC).\n\n#pixelart #indiegame #ww1 #gamedev #strategygame",
-      "_note": "Day reel Day 32 „The wind turned north“ (renderováno lokálně na GPU, scénář web/src/reel-front32.js není v main). Schváleno uživatelem 11. 12., „hned teď“. ZÁMĚRNĚ bez `gas`: poplach gas-2 je otevřený od Dne 32, výzva míří na post GAS ALERT."
+      "_note": "Day reel Day 32 „The wind turned north“ (renderováno lokálně na GPU, scénář web/src/reel-front32.js není v main). Schváleno uživatelem 11. 12., „hned teď“. ZÁMĚRNĚ bez `gas`: poplach gas-2 je otevřený od Dne 32, výzva míří na post GAS ALERT.",
+      "published": {
+        "id": "18146209603618537",
+        "permalink": "https://www.instagram.com/reel/Dg0KMwRoLuD/",
+        "at": "2026-12-11T16:29:34.054Z"
+      }
     },
     {
       "id": "story-reel-front32",
