@@ -38,6 +38,8 @@ export function worldNews(state, theme, story, day, { weather, events = [], news
     topic = 'kharsun'; who = 'wray'; state.third.reacted = true;
   } else if (state.gas?.open) {
     topic = 'gasWarning'; who = 'wray';
+  } else if (news.some((n) => n.kind === 'gas' && n.from === 1) && story.world.topics.gasReturned) { // 11. 12.: plyn z drátu Concordu, Hale se brání, Wray vysvětluje
+    topic = 'gasReturned'; who = 'wray';
   } else if (news.some((n) => n.kind === 'gas')) {
     topic = 'gasAfter'; who = pick(rand, ['vane', 'hale', 'wray']);
   } else if (took) {

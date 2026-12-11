@@ -5505,6 +5505,34 @@
           ]
         }
       },
+      "gasReturned": {
+        "multi": true,
+        "vane": {
+          "h": [],
+          "t": [
+            "Marshal von Brandt called it an attack. \"The League talks about a ban on gas, and at night it opens the valves,\" he said. \"Concord sappers were at their wire before dawn. Weather does not turn a valve.\" He ordered every man on the Hegemony line to sleep with his mask on.",
+            "Marshal von Brandt had one sentence read out at every post: \"Hale speaks of mercy in the day and opens valves at night.\" His staff says Concord sappers were seen at their own wire before dawn. Every Hegemony soldier now sleeps with his mask on."
+          ]
+        },
+        "hale": {
+          "h": [],
+          "t": [
+            "President Hale told the League that the ban on gas stands. \"The Concord made no poison and fired none,\" he said. \"Those bottles were buried in the ground before this week. The Marshal's own mine cracked them open, and the wind carried them home to him.\" He asked for neutral engineers to be sent to the Bone Quarry to see for themselves.",
+            "President Hale spoke to the League at noon. \"We asked for the ban on gas, and we keep it,\" he said. \"Our sappers went to the wire to close the bottles, not to open them. The Marshal blew a mine next to his own poison. Now the wind has answered him.\" He asked for neutral engineers at the Bone Quarry."
+          ]
+        },
+        "wray": {
+          "h": [
+            "Gas from the broken ground",
+            "The wind turned back",
+            "Whose gas?"
+          ],
+          "t": [
+            "Tomas Wray went to the Bone Quarry to see where the gas came from, and puts down only what he can check. On Day 22, both armies were warned that gas cylinders were dug in along the front. Nobody said whose they were, and nobody dug them all out. On Day 28, the Hegemony blew its mine under the Concord line at the Bone Quarry. Engineers on both sides say a blast that size cracks everything buried near it, and steel bottles too. Last night the wind turned and blew from the south. At dawn the gas came out of the broken ground by the Concord wire and rolled north into the Hegemony trenches. Wray saw the cylinders: bent, rusted, the stamps burned off. The chemical works of this war are in the Hegemony's factory towns. The Concord buys even its rifles abroad. One engineer told Wray: \"That proves where gas is made, not who opened this valve.\" Concord sappers were at the wire before dawn. The League says they went to close the bottles. The Marshal says they opened them. Wray did not see which, and neither did anyone who will talk.",
+            "Tomas Wray lays out what is known, in order. Day 22: both armies are warned that gas cylinders are dug in along the front. Day 28: the Hegemony mine goes up under the Concord line at the Bone Quarry, and the ground there splits for a long way. Last night: the wind swings round and blows from the south. Dawn: gas leaks out of the torn ground by the Concord wire and drifts north onto the Hegemony line. If the bottles were cracked by the mine, the Marshal's own blast let the gas out, and the wind did the rest. The chemical works of this war are in the Hegemony's factory towns, and the Concord buys even its rifles abroad. But Concord sappers were seen at those bottles before dawn, and nobody can say which way they turned the valves. Wray asked both staffs for the cylinders' numbers. Neither has answered."
+          ]
+        }
+      },
       "thirtyDays": {
         "multi": true,
         "vane": {

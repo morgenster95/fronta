@@ -169,7 +169,7 @@ async function main() {
       const st = loadState(theme);
       if (item.wiring && !wiringMedia(st, item.published.id) && !(st.wiring?.nights || []).some((n) => n.media === item.published.id)) { openWiring(st, item.published.id, st.day); saveState(st); }
       if (item.raid && !raidMedia(st, item.published.id) && !(st.raid?.nights || []).some((n) => n.media === item.published.id)) { openRaid(st, item.published.id, st.day); saveState(st); }
-      if (item.gas && !gasMedia(st, item.published.id) && !(st.gas?.nights || []).some((n) => n.media === item.published.id)) { openGas(st, item.published.id, st.day, item.published.at); saveState(st); }
+      if (item.gas && !gasMedia(st, item.published.id) && !(st.gas?.nights || []).some((n) => n.media === item.published.id)) { openGas(st, item.published.id, st.day, item.published.at, item.gas); saveState(st); }
       if (item.shells && !st.shells && !(st.chronicle || []).some((c) => (c.blocks || []).some((b) => b.kind === 'shells')) ) { openShells(st, { ...item.shells, mediaId: item.published.id, openedAt: item.published.at }); saveState(st); }
       if (item.vote && st.vote?.mediaId !== item.published.id && !(st.events || []).some((e) => e.mediaId === item.published.id)) {
         if (openItemVote(st, item) === 'open') saveState(st);
@@ -219,7 +219,7 @@ async function main() {
     // plynový poplach (engine/gas.js): komentáře MASK pod tímto postem = nasazená maska, oblak přejde v příštích novinách
     if (item.gas) {
       const st = loadState(theme);
-      if (!gasMedia(st, item.published.id)) { openGas(st, item.published.id, st.day, item.published.at || new Date().toISOString()); saveState(st); }
+      if (!gasMedia(st, item.published.id)) { openGas(st, item.published.id, st.day, item.published.at || new Date().toISOString(), item.gas); saveState(st); }
       console.log(`☣ ${item.id}: plynový poplach otevřen (heslo ${theme.battle?.gas?.keyword || 'MASK'})`);
     }
     // nábor pilotů (engine/pilots.js): komentáře PILOT pod tímto postem jsou přihlášky, losuje se v ranních novinách
