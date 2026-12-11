@@ -18,7 +18,7 @@ import { wiringKeyword, joinWiring } from './wiring.js';
 import { raidCall, joinRaid } from './nightraid.js';
 import { stanceMult } from './stance.js';
 import { digCall, joinDig, craters, inCrater } from './mine.js';
-import { gasCall, joinGas, gasPublic } from './gas.js';
+import { gasCall, gasWord, joinGas, gasPublic } from './gas.js';
 import { thirdNews } from './third.js';
 import { announceNews } from './announce.js';
 import { battleTick, battlePublic, fillBeds, build as buildStructure, ensureBattle, levelOf, gunsSilent } from './battle.js';
@@ -167,7 +167,7 @@ export function applyComment(state, comment, theme, story, map) {
   // plynový útok (engine/gas.js, 30. 11.): heslo MASK pod otevřeným postem = maska nasazena (voják musí existovat; nováček s heslem strany narukuje a maska platí)
   if (gasCall(state, theme, comment) && (existing || parsed?.type !== 'enlist')) {
     if (!existing) return { type: 'gas', handle, soldier: { handle }, reason: 'notEnlisted' };
-    return { type: 'gas', handle, soldier: existing, reason: joinGas(state, existing) };
+    return { type: 'gas', handle, soldier: existing, reason: joinGas(state, existing, gasWord(state, theme, comment)) };
   }
   // noční raid (engine/nightraid.js): heslo RAID pod otevřeným postem = přihláška na příští noc
   if (digCall(state, theme, comment) && existing) return { type: 'dig', handle, soldier: existing, reason: joinDig(state, existing, comment.mediaId) }; // ženisté: kopání miny (5. 12.)
@@ -210,7 +210,7 @@ export function applyComment(state, comment, theme, story, map) {
   const victory = checkRace(state, theme, story, s);
   const raidRes = raid ? volunteer(state, theme, s, 'comment') : null;
   const voted = state.vote?.perFaction ? castVote(state, comment) : null;
-  if (gasCall(state, theme, comment)) joinGas(state, s); // „CONCORD MASK“: nováček narukuje rovnou s maskou
+  if (gasCall(state, theme, comment)) joinGas(state, s, gasWord(state, theme, comment)); // „CONCORD MASK“: nováček narukuje rovnou s maskou
   return { type: 'enlist', soldier: s, victory, raid: raidRes, roleWish, ...(voted ? { vote: voted } : {}) };
 }
 

@@ -844,3 +844,9 @@ Zasažení minou dostávají vlastní texty: `mineLight/mineHeavy/mineCrit` (ran
 ## 2026-12-10: děla rovně a animace výstřelu děl a tanků (NASAZENO, jen vzhled)
 - Děla byla nakreslená šikmo (3/4), do pohledu hry nesedla. Nová: Hegemonie zepředu (ústí k divákovi), Concord zezadu (lafeta k divákovi, hlaveň na sever).
 - Výstřel děla i tanku přehraje 9 snímků z PixelLabu (záblesk, ráz, kouř); tank za jízdy točí pásy. Engine se nemění.
+
+## 2026-12-11: jednostranný plyn „z rozbité země“, MASK proti VALVE (NÁVRH, čeká na souhlas se zveřejněním)
+- Uživatel 11. 12.: plyn jen ze strany Concordu, menší, politicky obhajitelný (Hale: válce zakopané dávno, mina Hegemonie u Bone Quarry je poškodila, vítr se otočil). Wray to v novinách neutrálně rozebere.
+- Položka fronty `gas: { from: 1, cover: 0.10, perValve: 0.0005, maxCover: 0.25 }`: oblak jen nad stranou `1 - from`. Hegemonie komentuje MASK (maska jako dřív), Concord komentuje VALVE (ženisté u válců): každý VALVE rozšíří oblak o 0,05 % úseků, nejvýš 25 %. Concord s MASK dostane odpověď „your side is upwind… VALVE“, Hegemonie s VALVE „comment MASK“. Nábor „CONCORD VALVE“ / „HEGEMONY MASK“.
+- Simulace (stav Den 32, 350 masek Hegemonie): 0 ventilů ~70 padlých, 150 ~120, 300 ~170; 200 masek a 300 ventilů ~200 (Den 24 oboustranně 561).
+- Kód: `engine/gas.js` (`gasWord`, `gasCover`, `joinGas(…, word)`), `engine/battle.js` krok 0c (`from`, text novin s počtem ženistů a zasažených úseků), `engine/world.js` téma `gasReturned` (maršál, Hale, Wray), odpovědi `ingest/poll-comments.mjs`, výstraha na webu `web/src/main.js`. Post `marketing/make_gas2.py` → `marketing/promo/gas_2.jpg`. Zveřejnit až PO novinách (13:20 UTC), jinak by vyšla zpráva gasWarning o varování obou stran.
