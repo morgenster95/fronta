@@ -1145,5 +1145,7 @@
     "cmd": "worldTopic",
     "topic": "thirtyDays",
     "_note": "uživatel 10. 12.: 30 dní od zavření stavidel (ultimátum Ligy podle bible)"
-  }
+  },
+  {"id": "support-alteredbread05-20261211", "cmd": "support", "handle": "alteredbread05"},
+  {"id": "dog-alteredbread05-20261211", "cmd": "dog", "handle": "alteredbread05"}
 ]
