@@ -16,7 +16,7 @@
 // state.battle = { sides: [{ built, beds: [id], wire: { sector: 0..1 } }], stats: [{ day, … }] }
 // voják: s.wound = { sev, day, place: 'bed'|'stretcher'|'trench', by?, shell? }, s.xp, s.hits, s.tough, s.scars, s.treated
 
-import { GS } from './gas.js';
+import { GS, gasCover } from './gas.js';
 import { helpWork, mendRepair, drillXp, signalWeight } from './stance.js';
 const sigW = (theme, list) => list.reduce((a, x) => a + signalWeight(theme, x), 0); // počet spojařů vážený postojem MEND
 import { rngFor } from './rng.js';
@@ -422,7 +422,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
     const cloudOf = theme.factions.map((_, f) => {
       const secs = sectorsOf(state, f).sort(), r = rngFor(theme.id, 'gas', day, f);
       if (from === f) { res[f].cloud = 0; return new Set(); }
-      const want = Math.max(1, Math.round(secs.length * (GO.cover ?? GC.cover ?? 0.5) * (f === 1 && from == null ? (GC.lee ?? 1) : 1)));
+      const want = Math.max(1, Math.round(secs.length * gasCover(go, GC) * (f === 1 && from == null ? (GC.lee ?? 1) : 1)));
       const pick = new Set();
       while (pick.size < Math.min(want, secs.length)) pick.add(secs[Math.floor(r() * secs.length)]);
       res[f].cloud = pick.size;
@@ -448,12 +448,12 @@ export function battleTick(state, theme, story, day, ctx = {}) {
     out.news.push({
       day, kind: 'gas', h: GC.newsHead || 'Gas!',
       text: (from != null
-        ? `Gas leaked out of the broken ground by the ${nm(from)} wire at dawn, and the wind carried it into the ${nm(1 - from)} trenches. ${masks(totalMasks)} with masks on stood in the cloud and breathed clean air. `
+        ? `Gas leaked out of the broken ground by the ${nm(from)} wire at dawn, and the wind carried it into the ${nm(1 - from)} trenches. ${go.valves?.length || 0} ${nm(from)} sappers had gone to the cylinders in the night, and the cloud covered ${res[1 - from].cloud} ${nm(1 - from)} sectors. ${masks(totalMasks)} with masks on stood in it and breathed clean air. `
         : `Gas rolled over both lines at dawn, a yellow-green cloud that sank into every trench. ${masks(go.ids.length)} had put on masks; ${totalMasks} of them stood in the cloud and breathed clean air. `) +
         theme.factions.map((_, f) => f).filter((f) => f !== from).map((f) => `${nm(f)}: ${res[f].men} in the cloud, ${res[f].dead || 0} dead, ${res[f].hit - (res[f].dead || 0)} gassed and alive (${res[f].crit} critical, ${res[f].heavy} badly, ${res[f].light} lightly).`).join(' ') + ' The men without masks lay where the cloud found them.',
-      gas: res, ...(from != null ? { from } : {}),
+      gas: res, ...(from != null ? { from, valves: go.valves?.length || 0 } : {}),
     });
-    state.gas.nights = [...(state.gas.nights || []), { day, media: go.media, masks: go.ids.length, sides: res, ...(from != null ? { from } : {}) }].slice(-30);
+    state.gas.nights = [...(state.gas.nights || []), { day, media: go.media, masks: go.ids.length, sides: res, ...(from != null ? { from, valves: go.valves?.length || 0 } : {}) }].slice(-30);
     state.gas.open = null;
   }
 

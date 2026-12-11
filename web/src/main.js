@@ -702,6 +702,10 @@ async function boot() {
   let gasFog = null, gasEdge = null;
   if (gasOn) {
     document.getElementById('gas-alert')?.removeAttribute('hidden');
+    if (roster.gas?.from != null) { // jednostranný plyn (11. 12.): strana proti větru MASK, strana u válců VALVE
+      const sp = document.querySelector('#gas-alert span'), nm = (f) => (f === 0 ? 'Hegemony' : 'Concord');
+      if (sp) sp.innerHTML = `${nm(1 - roster.gas.from)}: comment <em>MASK</em> · ${nm(roster.gas.from)}: <em>VALVE</em>`;
+    }
     const gc = document.createElement('canvas'); gc.width = gc.height = 256;
     const g2 = gc.getContext('2d');
     for (let i = 0; i < 46; i++) {

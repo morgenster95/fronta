@@ -22,19 +22,44 @@ export function gasMedia(state, mediaId) {
 }
 
 // komentář pod otevřeným postem s heslem (celé slovo MASK / MASKS, protahování „MAAASK“ taky; „gas mask“ platí)
-export function gasCall(state, theme, comment) {
+// jednostranný plyn (11. 12., uživatel): strana, odkud plyn jde (opts.from), píše VALVE (ženisté u válců = širší oblak), druhá MASK
+const sq = (x) => x.replace(/(.)\1+/g, '$1');
+export function gasWord(state, theme, comment) {
   const cfg = GS(theme), o = state.gas?.open;
-  if (!cfg || !o || !gasMedia(state, comment.mediaId)) return false;
-  const kw = (cfg.keyword || 'MASK').toUpperCase();
-  return (String(comment.text || '').toUpperCase().match(/[A-Z]+/g) || []).some((w) => { const x = w.replace(/(.)\1+/g, '$1'); return x === kw.replace(/(.)\1+/g, '$1') || x === `${kw.replace(/(.)\1+/g, '$1')}S`; });
+  if (!cfg || !o || !gasMedia(state, comment.mediaId)) return null;
+  const words = (String(comment.text || '').toUpperCase().match(/[A-Z]+/g) || []).map(sq);
+  const has = (kw) => words.some((x) => x === sq(kw) || x === `${sq(kw)}S`);
+  if (has((cfg.keyword || 'MASK').toUpperCase())) return 'MASK';
+  if (o.opts?.from != null && has((cfg.valveKeyword || 'VALVE').toUpperCase())) return 'VALVE';
+  return null;
+}
+export const gasCall = (state, theme, comment) => !!gasWord(state, theme, comment);
+
+// oblak u jednostranného plynu: základ + každý ventil, nejvýš maxCover
+export function gasCover(o, cfg) {
+  const O = o?.opts || {};
+  return Math.min(O.maxCover ?? 1, (O.cover ?? cfg.cover ?? 0.5) + (O.perValve ?? 0) * (o?.valves?.length || 0));
 }
 
-// přihláška: ok | already | fallen | captured | closed (ranění si masku nasadit smějí, i oni leží v zákopu)
-export function joinGas(state, s) {
+// přihláška: ok | valve | upwind | wrongSide | already | fallen | captured | closed (ranění si masku nasadit smějí, i oni leží v zákopu)
+// word: MASK / VALVE z komentáře; bez slova (tlačítko z webu) podle strany
+export function joinGas(state, s, word = null) {
   const o = state.gas?.open;
   if (!o) return 'closed';
   if (s.status === 'fallen') return 'fallen';
   if (s.status === 'captured') return 'captured';
+  const from = o.opts?.from;
+  if (from != null) {
+    const w = word || (s.faction === from ? 'VALVE' : 'MASK');
+    if (s.faction === from) {
+      if (w !== 'VALVE') return 'upwind'; // jeho strana je proti větru, maska nic nemění: má psát VALVE
+      o.valves ??= [];
+      if (o.valves.includes(s.id)) return 'already';
+      o.valves.push(s.id);
+      return 'valve';
+    }
+    if (w === 'VALVE') return 'wrongSide';
+  }
   if (o.ids.includes(s.id)) return 'already';
   o.ids.push(s.id);
   return 'ok';
@@ -43,5 +68,5 @@ export function joinGas(state, s) {
 // veřejná data pro web: poplach běží (oblak na mapě + výstraha), do kdy se dá nasadit maska
 export function gasPublic(state) {
   const o = state.gas?.open;
-  return o ? { open: true, day: o.day, masks: o.ids.length, openedAt: o.openedAt || null, ...(o.opts?.from != null ? { from: o.opts.from } : {}) } : { open: false };
+  return o ? { open: true, day: o.day, masks: o.ids.length, openedAt: o.openedAt || null, ...(o.opts?.from != null ? { from: o.opts.from, valves: o.valves?.length || 0 } : {}) } : { open: false };
 }

@@ -1638,6 +1638,27 @@ test('plynový poplach: heslo MASK pod otevřeným postem, jen s maskou jsi v be
   assert.equal(s.gas.open, null);
 });
 
+test('jednostranný plyn: MASK chrání, VALVE rozšiřuje oblak (11. 12.)', async () => {
+  const { openGas, gasWord, joinGas, gasCover, gasPublic } = await import('./gas.js');
+  const theme = JSON.parse(fs.readFileSync(new URL('../themes/front-ww1/theme.json', import.meta.url)));
+  const s = { day: 5, soldiers: [] };
+  openGas(s, 'm', 5, undefined, { from: 1, cover: 0.1, perValve: 0.0005, maxCover: 0.25 });
+  const h = { id: 'h', faction: 0, status: 'active' }, c = { id: 'c', faction: 1, status: 'active' };
+  assert.equal(gasWord(s, theme, { mediaId: 'm', text: 'valve open' }), 'VALVE');
+  assert.equal(gasWord(s, theme, { mediaId: 'm', text: 'MASK' }), 'MASK');
+  assert.equal(joinGas(s, c, 'MASK'), 'upwind');
+  assert.equal(joinGas(s, h, 'VALVE'), 'wrongSide');
+  assert.equal(joinGas(s, c, 'VALVE'), 'valve');
+  assert.equal(joinGas(s, c, 'VALVE'), 'already');
+  assert.equal(joinGas(s, h, 'MASK'), 'ok');
+  assert.ok(Math.abs(gasCover(s.gas.open, theme.battle.gas) - 0.1005) < 1e-9);
+  s.gas.open.valves = Array.from({ length: 1000 }, (_, i) => `v${i}`);
+  assert.equal(gasCover(s.gas.open, theme.battle.gas), 0.25);
+  assert.equal(gasPublic(s).from, 1);
+  delete s.gas.open.opts; // obyčejný plyn: VALVE nic neznamená
+  assert.equal(gasWord(s, theme, { mediaId: 'm', text: 'VALVE' }), null);
+});
+
 test('medaile za čas na frontě: 14. den dostane jen živý voják, kdo v ten tah padl (nástupce je 1. den), medaili nedostane', () => {
   const s = emptyState(theme);
   enlist(s, 2, 'sm');

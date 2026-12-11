@@ -390,9 +390,16 @@ async function main() {
       if (res.type === 'gas') {
         console.log(`☣ maska @${res.handle}: ${res.reason}`);
         const text = {
-          ok: `@${res.handle}, MASK ON. Keep it on, breathe slowly, and tell your friends. The cloud rolls over both lines in the next Trench Gazette (13:00 UTC).`,
+          ok: state.gas?.open?.opts?.from != null
+            ? `@${res.handle}, MASK ON. Keep it on, breathe slowly, and tell your friends. The wind turns in the next Trench Gazette (13:00 UTC).`
+            : `@${res.handle}, MASK ON. Keep it on, breathe slowly, and tell your friends. The cloud rolls over both lines in the next Trench Gazette (13:00 UTC).`,
+          valve: `@${res.handle}, you're with the sappers at the cylinders tonight. Every VALVE makes the cloud wider. The wind turns in the next Trench Gazette (13:00 UTC).`,
+          upwind: `@${res.handle}, your side is upwind, the gas won't reach your trench. Your job tonight is VALVE: go to the cylinders with the sappers.`,
+          wrongSide: `@${res.handle}, the gas is coming at YOUR trench. Comment MASK and put yours on.`,
           already: null,
-          notEnlisted: `@${res.handle}, you need a soldier first. Comment ${theme.factions.map((f) => f.keyword).join(' or ')} together with MASK and you'll enlist with your mask on.`,
+          notEnlisted: state.gas?.open?.opts?.from != null
+            ? `@${res.handle}, you need a soldier first. Comment ${theme.factions[1 - state.gas.open.opts.from].keyword} MASK to enlist with your mask on, or ${theme.factions[state.gas.open.opts.from].keyword} VALVE to enlist and join the sappers.`
+            : `@${res.handle}, you need a soldier first. Comment ${theme.factions.map((f) => f.keyword).join(' or ')} together with MASK and you'll enlist with your mask on.`,
           fallen: null, captured: null, closed: null,
         }[res.reason];
         if (text && process.env.IG_REPLY === '1' && !process.env.DRY_RUN) await replyOnce(c, text).catch((e) => console.warn(e.message));
