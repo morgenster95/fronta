@@ -1,6 +1,6 @@
 // Samostatná mapa hřbitova (12. 12., NÁVRH, mimo herní mapu): vlastní plátno, dvě strany, ohrádka pro každý rod, hledání rodu.
 // Data: /data/cemetery.json (engine/cemetery.js). Zapíná se theme.cemetery.enabled nebo dev /?mapcem=1.
-import { Application, Container, Graphics, Sprite, Text, Texture } from 'pixi.js';
+import { Application, BitmapText, Container, Graphics, Rectangle, Sprite, Text, Texture } from 'pixi.js';
 import { loadTexture } from './assets.js';
 
 const SPR = { heg: { cross: 4, stone: 3, fine: 4, crypt: 1 }, con: { cross: 4, stone: 3, fine: 3, crypt: 1 } };
@@ -96,8 +96,8 @@ export function initCemeteryMap({ theme, openHouse, esc, toast, getSoldier }) {
       const lit = !!e.l || litLocal(e.h);
       if (mine || lit) lamp(pc, sp.x + Math.round(tx.width / 2) - 1, sp.y - 2, mine ? 1.25 : 1, hsh, e.h, lit, mine);
     });
-    const t = new Text({ text: (e.f || e.h).slice(0, Math.max(3, Math.floor(w / 6))), style: { fontFamily: 'Silkscreen, monospace', fontSize: 9, fill: 0x2a261c } });
-    t.x = 1; t.y = -13; t.resolution = 2; pc.addChild(t);
+    const t = new BitmapText({ text: (e.f || e.h).slice(0, Math.max(3, Math.floor(w / 6))), style: { fontFamily: 'Silkscreen, monospace', fontSize: 9, fill: 0x2a261c } });
+    t.x = 1; t.y = -13; pc.addChild(t);
     };
     pc.__build = build;
     pc.eventMode = 'static'; pc.cursor = 'pointer'; pc.hitArea = { contains: (x, y) => x >= 0 && x <= w && y >= 0 && y <= PLOTH - 8 };
@@ -160,10 +160,10 @@ export function initCemeteryMap({ theme, openHouse, esc, toast, getSoldier }) {
 
   async function setup() {
     await ensure(); if (!data) throw new Error('no data');
-    T = {};
-    for (const sd of ['heg', 'con']) for (const [k, n] of Object.entries(SPR[sd])) for (let i = 0; i < n; i++) T[`${sd}_${k}${i}`] = await loadTexture(`/assets/graves/${sd}_${k}${i}.png`).catch(() => null);
-    T.church = await loadTexture('/assets/props/map_church.png').catch(() => null);
-    T.tree = await loadTexture('/assets/props/tree.png').catch(() => null);
+    T = {}; // jeden atlas (graves/atlas.png) místo ~30 souborů: Pixi kreslí hroby v jedné dávce
+    const [base, idx] = await Promise.all([loadTexture('/assets/graves/atlas.png'), fetch('/assets/graves/atlas.json').then((r) => r.json())]);
+    for (const [n, [x, y, w, h]] of Object.entries(idx)) T[n] = new Texture({ source: base.source, frame: new Rectangle(x, y, w, h) });
+    T.tree = T.tree || null; T.church = T.map_church || null;
     app = new Application();
     await app.init({ resizeTo: $('cemmap-view'), background: 0x2a261c, antialias: false, roundPixels: true, resolution: Math.min(devicePixelRatio || 1, 2), autoDensity: true });
     $('cemmap-view').appendChild(app.canvas);
