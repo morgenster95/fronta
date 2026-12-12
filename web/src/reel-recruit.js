@@ -63,8 +63,8 @@ export async function startRecruitReel({ cam, life, soldiers, tex, anims }) {
   // Concord: představení strany (naběhne a zasalutuje), pak hodnost a družstvo za ním
   [-2, -1, 1, 2].forEach((k, i) => fight.puppet({ x: bx + k * 26, y: by, from: 0, to: T.raid, keys: [Cn.still(0), Cn.an('fire', T.side + 0.5 + i * 0.3, { loop: true }), Cn.an('idle', T.rank - 0.3, { loop: true, fps: 4 })] }));
   // vběhnou zákopem z boku (z jihu by je zakrýval titulek a val): hrdina zprava, družstvo z obou stran
-  fight.puppet({ x: bx + 190, y: by, from: 0, to: T.raid, keys: [{ ...CW.run(T.side, [bx, by, 1.9]), t0: T.side }, Cn.an('salute', T.side + 1.9, { fps: 7 }), Cn.still(T.side + 2.9), Cn.an('wave', T.rank + 0.6, { loop: true, fps: 6 }), Cn.an('idle', T.rank + 3.2, { loop: true, fps: 4 })] });
-  [[-52, 0.1], [52, 0.25], [-78, 0.4]].forEach(([dx, d]) => { const R = dx < 0 ? CE : CW, x0 = bx + dx + (dx < 0 ? -170 : 170); fight.puppet({ x: x0, y: by, from: T.rank, to: T.raid - 0.1, keys: [R.run(T.rank + d, [bx + dx, by, 1.5]), Cn.an('salute', T.rank + d + 1.5, { fps: 7 }), Cn.still(T.rank + d + 2.4)] }); });
+  fight.puppet({ x: bx + 190, y: by, from: 0, to: T.raid, keys: [{ ...CW.run(T.side, [bx, by, 1.9]), t0: T.side }, Cn.still(T.side + 1.9), Cn.an('fire', T.side + 2.3, { loop: true }), Cn.an('wave', T.rank + 0.6, { loop: true, fps: 6 }), Cn.an('idle', T.rank + 3.2, { loop: true, fps: 4 })] });
+  [[-52, 0.1], [52, 0.25], [-78, 0.4]].forEach(([dx, d]) => { const R = dx < 0 ? CE : CW, x0 = bx + dx + (dx < 0 ? -170 : 170); fight.puppet({ x: x0, y: by, from: T.rank, to: T.raid - 0.1, keys: [R.run(T.rank + d, [bx + dx, by, 1.5]), Cn.still(T.rank + d + 1.5), Cn.an('fire', T.rank + d + 1.9, { loop: true })] }); });
   // noc: raideři Hegemonie se plazí k nepříteli, pak souboj lopatami v zákopě
   [-30, -10, 10, 30].forEach((dx, i) => fight.puppet({ x: cx + dx, y: cy + 16, from: T.raid, to: T.raid + 2.7, keys: [{ t0: T.raid + 0.1 * i, key: 'hegemony', dir: 'south', anim: 'crawl', fps: 7, loop: true, move: [cx + dx + 8 * (i % 2 ? 1 : -1), cy + 150, 2.6] }] }));
   fight.scene({ at: T.raid + 2.8, defender: duelD, side: 1, win: 'defender', end: T.heir - 0.2 });
