@@ -859,3 +859,11 @@ Zasažení minou dostávají vlastní texty: `mineLight/mineHeavy/mineCrit` (ran
 - **Bonusy (malé):** velitel družstva (Lance Corporal / Corporal) na nohou: palba družstva ×1,02; sergeant čety na nohou: ×1,01 navíc; sergeant v raidu: šance raiderů jeho strany ×1,05, riziko cesty zpět ×0,95; sergeant na drátě: riziko party ×0,95. Simulace 10 dní: padlých celkem +2 % (obě strany stejně).
 - **Noviny:** jen číslo („Field promotions: N soldiers…“). **Karta:** „1st Platoon, 1st Company · leads the 2nd Squad“.
 - Rozběh: první dny ~90 povýšení denně (zaplňují se místa), pak hlavně náhrada padlých.
+
+## 2026-12-12 Jednostranný noční útok RAID × DEFEND (NÁVRH, čeká na souhlas uživatele)
+- **Nápad (uživatel 12. 12.):** na raid jde jedna strana, druhá brání (komentář DEFEND). Souboj se poměří; obránce má výhodu, útočník víc zabíjí. V deníku obránců nejsou zápisy z raidu, ale odražení útoku.
+- **Varianta, ne náhrada:** dnešní raid (`raid: true`, obě strany útočí do zákopu protivníka) zůstává. Nový post `raid: { attacker: <0|1> }` + `defend` (klíčové slovo DEFEND pro druhou stranu).
+- **Návrh pravidel (čísla zatím jen návrh, ladit simulací jako u plynu):** šance, že útočník zasáhne = dnešní (`base + perGap·drát`, počasí, kulomety) × (1 − 0,35 · min(1, obránců/útočníků)); šance, že obránce odrazí/zasáhne útočníka v zákopě = 0,55 (výhoda domácího zákopu); smrtelnost zblízka u útočníka jako dnes (kritický 0,95, těžký 0,75), u obránce nižší (kritický 0,7, těžký 0,5). Obránce bez přihlášky se chová jako dnes (náhodný cíl).
+- **Deník (nové šablony, 6+ variant každá):** `raidRepelled` (obránce odrazil útočníka), `raidHeldWounded` (zraněn při obraně), `raidHeldFell` (padl při obraně), `raidHeldQuiet` (celou noc čekal, útok nepřišel k jeho úseku), útočníkům dál `nightRaid*`.
+- **Noviny:** „Night assault“: kolik útočníků šlo, kolik odraženo, ztráty obou stran, kolik obránců se přihlásilo.
+- **Rozsah práce:** `engine/nightraid.js` + krok 0b v `engine/battle.js`, `ingest/poll-comments.mjs` (DEFEND a odpovědi bota), `ingest/publish.mjs`, nové šablony, test a simulace (20×), post a story. Čeká na schválení čísel a na to, zda se obrany účastní jen přihlášení.
