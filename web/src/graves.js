@@ -63,3 +63,56 @@ export async function initGraves({ world, anchor, roster, map, anims, theme, ope
   function update(now, dt) { for (const b of boxes) b.sp?.__tick?.(dt); }
   return { update, boxes };
 }
+
+// ---------- HŘBITOV NA MAPĚ (12. 12., NÁVRH, vypnuto: theme.cemetery.enabled / dev /?mapcem=1) ----------
+// Každý rod má ohrádku (plot) s hroby všech generací; stupeň hrobu podle hodnosti/XP (kříž, kámen, honosný kámen, hrobka).
+// Hegemonie: pás na severu za nemocnicemi, Concord: pás na jihu. Ohrádka je rezervovaná po krocích (2/4/8/12 hrobů), rozšíří se, až se zaplní.
+const SPR = { heg: { cross: 4, stone: 3, fine: 4, crypt: 1 }, con: { cross: 4, stone: 3, fine: 3, crypt: 1 } };
+const PITCH = [17, 24, 28, 50], ROW = [26, 28, 34, 54];
+export async function initMapCemetery({ world, anchor, map, theme, openX0, openX1, openHouse }) {
+  const q = import.meta.env.DEV ? new URLSearchParams(location.search) : null;
+  if (!(theme.cemetery?.enabled || q?.has('mapcem'))) return null;
+  const data = await fetch('/data/cemetery.json').then((r) => r.json()).catch(() => null);
+  if (!data) return null;
+  const T = {};
+  for (const sd of ['heg', 'con']) for (const [k, n] of Object.entries(SPR[sd])) for (let i = 0; i < n; i++) T[`${sd}_${k}${i}`] = await loadTexture(`/assets/graves/${sd}_${k}${i}.png`).catch(() => null);
+  const kinds = ['cross', 'stone', 'fine', 'crypt'];
+  const layer = new Container(); layer.sortableChildren = true;
+  world.addChildAt(layer, world.getChildIndex(anchor) + 1);
+  const plots = {};
+  [0, 1].forEach((f) => {
+    const sd = f === 0 ? 'heg' : 'con';
+    const ys = map.slots[f].map((sl) => sl.y);
+    const bandTop = f === 0 ? 14 : Math.max(...ys) + 295; // Concord: až za nemocnicemi
+    const bandBot = f === 0 ? Math.min(...ys) - 250 : map.H * 16 - 14;
+    const PLOTH = 66, R = Math.max(1, Math.floor((bandBot - bandTop) / PLOTH));
+    const xs = new Array(R).fill(openX0 + 40);
+    const list = [...data.sides[f]].sort((a, b) => a.g[0][2] - b.g[0][2]);
+    for (const e of list) {
+      const n = e.g.length, cap = n <= 2 ? 2 : n <= 4 ? 4 : n <= 8 ? 8 : 12;
+      const top = Math.max(...e.g.map((g) => g[4]));
+      const pitch = PITCH[top], cols = cap / 2;
+      const w = cols * pitch + 10;
+      let r = 0; for (let i = 1; i < R; i++) if (xs[i] < xs[r]) r = i;
+      const px = xs[r], py = bandTop + r * PLOTH; xs[r] += w + 6;
+      const pc = new Container(); pc.x = px; pc.y = py; pc.zIndex = py;
+      const g = new Graphics();
+      g.rect(0, 0, w, PLOTH - 6).fill({ color: 0x5b4c36, alpha: 0.35 }); // vyšlapaná hlína plotu
+      for (let x = 0; x <= w; x += 6) { g.rect(x, 0, 2, 6).fill(0x7a6644); g.rect(x, PLOTH - 12, 2, 6).fill(0x7a6644); } // sloupky
+      g.rect(0, 2, w, 1).fill(0x9a835a); g.rect(0, PLOTH - 10, w, 1).fill(0x9a835a);
+      g.rect(0, 0, 2, PLOTH - 6).fill(0x7a6644); g.rect(w - 2, 0, 2, PLOTH - 6).fill(0x7a6644);
+      pc.addChild(g);
+      e.g.forEach((gr, i) => {
+        const c = i % cols, rw = Math.floor(i / cols), k = kinds[gr[4]];
+        const tx = T[`${sd}_${k}${(gr[1] + e.h.length) % SPR[sd][k]}`]; if (!tx) return;
+        const sp = new Sprite(tx); sp.anchor.set(0.5, 1);
+        sp.x = 5 + c * pitch + pitch / 2; sp.y = 9 + rw * ROW[1] + Math.min(ROW[gr[4]], 32) + (gr[4] === 3 ? 6 : 0);
+        pc.addChild(sp);
+      });
+      pc.eventMode = 'static'; pc.cursor = 'pointer'; pc.hitArea = { contains: (x, y) => x >= 0 && x <= w && y >= 0 && y <= PLOTH - 6 };
+      pc.on('pointertap', () => openHouse?.(e.h));
+      layer.addChild(pc); plots[e.h] = { x: px + w / 2, y: py + PLOTH / 2 };
+    }
+  });
+  return { layer, plots, focus: (h) => plots[h] };
+}

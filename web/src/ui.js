@@ -814,6 +814,7 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
 
   // rod, oznámení o smrti, pamětní listina, žebříčky (web/src/house.js)
   const house = initHouse({ theme, roster, soldiers, show, loadRecord, loadOlder, toast, openSoldier, esc });
+  window.__mudHouse = (h) => house.openHouse(h);
   $('boards-btn').onclick = () => house.openBoards();
   {
     const q = new URLSearchParams(location.search);
