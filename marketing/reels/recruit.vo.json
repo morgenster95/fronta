@@ -1,59 +1,59 @@
 {
- "seconds": 20.9,
+ "seconds": 47.1,
  "voice": "en-GB-RyanNeural",
  "lines": [
   [
    0.3,
-   2.38,
-   "One comment. One soldier.",
+   5.03,
+   "One comment. One soldier. Your story at the front starts here.",
    "hook"
   ],
   [
-   2.93,
-   0.68,
-   "Pick a side.",
+   5.58,
+   6.13,
+   "Pick your side. Comment Hegemony, or Concord. Two armies, one front.",
    "side"
   ],
   [
-   3.86,
-   2.08,
-   "Get a name, a card, a diary.",
+   11.96,
+   3.34,
+   "You get a name, a card, and a new diary entry every day.",
    "card"
   ],
   [
-   6.19,
-   0.78,
-   "Earn stripes.",
+   15.55,
+   4.42,
+   "Earn stripes. Rise from private to sergeant, and lead your own squad.",
    "rank"
   ],
   [
-   7.22,
-   2.27,
-   "Raid. Find cards.",
+   20.22,
+   3.63,
+   "Go on night raids. Find rare collector cards.",
    "raid"
   ],
   [
-   9.74,
-   0.69,
-   "Answer the call.",
+   24.1,
+   4.78,
+   "Answer the call. Raid the enemy, repair the wire, or put on your mask.",
    "call"
   ],
   [
-   10.68,
-   0.81,
-   "Climb the ranks.",
+   29.13,
+   3.2,
+   "Climb the leaderboards. See who holds the line.",
    "board"
   ],
   [
-   11.74,
-   1.55,
-   "Fall, and your heir steps up.",
+   32.58,
+   4.68,
+   "If your soldier falls, his heir takes his place. Build a house that lasts.",
    "house"
   ],
   [
-   13.54,
-   3.88,
-   "Your soldier is waiting. Comment Hegemony, or Concord.",
+   38,
+   5.65,
+   "Your soldier is waiting. Comment Hegemony, or Concord. Link in bio.",
    "cta"
   ]
  ]
