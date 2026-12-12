@@ -52,11 +52,6 @@ export function initCemeteryMap({ theme, openHouse, esc }) {
     return { pc, w };
   }
 
-  function tree(g, x, y, h) { // cypřiš
-    g.rect(x - 1, y - 4, 3, 5).fill(0x4a3a28);
-    const n = Math.floor(h / 2);
-    for (let j = 0; j < n; j++) { const half = Math.max(1, Math.round(5 * Math.sin(Math.PI * (j + 1.5) / (n + 2))) + 1); g.rect(x - half, y - h + j * 2 - 4, half * 2, 2).fill(j % 3 === 0 ? 0x2a3b22 : 0x33482a); g.rect(x - half, y - h + j * 2 - 4, 2, 2).fill(0x4d6a35); }
-  }
   function buildSide(f) {
     const sd = f === 0 ? 'heg' : 'con', c = new Container(), plots = {};
     const list = [...data.sides[f]].sort((a, b) => a.g[0][2] - b.g[0][2]);
@@ -78,14 +73,16 @@ export function initCemeteryMap({ theme, openHouse, esc }) {
     const wallC = f === 0 ? 0x8a8c90 : 0x9c9272;
     bg.rect(0, 0, CW, 12).fill(wallC); bg.rect(0, CH - 12, CW, 12).fill(wallC); bg.rect(0, 0, 12, CH).fill(wallC); bg.rect(CW - 12, 0, 12, CH).fill(wallC); // zeď
     bg.rect(0, 0, CW, 3).fill(0xc4c6c8); bg.rect(0, CH - 12, CW, 3).fill(0xc4c6c8); bg.rect(0, 12, CW, 3).fill(0x4a4c50); bg.rect(12, 0, 3, CH).fill(0x4a4c50);
-    for (let k = 40; k < CW - 40; k += 150) tree(bg, k, 78, 44 + (k * 7 % 14));
-    for (let k = 40; k < CW - 40; k += 150) tree(bg, k + 60, CH - 22, 40 + (k * 5 % 12));
-    for (let k = 120; k < CH - 80; k += 160) { tree(bg, 34, k, 40 + (k % 12)); tree(bg, CW - 34, k, 40 + (k % 10)); }
     const gx = CW / 2; // brána s oblouky
     bg.rect(gx - 60, 0, 12, 36).fill(0xb9b3a0); bg.rect(gx + 48, 0, 12, 36).fill(0xb9b3a0); bg.rect(gx - 60, 0, 120, 6).fill(0xb9b3a0);
     bg.rect(gx - 48, 6, 96, 3).fill(0x2a261c); for (let k = -44; k < 48; k += 8) bg.rect(gx + k, 9, 2, 24).fill(0x2a261c);
     for (const ry of [Y0 - 38, ...rows.map((r) => r + PLOTH - 8)]) for (const lx of [40, CW - 40]) { bg.rect(lx, ry - 14, 2, 16).fill(0x2a261c); bg.rect(lx - 2, ry - 20, 6, 6).fill(0xf0c85a); bg.rect(lx - 6, ry - 24, 14, 14).fill({ color: 0xf0c85a, alpha: 0.18 }); } // lucerny
-    c.addChild(bg); items.forEach((it) => c.addChild(it.pc));
+    c.addChild(bg);
+    const trees = []; // stromy ze hry (props/tree.png), zrcadlené a rozestavené podél zdí
+    for (let k = 50, i = 0; k < CW - 40; k += 130 + (i * 37) % 50, i++) { trees.push([k, 84]); trees.push([k + 55, CH - 24]); }
+    for (let k = 140, i = 0; k < CH - 90; k += 150 + (i * 41) % 40, i++) { trees.push([36, k]); trees.push([CW - 36, k + 60]); }
+    trees.forEach(([tx, ty], i) => { const sp = new Sprite(T.tree); sp.anchor.set(0.5, 0.92); sp.x = tx; sp.y = ty; if (i % 2) sp.scale.x = -1; c.addChild(sp); });
+    items.forEach((it) => c.addChild(it.pc));
     const title = new Text({ text: `${theme.factions[f].name.toUpperCase().replace('THE ', '')} · THE CEMETERY`, style: { fontFamily: 'Silkscreen, monospace', fontSize: 16, fill: 0xf0e6c4 } });
     title.anchor.set(0.5, 0); title.x = gx; title.y = 50; title.resolution = 2; c.addChild(title);
     return { c, plots, h: CH };
@@ -99,6 +96,7 @@ export function initCemeteryMap({ theme, openHouse, esc }) {
     await ensure(); if (!data) throw new Error('no data');
     T = {};
     for (const sd of ['heg', 'con']) for (const [k, n] of Object.entries(SPR[sd])) for (let i = 0; i < n; i++) T[`${sd}_${k}${i}`] = await loadTexture(`/assets/graves/${sd}_${k}${i}.png`).catch(() => null);
+    T.tree = await loadTexture('/assets/props/tree.png').catch(() => null);
     app = new Application();
     await app.init({ resizeTo: $('cemmap-view'), background: 0x2a261c, antialias: false, roundPixels: true, resolution: Math.min(devicePixelRatio || 1, 2), autoDensity: true });
     $('cemmap-view').appendChild(app.canvas);
