@@ -1,0 +1,48 @@
+{
+ "seconds": 36.9,
+ "voice": "en-GB-RyanNeural",
+ "lines": [
+  [
+   0.3,
+   3.03,
+   "Comment one word. Get a soldier in a war.",
+   "hook"
+  ],
+  [
+   4.6,
+   3.75,
+   "Hegemony. Or Concord. Pick a side.",
+   "side"
+  ],
+  [
+   9.2,
+   2.44,
+   "Earn stripes. Lead a squad.",
+   "rank"
+  ],
+  [
+   13.4,
+   2.87,
+   "Raid at night. Find rare cards.",
+   "raid"
+  ],
+  [
+   18.4,
+   1.94,
+   "Fall, and your heir takes your place.",
+   "heir"
+  ],
+  [
+   24.3,
+   2.95,
+   "Win medals. Build a house that lasts.",
+   "medal"
+  ],
+  [
+   29.6,
+   3.88,
+   "Your soldier is waiting. Comment Hegemony, or Concord.",
+   "cta"
+  ]
+ ]
+}
