@@ -154,6 +154,8 @@ export function initCemeteryMap({ theme, openHouse, esc }) {
   }
 
   async function open(h) {
+    const ft = document.querySelector('footer'); $('cemmap').style.bottom = `${ft ? ft.offsetHeight : 0}px`;
+    const cd = $('card')?.getBoundingClientRect(); $('cemmap').style.right = cd && cd.left > innerWidth * 0.4 && cd.width < innerWidth * 0.5 && cd.width > 0 ? `${innerWidth - cd.left}px` : '0px'; // na počítači nezakrývej boční panel
     $('cemmap').hidden = false; document.body.classList.add('cem-open');
     $('cemmap-view').dataset.loading = '1';
     try { if (!app) await setup(); } catch { $('cemmap-view').textContent = 'The cemetery register could not be loaded.'; return; }
@@ -176,7 +178,10 @@ export function initCemeteryMap({ theme, openHouse, esc }) {
   open.token = 0;
 
   function bindUi() {
-    $('cemmap-close').onclick = () => { $('cemmap').hidden = true; document.body.classList.remove('cem-open'); };
+    const close = () => { $('cemmap').hidden = true; document.body.classList.remove('cem-open'); };
+    $('cemmap-close').onclick = close;
+    document.querySelector('footer')?.addEventListener('click', (e) => { if (e.target.closest('button') && e.target.id !== 'cem-btn') close(); }, true); // jakékoli tlačítko ve spodní liště zavře hřbitov
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('cemmap').hidden) close(); });
     document.querySelectorAll('#cemmap .cm-side').forEach((b) => { b.onclick = () => { if (data) { showSide(+b.dataset.f); view.z = Math.max(0.6, Math.min(1.2, app.screen.width / 900)); view.x = app.screen.width / 2 - ((WIDTH + 140) / 2) * view.z; view.y = 10; apply(); } }; });
     $('cemmap-zin').onclick = () => zoomAt(app.screen.width / 2, app.screen.height / 2, view.z * 1.4);
     $('cemmap-zout').onclick = () => zoomAt(app.screen.width / 2, app.screen.height / 2, view.z / 1.4);

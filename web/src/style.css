@@ -620,7 +620,7 @@ body:not(.ui2) #card-tabs { margin-right: 44px; }
 .chips.pg { display: flex; gap: 8px; align-items: center; }
 
 /* samostatná mapa hřbitova */
-#cemmap{position:fixed;inset:0;z-index:60;background:#2a261c;display:flex;flex-direction:column}
+#cemmap{position:fixed;inset:0;z-index:15;background:#2a261c;display:flex;flex-direction:column}
 #cemmap[hidden]{display:none}
 .cm-bar{display:flex;gap:6px;align-items:center;padding:8px;background:#1b1812;flex-wrap:wrap}
 .cm-bar button{font:inherit;background:#3a3426;color:#e8dcb8;border:1px solid #6b5a3f;padding:6px 10px;cursor:pointer}
