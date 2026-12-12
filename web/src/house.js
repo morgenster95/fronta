@@ -79,7 +79,7 @@ export function initHouse({ theme, roster, soldiers, show, loadRecord, loadOlder
   }
 
   // ---------- záložka rodu ----------
-  async function openHouse(handle) {
+  async function openHouse(handle, gen = null) {
     show('house');
     $('house-body').innerHTML = '<p class="muted">Fetching the family papers…</p>';
     const F = await family(handle);
@@ -167,6 +167,7 @@ export function initHouse({ theme, roster, soldiers, show, loadRecord, loadOlder
     $('hs-honour').onclick = () => openHonour();
     if ($('hs-cem')) $('hs-cem').onclick = () => { document.querySelectorAll('[data-close]')[0]?.click(); window.__mudGraves.open(F.handle); };
     $('hs-boards').onclick = () => openBoards();
+    const dgen = gen != null; // z hřbitova: hned otevři příběh toho vojáka
     let full = null;
     for (const btn of document.querySelectorAll('#house-body .diary-toggle')) {
       btn.onclick = async () => {
@@ -179,6 +180,7 @@ export function initHouse({ theme, roster, soldiers, show, loadRecord, loadOlder
         btn.textContent = btn.textContent.replace('▸', '▾');
       };
     }
+    if (dgen) { const card = document.querySelector(`#house-body .gen-card[data-gen="${gen}"]`); if (card) { card.classList.add('focus'); card.scrollIntoView({ block: 'start' }); card.querySelector('.diary-toggle')?.click(); } }
     for (const btn of document.querySelectorAll('#house-body .memorial')) {
       const g = gens.find((x) => String(x.gen) === btn.closest('.gen-card').dataset.gen);
       btn.onclick = () => memorial(F, g);

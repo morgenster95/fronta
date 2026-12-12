@@ -631,3 +631,8 @@ body:not(.ui2) #card-tabs { margin-right: 44px; }
 #cemmap-hits li{padding:8px;cursor:pointer;color:#e8dcb8}#cemmap-hits li span{opacity:.6;font-size:.8em}
 #cemmap-view{flex:1;position:relative;overflow:hidden;touch-action:none}
 #cemmap-view canvas{display:block;width:100%;height:100%}
+
+body.cem-open .sheet { z-index: 70; }
+.gen-card.focus { outline: 2px solid #ffd34a; }
+#cemmap-tip{position:fixed;z-index:80;pointer-events:none;background:#14110d;border:1px solid #8d7a58;color:#e8dcb8;padding:4px 8px;font-size:12px;display:none;max-width:220px}
+#cemmap-view::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(8,12,24,.28) 35%,rgba(4,6,14,.72) 100%),rgba(12,16,34,.34)}

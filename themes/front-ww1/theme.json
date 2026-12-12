@@ -203,7 +203,7 @@
     }
   ],
   "cemetery": {
-    "enabled": false,
+    "enabled": true,
     "_": "12. 12. (uživatel): stupeň hrobu podle hodnosti a XP v den smrti: kříž / kámen / honosný kámen / hrobka. Hodnosti 0 Private … 7 Captain. Každý hráč má ohradu, která roste o řadu po 3 hrobech.",
     "stone": { "rank": 1, "xp": 40 },
     "fine": { "rank": 3, "xp": 90 },

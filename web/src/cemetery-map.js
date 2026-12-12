@@ -8,6 +8,16 @@ const KINDS = ['cross', 'stone', 'fine', 'crypt'];
 const PITCH = [17, 24, 28, 50], HT = [23, 28, 34, 54];
 const PLOTH = 80, STEP = 96, WIDTH = 2600;
 
+import { dayNo } from './day.js';
+
+let tipEl = null, tipText = '';
+function tip(text, ev) {
+  tipEl ||= document.getElementById('cemmap-tip');
+  if (text === '') { tipEl.style.display = 'none'; return; }
+  if (text) { tipText = text; tipEl.textContent = text; }
+  tipEl.style.display = 'block'; const o = ev?.client || ev?.global; tipEl.style.left = `${(ev?.clientX ?? ev?.nativeEvent?.clientX ?? 0) + 12}px`; tipEl.style.top = `${(ev?.clientY ?? ev?.nativeEvent?.clientY ?? 0) + 12}px`;
+}
+
 export function initCemeteryMap({ theme, openHouse, esc }) {
   const q = import.meta.env.DEV ? new URLSearchParams(location.search) : null;
   if (!(theme.cemetery?.enabled || q?.has('mapcem'))) return null;
@@ -20,7 +30,7 @@ export function initCemeteryMap({ theme, openHouse, esc }) {
 
   function makePlot(e, sd, f) {
     const n = e.g.length, hasCrypt = e.g.some((g) => g[4] === 3);
-    const cap = n <= 2 ? 2 : n <= 4 ? 4 : n <= 8 ? 8 : 12;
+    const cap = n <= 2 ? 2 : n <= 4 ? 4 : n <= 8 ? 8 : n <= 12 ? 12 : Math.ceil(n / 4) * 4; // pozemek roste bez limitu (od 12 hrobů o dva sloupce)
     const top = Math.max(...e.g.map((g) => (g[4] === 3 ? 0 : g[4])));
     const pitch = PITCH[top], ncols = cap / 2, cols = ncols + (hasCrypt ? 2 : 0);
     const w = cols * pitch + 14;
@@ -40,6 +50,10 @@ export function initCemeteryMap({ theme, openHouse, esc }) {
       const sh = new Graphics(); pc.addChild(sh);
       if (gr[4] === 3) { sp.x = 7 + pitch; sp.y = 9 + 54; }
       else { const c = (hasCrypt ? 2 : 0) + (cell % ncols), rw = Math.floor(cell / ncols); cell++; sp.x = 7 + c * pitch + pitch / 2; sp.y = 11 + HT[gr[4]] + rw * (HT[top] + 2); }
+      sp.eventMode = 'static'; sp.cursor = 'pointer';
+      let sd0 = null; sp.on('pointerdown', (ev) => { sd0 = [ev.global.x, ev.global.y]; ev.stopPropagation(); });
+      sp.on('pointerup', (ev) => { ev.stopPropagation(); if (sd0 && Math.hypot(ev.global.x - sd0[0], ev.global.y - sd0[1]) < 6) openHouse?.(e.h, gr[1]); });
+      sp.on('pointerover', (ev) => tip(`${gr[0]} · ${theme.ranks?.[gr[3]] ?? ''} · fell on Day ${dayNo(gr[2])}`, ev)); sp.on('pointermove', (ev) => tip(null, ev)); sp.on('pointerout', () => tip(''));
       sh.ellipse(sp.x, sp.y - 1, tx.width * 0.42, 3).fill({ color: 0x1a2412, alpha: 0.4 });
       pc.addChild(sp);
     });
@@ -55,7 +69,7 @@ export function initCemeteryMap({ theme, openHouse, esc }) {
   function buildSide(f) {
     const sd = f === 0 ? 'heg' : 'con', c = new Container(), plots = {};
     const list = [...data.sides[f]].sort((a, b) => a.g[0][2] - b.g[0][2]);
-    const X0 = 70, Y0 = 130, CW = WIDTH + 140;
+    const X0 = 70, Y0 = 170, CW = WIDTH + 140, gx = CW / 2;
     let x = X0, y = Y0;
     const items = list.map((e) => ({ e, ...makePlot(e, sd, f) }));
     const rows = [];
@@ -73,15 +87,16 @@ export function initCemeteryMap({ theme, openHouse, esc }) {
     const wallC = f === 0 ? 0x8a8c90 : 0x9c9272;
     bg.rect(0, 0, CW, 12).fill(wallC); bg.rect(0, CH - 12, CW, 12).fill(wallC); bg.rect(0, 0, 12, CH).fill(wallC); bg.rect(CW - 12, 0, 12, CH).fill(wallC); // zeď
     bg.rect(0, 0, CW, 3).fill(0xc4c6c8); bg.rect(0, CH - 12, CW, 3).fill(0xc4c6c8); bg.rect(0, 12, CW, 3).fill(0x4a4c50); bg.rect(12, 0, 3, CH).fill(0x4a4c50);
-    const gx = CW / 2; // brána s oblouky
+    
     bg.rect(gx - 60, 0, 12, 36).fill(0xb9b3a0); bg.rect(gx + 48, 0, 12, 36).fill(0xb9b3a0); bg.rect(gx - 60, 0, 120, 6).fill(0xb9b3a0);
     bg.rect(gx - 48, 6, 96, 3).fill(0x2a261c); for (let k = -44; k < 48; k += 8) bg.rect(gx + k, 9, 2, 24).fill(0x2a261c);
     for (const ry of [Y0 - 38, ...rows.map((r) => r + PLOTH - 8)]) for (const lx of [40, CW - 40]) { bg.rect(lx, ry - 14, 2, 16).fill(0x2a261c); bg.rect(lx - 2, ry - 20, 6, 6).fill(0xf0c85a); bg.rect(lx - 6, ry - 24, 14, 14).fill({ color: 0xf0c85a, alpha: 0.18 }); } // lucerny
     c.addChild(bg);
     const trees = []; // stromy ze hry (props/tree.png), zrcadlené a rozestavené podél zdí
-    for (let k = 50, i = 0; k < CW - 40; k += 130 + (i * 37) % 50, i++) { trees.push([k, 84]); trees.push([k + 55, CH - 24]); }
+    for (let k = 50, i = 0; k < CW - 40; k += 130 + (i * 37) % 50, i++) { if (Math.abs(k - CW / 2) > 90) trees.push([k, 84]); trees.push([k + 55, CH - 24]); }
     for (let k = 140, i = 0; k < CH - 90; k += 150 + (i * 41) % 40, i++) { trees.push([36, k]); trees.push([CW - 36, k + 60]); }
     trees.forEach(([tx, ty], i) => { const sp = new Sprite(T.tree); sp.anchor.set(0.5, 0.92); sp.x = tx; sp.y = ty; if (i % 2) sp.scale.x = -1; c.addChild(sp); });
+    if (T.church) { const ch = new Sprite(T.church); ch.anchor.set(0.5, 1); ch.scale.set(1.25); ch.x = gx; ch.y = Y0 - 40; c.addChild(ch); } // zničený kostel uprostřed
     items.forEach((it) => c.addChild(it.pc));
     const title = new Text({ text: `${theme.factions[f].name.toUpperCase().replace('THE ', '')} · THE CEMETERY`, style: { fontFamily: 'Silkscreen, monospace', fontSize: 16, fill: 0xf0e6c4 } });
     title.anchor.set(0.5, 0); title.x = gx; title.y = 50; title.resolution = 2; c.addChild(title);
@@ -96,6 +111,7 @@ export function initCemeteryMap({ theme, openHouse, esc }) {
     await ensure(); if (!data) throw new Error('no data');
     T = {};
     for (const sd of ['heg', 'con']) for (const [k, n] of Object.entries(SPR[sd])) for (let i = 0; i < n; i++) T[`${sd}_${k}${i}`] = await loadTexture(`/assets/graves/${sd}_${k}${i}.png`).catch(() => null);
+    T.church = await loadTexture('/assets/props/map_church.png').catch(() => null);
     T.tree = await loadTexture('/assets/props/tree.png').catch(() => null);
     app = new Application();
     await app.init({ resizeTo: $('cemmap-view'), background: 0x2a261c, antialias: false, roundPixels: true, resolution: Math.min(devicePixelRatio || 1, 2), autoDensity: true });
@@ -122,12 +138,13 @@ export function initCemeteryMap({ theme, openHouse, esc }) {
   }
 
   async function open(h) {
-    $('cemmap').hidden = false;
+    $('cemmap').hidden = false; document.body.classList.add('cem-open');
     $('cemmap-view').dataset.loading = '1';
     try { if (!app) await setup(); } catch { $('cemmap-view').textContent = 'The cemetery register could not be loaded.'; return; }
     delete $('cemmap-view').dataset.loading;
     const f = h ? [0, 1].find((s) => data.sides[s].some((e) => e.h === h)) ?? cur : cur;
     showSide(f); app.resize();
+    if (h === '@church') { view.z = 2.2; view.x = app.screen.width / 2 - (WIDTH + 140) / 2 * view.z; view.y = app.screen.height * 0.15 - 20 * view.z; apply(); return; }
     if (h && sides[f].plots[h]) go(h); else { view.z = Math.max(0.6, Math.min(1.2, app.screen.width / 900)); view.x = 0; view.y = 0; apply(); }
   }
 
@@ -142,7 +159,7 @@ export function initCemeteryMap({ theme, openHouse, esc }) {
   open.token = 0;
 
   function bindUi() {
-    $('cemmap-close').onclick = () => { $('cemmap').hidden = true; };
+    $('cemmap-close').onclick = () => { $('cemmap').hidden = true; document.body.classList.remove('cem-open'); };
     document.querySelectorAll('#cemmap .cm-side').forEach((b) => { b.onclick = () => { if (data) { showSide(+b.dataset.f); view.x = 0; view.y = 0; view.z = Math.max(0.6, Math.min(1.2, app.screen.width / 900)); apply(); } }; });
     $('cemmap-zin').onclick = () => zoomAt(app.screen.width / 2, app.screen.height / 2, view.z * 1.4);
     $('cemmap-zout').onclick = () => zoomAt(app.screen.width / 2, app.screen.height / 2, view.z / 1.4);
