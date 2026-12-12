@@ -354,6 +354,7 @@ export function initHouse({ theme, roster, soldiers, show, loadRecord, loadOlder
     $('bd-honour').onclick = () => openHonour();
   }
 
-  const setMe = (handle) => handle && store.set(ME, handle);
+  const setMe = (handle) => { if (handle) { store.set(ME, handle); window.__mudMe = handle; } };
+  window.__mudMe = store.get(ME) || null;
   return { openHouse, openHonour, openCemetery, openBoards, checkDeath, setMe };
 }

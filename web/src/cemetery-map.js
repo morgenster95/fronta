@@ -23,6 +23,7 @@ export function initCemeteryMap({ theme, openHouse, esc }) {
   if (!(theme.cemetery?.enabled || q?.has('mapcem'))) return null;
   let data = null, loading = null, app = null, T = null;
   const sides = [], view = { x: 0, y: 0, z: 1 };
+  const candles = [];
   let cur = 0, stage = null, mark = null, markT = 0;
   const $ = (id) => document.getElementById(id);
 
@@ -57,6 +58,9 @@ export function initCemeteryMap({ theme, openHouse, esc }) {
       sh.ellipse(sp.x, sp.y - 1, tx.width * 0.42, 3).fill({ color: 0x1a2412, alpha: 0.4 });
       pc.addChild(sp);
     });
+    if (window.__mudMe && e.h === window.__mudMe) { // vlastní rod: svíčky u hrobů (jen vizuálně)
+      const fl = new Graphics(); pc.addChild(fl); candles.push(fl); e.g.forEach((_, i) => { const c = i % ncols; fl.__p = fl.__p || []; fl.__p.push([7 + (hasCrypt ? 2 : 0) * pitch + c * pitch + pitch / 2 + 7, 11 + HT[0] + Math.floor(i / ncols) * (HT[top] + 2) - 2]); });
+    }
     const t = new Text({ text: (e.f || e.h).slice(0, Math.max(3, Math.floor(w / 6))), style: { fontFamily: 'Silkscreen, monospace', fontSize: 9, fill: 0x2a261c } });
     t.x = 1; t.y = -13; t.resolution = 2; pc.addChild(t);
     pc.eventMode = 'static'; pc.cursor = 'pointer'; pc.hitArea = { contains: (x, y) => x >= 0 && x <= w && y >= 0 && y <= PLOTH - 8 };
@@ -69,7 +73,7 @@ export function initCemeteryMap({ theme, openHouse, esc }) {
   function buildSide(f) {
     const sd = f === 0 ? 'heg' : 'con', c = new Container(), plots = {};
     const list = [...data.sides[f]].sort((a, b) => a.g[0][2] - b.g[0][2]);
-    const X0 = 70, Y0 = 170, CW = WIDTH + 140, gx = CW / 2;
+    const X0 = 70, Y0 = 190, CW = WIDTH + 140, gx = CW / 2;
     let x = X0, y = Y0;
     const items = list.map((e) => ({ e, ...makePlot(e, sd, f) }));
     const rows = [];
@@ -96,7 +100,7 @@ export function initCemeteryMap({ theme, openHouse, esc }) {
     for (let k = 50, i = 0; k < CW - 40; k += 130 + (i * 37) % 50, i++) { if (Math.abs(k - CW / 2) > 90) trees.push([k, 84]); trees.push([k + 55, CH - 24]); }
     for (let k = 140, i = 0; k < CH - 90; k += 150 + (i * 41) % 40, i++) { trees.push([36, k]); trees.push([CW - 36, k + 60]); }
     trees.forEach(([tx, ty], i) => { const sp = new Sprite(T.tree); sp.anchor.set(0.5, 0.92); sp.x = tx; sp.y = ty; if (i % 2) sp.scale.x = -1; c.addChild(sp); });
-    if (T.church) { const ch = new Sprite(T.church); ch.anchor.set(0.5, 1); ch.scale.set(1.25); ch.x = gx; ch.y = Y0 - 40; c.addChild(ch); } // zničený kostel uprostřed
+    if (T.church) { const ch = new Sprite(T.church); ch.anchor.set(0.5, 1); ch.scale.set(1.6); ch.x = gx; ch.y = Y0 - 34; c.addChild(ch); } // zničený kostel uprostřed
     items.forEach((it) => c.addChild(it.pc));
     const title = new Text({ text: `${theme.factions[f].name.toUpperCase().replace('THE ', '')} · THE CEMETERY`, style: { fontFamily: 'Silkscreen, monospace', fontSize: 16, fill: 0xf0e6c4 } });
     title.anchor.set(0.5, 0); title.x = gx; title.y = 50; title.resolution = 2; c.addChild(title);
@@ -129,6 +133,7 @@ export function initCemeteryMap({ theme, openHouse, esc }) {
     });
     app.canvas.addEventListener('wheel', (e) => { e.preventDefault(); const r = app.canvas.getBoundingClientRect(); zoomAt(e.clientX - r.left, e.clientY - r.top, view.z * (e.deltaY < 0 ? 1.15 : 1 / 1.15)); }, { passive: false });
     mark = new Graphics();
+    app.ticker.add(() => { const t = performance.now() / 180; for (const fl of candles) { fl.clear(); (fl.__p || []).forEach(([x, y], i) => { const a = 0.55 + 0.45 * Math.sin(t + i * 1.7); fl.rect(x - 6, y - 6, 12, 12).fill({ color: 0xf0c85a, alpha: 0.16 * a }); fl.rect(x - 1, y - 3, 3, 5).fill(0xf6e2a0); fl.rect(x, y - 5, 1, 2).fill({ color: 0xffb040, alpha: a }); }); } });
   }
 
   function showSide(f) {
@@ -142,10 +147,11 @@ export function initCemeteryMap({ theme, openHouse, esc }) {
     $('cemmap-view').dataset.loading = '1';
     try { if (!app) await setup(); } catch { $('cemmap-view').textContent = 'The cemetery register could not be loaded.'; return; }
     delete $('cemmap-view').dataset.loading;
+    if (!h && window.__mudMe && data.sides.some((sd) => sd.some((e) => e.h === window.__mudMe))) h = window.__mudMe;
     const f = h ? [0, 1].find((s) => data.sides[s].some((e) => e.h === h)) ?? cur : cur;
     showSide(f); app.resize();
     if (h === '@church') { view.z = 2.2; view.x = app.screen.width / 2 - (WIDTH + 140) / 2 * view.z; view.y = app.screen.height * 0.15 - 20 * view.z; apply(); return; }
-    if (h && sides[f].plots[h]) go(h); else { view.z = Math.max(0.6, Math.min(1.2, app.screen.width / 900)); view.x = 0; view.y = 0; apply(); }
+    if (h && sides[f].plots[h]) go(h); else { view.z = Math.max(0.6, Math.min(1.2, app.screen.width / 900)); view.x = app.screen.width / 2 - ((WIDTH + 140) / 2) * view.z; view.y = 10; apply(); }
   }
 
   function go(h) {
@@ -160,7 +166,7 @@ export function initCemeteryMap({ theme, openHouse, esc }) {
 
   function bindUi() {
     $('cemmap-close').onclick = () => { $('cemmap').hidden = true; document.body.classList.remove('cem-open'); };
-    document.querySelectorAll('#cemmap .cm-side').forEach((b) => { b.onclick = () => { if (data) { showSide(+b.dataset.f); view.x = 0; view.y = 0; view.z = Math.max(0.6, Math.min(1.2, app.screen.width / 900)); apply(); } }; });
+    document.querySelectorAll('#cemmap .cm-side').forEach((b) => { b.onclick = () => { if (data) { showSide(+b.dataset.f); view.z = Math.max(0.6, Math.min(1.2, app.screen.width / 900)); view.x = app.screen.width / 2 - ((WIDTH + 140) / 2) * view.z; view.y = 10; apply(); } }; });
     $('cemmap-zin').onclick = () => zoomAt(app.screen.width / 2, app.screen.height / 2, view.z * 1.4);
     $('cemmap-zout').onclick = () => zoomAt(app.screen.width / 2, app.screen.height / 2, view.z / 1.4);
     const inp = $('cemmap-find'), ls = $('cemmap-hits');
