@@ -455,6 +455,33 @@ def war_score(dur, cue, hits=()):
     return lowpass_fast(out, 6000, 1) * 1.1
 
 
+def pluck(f, dur=0.45, vol=0.12):
+    n = int(dur * SR); t = np.arange(n) / SR
+    s = np.sin(2 * np.pi * f * t) + 0.35 * np.sin(4 * np.pi * f * t) + 0.12 * np.sin(6 * np.pi * f * t)
+    return s * np.exp(-t * 7.5) * np.minimum(1, t / 0.004) * vol
+
+
+def recruit_score(dur, cue):
+    """akviziční reel: lehká moderní hudba do pozadí (a moll, 104 bpm): měkký pad, brnkání, tichá basa a hi-hat; síla roste, údery na začátku a u výzvy"""
+    n = int(dur * SR); out = np.zeros(n)
+    beat = 60 / 104; hz = lambda m: 440.0 * 2 ** ((m - 69) / 12)
+    prog = [(57, (0, 3, 7)), (53, (0, 4, 7)), (48, (0, 4, 7)), (55, (0, 4, 7))]  # Am F C G
+    inten = lambda t: float(np.interp(t, [0, cue.get("side", 4.6), cue.get("raid", 13.4), cue.get("heir", 18.4), cue.get("cta", 29.6), dur], [0.55, 0.8, 1.0, 0.85, 1.0, 0.6]))
+    for b in range(int(dur / (beat * 4)) + 1):
+        t0 = b * beat * 4; root, ch = prog[b % 4]; g = inten(t0)
+        add(out, swell([hz(root + i) for i in ch] + [hz(root + 12)], beat * 4, 0.075 * g, cutoff=900, attack=0.5), t0)
+        add(out, np.sin(2 * np.pi * hz(root - 12) * np.arange(int(beat * 3.8 * SR)) / SR) * env(int(beat * 3.8 * SR), 0.02, 2.0) * 0.16 * g, t0)
+        for i in range(8):  # brnkání osmin po akordu
+            add(out, pluck(hz(root + 12 + ch[[0, 1, 2, 1, 2, 1, 0, 2][i] % 3] + (12 if i % 4 == 3 else 0)), 0.4, 0.09 * g), t0 + i * beat / 2)
+        for k in range(4):  # tichý kopák na doby, hi-hat na „a“
+            add(out, drum(0.35 * g), t0 + k * beat)
+            add(out, snare(0.18 * g), t0 + k * beat + beat / 2)
+    for k in ("hook", "cta"):
+        if k in cue:
+            add(out, boom(False) * 0.35, cue[k])
+    return lowpass_fast(out, 5500, 1)
+
+
 def build_story(name="story"):
     meta = json.load(open(os.path.join(REELS, f"{name}.sfx.json")))
     start, quiet_parts, double = drums_of(name)
@@ -479,7 +506,7 @@ def build_story(name="story"):
     elif name in ("storm", "storm2"):  # výzva RAID + Storm Platoon: tichá noc, bubny při výpadu a při jménu čety
         music = war_score(dur, cue, hits=("hook", "jump", "storm", "cta")) * 0.9 + drone(dur) * 0.4 + rain(dur) * 0.05
     elif name in ("recruit",):  # akviziční reel: lehká pochodová hudba do pozadí pod hlasem, údery jen na začátku a u výzvy
-        music = war_score(dur, cue, hits=("hook", "cta")) * 0.5 + drone(dur) * 0.25 + rain(dur) * 0.05
+        music = recruit_score(dur, cue) * 0.7 + rain(dur) * 0.03
     elif name in ("front26", "front27", "front28"):  # Day reel Day 26: dobytí lomu, tunel a raid: bubny na zlomech, dron, dopad u výzvy
         music = war_score(dur, cue, hits=("day", "plan", "raid", "cta")) * 0.85 + drone(dur) * 0.45 + rain(dur) * 0.05
     elif name in ("front25",):  # Day reel Day 25: Mess Hall (teplo), pak jih (napětí): lament + dron, bubny na výzvě

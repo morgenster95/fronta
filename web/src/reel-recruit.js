@@ -17,7 +17,7 @@ const CSS = `${BASE}${FX_CSS}
 .rc .sm { font-family: 'VT323', monospace; font-size: 38px; margin-top: 10px; background: rgba(14,13,12,0.88); display: inline-block; padding: 4px 16px; }
 .rc .bub { display: inline-block; background: #e3d9c3; color: #0e0d0c; border: 6px solid #0e0d0c; padding: 14px 28px; font-size: 52px; text-shadow: none; }
 .rc .bub small { display: block; font-family: 'VT323', monospace; font-size: 30px; color: #524a3f; text-align: left; }
-.rc .ld { position: absolute; width: 30%; border: 8px solid #d98f3f; image-rendering: pixelated; top: 0; }
+.rc .ld { position: absolute; width: 22%; border: 8px solid #d98f3f; image-rendering: pixelated; top: 0; }
 .rc .tg { display: inline-block; background: #0e0d0c; border: 4px solid #d98f3f; color: #d98f3f; font-size: 30px; padding: 8px 16px; white-space: nowrap; transform: translate(-50%, -100%); position: absolute; text-shadow: none; }
 .rc .cd { width: 36%; image-rendering: pixelated; filter: drop-shadow(8px 8px 0 #0e0d0c); }
 .rc .url { font-size: 40px; margin-top: 14px; background: rgba(14,13,12,0.9); display: inline-block; padding: 6px 18px; color: #d98f3f; }
@@ -52,7 +52,7 @@ export async function startRecruitReel({ cam, life, soldiers, tex, anims }) {
   const D0 = pos(duelD);
   for (const s of soldiers) { const q = pos(s); if (s.sprite && ((Math.abs(q.x - cx) < 110 && Math.abs(q.y - cy) < 26) || (Math.abs(q.x - bx) < 110 && Math.abs(q.y - by) < 26))) fight.puppet({ x: -9999, y: -9999, from: 0, to: END, keys: [], hide: s }); }
   const mk = (key, dir) => ({ run: (t0, move, fps = 12) => ({ t0, key, dir, anim: 'run', fps, loop: true, move }), an: (anim, t0, extra = {}) => ({ t0, key, dir, anim, fps: extra.fps || 8, loop: !!extra.loop }), still: (t0) => ({ t0, key, dir }) });
-  const Hg = mk('hegemony', 'south'), Cn = mk('concord', 'north');
+  const Hg = mk('hegemony', 'south'), Cn = mk('concord', 'north'), CW = mk('concord', 'west'), CE = mk('concord', 'east');
   // Hegemonie: hrdina naběhne (hook), pak střílí, padne a leží; sousedi střílí; dědic naběhne na jeho místo
   [-2, -1, 1, 2].forEach((k, i) => fight.puppet({ x: cx + k * 26, y: cy, from: 0, to: T.rank, keys: [Hg.still(0), Hg.an('idle', 1.5, { loop: true, fps: 4 })] }));
   [-2, -1, 1, 2].forEach((k, i) => fight.puppet({ x: cx + k * 26, y: cy, from: T.heir, to: END, keys: [Hg.still(T.heir), Hg.an('fire', T.heir + 0.1 + i * 0.25, { loop: true })] }));
@@ -62,8 +62,9 @@ export async function startRecruitReel({ cam, life, soldiers, tex, anims }) {
   fight.puppet({ x: cx + 18, y: cy - 120, from: T.heir + 3.0, to: END, keys: [Hg.run(T.heir + 3.0, [cx + 18, cy + 2, 1.7]), Hg.an('salute', T.heir + 4.7, { fps: 7 }), Hg.still(T.heir + 5.6)] });
   // Concord: představení strany (naběhne a zasalutuje), pak hodnost a družstvo za ním
   [-2, -1, 1, 2].forEach((k, i) => fight.puppet({ x: bx + k * 26, y: by, from: 0, to: T.raid, keys: [Cn.still(0), Cn.an('fire', T.side + 0.5 + i * 0.3, { loop: true }), Cn.an('idle', T.rank - 0.3, { loop: true, fps: 4 })] }));
-  fight.puppet({ x: bx, y: by + 120, from: 0, to: T.raid, keys: [Cn.still(0), Cn.run(T.side, [bx, by, 1.8]), Cn.an('salute', T.side + 1.8, { fps: 7 }), Cn.still(T.side + 2.8), Cn.an('wave', T.rank + 0.6, { loop: true, fps: 6 }), Cn.an('idle', T.rank + 3.2, { loop: true, fps: 4 })] });
-  [[-52, 0.1], [52, 0.25], [-78, 0.4]].forEach(([dx, d]) => fight.puppet({ x: bx + dx, y: by + 110, from: T.rank, to: T.raid - 0.1, keys: [Cn.run(T.rank + d, [bx + dx, by, 1.3]), Cn.an('salute', T.rank + d + 1.3, { fps: 7 }), Cn.still(T.rank + d + 2.2)] }));
+  // vběhnou zákopem z boku (z jihu by je zakrýval titulek a val): hrdina zprava, družstvo z obou stran
+  fight.puppet({ x: bx + 190, y: by, from: 0, to: T.raid, keys: [{ ...CW.run(T.side, [bx, by, 1.9]), t0: T.side }, Cn.an('salute', T.side + 1.9, { fps: 7 }), Cn.still(T.side + 2.9), Cn.an('wave', T.rank + 0.6, { loop: true, fps: 6 }), Cn.an('idle', T.rank + 3.2, { loop: true, fps: 4 })] });
+  [[-52, 0.1], [52, 0.25], [-78, 0.4]].forEach(([dx, d]) => { const R = dx < 0 ? CE : CW, x0 = bx + dx + (dx < 0 ? -170 : 170); fight.puppet({ x: x0, y: by, from: T.rank, to: T.raid - 0.1, keys: [R.run(T.rank + d, [bx + dx, by, 1.5]), Cn.an('salute', T.rank + d + 1.5, { fps: 7 }), Cn.still(T.rank + d + 2.4)] }); });
   // noc: raideři Hegemonie se plazí k nepříteli, pak souboj lopatami v zákopě
   [-30, -10, 10, 30].forEach((dx, i) => fight.puppet({ x: cx + dx, y: cy + 16, from: T.raid, to: T.raid + 2.7, keys: [{ t0: T.raid + 0.1 * i, key: 'hegemony', dir: 'south', anim: 'crawl', fps: 7, loop: true, move: [cx + dx + 8 * (i % 2 ? 1 : -1), cy + 150, 2.6] }] }));
   fight.scene({ at: T.raid + 2.8, defender: duelD, side: 1, win: 'defender', end: T.heir - 0.2 });
@@ -91,8 +92,8 @@ export async function startRecruitReel({ cam, life, soldiers, tex, anims }) {
   const game = document.querySelector('canvas');
   const K = camPath([
     [0, cx, cy + 4, 4], [T.side - 0.05, cx, cy + 4, 4],
-    [T.side, bx, by - 20, 4.6, 'cut'], [T.side + 2.6, bx, by - 20, 4.6], [T.side + 3.7, bx, mid, 1.5], [T.rank - 0.05, bx, mid, 1.5],
-    [T.rank, bx, by - 20, 4, 'cut'], [T.raid - 0.05, bx, by - 20, 4.4],
+    [T.side, bx, by + 4, 4.6, 'cut'], [T.side + 2.6, bx, by + 4, 4.6], [T.side + 3.7, bx, mid, 1.5], [T.rank - 0.05, bx, mid, 1.5],
+    [T.rank, bx, by + 4, 4.4, 'cut'], [T.raid - 0.05, bx, by + 4, 4.8],
     [T.raid, cx, cy + 40, 3.6, 'cut'], [T.raid + 2.7, cx, cy + 100, 3.4], [T.raid + 2.8, D0.x - 8, D0.y - 18, 6, 'cut'], [T.heir - 0.05, D0.x - 8, D0.y - 18, 6.4],
     [T.heir, cx, cy - 22, 4.6, 'cut'], [T.cta - 0.05, cx + 4, cy - 22, 5],
     [T.medal, cx + 14, cy - 30, 6, 'cut'], [T.cta - 0.05, cx + 14, cy - 30, 6.6], [T.cta, cx + 4, cy - 22, 5, 'cut'], [END - 1.3, cx + 4, cy - 22, 3.2], [END, cx + 4, cy - 22, 3.2],
