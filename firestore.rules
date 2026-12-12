@@ -16,7 +16,8 @@ service cloud.firestore {
     match /profiles/{uid} {
       allow read: if request.auth != null && request.auth.uid == uid;
       allow write: if request.auth != null && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['bio', 'pronoun', 'role', 'volunteer', 'letterDay', 'signup', 'moveTo', 'stance', 'updatedAt'])
+        && request.resource.data.keys().hasOnly(['bio', 'pronoun', 'role', 'volunteer', 'letterDay', 'candleDay', 'signup', 'moveTo', 'stance', 'updatedAt'])
+        && (!('candleDay' in request.resource.data) || (request.resource.data.candleDay is int && request.resource.data.candleDay >= 0 && request.resource.data.candleDay < 100000))
         && (!('letterDay' in request.resource.data) || (request.resource.data.letterDay is int && request.resource.data.letterDay >= 0 && request.resource.data.letterDay < 100000))
         && (!('signup' in request.resource.data) || (request.resource.data.signup is string && request.resource.data.signup.matches('^(RAID|WIRE|MASK|PILOT):[0-9]{1,5}$')))
         && (!('stance' in request.resource.data) || (request.resource.data.stance is string && request.resource.data.stance.matches('^(AIM|DIGIN|HELP|MEND|DRILL|NONE)$')))

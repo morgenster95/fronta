@@ -9,6 +9,7 @@ const PITCH = [17, 24, 28, 50], HT = [23, 28, 34, 54];
 const PLOTH = 80, STEP = 96, WIDTH = 2600;
 
 import { dayNo } from './day.js';
+import { signInAsOwner, sendCandle } from './claim.js';
 
 let tipEl = null, tipText = '';
 function tip(text, ev) {
@@ -18,7 +19,7 @@ function tip(text, ev) {
   tipEl.style.display = 'block'; const o = ev?.client || ev?.global; tipEl.style.left = `${(ev?.clientX ?? ev?.nativeEvent?.clientX ?? 0) + 12}px`; tipEl.style.top = `${(ev?.clientY ?? ev?.nativeEvent?.clientY ?? 0) + 12}px`;
 }
 
-export function initCemeteryMap({ theme, openHouse, esc }) {
+export function initCemeteryMap({ theme, openHouse, esc, toast, getSoldier }) {
   const q = import.meta.env.DEV ? new URLSearchParams(location.search) : null;
   if (!(theme.cemetery?.enabled || q?.has('mapcem'))) return null;
   let data = null, loading = null, app = null, T = null;
@@ -29,18 +30,37 @@ export function initCemeteryMap({ theme, openHouse, esc }) {
   const ensure = () => loading ||= fetch('/data/cemetery.json').then((r) => r.json()).then((d) => { data = d; }).catch(() => { loading = null; });
 
   let glowTex = null, flameTex = null; const lights = [];
-  function lamp(pc, x, y, k, seed) { // svíčka: plamínek + měkká záře (sčítací průhlednost)
+  const lamps = {}; // handle -> [{ gl, fl }]
+  const litLocal = (h) => { try { return localStorage.getItem(`candle:${h}`) === String(data?.day); } catch { return false; } };
+  function setLit(h, on) { for (const l of lamps[h] || []) { l.gl.__lit = on; l.gl.tint = on ? 0xffffff : 0x7f90c0; l.fl.tint = on ? 0xffffff : 0xb8b09a; } }
+  function lamp(pc, x, y, k, seed, h, lit, mine) { // svíčka: plamínek + měkká záře (sčítací průhlednost); svítí jen po úctě majitele
     if (!glowTex) {
       const c = document.createElement('canvas'); c.width = c.height = 48; const g = c.getContext('2d');
       const gr = g.createRadialGradient(24, 24, 1, 24, 24, 24); gr.addColorStop(0, 'rgba(255,214,120,.95)'); gr.addColorStop(0.35, 'rgba(255,170,70,.38)'); gr.addColorStop(1, 'rgba(255,140,40,0)');
       g.fillStyle = gr; g.fillRect(0, 0, 48, 48); glowTex = Texture.from(c);
-      const f = document.createElement('canvas'); f.width = 3; f.height = 6; const h = f.getContext('2d');
-      h.fillStyle = '#e9e2cc'; h.fillRect(0, 3, 3, 3); h.fillStyle = '#ffd36a'; h.fillRect(1, 0, 1, 3); flameTex = Texture.from(f);
+      const f = document.createElement('canvas'); f.width = 3; f.height = 6; const hh = f.getContext('2d');
+      hh.fillStyle = '#e9e2cc'; hh.fillRect(0, 3, 3, 3); hh.fillStyle = '#ffd36a'; hh.fillRect(1, 0, 1, 3); flameTex = Texture.from(f);
     }
-    const gl = new Sprite(glowTex); gl.anchor.set(0.5); gl.x = x; gl.y = y - 3; gl.scale.set(1.5 * k); gl.blendMode = 'add'; gl.alpha = 0.7; pc.addChild(gl);
-    const fl = new Sprite(flameTex); fl.anchor.set(0.5, 1); fl.x = x; fl.y = y; pc.addChild(fl);
+    const gl = new Sprite(glowTex); gl.anchor.set(0.5); gl.x = x; gl.y = y - 3; gl.scale.set(1.5 * k); gl.blendMode = 'add'; gl.alpha = 0.7; gl.__lit = lit; gl.tint = lit ? 0xffffff : 0x7f90c0; gl.visible = lit || mine; pc.addChild(gl);
+    const fl = new Sprite(flameTex); fl.anchor.set(0.5, 1); fl.x = x; fl.y = y; fl.tint = lit ? 0xffffff : 0xb8b09a; if (mine) fl.scale.set(1.5); pc.addChild(fl);
+    (lamps[h] ||= []).push({ gl, fl });
     lights.push([gl, seed, k]);
+    if (mine) { // vlastní rod: klepnutí na svíčku = zapálit (úcta, bez herní výhody)
+      fl.eventMode = 'static'; fl.cursor = 'pointer'; fl.hitArea = { contains: (px, py) => Math.abs(px) < 8 && py > -12 && py < 6 };
+      fl.on('pointerdown', (ev) => ev.stopPropagation());
+      fl.on('pointerup', (ev) => { ev.stopPropagation(); lightCandle(h); });
+    }
   }
+  async function lightCandle(h) {
+    if (litLocal(h)) { toast?.('Your candle is already burning. It burns until the next morning edition at 13:00 UTC.'); return; }
+    const s = getSoldier?.(h); if (!s) { toast?.('Sign in as the owner of this house to light a candle.'); return; }
+    const owner = await signInAsOwner(s, toast).catch(() => null); if (!owner) return;
+    const ok = await sendCandle(owner, data.day).catch(() => false);
+    if (!ok) { toast?.('The candle could not be lit. Try again.'); return; }
+    try { localStorage.setItem(`candle:${h}`, String(data.day)); } catch { /* bez úložiště */ }
+    setLit(h, true); toast?.('You lit a candle. It burns for the fallen of your house until the next morning edition. Everyone who visits the cemetery can see it.');
+  }
+
   function makePlot(e, sd, f) {
     const n = e.g.length, hasCrypt = e.g.some((g) => g[4] === 3);
     const cap = n <= 2 ? 2 : n <= 4 ? 4 : n <= 8 ? 8 : n <= 12 ? 12 : Math.ceil(n / 4) * 4; // pozemek roste bez limitu (od 12 hrobů o dva sloupce)
@@ -69,8 +89,9 @@ export function initCemeteryMap({ theme, openHouse, esc }) {
       sp.on('pointerover', (ev) => tip(`${gr[0]} · ${theme.ranks?.[gr[3]] ?? ''} · fell on Day ${dayNo(gr[2])}`, ev)); sp.on('pointermove', (ev) => tip(null, ev)); sp.on('pointerout', () => tip(''));
       sh.ellipse(sp.x, sp.y - 1, tx.width * 0.42, 3).fill({ color: 0x1a2412, alpha: 0.4 });
       pc.addChild(sp);
-      const mine = window.__mudMe && e.h === window.__mudMe, hsh = ((e.h.length * 31 + gr[1] * 17 + gr[2] * 13) >>> 0) % 100;
-      if (mine || hsh < 38 + gr[4] * 18) lamp(pc, sp.x + Math.round(tx.width / 2) - 1, sp.y - 2, mine ? 1.25 : 1, hsh);
+      const mine = !!window.__mudMe && e.h === window.__mudMe, hsh = ((e.h.length * 31 + gr[1] * 17 + gr[2] * 13) >>> 0) % 100;
+      const lit = !!e.l || litLocal(e.h);
+      if (mine || lit) lamp(pc, sp.x + Math.round(tx.width / 2) - 1, sp.y - 2, mine ? 1.25 : 1, hsh, e.h, lit, mine);
     });
     const t = new Text({ text: (e.f || e.h).slice(0, Math.max(3, Math.floor(w / 6))), style: { fontFamily: 'Silkscreen, monospace', fontSize: 9, fill: 0x2a261c } });
     t.x = 1; t.y = -13; t.resolution = 2; pc.addChild(t);
@@ -144,7 +165,7 @@ export function initCemeteryMap({ theme, openHouse, esc }) {
     });
     app.canvas.addEventListener('wheel', (e) => { e.preventDefault(); const r = app.canvas.getBoundingClientRect(); zoomAt(e.clientX - r.left, e.clientY - r.top, view.z * (e.deltaY < 0 ? 1.15 : 1 / 1.15)); }, { passive: false });
     mark = new Graphics();
-    app.ticker.add(() => { const t = performance.now() / 200; for (const [gl, sd, k] of lights) gl.alpha = (k > 1 ? 0.8 : 0.6) + 0.25 * Math.sin(t + sd * 1.3) * Math.sin(t * 0.37 + sd); });
+    app.ticker.add(() => { const t = performance.now() / 200; for (const [gl, sd, k] of lights) gl.alpha = (gl.__lit ? (k > 1 ? 0.8 : 0.6) : 0.28) + (gl.__lit ? 0.25 : 0.12) * Math.sin(t + sd * 1.3) * Math.sin(t * 0.37 + sd); });
   }
 
   function showSide(f) {

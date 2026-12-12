@@ -817,7 +817,7 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
   // rod, oznámení o smrti, pamětní listina, žebříčky (web/src/house.js)
   const house = initHouse({ theme, roster, soldiers, show, loadRecord, loadOlder, toast, openSoldier, esc });
   window.__mudHouse = (h, gen) => house.openHouse(h, gen);
-  window.__mudGraves = initCemeteryMap({ theme, openHouse: (h, gen) => window.__mudHouse(h, gen), esc });
+  window.__mudGraves = initCemeteryMap({ theme, openHouse: (h, gen) => window.__mudHouse(h, gen), esc, toast, getSoldier: (h) => soldiers.find((x) => x.handle === h) });
   input.addEventListener('focus', () => window.__mudGraves?.ensure());
   if (window.__mudGraves) { $('cem-btn').hidden = false; $('cem-btn').onclick = () => { closeAll(); window.__mudGraves.open(); }; }
   $('boards-btn').onclick = () => house.openBoards();

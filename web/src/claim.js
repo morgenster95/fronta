@@ -222,3 +222,10 @@ function showCode(code, theme, toast) {
   box.innerHTML = `<b>Your claim code: ${code}</b><br>Comment it under any ${theme.instagram} post. Within minutes the soldier is yours.`;
   toast('Code copied. Paste it as a comment on Instagram.');
 }
+
+// Svíčka na hřbitově (12. 12.): jen úcta, žádná herní výhoda; zapíše den války do profilu, smyčka ji do ~5 minut zapálí na hřbitově do dalšího vydání (13:00 UTC).
+export async function sendCandle(owner, day) {
+  const { getFirestore, doc, setDoc, serverTimestamp } = await import('firebase/firestore');
+  await setDoc(doc(getFirestore(owner.app), 'profiles', owner.user.uid), { candleDay: day, updatedAt: serverTimestamp() }, { merge: true });
+  return true;
+}

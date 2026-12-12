@@ -17,6 +17,7 @@ export function buildCemetery(state, theme) {
     const e = m.get(s.handle) || { h: s.handle, f: s.family, g: [], last: 0 };
     e.g.push([name, gen || 1, day ?? 0, rank || 0, graveTier(rank || 0, xp || 0, C)]);
     e.last = Math.max(e.last, day ?? 0);
+    if (s.candle === state.day) e.l = 1; // zapálená svíčka (úcta majitele, platí do dalšího vydání)
     m.set(s.handle, e);
   };
   for (const s of state.soldiers) {
