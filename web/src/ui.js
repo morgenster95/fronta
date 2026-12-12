@@ -823,6 +823,7 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
     const ready = (fn, t = 0) => (!$('loading')?.classList.contains('done') && t < 120 ? setTimeout(() => ready(fn, t + 1), 250) : setTimeout(fn, 400));
     if (h && q.has('house')) ready(() => house.openHouse(h));
     else if (h) ready(() => house.checkDeath(h, q.has('fell')));
+    if (q.has('cemetery')) ready(() => house.openCemetery(Number(q.get('cemetery')) === 1 ? 1 : 0, h || null)); // odkaz na hřbitov strany (?cemetery=0|1[&s=handle])
   }
 
   return { openSoldier, closeAll, toast, house };

@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { generateFront } from '../engine/mapgen.js';
 import { emptyState, buildPublic } from '../engine/roster.js';
 import { backfillQuotes } from '../engine/world.js';
+import { buildCemetery } from '../engine/cemetery.js';
 import { hashString } from '../engine/rng.js';
 import { execFileSync } from 'node:child_process';
 
@@ -114,6 +115,7 @@ export function writePublic(state, theme, outDir = path.join(ROOT, 'web', 'publi
   if (valley) fs.writeFileSync(path.join(outDir, 'valley.json'), JSON.stringify(valley));
   fs.writeFileSync(path.join(outDir, 'boards.json'), JSON.stringify({ day: state.day, ...boards }));
   fs.writeFileSync(path.join(outDir, 'honour.json'), JSON.stringify({ day: state.day, fallen: honour }));
+  fs.writeFileSync(path.join(outDir, 'cemetery.json'), JSON.stringify(buildCemetery(state, theme))); // hřbitov po stranách (web/src/cemetery.js)
   shards.forEach((s, i) => fs.writeFileSync(path.join(outDir, 'records', `${i}.json`), JSON.stringify(s)));
   fs.mkdirSync(path.join(outDir, 'records-old'), { recursive: true });
   older.forEach((s, i) => fs.writeFileSync(path.join(outDir, 'records-old', `${i}.json`), JSON.stringify(s)));

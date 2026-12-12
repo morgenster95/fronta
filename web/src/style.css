@@ -605,3 +605,16 @@ body:not(.ui2) #card-tabs { margin-right: 44px; }
 @media (max-width: 420px) { body.ui2m #bar button { font-size: 14px; letter-spacing: -0.3px; } }
 .role-desc { display: block; color: var(--muted); font-size: 0.85em; line-height: 1.15; margin-top: 2px; }
 .dog-line img.storm-patch { width: 50px; height: 54px; margin: -4px 2px -4px 0; image-rendering: pixelated; } /* nášivka útočné čety (3 přežité raidy) */
+
+/* hřbitov po stranách (12. 12.): ohrada pro každý rod */
+.plots { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; margin: 6px 0; }
+.plot { border: 3px dashed #6b5a3f; background: #26231d; padding: 4px 6px 8px; min-width: 96px; max-width: 100%; }
+.plot.mine { border-color: var(--accent); }
+.plot-h { font-family: 'Silkscreen', monospace; font-size: 10px; color: var(--ink); margin-bottom: 4px; white-space: nowrap; }
+.plot-h span { color: var(--muted); font-family: 'VT323', monospace; font-size: 14px; }
+.plot-g { display: grid; grid-template-columns: repeat(var(--cols), 44px); gap: 2px 2px; }
+.plot .gv { background: none; border: 0; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-height: 74px; color: var(--muted); cursor: pointer; }
+.plot .gv.t2 { min-height: 88px; } .plot .gv.t3 { min-height: 104px; }
+.plot .gv img { image-rendering: pixelated; width: auto; height: auto; zoom: 1.5; margin-bottom: 4px; }
+.plot .gv.t3 { grid-column: span 2; } .plot .gv i { font-style: normal; font-family: 'VT323', monospace; font-size: 12px; line-height: 1; }
+.chips.pg { display: flex; gap: 8px; align-items: center; }

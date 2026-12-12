@@ -158,12 +158,14 @@ export function initHouse({ theme, roster, soldiers, show, loadRecord, loadOlder
       <div class="actions">
         <button type="button" class="primary" id="hs-share">Share the House</button>
         <button type="button" id="hs-honour">Roll of Honour</button>
+        ${theme.cemetery?.enabled ? '<button type="button" id="hs-cem">Cemetery</button>' : ''}
         <button type="button" id="hs-boards">Leaderboards</button>
       </div>`;
     wireKeepsakes($('hs-keep'), theme, rec, toast);
     $('hs-tree').scrollLeft = 9999; // na telefonu je vidět současná generace
     $('hs-share').onclick = () => shareLink(`${location.origin}/?s=${encodeURIComponent(F.handle)}&house=1`, `The House of ${rec.family} at the front in ${theme.title}.`);
     $('hs-honour').onclick = () => openHonour();
+    if ($('hs-cem')) $('hs-cem').onclick = () => openCemetery(F.faction, F.handle);
     $('hs-boards').onclick = () => openBoards();
     let full = null;
     for (const btn of document.querySelectorAll('#house-body .diary-toggle')) {
@@ -270,6 +272,35 @@ export function initHouse({ theme, roster, soldiers, show, loadRecord, loadOlder
     for (const b of document.querySelectorAll('#honour-body .fallen-row')) b.onclick = () => openHouse(b.dataset.h);
   }
 
+  // ---------- hřbitov po stranách (12. 12.): ohrada pro každého hráče, roste o řadu po 3 hrobech; stupeň hrobu podle hodnosti a XP (engine/cemetery.js) ----------
+  let cemData = null;
+  const GKIND = ['cross', 'stone', 'fine', 'crypt'], GN = { heg: [4, 3, 4, 1], con: [4, 3, 3, 1] };
+  const gimg = (f, tier, i) => { const sd = f === 0 ? 'heg' : 'con'; return `/assets/graves/${sd}_${GKIND[tier]}${i % GN[sd][tier]}.png`; };
+  async function openCemetery(side = 0, mine = null, page = 0) {
+    show('cemetery');
+    cemData ??= await fetch('/data/cemetery.json', { cache: 'no-cache' }).then((r) => r.json()).catch(() => ({ sides: [[], []] }));
+    const me = store.get(ME), PAGE = 60, list = cemData.sides[side] || [];
+    let rows = list;
+    if (mine) { const i = list.findIndex((e) => e.h === mine); if (i >= 0) { page = Math.floor(i / PAGE); } }
+    rows = list.slice(page * PAGE, page * PAGE + PAGE);
+    const pages = Math.max(1, Math.ceil(list.length / PAGE));
+    const plot = (e) => {
+      let cells = '', i = 0;
+      for (const [nm, gen, day, rank, tier] of e.g) {
+        cells += `<button type="button" class="gv t${tier}" data-h="${esc(e.h)}" title="${esc(nm)} · ${gen > 1 ? ORD(gen) + ' generation · ' : ''}${esc(dayLabel(day))}"><img src="${gimg(side, tier, i++)}" alt=""><i>${esc((nm.split(' ').pop() || '').slice(0, 9))}</i></button>`;
+      }
+      return `<div class="plot ${e.h === (mine || me) ? 'mine' : ''}" style="--cols:${Math.min(3, Math.max(e.g.some((g) => g[4] === 3) ? 2 : 1, e.g.reduce((a, g) => a + (g[4] === 3 ? 2 : 1), 0)))}"><div class="plot-h">House of ${esc(e.f || e.h)} <span>@${esc(e.h)}</span></div><div class="plot-g">${cells}</div></div>`;
+    };
+    $('cemetery-body').innerHTML = `
+      <div class="chips">${[0, 1].map((f) => `<button type="button" class="chip ${f === side ? 'on' : ''}" data-s="${f}">${esc(fac(f).name.replace('The ', '').toUpperCase())} · ${cemData.sides[f].length} houses</button>`).join('')}</div>
+      <div class="plots">${rows.map(plot).join('') || '<p class="muted">Nobody lies here yet.</p>'}</div>
+      <div class="chips pg">${pages > 1 ? `<button type="button" class="chip" data-p="${page - 1}" ${page ? '' : 'disabled'}>◀</button><span class="muted">${page + 1} / ${pages}</span><button type="button" class="chip" data-p="${page + 1}" ${page + 1 < pages ? '' : 'disabled'}>▶</button>` : ''}</div>`;
+    for (const b of document.querySelectorAll('#cemetery-body [data-s]')) b.onclick = () => openCemetery(Number(b.dataset.s), null, 0);
+    for (const b of document.querySelectorAll('#cemetery-body [data-p]')) b.onclick = () => openCemetery(side, null, Number(b.dataset.p));
+    for (const b of document.querySelectorAll('#cemetery-body .gv')) b.onclick = () => openHouse(b.dataset.h);
+    if (mine) document.querySelector('#cemetery-body .plot.mine')?.scrollIntoView({ block: 'center' });
+  }
+
   // ---------- žebříčky ----------
   // 29. 11. (uživatel: lepší UX žebříčků, zabití a smrti): skupiny záložek, souhrn stran nahoře, sprite role a proužek hodnoty u každého řádku
   const BOARDS = [
@@ -322,5 +353,5 @@ export function initHouse({ theme, roster, soldiers, show, loadRecord, loadOlder
   }
 
   const setMe = (handle) => handle && store.set(ME, handle);
-  return { openHouse, openHonour, openBoards, checkDeath, setMe };
+  return { openHouse, openHonour, openCemetery, openBoards, checkDeath, setMe };
 }
