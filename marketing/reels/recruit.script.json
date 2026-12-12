@@ -1,0 +1,12 @@
+{"seconds": 34, "auto": true, "drums": ["hook", [], "cta"],
+ "lines": [
+  [0.3, "One comment. One soldier.", "hook"],
+  [0, "Pick your side. Comment Hegemony, or Concord.", "side"],
+  [0, "He gets a name, a card, and a new diary entry every day.", "card"],
+  [0, "Earn stripes. Lead your squad.", "rank"],
+  [0, "Raid at night. Find rare cards.", "raid"],
+  [0, "Answer the call. Raid, wire, or mask.", "call"],
+  [0, "Climb the leaderboards.", "board"],
+  [0, "If he falls, his heir takes his place. Build a house that lasts.", "house"],
+  [0, "Your soldier is waiting. Comment Hegemony, or Concord. Link in bio.", "cta"]
+ ]}

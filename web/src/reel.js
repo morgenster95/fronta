@@ -329,6 +329,14 @@ export function startReel({ name, app, cam, life, map, theme, soldiers, ui, tick
       window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
     });
   }
+  if (name === 'recruit') {
+    // Akviziční reel (12. 12.): ONE COMMENT. ONE SOLDIER. (reel-recruit.js)
+    return import('./reel-recruit.js').then(async ({ startRecruitReel }) => {
+      await startRecruitReel({ cam, life, map, theme, soldiers, tex, anims });
+      const frame = window.__reel.frame;
+      window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
+    });
+  }
   if (name === 'front29') {
     // Day reel Day 29 (8. 12.): velice krátký, jen ztráty z novin, sliby hlavních měst, raid, počty (reel-front29.js)
     return import('./reel-front29.js').then(async ({ startDay29Reel }) => {
