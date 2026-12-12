@@ -158,14 +158,14 @@ export function initHouse({ theme, roster, soldiers, show, loadRecord, loadOlder
       <div class="actions">
         <button type="button" class="primary" id="hs-share">Share the House</button>
         <button type="button" id="hs-honour">Roll of Honour</button>
-        ${theme.cemetery?.enabled ? '<button type="button" id="hs-cem">Cemetery</button>' : ''}
+        ${window.__mudGraves ? '<button type="button" id="hs-cem">Graves on the map</button>' : ''}
         <button type="button" id="hs-boards">Leaderboards</button>
       </div>`;
     wireKeepsakes($('hs-keep'), theme, rec, toast);
     $('hs-tree').scrollLeft = 9999; // na telefonu je vidět současná generace
     $('hs-share').onclick = () => shareLink(`${location.origin}/?s=${encodeURIComponent(F.handle)}&house=1`, `The House of ${rec.family} at the front in ${theme.title}.`);
     $('hs-honour').onclick = () => openHonour();
-    if ($('hs-cem')) $('hs-cem').onclick = () => openCemetery(F.faction, F.handle);
+    if ($('hs-cem')) $('hs-cem').onclick = () => { document.querySelectorAll('[data-close]')[0]?.click(); window.__mudGraves.go(F.handle); };
     $('hs-boards').onclick = () => openBoards();
     let full = null;
     for (const btn of document.querySelectorAll('#house-body .diary-toggle')) {

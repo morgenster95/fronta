@@ -85,34 +85,47 @@ export async function initMapCemetery({ world, anchor, map, theme, openX0, openX
     const ys = map.slots[f].map((sl) => sl.y);
     const bandTop = f === 0 ? 14 : Math.max(...ys) + 295; // Concord: až za nemocnicemi
     const bandBot = f === 0 ? Math.min(...ys) - 250 : map.H * 16 - 14;
-    const PLOTH = 66, R = Math.max(1, Math.floor((bandBot - bandTop) / PLOTH));
+    const PLOTH = 80, R = Math.max(1, Math.floor((bandBot - bandTop) / PLOTH));
     const xs = new Array(R).fill(openX0 + 40);
+    const HT = [23, 28, 34, 54]; // výšky spritů podle stupně
     const list = [...data.sides[f]].sort((a, b) => a.g[0][2] - b.g[0][2]);
     for (const e of list) {
-      const n = e.g.length, cap = n <= 2 ? 2 : n <= 4 ? 4 : n <= 8 ? 8 : 12;
-      const top = Math.max(...e.g.map((g) => g[4]));
-      const pitch = PITCH[top], cols = cap / 2;
-      const w = cols * pitch + 10;
+      const n = e.g.length, hasCrypt = e.g.some((g) => g[4] === 3);
+      const cap = n <= 2 ? 2 : n <= 4 ? 4 : n <= 8 ? 8 : 12;
+      const top = Math.max(...e.g.map((g) => g[4] === 3 ? 0 : g[4]));
+      const pitch = PITCH[top], cols = cap / 2 + (hasCrypt ? 2 : 0);
+      const w = cols * pitch + 14;
       let r = 0; for (let i = 1; i < R; i++) if (xs[i] < xs[r]) r = i;
-      const px = xs[r], py = bandTop + r * PLOTH; xs[r] += w + 6;
+      const px = xs[r], py = bandTop + r * PLOTH; xs[r] += w + 8;
       const pc = new Container(); pc.x = px; pc.y = py; pc.zIndex = py;
       const g = new Graphics();
-      g.rect(0, 0, w, PLOTH - 6).fill({ color: 0x5b4c36, alpha: 0.35 }); // vyšlapaná hlína plotu
-      for (let x = 0; x <= w; x += 6) { g.rect(x, 0, 2, 6).fill(0x7a6644); g.rect(x, PLOTH - 12, 2, 6).fill(0x7a6644); } // sloupky
-      g.rect(0, 2, w, 1).fill(0x9a835a); g.rect(0, PLOTH - 10, w, 1).fill(0x9a835a);
-      g.rect(0, 0, 2, PLOTH - 6).fill(0x7a6644); g.rect(w - 2, 0, 2, PLOTH - 6).fill(0x7a6644);
+      g.rect(0, 0, w, PLOTH - 8).fill({ color: 0x5b4c36, alpha: 0.35 });
+      g.rect(0, 0, w, 1).fill(0x9a835a); g.rect(0, PLOTH - 9, w, 1).fill(0x9a835a); g.rect(0, 4, w, 1).fill(0x7a6644); g.rect(0, PLOTH - 13, w, 1).fill(0x7a6644);
+      for (let x = 0; x <= w - 2; x += 6) { g.rect(x, 0, 2, 7).fill(0x7a6644); g.rect(x, PLOTH - 15, 2, 7).fill(0x7a6644); }
+      g.rect(0, 0, 2, PLOTH - 8).fill(0x7a6644); g.rect(w - 2, 0, 2, PLOTH - 8).fill(0x7a6644);
       pc.addChild(g);
-      e.g.forEach((gr, i) => {
-        const c = i % cols, rw = Math.floor(i / cols), k = kinds[gr[4]];
+      const IN0 = 9, ROWH = 27; // vnitřek mezi horním a dolním plotem: y 9..(PLOTH-16)
+      let cell = 0;
+      e.g.slice().sort((a, b) => b[4] - a[4]).forEach((gr) => {
+        const k = kinds[gr[4]];
         const tx = T[`${sd}_${k}${(gr[1] + e.h.length) % SPR[sd][k]}`]; if (!tx) return;
         const sp = new Sprite(tx); sp.anchor.set(0.5, 1);
-        sp.x = 5 + c * pitch + pitch / 2; sp.y = 9 + rw * ROW[1] + Math.min(ROW[gr[4]], 32) + (gr[4] === 3 ? 6 : 0);
+        if (gr[4] === 3) { sp.x = 7 + pitch; sp.y = IN0 + 54; } // hrobka vlevo přes obě řady
+        else {
+          const c0 = hasCrypt ? 2 : 0, ncols = cap / 2;
+          const c = c0 + (cell % ncols), rw = Math.floor(cell / ncols); cell++;
+          sp.x = 7 + c * pitch + pitch / 2; sp.y = IN0 + 2 + HT[gr[4]] + rw * (HT[Math.max(top, 0)] + 2);
+        }
         pc.addChild(sp);
       });
-      pc.eventMode = 'static'; pc.cursor = 'pointer'; pc.hitArea = { contains: (x, y) => x >= 0 && x <= w && y >= 0 && y <= PLOTH - 6 };
+      pc.eventMode = 'static'; pc.cursor = 'pointer'; pc.hitArea = { contains: (x, y) => x >= 0 && x <= w && y >= 0 && y <= PLOTH - 8 };
       pc.on('pointertap', () => openHouse?.(e.h));
-      layer.addChild(pc); plots[e.h] = { x: px + w / 2, y: py + PLOTH / 2 };
+      layer.addChild(pc); plots[e.h] = { x: px + w / 2, y: py + PLOTH / 2, w, side: f, f: e.f };
     }
   });
-  return { layer, plots, focus: (h) => plots[h] };
+  const mark = new Graphics(); mark.zIndex = 1e9; layer.addChild(mark);
+  let markT = 0;
+  const search = (q) => { q = q.toLowerCase(); const out = []; [0, 1].forEach((f) => { for (const e of data.sides[f]) { if (out.length >= 4) return; if (e.h.toLowerCase().includes(q) || (e.f || '').toLowerCase().includes(q)) out.push({ h: e.h, f: e.f, side: f, n: e.g.length }); } }); return out; };
+  const flash = (h) => { const p = plots[h]; if (!p) return null; markT = 0; mark.clear(); mark.rect(p.x - p.w / 2 - 3, p.y - 43, p.w + 6, 78).stroke({ width: 3, color: 0xffd34a }); mark.visible = true; const tick = () => { markT += 1; mark.alpha = 0.5 + 0.5 * Math.sin(markT / 6); if (markT < 600) requestAnimationFrame(tick); else mark.visible = false; }; tick(); return p; };
+  return { layer, plots, search, flash, focus: (h) => plots[h] };
 }

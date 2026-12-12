@@ -294,7 +294,8 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
       li.onpointerdown = (e) => { e.preventDefault(); choose(s); };
       list.appendChild(li);
     }
-    if (!hits.length) list.innerHTML = '<li class="muted">No such soldier. Not enlisted yet?</li>';
+    for (const fh of (window.__mudGraves?.search(q) || [])) { const li = document.createElement('li'); li.innerHTML = `<span>🪦 Graves of ${esc(fh.f || fh.h)}</span><span class="muted">${fh.n} · ${esc(theme.factions[fh.side].name.replace('The ', ''))}</span>`; li.onpointerdown = (e) => { e.preventDefault(); hide(); input.blur(); closeAll(); window.__mudGraves.go(fh.h); }; list.appendChild(li); }
+    if (!hits.length && !list.children.length) list.innerHTML = '<li class="muted">No such soldier. Not enlisted yet?</li>';
     list.hidden = false;
   });
   input.addEventListener('keydown', (e) => {

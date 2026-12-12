@@ -417,6 +417,7 @@ async function boot() {
   const mineFx = await initMines({ world, anchor: terrainLayer, over: overLayer, roster, map, theme, tex, openX0, openX1, V }); // mina z kóty (odměna Bone Quarry, web/src/mine.js)
   const wreckFx = await initWreck({ world, anchor: terrainLayer, roster, map, openX0, openX1, V }); // vrak třetí mocnosti v zemi nikoho (3. 12., web/src/wreck.js)
   const mapCem = await initMapCemetery({ world, anchor: terrainLayer, map, theme, openX0, openX1, openHouse: (h) => window.__mudHouse?.(h) });
+  window.__mudGraves = mapCem ? { search: mapCem.search, go: (h) => { const p = mapCem.flash(h); if (p) cam.flyTo(p.x, p.y, Math.max(2.2, Math.min(4, cam.w / (p.w + 80)))); return !!p; } } : null;
   const gravesFx = await initGraves({ world, anchor: terrainLayer, roster, map, anims, theme, openX0, openX1 }); // hřbitovy za frontou a pohřeb (web/src/graves.js, zatím jen dev náhled)
   const convoy = await initConvoy({ world, anchor: terrainLayer, map, openX0, openX1, V }); // zásobovací auta a povozy za zálohami (web/src/convoy.js)
   const wrecksFx = new URLSearchParams(location.search).has('wrecks') ? await initTankWrecks({ world, anchor: terrainLayer, map, openX0, openX1, V }) : null;
