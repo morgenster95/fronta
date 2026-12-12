@@ -635,6 +635,6 @@ body:not(.ui2) #card-tabs { margin-right: 44px; }
 body.cem-open .sheet { z-index: 70; }
 .gen-card.focus { outline: 2px solid #ffd34a; }
 #cemmap-tip{position:fixed;z-index:80;pointer-events:none;background:#14110d;border:1px solid #8d7a58;color:#e8dcb8;padding:4px 8px;font-size:12px;display:none;max-width:220px}
-#cemmap-view::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(8,12,24,.28) 35%,rgba(4,6,14,.72) 100%),rgba(12,16,34,.34)}
+#cemmap-view::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(8,12,24,.05) 40%,rgba(4,6,14,.5) 100%),rgba(12,16,34,.16)}
 @media (max-width:560px){.cm-bar{flex-wrap:nowrap;gap:4px;padding:6px}.cm-bar button{padding:6px 7px;font-size:12px}.cm-find{min-width:0}.cm-find input{font-size:12px;padding:5px}#cemmap-zin,#cemmap-zout{display:none}}
 #cemmap-view[data-loading]::before{content:"Walking to the cemetery…";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#e8dcb8;z-index:3}

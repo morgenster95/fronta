@@ -1,6 +1,6 @@
 // Samostatná mapa hřbitova (12. 12., NÁVRH, mimo herní mapu): vlastní plátno, dvě strany, ohrádka pro každý rod, hledání rodu.
 // Data: /data/cemetery.json (engine/cemetery.js). Zapíná se theme.cemetery.enabled nebo dev /?mapcem=1.
-import { Application, Container, Graphics, Sprite, Text } from 'pixi.js';
+import { Application, Container, Graphics, Sprite, Text, Texture } from 'pixi.js';
 import { loadTexture } from './assets.js';
 
 const SPR = { heg: { cross: 4, stone: 3, fine: 4, crypt: 1 }, con: { cross: 4, stone: 3, fine: 3, crypt: 1 } };
@@ -23,12 +23,24 @@ export function initCemeteryMap({ theme, openHouse, esc }) {
   if (!(theme.cemetery?.enabled || q?.has('mapcem'))) return null;
   let data = null, loading = null, app = null, T = null;
   const sides = [], view = { x: 0, y: 0, z: 1 };
-  const candles = [];
   let cur = 0, stage = null, mark = null, markT = 0;
   const $ = (id) => document.getElementById(id);
 
   const ensure = () => loading ||= fetch('/data/cemetery.json').then((r) => r.json()).then((d) => { data = d; }).catch(() => { loading = null; });
 
+  let glowTex = null, flameTex = null; const lights = [];
+  function lamp(pc, x, y, k, seed) { // svíčka: plamínek + měkká záře (sčítací průhlednost)
+    if (!glowTex) {
+      const c = document.createElement('canvas'); c.width = c.height = 48; const g = c.getContext('2d');
+      const gr = g.createRadialGradient(24, 24, 1, 24, 24, 24); gr.addColorStop(0, 'rgba(255,214,120,.95)'); gr.addColorStop(0.35, 'rgba(255,170,70,.38)'); gr.addColorStop(1, 'rgba(255,140,40,0)');
+      g.fillStyle = gr; g.fillRect(0, 0, 48, 48); glowTex = Texture.from(c);
+      const f = document.createElement('canvas'); f.width = 3; f.height = 6; const h = f.getContext('2d');
+      h.fillStyle = '#e9e2cc'; h.fillRect(0, 3, 3, 3); h.fillStyle = '#ffd36a'; h.fillRect(1, 0, 1, 3); flameTex = Texture.from(f);
+    }
+    const gl = new Sprite(glowTex); gl.anchor.set(0.5); gl.x = x; gl.y = y - 3; gl.scale.set(1.5 * k); gl.blendMode = 'add'; gl.alpha = 0.7; pc.addChild(gl);
+    const fl = new Sprite(flameTex); fl.anchor.set(0.5, 1); fl.x = x; fl.y = y; pc.addChild(fl);
+    lights.push([gl, seed, k]);
+  }
   function makePlot(e, sd, f) {
     const n = e.g.length, hasCrypt = e.g.some((g) => g[4] === 3);
     const cap = n <= 2 ? 2 : n <= 4 ? 4 : n <= 8 ? 8 : n <= 12 ? 12 : Math.ceil(n / 4) * 4; // pozemek roste bez limitu (od 12 hrobů o dva sloupce)
@@ -57,10 +69,9 @@ export function initCemeteryMap({ theme, openHouse, esc }) {
       sp.on('pointerover', (ev) => tip(`${gr[0]} · ${theme.ranks?.[gr[3]] ?? ''} · fell on Day ${dayNo(gr[2])}`, ev)); sp.on('pointermove', (ev) => tip(null, ev)); sp.on('pointerout', () => tip(''));
       sh.ellipse(sp.x, sp.y - 1, tx.width * 0.42, 3).fill({ color: 0x1a2412, alpha: 0.4 });
       pc.addChild(sp);
+      const mine = window.__mudMe && e.h === window.__mudMe, hsh = ((e.h.length * 31 + gr[1] * 17 + gr[2] * 13) >>> 0) % 100;
+      if (mine || hsh < 38 + gr[4] * 18) lamp(pc, sp.x + Math.round(tx.width / 2) - 1, sp.y - 2, mine ? 1.25 : 1, hsh);
     });
-    if (window.__mudMe && e.h === window.__mudMe) { // vlastní rod: svíčky u hrobů (jen vizuálně)
-      const fl = new Graphics(); pc.addChild(fl); candles.push(fl); e.g.forEach((_, i) => { const c = i % ncols; fl.__p = fl.__p || []; fl.__p.push([7 + (hasCrypt ? 2 : 0) * pitch + c * pitch + pitch / 2 + 7, 11 + HT[0] + Math.floor(i / ncols) * (HT[top] + 2) - 2]); });
-    }
     const t = new Text({ text: (e.f || e.h).slice(0, Math.max(3, Math.floor(w / 6))), style: { fontFamily: 'Silkscreen, monospace', fontSize: 9, fill: 0x2a261c } });
     t.x = 1; t.y = -13; t.resolution = 2; pc.addChild(t);
     pc.eventMode = 'static'; pc.cursor = 'pointer'; pc.hitArea = { contains: (x, y) => x >= 0 && x <= w && y >= 0 && y <= PLOTH - 8 };
@@ -94,7 +105,7 @@ export function initCemeteryMap({ theme, openHouse, esc }) {
     
     bg.rect(gx - 60, 0, 12, 36).fill(0xb9b3a0); bg.rect(gx + 48, 0, 12, 36).fill(0xb9b3a0); bg.rect(gx - 60, 0, 120, 6).fill(0xb9b3a0);
     bg.rect(gx - 48, 6, 96, 3).fill(0x2a261c); for (let k = -44; k < 48; k += 8) bg.rect(gx + k, 9, 2, 24).fill(0x2a261c);
-    for (const ry of [Y0 - 38, ...rows.map((r) => r + PLOTH - 8)]) for (const lx of [40, CW - 40]) { bg.rect(lx, ry - 14, 2, 16).fill(0x2a261c); bg.rect(lx - 2, ry - 20, 6, 6).fill(0xf0c85a); bg.rect(lx - 6, ry - 24, 14, 14).fill({ color: 0xf0c85a, alpha: 0.18 }); } // lucerny
+    for (const ry of [Y0 - 38, ...rows.map((r) => r + PLOTH - 8)]) for (const lx of [40, CW - 40]) { bg.rect(lx, ry - 14, 2, 16).fill(0x2a261c); bg.rect(lx - 2, ry - 20, 6, 6).fill(0xf0c85a); bg.rect(lx - 14, ry - 32, 30, 30).fill({ color: 0xf0c85a, alpha: 0.16 }); bg.rect(lx - 8, ry - 26, 18, 18).fill({ color: 0xf0c85a, alpha: 0.22 }); } // lucerny
     c.addChild(bg);
     const trees = []; // stromy ze hry (props/tree.png), zrcadlené a rozestavené podél zdí
     for (let k = 50, i = 0; k < CW - 40; k += 130 + (i * 37) % 50, i++) { if (Math.abs(k - CW / 2) > 90) trees.push([k, 84]); trees.push([k + 55, CH - 24]); }
@@ -133,7 +144,7 @@ export function initCemeteryMap({ theme, openHouse, esc }) {
     });
     app.canvas.addEventListener('wheel', (e) => { e.preventDefault(); const r = app.canvas.getBoundingClientRect(); zoomAt(e.clientX - r.left, e.clientY - r.top, view.z * (e.deltaY < 0 ? 1.15 : 1 / 1.15)); }, { passive: false });
     mark = new Graphics();
-    app.ticker.add(() => { const t = performance.now() / 180; for (const fl of candles) { fl.clear(); (fl.__p || []).forEach(([x, y], i) => { const a = 0.55 + 0.45 * Math.sin(t + i * 1.7); fl.rect(x - 6, y - 6, 12, 12).fill({ color: 0xf0c85a, alpha: 0.16 * a }); fl.rect(x - 1, y - 3, 3, 5).fill(0xf6e2a0); fl.rect(x, y - 5, 1, 2).fill({ color: 0xffb040, alpha: a }); }); } });
+    app.ticker.add(() => { const t = performance.now() / 200; for (const [gl, sd, k] of lights) gl.alpha = (k > 1 ? 0.8 : 0.6) + 0.25 * Math.sin(t + sd * 1.3) * Math.sin(t * 0.37 + sd); });
   }
 
   function showSide(f) {
