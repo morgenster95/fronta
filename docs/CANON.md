@@ -58,3 +58,4 @@ Po každé nové věci (zpráva ze světa, příběh, video, nová postava, nov�
 | 3. 12. | Kharsun = bývalá kolonie **Concordu** (ne Hegemonie), Zahran jde s Concordem. | uživatel 3. 12., `engine/third.js` |
 | 29. 11. | Vůdce Concordu = president Elias Hale (politik); Kereth jen v starých návrzích. | `docs/LEADERS.md` |
 | 29. 11. | Zprávy ze světa: maršál, Hale, Wray; vůdci jsou propagandisté své strany. | `docs/WORLD_NEWS.md` |
+| 12. 12. | Brandt v novinách po plynu: Concord jsou lháři („Liars“), Hegemonie odpoví železnou rukou (jen slovo, žádná mechanika; navazuje případný RAID po novinách). Hale dál: válce byly v zemi před týdnem, Brandtova mina je rozbila. | uživatel 12. 12. |
