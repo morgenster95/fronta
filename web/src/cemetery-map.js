@@ -46,19 +46,21 @@ export function initCemeteryMap({ theme, openHouse, esc, toast, getSoldier }) {
     (lamps[h] ||= []).push({ gl, fl });
     lights.push([gl, seed, k]);
     if (mine) { // vlastní rod: klepnutí na svíčku = zapálit (úcta, bez herní výhody)
-      fl.eventMode = 'static'; fl.cursor = 'pointer'; fl.hitArea = { contains: (px, py) => Math.abs(px) < 8 && py > -12 && py < 6 };
+      fl.eventMode = 'static'; fl.cursor = 'pointer'; fl.hitArea = { contains: (px, py) => Math.abs(px) < 16 && py > -22 && py < 12 };
       fl.on('pointerdown', (ev) => ev.stopPropagation());
       fl.on('pointerup', (ev) => { ev.stopPropagation(); lightCandle(h); });
     }
   }
   async function lightCandle(h) {
-    if (litLocal(h)) { toast?.('Your candle is already burning. It burns until the next morning edition at 13:00 UTC.'); return; }
-    const s = getSoldier?.(h); if (!s) { toast?.('Sign in as the owner of this house to light a candle.'); return; }
-    const owner = await signInAsOwner(s, toast).catch(() => null); if (!owner) return;
+    await ensure();
+    if (litLocal(h)) { toast?.('Your candle is already burning. It burns until the next morning edition at 13:00 UTC.'); return true; }
+    const s = getSoldier?.(h); if (!s) { toast?.('Sign in as the owner of this house to light a candle.'); return false; }
+    const owner = await signInAsOwner(s, toast).catch(() => null); if (!owner) return false;
     const ok = await sendCandle(owner, data.day).catch(() => false);
-    if (!ok) { toast?.('The candle could not be lit. Try again.'); return; }
+    if (!ok) { toast?.('The candle could not be lit. Try again.'); return false; }
     try { localStorage.setItem(`candle:${h}`, String(data.day)); } catch { /* bez úložiště */ }
     setLit(h, true); toast?.('You lit a candle. It burns for the fallen of your house until the next morning edition. Everyone who visits the cemetery can see it.');
+    return true;
   }
 
   function makePlot(e, sd, f) {
@@ -218,5 +220,5 @@ export function initCemeteryMap({ theme, openHouse, esc, toast, getSoldier }) {
     return out;
   }
   bindUi();
-  return { open, search, ensure };
+  return { open, search, ensure, light: lightCandle };
 }

@@ -106,6 +106,7 @@ export function initHouse({ theme, roster, soldiers, show, loadRecord, loadOlder
       ]),
     ];
     const badges = (theme.house?.badges || []).map((b) => ({ ...b, got: got.get(b.id) }));
+    const btn = window.__mudGraves && window.__mudMe === handle ? '<button type="button" class="respect">🕯 Pay respect (light a candle)</button>' : '';
     const cards = gens.slice().reverse().map((g, i) => `
       <div class="gen-card ${g.alive ? 'alive' : ''}" data-gen="${g.gen}">
         <div class="gc-head">
@@ -118,7 +119,7 @@ export function initHouse({ theme, roster, soldiers, show, loadRecord, loadOlder
           <span class="status ${g.alive ? 'alive' : 'fell'}">${g.alive ? (['ON THE LINE', 'WOUNDED', 'MISSING IN ACTION', 'PRISONER OF WAR'][g.st] ?? 'ON THE LINE') : `✝ DAY ${dayNo(g.day)}`}</span>
         </div>
         <div class="gc-body">
-          ${g.alive ? '' : `<div class="cause"><span class="sil">CAUSE OF DEATH</span>${esc(causeText(g.cause))}</div>`}
+          ${g.alive ? '' : `<div class="cause"><span class="sil">CAUSE OF DEATH</span>${esc(causeText(g.cause))}</div>${btn}`}
           <div class="mini">
             <div><b>${g.days ?? '?'}</b>days</div><div><b>${g.wounds ?? 0}</b>wounds</div><div><b>${g.scars ?? 0}</b>scars</div>
             <div><b>${g.treated ?? 0}</b>patients</div><div><b>${g.raids ?? 0}</b>raids</div><div><b>${g.kills ?? 0}</b>kills</div>
@@ -181,6 +182,7 @@ export function initHouse({ theme, roster, soldiers, show, loadRecord, loadOlder
       };
     }
     if (dgen) { const card = document.querySelector(`#house-body .gen-card[data-gen="${gen}"]`); if (card) { card.classList.add('focus'); card.scrollIntoView({ block: 'start' }); card.querySelector('.diary-toggle')?.click(); } }
+    for (const btn of document.querySelectorAll('#house-body .respect')) btn.onclick = async () => { btn.disabled = true; const ok = await window.__mudGraves.light(handle); btn.disabled = false; if (ok) btn.textContent = '🕯 Candle burning'; };
     for (const btn of document.querySelectorAll('#house-body .memorial')) {
       const g = gens.find((x) => String(x.gen) === btn.closest('.gen-card').dataset.gen);
       btn.onclick = () => memorial(F, g);
