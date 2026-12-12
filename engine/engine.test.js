@@ -1434,7 +1434,7 @@ test('noční raid jednostranný: útočí jen Hegemonie, Concord brání (DEFEN
   for (const x of def.slice(1)) R.joinDefend(s, x);
   dailyTick(s, theme, story);
   const n = s.raid.nights.at(-1);
-  assert.equal(n.sides[0].n, 25);
+  assert.equal(n.sides[0].n, 25); if (process.env.DBG) console.log('SIM', JSON.stringify(n.sides));
   assert.ok(n.sides[0].kills + n.sides[0].wounded > 0, 'útok někoho zasáhl');
   const news = s.chronicle.at(-1).blocks.find((b) => b.kind === 'raid');
   assert.match(news.text, /signed up to hold the trench/);

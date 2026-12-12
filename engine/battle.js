@@ -336,15 +336,18 @@ export function battleTick(state, theme, story, day, ctx = {}) {
       const mgs = defenders.filter((x) => x.archetype === 'machinegunner').length;
       const wire = wireAvg(e) ?? cfg.wire.start;
       const RR = RC.roles?.[s.archetype] || {}; // výhoda role na raidu (24. 11. NÁVRH: puškař): win = násobek šance vyhrát souboj, hurt = násobek rizika na cestě zpět
-      const pWin = Math.max(RC.minWin ?? 0.15, Math.min(RC.maxWin ?? 0.85, (RC.base + (RC.perGap || 0) * (1 - wire)) * wk * mult(theme, s) * (RR.win ?? 1) * (raidLed[f] ? 1 + (cfg.ranks?.raidLead || 0) : 1) - (RC.perMG || 0) * mgs));
+      const oneSided = ro.attacker != null && RC.defend; // 12. 12.: jednostranný útok = útočník je nebezpečnější (RC.defend.attack), obránce má domácí zákop
+      const pWin = Math.max(RC.minWin ?? 0.15, Math.min(RC.maxWin ?? 0.85, (oneSided ? 1 + (RC.defend.attack || 0) : 1) * (RC.base + (RC.perGap || 0) * (1 - wire)) * wk * mult(theme, s) * (RR.win ?? 1) * (raidLed[f] ? 1 + (cfg.ranks?.raidLead || 0) : 1) - (RC.perMG || 0) * mgs));
       // obrana (12. 12., jednostranný útok): přihlášený obránce u úseku raidera ho s šancí `repel` odrazí (domácí zákop = výhoda)
       let repelled = false;
       const DF = RC.defend, volunteers = DF && ro.defIds?.length ? defenders.filter((x) => ro.defIds.includes(x.id) && !engaged.has(x.id)) : [];
-      if (volunteers.length) {
-        const v = volunteers[Math.floor(rand() * volunteers.length)];
+      const others = DF && ro.attacker != null ? defenders.filter((x) => !engaged.has(x.id) && !(ro.defIds || []).includes(x.id)) : [];
+      const pool = volunteers.length ? volunteers : others; // bez komentáře brání taky (základní šance `base`), DEFEND ji zvedne na `repel`
+      if (pool.length) {
+        const v = pool[Math.floor(rand() * pool.length)];
         engaged.add(v.id);
         const dr = rngFor(theme.id, v.id, 'defend', day);
-        if (dr() < DF.repel) {
+        if (dr() < (volunteers.length ? DF.repel : (DF.base ?? DF.repel))) {
           repelled = true; res[e].repelled++;
           gainXp(theme, v, DF.xp || 0);
           const by = { handle: v.handle, name: v.name, role: v.archetype, faction: e };

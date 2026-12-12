@@ -892,8 +892,10 @@
       "newsHead": "Night raid",
       "defend": {
         "keyword": "DEFEND",
-        "_": "12. 12. (uživatel): jednostranný útok `raid: {attacker: N}`; strana, která se brání, komentuje DEFEND. Přihlášený obránce u úseku raidera ho s šancí `repel` odrazí (domácí zákop = výhoda), odražený raider může být zasažen (`hit`, smrt `kill`/`killHeavy`). Útočník při zásahu zabíjí víc (kill 0,95).",
+        "_": "12. 12. (uživatel): jednostranný útok `raid: {attacker: N}`; strana, která se brání, komentuje DEFEND. Přihlášený obránce u úseku raidera ho s šancí `repel` odrazí (domácí zákop = výhoda), odražený raider může být zasažen (`hit`, smrt `kill`/`killHeavy`). Útočník při zásahu zabíjí víc (kill 0,95). Obrana bez komentáře: šance `base` 0,2. Útočník v jednostranném raidu má `attack` +25 % k šanci vyhrát souboj (aby nešel jen na smrt).",
         "repel": 0.5,
+        "base": 0.2,
+        "attack": 0.25,
         "hit": 0.5,
         "kill": 0.6,
         "killHeavy": 0.35,
