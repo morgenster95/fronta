@@ -106,7 +106,8 @@ export function initHouse({ theme, roster, soldiers, show, loadRecord, loadOlder
       ]),
     ];
     const badges = (theme.house?.badges || []).map((b) => ({ ...b, got: got.get(b.id) }));
-    const btn = window.__mudGraves && window.__mudMe === handle ? '<button type="button" class="respect">🕯 Pay respect (light a candle)</button>' : '';
+    const respectGen = gen ?? gens.slice().reverse().find((x) => !x.alive)?.gen; // jedna svíčka za celý rod: tlačítko jen na jedné kartě
+    const btnHtml = window.__mudGraves && window.__mudMe === handle ? '<button type="button" class="respect">🕯 Pay respect: one candle for the whole house</button>' : '';
     const cards = gens.slice().reverse().map((g, i) => `
       <div class="gen-card ${g.alive ? 'alive' : ''}" data-gen="${g.gen}">
         <div class="gc-head">
@@ -119,7 +120,7 @@ export function initHouse({ theme, roster, soldiers, show, loadRecord, loadOlder
           <span class="status ${g.alive ? 'alive' : 'fell'}">${g.alive ? (['ON THE LINE', 'WOUNDED', 'MISSING IN ACTION', 'PRISONER OF WAR'][g.st] ?? 'ON THE LINE') : `✝ DAY ${dayNo(g.day)}`}</span>
         </div>
         <div class="gc-body">
-          ${g.alive ? '' : `<div class="cause"><span class="sil">CAUSE OF DEATH</span>${esc(causeText(g.cause))}</div>${btn}`}
+          ${g.alive ? '' : `<div class="cause"><span class="sil">CAUSE OF DEATH</span>${esc(causeText(g.cause))}</div>${g.gen === respectGen ? btnHtml : ''}`}
           <div class="mini">
             <div><b>${g.days ?? '?'}</b>days</div><div><b>${g.wounds ?? 0}</b>wounds</div><div><b>${g.scars ?? 0}</b>scars</div>
             <div><b>${g.treated ?? 0}</b>patients</div><div><b>${g.raids ?? 0}</b>raids</div><div><b>${g.kills ?? 0}</b>kills</div>
