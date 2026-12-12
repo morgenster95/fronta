@@ -618,3 +618,16 @@ body:not(.ui2) #card-tabs { margin-right: 44px; }
 .plot .gv img { image-rendering: pixelated; width: auto; height: auto; zoom: 1.5; margin-bottom: 4px; }
 .plot .gv.t3 { grid-column: span 2; } .plot .gv i { font-style: normal; font-family: 'VT323', monospace; font-size: 12px; line-height: 1; }
 .chips.pg { display: flex; gap: 8px; align-items: center; }
+
+/* samostatná mapa hřbitova */
+#cemmap{position:fixed;inset:0;z-index:60;background:#2a261c;display:flex;flex-direction:column}
+#cemmap[hidden]{display:none}
+.cm-bar{display:flex;gap:6px;align-items:center;padding:8px;background:#1b1812;flex-wrap:wrap}
+.cm-bar button{font:inherit;background:#3a3426;color:#e8dcb8;border:1px solid #6b5a3f;padding:6px 10px;cursor:pointer}
+.cm-bar .cm-side.on{background:#8d7a58;color:#1b1812}
+.cm-find{position:relative;flex:1;min-width:150px}
+.cm-find input{width:100%;box-sizing:border-box;padding:6px;background:#0f0d09;color:#e8dcb8;border:1px solid #6b5a3f;font:inherit}
+#cemmap-hits{position:absolute;left:0;right:0;top:100%;margin:0;padding:0;list-style:none;background:#1b1812;border:1px solid #6b5a3f;z-index:2}
+#cemmap-hits li{padding:8px;cursor:pointer;color:#e8dcb8}#cemmap-hits li span{opacity:.6;font-size:.8em}
+#cemmap-view{flex:1;position:relative;overflow:hidden;touch-action:none}
+#cemmap-view canvas{display:block;width:100%;height:100%}

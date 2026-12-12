@@ -165,7 +165,7 @@ export function initHouse({ theme, roster, soldiers, show, loadRecord, loadOlder
     $('hs-tree').scrollLeft = 9999; // na telefonu je vidět současná generace
     $('hs-share').onclick = () => shareLink(`${location.origin}/?s=${encodeURIComponent(F.handle)}&house=1`, `The House of ${rec.family} at the front in ${theme.title}.`);
     $('hs-honour').onclick = () => openHonour();
-    if ($('hs-cem')) $('hs-cem').onclick = () => { document.querySelectorAll('[data-close]')[0]?.click(); window.__mudGraves.go(F.handle); };
+    if ($('hs-cem')) $('hs-cem').onclick = () => { document.querySelectorAll('[data-close]')[0]?.click(); window.__mudGraves.open(F.handle); };
     $('hs-boards').onclick = () => openBoards();
     let full = null;
     for (const btn of document.querySelectorAll('#house-body .diary-toggle')) {

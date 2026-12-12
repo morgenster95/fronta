@@ -5,6 +5,7 @@ import { shareCard } from './share.js';
 import { paperTexture, tornClip } from './paper.js';
 import { initValley } from './valley.js';
 import { initHouse } from './house.js';
+import { initCemeteryMap } from './cemetery-map.js';
 import { dayLabel, dayNo } from './day.js';
 import { renderCampaign } from './campaign.js';
 import { BASE } from './assets.js';
@@ -294,7 +295,7 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
       li.onpointerdown = (e) => { e.preventDefault(); choose(s); };
       list.appendChild(li);
     }
-    for (const fh of (window.__mudGraves?.search(q) || [])) { const li = document.createElement('li'); li.innerHTML = `<span>🪦 Graves of ${esc(fh.f || fh.h)}</span><span class="muted">${fh.n} · ${esc(theme.factions[fh.side].name.replace('The ', ''))}</span>`; li.onpointerdown = (e) => { e.preventDefault(); hide(); input.blur(); closeAll(); window.__mudGraves.go(fh.h); }; list.appendChild(li); }
+    for (const fh of (window.__mudGraves?.search(q) || [])) { const li = document.createElement('li'); li.innerHTML = `<span>🪦 Graves of ${esc(fh.f || fh.h)}</span><span class="muted">${fh.n} · ${esc(theme.factions[fh.side].name.replace('The ', ''))}</span>`; li.onpointerdown = (e) => { e.preventDefault(); hide(); input.blur(); closeAll(); window.__mudGraves.open(fh.h); }; list.appendChild(li); }
     if (!hits.length && !list.children.length) list.innerHTML = '<li class="muted">No such soldier. Not enlisted yet?</li>';
     list.hidden = false;
   });
@@ -815,7 +816,9 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
 
   // rod, oznámení o smrti, pamětní listina, žebříčky (web/src/house.js)
   const house = initHouse({ theme, roster, soldiers, show, loadRecord, loadOlder, toast, openSoldier, esc });
-  window.__mudHouse = (h) => house.openHouse(h);
+  window.__mudHouse = (h) => { $('cemmap').hidden = true; house.openHouse(h); };
+  window.__mudGraves = initCemeteryMap({ theme, openHouse: (h) => window.__mudHouse(h), esc });
+  input.addEventListener('focus', () => window.__mudGraves?.ensure());
   $('boards-btn').onclick = () => house.openBoards();
   {
     const q = new URLSearchParams(location.search);

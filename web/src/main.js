@@ -21,7 +21,7 @@ import { initRear } from './rear.js';
 import { initTankWrecks } from './tank-wrecks.js';
 import { initMines, applyMineScars, moveFromScars } from './mine.js';
 import { initWreck } from './wreck.js';
-import { initGraves, initMapCemetery } from './graves.js';
+import { initGraves } from './graves.js';
 import { getJson, loadTexture, loadImage, loadAtlas } from './assets.js';
 import { setDayShift } from './day.js';
 
@@ -416,8 +416,6 @@ async function boot() {
   if (import.meta.env.DEV && new URLSearchParams(location.search).get('reel') === 'front11') roster.guns = [{ id: 'teaser', faction: 0, cond: 1, destroyed: false, last: null }]; // Day reel 11: ukázka odměny za Grey Mill
   const mineFx = await initMines({ world, anchor: terrainLayer, over: overLayer, roster, map, theme, tex, openX0, openX1, V }); // mina z kóty (odměna Bone Quarry, web/src/mine.js)
   const wreckFx = await initWreck({ world, anchor: terrainLayer, roster, map, openX0, openX1, V }); // vrak třetí mocnosti v zemi nikoho (3. 12., web/src/wreck.js)
-  const mapCem = await initMapCemetery({ world, anchor: terrainLayer, map, theme, openX0, openX1, openHouse: (h) => window.__mudHouse?.(h) });
-  window.__mudGraves = mapCem ? { search: mapCem.search, go: (h) => { const p = mapCem.flash(h); if (p) cam.flyTo(p.x, p.y, Math.max(2.2, Math.min(4, cam.w / (p.w + 80)))); return !!p; } } : null;
   const gravesFx = await initGraves({ world, anchor: terrainLayer, roster, map, anims, theme, openX0, openX1 }); // hřbitovy za frontou a pohřeb (web/src/graves.js, zatím jen dev náhled)
   const convoy = await initConvoy({ world, anchor: terrainLayer, map, openX0, openX1, V }); // zásobovací auta a povozy za zálohami (web/src/convoy.js)
   const wrecksFx = new URLSearchParams(location.search).has('wrecks') ? await initTankWrecks({ world, anchor: terrainLayer, map, openX0, openX1, V }) : null;
@@ -812,7 +810,7 @@ async function boot() {
   const hospNav = hospitalNav({ world, cam, sites: mineFx?.sites, kind: 'mine', theme, soldiers, hidden: !!reelParam && reelParam !== 'news' });
 
   // --- smyčka ---
-  if (import.meta.env.DEV) window.__front = { map, gravesFx, mapCem, tankFx, convoy, planeFx, obsFx, gunFx, mineFx, life, cam, soldiers, tex, anims, hospitals, orderFx, pick: (x, y) => pickAt(x, y), open: (s) => ui.openSoldier(s) }; // ladění v konzoli
+  if (import.meta.env.DEV) window.__front = { map, gravesFx, tankFx, convoy, planeFx, obsFx, gunFx, mineFx, life, cam, soldiers, tex, anims, hospitals, orderFx, pick: (x, y) => pickAt(x, y), open: (s) => ui.openSoldier(s) }; // ladění v konzoli
   const visibleSoldiers = [];
   // ?slow=N zpomalí animace a efekty N× (jen pro kontrolu výstřelů na snímcích obrazovky)
   const slow = Math.max(1, Number(new URLSearchParams(location.search).get('slow')) || 1);

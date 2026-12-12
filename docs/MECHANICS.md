@@ -885,3 +885,5 @@ Zasažení minou dostávají vlastní texty: `mineLight/mineHeavy/mineCrit` (ran
 
 ## 2026-12-12 Hřbitov NA MAPĚ (IMPLEMENTOVÁNO, VYPNUTO)
 Místo seznamu: ohrádka (plot) pro každý rod přímo na mapě, `initMapCemetery` v `web/src/graves.js`, data z `cemetery.json`. Hegemonie pás na severu za nemocnicemi (y ~14–270), Concord na jihu (y ~2645–2800). Plot se rezervuje po krocích 2/4/8/12 hrobů (rozšíří se až při přetečení), hroby podle stupně (kříž, kámen, honosný kámen, hrobka), klik na plot otevře rod. Zapnutí: `theme.cemetery.enabled`, dev `/?mapcem=1`. Dnes ~2077 ohrádek na ~25 800 px šířky (víc než otevřená šířka mapy); okno-seznam z `house.js` zůstává jako záloha.
+
+**Upřesnění 12. 12.: hřbitov je SAMOSTATNÁ mapa mimo herní mapu** (pokyn uživatele). `web/src/cemetery-map.js`: celoobrazovkové plátno s vlastním Pixi, záložky Hegemony/Concord, ohrádka s jmenovkou pro každý rod, tah/kolečko/dva prsty = posun a zoom, hledání rodu (jméno nebo @handle; i v poli Find a tlačítkem „Graves on the map“ na kartě rodu) přeletí na ohrádku a zvýrazní ji. Z herní mapy se hřbitov odstranil. Vypnuto (`theme.cemetery.enabled`), dev `/?mapcem=1`.
