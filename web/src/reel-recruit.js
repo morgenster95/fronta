@@ -44,24 +44,28 @@ export async function startRecruitReel({ cam, life, soldiers, tex, anims }) {
   document.body.classList.add('reel');
   const fight = await makeFight({ anims, soldiers, tex });
   const T = { hook: tt.hook, side: tt.side, rank: tt.rank, raid: tt.raid, heir: tt.heir, cta: tt.cta };
-  // všichni skuteční vojáci v okolí hrdiny ustoupí hercům (celý reel)
-  for (const s of soldiers) { const q = pos(s); if (s.sprite && Math.abs(q.x - cx) < 110 && Math.abs(q.y - cy) < 26) fight.puppet({ x: -9999, y: -9999, from: 0, to: END, keys: [], hide: s }); }
-  const H = (dir, anim, t0, extra = {}) => ({ t0, key: 'hegemony', dir, anim, fps: 8, loop: !!extra.loop, ...extra });
-  const still = (t0) => ({ t0, key: 'hegemony', dir: 'south' });
-  // neighbours: stojí, při bojových scénách střílí
-  [-2, -1, 1, 2].forEach((k, i) => fight.puppet({ x: cx + k * 26, y: cy, from: 0, to: END, keys: [still(0), H('south', 'fire', T.side + 0.4 + i * 0.35, { loop: true }), H('south', 'idle', T.rank - 0.2, { loop: true, fps: 4 }), H('south', 'fire', T.heir - 0.2 + i * 0.2, { loop: true })] }));
-  // hrdina: naběhne (hook), pozdraví, drží, padne, leží
-  fight.puppet({ x: cx, y: cy - 120, from: 0, to: END, keys: [
-    { t0: 0, key: 'hegemony', dir: 'south', anim: 'run', fps: 12, loop: true, move: [cx, cy, 2.0] },
-    H('south', 'salute', 2.0, { fps: 7 }), still(3.2), H('south', 'wave', T.rank + 0.4, { loop: true, fps: 6 }), H('south', 'idle', T.rank + 3.0, { loop: true, fps: 4 }),
-    H('south', 'fire', T.heir + 0.2, { loop: true }), H('south', 'fall', T.heir + 1.9, { fps: 7 })] });
-  // družstvo naběhne za hrdinou a seřadí se
-  [[-52, 0.1], [52, 0.25], [-78, 0.4]].forEach(([dx, d], i) => fight.puppet({ x: cx + dx, y: cy - 110, from: T.rank, to: T.raid - 0.1, keys: [{ t0: T.rank + d, key: 'hegemony', dir: 'south', anim: 'run', fps: 12, loop: true, move: [cx + dx, cy, 1.3] }, H('south', 'salute', T.rank + d + 1.3, { fps: 7 }), still(T.rank + d + 2.2)] }));
-  // noční raid: čtyři raideři se plazí k nepříteli
-  [-30, -10, 10, 30].forEach((dx, i) => fight.puppet({ x: cx + dx, y: cy + 16, from: T.raid, to: T.heir - 0.2, keys: [{ t0: T.raid + 0.1 * i, key: 'hegemony', dir: 'south', anim: 'crawl', fps: 7, loop: true, move: [cx + dx + 8 * (i % 2 ? 1 : -1), cy + 150, T.heir - T.raid - 0.6] }] }));
-  // dědic naběhne na místo padlého
-  fight.puppet({ x: cx + 18, y: cy - 120, from: T.heir + 3.0, to: END, keys: [
-    { t0: T.heir + 3.0, key: 'hegemony', dir: 'south', anim: 'run', fps: 12, loop: true, move: [cx + 18, cy + 2, 1.7] }, H('south', 'salute', T.heir + 4.7, { fps: 7 }), still(T.heir + 5.6)] });
+  // Concord: hrdina na druhé straně (zády ke kameře, míří na sever); u něj se odehraje představení strany a hodnosti
+  const cHero = c0.slice().sort((p, q) => Math.abs(pos(p).x - cx) - Math.abs(pos(q).x - cx))[0], B = pos(cHero), bx = B.x, by = B.y;
+  // obránce pro souboj lopatami: skutečný hegemonský voják ve stejné linii kousek od hrdiny
+  const duelD = h0.filter((s) => { const q = pos(s); return Math.abs(q.y - cy) < 12 && Math.abs(q.x - cx) > 130 && Math.abs(q.x - cx) < 260; }).sort((p, q) => pos(p).x - pos(q).x)[0] || h0[0];
+  const D0 = pos(duelD);
+  for (const s of soldiers) { const q = pos(s); if (s.sprite && ((Math.abs(q.x - cx) < 110 && Math.abs(q.y - cy) < 26) || (Math.abs(q.x - bx) < 110 && Math.abs(q.y - by) < 26))) fight.puppet({ x: -9999, y: -9999, from: 0, to: END, keys: [], hide: s }); }
+  const mk = (key, dir) => ({ run: (t0, move, fps = 12) => ({ t0, key, dir, anim: 'run', fps, loop: true, move }), an: (anim, t0, extra = {}) => ({ t0, key, dir, anim, fps: extra.fps || 8, loop: !!extra.loop }), still: (t0) => ({ t0, key, dir }) });
+  const Hg = mk('hegemony', 'south'), Cn = mk('concord', 'north');
+  // Hegemonie: hrdina naběhne (hook), pak střílí, padne a leží; sousedi střílí; dědic naběhne na jeho místo
+  [-2, -1, 1, 2].forEach((k, i) => fight.puppet({ x: cx + k * 26, y: cy, from: 0, to: T.rank, keys: [Hg.still(0), Hg.an('idle', 1.5, { loop: true, fps: 4 })] }));
+  [-2, -1, 1, 2].forEach((k, i) => fight.puppet({ x: cx + k * 26, y: cy, from: T.heir, to: END, keys: [Hg.still(T.heir), Hg.an('fire', T.heir + 0.1 + i * 0.25, { loop: true })] }));
+  [-2, -1, 0, 1, 2].forEach((k) => fight.puppet({ x: cx + k * 26, y: cy, from: T.rank, to: T.heir, keys: [Hg.still(T.rank), Hg.an('idle', T.rank + 0.3, { loop: true, fps: 4 })] }));
+  fight.puppet({ x: cx, y: cy - 120, from: 0, to: T.rank, keys: [Hg.run(0, [cx, cy, 2.0]), Hg.an('salute', 2.0, { fps: 7 }), Hg.still(3.2)] });
+  fight.puppet({ x: cx, y: cy, from: T.heir, to: END, keys: [Hg.still(T.heir), Hg.an('fire', T.heir + 0.2, { loop: true }), Hg.an('fall', T.heir + 1.9, { fps: 7 })] });
+  fight.puppet({ x: cx + 18, y: cy - 120, from: T.heir + 3.0, to: END, keys: [Hg.run(T.heir + 3.0, [cx + 18, cy + 2, 1.7]), Hg.an('salute', T.heir + 4.7, { fps: 7 }), Hg.still(T.heir + 5.6)] });
+  // Concord: představení strany (naběhne a zasalutuje), pak hodnost a družstvo za ním
+  [-2, -1, 1, 2].forEach((k, i) => fight.puppet({ x: bx + k * 26, y: by, from: 0, to: T.raid, keys: [Cn.still(0), Cn.an('fire', T.side + 0.5 + i * 0.3, { loop: true }), Cn.an('idle', T.rank - 0.3, { loop: true, fps: 4 })] }));
+  fight.puppet({ x: bx, y: by + 120, from: 0, to: T.raid, keys: [Cn.still(0), Cn.run(T.side, [bx, by, 1.8]), Cn.an('salute', T.side + 1.8, { fps: 7 }), Cn.still(T.side + 2.8), Cn.an('wave', T.rank + 0.6, { loop: true, fps: 6 }), Cn.an('idle', T.rank + 3.2, { loop: true, fps: 4 })] });
+  [[-52, 0.1], [52, 0.25], [-78, 0.4]].forEach(([dx, d]) => fight.puppet({ x: bx + dx, y: by + 110, from: T.rank, to: T.raid - 0.1, keys: [Cn.run(T.rank + d, [bx + dx, by, 1.3]), Cn.an('salute', T.rank + d + 1.3, { fps: 7 }), Cn.still(T.rank + d + 2.2)] }));
+  // noc: raideři Hegemonie se plazí k nepříteli, pak souboj lopatami v zákopě
+  [-30, -10, 10, 30].forEach((dx, i) => fight.puppet({ x: cx + dx, y: cy + 16, from: T.raid, to: T.raid + 2.7, keys: [{ t0: T.raid + 0.1 * i, key: 'hegemony', dir: 'south', anim: 'crawl', fps: 7, loop: true, move: [cx + dx + 8 * (i % 2 ? 1 : -1), cy + 150, 2.6] }] }));
+  fight.scene({ at: T.raid + 2.8, defender: duelD, side: 1, win: 'defender', end: T.heir - 0.2 });
 
   const style = document.createElement('style'); style.textContent = CSS; document.head.appendChild(style);
   const root = document.createElement('div'); root.id = 'rd';
@@ -74,7 +78,7 @@ export async function startRecruitReel({ cam, life, soldiers, tex, anims }) {
    <div id="rc-side" class="rc" style="top:60%"><div class="big" id="rc-sidet">HEGEMONY</div><div class="sm">comment HEGEMONY or CONCORD</div></div>
    <div id="rc-rank" class="rc" style="top:60%"><div class="big">EARN STRIPES.<br><i>LEAD A SQUAD.</i></div></div>
    <div id="rc-raid" class="rc" style="top:15%"><div class="big">NIGHT RAID.<br><i>FIND RARE CARDS.</i></div></div>
-   <div id="rc-card" class="rc" style="top:42%"><img class="cd" src="${card1}"></div>
+   <div id="rc-card" class="rc" style="top:57%;left:auto;right:5%;width:30%"><img class="cd" style="width:100%" src="${card1}"></div>
    <div id="rc-heir" class="rc" style="top:60%"><div class="big">FALL?<br><i>YOUR HEIR TAKES OVER.</i></div></div>
    <div id="rc-cta" class="rc" style="top:60%"><div class="big">YOUR SOLDIER<br><i>IS WAITING.</i></div><div class="sm">comment HEGEMONY or CONCORD</div><br><div class="url">mudandiron.app</div></div>
    <div id="rd-big"></div>`;
@@ -84,12 +88,13 @@ export async function startRecruitReel({ cam, life, soldiers, tex, anims }) {
   const game = document.querySelector('canvas');
   const K = camPath([
     [0, cx, cy + 4, 4], [T.side - 0.05, cx, cy + 4, 4],
-    [T.side, cx + 20, cy + 6, 3.2, 'cut'], [T.side + 1.6, cx + 20, mid, 1.5], [T.side + 3.2, cx + 20, cyC - 4, 3.4],
-    [T.rank - 0.05, cx, cyC - 4, 3.4], [T.rank, cx, cy - 20, 4, 'cut'], [T.raid - 0.05, cx, cy - 20, 4.4],
-    [T.raid, cx, cy + 40, 3.6, 'cut'], [T.heir - 0.05, cx, cy + 100, 3.4],
-    [T.heir, cx, cy - 22, 4, 'cut'], [T.cta - 0.05, cx + 4, cy - 22, 4.4],
-    [T.cta, cx, cy + 6, 4.2, 'cut'], [END - 1.3, cx + 40, mid, 1.3], [END, cx + 40, mid, 1.3],
+    [T.side, bx, by - 20, 4.6, 'cut'], [T.side + 2.6, bx, by - 20, 4.6], [T.side + 3.7, bx, mid, 1.5], [T.rank - 0.05, bx, mid, 1.5],
+    [T.rank, bx, by - 20, 4, 'cut'], [T.raid - 0.05, bx, by - 20, 4.4],
+    [T.raid, cx, cy + 40, 3.6, 'cut'], [T.raid + 2.7, cx, cy + 100, 3.4], [T.raid + 2.8, D0.x - 8, D0.y - 18, 6, 'cut'], [T.heir - 0.05, D0.x - 8, D0.y - 18, 6.4],
+    [T.heir, cx, cy - 22, 4.6, 'cut'], [T.cta - 0.05, cx + 4, cy - 22, 5],
+    [T.cta, cx + 4, cy - 22, 5, 'cut'], [END - 1.3, cx + 4, cy - 22, 3.2], [END, cx + 4, cy - 22, 3.2],
   ]);
+
   let shellT = 0;
   const show = (sel, t, a, b, n = 0) => { const el = $(sel), lt = t - a - n * 0.2, u = ease(clamp01(lt / 0.35)); el.style.opacity = t < a || t > b ? 0 : Math.min(u, clamp01((b - t) / 0.25)); el.style.transform = `translateY(${(1 - u) * 20}px) scale(${0.95 + 0.05 * u})`; };
   function frame(t) {
@@ -99,19 +104,20 @@ export async function startRecruitReel({ cam, life, soldiers, tex, anims }) {
     for (const q of soldiers) if (q.sprite && q.vacant && q.sprite.alpha < 1) q.sprite.alpha = 1;
     fight.update(t);
     const night = t >= T.raid && t < T.heir;
+    const tgx = t < T.rank ? (t < T.side ? cx : bx) : (t < T.raid ? bx : cx), tgy = t < T.side ? cy : (t < T.raid ? by : cy);
     if (game) game.style.filter = night ? 'brightness(0.55) saturate(0.7) hue-rotate(15deg) contrast(1.15)' : 'sepia(0.15) brightness(0.92) contrast(1.08) saturate(0.85)';
     // přestřelka: dopady po obou stranách při představení stran, noční dopady při raidu
-    if ((t >= T.side + 0.5 && t < T.rank - 0.4) || night) { const k = Math.floor(t * 2.2); if (k !== shellT) { shellT = k; life.debug.shell?.(cx + ((k * 61) % 160) - 60, (night ? cy + 40 + ((k * 37) % 120) : (k % 2 ? cy + 70 : cyC - 70)), false); } }
+    if ((t >= T.side + 2.6 && t < T.rank - 0.3) || (night && t < T.raid + 2.7)) { const k = Math.floor(t * 2.2); if (k !== shellT) { shellT = k; life.debug.shell?.(cx + ((k * 61) % 160) - 60, (night ? cy + 40 + ((k * 37) % 120) : (k % 2 ? cy + 70 : cyC - 70)), false); } }
     paint({ ...f, black: Math.max(f.black, t > END - 0.6 ? clamp01((t - END + 0.6) / 0.5) : 0) }, 0);
     // hook: bublina komentáře → jmenovka nad vojákem
     show('#rc-bub', t, 0.2, 2.4); show('#rc-hook', t, 0.6, T.side - 0.1);
     const c = { x, y, zoom: z, w: innerWidth, h: innerHeight };
-    const tagOn = (t >= 2.4 && t < T.side - 0.1) || (t >= T.rank + 0.5 && t < T.raid - 0.1);
-    $('#rc-tagt').textContent = t < T.raid ? (t < T.rank ? 'YOUR SOLDIER' : 'SERGEANT · 2ND SQUAD') : 'YOUR SOLDIER';
-    tagAt($('#rc-tag'), { x: cx, y: cy }, c, tagOn ? 1 : 0, 30);
+    const tagOn = (t >= 2.4 && t < T.side - 0.1) || (t >= T.side + 2.0 && t < T.side + 3.5) || (t >= T.rank + 0.5 && t < T.raid - 0.1);
+    $('#rc-tagt').textContent = t < T.rank ? 'YOUR SOLDIER' : 'SERGEANT · 2ND SQUAD';
+    tagAt($('#rc-tag'), { x: tgx, y: tgy }, c, tagOn ? 1 : 0, 30);
     // strany: vůdci vjedou a jména se střídají podle kamery
     show('#rc-ld', t, T.side + 0.1, T.rank - 0.1); show('#rc-side', t, T.side + 0.3, T.rank - 0.1);
-    const onCon = t > T.side + 2.6; $('#rc-sidet').innerHTML = onCon ? '<i style="color:#c9c26a">CONCORD</i>' : 'HEGEMONY';
+    const onCon = t < T.side + 2.6; $('#rc-sidet').innerHTML = onCon ? '<i style="color:#c9c26a">CONCORD</i>' : 'HEGEMONY';
     $('#rc-vane').style.opacity = onCon ? 0.35 : 1; $('#rc-hale').style.opacity = onCon ? 1 : 0.35;
     show('#rc-rank', t, T.rank + 0.1, T.raid - 0.1); show('#rc-raid', t, T.raid + 0.1, T.heir - 0.1);
     // karta vyskočí na konci raidu
