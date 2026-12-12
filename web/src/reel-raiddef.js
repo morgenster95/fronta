@@ -1,14 +1,16 @@
 // Reel RAID × DEFEND (12. 12. 2026): maršál ví, že Concord plyn vypustil; Hegemonie jde v noci na raid, Concord je připraven. Vše na mapě hry (makeFight).
 import { CSS as BASE } from './reel-day1.js';
-import { FX_CSS, cues, camPath, transitions, fxLayers, clamp01, ease, easeOut, tagAt } from './reel-kit.js';
+import { FX_CSS, cues, camPath, transitions, fxLayers, clamp01, ease, easeOut, tagAt, slam, dayTitle } from './reel-kit.js';
 import { makeFight } from './fight-fx.js';
-import script from '../../marketing/reels/raiddef.script.json';
+import script0 from '../../marketing/reels/raiddef.script.json';
+import script33 from '../../marketing/reels/front33.script.json';
+import D33 from '../../marketing/reels/front33.data.json';
 import vane from '../../web/public/assets/leaders/vane.png';
 import lanternSrc from '../../art/cine/prop_lantern_post.png';
 import { loadImage } from './assets.js';
 import hale from '../../web/public/assets/leaders/hale.png';
 
-const files = import.meta.glob('../../marketing/reels/raiddef.vo.json', { eager: true, import: 'default' });
+const files = import.meta.glob('../../marketing/reels/{raiddef,front33}.vo.json', { eager: true, import: 'default' });
 const CSS = `${BASE}${FX_CSS}
 .rc { position: absolute; left: 6%; right: 6%; text-align: center; font-family: 'Silkscreen', monospace; color: #e3d9c3; opacity: 0; text-shadow: 5px 5px 0 #0e0d0c; }
 .rc .big { font-size: 56px; line-height: 1.15; background: rgba(14,13,12,0.86); border-top: 6px solid #d98f3f; border-bottom: 6px solid #d98f3f; padding: 20px 12px; } .rc .big i { font-style: normal; color: #d98f3f; }
@@ -21,8 +23,9 @@ const CSS = `${BASE}${FX_CSS}
 .rc .url { font-size: 40px; margin-top: 14px; background: rgba(14,13,12,0.9); display: inline-block; padding: 6px 18px; color: #d98f3f; }
 `;
 
-export async function startRaidDefReel({ cam, life, soldiers, tex, anims }) {
-  let vo = files['../../marketing/reels/raiddef.vo.json'];
+export async function startRaidDefReel({ cam, life, soldiers, tex, anims }, opt = {}) {
+  const pre = !!opt.pre, script = pre ? script33 : script0;
+  let vo = files[`../../marketing/reels/${pre ? 'front33' : 'raiddef'}.vo.json`];
   if (!vo) {
     let c = 0;
     vo = { lines: script.lines.map(([at, text, id]) => { const s = Math.max(at, c), d = text.length / 15 + 0.2; c = s + d + 0.25; return [s, d, text, id]; }) };
@@ -31,13 +34,15 @@ export async function startRaidDefReel({ cam, life, soldiers, tex, anims }) {
   const C = cues(vo), END = vo.seconds;
   const tt = Object.fromEntries(script.lines.map((l) => [l[2], C.at(l[2])]));
   const ids = ['hook', 'gas', 'go', 'ready', 'call', 'def'];
+  const preIds = pre ? ['gasdead', 'fell'] : [];
   const T = tt;
-  const fx = transitions(ids.slice(1).map((k) => [tt[k] - 0.05, 'black', 0.35]));
-  const SFX = [...ids.map((k) => [tt[k], 'drum', 0]), [END - 1.3, 'end', 0]];
+  const fx = transitions([...preIds, ...ids.slice(pre ? 0 : 1)].map((k) => [tt[k] - 0.05, 'black', 0.35]));
+  const SFX = [...ids.map((k) => [tt[k], 'drum', 0]), ...(pre ? [[tt.gasdead, 'bell', 0]] : []), [END - 1.3, 'end', 0]];
   const pos = (q) => (q?.sprite ? { x: q.sprite.x, y: q.sprite.y } : q);
   const fr = soldiers.filter((s) => !s.vacant && s.handle && s.slot?.line === 'front');
   const h0 = fr.filter((s) => s.faction === 0), c0 = fr.filter((s) => s.faction === 1);
   const hero = soldiers.find((s) => s.handle === 'rylan_45h' && !s.vacant) || h0[h0.length >> 1];
+  const med0 = (a) => a.map((q) => pos(q).y).sort((p, q) => p - q)[a.length >> 1];
   const P = pos(hero), cx = P.x, cy = P.y;
   life.debug.quiet?.(true);
   document.body.classList.add('reel');
@@ -49,6 +54,12 @@ export async function startRaidDefReel({ cam, life, soldiers, tex, anims }) {
   for (const s of soldiers) { const q = pos(s); if (s.sprite && ((Math.abs(q.x - cx) < 110 && Math.abs(q.y - cy) < 26) || (Math.abs(q.x - bx) < 110 && Math.abs(q.y - by) < 26))) fight.puppet({ x: -9999, y: -9999, from: 0, to: END, keys: [], hide: s }); }
   const mk = (key, dir) => ({ run: (t0, move, fps = 12) => ({ t0, key, dir, anim: 'run', fps, loop: true, move }), an: (anim, t0, extra = {}) => ({ t0, key, dir, anim, fps: extra.fps || 8, loop: !!extra.loop }), still: (t0) => ({ t0, key, dir }) });
   const Hg = mk('hegemony', 'south'), Cn = mk('concord', 'north');
+  // 0) Day reel: Hegemonie v oblaku plynu: pět vojáků na jiném úseku linie padne a zůstane ležet (jejich úsek skutečných vojáků ustoupí)
+  const gx = cx - 230, gN = h0.filter((q) => Math.abs(pos(q).x - gx) < 100), gy = gN.length ? med0(gN) : cy;
+  if (pre) {
+    for (const s of soldiers) { const q = pos(s); if (s.sprite && Math.abs(q.x - gx) < 90 && Math.abs(q.y - gy) < 26) fight.puppet({ x: -9999, y: -9999, from: 0, to: T.hook, keys: [], hide: s }); }
+    [-2, -1, 0, 1, 2].forEach((k, i) => fight.puppet({ x: gx + k * 26, y: gy, from: 0, to: T.hook, keys: [Hg.still(0), Hg.an('idle', 0.2 + i * 0.1, { loop: true, fps: 4 }), Hg.an('fall', T.gasdead + 0.5 + i * 0.55, { fps: 7 })] }));
+  }
   // 1) Hegemonie u maršála: stojí a dívá se na jih; hrdina uprostřed
   [-2, -1, 0, 1, 2].forEach((k, i) => fight.puppet({ x: cx + k * 26, y: cy, from: 0, to: T.gas, keys: [Hg.still(0), Hg.an('idle', 0.3 + i * 0.2, { loop: true, fps: 4 })] }));
   // 2) Concord u rozbité země: výstřely a dopady, zákop
@@ -91,13 +102,18 @@ export async function startRaidDefReel({ cam, life, soldiers, tex, anims }) {
    <div id="rc-call" class="rc" style="top:62%"><div class="big">HEGEMONY:<br><i>comment RAID</i></div></div>
    <div id="rc-def" class="rc" style="top:62%"><div class="big">CONCORD:<br><i>comment DEFEND</i></div><br><div class="url">mudandiron.app</div></div>
    <div id="rc-flash" style="position:absolute;inset:0;background:#ffd58a;opacity:0;mix-blend-mode:screen;pointer-events:none"></div>
+   <div id="pg-gas" class="rc" style="top:17%"><div class="big" style="font-size:46px">GAS: <i id="pg-n">0</i> DEAD</div><div class="sm"><span id="pg-m">0</span> SAVED BY MASKS</div></div>
+   <div id="pg-fell" class="rc" style="top:17%"><div class="big" style="font-size:44px">FELL TODAY</div><div class="sm">HEGEMONY <b id="pg-h">0</b> · CONCORD <b id="pg-c">0</b></div></div>
    <div id="rd-big"></div>`;
   document.body.appendChild(root);
   const paint = fxLayers(root);
+  const dayEl = pre ? dayTitle(root) : null;
+  const num = (sel, v, t, a, d = 1.2) => { root.querySelector(sel).textContent = Math.round(v * easeOut(clamp01((t - a) / d))); };
   const $ = (s) => root.querySelector(s);
   const game = document.querySelector('canvas');
   const K = camPath([
-    [0, cx, cy + 4, 4.2, 'cut'], [T.gas - 0.05, cx, cy + 4, 4.8],
+    ...(pre ? [[0, gx, gy - 40, 4.2], [T.hook - 0.05, gx, gy - 40, 4.8], [T.hook, cx, cy + 4, 4.2, 'cut']] : [[0, cx, cy + 4, 4.2, 'cut']]),
+    [pre ? T.hook : 0, cx, cy + 4, 4.2], [T.gas - 0.05, cx, cy + 4, 4.8],
     [T.gas, bx, by - 14, 4.6, 'cut'], [T.go - 0.05, bx, by - 14, 5],
     [T.go, cx, cy + 40, 3.6, 'cut'], [T.ready - 0.05, cx, cy + 100, 3.2],
     [T.ready, bx, by + 2, 5.2, 'cut'], [T.call - 0.05, bx, by + 2, 5.6],
@@ -116,8 +132,14 @@ export async function startRaidDefReel({ cam, life, soldiers, tex, anims }) {
     if (game) game.style.filter = night ? 'brightness(0.75) saturate(0.8) hue-rotate(15deg) contrast(1.15)' : 'sepia(0.15) brightness(0.92) contrast(1.08) saturate(0.85)';
     if ((t >= T.gas && t < T.go - 0.3) || (night && t < T.call)) { const k = Math.floor(t * 2.2); if (k !== shellT) { shellT = k; life.debug.shell?.(bx + ((k * 61) % 160) - 60, by + ((k * 37) % 40) - 20, false); } }
     paint({ ...f, black: Math.max(f.black, t > END - 0.6 ? clamp01((t - END + 0.6) / 0.5) : 0) }, 0);
-    const fog = t >= T.gas + 0.2 && t < T.go - 0.1 ? 0.6 + 0.4 * Math.sin(t * 3) : 0; $('#rc-gasfog').style.opacity = fog * 0.8;
-    show('#rc-vane', t, 0.2, T.gas - 0.1); show('#rc-hook', t, 0.8, T.gas - 0.1);
+    if (pre) {
+      dayEl(t, { n: D33.label, sub: 'THE GAS', from: 0.2, to: T.gasdead - 0.1, subAt: 1.0 });
+      slam($('#pg-gas'), t, T.gasdead + 0.1, T.fell - 0.15, 1.25, 0); num('#pg-n', D33.gasDead, t, T.gasdead + 0.4, 1.4); num('#pg-m', D33.masked, t, T.gasdead + 1.0, 1.2);
+      slam($('#pg-fell'), t, T.fell + 0.1, T.hook - 0.15, 1.25, 0); num('#pg-h', D33.fell[0], t, T.fell + 0.4, 0.8); num('#pg-c', D33.fell[1], t, T.fell + 0.4, 0.8);
+    }
+    const preGas = pre && t < T.hook;
+    const fog = preGas && t >= T.gasdead - 0.5 ? 0.7 + 0.3 * Math.sin(t * 3) : (t >= T.gas + 0.2 && t < T.go - 0.1 ? 0.6 + 0.4 * Math.sin(t * 3) : 0); $('#rc-gasfog').style.opacity = fog * 0.8;
+    const h0t = pre ? T.hook : 0; show('#rc-vane', t, h0t + 0.2, T.gas - 0.1); show('#rc-hook', t, h0t + 0.8, T.gas - 0.1);
     show('#rc-hale', t, T.gas + 0.1, T.go - 0.1); show('#rc-gas', t, T.gas + 0.3, T.go - 0.1);
     show('#rc-go', t, T.go + 0.1, T.ready - 0.1); show('#rc-ready', t, T.ready + 0.2, T.call - 0.1);
     show('#rc-call', t, T.call + 0.1, T.def - 0.1); show('#rc-def', t, T.def + 0.1, END - 1.3);

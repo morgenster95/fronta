@@ -329,6 +329,14 @@ export function startReel({ name, app, cam, life, map, theme, soldiers, ui, tick
       window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
     });
   }
+  if (name === 'front33') {
+    // Day reel Day 33 (12. 12.): plyn + raid × defend (reel-raiddef.js s předehrou)
+    return import('./reel-raiddef.js').then(async ({ startRaidDefReel }) => {
+      await startRaidDefReel({ cam, life, map, theme, soldiers, tex, anims }, { pre: true });
+      const frame = window.__reel.frame;
+      window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
+    });
+  }
   if (name === 'raiddef') {
     // Reel RAID × DEFEND (12. 12.): reel-raiddef.js
     return import('./reel-raiddef.js').then(async ({ startRaidDefReel }) => {
