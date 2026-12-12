@@ -4,6 +4,8 @@ import { FX_CSS, cues, camPath, transitions, fxLayers, clamp01, ease, easeOut, t
 import { makeFight } from './fight-fx.js';
 import script from '../../marketing/reels/raiddef.script.json';
 import vane from '../../web/public/assets/leaders/vane.png';
+import lanternSrc from '../../art/cine/prop_lantern_post.png';
+import { loadImage } from './assets.js';
 import hale from '../../web/public/assets/leaders/hale.png';
 
 const files = import.meta.glob('../../marketing/reels/raiddef.vo.json', { eager: true, import: 'default' });
@@ -60,6 +62,15 @@ export async function startRaidDefReel({ cam, life, soldiers, tex, anims }) {
   fight.scene({ at: T.call, defender: duelD, side: 0, win: 'defender', end: END });
   fight.crawlers({ at: T.call, end: T.call + 3.5, x: D0.x - 20, y: D0.y - 60, n: 3, side: 0 });
 
+  // lucerna stojí v zemi nikoho před valem Concordu (neprosvětluje raidery, jen stojí u cesty); od T.go do konce
+  const lc = document.createElement('canvas'), li = await loadImage(lanternSrc); lc.width = li.width; lc.height = li.height; lc.getContext('2d').drawImage(li, 0, 0);
+  { // rozsvícená lucerna: teplé pixelové světlo (dithering) kolem stojanu, ať je v noci vidět
+    const g = document.createElement('canvas'); g.width = 64; g.height = 64; const gx = g.getContext('2d');
+    for (let yy = 0; yy < 64; yy++) for (let xx = 0; xx < 64; xx++) { const d = Math.hypot(xx - 32, yy - 22); if (d < 26 && ((xx + yy) % 2 === 0 || d < 13)) { gx.fillStyle = d < 13 ? 'rgba(255,190,90,0.55)' : 'rgba(255,170,70,0.3)'; gx.fillRect(xx, yy, 1, 1); } }
+    gx.drawImage(lc, 14, 14); lc.width = 64; lc.height = 64; lc.getContext('2d').drawImage(g, 0, 0);
+  }
+  const lamp = (x, y, a, b) => fight.prop({ canvas: lc, from: a, to: b, pos: () => [x, y - lc.height / 2] });
+  lamp(D0.x + 30, D0.y - 16, T.go, END); lamp(bx + 40, by - 16, T.go, T.call);
   const style = document.createElement('style'); style.textContent = CSS; document.head.appendChild(style);
   const root = document.createElement('div'); root.id = 'rd';
   root.innerHTML = `
@@ -72,6 +83,7 @@ export async function startRaidDefReel({ cam, life, soldiers, tex, anims }) {
    <div id="rc-ready" class="rc" style="top:60%"><div class="big">CONCORD<br><i>IS READY.</i></div></div>
    <div id="rc-call" class="rc" style="top:62%"><div class="big">HEGEMONY:<br><i>comment RAID</i></div></div>
    <div id="rc-def" class="rc" style="top:62%"><div class="big">CONCORD:<br><i>comment DEFEND</i></div><br><div class="url">mudandiron.app</div></div>
+   <div id="rc-flash" style="position:absolute;inset:0;background:#ffd58a;opacity:0;mix-blend-mode:screen;pointer-events:none"></div>
    <div id="rd-big"></div>`;
   document.body.appendChild(root);
   const paint = fxLayers(root);
@@ -102,6 +114,9 @@ export async function startRaidDefReel({ cam, life, soldiers, tex, anims }) {
     show('#rc-hale', t, T.gas + 0.1, T.go - 0.1); show('#rc-gas', t, T.gas + 0.3, T.go - 0.1);
     show('#rc-go', t, T.go + 0.1, T.ready - 0.1); show('#rc-ready', t, T.ready + 0.2, T.call - 0.1);
     show('#rc-call', t, T.call + 0.1, T.def - 0.1); show('#rc-def', t, T.def + 0.1, END - 1.3);
+    // záblesk (světlice / výstřel): krátké zasvícení v noci, ne průhlednost vojáků
+    const fl = [T.go + 2.2, T.go + 3.4, T.ready + 1.0, T.call + 0.9, T.call + 2.3].reduce((m, a) => Math.max(m, t >= a && t < a + 0.35 ? 0.3 * (1 - (t - a) / 0.35) : 0), 0);
+    $('#rc-flash').style.opacity = fl;
     const logo = t >= END - 1.3, bigEl = $('#rd-big');
     bigEl.style.opacity = logo ? Math.min(1, (t - END + 1.3) / 0.3) : 0;
     if (logo && !bigEl.dataset.on) { bigEl.dataset.on = 1; bigEl.className = 'logo'; bigEl.innerHTML = '<span>MUD <i>AND</i> IRON</span><span>@mudandiron · mudandiron.app</span>'; }
