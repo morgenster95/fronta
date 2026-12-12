@@ -874,3 +874,10 @@ Zasažení minou dostávají vlastní texty: `mineLight/mineHeavy/mineCrit` (ran
 - Deník: `raidRepelled`, `raidRepelledKill`, `nightRaidRepelled`, `nightRaidRepelledHit`, `raidHeldQuiet`. Noviny přidají větu o počtu obránců a odražených raiderech. Zabití obránce se počítá do závodu (`by`).
 - Test: `engine.test.js` „noční raid jednostranný“.
 - **12. 12. doplněk (uživatel): brání všichni.** Obránce bez komentáře odrazí raidera se šancí `defend.base` 0,2, DEFEND ji zvedne na `repel` 0,5. Útočník v jednostranném raidu má `defend.attack` +25 % k šanci vyhrát souboj (nejde jen na smrt). Zkouška 25 raiderů: padli 3, zraněno 3, odraženo 11; obránci 10 padlých, 11 zraněných.
+
+### 2026-12-12 Hřbitov po stranách (NÁVRH, čeká na souhlas s PixelLabem)
+- Žádost uživatele (Discord #ideas, 💎7): samostatné okno hřbitova pro každou stranu; každý rod má své políčko (plot) s hroby všech generací (`soldier.fallen[]`, rod = `family`). Hrob ukazuje jméno, den, hodnost, příčinu a nahlédnutí do deníku.
+- Stupně hrobu: voják = dřevěný kříž nebo prostý kámen (4 varianty na stranu), poddůstojník/důstojník = honosnější kámen (4 na stranu), nejlepší (nejvyšší hodnost, kóta, první vlna + zásluhy; kritéria určit s uživatelem) = hrobka (2 na stranu). Bojové medaile se nezveřejňují, stupeň se řídí hodností, službou a čestnými tituly.
+- Návštěva hrobu („pay respects“): jen kosmetika (svíčka, květ, počet na hrobě), ŽÁDNÁ šance přežít (zamítnuto uživatelem: mrtvý už nepřežije).
+- PixelLab (úsporně): 4 archy ≈ 22 generací: A 96×64 (8× 24×32, 5 gen.) hřbitov Hegemonie, B totéž Concord, C 128×80 (8× 32×40, 6 gen.) honosné kameny obou stran, D 192×128 (4× 96×64, 6 gen.) hrobky 2+2. Zůstatek 181 gen. Pixel-perfect v cílové velikosti, bez zmenšování.
+- Zdroj dat: `soldier.fallen[]` není ve veřejném rosteru; okno potřebuje malou dávku (shard) rodů se jmény, hodností a dny, bez příčin a jmen zabijáků hráčů.
