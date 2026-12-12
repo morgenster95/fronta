@@ -70,6 +70,7 @@ export function initCemeteryMap({ theme, openHouse, esc, toast, getSoldier }) {
     const pitch = PITCH[top], ncols = cap / 2, cols = ncols + (hasCrypt ? 2 : 0);
     const w = cols * pitch + 14;
     const pc = new Container();
+    const build = () => {
     const g = new Graphics(), H = PLOTH - 8;
     g.rect(0, 0, w, H).fill(0x56683b); // trávník rodinného pozemku
     for (let i = 0; i < w * H / 60; i++) g.rect((i * 7919) % (w - 8) + 4, (i * 104729) % (H - 12) + 6, 2, 1).fill(i % 5 ? 0x6b8147 : 0x44552f);
@@ -97,6 +98,8 @@ export function initCemeteryMap({ theme, openHouse, esc, toast, getSoldier }) {
     });
     const t = new Text({ text: (e.f || e.h).slice(0, Math.max(3, Math.floor(w / 6))), style: { fontFamily: 'Silkscreen, monospace', fontSize: 9, fill: 0x2a261c } });
     t.x = 1; t.y = -13; t.resolution = 2; pc.addChild(t);
+    };
+    pc.__build = build;
     pc.eventMode = 'static'; pc.cursor = 'pointer'; pc.hitArea = { contains: (x, y) => x >= 0 && x <= w && y >= 0 && y <= PLOTH - 8 };
     let down = null;
     pc.on('pointerdown', (ev) => { down = [ev.global.x, ev.global.y]; });
@@ -109,7 +112,7 @@ export function initCemeteryMap({ theme, openHouse, esc, toast, getSoldier }) {
     const list = [...data.sides[f]].sort((a, b) => a.g[0][2] - b.g[0][2]);
     const X0 = 70, Y0 = 190, CW = WIDTH + 140, gx = CW / 2;
     let x = X0, y = Y0;
-    const items = list.map((e) => ({ e, ...makePlot(e, sd, f) }));
+    const items = list.map((e) => ({ e, built: false, ...makePlot(e, sd, f) }));
     const rows = [];
     for (const it of items) { if (x + it.w > WIDTH + X0 - 20) { x = X0; y += STEP; } if (!rows.includes(y)) rows.push(y); it.pc.x = x; it.pc.y = y; plots[it.e.h] = { x: x + it.w / 2, y: y + PLOTH / 2 - 4, w: it.w, f: it.e.f, n: it.e.g.length }; x += it.w + 12; }
     const CH = y + STEP + 60;
@@ -138,10 +141,20 @@ export function initCemeteryMap({ theme, openHouse, esc, toast, getSoldier }) {
     items.forEach((it) => c.addChild(it.pc));
     const title = new Text({ text: `${theme.factions[f].name.toUpperCase().replace('THE ', '')} · THE CEMETERY`, style: { fontFamily: 'Silkscreen, monospace', fontSize: 16, fill: 0xf0e6c4 } });
     title.anchor.set(0.5, 0); title.x = gx; title.y = 50; title.resolution = 2; c.addChild(title);
-    return { c, plots, h: CH };
+    return { c, plots, h: CH, items, PLOTH };
   }
 
-  function apply() { stage.position.set(view.x, view.y); stage.scale.set(view.z); }
+  function refresh() { // virtualizace: pozemky se kreslí až když jsou vidět (paměť, rychlost)
+    const sd = sides[cur]; if (!sd || !app) return;
+    const W = app.screen.width, H = app.screen.height, mg = 120;
+    for (const it of sd.items) {
+      const sx = view.x + it.pc.x * view.z, sy = view.y + it.pc.y * view.z;
+      const vis = sx + it.w * view.z > -mg && sx < W + mg && sy + 80 * view.z > -mg && sy < H + mg;
+      if (vis && !it.built) { it.pc.__build(); it.built = true; }
+      it.pc.visible = vis;
+    }
+  }
+  function apply() { stage.position.set(view.x, view.y); stage.scale.set(view.z); refresh(); }
   function clamp() { view.z = Math.max(0.35, Math.min(5, view.z)); }
   function zoomAt(px, py, nz) { const wx = (px - view.x) / view.z, wy = (py - view.y) / view.z; view.z = nz; clamp(); view.x = px - wx * view.z; view.y = py - wy * view.z; apply(); }
 
@@ -172,7 +185,7 @@ export function initCemeteryMap({ theme, openHouse, esc, toast, getSoldier }) {
 
   function showSide(f) {
     cur = f; if (!sides[f]) sides[f] = buildSide(f);
-    stage.removeChildren(); stage.addChild(sides[f].c); sides[f].c.addChild(mark); mark.clear();
+    stage.removeChildren(); stage.addChild(sides[f].c); sides[f].c.addChild(mark); mark.clear(); refresh();
     document.querySelectorAll('#cemmap .cm-side').forEach((b) => b.classList.toggle('on', +b.dataset.f === f));
   }
 
