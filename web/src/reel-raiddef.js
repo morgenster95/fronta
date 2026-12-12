@@ -54,13 +54,20 @@ export async function startRaidDefReel({ cam, life, soldiers, tex, anims }) {
   // 2) Concord u rozbité země: výstřely a dopady, zákop
   [-2, -1, 0, 1, 2].forEach((k, i) => fight.puppet({ x: bx + k * 26, y: by, from: T.gas, to: T.go, keys: [Cn.still(T.gas), Cn.an('idle', T.gas + 0.2 + i * 0.15, { loop: true, fps: 4 })] }));
   // 3) noc: hegemonští raideři vyráží (kráčí k drátu, pak se plazí k jihu)
-  [-52, -26, 0, 26, 52].forEach((dx, i) => fight.puppet({ x: cx + dx, y: cy, from: T.go, to: T.ready, keys: [Hg.still(T.go), { t0: T.go + 0.3 + 0.1 * i, key: 'hegemony', dir: 'south', anim: 'crawl', fps: 7, loop: true, move: [cx + dx + (i % 2 ? 6 : -6), cy + 120, T.ready - T.go - 0.5] }] }));
+  [-52, -26, 0, 26, 52].forEach((dx, i) => fight.puppet({ x: cx + dx, y: cy + 18, from: T.go, to: T.ready, keys: [{ t0: T.go, key: 'hegemony', dir: 'south', anim: 'crawl', fps: 7, loop: true, move: [cx + dx + (i % 2 ? 6 : -6), cy + 130, T.ready - T.go - 0.4] }] }));
   [-78, 78].forEach((dx) => fight.puppet({ x: cx + dx, y: cy, from: T.go, to: T.ready, keys: [Hg.still(T.go), Hg.an('idle', T.go + 0.2, { loop: true, fps: 4 })] }));
   // 4) Concord čeká: střelci a hlídka za valem
   [-2, -1, 0, 1, 2].forEach((k, i) => fight.puppet({ x: bx + k * 26, y: by, from: T.ready, to: END, keys: [Cn.still(T.ready), Cn.an('fire', T.ready + 0.4 + i * 0.3, { loop: true })] }));
   // 5) souboj lopatami: raider Hegemonie na skutečného obránce Concordu, obránce vyhraje
+  // tři souboje za sebou u tří skutečných obránců Concordu (raider vždy z hegemonské strany, obránce vyhrává)
+  const near = (dx) => c0.filter((q) => Math.abs(pos(q).y - by) < 12 && q !== duelD).sort((p, q) => Math.abs(pos(p).x - (D0.x + dx)) - Math.abs(pos(q).x - (D0.x + dx)))[0];
+  const d2 = near(-40), d3 = near(40);
+  for (const s of [d2, d3].filter(Boolean)) { const q = pos(s); fight.puppet({ x: -9999, y: -9999, from: 0, to: END, keys: [], hide: s }); }
   fight.scene({ at: T.call, defender: duelD, side: 0, win: 'defender', end: END });
-  fight.crawlers({ at: T.call, end: T.call + 3.5, x: D0.x - 20, y: D0.y - 60, n: 3, side: 0 });
+  if (d2) fight.scene({ at: T.call + 1.7, defender: d2, side: 0, win: 'defender', end: END });
+  if (d3) fight.scene({ at: T.call + 3.4, defender: d3, side: 0, win: 'defender', end: END });
+  // plazící se raideři zůstávají v zemi nikoho PŘED valem (nad ním na obrazovce), dál než 60 px od linie se nepřibližují
+  [-34, 0, 34].forEach((dx, i) => fight.puppet({ x: D0.x + dx - 10, y: D0.y - 96, from: T.call, to: T.call + 4.2, keys: [{ t0: T.call + 0.1 * i, key: 'hegemony', dir: 'south', anim: 'crawl', fps: 7, loop: true, move: [D0.x + dx - 4, D0.y - 66, 3.4] }, { t0: T.call + 3.6, key: 'hegemony', dir: 'south' }] }));
 
   // lucerna stojí v zemi nikoho před valem Concordu (neprosvětluje raidery, jen stojí u cesty); od T.go do konce
   const lc = document.createElement('canvas'), li = await loadImage(lanternSrc); lc.width = li.width; lc.height = li.height; lc.getContext('2d').drawImage(li, 0, 0);
