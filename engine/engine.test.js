@@ -1142,6 +1142,24 @@ test('dopis domů: voják s dopisem z předchozího dne je méně zasahován; v 
   assert.ok(withL < without * 0.95, `s dopisem méně zásahů (${withL} < ${without})`);
 });
 
+test('svíčka na hřbitově: voják se svíčkou z předchozího dne je méně zasahován (cut z theme.battle.candle)', () => {
+  const run = (lit) => {
+    let hits = 0;
+    for (let r = 0; r < 12; r++) {
+      const s = emptyState(theme);
+      enlist(s, 160, `C${r}_`);
+      for (const x of s.soldiers) if (lit) x.candle = s.day;
+      const T = { ...theme, id: `cd${r}`, battle: { ...theme.battle, candle: { cut: 0.5 } } };
+      dailyTick(s, T, story);
+      hits += s.battle.stats.at(-1).sides.reduce((a, side) => a + side.sev.light + side.sev.heavy + side.sev.crit, 0);
+    }
+    return hits;
+  };
+  const without = run(false), withC = run(true);
+  assert.ok(withC < without * 0.85, `se svíčkou méně zásahů (${withC} < ${without})`);
+  assert.equal(theme.battle.candle.cut, 0.05);
+});
+
 import { grantSupport } from './roster.js';
 test('grantSupport: War Bonds medaile, zápis, jedna řádka poděkování za den, podruhé nic', () => {
   const theme = { support: { medal: 'war-bonds', name: 'War Bonds', entry: 'Bonds for {name}.', newsHead: 'The front thanks', newsText: '{names}. Thanks.' } };

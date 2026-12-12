@@ -58,13 +58,13 @@ export function initCemeteryMap({ theme, openHouse, esc, toast, getSoldier }) {
   }
   async function lightCandle(h) {
     await ensure();
-    if (litLocal(h)) { toast?.('Your candle is already burning. It burns until the next morning edition at 13:00 UTC.'); return true; }
+    if (litLocal(h)) { toast?.('Your candle is already burning. It burns until the next morning edition at 13:00 UTC, and your soldier stays 5% safer until then.'); return true; }
     const s = getSoldier?.(h); if (!s) { toast?.('Sign in as the owner of this house to light a candle.'); return false; }
     const owner = await signInAsOwner(s, toast).catch(() => null); if (!owner) return false;
     const ok = await sendCandle(owner, data.day).catch(() => false);
     if (!ok) { toast?.('The candle could not be lit. Try again.'); return false; }
     try { localStorage.setItem(`candle:${h}`, String(data.day)); } catch { /* bez úložiště */ }
-    setLit(h, true); toast?.('You lit a candle. It burns for the fallen of your house until the next morning edition. Everyone who visits the cemetery can see it.');
+    setLit(h, true); toast?.('You lit a candle. It burns for the fallen of your house until the next morning edition, and your soldier is 5% less likely to be hurt tonight. Everyone who visits the cemetery can see it.');
     return true;
   }
 

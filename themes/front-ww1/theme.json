@@ -843,6 +843,10 @@
       "naturalMult": 1.5,
       "_": "9. 12. (uživatel): postoj vojáka na kartě, platí do přepnutí, bez ceny. AIM = šance trefit ×1,3 (puškař, kulomet, odstřelovač ×1,45); DIG IN = šance být zasažen ×0,65; HELP = nenosič +1 práce u raněných (nosič má 2), nosič ×1,5; MEND = +0,08 drátu za den v úseku (= jeden ženista), ženista ×1,5; DRILL = +2 XP denně. Jen převzatí vojáci, ne pilot. engine/stance.js"
     },
+    "candle": {
+      "cut": 0.05,
+      "_": "12. 12. (uživatel): svíčka na hřbitově (majitel zapálí na kartě padlého, jednou za den, `s.candle`): voják má v příštím tahu o `cut` menší šanci na zásah všeho druhu; násobí se s dopisem. Motivace chodit na hřbitov."
+    },
     "letter": {
       "cut": 0.15,
       "_": "dopis z domova (hráč ho na webu pošle svému vojákovi, přihlášený majitel, jednou za den): voják má v příštím tahu o `cut` menší šanci na zásah všeho druhu; neodeslaný dopis = žádný buff (retence)"

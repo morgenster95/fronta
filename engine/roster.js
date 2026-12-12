@@ -624,7 +624,8 @@ export function dailyTick(state, theme, story, ctx = {}) {
   const careOf = (s) => orderRecover(state, s.faction, day, valleyRecover(state, theme, s)) / 0.35;
   // dopis domů (odeslán ve dne před tahem): -15 % zásahů všeho druhu na jednu noc (theme.battle.letter.cut)
   const letterCut = theme.battle?.letter?.cut ?? 0.15;
-  const letterOf = (s) => (s.letter === day - 1 ? 1 - letterCut : 1);
+  const candleCut = theme.battle?.candle?.cut ?? 0.05; // svíčka na hřbitově (12. 12.): úcta rodu = −5 % zásahů na jednu noc, vedle dopisu
+  const letterOf = (s) => (s.letter === day - 1 ? 1 - letterCut : 1) * (s.candle === day - 1 ? 1 - candleCut : 1);
   // postoj vojáka (9. 12., uživatel): nastaví ho majitel na kartě, platí do přepnutí (theme.battle.stance, engine/stance.js)
   const digOf = (s) => stanceMult(theme, s, 'digin');
   const shellOf = (s) => orderShell(state, s.faction, day) * letterOf(s) * digOf(s);

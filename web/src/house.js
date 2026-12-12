@@ -107,7 +107,7 @@ export function initHouse({ theme, roster, soldiers, show, loadRecord, loadOlder
     ];
     const badges = (theme.house?.badges || []).map((b) => ({ ...b, got: got.get(b.id) }));
     const respectGen = gen ?? gens.slice().reverse().find((x) => !x.alive)?.gen; // jedna svíčka za celý rod: tlačítko jen na jedné kartě
-    const btnHtml = window.__mudGraves && window.__mudMe === handle ? '<button type="button" class="respect">🕯 Pay respect: one candle for the whole house</button>' : '';
+    const btnHtml = window.__mudGraves && window.__mudMe === handle ? '<button type="button" class="respect">🕯 Pay respect: one candle for the house (5% safer tonight)</button>' : '';
     const cards = gens.slice().reverse().map((g, i) => `
       <div class="gen-card ${g.alive ? 'alive' : ''}" data-gen="${g.gen}">
         <div class="gc-head">
