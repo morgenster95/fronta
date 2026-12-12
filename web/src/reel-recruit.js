@@ -42,7 +42,7 @@ export async function startRecruitReel({ cam, life, soldiers }) {
   const tt = Object.fromEntries(script.lines.map((l) => [l[2], C.at(l[2])]));
   const sub = subtitles(vo);
   const ids = ['hook', 'side', 'card', 'rank', 'raid', 'call', 'board', 'house', 'cta'];
-  const fx = transitions(ids.slice(1).map((k) => [tt[k] - 0.08, 'whip', 0.3]));
+  const fx = transitions(ids.slice(1).map((k) => [tt[k] - 0.1, 'black', 0.45]));
   const SFX = [...ids.map((k) => [tt[k], 'drum', 0]), [END - 1.3, 'end', 0]];
   const hero = soldiers.find((s) => s.handle === 'rylan_45h' && !s.vacant) || soldiers.find((s) => !s.vacant && s.handle && s.faction === 0 && s.slot?.line === 'front');
   const fr = soldiers.filter((s) => !s.vacant && s.handle && s.slot?.line === 'front');
@@ -93,30 +93,30 @@ export async function startRecruitReel({ cam, life, soldiers }) {
     else if (cur === 'raid' || cur === 'call') { const w = wire[wire.length >> 1] || hero; x = w.x; y = w.y - 6; z = 4; }
     else if (cur === 'cta') { z = 1.2; x = midX + 60 * u(tt.cta, END); }
     else { x = hero.x; y = hero.y - 4; z = 3; }
-    cam.set(x + 14 * Math.sin(t * 1.7), y, z * (1 + 0.06 * Math.sin(t * 3.1)));
+    cam.set(x + 10 * Math.sin(t * 0.5), y, z);
     if (game) game.style.filter = solid.has(cur) ? 'brightness(0.35) saturate(0.6)' : 'sepia(0.2) brightness(0.85) contrast(1.1) saturate(0.8)';
     paint({ ...f, black: Math.max(f.black, t > END - 0.6 ? clamp01((t - END + 0.6) / 0.5) : 0) }, 0);
     for (const k of ids) {
       const a = tt[k], b = k === 'cta' ? END - 1.3 : tt[ids[ids.indexOf(k) + 1]] - 0.05;
       parts[k].forEach((sel, n) => {
-        const el = $(sel), lt = t - a - n * 0.12;
+        const el = $(sel), lt = t - a - n * 0.3;
         if (t < a || t > b) { el.style.opacity = 0; return; }
-        const u = clamp01(lt / 0.2), over = u < 1 ? 0.55 + 0.6 * ease(u) : 1 + 0.05 * Math.sin(lt * 16) * Math.exp(-lt * 1.5);
-        el.style.opacity = lt < 0 ? 0 : (lt < 0.5 && Math.floor(lt * 18) % 2 && lt < 0.25 ? 0.4 : 1);
-        el.style.transform = `scale(${over}) rotate(${(1 - u) * (n ? 3 : -3)}deg)`;
+        const u = ease(clamp01(lt / 0.45));
+        el.style.opacity = Math.min(u, clamp01((b - t) / 0.3));
+        el.style.transform = `translateY(${(1 - u) * 24}px) scale(${0.94 + 0.06 * u})`;
       });
     }
     const flash = ids.reduce((m, k) => Math.max(m, t >= tt[k] ? Math.max(0, 1 - (t - tt[k]) / 0.18) : 0), 0);
-    $('#rc-flash').style.opacity = flash * 0.55;
+    $('#rc-flash').style.opacity = 0;
     // otáčení vojáků (8 směrů ze spritů hry) a blikání jmen
-    const di = Math.floor(t * 7) % 8;
+    const di = Math.floor(t * 2.6) % 8;
     $('#rc-sh').src = spr('hegemony', DIRS[di]); $('#rc-sc').src = spr('concord', DIRS[(di + 4) % 8]);
-    $('#rc-th').style.opacity = Math.floor(t * 4) % 2 ? 1 : 0.55; $('#rc-tc').style.opacity = Math.floor(t * 4) % 2 ? 0.55 : 1;
+    $('#rc-th').style.opacity = 1; $('#rc-tc').style.opacity = 1;
     // karty: po jedné, s rozdílným zpožděním
     const rl = t - tt.raid; root.querySelectorAll('#rc-raid img').forEach((im) => { const i = +im.dataset.i, uu = clamp01((rl - 0.08 * i) / 0.18); im.style.opacity = uu; im.style.marginTop = `${(1 - uu) * -300}px`; });
     // hodnosti po jedné; výzvy RAID/WIRE/MASK střídavě blikají
-    const kl = t - tt.rank; root.querySelectorAll('#rc-rank .rk div').forEach((d, i) => { d.style.opacity = clamp01((kl - 0.12 - 0.22 * i) / 0.1); });
-    const cl = t - tt.call; root.querySelectorAll('#rc-call .tag').forEach((d, i) => { d.style.opacity = Math.floor(cl * 5) % 3 === i ? 1 : 0.35; });
+    const kl = t - tt.rank; root.querySelectorAll('#rc-rank .rk div').forEach((d, i) => { d.style.opacity = ease(clamp01((kl - 0.9 - 0.9 * i) / 0.5)); });
+    const cl = t - tt.call; root.querySelectorAll('#rc-call .tag').forEach((d, i) => { d.style.opacity = clamp01((cl - 0.8 - 1.0 * i) / 0.5); });
     const logo = t >= END - 1.3, bigEl = $('#rd-big');
     bigEl.style.opacity = logo ? Math.min(1, (t - END + 1.3) / 0.3) : 0;
     if (logo && !bigEl.dataset.on) { bigEl.dataset.on = 1; bigEl.className = 'logo'; bigEl.innerHTML = '<span>MUD <i>AND</i> IRON</span><span>@mudandiron · mudandiron.app</span>'; }
