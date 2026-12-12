@@ -1,0 +1,60 @@
+{
+ "seconds": 35.0,
+ "voice": "en-GB-RyanNeural",
+ "lines": [
+  [
+   0.3,
+   2.38,
+   "One comment. One soldier.",
+   "hook"
+  ],
+  [
+   2.93,
+   3.46,
+   "Pick your side. Comment Hegemony, or Concord.",
+   "side"
+  ],
+  [
+   6.64,
+   3.39,
+   "He gets a name, a card, and a new diary entry every day.",
+   "card"
+  ],
+  [
+   10.28,
+   2.52,
+   "Earn stripes. Lead your squad.",
+   "rank"
+  ],
+  [
+   13.05,
+   2.87,
+   "Raid at night. Find rare cards.",
+   "raid"
+  ],
+  [
+   16.17,
+   3.58,
+   "Answer the call. Raid, wire, or mask.",
+   "call"
+  ],
+  [
+   20.0,
+   1.09,
+   "Climb the leaderboards.",
+   "board"
+  ],
+  [
+   21.34,
+   4.28,
+   "If he falls, his heir takes his place. Build a house that lasts.",
+   "house"
+  ],
+  [
+   25.87,
+   5.65,
+   "Your soldier is waiting. Comment Hegemony, or Concord. Link in bio.",
+   "cta"
+  ]
+ ]
+}
