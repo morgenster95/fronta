@@ -1,0 +1,60 @@
+{
+ "seconds": 47.6,
+ "voice": "en-GB-RyanNeural",
+ "lines": [
+  [
+   0.3,
+   2.35,
+   "Day thirty-three. Gas.",
+   "day"
+  ],
+  [
+   3.6,
+   6.74,
+   "One hundred forty-six Hegemony soldiers died in the cloud. One hundred twenty-seven lived, because they wore masks.",
+   "gasdead"
+  ],
+  [
+   12.0,
+   4.92,
+   "Two hundred twenty-one Hegemony soldiers fell today. Fifty-nine from Concord.",
+   "fell"
+  ],
+  [
+   17.6,
+   4.23,
+   "Concord says it closed the valves. Marshal von Brandt knows better.",
+   "hook"
+  ],
+  [
+   23.2,
+   2.79,
+   "The gas did not leak. Somebody turned it.",
+   "gas"
+  ],
+  [
+   27.2,
+   1.8,
+   "Tonight the Hegemony goes over the wire.",
+   "go"
+  ],
+  [
+   31.4,
+   3.66,
+   "President Hale says he is calm. His men are digging in.",
+   "ready"
+  ],
+  [
+   36.8,
+   2.99,
+   "Hegemony: comment RAID. Take the night.",
+   "call"
+  ],
+  [
+   40.8,
+   3.34,
+   "Concord: comment DEFEND. Hold the trench.",
+   "def"
+  ]
+ ]
+}
