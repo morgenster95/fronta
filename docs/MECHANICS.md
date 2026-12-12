@@ -867,3 +867,9 @@ Zasažení minou dostávají vlastní texty: `mineLight/mineHeavy/mineCrit` (ran
 - **Deník (nové šablony, 6+ variant každá):** `raidRepelled` (obránce odrazil útočníka), `raidHeldWounded` (zraněn při obraně), `raidHeldFell` (padl při obraně), `raidHeldQuiet` (celou noc čekal, útok nepřišel k jeho úseku), útočníkům dál `nightRaid*`.
 - **Noviny:** „Night assault“: kolik útočníků šlo, kolik odraženo, ztráty obou stran, kolik obránců se přihlásilo.
 - **Rozsah práce:** `engine/nightraid.js` + krok 0b v `engine/battle.js`, `ingest/poll-comments.mjs` (DEFEND a odpovědi bota), `ingest/publish.mjs`, nové šablony, test a simulace (20×), post a story. Čeká na schválení čísel a na to, zda se obrany účastní jen přihlášení.
+
+### 2026-12-12 RAID × DEFEND: NASAZENO (kód hotový, čeká na příspěvek)
+- Položka fronty s `raid: {attacker: 0|1}` otevře jednostranný raid. Útočí jen ta strana, druhá RAID dostane odpověď „comment DEFEND“.
+- Obránci jsou zasaženi automaticky jako dřív (náhodní obránci poblíž raidera). Dobrovolníci s komentářem DEFEND (`theme.battle.raid.defend`: keyword, repel 0,5, hit 0,5, kill 0,6, killHeavy 0,35, xp 3) mají navíc šanci raidera odrazit a zranit/zabít; kdo se nedostane k boji, dostane tichý zápis `raidHeldQuiet`.
+- Deník: `raidRepelled`, `raidRepelledKill`, `nightRaidRepelled`, `nightRaidRepelledHit`, `raidHeldQuiet`. Noviny přidají větu o počtu obránců a odražených raiderech. Zabití obránce se počítá do závodu (`by`).
+- Test: `engine.test.js` „noční raid jednostranný“.

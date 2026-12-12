@@ -890,6 +890,15 @@
       "xp": 4,
       "badgeAt": 3,
       "newsHead": "Night raid",
+      "defend": {
+        "keyword": "DEFEND",
+        "_": "12. 12. (uživatel): jednostranný útok `raid: {attacker: N}`; strana, která se brání, komentuje DEFEND. Přihlášený obránce u úseku raidera ho s šancí `repel` odrazí (domácí zákop = výhoda), odražený raider může být zasažen (`hit`, smrt `kill`/`killHeavy`). Útočník při zásahu zabíjí víc (kill 0,95).",
+        "repel": 0.5,
+        "hit": 0.5,
+        "kill": 0.6,
+        "killHeavy": 0.35,
+        "xp": 3
+      },
       "roles": {
         "rifleman": {
           "win": 1.3,

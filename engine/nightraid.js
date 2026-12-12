@@ -5,13 +5,15 @@
 // Stejný tvar jako wiring party (engine/wiring.js): state.raid = { open: { day, media, medias?, ids }, nights: [...] }
 export const RD = (theme) => theme.battle?.raid || null;
 
-export function openRaid(state, mediaId, day) {
+export function openRaid(state, mediaId, day, opts = null) {
   const o = state.raid?.open;
   if (o && o.day === day) {
     if (!raidMedia(state, mediaId)) o.medias = [...(o.medias || []), mediaId];
+    if (opts?.attacker != null && o.attacker == null) { o.attacker = opts.attacker; o.defIds = o.defIds || []; }
     return o;
   }
-  state.raid = { ...(state.raid || {}), open: { day, media: mediaId, ids: [] } };
+  // jednostranný útok (12. 12.): `attacker` = strana, která útočí; druhá strana se brání (heslo DEFEND, `defIds`)
+  state.raid = { ...(state.raid || {}), open: { day, media: mediaId, ids: [], ...(opts?.attacker != null ? { attacker: opts.attacker, defIds: [] } : {}) } };
   return state.raid.open;
 }
 
@@ -28,15 +30,39 @@ export function raidCall(state, theme, comment) {
   return (String(comment.text || '').toUpperCase().match(/[A-Z]+/g) || []).some((w) => w.replace(/(.)\1+/g, '$1') === kw.replace(/(.)\1+/g, '$1'));
 }
 
-// přihláška: ok | already | wounded | fallen | captured | pilot | closed
+// přihláška: ok | already | wounded | fallen | captured | pilot | closed | defendSide (jednostranný útok: tuhle noc útočí druhá strana)
 export function joinRaid(state, s) {
   const o = state.raid?.open;
   if (!o) return 'closed';
+  if (o.attacker != null && s.faction !== o.attacker) return 'defendSide';
   if (s.status === 'fallen') return 'fallen';
   if (s.status === 'captured') return 'captured';
   if (s.archetype === 'pilot') return 'pilot';
   if (s.wound) return 'wounded'; // na raid jen zdraví
   if (o.ids.includes(s.id)) return 'already';
   o.ids.push(s.id);
+  return 'ok';
+}
+
+// obrana (12. 12., jen u jednostranného útoku): heslo DEFEND (cfg.defend.keyword) od strany, která se brání
+export function defendCall(state, theme, comment) {
+  const cfg = RD(theme)?.defend, o = state.raid?.open;
+  if (!cfg || !o || o.attacker == null || !raidMedia(state, comment.mediaId)) return false;
+  const kw = (cfg.keyword || 'DEFEND').toUpperCase();
+  return (String(comment.text || '').toUpperCase().match(/[A-Z]+/g) || []).some((w) => w.replace(/(.)\1+/g, '$1') === kw.replace(/(.)\1+/g, '$1'));
+}
+
+// ok | already | attackerSide | wounded | fallen | captured | pilot | closed
+export function joinDefend(state, s) {
+  const o = state.raid?.open;
+  if (!o || o.attacker == null) return 'closed';
+  if (s.faction === o.attacker) return 'attackerSide';
+  if (s.status === 'fallen') return 'fallen';
+  if (s.status === 'captured') return 'captured';
+  if (s.archetype === 'pilot') return 'pilot';
+  if (s.wound) return 'wounded';
+  o.defIds = o.defIds || [];
+  if (o.defIds.includes(s.id)) return 'already';
+  o.defIds.push(s.id);
   return 'ok';
 }

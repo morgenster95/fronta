@@ -320,7 +320,8 @@ export function battleTick(state, theme, story, day, ctx = {}) {
   const patched = theme.factions.map(() => 0); // nové nášivky útočné čety této noci
   if (RC && ro && ro.day < day) {
     const raiders = ro.ids.map((id) => state.soldiers.find((x) => x.id === id)).filter((x) => x && x.status === 'active' && !x.wound && !busy.has(x.id) && onGround(x));
-    const res = theme.factions.map(() => ({ n: 0, kills: 0, wounded: 0, fell: 0, hurt: 0, empty: 0, best: {} }));
+    const res = theme.factions.map(() => ({ n: 0, kills: 0, wounded: 0, fell: 0, hurt: 0, empty: 0, repelled: 0, best: {} }));
+    const engaged = new Set(); // přihlášení obránci (DEFEND), kteří už odrazili/čekali na útočníka
     const raidLed = theme.factions.map((_, f) => groupLed(raiders, f)); // 11. 12.: sergeant v raidu = o kousek lepší šance celé skupiny
     const hitByRaid = new Set();
     const cardsFound = [];
@@ -336,10 +337,34 @@ export function battleTick(state, theme, story, day, ctx = {}) {
       const wire = wireAvg(e) ?? cfg.wire.start;
       const RR = RC.roles?.[s.archetype] || {}; // výhoda role na raidu (24. 11. NÁVRH: puškař): win = násobek šance vyhrát souboj, hurt = násobek rizika na cestě zpět
       const pWin = Math.max(RC.minWin ?? 0.15, Math.min(RC.maxWin ?? 0.85, (RC.base + (RC.perGap || 0) * (1 - wire)) * wk * mult(theme, s) * (RR.win ?? 1) * (raidLed[f] ? 1 + (cfg.ranks?.raidLead || 0) : 1) - (RC.perMG || 0) * mgs));
+      // obrana (12. 12., jednostranný útok): přihlášený obránce u úseku raidera ho s šancí `repel` odrazí (domácí zákop = výhoda)
+      let repelled = false;
+      const DF = RC.defend, volunteers = DF && ro.defIds?.length ? defenders.filter((x) => ro.defIds.includes(x.id) && !engaged.has(x.id)) : [];
+      if (volunteers.length) {
+        const v = volunteers[Math.floor(rand() * volunteers.length)];
+        engaged.add(v.id);
+        const dr = rngFor(theme.id, v.id, 'defend', day);
+        if (dr() < DF.repel) {
+          repelled = true; res[e].repelled++;
+          gainXp(theme, v, DF.xp || 0);
+          const by = { handle: v.handle, name: v.name, role: v.archetype, faction: e };
+          if (dr() < DF.hit) {
+            const sevD = severity(s, RC.severity, rngFor(theme.id, s.id, 'defendSev', day), false);
+            wound(s, sevD, { raid: true, back: true, by });
+            if ((sevD === 'crit' && dr() < (DF.kill ?? 0.6)) || (sevD === 'heavy' && dr() < (DF.killHeavy ?? 0.35))) { s.wound.outright = 'raid'; r.fell++; res[e].kills++; } else r.hurt++;
+            v.hits = (v.hits || 0) + 1;
+            ev(v, 'raid', eventEntry(s.wound.outright ? 'raidRepelledKill' : 'raidRepelled', v, day, theme, story, { target: s.name, side: short(theme, f) }, today) + ` (@${s.handle})`);
+            if (!s.wound.outright) ev(s, sevD === 'light' ? 'hit' : 'wounded', eventEntry('nightRaidRepelledHit', s, day, theme, story, { target: v.name, side: short(theme, e) }, today));
+          } else {
+            ev(v, 'raid', eventEntry('raidRepelled', v, day, theme, story, { target: s.name, side: short(theme, f) }, today));
+            ev(s, 'raid', eventEntry('nightRaidRepelled', s, day, theme, story, { side: short(theme, e) }, today));
+          }
+        }
+      }
       if (RC.rest) resting.add(s.id);
       // souboje: až RC.rounds za noc, další jen když raider vyhrál předchozí (19. 11., uživatel: raid má být opravdu smrtící)
       let won = 0;
-      for (let round = 0; round < (RC.rounds || 1) && (round === 0 || won === round); round++) {
+      for (let round = 0; !repelled && round < (RC.rounds || 1) && (round === 0 || won === round); round++) {
       const pool = defenders.filter((x) => !hitByRaid.has(x.id));
       if (pool.length && rand() < pWin) {
         won++;
@@ -361,7 +386,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
       // cesta zpátky: světlice, kulomet, drát
       const pHurt = Math.min(RC.maxHurt ?? 0.6, ((RC.hurt ?? 0.25) + (RC.hurtPerMG || 0) * mgs) * (RR.hurt ?? 1) * (raidLed[f] ? 1 - (cfg.ranks?.raidLead || 0) : 1));
       const rr = rngFor(theme.id, s.id, 'raidBack', day);
-      if (rr() < pHurt) {
+      if (!repelled && rr() < pHurt) {
         if (!won) ev(s, 'raid', eventEntry('nightRaidInside', s, day, theme, story, { side: short(theme, e) }, today)); // co se stalo v zákopu, když raider nikoho nezasáhl (5. 12., hráč)
         const sev = severity(s, RC.severity, rngFor(theme.id, s.id, 'raidBackSev', day), false);
         const shooter = defenders.filter((x) => x.archetype === 'machinegunner' || x.archetype === 'rifleman' || x.archetype === 'sniper')[Math.floor(rr() * Math.max(1, defenders.length))] || null;
@@ -369,7 +394,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
         if ((sev === 'crit' && rr() < (RC.raiderKill ?? 0.6)) || (sev === 'heavy' && rr() < (RC.raiderKillHeavy ?? 0.3))) { s.wound.outright = 'raid'; r.fell++; }
         else r.hurt++;
         if (!s.wound.outright) ev(s, sev === 'light' ? 'hit' : 'wounded', eventEntry('nightRaidHurt', s, day, theme, story, {}, today));
-      } else if (!won) ev(s, 'raid', eventEntry('nightRaidBack', s, day, theme, story, {}, today)); // vrátil se bez zranění a nikoho nezasáhl: zápis vždy (9. 12., hráč na Discordu: raid v deníku chyběl, dřív jen 50 %)
+      } else if (!won && !repelled) ev(s, 'raid', eventEntry('nightRaidBack', s, day, theme, story, {}, today)); // vrátil se bez zranění a nikoho nezasáhl: zápis vždy (9. 12., hráč na Discordu: raid v deníku chyběl, dřív jen 50 %)
       // nášivka útočné čety (Storm patch, uživatel 10. 12.): kdo PŘEŽIJE třetí raid; osobní, nástupce si ji musí zasloužit sám
       if (RC.badgeAt && s.raids >= RC.badgeAt && !s.wound?.outright && !(s.medals || []).includes('raider')) {
         s.medals = [...(s.medals || []), 'raider'];
@@ -378,6 +403,13 @@ export function battleTick(state, theme, story, day, ctx = {}) {
       }
       const card = findCard(state, theme, s, 'raid', day);
       if (card) cardsFound.push(card);
+    }
+    if (RC.defend && ro.defIds?.length) { // obránci, na které se nedostalo: celou noc čekali (zápis do deníku)
+      for (const id of ro.defIds) {
+        if (engaged.has(id)) continue;
+        const d = state.soldiers.find((x) => x.id === id);
+        if (d && d.status === 'active' && !hitByRaid.has(d.id) && !d.wound) { gainXp(theme, d, 1); ev(d, 'raid', eventEntry('raidHeldQuiet', d, day, theme, story, {}, today)); }
+      }
     }
     if (raiders.length) {
       const nm = (f) => short(theme, f);
@@ -393,7 +425,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
       const home = theme.factions.map((_, f) => f).filter((f) => !res[f].n);
       out.news.push({
         day, kind: 'raid', h: RC.newsHead || 'Night raid',
-        text: parts.join(' ') + (home.length === 1 ? ` The ${nm(home[0])} sent nobody over and waited behind the parapet.` : '') + cardsNewsLine(theme, cardsFound),
+        text: parts.join(' ') + (ro.attacker != null ? ` ${ro.defIds?.length || 0} ${nm(1 - ro.attacker)} ${(ro.defIds?.length || 0) === 1 ? 'man' : 'men'} had signed up to hold the trench, and ${res[1 - ro.attacker].repelled} ${res[1 - ro.attacker].repelled === 1 ? 'raider was' : 'raiders were'} thrown back at the parapet.` : '') + (home.length === 1 && ro.attacker == null ? ` The ${nm(home[0])} sent nobody over and waited behind the parapet.` : '') + cardsNewsLine(theme, cardsFound),
         raid: res.map(({ best, ...x }) => x),
       });
     }

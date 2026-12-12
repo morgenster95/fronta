@@ -5893,5 +5893,32 @@
     "A sack of storm patches reached the line. The sergeant called out the names of the men with three raids. {name} was one of them.",
     "{name} got the storm patch today, for three night raids. The squad passed it around before {name} sewed it on.",
     "The storm patches arrived at last. {name} sewed one on the sleeve and went back to the parapet as if nothing had changed."
+  ],
+  "raidRepelled": [
+    "The word went down the trench at midnight: they are coming. {name} stayed at the parapet with a shovel and a lamp turned low. When {target} came over the wire, {name} was already waiting. The {side} raider turned and ran.",
+    "{name} had signed up to hold the trench tonight. A shape rose out of the dark by the dugout door. {name} swung first. {target} of the {side} dropped back over the parapet and did not come again.",
+    "Night. Cold. {name} stood the whole watch with a rifle on the sandbags. When the {side} raiders came, {name} met {target} at the corner of the trench and drove the raider out with the shovel.",
+    "{name} heard the wire click twice. The sergeant had said to wait, so {name} waited, and struck when {target} stepped in. The raid broke at this spot. Nobody got past.",
+    "The trench was ready, because the president had warned them. {name} held the corner by the dugout and stopped {target} before the raider reached the first bunk. A good night for the post.",
+    "{name} did not sleep. At two in the morning a {side} raider, {target}, came over the parapet with a knife. {name} was faster. The raider fell back into the dark and the trench stayed whole."
+  ],
+  "raidRepelledKill": [
+    "They came for the trench and {name} was waiting. {target} of the {side} slid in over the sandbags. {name} struck once and it was over. The trench held.",
+    "{name} held the corner by the dugout. When {target} came over the wire, there was no time for a second try. The raider did not get up. {name} stood there until the sergeant came to look.",
+    "The {side} raiders were told the trench would be asleep. {name} was not. {target} went down in the mud at the foot of the parapet, and the rest of the raid turned back."
+  ],
+  "nightRaidRepelled": [
+    "{name} went over with the night raiders. In the {side} trench a man was waiting with a shovel, and the others were awake. The raiders pulled back across no man's land with nothing to show.",
+    "No luck tonight. The {side} had been warned. A lamp came up the instant {name} reached the parapet, and a man stood ready. {name} turned and ran for the wire.",
+    "{name} crossed no man's land in silence and found the {side} trench ready. Men at every corner. There was no way in, so the raid broke up and went home."
+  ],
+  "nightRaidRepelledHit": [
+    "{name} went over with the night raiders, but the {side} were ready. {target} met {name} at the parapet and struck first. {name} crawled back across no man's land, hurt.",
+    "A {side} defender was waiting at the dugout door. {target} hit {name} hard, and the raid broke up in the dark. The stretcher bearers found {name} near the wire."
+  ],
+  "raidHeldQuiet": [
+    "{name} stood the watch on the parapet all night, ready for the raiders. They never came to this part of the trench. At dawn the lamp was still burning and {name} had not blinked once.",
+    "The night went by with every man at his post. {name} listened for the wire and heard only the wind. The raid broke somewhere else along the line.",
+    "{name} had signed up to hold the trench. Nothing came over the parapet here. The corporal said that a trench nobody attacks is a good trench, and handed round the tea."
   ]
 }

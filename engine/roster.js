@@ -16,7 +16,7 @@ import { resolveShells } from './shells.js';
 import { findCard } from './cards.js';
 import { resolvePilotCall, autoPilot, pilotFire, pilotShoots, pilotSortie, pilotsPublic } from './pilots.js';
 import { wiringKeyword, joinWiring } from './wiring.js';
-import { raidCall, joinRaid } from './nightraid.js';
+import { raidCall, joinRaid, defendCall, joinDefend } from './nightraid.js';
 import { stanceMult } from './stance.js';
 import { digCall, joinDig, craters, inCrater } from './mine.js';
 import { gasCall, gasWord, joinGas, gasPublic } from './gas.js';
@@ -173,6 +173,10 @@ export function applyComment(state, comment, theme, story, map) {
   // noční raid (engine/nightraid.js): heslo RAID pod otevřeným postem = přihláška na příští noc
   if (digCall(state, theme, comment) && existing) return { type: 'dig', handle, soldier: existing, reason: joinDig(state, existing, comment.mediaId) }; // ženisté: kopání miny (5. 12.)
   if (digCall(state, theme, comment)) return { type: 'dig', handle, soldier: { handle }, reason: 'notEnlisted' };
+  if (defendCall(state, theme, comment) && (existing || parsed?.type !== 'enlist')) { // jednostranný útok: heslo DEFEND = obrana zákopu
+    if (!existing) return { type: 'defend', handle, soldier: { handle }, reason: 'notEnlisted' };
+    return { type: 'defend', handle, soldier: existing, reason: joinDefend(state, existing) };
+  }
   if (raidCall(state, theme, comment) && (existing || parsed?.type !== 'enlist')) { // nováček s heslem strany nejdřív narukuje
     if (!existing) return { type: 'nightRaid', handle, soldier: { handle }, reason: 'notEnlisted' };
     return { type: 'nightRaid', handle, soldier: existing, reason: joinRaid(state, existing) };

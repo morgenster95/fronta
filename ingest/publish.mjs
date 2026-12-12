@@ -168,7 +168,7 @@ async function main() {
       // kolo se opakovalo (stav z origin/main): hlasování otevřít znovu, jen pokud ještě neběží
       const st = loadState(theme);
       if (item.wiring && !wiringMedia(st, item.published.id) && !(st.wiring?.nights || []).some((n) => n.media === item.published.id)) { openWiring(st, item.published.id, st.day); saveState(st); }
-      if (item.raid && !raidMedia(st, item.published.id) && !(st.raid?.nights || []).some((n) => n.media === item.published.id)) { openRaid(st, item.published.id, st.day); saveState(st); }
+      if (item.raid && !raidMedia(st, item.published.id) && !(st.raid?.nights || []).some((n) => n.media === item.published.id)) { openRaid(st, item.published.id, st.day, typeof item.raid === 'object' ? item.raid : null); saveState(st); }
       if (item.gas && !gasMedia(st, item.published.id) && !(st.gas?.nights || []).some((n) => n.media === item.published.id)) { openGas(st, item.published.id, st.day, item.published.at, item.gas); saveState(st); }
       if (item.shells && !st.shells && !(st.chronicle || []).some((c) => (c.blocks || []).some((b) => b.kind === 'shells')) ) { openShells(st, { ...item.shells, mediaId: item.published.id, openedAt: item.published.at }); saveState(st); }
       if (item.vote && st.vote?.mediaId !== item.published.id && !(st.events || []).some((e) => e.mediaId === item.published.id)) {
@@ -207,7 +207,7 @@ async function main() {
     // noční raid pod tímto postem (engine/nightraid.js): přihlášky RAID do příštího denního tahu
     if (item.raid) {
       const st = loadState(theme);
-      if (!raidMedia(st, item.published.id)) { openRaid(st, item.published.id, st.day); saveState(st); }
+      if (!raidMedia(st, item.published.id)) { openRaid(st, item.published.id, st.day, typeof item.raid === 'object' ? item.raid : null); saveState(st); }
       console.log(`🗡 ${item.id}: noční raid otevřen (heslo ${theme.battle?.raid?.keyword || 'RAID'})`);
     }
     // kopání miny (engine/mine.js): komentáře DIG pod tímto postem = ženisti se hlásí ke kopání / k zastavení tunelu

@@ -21,7 +21,7 @@ import { awardFirstThousand, inheritMedals, switchFaction, grantSupport, grantSt
 import { volunteer, raidReply } from '../engine/valley.js';
 import { wiringReturns, joinWiring } from '../engine/wiring.js';
 import { joinGas } from '../engine/gas.js';
-import { joinRaid } from '../engine/nightraid.js';
+import { joinRaid, joinDefend } from '../engine/nightraid.js';
 import { digCall } from '../engine/mine.js';
 import { build, fillBeds } from '../engine/battle.js';
 import { rewriteWorld } from '../engine/world.js';
@@ -420,8 +420,21 @@ async function main() {
         const text = {
           ok: `@${res.handle}, you're on the raid list tonight. Black your face, leave your letters behind, follow the sergeant. Results in the Trench Gazette at 13:00 UTC.`,
           notEnlisted: `@${res.handle}, you need a soldier first. Comment ${theme.factions.map((f) => f.keyword).join(' or ')} to enlist, then RAID again.`,
+          defendSide: `@${res.handle}, tonight your side holds the trench. Comment DEFEND to take a post on the parapet.`,
           wounded: `@${res.handle}, your soldier is wounded and stays with the medics tonight. Only fit men go over.`,
           pilot: `@${res.handle}, pilots fly, they don't crawl. Your plane needs you tomorrow.`,
+          fallen: null, already: null, closed: null, captured: null,
+        }[res.reason];
+        if (text && process.env.IG_REPLY === '1' && !process.env.DRY_RUN) await replyOnce(c, text).catch((e) => console.warn(e.message));
+      }
+      if (res.type === 'defend') {
+        console.log(`🛡 defend @${res.handle}: ${res.reason}`);
+        const text = {
+          ok: `@${res.handle}, you're on the trench tonight. Keep the shovel by the parapet, the raiders come before dawn. Results in the Trench Gazette at 13:00 UTC.`,
+          notEnlisted: `@${res.handle}, you need a soldier first. Comment ${theme.factions.map((f) => f.keyword).join(' or ')} to enlist, then DEFEND again.`,
+          attackerSide: `@${res.handle}, your side is the one going over tonight. Comment RAID to join the raiders.`,
+          wounded: `@${res.handle}, your soldier is wounded and stays with the medics tonight. Only fit men hold the trench.`,
+          pilot: `@${res.handle}, pilots fly, they don't hold trenches. Your plane needs you tomorrow.`,
           fallen: null, already: null, closed: null, captured: null,
         }[res.reason];
         if (text && process.env.IG_REPLY === '1' && !process.env.DRY_RUN) await replyOnce(c, text).catch((e) => console.warn(e.message));

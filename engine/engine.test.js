@@ -1418,6 +1418,30 @@ test('noční raid: RAID pod postem přihlásí vojáka, příští boj raideři
   for (const x of s.soldiers) for (const [, t] of x.record) assert.doesNotMatch(t, /\{\w+\}|undefined/);
 });
 
+test('noční raid jednostranný: útočí jen Hegemonie, Concord brání (DEFEND), obránci jsou zasaženi i odražení, deník bez šablon', async () => {
+  const R = await import('./nightraid.js');
+  const s = emptyState(theme);
+  enlist(s, 160, 'df');
+  s.day = 5;
+  R.openRaid(s, 'mD', 5, { attacker: 0 });
+  const att = s.soldiers.filter((x) => x.faction === 0).slice(0, 25);
+  const def = s.soldiers.filter((x) => x.faction === 1).slice(0, 25);
+  assert.equal(R.joinRaid(s, def[0]), 'defendSide');
+  for (const x of att) R.joinRaid(s, x);
+  const d0 = applyComment(s, { id: 'cD1', userId: def[0].id, username: def[0].handle, text: 'DEFEND', mediaId: 'mD' }, theme, story, map);
+  assert.equal(d0.type, 'defend'); assert.equal(d0.reason, 'ok');
+  assert.equal(R.joinDefend(s, att[0]), 'attackerSide');
+  for (const x of def.slice(1)) R.joinDefend(s, x);
+  dailyTick(s, theme, story);
+  const n = s.raid.nights.at(-1);
+  assert.equal(n.sides[0].n, 25);
+  assert.ok(n.sides[0].kills + n.sides[0].wounded > 0, 'útok někoho zasáhl');
+  const news = s.chronicle.at(-1).blocks.find((b) => b.kind === 'raid');
+  assert.match(news.text, /signed up to hold the trench/);
+  assert.ok(s.soldiers.some((x) => x.faction === 1 && [...x.record].some(([, t]) => /shovel|parapet|trench|watch/i.test(t))), 'obránci mají zápis');
+  for (const x of s.soldiers) for (const [, t] of x.record) assert.doesNotMatch(t, /\{\w+\}|undefined/);
+});
+
 test('podpora se dědí: nástupce padlého podporovatele má stužku i hvězdu (theme.inheritMedals)', async () => {
   const { heir, fallSoldier } = await import('./soldier.js');
   const R = await import('./roster.js');
