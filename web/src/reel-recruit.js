@@ -2,7 +2,6 @@
 import { CSS as BASE } from './reel-day1.js';
 import { FX_CSS, cues, subtitles, transitions, fxLayers, slam, clamp01, easeOut, ease } from './reel-kit.js';
 import script from '../../marketing/reels/recruit.script.json';
-import D from '../../marketing/reels/recruit.data.json';
 import cardImg from '../../marketing/reels/recruit/card.png';
 import houseImg from '../../marketing/reels/recruit/house.png';
 import boardsImg from '../../marketing/reels/recruit/boards.png';
@@ -14,15 +13,15 @@ const CSS = `${BASE}${FX_CSS}
 .rc { position: absolute; left: 6%; right: 6%; text-align: center; font-family: 'Silkscreen', monospace; color: #e3d9c3; opacity: 0; text-shadow: 5px 5px 0 #0e0d0c; }
 .rc .big { font-size: 50px; line-height: 1.15; background: rgba(14,13,12,0.88); border-top: 6px solid #d98f3f; border-bottom: 6px solid #d98f3f; padding: 22px 12px; } .rc .big i { font-style: normal; color: #d98f3f; }
 .rc .sm { font-family: 'VT323', monospace; font-size: 38px; margin-top: 12px; background: rgba(14,13,12,0.88); display: inline-block; padding: 4px 16px; }
-.rc img.pan { width: 88%; border: 8px solid #d98f3f; image-rendering: auto; display: block; margin: 0 auto; }
+.rc img.pan { max-height: 410px; width: auto; max-width: 88%; border: 8px solid #d98f3f; image-rendering: auto; display: block; margin: 0 auto; }
 .rc img.px { image-rendering: pixelated; }
 .rc .bub { display: inline-block; background: #e3d9c3; color: #0e0d0c; border: 6px solid #0e0d0c; padding: 16px 30px; font-size: 52px; text-shadow: none; }
 .rc .bub small { display: block; font-family: 'VT323', monospace; font-size: 30px; color: #524a3f; text-align: left; }
 .rc .tag { display: inline-block; background: #0e0d0c; border: 4px solid #d98f3f; color: #d98f3f; font-size: 34px; padding: 8px 18px; margin: 10px 0; }
 .rc .lead { display: flex; justify-content: center; gap: 70px; } .rc .lead img { width: 220px; border: 8px solid #d98f3f; image-rendering: pixelated; }
-.rc .rk { display: flex; justify-content: center; gap: 24px; align-items: flex-end; font-size: 24px; } .rc .rk div { background: rgba(14,13,12,0.88); padding: 14px 18px; }
+.rc .rk { display: flex; justify-content: center; gap: 14px; align-items: flex-end; font-size: 20px; } .rc .rk div { background: rgba(14,13,12,0.88); padding: 12px 10px; }
 .rc .rk b { display: block; font-size: 70px; color: #d98f3f; line-height: 1; font-weight: 400; margin-bottom: 8px; }
-.rc .fan { position: relative; height: 560px; } .rc .fan img { position: absolute; top: 40px; width: 250px; image-rendering: pixelated; filter: drop-shadow(8px 8px 0 #0e0d0c); }
+.rc .fan { position: relative; height: 420px; } .rc .fan img { position: absolute; top: 40px; width: 190px; image-rendering: pixelated; filter: drop-shadow(8px 8px 0 #0e0d0c); }
 .rc .url { font-size: 38px; margin-top: 14px; background: rgba(14,13,12,0.9); display: inline-block; padding: 6px 18px; color: #d98f3f; }
 `;
 
@@ -51,30 +50,29 @@ export async function startRecruitReel({ cam, life, soldiers }) {
   const root = document.createElement('div'); root.id = 'rd';
   root.innerHTML = `
    <div id="rc-hook" class="rc" style="top:30%"><div class="bub"><small>new comment</small>HEGEMONY</div><br><div class="tag" id="rc-new" style="margin-top:640px">YOUR SOLDIER: IVO RYLAN</div></div>
-   <div id="rc-hookt" class="rc" style="top:66%"><div class="big">ONE COMMENT.<br><i>ONE SOLDIER.</i></div></div>
+   <div id="rc-hookt" class="rc" style="top:58%"><div class="big">ONE COMMENT.<br><i>ONE SOLDIER.</i></div></div>
    <div id="rc-side" class="rc" style="top:17%"><div class="lead"><div><img src="${vane}"><div class="tag">HEGEMONY</div></div><div><img src="${hale}"><div class="tag">CONCORD</div></div></div></div>
-   <div id="rc-sidet" class="rc" style="top:66%"><div class="big">PICK YOUR SIDE.</div><div class="sm">comment HEGEMONY or CONCORD</div></div>
-   <div id="rc-card" class="rc" style="top:16%"><img class="pan" src="${cardImg}"></div>
-   <div id="rc-cardt" class="rc" style="top:70%"><div class="big">HE LIVES<br><i>ON THE FRONT.</i></div></div>
+   <div id="rc-sidet" class="rc" style="top:58%"><div class="big">PICK YOUR SIDE.</div><div class="sm">comment HEGEMONY or CONCORD</div></div>
+   <div id="rc-card" class="rc" style="top:15%"><img class="pan" src="${cardImg}"></div>
+   <div id="rc-cardt" class="rc" style="top:58%"><div class="big">HE LIVES<br><i>ON THE FRONT.</i></div></div>
    <div id="rc-rank" class="rc" style="top:25%"><div class="rk"><div><b>—</b>PRIVATE</div><div><b>^^</b>CORPORAL</div><div><b>^^^</b>SERGEANT</div></div><div class="tag" style="margin-top:40px">leads the 2nd Squad</div></div>
-   <div id="rc-rankt" class="rc" style="top:66%"><div class="big">EARN YOUR<br><i>STRIPES.</i></div></div>
-   <div id="rc-raid" class="rc" style="top:15%"><div class="fan">${cardUrls.slice(0, 5).map((u, i) => `<img src="${u}" style="left:${i * 150}px;transform:rotate(${(i - 2) * 9}deg);top:${40 + Math.abs(i - 2) * 30}px">`).join('')}</div></div>
-   <div id="rc-raidt" class="rc" style="top:66%"><div class="big">RAID AT NIGHT.<br><i>FIND RARE CARDS.</i></div></div>
+   <div id="rc-rankt" class="rc" style="top:58%"><div class="big">EARN YOUR<br><i>STRIPES.</i></div></div>
+   <div id="rc-raid" class="rc" style="top:15%"><div class="fan">${cardUrls.slice(0, 5).map((u, i) => `<img src="${u}" style="left:${50 + i * 90}px;transform:rotate(${(i - 2) * 9}deg);top:${40 + Math.abs(i - 2) * 30}px">`).join('')}</div></div>
+   <div id="rc-raidt" class="rc" style="top:58%"><div class="big">RAID AT NIGHT.<br><i>FIND RARE CARDS.</i></div></div>
    <div id="rc-call" class="rc" style="top:18%"><div class="tag" style="font-size:54px">RAID</div><br><div class="tag" style="font-size:54px">WIRE</div><br><div class="tag" style="font-size:54px">MASK</div></div>
-   <div id="rc-callt" class="rc" style="top:66%"><div class="big">ANSWER<br><i>THE CALL.</i></div></div>
+   <div id="rc-callt" class="rc" style="top:58%"><div class="big">ANSWER<br><i>THE CALL.</i></div></div>
    <div id="rc-board" class="rc" style="top:15%"><img class="pan" src="${boardsImg}"></div>
-   <div id="rc-boardt" class="rc" style="top:70%"><div class="big">CLIMB THE<br><i>LEADERBOARDS.</i></div></div>
+   <div id="rc-boardt" class="rc" style="top:58%"><div class="big">CLIMB THE<br><i>LEADERBOARDS.</i></div></div>
    <div id="rc-house" class="rc" style="top:13%"><img class="pan" src="${houseImg}"></div>
-   <div id="rc-houset" class="rc" style="top:68%"><div class="big">IF HE FALLS,<br><i>HIS HEIR STEPS UP.</i></div><div class="sm">build a house that lasts</div></div>
-   <div id="rc-cta" class="rc" style="top:18%"><div class="big" style="font-size:90px">${D.soldiers.toLocaleString('en-US')}<br><span style="font-size:30px;line-height:1.6;color:#e3d9c3">SOLDIERS AT THE FRONT</span></div></div>
-   <div id="rc-ctat" class="rc" style="top:56%"><div class="big">YOUR SOLDIER<br><i>IS WAITING.</i></div><div class="sm">comment HEGEMONY or CONCORD</div><br><div class="url">mudandiron.app</div></div>
+   <div id="rc-houset" class="rc" style="top:58%"><div class="big">IF HE FALLS,<br><i>HIS HEIR<br>STEPS UP.</i></div><div class="sm">build a house that lasts</div></div>
+   <div id="rc-ctat" class="rc" style="top:36%"><div class="big">YOUR SOLDIER<br><i>IS WAITING.</i></div><div class="sm">comment HEGEMONY or CONCORD</div><br><div class="url">mudandiron.app</div></div>
    <div id="rd-big"></div><div id="rd-sub"></div>`;
   document.body.appendChild(root);
   const paint = fxLayers(root);
   const $ = (s) => root.querySelector(s);
   const game = document.querySelector('canvas');
   // které prvky v jaké části (od kdy do kdy)
-  const parts = { hook: ['#rc-hook', '#rc-hookt'], side: ['#rc-side', '#rc-sidet'], card: ['#rc-card', '#rc-cardt'], rank: ['#rc-rank', '#rc-rankt'], raid: ['#rc-raid', '#rc-raidt'], call: ['#rc-call', '#rc-callt'], board: ['#rc-board', '#rc-boardt'], house: ['#rc-house', '#rc-houset'], cta: ['#rc-cta', '#rc-ctat'] };
+  const parts = { hook: ['#rc-hook', '#rc-hookt'], side: ['#rc-side', '#rc-sidet'], card: ['#rc-card', '#rc-cardt'], rank: ['#rc-rank', '#rc-rankt'], raid: ['#rc-raid', '#rc-raidt'], call: ['#rc-call', '#rc-callt'], board: ['#rc-board', '#rc-boardt'], house: ['#rc-house', '#rc-houset'], cta: ['#rc-ctat'] };
   const solid = new Set(['card', 'rank', 'board', 'house']); // záběr na panel: mapa pod ním ztmavená
   function frame(t) {
     const f = fx(t);
