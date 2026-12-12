@@ -329,6 +329,14 @@ export function startReel({ name, app, cam, life, map, theme, soldiers, ui, tick
       window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
     });
   }
+  if (name === 'raiddef') {
+    // Reel RAID × DEFEND (12. 12.): reel-raiddef.js
+    return import('./reel-raiddef.js').then(async ({ startRaidDefReel }) => {
+      await startRaidDefReel({ cam, life, map, theme, soldiers, tex, anims });
+      const frame = window.__reel.frame;
+      window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
+    });
+  }
   if (name === 'recruit') {
     // Akviziční reel (12. 12.): ONE COMMENT. ONE SOLDIER. (reel-recruit.js)
     return import('./reel-recruit.js').then(async ({ startRecruitReel }) => {

@@ -1,0 +1,13 @@
+{
+ "seconds": 30,
+ "auto": true,
+ "drums": ["hook", [], "def"],
+ "lines": [
+  [0.3, "Concord says it closed the valves. Marshal von Brandt knows better.", "hook"],
+  [5.8, "The gas did not leak. Somebody turned it.", "gas"],
+  [9.8, "Tonight the Hegemony goes over the wire.", "go"],
+  [14.0, "President Hale says he is calm. His men are digging in.", "ready"],
+  [19.4, "Hegemony: comment RAID. Take the night.", "call"],
+  [23.4, "Concord: comment DEFEND. Hold the trench.", "def"]
+ ]
+}
