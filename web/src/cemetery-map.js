@@ -27,7 +27,12 @@ export function initCemeteryMap({ theme, openHouse, esc, toast, getSoldier }) {
   let cur = 0, stage = null, mark = null, markT = 0;
   const $ = (id) => document.getElementById(id);
 
-  const ensure = () => loading ||= fetch('/data/cemetery.json').then((r) => r.json()).then((d) => { data = d; }).catch(() => { loading = null; });
+  let loadedAt = 0;
+  const ensure = () => loading ||= fetch('/data/cemetery.json', { cache: 'no-cache' }).then((r) => r.json()).then((d) => { data = d; loadedAt = Date.now(); }).catch(() => { loading = null; });
+  // po denním rollu (13:00 UTC) smyčka přepíše cemetery.json; otevřená stránka si data po 5 minutách stáhne znovu a pozemky se přestaví
+  async function freshen() {
+    if (data && Date.now() - loadedAt > 300000) { loading = null; await ensure(); sides.length = 0; for (const k of Object.keys(lamps)) delete lamps[k]; lights.length = 0; }
+  }
 
   let glowTex = null, flameTex = null; const lights = [];
   const lamps = {}; // handle -> [{ gl, fl }]
@@ -194,7 +199,7 @@ export function initCemeteryMap({ theme, openHouse, esc, toast, getSoldier }) {
     const cd = $('card')?.getBoundingClientRect(); $('cemmap').style.right = cd && cd.left > innerWidth * 0.4 && cd.width < innerWidth * 0.5 && cd.width > 0 ? `${innerWidth - cd.left}px` : '0px'; // na počítači nezakrývej boční panel
     $('cemmap').hidden = false; document.body.classList.add('cem-open');
     $('cemmap-view').dataset.loading = '1';
-    try { if (!app) await setup(); } catch { $('cemmap-view').textContent = 'The cemetery register could not be loaded.'; return; }
+    try { if (!app) await setup(); else await freshen(); } catch { $('cemmap-view').textContent = 'The cemetery register could not be loaded.'; return; }
     delete $('cemmap-view').dataset.loading;
     if (!h && window.__mudMe && data.sides.some((sd) => sd.some((e) => e.h === window.__mudMe))) h = window.__mudMe;
     const f = h ? [0, 1].find((s) => data.sides[s].some((e) => e.h === h)) ?? cur : cur;
