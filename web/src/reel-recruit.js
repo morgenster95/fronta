@@ -8,6 +8,7 @@ import vane from '../../web/public/assets/leaders/vane.png';
 import hale from '../../web/public/assets/leaders/hale.png';
 import card1 from '../../web/public/assets/cards/card_03.png';
 import { loadImage } from './assets.js';
+import medalHeg from '../../docs/mockups/medals/png/service_heg.png';
 
 const files = import.meta.glob('../../marketing/reels/recruit.vo.json', { eager: true, import: 'default' });
 const CSS = `${BASE}${FX_CSS}
@@ -31,7 +32,7 @@ export async function startRecruitReel({ cam, life, soldiers, tex, anims }) {
   }
   const C = cues(vo), END = vo.seconds;
   const tt = Object.fromEntries(script.lines.map((l) => [l[2], C.at(l[2])]));
-  const ids = ['hook', 'side', 'rank', 'raid', 'heir', 'cta'];
+  const ids = ['hook', 'side', 'rank', 'raid', 'heir', 'medal', 'cta'];
   const fx = transitions(ids.slice(1).map((k) => [tt[k] - 0.05, 'black', 0.35]));
   const SFX = [...ids.map((k) => [tt[k], 'drum', 0]), [END - 1.3, 'end', 0]];
   const pos = (q) => (q?.sprite ? { x: q.sprite.x, y: q.sprite.y } : q);
@@ -43,7 +44,7 @@ export async function startRecruitReel({ cam, life, soldiers, tex, anims }) {
   life.debug.quiet?.(true);
   document.body.classList.add('reel');
   const fight = await makeFight({ anims, soldiers, tex });
-  const T = { hook: tt.hook, side: tt.side, rank: tt.rank, raid: tt.raid, heir: tt.heir, cta: tt.cta };
+  const T = { hook: tt.hook, side: tt.side, rank: tt.rank, raid: tt.raid, heir: tt.heir, medal: tt.medal, cta: tt.cta };
   // Concord: hrdina na druhé straně (zády ke kameře, míří na sever); u něj se odehraje představení strany a hodnosti
   const cHero = c0.slice().sort((p, q) => Math.abs(pos(p).x - cx) - Math.abs(pos(q).x - cx))[0], B = pos(cHero), bx = B.x, by = B.y;
   // obránce pro souboj lopatami: skutečný hegemonský voják ve stejné linii kousek od hrdiny
@@ -80,6 +81,8 @@ export async function startRecruitReel({ cam, life, soldiers, tex, anims }) {
    <div id="rc-raid" class="rc" style="top:15%"><div class="big">NIGHT RAID.<br><i>FIND RARE CARDS.</i></div></div>
    <div id="rc-card" class="rc" style="top:57%;left:auto;right:5%;width:30%"><img class="cd" style="width:100%" src="${card1}"></div>
    <div id="rc-heir" class="rc" style="top:60%"><div class="big">FALL?<br><i>YOUR HEIR TAKES OVER.</i></div></div>
+   <div id="rc-medal" class="rc" style="top:60%"><div class="big">WIN MEDALS.<br><i>BUILD A HOUSE.</i></div></div>
+   <div id="rc-med" class="rc" style="top:14%"><img id="rc-med1" src="${medalHeg}" style="width:24%;image-rendering:pixelated;filter:drop-shadow(6px 6px 0 #0e0d0c)"><div class="tg" id="rc-med2" style="position:static;transform:none;margin-top:18px;display:block">SERVICE MEDAL</div><div class="tg" id="rc-med3" style="position:static;transform:none;margin-top:14px;display:block">YOUR HOUSE · 2ND GEN.</div></div>
    <div id="rc-cta" class="rc" style="top:60%"><div class="big">YOUR SOLDIER<br><i>IS WAITING.</i></div><div class="sm">comment HEGEMONY or CONCORD</div><br><div class="url">mudandiron.app</div></div>
    <div id="rd-big"></div>`;
   document.body.appendChild(root);
@@ -92,7 +95,7 @@ export async function startRecruitReel({ cam, life, soldiers, tex, anims }) {
     [T.rank, bx, by - 20, 4, 'cut'], [T.raid - 0.05, bx, by - 20, 4.4],
     [T.raid, cx, cy + 40, 3.6, 'cut'], [T.raid + 2.7, cx, cy + 100, 3.4], [T.raid + 2.8, D0.x - 8, D0.y - 18, 6, 'cut'], [T.heir - 0.05, D0.x - 8, D0.y - 18, 6.4],
     [T.heir, cx, cy - 22, 4.6, 'cut'], [T.cta - 0.05, cx + 4, cy - 22, 5],
-    [T.cta, cx + 4, cy - 22, 5, 'cut'], [END - 1.3, cx + 4, cy - 22, 3.2], [END, cx + 4, cy - 22, 3.2],
+    [T.medal, cx + 14, cy - 30, 6, 'cut'], [T.cta - 0.05, cx + 14, cy - 30, 6.6], [T.cta, cx + 4, cy - 22, 5, 'cut'], [END - 1.3, cx + 4, cy - 22, 3.2], [END, cx + 4, cy - 22, 3.2],
   ]);
 
   let shellT = 0;
@@ -122,7 +125,10 @@ export async function startRecruitReel({ cam, life, soldiers, tex, anims }) {
     show('#rc-rank', t, T.rank + 0.1, T.raid - 0.1); show('#rc-raid', t, T.raid + 0.1, T.heir - 0.1);
     // karta vyskočí na konci raidu
     const cu = easeOut(clamp01((t - (T.heir - 2.0)) / 0.5)); $('#rc-card').style.opacity = t >= T.heir - 2.0 && t < T.heir - 0.1 ? 1 : 0; $('#rc-card').style.transform = `translateY(${(1 - cu) * 120}px) scale(${0.6 + 0.4 * cu}) rotate(${(1 - cu) * -12}deg)`;
-    show('#rc-heir', t, T.heir + 0.1, T.cta - 0.1);
+    show('#rc-heir', t, T.heir + 0.1, T.medal - 0.1);
+    show('#rc-medal', t, T.medal + 0.1, T.cta - 0.1); show('#rc-med', t, T.medal + 0.2, T.cta - 0.1);
+    const mu = easeOut(clamp01((t - T.medal - 0.4) / 0.5)); $('#rc-med1').style.transform = `scale(${0.4 + 0.6 * mu}) rotate(${(1 - mu) * 25}deg)`;
+    $('#rc-med2').style.opacity = clamp01((t - T.medal - 1.6) / 0.4); $('#rc-med3').style.opacity = clamp01((t - T.medal - 2.9) / 0.4);
     show('#rc-cta', t, T.cta + 0.1, END - 1.3);
     const logo = t >= END - 1.3, bigEl = $('#rd-big');
     bigEl.style.opacity = logo ? Math.min(1, (t - END + 1.3) / 0.3) : 0;

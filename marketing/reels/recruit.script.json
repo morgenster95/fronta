@@ -1,9 +1,46 @@
-{"seconds": 31, "auto": true, "drums": ["hook", [], "cta"],
+{
+ "seconds": 37,
+ "auto": true,
+ "drums": [
+  "hook",
+  [],
+  "cta"
+ ],
  "lines": [
-  [0.3, "Comment one word. Get a soldier in a war.", "hook"],
-  [4.6, "Hegemony. Or Concord. Pick a side.", "side"],
-  [9.2, "Earn stripes. Lead a squad.", "rank"],
-  [13.4, "Raid at night. Find rare cards.", "raid"],
-  [18.4, "Fall, and your heir takes your place.", "heir"],
-  [24.2, "Your soldier is waiting. Comment Hegemony, or Concord.", "cta"]
- ]}
+  [
+   0.3,
+   "Comment one word. Get a soldier in a war.",
+   "hook"
+  ],
+  [
+   4.6,
+   "Hegemony. Or Concord. Pick a side.",
+   "side"
+  ],
+  [
+   9.2,
+   "Earn stripes. Lead a squad.",
+   "rank"
+  ],
+  [
+   13.4,
+   "Raid at night. Find rare cards.",
+   "raid"
+  ],
+  [
+   18.4,
+   "Fall, and your heir takes your place.",
+   "heir"
+  ],
+  [
+   24.3,
+   "Win medals. Build a house that lasts.",
+   "medal"
+  ],
+  [
+   29.6,
+   "Your soldier is waiting. Comment Hegemony, or Concord.",
+   "cta"
+  ]
+ ]
+}
