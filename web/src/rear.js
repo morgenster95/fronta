@@ -16,7 +16,7 @@ export async function initRear({ world, anchor, map, theme, tex, anims, openX0, 
   if (!map.rear) return { update() {} };
   const T = map.tile, R = map.rear * T, H = map.H * T;
   const load = (n) => loadTexture(`/assets/props/${n}.png${V}`).catch(() => null);
-  const names = ['gun_pit', 'gun_heg', 'gun_con', 'rear_crates', 'rear_limber', 'rear_kitchen', 'rear_drums', 'rear_pole', 'tank_heg_front', 'tank_con_back', 'truck_heg', 'truck_con'];
+  const names = ['gun_pit', 'gun_heg', 'gun_con', 'rear_crates', 'rear_kitchen', 'rear_drums', 'rear_pole', 'tank_heg_front', 'tank_con_back', 'truck_heg', 'truck_con'];
   const P = Object.fromEntries(await Promise.all(names.map(async (n) => [n, await load(n)])));
   // bedny a sudy v kódu ve správném měřítku (12. 12., uživatel: původní byly ~1,7× moc velké; 1 px = 5,8 cm): bedna 0,7×0,5 m = 12×9 px, sud 0,55×0,85 m = 9×14 px
   const mk = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); draw((col, x, y, ww = 1, hh = 1) => { g.fillStyle = col; g.fillRect(x, y, ww, hh); }); return Texture.from(c); };
