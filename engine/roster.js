@@ -766,6 +766,8 @@ export function rollOfHonour(state, n = 300) {
 // Statická data pro web: kompaktní soupiska + záznamy rozdělené do shardů (načítají se až po kliknutí).
 // --- převelení (výběr povolání převzatým hráčem) ---
 export const TRANSFER_COOLDOWN = 7;
+// Lhůta 7 dní se počítá jen od skutečného převelení z karty. Role zděděná nástupcem (`heirRole`) lhůtu nezačíná (13. 12., hráči byli zmatení).
+const coolFrom = (s) => (s.transferDay != null && !(s.heirRole || (s.generation > 1 && s.transferDay === s.enlisted)) ? s.transferDay : null);
 export const MOVE_COOLDOWN = 3; // změna místa u kamaráda: jednou za 3 dny (7. 12., pokyn uživatele)
 // Přesun vojáka na nejbližší volné místo vedle kamaráda (jeho handle zná každý, souhlas není potřeba). Role, XP, medaile zůstanou.
 // Vrací { ok, reason }; reason: self | notfound | side | cooldown | nofriend | full | ok.
@@ -815,11 +817,12 @@ export function applyTransfers(state, theme, story) {
   const nameOf = (id) => theme.archetypes.find((a) => a.id === id)?.name.toLowerCase();
   for (const s of state.soldiers) {
     if (!s.pendingRole || s.status !== 'active') continue;
-    if (s.transferDay != null && state.day - s.transferDay < TRANSFER_COOLDOWN) continue;
+    if (coolFrom(s) != null && state.day - coolFrom(s) < TRANSFER_COOLDOWN) continue;
     const oldRole = nameOf(s.archetype);
     s.archetype = s.pendingRole;
     s.pendingRole = null;
     s.transferDay = state.day;
+    delete s.heirRole;
     s.arc = null; // nová práce, nový příběh
     addEntry(s, state.day, eventEntry('transfer', s, state.day, theme, story, { role: nameOf(s.archetype), oldRole }));
     done.push(s);
@@ -912,7 +915,7 @@ export function buildPublic(state, theme) {
       bio: s.bio || null,
       background: backgroundLine(s),
       titles: s.titles || [],
-      nextTransfer: s.transferDay != null ? s.transferDay + TRANSFER_COOLDOWN : null,
+      nextTransfer: coolFrom(s) != null ? coolFrom(s) + TRANSFER_COOLDOWN : null,
       nextMove: s.moveDay != null ? s.moveDay + MOVE_COOLDOWN : null, // web zkontroluje lhůtu hned, bez zápisu do deníku
       raids: s.raids || 0,
       xp: Math.round(s.xp || 0), level: theme.battle ? levelOf(theme, s).name : null, // zkušenosti a úroveň (karta vojáka, 5. 12.)

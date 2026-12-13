@@ -278,6 +278,7 @@ export function heir(s, day, theme, story, today = null) {
     nick: rand() < 0.35 ? pick(rand, story.nicknames) : null,
     archetype: chosen || weighted(rand, roles),
     ...(s.roleWish ? { roleWish: s.roleWish } : {}),
+    ...(chosen && s.pendingRole && keep(s.pendingRole) ? { heirRole: true } : {}),
     ...(chosen ? { transferDay: s.pendingRole && keep(s.pendingRole) ? day : s.transferDay ?? null } : {}),
     rank: 0,
     status: 'active',

@@ -1771,3 +1771,14 @@ test('lore guard: zprávy ze světa neporušují nejhrubší pravidla bible', ()
     }
   }
 });
+
+test('převelení: role zděděná nástupcem nezačíná lhůtu 7 dní', () => {
+  const s = emptyState(theme);
+  const x = applyComment(s, { id: 'c9', userId: 'u9', username: 'ed', text: 'CONCORD' }, theme, story, map).soldier;
+  x.claimed = true; x.archetype = 'machinegunner'; x.transferDay = x.enlisted; x.heirRole = true; // nástupce s děděnou rolí
+  assert.ok(requestTransfer(s, x, 'chaplain', theme));
+  assert.equal(applyTransfers(s, theme, story).length, 1, 'hned, bez čekání');
+  assert.equal(x.archetype, 'chaplain');
+  requestTransfer(s, x, 'sniper', theme);
+  assert.equal(applyTransfers(s, theme, story).length, 0, 'teď už lhůta běží');
+});
