@@ -182,3 +182,6 @@ Přehled: `marketing/mockups/arsenal.gif`. Celkem dnes ~95 generací (279 → 18
 ## Opravy arzenálu (13. 12. 2026, uživatel označil „need fix“)
 Statické (create_image_pro_flash, 5 gen.): `ars_armoredcar_con_v2`, `ars_staffcar_con_v2`, `ars_staffcar_heg_v2` (příčina 3 kol: v promptu byl „spare wheel on the side“; nově „EXACTLY TWO wheels, no spare wheel“, hlava vojáka u Hegemonie), `ars_howitzer_heg_v2` (zahozeno: hlaveň nahoru) a `ars_howitzer_heg_v3` (shora, hlaveň dolů k divákovi).
 Animace (animate_image, 1 gen.): `ars_armoredcar_con_drive_v2`, `ars_staffcar_con_drive_v2`, `ars_staffcar_heg_drive_v2`, `ars_ambulance_con_drive_v2` (pevná karoserie a střecha), `ars_railgun_heg_fire` (nové), `ars_howitzer_heg_fire_v3`. Celkem 26 generací. Čeká na schválení (kontrolní stránka, kolekce `reviews`).
+
+## 2026-12-13 · Obrněné auto Hegemonie v4 (WW1 styl, 2 kola, nýty, šikmé pláty)
+- `art/cine/ars_armoredcar_heg_v4.png` (96×48, 5 gen.), animace `art/anim/ars_armoredcar_heg_drive_v4` (1 gen.). V3 zamítnuto uživatelem („není pěkné“). Zatím jen na skladě, ne ve hře.
