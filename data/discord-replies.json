@@ -1,7 +1,7 @@
 [
   {
-    "channel": "ask-command",
-    "match": "why both sides share the same cities",
-    "text": "Good catch, and that one was our mistake, not a story. Every soldier drew their hometown from one shared list. It is fixed now: the Hegemony has its own towns (Brenhold, Cinderfell, Hollenwerk, Kaltmark and more) and the Concord has its own (Aldermere, Fenwick, Saltmarsh, Oakhaven and more). Every soldier's hometown and old diary entries were updated, so Dunmarrow is gone. If you still see a town on the wrong side, tell us."
+    "channel": "ideas",
+    "match": "Saviors names should be in Entries",
+    "text": "Added. The medic already saw the patient's name in their own diary, but the wounded soldier did not see theirs. Now the diary of the wounded soldier names the medic or stretcher bearer who treated the wound, once for each wound. Thanks for the idea!"
   }
 ]

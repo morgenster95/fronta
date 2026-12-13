@@ -126,7 +126,7 @@ Průmyslová a hornická města v hornaté oblasti nad Blackwater Basinem. Zamě
 | **Kohlfeld** | Rozšíření světa | Průmyslové a chemické město | Povrchové doly a chemičky vyrábějící výbušniny a plynové válce (použité na Den 23). | Vzduch ve městě je trvale cítit sírou a uhelným kouřem; vojáci odtud se nejvíc bojí plynu. |
 | **Valkenried** | Rozšíření světa | Podhorské řemeslné město | Dílny na jemnou mechaniku, optiku, dělostřelecké dálkoměry a kapesní hodinky. | Tady se vyrábějí hodinky, které si poddůstojníci seřizují během *The Minute of Order*. |
 | **Rosthaven** | Rozšíření světa | Průmyslový přístav (západně od Brenholdu) | Loděnice, suché doky a opravárenské dílny pro ponorky operující v Nordhaven Sound. | Přístavní dělníci svařují trupy ponorek z oceli dovezené po železnici z Cinderfellu. |
-| **Dornstein** | Rozšíření světa | Stará kamenná pevnost v horách | Vojenská akademie a hlavní štábní archiv, kde studoval i maršál Ludwig von Brandt. | Tradiční líheň důstojnického sboru Hegemonie; pověstná tvrdou disciplínou. |
+| **Dornstein** | **Hlavní město Hegemonie** | Stará kamenná pevnost vysoko v severních horách, mimo dostřel děl | Vojenská akademie a hlavní štábní archiv, kde studoval i maršál Ludwig von Brandt. | Tradiční líheň důstojnického sboru Hegemonie; pověstná tvrdou disciplínou. |
 | **Grimwald** | Rozšíření světa | Dřevařské město v horských lesích | Pily a papírny dodávající miliony dřevěných trámů na výdřevu zákopů a důlních štol. | Téměř každé prkno v povalových chodnících Hegemonie nese razítko pil z Grimwaldu. |
 | **Ostwall** | Rozšíření světa | Pohraniční překladiště na východě | Železniční brána směrem k východním stepím (**Korsk**), kde se vykupuje a mele drahé obilí. | Město pod stanným právem kvůli přídělovým bouřím a strážení obilných vlaků. |
 | **Hardenberg** | Rozšíření světa | Posádkové a výcvikové město | Hlavní shromaždiště nováčků před odesláním na frontu; sklady šedých plášťů a přileb. | Vojáci o něm mluví jako o „posledním místě, kde mají boty ještě suchou podrážku“. |
@@ -139,7 +139,7 @@ Obchodní, přístavní a zemědělská města v úrodných nížinách a na pob
 
 | Město | Status | Typ a poloha | Role ve válce a ekonomice | Detail pro lore a dopisy vojáků |
 | :--- | :--- | :--- | :--- | :--- |
-| **Aldermere** | V bibli a na mapě | Hlavní přístav a sídlo Ligy Concordu | Politické centrum státu, hlavní západní přístav a železniční uzel zásobující frontu. | Zde Liga odhlasovala 30denní uzavření kanálu i vyslání zbraní a půjček Zahranu. |
+| **Aldermere** | **Hlavní město Concordu** (V bibli a na mapě) | Hlavní přístav a sídlo Ligy Concordu | Politické centrum státu, hlavní západní přístav a železniční uzel zásobující frontu. | Zde Liga odhlasovala 30denní uzavření kanálu i vyslání zbraní a půjček Zahranu. |
 | **Fenwick** | V bibli a na mapě | Obchodní přístav v centru jižního pobřeží | Klíčový přístav na Jižním moři a u vyústění Blackwater Canalu; spojení se Zahranem. | Domov lodníků, jejichž melodii si vojáci Concordu hvízdají v mlze u kanálu. |
 | **Saltmarsh** | V bibli a na mapě | Východní pobřežní přístav u Jižního moře | Přístav a překladiště napojené na východní železnici vedoucí k sektoru Grey Mill. | Místní zbrojovky a přístavní stráž daly jméno zákopové brokovnici *Saltmarsh Trench-Gun*. |
 | **Oakhaven** | Rozšíření světa | Tržní město v srdci obilných plání | Hlavní obilnice Concordu a centrum civilní balíkové pošty posílané na frontu. | Právě odtud chodí balíky s bílým chlebem a tvrdým sýrem, které se v zákopech dělí v kruhu. |
@@ -164,3 +164,8 @@ Klíčové námořní uzly mimo území obou hlavních válčících stran, kter
 | **Port Ember** | Neutrální ostrovní městský stát | Opevněný ostrov v Nordhaven Sound na křižovatce mořských tras | Neutrální ventil světa; uhelná burza, ocelárny a banky obchodující s oběma stranami. | Nikdo si ho nedovolí bombardovat, protože by zmrazil vlastní úvěry a zásobování. |
 | **Dhar Kesh** | Republika **Kharsun** | Jihozápadní pobřeží za Jižním mořem | Hlavní přístav bývalé kolonie Concordu; 3. 12. nabídnut Hegemonii jako základna výměnou za pušky. | Otevření přístavu lodím Hegemonie vytvořilo hrozbu nové jižní fronty v zádech Concordu. |
 | **Zahran** | Emirát **Zahran** | Jihovýchodní pobřeží za Jižním mořem (východně od Kharsunu) | Bohatý pouštní přístavní uzel; spojenec a dlužník Concordu, kterému Concord posílá zbraně a půjčky. | Ze zahranského přístavu vyplouvají lodě na pomoc Concordu; jeho armáda váže Kharsun v poušti. |
+
+## HLAVNÍ MĚSTA (doplněno 13. 12., pokyn uživatele; platí do budoucna, počítáme s nimi)
+
+* **Concord: Aldermere** je oficiální politické hlavní město a sídlo Ligy Concordu („the League“). Zasedají tu zástupci přístavních měst, prezident Elias Hale tu přednáší své projevy a Liga tu odhlasovala 30denní uzavření kanálu i válečné půjčky Zahranu.
+* **Hegemonie: Dornstein** je hlavní město: stará kamenná pevnost vysoko v severních horách, bezpečně mimo dostřel děl. Sídlí tu vrchní velení maršála Ludwiga von Brandta, hlavní štábní archiv i vojenská akademie. Sedí to k povaze vojensko-průmyslového „Stroje“. **Cinderfell** zůstává průmyslovým srdcem Hegemonie (hlavní vysoké pece), ne hlavním městem.

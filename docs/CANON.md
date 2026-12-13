@@ -65,3 +65,5 @@ Po každé nové věci (zpráva ze světa, příběh, video, nová postava, nov�
 - **2026-12-13: Domovská města vojáků jen z bible** (`docs/canon/CITIES.md`, katalog od uživatele: Hegemonie 13 měst, Concord 13, 3 neutrální přístavy). Seznamy v `story.json` `background.homesByFaction` (0 Hegemonie, 1 Concord), losuje `makeBackground`. Jednorázově přepsáno všem 2 707 vojákům včetně starých zápisů (`tools/migrate-cities.mjs`, výslovná výjimka z nedotknutelnosti deníků). Staré vymyšlené seznamy (Dunmarrow, Port Abel…) zrušeny; zůstaly jen ve zveřejněných videích a popiscích (nelze změnit).
 
 - **2026-12-13: Profese podle města** (`story.json` `background.tradesByCity`, 4 profese na město z popisu v `CITIES.md`; jen nově losovaní vojáci a nástupci, staří si profesi nechávají). Příloha měst přidána do `WORLD_BIBLE.md`.
+
+- **2026-12-13: Hlavní města** (doplněno do `WORLD_BIBLE.md` a `CITIES.md`, platí do budoucna): Concord = Aldermere (sídlo Ligy, tady mluví Hale), Hegemonie = Dornstein (vrchní velení maršála von Brandta, archiv, akademie); Cinderfell zůstává průmyslovým srdcem.
