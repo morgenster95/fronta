@@ -2289,6 +2289,26 @@
       "mediaDropped": [
         "reel_raiddef.mp4"
       ]
+    },
+    {
+      "id": "reel-front34",
+      "type": "reel",
+      "files": [
+        "reel_front34.mp4"
+      ],
+      "publishAt": "2026-12-13T20:51:00Z",
+      "caption": "Day 34. Iron at the front.\n\nThe first Hegemony tanks reached the line, and more are on the road. Marshal von Brandt: the Concord will now feel the strength of iron. President Hale says the allies kept their word, and the Concord guns are in place.\n\nIn the night, 209 Hegemony raiders crossed the wire. 53 Concord soldiers died in their trench; 25 raiders were lost. A Hegemony plane was shot down and the pilot did not get out.\n\n213 fell today (106 Hegemony, 107 Concord). 2,689 soldiers hold the line: 1,290 Hegemony, 1,399 Concord.\n\nComment HEGEMONY or CONCORD to enlist. Play free: mudandiron.app\n\n#pixelart #indiegame #ww1 #strategygame #gamedev",
+      "_note": "Day reel Day 34 (38 s): tanky, děla, noční raid, letadlo, padlí. Schváleno uživatelem 13. 12. („nasaď to teď hned“)."
+    },
+    {
+      "id": "story-reel-front34",
+      "type": "story",
+      "files": [
+        "reel_front34.mp4"
+      ],
+      "caption": "",
+      "publishAt": "2026-12-13T21:01:00Z",
+      "_note": "Story k položce reel-front34 (pravidlo: ke každé novince i story). "
     }
   ]
 }
