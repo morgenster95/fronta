@@ -64,7 +64,7 @@ export async function startDay34Reel({ cam, life, map, soldiers, tex, anims }) {
   const guns = (rear?.guns || []).filter((g) => g.f === 1);
 
   // trasa tanku: A) z parku v týlu kousek k cestě (úvod), B) u zákopu: příjezd z dálky, zastaví a pálí
-  const tx = hRef.x, yA = hMax + 48, yB = yA + 58;
+  const tx = hRef.x, yA = hMax + 52, yB = yA + 30;
   const A = park ? { x0: park.x + 190, y0: park.y + 6, y1: park.y + 140 } : null;
   const SHOTS = [0.4, 2.3, 4.1, 5.9, 7.7, 9.5].map((s) => tt.tank + 4.2 + s);
   const shellDone = new Set();
@@ -92,8 +92,8 @@ export async function startDay34Reel({ cam, life, map, soldiers, tex, anims }) {
   // kamera: park tanků v týlu → tank u zákopu → děla Concordu v týlu → raid na linii → letadlo → ztráty → výzva
   const g0 = guns[Math.floor(guns.length / 2)];
   const K = camPath([
-    ...(A ? [[0, park.x - 110, park.roadY + 90, 3.2], [tt.tank - 0.05, park.x + 130, park.roadY + 90, 3.2]] : [[0, tx, yA - 100, 3.2]]),
-    [tt.tank, tx, yA - 6, 2.7, 'cut'], [tt.tank + 4.0, tx, yB - 38, 2.7], [tt.guns - 0.05, tx, yB - 38, 2.7],
+    ...(A ? [[0, park.x - 30, park.roadY + 90, 3.2], [tt.tank - 0.05, park.x + 40, park.roadY + 90, 3.2]] : [[0, tx, yA - 100, 3.2]]),
+    [tt.tank, tx, yA - 6, 2.7, 'cut'], [tt.tank + 4.0, tx, yB - 30, 2.7], [tt.guns - 0.05, tx, yB - 30, 2.7],
     ...(g0 ? [[tt.guns, g0.x + 40, g0.y - 55, 3.2, 'cut'], [tt.raid - 0.05, g0.x + 80, g0.y - 55, 3.3]] : [[tt.guns, cRef.x, cRef.y - 14, 3.2, 'cut'], [tt.raid - 0.05, cRef.x + 40, cRef.y - 14, 3.2]]),
     [tt.raid, hRef.x, hMax + 70, 3, 'cut'], [tt.plane - 0.05, hRef.x, hMax + 190, 3],
     [tt.plane, hRef.x + 160, hMax - 30, 3, 'cut'], [tt.fell - 0.05, hRef.x + 200, hMax - 30, 3.1],
@@ -119,7 +119,7 @@ export async function startDay34Reel({ cam, life, map, soldiers, tex, anims }) {
     const sideOn = !!A && t < tt.tank;
     side.visible = sideOn;
     if (sideOn) {
-      const u = clamp01((t - 0.2) / (tt.tank - 0.3)), sx = park.x - 140 + 300 * u;
+      const u = clamp01((t - 0.2) / (tt.tank - 0.3)), sx = park.x - 50 + 100 * u;
       side.x = Math.round(sx); side.y = Math.round(park.roadY + 4 + (Math.floor(t * 11) % 2 ? 0.5 : -0.5)); side.zIndex = side.y;
       side.texture = sideDrive[Math.floor(sx / 5) % 8 + 1];
     }
