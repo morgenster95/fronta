@@ -1176,5 +1176,10 @@
     "cmd": "worldTopic",
     "topic": "machinesArrive",
     "_note": "uživatel 13. 12.: Hegemonie přivezla první stroje (tanky) a další jedou, Concord dostal děla, Zahran dál zásobuje; maršál: Concord pocítí sílu železa"
+  },
+  {
+    "id": "skipwait-edheadl-20261213",
+    "cmd": "skipTransferWait",
+    "handle": "edheadl"
   }
 ]

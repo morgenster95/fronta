@@ -191,6 +191,10 @@ async function main() {
         if (v) v.to = Math.min(v.to, state.day);
         console.log(`🛡 bezpečnější týden ${c.id_obj} ukončen: ${v ? `to = ${v.to}` : 'kóta nenalezena'}`);
       }
+      if (c.cmd === 'skipTransferWait') { // jednorázová výjimka na pokyn uživatele (13. 12., edheadl se spletl): čekající převelení se provede bez 7denní lhůty
+        const x = state.soldiers.find((o) => o.handle === c.handle); if (x && x.pendingRole) x.heirRole = true;
+        console.log(`⇄ výjimka z lhůty převelení @${c.handle}: ${x?.pendingRole || 'žádné čekající převelení'}`);
+      }
       if (c.cmd === 'worldTopic') { (state.worldQueue ||= []).push(c.topic); console.log(`📰 téma ze světa ve frontě: ${c.topic}`); }
       if (c.cmd === 'fixEntry') { // oprava jednoho zápisu v deníku vojáka (jen na výslovný pokyn uživatele; výjimka z nedotknutelných deníků)
         const x = state.soldiers.find((y) => y.handle === c.handle);
