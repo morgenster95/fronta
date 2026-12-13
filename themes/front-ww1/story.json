@@ -5578,6 +5578,30 @@
             "The thirty days are over"
           ]
         }
+      },
+      "machinesArrive": {
+        "multi": true,
+        "vane": {
+          "t": [
+            "Marshal von Brandt had one order read out at every post. The first machines of the Hegemony have reached the front, he said, and more are on the road. He gave no number. \"The Concord will now feel the strength of iron,\" he said. \"It is the work of our factories, and they are ready to pour out more machines.\""
+          ],
+          "h": []
+        },
+        "hale": {
+          "t": [
+            "President Hale told the league that the guns have reached the front. The convoys crossed the sea, and the iron from Port Ember did not wait in the harbor. He thanked Zahran, whose ships and port keep the supplies moving, and said Zahran will go on helping. \"The marshal has machines,\" he said. \"We have guns, friends, and each other.\""
+          ],
+          "h": []
+        },
+        "wray": {
+          "t": [
+            "Our correspondent saw both sides of the delivery. In the Hegemony's rear, men in grease-black coats stand around the first machines. In the Concord's rear, new guns sit in fresh pits, and the crates are still stacked in the snow. Both capitals call it the answer. The men in the trenches say they will wait and see what it changes. The mud is the same on both sides."
+          ],
+          "h": [
+            "Machines and guns reach the front",
+            "Iron on both sides"
+          ]
+        }
       }
     },
     "quotes": {
