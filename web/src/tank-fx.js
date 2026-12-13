@@ -16,7 +16,7 @@ const TOTAL = CYCLE.reduce((a, c) => a + c[1], 0);
 const ease = (u) => u * u * (3 - 2 * u);
 // animace z PixelLabu (10. 12.): pás 9 snímků, snímek 0 = tank v klidu; plátno je větší než statický sprite,
 // kotva drží tank na stejném místě (Hegemonie zepředu vložena na 9,4 do 64×80, Concord zezadu na 7,20 do 64×72)
-const ANIM = { 0: { w: 64, h: 80, anchor: [(9 + 22.5) / 64, (4 + 33.5) / 80] }, 1: { w: 64, h: 72, anchor: [(7 + 25) / 64, (20 + 24.5) / 72] } };
+const ANIM = { 0: { w: 64, h: 80, anchor: [0.5, 0.5] }, 1: { w: 64, h: 72, anchor: [(7 + 25) / 64, (20 + 24.5) / 72] } };
 const strip = (t, w) => Array.from({ length: 9 }, (_, i) => new Texture({ source: t.source, frame: new Rectangle(i * w, 0, w, t.height) }));
 
 export function initTankFx({ world, roster, map, theme, openX0, openX1 }) {
@@ -54,7 +54,7 @@ export function initTankFx({ world, roster, map, theme, openX0, openX1 }) {
     if (view === av) Promise.all(['fire', 'drive'].map((a) => loadTexture(`/assets/props/tank_${NAME[f]}_${view}_${a}.png`))).then(([fi, dr]) => {
       k0.anim = { fire: strip(fi, A.w), drive: strip(dr, A.w) }; body.anchor.set(...A.anchor); body.texture = k0.anim.fire[0];
     }).catch(() => {});
-    tanks.push({ k0, tw: f === 0 ? 45 : 50, th: f === 0 ? 67 : 49, // rozměry tanku bez okraje plátna animace (stín, prach, výfuk)
+    tanks.push({ k0, tw: f === 0 ? 48 : 50, th: f === 0 ? 68 : 49, // rozměry tanku bez okraje plátna animace (stín, prach, výfuk)
       f, e, x, Y, toEnemy, view, shadow, body, fx, t0: (Math.round(x) * 53) % 9000, puffs: [], nextShot: 0, nextMg: 1200, mgBurst: 0, mgNext: 0, recoil: 0, flash: 0, mgFlash: 0, dust: 0, id: 200 + f });
   }
   let last = 0;

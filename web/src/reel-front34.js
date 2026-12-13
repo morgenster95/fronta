@@ -55,7 +55,7 @@ export async function startDay34Reel({ cam, life, map, soldiers, tex, anims }) {
   const [tdr, tfi, tsd] = await Promise.all(['tank_heg_front_drive', 'tank_heg_front_fire', 'tank_heg_side_drive_v2'].map((n) => loadTexture(`/assets/props/${n}.png`)));
   const drive = stripOf(tdr, 64), fire = stripOf(tfi, 64), sideDrive = stripOf(tsd, 120);
   const side = new Sprite(sideDrive[0]); side.anchor.set(0.5, 0.62); // úvod: tank jede po cestě v týlu z boku (bokorys), nikdy přes zákopy
-  const tank = new Sprite(fire[0]); tank.anchor.set((9 + 22.5) / 64, (4 + 33.5) / 80);
+  const tank = new Sprite(fire[0]); tank.anchor.set(0.5, 0.5);
   const shadow = new Graphics();
   const dust = new Graphics();
   const puffs = [];

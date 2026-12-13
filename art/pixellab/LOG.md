@@ -188,3 +188,6 @@ Animace (animate_image, 1 gen.): `ars_armoredcar_con_drive_v2`, `ars_staffcar_co
 
 ## 2026-12-13 · Boční tank Hegemonie v2 (herní měřítko, 72×40)
 - `art/cine/tank_heg_side_v2.png` (5 gen.), animace jízdy `art/anim/tank_heg_side_drive_v2` (1 gen.), pás `web/public/assets/props/tank_heg_side_drive_v2.png` (9×120×68). Starý bokorys (117×54) byl proti čelnímu tanku (67 px) obrovský. Použito v reelu front34 (úvod).
+
+## 2026-12-13 · Čelní tank Hegemonie v2 (poklop, střílny, hlaveň)
+- `art/cine/tank_heg_front_v2.png` (48×68, 5 gen.), `art/anim/tank_heg_front_drive_v2` + `_fire_v2` (po 1 gen.). Nahrazuje herní `tank_heg_front*.png` (jízda: střílny v 8 snímcích dosazeny ze snímku 0 kvůli modrým artefaktům). Kotva animací [0.5, 0.5] (tank-fx.js, reel-front34).
