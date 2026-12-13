@@ -5916,6 +5916,24 @@
     "The ground opened without a sound at first. {name} was at {sector}, and the mine took {him} with the whole stretch of trench. Only the crater is left.",
     "The enemy had dug under {sector} for days. When the mine went up, {name} did not have time to run. The squad stood at the edge of the crater and said nothing."
   ],
+  "treatedByLight": [
+    "{target}, a stretcher bearer, cleaned and wrapped the wound of {name}. {name} will remember who tied the knot.",
+    "{target} found {name} in the trench and bandaged the wound. 'Keep it dry,' {target} said. {name} nodded and meant to say thanks.",
+    "A stretcher bearer named {target} dressed the wound of {name} before the next shell came. {name} owes {target} a cup of tea.",
+    "{name} sat still while {target} cleaned the wound and wrapped it tight. {name} asked for a name. It was {target}."
+  ],
+  "treatedByHeavy": [
+    "{target}, a stretcher bearer, knelt beside {name} in the mud and stopped the bleeding. {name} will not forget the face, or the name: {target}.",
+    "The wound of {name} was bad. {target} worked on it with steady hands and kept talking the whole time. {name} remembers every word.",
+    "{target} wrapped the wound of {name} and called for a stretcher. Without that dressing, {name} would not have lasted. {name} knows it.",
+    "{name} was hurt badly. A stretcher bearer, {target}, got to the wound first and held on. {name} owes {target} more than thanks."
+  ],
+  "treatedByCrit": [
+    "{name} remembers little of it. Someone held the wound shut and kept talking. Later {name} learned the name: {target}, a stretcher bearer.",
+    "The world went dim for {name}. {target} stayed, pressed down on the wound and did not let go until the stretcher came.",
+    "{name} was close to the end. {target}, a stretcher bearer, would not give up on {name}, and is the reason the diary goes on.",
+    "{target} dragged {name} out of the line of fire and worked on the wound for a long time. {name} lives because of it."
+  ],
   "medicPatientLight": [
     "{name} cleaned a cut on the arm of {target}. 'Will I get a ribbon for this?' 'You'll get a clean bandage. Same thing out here.'",
     "{name} wrapped the hand of {target} and tied the knot tight. 'Keep it dry.' 'In this trench?' 'Then keep it less wet.'",

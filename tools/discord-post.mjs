@@ -8,6 +8,6 @@ const f = 'data/discord-post.json', job = JSON.parse(fs.readFileSync(f, 'utf8'))
 if (job.sent) { console.log('už odesláno'); process.exit(0); }
 const ch = (await api('GET', `/guilds/${G}/channels`)).find((c) => c.type === 0 && c.name === job.channel);
 if (!ch) { console.error('kanál nenalezen:', job.channel); process.exit(1); }
-await api('POST', `/channels/${ch.id}/messages`, { content: job.text, allowed_mentions: { parse: [] } });
+for (const text of job.texts || [job.text]) await api('POST', `/channels/${ch.id}/messages`, { content: text, allowed_mentions: { parse: [] } });
 job.sent = new Date().toISOString(); fs.writeFileSync(f, JSON.stringify(job, null, 1));
 console.log('odesláno do', job.channel);

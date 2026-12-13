@@ -905,3 +905,6 @@ Místo seznamu: ohrádka (plot) pro každý rod přímo na mapě, `initMapCemete
 ## 2026-12-13 · Lhůta převelení nezačíná u nástupce (NASAZENO)
 - Převelení se provádí při každém běhu smyčky (~5 min), ne až při tahu; čekání je jen 7denní lhůta od posledního skutečného převelení z karty.
 - Nově: role zděděná nástupcem (`transferDay` = den nástupu) lhůtu NEZAČÍNÁ (`coolFrom` v `engine/roster.js`); nástupce se může převelit hned. Důvod: edheadl (kaplan) po smrti předchůdce čekal 7 dní a byl zmatený. Web (`nextTransfer`) počítá stejně.
+
+## 2026-12-13: Kdo koho ošetřil je v deníku raněného (NASAZENO, nápad z Discordu #ideas)
+Když medik/nosič poprvé ošetří raněného (péče > 0), raněný dostane jednou za zranění zápis „{medik} ... ošetřil ránu“ (`treatedByLight/Heavy/Crit` v `story.json`, `s.wound.savedBy`, `engine/battle.js`). Medik už měl zápis s pacientem (`medicPatient*`). Důvod: osobní vděčnost, hráči nevěděli, kdo je zachránil.

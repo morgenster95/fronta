@@ -747,6 +747,8 @@ export function battleTick(state, theme, story, day, ctx = {}) {
       if (g > 0 && medics.length) {
         const m = medics[Math.floor(rngFor(s.id, 'medic', day)() * medics.length)];
         m.treated = (m.treated || 0) + 1;
+        // 13. 12. (Discord): kdo raněného ošetřil, je jednou za zranění v deníku RANĚNÉHO (osobní vděčnost)
+        if (!s.wound.savedBy && story['treatedBy' + {light:'Light',heavy:'Heavy',crit:'Crit'}[s.wound.sev]]) { s.wound.savedBy = m.handle; addEntry(s, day, eventEntry('treatedBy' + { light: 'Light', heavy: 'Heavy', crit: 'Crit' }[s.wound.sev], s, day, theme, story, { target: m.name }, today)); }
         if (!patientOf.has(m.id)) patientOf.set(m.id, s); // 9. 12. (Discord): nosič má v deníku rozhovor s jedním konkrétním pacientem dne
         if (cfg.nick?.medicAt && m.treated === cfg.nick.medicAt) nickCands.push({ s: m, kind: 'medic' });
         gainXp(theme, m, cfg.xp.gain.treat * g);
