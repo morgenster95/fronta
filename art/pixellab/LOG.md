@@ -203,3 +203,6 @@ Animace (animate_image, 1 gen.): `ars_armoredcar_con_drive_v2`, `ars_staffcar_co
 
 ## 2026-12-13 · Čelní tank Hegemonie v7 (z v2, rovný spodek, 5 gen.)
 - `art/cine/tank_heg_front_v7.png` (48×68): v2 s rovnými boky a pásy až dolů (nezužuje se). Čeká na schválení, animace jízdy/výstřelu až potom (2 gen.).
+
+## 2026-12-13 · Čelní tank Hegemonie ve hře = v7 + nové animace (8 gen. celkem s boční zkouškou)
+- Ve hře `tank_heg_front*.png` = v7 (rovný spodek) a animace jízdy/výstřelu `art/anim/tank_heg_front_{drive,fire}_v7` (po 1 gen.). Boční tank zůstává `tank_heg_side_v2` (zavřený poklop); `tank_heg_side_v3` (5 gen.) dopadl hůř (artefakty u poklopu), nepoužito.
