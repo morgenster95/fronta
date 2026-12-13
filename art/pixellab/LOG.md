@@ -178,3 +178,7 @@ VYŘAZENO: arch `ars_sheet_weapons` 208×140 (minomet a světlomety 2–3× vět
 Animace (`art/anim/ars_*`, animate_image, 1 generace za kus): výstřel houfnic, protiletadlových děl a minometu, jízda obrněných aut, sanitek a štábních aut, houpání balonů.
 Drobnosti: `ars_aa_heg_fire` snímek 3 a `tank_heg_side_fire` snímek 2 sahají na okraj plátna (záblesk, kouř), před nasazením ořezat nebo zvětšit plátno.
 Přehled: `marketing/mockups/arsenal.gif`. Celkem dnes ~95 generací (279 → 181, část spotřeboval jiný projekt na stejném účtu).
+
+## Opravy arzenálu (13. 12. 2026, uživatel označil „need fix“)
+Statické (create_image_pro_flash, 5 gen.): `ars_armoredcar_con_v2`, `ars_staffcar_con_v2`, `ars_staffcar_heg_v2` (příčina 3 kol: v promptu byl „spare wheel on the side“; nově „EXACTLY TWO wheels, no spare wheel“, hlava vojáka u Hegemonie), `ars_howitzer_heg_v2` (zahozeno: hlaveň nahoru) a `ars_howitzer_heg_v3` (shora, hlaveň dolů k divákovi).
+Animace (animate_image, 1 gen.): `ars_armoredcar_con_drive_v2`, `ars_staffcar_con_drive_v2`, `ars_staffcar_heg_drive_v2`, `ars_ambulance_con_drive_v2` (pevná karoserie a střecha), `ars_railgun_heg_fire` (nové), `ars_howitzer_heg_fire_v3`. Celkem 26 generací. Čeká na schválení (kontrolní stránka, kolekce `reviews`).
