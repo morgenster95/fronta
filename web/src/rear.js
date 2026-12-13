@@ -35,7 +35,7 @@ export async function initRear({ world, anchor, map, theme, tex, anims, openX0, 
   layer.sortableChildren = true;
   const nGuns = Number(q.get('guns') || theme.rear?.guns || 4);
   const tankPark = !q.has('notankpark') && theme.rear?.tankPark !== false; // park tanků je ve výchozím stavu zapnutý (12. 12., uživatel: tanky tam měly být)
-  const walkers = [], idlers = [], guns = [];
+  const walkers = [], idlers = [], guns = [], info = {}; // info: pro Day reel (poloha parku tanků)
   const W0 = openX0 + 60, W1 = openX1 - 60;
 
   for (let f = 0; f < 2; f++) {
@@ -131,6 +131,7 @@ export async function initRear({ world, anchor, map, theme, tex, anims, openX0, 
     if (tankPark && f === 0) { // zatím jen Hegemonie (uživatel 12. 12.): tanky stojí a mechanici na nich pracují
       const tx0 = (W0 + W1) / 2 + (f === 0 ? 520 : -520);
       const tY = Y(330);
+      info.tank = { x: tx0, y: tY, roadY };
       trample(tx0 - 160, tY - 100, tx0 + 160, tY + 40, 0.42);
       // stopy pásů od parku k cestě
       for (const ox of [-90, 0, 90]) for (let d = 0; d < Math.abs(tY - roadY) - 20; d += 4) { const yy = f === 0 ? tY + 8 + d : tY - 70 - d; g.rect(tx0 + ox - 19, yy, 5, 2).fill({ color: C.d, alpha: 0.45 }).rect(tx0 + ox + 14, yy, 5, 2).fill({ color: C.d, alpha: 0.45 }); }
@@ -183,5 +184,5 @@ export async function initRear({ world, anchor, map, theme, tex, anims, openX0, 
       if (g.puffs) g.puffs = g.puffs.filter((p) => p.a > 0);
     }
   }
-  return { update };
+  return { update, guns, info };
 }

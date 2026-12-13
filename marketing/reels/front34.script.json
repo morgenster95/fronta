@@ -1,0 +1,51 @@
+{
+ "seconds": 46,
+ "auto": true,
+ "drums": [
+  "day",
+  [],
+  "cta"
+ ],
+ "lines": [
+  [
+   0.3,
+   "Day thirty-four. The first machines reached the front.",
+   "day"
+  ],
+  [
+   0,
+   "The Hegemony tanks are here, and more are on the road.",
+   "tank"
+  ],
+  [
+   0,
+   "The marshal promised that the Concord will now feel the strength of iron.",
+   "marshal"
+  ],
+  [
+   0,
+   "The Concord has its guns in place. President Hale says the allies kept their word.",
+   "guns"
+  ],
+  [
+   0,
+   "At night, two hundred nine Hegemony raiders crossed the wire. Fifty-three Concord soldiers died in their trench.",
+   "raid"
+  ],
+  [
+   0,
+   "A Hegemony plane was shot down. The pilot did not get out.",
+   "plane"
+  ],
+  [
+   0,
+   "One hundred six Hegemony soldiers fell today. One hundred seven from the Concord.",
+   "fell"
+  ],
+  [
+   0,
+   "Comment Concord, or Hegemony. Link in bio.",
+   "cta"
+  ]
+ ]
+}

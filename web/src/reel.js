@@ -329,6 +329,14 @@ export function startReel({ name, app, cam, life, map, theme, soldiers, ui, tick
       window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
     });
   }
+  if (name === 'front34') {
+    // Day reel Day 34 (13. 12.): první stroje Hegemonie, děla Concordu v týlu, raid, ztráty (reel-front34.js)
+    return import('./reel-front34.js').then(async ({ startDay34Reel }) => {
+      await startDay34Reel({ cam, life, map, theme, soldiers, tex, anims });
+      const frame = window.__reel.frame;
+      window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
+    });
+  }
   if (name === 'front33') {
     // Day reel Day 33 (12. 12.): plyn + raid × defend (reel-raiddef.js s předehrou)
     return import('./reel-raiddef.js').then(async ({ startRaidDefReel }) => {
