@@ -18,6 +18,13 @@ export async function initRear({ world, anchor, map, theme, tex, anims, openX0, 
   const load = (n) => loadTexture(`/assets/props/${n}.png${V}`).catch(() => null);
   const names = ['gun_pit', 'gun_heg', 'gun_con', 'rear_crates', 'rear_limber', 'rear_kitchen', 'rear_drums', 'rear_pole', 'tank_heg_front', 'tank_con_back', 'truck_heg', 'truck_con'];
   const P = Object.fromEntries(await Promise.all(names.map(async (n) => [n, await load(n)])));
+  // bedny a sudy v kódu ve správném měřítku (12. 12., uživatel: původní byly ~1,7× moc velké; 1 px = 5,8 cm): bedna 0,7×0,5 m = 12×9 px, sud 0,55×0,85 m = 9×14 px
+  const mk = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); draw((col, x, y, ww = 1, hh = 1) => { g.fillStyle = col; g.fillRect(x, y, ww, hh); }); return Texture.from(c); };
+  const hex = (n) => `#${n.toString(16).padStart(6, '0')}`;
+  const crate = (r, x, y) => { r(hex(C.ink), x, y, 12, 9); r(hex(C.m3), x + 1, y + 1, 10, 7); r(hex(C.sand), x + 1, y + 1, 10, 1); r(hex(C.m2), x + 1, y + 4, 10, 1); r(hex(C.m1), x + 5, y + 1, 1, 7); r(hex(C.bone), x + 8, y + 3, 2, 1); r(hex(C.rust), x + 2, y + 2, 2, 1); };
+  P.rear_crates = mk(26, 19, (r) => { crate(r, 0, 10); crate(r, 14, 10); crate(r, 7, 1); });
+  const drum = (r, x, y) => { r(hex(C.ink), x, y, 9, 14); r(hex(C.olive2), x + 1, y + 1, 7, 12); r(hex(C.olive), x + 1, y + 1, 2, 12); r(hex(C.steel2), x + 1, y + 3, 7, 1); r(hex(C.steel2), x + 1, y + 10, 7, 1); r(hex(C.ink), x + 1, y, 7, 1); r(hex(C.grey), x + 2, y + 1, 5, 1); };
+  P.rear_drums = mk(20, 19, (r) => { drum(r, 0, 5); drum(r, 10, 5); drum(r, 5, 0); });
   // pásy animací vozidel (9 snímků, convoy.js): točí se kola, kůň kráčí
   const sheet = async (n) => { const t = await load(`${n}_anim`); if (!t) return P[n] ? [P[n]] : null; const w = t.width / 9; return Array.from({ length: 9 }, (_, i) => new Texture({ source: t.source, frame: new Rectangle(i * w, 0, w, t.height) })); };
   const [truckH, truckC, cart] = await Promise.all(['truck_heg', 'truck_con', 'cart_horse'].map(sheet));
@@ -27,7 +34,7 @@ export async function initRear({ world, anchor, map, theme, tex, anims, openX0, 
   world.addChildAt(layer, world.getChildIndex(ground) + 1);
   layer.sortableChildren = true;
   const nGuns = Number(q.get('guns') || theme.rear?.guns || 4);
-  const tankPark = q.has('tankpark') || !!theme.rear?.tankPark;
+  const tankPark = !q.has('notankpark') && theme.rear?.tankPark !== false; // park tanků je ve výchozím stavu zapnutý (12. 12., uživatel: tanky tam měly být)
   const walkers = [], idlers = [], guns = [];
   const W0 = openX0 + 60, W1 = openX1 - 60;
 

@@ -368,17 +368,20 @@ function drawDebris(ctx, px, py, seed) {
 
 // Přehledová textura: 1 px na dlaždici (pro velké oddálení)
 export function paintOverview(map, snow = 0) {
+  const R = map.rear || 0; // týl za nemocnicemi (12. 12.): přehledový podklad (sníh, bahno) i v pásu nad a pod mapou, ne tmavá díra
   const canvas = document.createElement('canvas');
   canvas.width = map.W;
-  canvas.height = map.H;
+  canvas.height = map.H + 2 * R;
   const ctx = canvas.getContext('2d');
-  const img = ctx.createImageData(map.W, map.H);
+  const img = ctx.createImageData(map.W, map.H + 2 * R);
   const col = { [T.MUD]: 3, [T.NML]: 2, [T.TRENCH]: 0, [T.PARAPET]: 6, [T.CRATER]: 1, [T.WATER]: 17, [T.WIRE]: 1, [T.DUGOUT]: 0 };
-  for (let i = 0; i < map.grid.length; i++) {
-    const t = map.grid[i];
+  const n = map.W * (map.H + 2 * R);
+  for (let i = 0; i < n; i++) {
+    const x = i % map.W, y = ((i / map.W) | 0) - R;
+    const t = y < 0 || y >= map.H ? T.MUD : map.grid[y * map.W + x];
     let p = PAL[col[t] ?? 3];
     if (snow > 0 && t !== T.TRENCH && t !== T.DUGOUT) { // zima: zem prosvítá podle pokrytí sněhem
-      const x = i % map.W, y = (i / map.W) | 0, nml = t === T.NML || t === T.WIRE || t === T.CRATER;
+      const nml = t === T.NML || t === T.WIRE || t === T.CRATER;
       if (vnoise(x / 7, y / 5, 35) * 0.8 + vnoise(x / 2, y / 2, 37) * 0.2 < snow * (nml ? 0.85 : 1.1)) p = PAL[vnoise(x / 9, y / 6, 36) > 0.5 ? 24 : 25];
     }
     img.data[i * 4] = p[0]; img.data[i * 4 + 1] = p[1]; img.data[i * 4 + 2] = p[2]; img.data[i * 4 + 3] = 255;

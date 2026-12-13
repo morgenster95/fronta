@@ -219,7 +219,7 @@ async function boot() {
   const world = new Container();
   app.stage.addChild(world);
   const overview = new Sprite(Texture.from(paintOverview(map, winter.snow)));
-  overview.scale.set(map.tile);
+  overview.scale.set(map.tile); overview.y = -rearPx; // včetně pásu týlu (map.rear)
   world.addChild(overview);
   const terrainLayer = new Container();
   world.addChild(terrainLayer);

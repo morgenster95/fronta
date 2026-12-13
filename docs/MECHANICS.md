@@ -895,3 +895,5 @@ Místo seznamu: ohrádka (plot) pro každý rod přímo na mapě, `initMapCemete
 **12. 12. Hřbitov: optimalizace.** Hroby, strom a kostel jsou v jednom atlasu `web/public/assets/graves/atlas.png` + `atlas.json` (`python tools/make-grave-atlas.py`, po změně hrobů spustit a commitnout; workflow `atlas` ho nehlídá), jmenovky jsou `BitmapText` (sdílená textura) a pozemky se kreslí až když jsou vidět (`refresh()` v `web/src/cemetery-map.js`).
 
 **12. 12. Hřbitov se aktualizuje sám:** `cemetery.json` se přepisuje při každém běhu smyčky (`writePublic`), tedy hned po denním tahu ve 13:00 UTC přibudou nové hroby a pozemky. Otevřená stránka si data po 5 minutách při dalším otevření hřbitova stáhne znovu a pozemky se přestaví.
+
+**12. 12. Týl (`web/src/rear.js`, stále jen skrytý náhled `/?rear=1`):** opraveno měřítko beden a sudů (kreslené v kódu 12×9 px bedna, 9×14 px sud, protože PixelLab verze byly ~1,7× větší než podle 1 px = 5,8 cm), park tanků je ve výchozím stavu zapnutý (vypnout `&notankpark`), a přehledový podklad (`paintOverview`) teď kryje i pás týlu, takže při oddálení není nad a pod mapou tmavá díra, ale sníh/bahno jako na mapě.
