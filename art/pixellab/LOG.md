@@ -185,3 +185,6 @@ Animace (animate_image, 1 gen.): `ars_armoredcar_con_drive_v2`, `ars_staffcar_co
 
 ## 2026-12-13 · Obrněné auto Hegemonie v4 (WW1 styl, 2 kola, nýty, šikmé pláty)
 - `art/cine/ars_armoredcar_heg_v4.png` (96×48, 5 gen.), animace `art/anim/ars_armoredcar_heg_drive_v4` (1 gen.). V3 zamítnuto uživatelem („není pěkné“). Zatím jen na skladě, ne ve hře.
+
+## 2026-12-13 · Boční tank Hegemonie v2 (herní měřítko, 72×40)
+- `art/cine/tank_heg_side_v2.png` (5 gen.), animace jízdy `art/anim/tank_heg_side_drive_v2` (1 gen.), pás `web/public/assets/props/tank_heg_side_drive_v2.png` (9×120×68). Starý bokorys (117×54) byl proti čelnímu tanku (67 px) obrovský. Použito v reelu front34 (úvod).

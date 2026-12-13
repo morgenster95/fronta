@@ -52,9 +52,9 @@ export async function startDay34Reel({ cam, life, map, soldiers, tex, anims }) {
   fight.update(0);
 
   // tank Hegemonie zepředu (jede k nepříteli, na jih): animace z PixelLabu, pás 9 snímků 64×80, kotva jako v tank-fx.js
-  const [tdr, tfi, tsd] = await Promise.all(['tank_heg_front_drive', 'tank_heg_front_fire', 'tank_heg_side_drive'].map((n) => loadTexture(`/assets/props/${n}.png`)));
-  const drive = stripOf(tdr, 64), fire = stripOf(tfi, 64), sideDrive = stripOf(tsd, 128);
-  const side = new Sprite(sideDrive[0]); side.anchor.set(0.5, 0.6); // úvod: tank jede po cestě v týlu z boku (bokorys), nikdy přes zákopy
+  const [tdr, tfi, tsd] = await Promise.all(['tank_heg_front_drive', 'tank_heg_front_fire', 'tank_heg_side_drive_v2'].map((n) => loadTexture(`/assets/props/${n}.png`)));
+  const drive = stripOf(tdr, 64), fire = stripOf(tfi, 64), sideDrive = stripOf(tsd, 120);
+  const side = new Sprite(sideDrive[0]); side.anchor.set(0.5, 0.62); // úvod: tank jede po cestě v týlu z boku (bokorys), nikdy přes zákopy
   const tank = new Sprite(fire[0]); tank.anchor.set((9 + 22.5) / 64, (4 + 33.5) / 80);
   const shadow = new Graphics();
   const dust = new Graphics();
@@ -64,7 +64,7 @@ export async function startDay34Reel({ cam, life, map, soldiers, tex, anims }) {
   const guns = (rear?.guns || []).filter((g) => g.f === 1);
 
   // trasa tanku: A) z parku v týlu kousek k cestě (úvod), B) u zákopu: příjezd z dálky, zastaví a pálí
-  const tx = hRef.x, yA = hMax + 38, yB = yA + 58;
+  const tx = hRef.x, yA = hMax + 48, yB = yA + 58;
   const A = park ? { x0: park.x + 190, y0: park.y + 6, y1: park.y + 140 } : null;
   const SHOTS = [0.4, 2.3, 4.1, 5.9, 7.7, 9.5].map((s) => tt.tank + 4.2 + s);
   const shellDone = new Set();
@@ -92,7 +92,7 @@ export async function startDay34Reel({ cam, life, map, soldiers, tex, anims }) {
   // kamera: park tanků v týlu → tank u zákopu → děla Concordu v týlu → raid na linii → letadlo → ztráty → výzva
   const g0 = guns[Math.floor(guns.length / 2)];
   const K = camPath([
-    ...(A ? [[0, park.x - 110, park.roadY + 105, 2.4], [tt.tank - 0.05, park.x + 130, park.roadY + 105, 2.4]] : [[0, tx, yA - 100, 3.2]]),
+    ...(A ? [[0, park.x - 110, park.roadY + 90, 3.2], [tt.tank - 0.05, park.x + 130, park.roadY + 90, 3.2]] : [[0, tx, yA - 100, 3.2]]),
     [tt.tank, tx, yA - 6, 2.7, 'cut'], [tt.tank + 4.0, tx, yB - 38, 2.7], [tt.guns - 0.05, tx, yB - 38, 2.7],
     ...(g0 ? [[tt.guns, g0.x + 40, g0.y - 55, 3.2, 'cut'], [tt.raid - 0.05, g0.x + 80, g0.y - 55, 3.3]] : [[tt.guns, cRef.x, cRef.y - 14, 3.2, 'cut'], [tt.raid - 0.05, cRef.x + 40, cRef.y - 14, 3.2]]),
     [tt.raid, hRef.x, hMax + 70, 3, 'cut'], [tt.plane - 0.05, hRef.x, hMax + 190, 3],
@@ -121,7 +121,7 @@ export async function startDay34Reel({ cam, life, map, soldiers, tex, anims }) {
     if (sideOn) {
       const u = clamp01((t - 0.2) / (tt.tank - 0.3)), sx = park.x - 140 + 300 * u;
       side.x = Math.round(sx); side.y = Math.round(park.roadY + 4 + (Math.floor(t * 11) % 2 ? 0.5 : -0.5)); side.zIndex = side.y;
-      side.texture = sideDrive[Math.floor(sx / 7) % 8 + 1];
+      side.texture = sideDrive[Math.floor(sx / 5) % 8 + 1];
     }
     tank.visible = shadow.visible = dust.visible = tvis;
     if (tvis) {
