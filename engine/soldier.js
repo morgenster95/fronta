@@ -289,7 +289,7 @@ export function heir(s, day, theme, story, today = null) {
     fallen: [...(s.fallen || []), prev],
     arc: null,
     arcsDone: [],
-    bg: s.bg ? { ...makeBackground({ id: `${s.id}#${gen}` }, story), home: s.bg.home } : undefined,
+    bg: s.bg ? makeBackground({ id: `${s.id}#${gen}`, faction: s.faction }, story, s.bg.home) : undefined,
     record: [...s.record], // deník rodu pokračuje: zápisy padlého se nikdy nemažou
     recFrom: s.record.length,
     ...(s.cards?.length ? { cards: [...s.cards] } : {}), // sběratelské kartičky patří rodu (engine/cards.js)

@@ -3246,6 +3246,164 @@
     "As one of the first hundred volunteers, {name} received the First Wave ribbon. A neighbour lent the needle and supervised every stitch."
   ],
   "background": {
+    "tradesByCity": {
+      "Brenhold": [
+            "sailor",
+            "dockhand",
+            "rope maker",
+            "shipwright"
+      ],
+      "Cinderfell": [
+            "steelworker",
+            "furnace man",
+            "foundry hand",
+            "crane driver"
+      ],
+      "Hollenwerk": [
+            "machinist",
+            "railway signalman",
+            "factory hand",
+            "riveter"
+      ],
+      "Kaltmark": [
+            "coal miner",
+            "pit pony driver",
+            "miner's boy",
+            "coke burner"
+      ],
+      "Stahlberg": [
+            "gun founder",
+            "shell turner",
+            "gunsmith",
+            "range hand"
+      ],
+      "Eisenbruck": [
+            "shunter",
+            "railway porter",
+            "bridge keeper",
+            "signalman"
+      ],
+      "Kohlfeld": [
+            "chemist's assistant",
+            "powder mixer",
+            "boiler hand",
+            "surface miner"
+      ],
+      "Valkenried": [
+            "watchmaker",
+            "clockmaker",
+            "lens grinder",
+            "dial maker"
+      ],
+      "Rosthaven": [
+            "welder",
+            "shipwright",
+            "dock welder",
+            "boat caulker"
+      ],
+      "Dornstein": [
+            "clerk",
+            "schoolteacher",
+            "map clerk",
+            "bugler"
+      ],
+      "Grimwald": [
+            "sawyer",
+            "lumberjack",
+            "paper mill hand",
+            "carpenter"
+      ],
+      "Ostwall": [
+            "grain porter",
+            "railway guard",
+            "mill hand",
+            "cart driver"
+      ],
+      "Hardenberg": [
+            "drill clerk",
+            "bootmaker",
+            "stable hand",
+            "quartermaster's boy"
+      ],
+      "Aldermere": [
+            "dock clerk",
+            "tram conductor",
+            "printer's apprentice",
+            "harbour clerk"
+      ],
+      "Fenwick": [
+            "sailor",
+            "ferryman",
+            "ship's cook",
+            "boatman"
+      ],
+      "Saltmarsh": [
+            "dockhand",
+            "gun fitter",
+            "salt raker",
+            "harbour guard"
+      ],
+      "Oakhaven": [
+            "farmhand",
+            "grain dealer",
+            "postman",
+            "baker"
+      ],
+      "Whitstead": [
+            "bank clerk",
+            "bookkeeper",
+            "customs clerk",
+            "ledger boy"
+      ],
+      "Weybridge": [
+            "medical student",
+            "hospital orderly",
+            "wagon driver",
+            "dispensary boy"
+      ],
+      "Barrowport": [
+            "stevedore",
+            "crane hand",
+            "cargo hand",
+            "dock clerk"
+      ],
+      "Copperwick": [
+            "brass founder",
+            "telephone mechanic",
+            "lantern maker",
+            "tinsmith"
+      ],
+      "Mirefield": [
+            "ditch digger",
+            "drainage man",
+            "peat cutter",
+            "farmhand"
+      ],
+      "Reedbrook": [
+            "weaver",
+            "tanner",
+            "tailor",
+            "dyer"
+      ],
+      "Bramwell": [
+            "miller",
+            "baker",
+            "cannery hand",
+            "biscuit baker"
+      ],
+      "Gullreach": [
+            "fisherman",
+            "fish salter",
+            "net mender",
+            "lighthouse keeper"
+      ],
+      "Larkspur": [
+            "fruit picker",
+            "vine grower",
+            "pear grower",
+            "cider maker"
+      ]
+    },
     "homesByFaction": [
       ["Brenhold", "Cinderfell", "Hollenwerk", "Kaltmark", "Stahlberg", "Eisenbruck", "Kohlfeld", "Valkenried", "Rosthaven", "Dornstein", "Grimwald", "Ostwall", "Hardenberg"],
       ["Aldermere", "Fenwick", "Saltmarsh", "Oakhaven", "Whitstead", "Weybridge", "Barrowport", "Copperwick", "Mirefield", "Reedbrook", "Bramwell", "Gullreach", "Larkspur"]
