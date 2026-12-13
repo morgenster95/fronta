@@ -202,6 +202,13 @@
       "aliases": []
     }
   ],
+  "rear": {
+    "enabled": true,
+    "rows": 48,
+    "guns": 4,
+    "tankPark": true,
+    "_": "12. 12. (uživatel: nasadit): týl za nemocnicemi, pás 48 dlaždic nad mapou (Hegemonie) a pod ní (Concord): polní cesta, kuchyně, baterie děl, muniční sklad, vlečka; park tanků jen u Hegemonie (web/src/rear.js, docs/MECHANICS.md 2026-12-12). Vypnout: enabled false."
+  },
   "cemetery": {
     "enabled": true,
     "_": "12. 12. (uživatel): stupeň hrobu podle hodnosti a XP v den smrti: kříž / kámen / honosný kámen / hrobka. Hodnosti 0 Private … 7 Captain. Každý hráč má ohradu, která roste o řadu po 3 hrobech.",
