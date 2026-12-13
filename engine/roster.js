@@ -767,7 +767,7 @@ export function rollOfHonour(state, n = 300) {
 // --- převelení (výběr povolání převzatým hráčem) ---
 export const TRANSFER_COOLDOWN = 7;
 // Lhůta 7 dní se počítá jen od skutečného převelení z karty. Role zděděná nástupcem (`heirRole`) lhůtu nezačíná (13. 12., hráči byli zmatení).
-const coolFrom = (s) => (s.transferDay != null && !(s.heirRole || (s.generation > 1 && s.transferDay === s.enlisted)) ? s.transferDay : null);
+const coolFrom = (s) => (s.transferDay != null && !s.heirRole ? s.transferDay : null);
 export const MOVE_COOLDOWN = 3; // změna místa u kamaráda: jednou za 3 dny (7. 12., pokyn uživatele)
 // Přesun vojáka na nejbližší volné místo vedle kamaráda (jeho handle zná každý, souhlas není potřeba). Role, XP, medaile zůstanou.
 // Vrací { ok, reason }; reason: self | notfound | side | cooldown | nofriend | full | ok.
