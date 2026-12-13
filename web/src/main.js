@@ -961,6 +961,9 @@ async function boot() {
   if (reelName) {
     app.ticker.stop();
     Ticker.shared.stop();
+    // každý nový AnimatedSprite.play() přidá posluchače a Ticker se sám znovu rozběhne (autoStart) a běží v reálném čase navíc ke krokování:
+    // animace vojáků a děl pak ve videu běží několikrát rychleji (13. 12., front34). Proto start() vypneme.
+    for (const tk of [app.ticker, Ticker.shared]) { tk.autoStart = false; tk.start = () => {}; }
     startReel({
       name: reelName, app, cam, life, map, theme, soldiers, ui, tex, anims, select, hospitals,
       tick: (ms) => {

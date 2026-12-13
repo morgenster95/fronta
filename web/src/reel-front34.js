@@ -18,7 +18,7 @@ const CSS = `${BASE}${FX_CSS}
 .f34 .col b { display: block; font-size: 80px; line-height: 1; font-weight: 400; } .f34 .col small { display: block; font-size: 20px; letter-spacing: 0.08em; color: #c9b99a; margin-top: 4px; }
 .f34 .cap { font-size: 34px; margin-bottom: 12px; background: rgba(14,13,12,0.82); display: inline-block; padding: 4px 14px; }
 .f34 .big { font-size: 48px; line-height: 1.12; background: rgba(14,13,12,0.9); border: 4px solid #c9c26a; color: #c9c26a; padding: 16px; } .f34 .sm { font-family: 'VT323', monospace; font-size: 34px; color: #e3d9c3; margin-top: 10px; background: rgba(14,13,12,0.8); display: inline-block; padding: 2px 12px; }
-.f34 .bub { display: inline-block; background: #e3d9c3; color: #0e0d0c; border: 6px solid #0e0d0c; padding: 12px 22px; font-size: 38px; line-height: 1.15; text-shadow: none; } .f34 .bub small { display: block; font-family: 'VT323', monospace; font-size: 30px; color: #524a3f; text-align: left; margin-top: 6px; }
+.f34 .bub { display: inline-block; background: #e3d9c3; color: #0e0d0c; border: 6px solid #0e0d0c; padding: 10px 20px; font-size: 32px; line-height: 1.15; text-shadow: none; } .f34 .bub small { display: block; font-family: 'VT323', monospace; font-size: 30px; color: #524a3f; text-align: left; margin-top: 6px; }
 .f34 .ld { position: absolute; width: 22%; border: 8px solid #d98f3f; image-rendering: pixelated; top: 0; }
 .f34 .url { font-size: 24px; margin-top: 10px; }
 `;
@@ -52,8 +52,9 @@ export async function startDay34Reel({ cam, life, map, soldiers, tex, anims }) {
   fight.update(0);
 
   // tank Hegemonie zepředu (jede k nepříteli, na jih): animace z PixelLabu, pás 9 snímků 64×80, kotva jako v tank-fx.js
-  const [tdr, tfi, ttex] = await Promise.all(['tank_heg_front_drive', 'tank_heg_front_fire', 'tank_heg_front'].map((n) => loadTexture(`/assets/props/${n}.png`)));
-  const drive = stripOf(tdr, 64), fire = stripOf(tfi, 64);
+  const [tdr, tfi, tsd] = await Promise.all(['tank_heg_front_drive', 'tank_heg_front_fire', 'tank_heg_side_drive'].map((n) => loadTexture(`/assets/props/${n}.png`)));
+  const drive = stripOf(tdr, 64), fire = stripOf(tfi, 64), sideDrive = stripOf(tsd, 128);
+  const side = new Sprite(sideDrive[0]); side.anchor.set(0.5, 0.6); // úvod: tank jede po cestě v týlu z boku (bokorys), nikdy přes zákopy
   const tank = new Sprite(fire[0]); tank.anchor.set((9 + 22.5) / 64, (4 + 33.5) / 80);
   const shadow = new Graphics();
   const dust = new Graphics();
@@ -72,9 +73,9 @@ export async function startDay34Reel({ cam, life, map, soldiers, tex, anims }) {
   const root = document.createElement('div'); root.id = 'rd';
   root.innerHTML = `
     <div id="f34-vane" class="f34" style="top:13%"><img class="ld" src="${vane}" style="left:0"></div>
-    <div id="f34-iron" class="f34" style="top:30%"><div class="bub">THE CONCORD WILL NOW FEEL THE STRENGTH OF IRON.<small>Marshal von Brandt</small></div></div>
+    <div id="f34-iron" class="f34" style="top:28%"><div class="bub">THE CONCORD WILL NOW FEEL THE STRENGTH OF IRON.<small>Marshal von Brandt</small></div></div>
     <div id="f34-hale" class="f34" style="top:13%"><img class="ld" src="${hale}" style="right:0"></div>
-    <div id="f34-word" class="f34" style="top:30%"><div class="bub">OUR ALLIES KEPT THEIR WORD.<small>President Hale</small></div></div>
+    <div id="f34-word" class="f34" style="top:28%"><div class="bub">OUR ALLIES KEPT THEIR WORD.<small>President Hale</small></div></div>
     <div id="f34-raid" class="f34" style="top:15%"><div class="cap">NIGHT RAID</div><div class="row"><div class="col" style="color:#8a9295"><b id="f34-r" style="font-size:62px">0</b><small>RAIDERS</small></div><div class="col" style="color:#8c8a5c"><b id="f34-d" style="font-size:62px">0</b><small>CONCORD DEAD</small></div><div class="col" style="color:#a85a36"><b id="f34-l" style="font-size:62px">0</b><small>RAIDERS LOST</small></div></div></div>
     <div id="f34-plane" class="f34" style="top:19%"><div class="big">PLANE DOWN</div><div class="sm">Hegemony pilot lost</div></div>
     <div id="f34-fell" class="f34" style="top:19%"><div class="cap">FELL TODAY: <span id="f34-sum">0</span></div><div class="row"><div class="col" style="color:#8a9295"><b id="f34-h">0</b><small>HEGEMONY</small></div><div class="col" style="color:#8c8a5c"><b id="f34-c">0</b><small>CONCORD</small></div></div></div>
@@ -91,8 +92,8 @@ export async function startDay34Reel({ cam, life, map, soldiers, tex, anims }) {
   // kamera: park tanků v týlu → tank u zákopu → děla Concordu v týlu → raid na linii → letadlo → ztráty → výzva
   const g0 = guns[Math.floor(guns.length / 2)];
   const K = camPath([
-    ...(A ? [[0, park.x + 120, park.y + 30, 2.2], [tt.tank - 0.05, park.x + 150, park.y + 100, 2.2]] : [[0, tx, yA - 100, 3.2]]),
-    [tt.tank, tx, yA - 80, 2.7, 'cut'], [tt.tank + 4.0, tx, yA + 5, 2.9], [tt.guns - 0.05, tx, yA + 20, 2.9],
+    ...(A ? [[0, park.x - 110, park.roadY + 105, 2.4], [tt.tank - 0.05, park.x + 130, park.roadY + 105, 2.4]] : [[0, tx, yA - 100, 3.2]]),
+    [tt.tank, tx, yA - 6, 2.7, 'cut'], [tt.tank + 4.0, tx, yB - 38, 2.7], [tt.guns - 0.05, tx, yB - 38, 2.7],
     ...(g0 ? [[tt.guns, g0.x + 40, g0.y - 55, 3.2, 'cut'], [tt.raid - 0.05, g0.x + 80, g0.y - 55, 3.3]] : [[tt.guns, cRef.x, cRef.y - 14, 3.2, 'cut'], [tt.raid - 0.05, cRef.x + 40, cRef.y - 14, 3.2]]),
     [tt.raid, hRef.x, hMax + 70, 3, 'cut'], [tt.plane - 0.05, hRef.x, hMax + 190, 3],
     [tt.plane, hRef.x + 160, hMax - 30, 3, 'cut'], [tt.fell - 0.05, hRef.x + 200, hMax - 30, 3.1],
@@ -107,13 +108,20 @@ export async function startDay34Reel({ cam, life, map, soldiers, tex, anims }) {
     for (const q of soldiers) if (q.sprite && q.vacant && q.sprite.alpha < 1) q.sprite.alpha = 1;
     fight.update(t);
     const lay = fight.layer();
-    if (lay && !tank.parent) { lay.addChild(shadow, tank, dust); }
+    if (lay && !tank.parent) { lay.addChild(shadow, tank, dust, side); }
     // tank: A) odjíždí z parku k cestě; B) přijíždí k zákopu (zastaví, pak pálí v dávkách)
     let tvis = false, ty = 0, tX = 0, mode = 'rest';
-    if (A && t < tt.tank) {
-      tvis = true; tX = A.x0; const u = ease(clamp01((t - 0.9) / (tt.tank - 1.0))); ty = A.y0 + (A.y1 - A.y0) * u; mode = t > 0.9 ? 'drive' : 'rest';
-    } else if (t >= tt.tank && t < tt.guns) {
-      tvis = true; tX = tx; const u = ease(clamp01((t - tt.tank) / 3.8)); ty = (yA - 230) + (yB - (yA - 230)) * u; mode = u < 1 ? 'drive' : 'fire';
+    if (t >= tt.tank && t < tt.guns) {
+      // u zákopu: tank stojí na stanici A těsně před zákopem (jako ve hře), pak vyjede do země nikoho, kde pálí; nikdy nejede přes zákop ani vojáky
+      tvis = true; tX = tx; const u = ease(clamp01((t - tt.tank - 0.8) / 3.0)); ty = yA + (yB - yA) * u; mode = t < tt.tank + 0.8 ? 'rest' : u < 1 ? 'drive' : 'fire';
+    }
+    // úvod: bokorys po cestě v týlu zleva doprava (pás se točí podle ujeté dráhy)
+    const sideOn = !!A && t < tt.tank;
+    side.visible = sideOn;
+    if (sideOn) {
+      const u = clamp01((t - 0.2) / (tt.tank - 0.3)), sx = park.x - 140 + 300 * u;
+      side.x = Math.round(sx); side.y = Math.round(park.roadY + 4 + (Math.floor(t * 11) % 2 ? 0.5 : -0.5)); side.zIndex = side.y;
+      side.texture = sideDrive[Math.floor(sx / 7) % 8 + 1];
     }
     tank.visible = shadow.visible = dust.visible = tvis;
     if (tvis) {
@@ -122,7 +130,7 @@ export async function startDay34Reel({ cam, life, map, soldiers, tex, anims }) {
       shadow.clear().ellipse(tX + 2, ty + 6, 24, 33).fill({ color: 0x000000, alpha: 0.28 }); shadow.zIndex = ty;
       const shot = SHOTS.filter((s) => t >= s).at(-1);
       const fi = shot != null ? Math.floor((t - shot) / 0.085) : -1;
-      tank.texture = t < tt.tank && !(mode === 'drive') ? fire[0] : fi >= 0 && fi < 9 && mode === 'fire' ? fire[fi] : mode === 'drive' ? drive[Math.floor(t * 9) % 8 + 1] : fire[0];
+      tank.texture = fi >= 0 && fi < 9 && mode === 'fire' ? fire[fi] : mode === 'drive' ? drive[Math.floor(t * 9) % 8 + 1] : fire[0];
       // prach zpoza pásů a výfuk
       if (mode === 'drive' && t - puffAt > 0.11) { puffAt = t; for (const sx of [-1, 1]) puffs.push({ x: tX + sx * 16, y: ty - 26, vx: sx * 0.05, vy: -0.25, r: 2.5, a: 0.5, c: 0x6b6152 }); }
       for (let i = puffs.length - 1; i >= 0; i--) { const p = puffs[i]; p.x += p.vx; p.y += p.vy; p.r += 0.05; p.a -= 0.012; if (p.a <= 0) puffs.splice(i, 1); }
