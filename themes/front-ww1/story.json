@@ -3246,29 +3246,9 @@
     "As one of the first hundred volunteers, {name} received the First Wave ribbon. A neighbour lent the needle and supervised every stitch."
   ],
   "background": {
-    "homes": [
-      "Coldwater",
-      "Ashford Vale",
-      "Lindenbruck",
-      "Marrow Fen",
-      "Port Abel",
-      "Greyhallow",
-      "Oakmere",
-      "Tannenfeld",
-      "Brennmoor",
-      "Saint-Lune",
-      "Old Harrow",
-      "Kesselby",
-      "Wyvern Cross",
-      "Halden",
-      "Rosenau",
-      "Millbank",
-      "Varenne",
-      "Stoneyford",
-      "Dunmarrow",
-      "Esterhaus",
-      "Belmonte",
-      "Northwick"
+    "homesByFaction": [
+      ["Brenhold", "Cinderfell", "Hollenwerk", "Kaltmark", "Stahlberg", "Eisenbruck", "Kohlfeld", "Valkenried", "Rosthaven", "Dornstein", "Grimwald", "Ostwall", "Hardenberg"],
+      ["Aldermere", "Fenwick", "Saltmarsh", "Oakhaven", "Whitstead", "Weybridge", "Barrowport", "Copperwick", "Mirefield", "Reedbrook", "Bramwell", "Gullreach", "Larkspur"]
     ],
     "trades": [
       "baker",

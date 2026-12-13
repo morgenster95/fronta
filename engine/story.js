@@ -51,7 +51,9 @@ export function makeBackground(soldier, story) {
   const b = story.background;
   if (!b) return null;
   const rand = rngFor(soldier.id, 'background');
-  return { home: pick(rand, b.homes), trade: pick(rand, b.trades), quirk: pick(rand, b.quirks), waiting: pick(rand, b.waiting) };
+  // domovské město jen z bible (docs/canon/CITIES.md): Hegemonie a Concord mají každá svůj seznam
+  const homes = b.homesByFaction?.[soldier.faction ?? 0] || b.homesByFaction?.[0] || b.homes;
+  return { home: pick(rand, homes), trade: pick(rand, b.trades), quirk: pick(rand, b.quirks), waiting: pick(rand, b.waiting) };
 }
 
 // Jedna věta na kartu vojáka: „Before the war: a baker from Coldwater. Hums hymns when frightened. Waiting at home: …“
