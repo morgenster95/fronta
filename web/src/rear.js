@@ -130,7 +130,7 @@ export async function initRear({ world, anchor, map, theme, tex, anims, openX0, 
     put(f === 0 ? P.truck_heg : P.truck_con, cx0 - 150, dumpY + 20);
 
     // park tanků (až přijdou tanky): tanky čelem k nepříteli, sudy s palivem, bedny, mechanici
-    if (tankPark) {
+    if (tankPark && f === 0) { // zatím jen Hegemonie (uživatel 12. 12.): tanky stojí a mechanici na nich pracují
       const tx0 = (W0 + W1) / 2 + (f === 0 ? 520 : -520);
       const tY = Y(330);
       trample(tx0 - 160, tY - 100, tx0 + 160, tY + 40, 0.42);

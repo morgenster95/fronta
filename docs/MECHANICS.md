@@ -897,3 +897,5 @@ Místo seznamu: ohrádka (plot) pro každý rod přímo na mapě, `initMapCemete
 **12. 12. Hřbitov se aktualizuje sám:** `cemetery.json` se přepisuje při každém běhu smyčky (`writePublic`), tedy hned po denním tahu ve 13:00 UTC přibudou nové hroby a pozemky. Otevřená stránka si data po 5 minutách při dalším otevření hřbitova stáhne znovu a pozemky se přestaví.
 
 **12. 12. Týl (`web/src/rear.js`, stále jen skrytý náhled `/?rear=1`):** opraveno měřítko beden a sudů (kreslené v kódu 12×9 px bedna, 9×14 px sud, protože PixelLab verze byly ~1,7× větší než podle 1 px = 5,8 cm), park tanků je ve výchozím stavu zapnutý (vypnout `&notankpark`), a přehledový podklad (`paintOverview`) teď kryje i pás týlu, takže při oddálení není nad a pod mapou tmavá díra, ale sníh/bahno jako na mapě.
+
+**12. 12. Týl: park tanků jen u Hegemonie** (uživatel): tři tanky stojí v týlu Hegemonie, mechanici u nich pracují; Concord park zatím nemá. Zimní pozadí (`#c9d3d9`) je i mimo mapu a přehledový podklad kryje pás týlu.
