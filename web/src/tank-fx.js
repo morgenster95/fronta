@@ -9,7 +9,7 @@ import { loadTexture } from './assets.js';
 
 const NAME = ['heg', 'con'];
 // ústí hlavně a kulometů vůči středu sprite podle strany (0 = Behemoth, 1 = Tortoise) a pohledu (čelní/zadní)
-const MUZZLE = { 0: { front: [[-13, 29], [13, 29]], back: [[-13, -31], [13, -31]] }, 1: { front: [[-1, -16], [-1, -16]], back: [[0, -28], [0, -28]] } };
+const MUZZLE = { 0: { front: [[-13, 33], [13, 33]], back: [[-13, -31], [13, -31]] }, 1: { front: [[-1, -16], [-1, -16]], back: [[0, -28], [0, -28]] } };
 // cyklus (ms): [druh, délka, ze stanice, do stanice]; stanice A = u zákopu, B = vpředu v zemi nikoho, C = mezi nimi
 const CYCLE = [['drive', 4200, 'A', 'B'], ['fire', 7000, 'B'], ['drive', 3000, 'B', 'C'], ['fire', 6000, 'C'], ['drive', 3000, 'C', 'A'], ['fire', 4500, 'A']];
 const TOTAL = CYCLE.reduce((a, c) => a + c[1], 0);
@@ -54,7 +54,7 @@ export function initTankFx({ world, roster, map, theme, openX0, openX1 }) {
     if (view === av) Promise.all(['fire', 'drive'].map((a) => loadTexture(`/assets/props/tank_${NAME[f]}_${view}_${a}.png`))).then(([fi, dr]) => {
       k0.anim = { fire: strip(fi, A.w), drive: strip(dr, A.w) }; body.anchor.set(...A.anchor); body.texture = k0.anim.fire[0];
     }).catch(() => {});
-    tanks.push({ k0, tw: f === 0 ? 48 : 50, th: f === 0 ? 68 : 49, // rozměry tanku bez okraje plátna animace (stín, prach, výfuk)
+    tanks.push({ k0, tw: f === 0 ? 48 : 50, th: f === 0 ? 60 : 49, // rozměry tanku bez okraje plátna animace (stín, prach, výfuk)
       f, e, x, Y, toEnemy, view, shadow, body, fx, t0: (Math.round(x) * 53) % 9000, puffs: [], nextShot: 0, nextMg: 1200, mgBurst: 0, mgNext: 0, recoil: 0, flash: 0, mgFlash: 0, dust: 0, id: 200 + f });
   }
   let last = 0;
