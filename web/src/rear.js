@@ -109,8 +109,6 @@ export async function initRear({ world, anchor, map, theme, tex, anims, openX0, 
     trample(cx0 - 100, dumpY - 40, cx0 + (nGuns - 1) * span + 140, dumpY + 50, 0.24);
     for (let r = 0; r < 2; r++) for (let k = 0; k < 6; k++) put(P.rear_crates, cx0 - 20 + k * 44 + (r % 2) * 18, dumpY + r * 30);
     put(P.rear_drums, cx0 - 70, dumpY + 22); put(P.rear_drums, cx0 + 270, dumpY + 10);
-    put(P.rear_limber, cx0 + (nGuns - 1) * span + 40, dumpY + 4);
-    put(P.rear_limber, cx0 + (nGuns - 1) * span + 100, dumpY + 34);
     // polní kuchyně u cesty, fronta vojáků na jídlo, rozcestník
     const kx = cx0 + (nGuns - 1) * span + 220;
     put(P.rear_kitchen, kx, roadY + (f === 0 ? -16 : 40));
