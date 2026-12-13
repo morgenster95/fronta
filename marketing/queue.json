@@ -2322,6 +2322,26 @@
         "permalink": "https://www.instagram.com/stories/mudandiron/4051493895988104791",
         "at": "2026-12-13T21:02:44.484Z"
       }
+    },
+    {
+      "id": "discord-table",
+      "type": "image",
+      "files": [
+        "discord_table_post.jpg"
+      ],
+      "caption": "One table. Two sides.\n\nThe guns go quiet, the soldiers of both armies sit down, and the talking starts. Smoke a cigarette, share a tin, argue about who really held the trench.\n\nThe official Mud and Iron Discord is where the front meets between the shells: stories, raid reports, fan art, ideas for the next update. Your ideas get read, and some of them get built.\n\nThe war itself is still played here in the comments. Comment HEGEMONY or CONCORD to enlist.\n\nLink in bio.\n\n#mudandiron #ww1 #pixelart #indiegame #strategygame",
+      "publishAt": "2026-12-13T22:03:00Z",
+      "_note": "Post Discord „One table. Two sides.“, schváleno uživatelem 13. 12. („nasaď to“)."
+    },
+    {
+      "id": "story-discord-table",
+      "type": "story",
+      "files": [
+        "story_discord-table.jpg"
+      ],
+      "caption": "",
+      "publishAt": "2026-12-13T22:13:00Z",
+      "_note": "Story k položce discord-table (pravidlo: ke každé novince i story). "
     }
   ]
 }
