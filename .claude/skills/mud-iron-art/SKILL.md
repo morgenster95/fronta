@@ -33,6 +33,7 @@ Kreslené rekvizity vedle sprite vojáků (PixelLab, víc stínování a obrysy)
 - Pro nové ilustrace nejdřív přidej prvek do hry (`web/src/orders-fx.js`), potom ho vyfoť, ne naopak.
 
 ## Text
+- **PRAVIDLO UŽIVATELE (13. 12.):** IG má ovládací prvky úplně nahoře a dole: texty do STŘEDU obrazu (post 216×270: y ≈ 38–230), ne k okrajům. Víc dekorací (nosníky, police, mapa, kamna, bedny) a zem s texturou (prkna se žilkami, sučky, hřebíky), vzor `make_discord_variants.py` varianta A.
 - **Nejmenší písmo 8 px v mřížce 216×270** (`font(8)`); `font(6)` se při zvětšení rozpadne a je nečitelné. Pro názvy `font(14, True)`.
 - Pixelový font 3×5 (`txt()` v cinema-race) má jen A–Z, 0–9, „+“, mezeru; M a W jsou širší (5×5), jinak splynou s H/N. Zbytek znaků odstraň.
 - **Text musí zůstat v rámečku:** měř šířku (`textlength`, `txtW`) a zkrať. Kontroluj ve 2× náhledu, že se nic neřeže (počítadlo „NEW SOLDIERS“, jmenovky, `@mudandiron` na spodním okraji).

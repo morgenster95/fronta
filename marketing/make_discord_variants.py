@@ -65,16 +65,52 @@ class Canvas:
     def save(s, name):
         out = os.path.join(HERE, "promo", name); up(s.im, 5).save(out, quality=95); print(out)
 
-# A: u stolu v krytu, lucerna, ikona nad stolem jako cedule na řetězu
-c = Canvas(); c.wall(120); c.floor_planks(120)
-c.glow(108, 130, 60, P["gold"], 0.5)
-c.d.line([(98, 70), (98, 92)], fill=P["steel"]); c.d.line([(118, 70), (118, 92)], fill=P["steel"]); c.d.rectangle([96, 60, 120, 70], fill=P["ink"]) if False else None
-c.logo(108, 78, 2)
-c.spr("hegemony@smoke_south_7.png", 80, 156, 2)
-c.table(108, 146, 70); c.lantern(104, 138); c.mug(88, 141)
-c.spr("concord@eat_north_3.png", 144, 190, 2)
-c.text(8, "ONE TABLE.", font(14, True), P["white"]); c.text(26, "TWO SIDES.", font(14, True), P["gold"])
-c.text(228, "JOIN THE DISCORD", font(10, True), P["gold"]); c.text(246, "LINK IN BIO", font(8), P["white"]); c.text(258, "MUD AND IRON", font(8), P["pale"])
+# A: u stolu v krytu (schváleno 13. 12.: texty UPROSTŘED, ne u okrajů; víc dekorací, hezčí podlaha)
+ART = os.path.join(HERE, "..", "art", "cine")
+def prop(c, name, cx, feet, scale=2):
+    m = Image.open(os.path.join(ART, name)).convert("RGBA"); m = m.crop(m.getbbox()); m = m.resize((m.width * scale, m.height * scale), Image.NEAREST)
+    c.im.paste(m, (cx - m.width // 2, feet - m.height), m); return m
+def plank_floor(c, y0):
+    rnd = random.Random(3); tones = [P["mud1"], P["mud2"], P["mud0"]]
+    row = 0
+    for y in range(y0, H, 12):
+        x = -rnd.randrange(30)
+        while x < W:
+            w = rnd.choice([34, 44, 52]); base = tones[rnd.randrange(3)]
+            for yy in range(y, min(H, y + 12)):
+                for xx in range(max(0, x), min(W, x + w)):
+                    t = BAY[yy % 4][xx % 4] / 16
+                    col = base
+                    if (yy - y) in (1, 6) and (xx * 7 + yy) % 5 < 2: col = P["mud3"] if base != P["mud2"] else P["sand"]  # žilky dřeva
+                    if (yy - y) == 11: col = P["ink"]
+                    if xx == x: col = P["ink"]
+                    c.im.putpixel((xx, yy), col)
+            for nx in (x + 3, x + w - 4):
+                if 0 <= nx < W and y + 8 < H: c.im.putpixel((nx, y + 3), P["ink"]); c.im.putpixel((nx, y + 8), P["ink"])
+            if rnd.random() < 0.25 and x + 10 < W: kx = x + rnd.randrange(8, w - 8); c.d.ellipse([kx, y + 4, kx + 3, y + 6], fill=P["dark"])
+            x += w
+def vignette(c, y0=0):
+    for y in range(y0, H):
+        for x in range(W):
+            e = max(abs(x - 108) / 108, abs(y - 150) / 150)
+            if e > 0.8 and BAY[y % 4][x % 4] / 16 < (e - 0.8) * 2.4: c.im.putpixel((x, y), P["ink"] if (x + y) % 2 else P["dark"])
+c = Canvas(); c.wall(132); plank_floor(c, 132)
+for bx in (5, 205):  # dřevěné nosníky
+    c.d.rectangle([bx, 0, bx + 5, 132], fill=P["mud2"]); c.d.rectangle([bx, 0, bx, 132], fill=P["ink"]); c.d.rectangle([bx + 5, 0, bx + 5, 132], fill=P["ink"]); c.d.rectangle([bx + 1, 0, bx + 1, 132], fill=P["mud3"])
+c.d.rectangle([5, 0, 210, 6], fill=P["mud2"]); c.d.rectangle([5, 6, 210, 6], fill=P["ink"])
+prop(c, "prop_shelf_heg.png", 34, 134, 2)
+prop(c, "prop_wallmap.png", 180, 104, 2)
+c.glow(108, 140, 64, P["gold"], 0.5)
+prop(c, "prop_stove.png", 186, 160, 2)
+prop(c, "prop_ammo_crates.png", 28, 214, 2); prop(c, "prop_stool.png", 186, 214, 2)
+c.logo(108, 82, 2)
+c.d.line([(96, 76), (96, 82)], fill=P["steel"]); c.d.line([(120, 76), (120, 82)], fill=P["steel"])
+c.spr("hegemony@smoke_south_7.png", 80, 162, 2)
+c.table(104, 152, 70); c.lantern(100, 144); c.mug(86, 147)
+c.spr("concord@eat_north_3.png", 142, 196, 2)
+vignette(c)
+c.text(38, "ONE TABLE.", font(14, True), P["white"]); c.text(55, "TWO SIDES.", font(14, True), P["gold"])
+c.text(206, "JOIN THE DISCORD", font(10, True), P["gold"]); c.text(222, "LINK IN BIO", font(8), P["white"])
 c.save("discord_v_a.jpg")
 
 # B: diagonála jako ikona serveru: Hegemonie vlevo nahoře, Concord vpravo dole, ikona uprostřed na čáře
