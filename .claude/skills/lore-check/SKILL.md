@@ -7,6 +7,19 @@ description: Hlídá koherenci lore a příběhů MUD & IRON. Použij VŽDY pře
 
 Uživatel to chce jako stálé pravidlo (4. 12.): **nikdy nedělat věci protichůdně, hlídat co kdo má, co jsme psali a co kdo komu slíbil.**
 
+## TVRDÁ BRÁNA (13. 12., uživatel: „dal jsem ti instrukce, že bible musí být ověřená“; chyba: text novin Day 34 dal Port Ember konvoje místo spojenců)
+Dokud není hotová tahle brána, **nesmí se text zapsat do souboru, commitnout ani nabídnout uživateli**. Není to „projít očima“, je to zápis:
+1. **Otevři `docs/canon/WORLD_BIBLE.md` (Read, ne z paměti)** a rozlož text na jednotlivá TVRZENÍ (kdo, co, odkud, kým, kudy, čí spojenec).
+2. **Napiš tabulku přímo do odpovědi uživateli PŘED úpravou souboru:** `věta/tvrzení | citace z bible (sekce) | sedí / nesedí`. Žádný řádek „sedí“ bez citace. Souhrn „sedí s bible“ bez tabulky je zakázaný.
+3. **Tvrdá fakta (ověř vždy):**
+   - Zbraně a děla Concordu: nákup ve **Valenu** (zámořská zbrojovka); ocel **z Port Ember**; Port Ember je neutrální burza a přístav, **není dopravce ani spojenec** (nikdy „konvoje z Port Ember“, jen „ocel koupená / přes Port Ember“).
+   - **Zahran** = spojenec a dlužník Concordu; dává **přístav a lodě**, kterými zásoby plují; Concord mu posílá zbraně a půjčky. **Kharsun** = spojenec Hegemonie (přístav Dhar Kesh, muži Sand Corps; pušky a instruktory dává Hegemonie).
+   - Hegemonie = ocel, uhlí, těžké stroje, dělostřelectvo, továrny (Brenhold, Cinderfell, Hollenwerk), východní stepi (Korsk) = obilí; zásoby po železnici.
+   - Hale mluví k „the league“, Brandt k vojákům a číslům; Wray je neutrální a nikdy nehodnotí.
+   - Žádné letopočty, kalendářní data, světové strany domovských zemí; válka trvá dny.
+4. **Zakázané vyprávěcí zkraty:** vymyšlený dodavatel, dopravce nebo spojenec, který v bibli není; citáty, které by ve válce nikdo neřekl (vtipné, sentimentální, „přátelé a my navzájem“): vůdce mluví tvrdě, věcně a stručně.
+5. **Až po tabulce** edituj soubor. Po commitu spusť `npm test` (je v něm hlídač `lore guard`, ten ale tabulku NENAHRADÍ).
+
 ## Postup (vždy, i u „drobné“ věty)
 0. **Nejdřív `docs/canon/WORLD_BIBLE.md`** = světová bible uživatele, nejvyšší zdroj pravdy (7. 12.). Co se jí tluče, je chyba; kontroluj jména, strany světa, příčiny války, zásobování (Korsk, Valen, Port Ember), Kharsun a Zahran. Žádné letopočty a kalendářní data („in 1916“, „on 3 March“): svět nemá kalendářní roky. Relativní údaje z dějin jsou v pořádku tak, jak je uvádí bible (Kharsun nezávislý 2 roky před válkou, kanál před 80–15 lety); válka sama trvá dny (Den 1 = začátek), nikdy roky ani „třetí zima“ (uživatel 9. 12.).
 0. **Světová bible (pravidlo uživatele 8. 12.): u KAŽDÉHO scénáře videa, popisku nebo zprávy o dějinách světa čti `docs/canon/WORLD_BIBLE.md` (finální bible uživatele z 9. 12., platí vždy) a porovnej text VĚTU PO VĚTĚ**: příčiny války (ztráta Kharsunu, celní válka, noc zavřených stavidel), kdo co udělal a proč, žádné letopočty ani kalendářní data, relativní údaje jen podle bible. Do zprávy uživateli napiš, kterou větu jsi s kterou částí bible porovnal. Dokud to není hotové, neříkej, že je text v pořádku.

@@ -1757,3 +1757,17 @@ test('hodnosti: povýšení podle XP do volných míst čety, bonus velitele (11
   assert.ok(lead(mate) > 0 && lead(mate) < 0.05); // malý bonus
   assert.match(leadText(cpl), /leads the \d(st|nd|rd) Squad/);
 });
+
+// lore guard (13. 12.): nejhrubší hlídač světové bible v textech zpráv ze světa; NENAHRAZUJE ruční kontrolu (skill lore-check, TVRDÁ BRÁNA)
+test('lore guard: zprávy ze světa neporušují nejhrubší pravidla bible', () => {
+  const texts = [];
+  const walk = (o, path) => { if (typeof o === 'string') texts.push([path, o]); else if (o && typeof o === 'object') for (const k of Object.keys(o)) walk(o[k], `${path}.${k}`); };
+  walk(story.world, 'world');
+  for (const [path, t] of texts) {
+    for (const sentence of t.split(/(?<=[.!?])\s+/)) {
+      assert.ok(!/\b(1[89]\d\d|20\d\d)\b/.test(sentence), `${path}: letopočet v textu: ${sentence}`);
+      assert.ok(!/(Hegemony|Concord)\W+\w*\W*(northern|southern)|(northern|southern)\s+(Hegemony|Concord)/i.test(sentence), `${path}: světová strana domoviny: ${sentence}`);
+      assert.ok(!/Port Ember/.test(sentence) || !/\b(convoys?|ships?)\b[^.]*\b(from|of)\s+Port Ember|Port Ember[^.]*\b(convoys?|ships?|sent|delivered)\b/i.test(sentence) || /through Port Ember|bought|ordered/.test(sentence), `${path}: Port Ember není dopravce ani spojenec: ${sentence}`);
+    }
+  }
+});
