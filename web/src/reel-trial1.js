@@ -14,6 +14,10 @@ const CSS = `${BASE}${FX_CSS}
 .t1 .cap { font-size: 38px; line-height: 1.15; background: rgba(14,13,12,0.88); display: inline-block; padding: 8px 16px; }
 .t1 .sm { font-family: 'VT323', monospace; font-size: 34px; margin-top: 10px; }
 .t1 .half { display: inline-block; width: 46%; padding: 22px 8px; font-size: 30px; background: rgba(14,13,12,0.9); border-bottom: 8px solid currentColor; }
+.t1st { position: absolute; left: 0; right: 0; top: 30%; height: 330px; opacity: 0; }
+.t1st canvas { position: absolute; width: 256px; height: 256px; image-rendering: pixelated; top: 20px; }
+.t1st .ped { position: absolute; width: 190px; height: 26px; top: 252px; background: radial-gradient(ellipse at 50% 50%, rgba(14,13,12,0.85), rgba(14,13,12,0)); }
+.t1st .fl { position: absolute; top: 300px; font-family: 'Silkscreen', monospace; font-size: 30px; letter-spacing: 0.08em; background: rgba(14,13,12,0.88); padding: 4px 10px; }
 .t1tag { position: absolute; transform: translate(-50%, -100%); font-family: 'VT323', monospace; font-size: 34px; background: #e3d9c3; color: #0e0d0c; padding: 0 10px; border: 3px solid #0e0d0c; opacity: 0; white-space: nowrap; }
 .t1tag.dead { text-decoration: line-through; text-decoration-color: #b0432f; text-decoration-thickness: 5px; }
 .t1tag.you { background: #c9c26a; font-size: 42px; border-color: #0e0d0c; }
@@ -67,7 +71,10 @@ export async function startTrial1Reel({ cam, life, map, soldiers, tex, anims }) 
     <div id="t1-one" class="t1" style="top:19%"><div class="cap">ONE COMMENT.<br>YOU ARE ON THE LINE</div></div>
     <div id="t1-gaz" class="t1" style="top:19%"><div class="cap">RAIDS. GAS. WOUNDS.<br>HEIRS.</div><div class="sm"></div></div>
     <div id="t1-gaz2" class="t1" style="top:19%"><div class="big">TRENCH GAZETTE<br><b>13:00 UTC</b></div><div class="sm">TOMORROW DECIDES IF YOU LIVE</div></div>
-    <div id="t1-cta" class="t1" style="top:24%"><span class="half" style="color:#8a9295">HEGEMONY</span> <span class="half" style="color:#8c8a5c">CONCORD</span><div class="sm" style="margin-top:22px">mudandiron.app · link in bio</div></div>
+    <div id="t1-cta" class="t1" style="top:17%"><div class="cap">PICK A SIDE</div><div class="sm" style="margin-top:14px">mudandiron.app · link in bio</div></div>
+    <div id="t1-st" class="t1st"><canvas id="t1-h" width="32" height="32" style="left:4%"></canvas><canvas id="t1-c" width="32" height="32" style="right:4%"></canvas>
+      <div class="ped" style="left:calc(4% + 33px)"></div><div class="ped" style="right:calc(4% + 33px)"></div>
+      <div class="fl" style="left:calc(4% + 38px);color:#a7b4bb">HEGEMONY</div><div class="fl" style="right:calc(4% + 46px);color:#c9c26a">CONCORD</div></div></div>
     <div id="t1-tg0" class="t1tag">${pick[0]?.handle || ''}</div><div id="t1-tg1" class="t1tag dead">${pick[1]?.handle || ''}</div><div id="t1-tg2" class="t1tag">${pick[2]?.handle || ''}</div>
     <div id="t1-cm" class="t1cm">CONCORD</div><div id="t1-you" class="t1tag you">@YOU</div>
     <div id="rd-big"></div><div id="rd-sub"></div>`;
@@ -75,6 +82,15 @@ export async function startTrial1Reel({ cam, life, map, soldiers, tex, anims }) 
   const paint = fxLayers(root);
   const $ = (s) => root.querySelector(s);
   const game = document.querySelector('canvas');
+  const DIRS = ['south', 'south-west', 'west', 'north-west', 'north', 'north-east', 'east', 'south-east'];
+  const ctxH = $('#t1-h').getContext('2d'), ctxC = $('#t1-c').getContext('2d');
+  const drawSprite = (g, key, dir) => {
+    const tx = tex[key]?.[dir] || tex[key]?.south;
+    g.clearRect(0, 0, 32, 32);
+    if (!tx?.source?.resource) return;
+    const f = tx.frame; g.imageSmoothingEnabled = false;
+    g.drawImage(tx.source.resource, f.x, f.y, f.width, f.height, (32 - f.width) / 2, 32 - f.height, f.width, f.height);
+  };
   const show = (sel, t, a, b) => { const el = $(sel), u = ease(clamp01((t - a) / 0.3)); el.style.opacity = t < a || t > b ? 0 : Math.min(u, clamp01((b - t) / 0.2)); el.style.transform = `translateY(${(1 - u) * 18}px)`; };
 
   // kamera: úvod padající na zemi nikoho → řada Concordu se jmény → komentář → noční výpad → noviny → výzva
@@ -114,6 +130,9 @@ export async function startTrial1Reel({ cam, life, map, soldiers, tex, anims }) 
     // 4) noční výpad + noviny
     show('#t1-gaz', t, tt.gaz + 0.1, gz2 - 0.1);
     slam($('#t1-gaz2'), t, gz2, tt.cta - 0.2, 1.25, -2);
+    const stOn = t >= tt.cta + 0.1 && t < END - 1.1;
+    $('#t1-st').style.opacity = stOn ? 1 : 0;
+    if (stOn) { const k = Math.floor(t / 0.11); drawSprite(ctxH, 'hegemony', DIRS[k % 8]); drawSprite(ctxC, 'concord', DIRS[(k + 4) % 8]); }
     slam($('#t1-cta'), t, tt.cta + 0.1, END - 1.1, 1.2, 0);
     const logo = t >= END - 1.1, bigEl = $('#rd-big');
     bigEl.style.opacity = logo ? Math.min(1, (t - END + 1.1) / 0.3) : 0;
