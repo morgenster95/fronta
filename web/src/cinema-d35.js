@@ -6,7 +6,9 @@ import { loadImage } from './assets.js';
 const civ = import.meta.glob('../../art/cine/civ_*_*.png', { eager: true, import: 'default' });
 import fenceSrc from '../../art/cine/prop_fence.png';
 import haySrc from '../../art/cine/prop_haystack.png';
-import cowSrc from '../../art/cine/prop_cow.png';
+import sheepSrc from '../../art/cine/prop_sheep.png';
+import grazeSrc from '../../art/cine/prop_sheep_graze.png';
+import lambSrc from '../../art/cine/prop_lamb.png';
 import churchSrc from '../../art/village/church.png';
 import farmSrc from '../../art/village/farmhouse.png';
 
@@ -34,7 +36,7 @@ export async function makeDay35Scenes() {
     people[who] = {};
     for (const d of ['south', 'east', 'north', 'west', 'north-east', 'south-east', 'north-west', 'south-west']) people[who][d] = tint(await load(civ[`../../art/cine/civ_${who}_${d}.png`]), DAWN);
   }
-  const R = { fence: tint(await load(fenceSrc), DAWN), hay: tint(await load(haySrc), DAWN), cow: tint(await load(cowSrc), DAWN), tree: tint(await load('/assets/props/tree.png'), DAWN), church: tint(await load(churchSrc), DAWN), farm: tint(await load(farmSrc), DAWN), plane: tint(await load('/assets/props/plane_con_1.png'), 'rgba(14,13,12,0.18)') };
+  const R = { fence: tint(await load(fenceSrc), DAWN), hay: tint(await load(haySrc), DAWN), sheep: tint(await load(sheepSrc), DAWN), graze: tint(await load(grazeSrc), DAWN), lamb: tint(await load(lambSrc), DAWN), tree: tint(await load('/assets/props/tree.png'), DAWN), church: tint(await load(churchSrc), DAWN), farm: tint(await load(farmSrc), DAWN), plane: tint(await load('/assets/props/plane_con_1.png'), 'rgba(14,13,12,0.18)') };
   const feet = new Map();
   const put = (c, cx, foot) => { if (!c) return; if (!feet.has(c)) feet.set(c, footOf(c)); g.drawImage(c, Math.round(cx - c.width / 2), Math.round(foot - feet.get(c))); };
   const px = (c, x, y, w = 1, h = 1) => { g.fillStyle = c; g.fillRect(x, y, w, h); };
@@ -61,7 +63,7 @@ export async function makeDay35Scenes() {
     frost(58, H, 0.22, 9);
     put(R.tree, 9, 90);
     put(R.hay, 122, 108);
-    const cx = 30 + Math.round(2 * Math.sin(t * 0.2)); put(R.cow, cx, 96);
+    put(Math.floor(t / 2.2) % 2 ? R.sheep : R.graze, 26, 88); put(Math.floor(t / 2.7 + 1) % 2 ? R.sheep : R.graze, 44, 94); put(R.graze, 14, 98); put(R.lamb, 54, 90);
     // rýha po dopadu letadla a spálená zem
     for (let k = 0; k < 40; k++) { const yy = 66 + k * 1.1, xx = 54 + (k * 0.12); px(P.mud0, Math.round(xx), Math.round(yy), 3 + (k % 3), 1); }
     for (let y = 100; y < 156; y++) for (let x = 14; x < 106; x++) { const d = ((x - 60) / 46) ** 2 + ((y - 128) / 26) ** 2; if (d < 1 && (1 - d) > by(x, y) * 1.1) px(P.mud0, x, y); }
