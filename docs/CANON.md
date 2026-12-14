@@ -67,3 +67,5 @@ Po každé nové věci (zpráva ze světa, příběh, video, nová postava, nov�
 - **2026-12-13: Profese podle města** (`story.json` `background.tradesByCity`, 4 profese na město z popisu v `CITIES.md`; jen nově losovaní vojáci a nástupci, staří si profesi nechávají). Příloha měst přidána do `WORLD_BIBLE.md`.
 
 - **2026-12-13: Hlavní města** (doplněno do `WORLD_BIBLE.md` a `CITIES.md`, platí do budoucna): Concord = Aldermere (sídlo Ligy, tady mluví Hale), Hegemonie = Dornstein (vrchní velení maršála von Brandta, archiv, akademie); Cinderfell zůstává průmyslovým srdcem.
+
+- **2026-12-14:** uživatel poslal aktualizovanou světovou bibli „stav ke Dni 30“ (uloženo `docs/canon/WORLD_BIBLE_day30_upload.md`). Nově obsahuje kap. 6 Výzbroj: tank Hegemonie **Eisenwurm (Typ H-IV)** a lehký tank Concordu **Alder-L (Typ V-2)** s rozměry, posádkou a výrobou, dále pěchotní zbraně a tradice. Čerpá z ní `marketing/make_tanks_patreon.py`. Kde se liší od `WORLD_BIBLE.md`, platí novější nahraná verze, dokud uživatel neřekne jinak (rozdíly ještě nesloučeny).
