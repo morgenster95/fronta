@@ -28,15 +28,15 @@ export async function startTrial1Reel({ cam, life, map, soldiers, tex, anims }) 
   let vo = files['../../marketing/reels/trial1.vo.json'];
   if (!vo) {
     let c = 0;
-    const at = { hook: 0.2, real: 4.0, one: 6.9, m1: 10.0, m2: 13.4, m3: 16.2, m4: 18.7, cta: 22.4 };
+    const at = { hook: 0.2, real: 3.9, one: 6.5, m1: 9.3, m2: 11.9, m3: 14.0, cta: 16.2 };
     vo = { lines: script.lines.map(([, text, id]) => { const s = Math.max(at[id], c), d = text.length / 15 + 0.2; c = s + d + 0.2; return [s, d, text, id]; }) };
     vo.seconds = c + 1.2;
   }
   const C = cues(vo), END = vo.seconds;
   const tt = Object.fromEntries(script.lines.map((l) => [l[2], C.at(l[2])]));
   const sub = subtitles(vo);
-  const fx = transitions([[tt.real - 0.1, 'whip'], [tt.one - 0.1, 'whip'], [tt.m1 - 0.05, 'whip'], [tt.m2 - 0.05, 'whip'], [tt.m3 - 0.05, 'whip'], [tt.m4 - 0.05, 'whip'], [tt.cta - 0.1, 'black', 0.4]]);
-  const SFX = [[0.2, 'drum', 0], [tt.real, 'drum', 0], [tt.one, 'drum', 0], [tt.m1, 'drum', 0], [tt.m2, 'bell', 0], [tt.m3, 'drum', 0], [tt.m4, 'drum', 0], [tt.cta, 'drum', 0], [END - 1.2, 'end', 0]];
+  const fx = transitions([[tt.real - 0.1, 'whip'], [tt.one - 0.1, 'whip'], [tt.m1 - 0.05, 'whip'], [tt.m2 - 0.05, 'whip'], [tt.m3 - 0.05, 'whip'], [tt.cta - 0.1, 'black', 0.4]]);
+  const SFX = [[0.2, 'drum', 0], [tt.real, 'drum', 0], [tt.one, 'drum', 0], [tt.m1, 'drum', 0], [tt.m2, 'bell', 0], [tt.m3, 'drum', 0], [tt.cta, 'drum', 0], [END - 1.2, 'end', 0]];
   const pos = (q) => (q?.sprite ? { x: q.sprite.x, y: q.sprite.y } : q);
   const fr = soldiers.filter((s) => !s.vacant && s.handle && s.slot?.line === 'front');
   const hs0 = fr.filter((s) => s.faction === 0 && s.y > 1000 && s.y < 1300), cs0 = fr.filter((s) => s.faction === 1 && s.y > 1300);
@@ -63,22 +63,19 @@ export async function startTrial1Reel({ cam, life, map, soldiers, tex, anims }) 
   // m1 odstřelovač: Concord střílí na sever, vojáka Hegemonie zasáhne (oba stojí od začátku záběru, skuteční vojáci na jejich místě se schovají)
   const snp = cs[Math.floor(cs.length * 0.7)] || cs[0];
   const vic = hs.reduce((m, q) => (Math.abs(q.x - snp.x) < Math.abs(m.x - snp.x) ? q : m), hs[0]);
-  fight.puppet({ x: snp.x, y: snp.y, from: tt.m1 - 0.05, to: END + 2, hide: snp, keys: [{ t0: tt.m1 - 0.05, key: 'concord_sniper', dir: 'north' }, { t0: tt.m1 + 0.3, key: 'concord_sniper', anim: 'fire', dir: 'north', fps: 6, loop: false }] });
-  fight.puppet({ x: vic.x, y: vic.y, from: tt.m1 - 0.05, to: END + 2, hide: vic, keys: [Hg.still(tt.m1 - 0.05), Hg.an('idle', tt.m1, { loop: true, fps: 4 }), { t0: tt.m1 + 1.9, key: 'hegemony', dir: 'east', anim: 'die', fps: 6 }] });
+  fight.puppet({ x: snp.x, y: snp.y, from: tt.m1 - 0.05, to: END + 2, hide: snp, keys: [{ t0: tt.m1 - 0.05, key: 'concord_sniper', dir: 'north' }, { t0: tt.m1 + 0.2, key: 'concord_sniper', anim: 'fire', dir: 'north', fps: 8, loop: false }] });
+  fight.puppet({ x: vic.x, y: vic.y, from: tt.m1 - 0.05, to: END + 2, hide: vic, keys: [Hg.still(tt.m1 - 0.05), Hg.an('idle', tt.m1, { loop: true, fps: 4 }), { t0: tt.m1 + 1.35, key: 'hegemony', dir: 'east', anim: 'die', fps: 7 }] });
   // m2 plyn: pět vojáků Hegemonie v oblaku padne (jejich úsek skutečných vojáků ustoupí)
   const gx = hRef.x - 150, gy = hRef.y;
   away(gx, gy, 70, 18, tt.m2 - 0.05, END + 2);
-  [-2, -1, 0, 1, 2].forEach((k, i) => fight.puppet({ x: gx + k * 26, y: gy, from: tt.m2 - 0.05, to: END + 2, keys: [Hg.still(tt.m2 - 0.05), Hg.an('idle', tt.m2, { loop: true, fps: 4 }), { t0: tt.m2 + 0.6 + i * 0.3, key: 'hegemony', dir: i % 2 ? 'west' : 'east', anim: 'die', fps: 6 }] }));
+  [-2, -1, 0, 1, 2].forEach((k, i) => fight.puppet({ x: gx + k * 26, y: gy, from: tt.m2 - 0.05, to: END + 2, keys: [Hg.still(tt.m2 - 0.05), Hg.an('idle', tt.m2, { loop: true, fps: 4 }), { t0: tt.m2 + 0.4 + i * 0.2, key: 'hegemony', dir: i % 2 ? 'west' : 'east', anim: 'die', fps: 6 }] }));
   // m3 noční raid: Hegemonie se plazí, padá
   fallers(hRef.x + 160, hMax + 22, tt.m3 - 0.05, 6, 22, 0.9);
-  // m4 lopatka v zákopu Hegemonie
-  const dfn = hs[Math.floor(hs.length * 0.3)] || hs[0];
-  fight.scene({ at: tt.m4 - 0.05, defender: dfn, side: 1, end: END + 2, win: 'defender' }); // raider padne a zůstane ležet
   fight.update(0);
 
   const style = document.createElement('style'); style.textContent = CSS; document.head.appendChild(style);
   const root = document.createElement('div'); root.id = 'rd';
-  const mi0 = Math.floor(cs.length * 0.5), pick = [cs[mi0 - 2], cs[mi0], cs[mi0 + 2]].map((q, i) => q || cs[i]);
+  const mi0 = Math.floor(cs.length * 0.5), pick = [cs[mi0 - 2], cs[mi0], cs[mi0 + 1]].map((q, i) => q || cs[i]);
   const you = cs[Math.floor(cs.length * 0.5)] || cs[0];
   root.innerHTML = `
     <div id="t1-hook" class="t1" style="top:18%"><div class="big"><b id="t1-n">0</b> OF MY FOLLOWERS<br>DIED IN ONE DAY</div></div>
@@ -86,7 +83,7 @@ export async function startTrial1Reel({ cam, life, map, soldiers, tex, anims }) 
     <div id="t1-one" class="t1" style="top:19%"><div class="cap">ONE COMMENT.<br>YOU ARE ON THE LINE</div></div>
     <div id="t1-mc" class="t1" style="top:19%"><div class="cap"></div><div class="sm"></div></div>
     <div id="t1-fog" style="position:absolute;left:0;right:0;top:0;bottom:0;background:rgba(170,190,40,0.30);opacity:0;pointer-events:none"></div>
-    <div id="t1-cta" class="t1" style="top:17%"><div class="cap">PICK A SIDE</div><div class="sm" style="margin-top:14px">mudandiron.app · link in bio</div></div>
+    <div id="t1-cta" class="t1" style="top:17%"><div class="cap">PICK A SIDE</div></div>
     <div id="t1-st" class="t1st"><canvas id="t1-h" width="32" height="32" style="left:4%"></canvas><canvas id="t1-c" width="32" height="32" style="right:4%"></canvas>
       <div class="ped" style="left:calc(4% + 33px)"></div><div class="ped" style="right:calc(4% + 33px)"></div>
       <div class="fl" style="left:calc(4% + 38px);color:#a7b4bb">HEGEMONY</div><div class="fl" style="right:calc(4% + 46px);color:#c9c26a">CONCORD</div></div></div>
@@ -113,15 +110,14 @@ export async function startTrial1Reel({ cam, life, map, soldiers, tex, anims }) 
   const mid = { x: (snp.x + vic.x) / 2, y: (snp.y + vic.y) / 2 };
   const K = camPath([
     [0, hRef.x - 40, hMax + 50, 3.3], [tt.real - 0.05, hRef.x + 40, hMax + 56, 3.3],
-    [tt.real, pos(pick[1]).x - 10, cy, 2.2, 'cut'], [tt.one - 0.05, pos(pick[1]).x + 10, cy, 2.2],
+    [tt.real, pos(pick[1]).x - 14, cy, 2.2, 'cut'], [tt.one - 0.05, pos(pick[1]).x - 4, cy, 2.2],
     [tt.one, ux, uy - 6, 4, 'cut'], [tt.m1 - 0.05, ux, uy - 6, 4.2],
-    [tt.m1, snp.x, snp.y - 8, 4.6, 'cut'], [tt.m1 + 1.6, snp.x, snp.y - 8, 4.8], [tt.m1 + 1.65, vic.x, vic.y - 6, 4.6, 'cut'], [tt.m2 - 0.05, vic.x, vic.y - 6, 4.8],
+    [tt.m1, snp.x, snp.y - 8, 4.6, 'cut'], [tt.m1 + 1.2, snp.x, snp.y - 8, 4.8], [tt.m1 + 1.25, vic.x, vic.y - 6, 4.6, 'cut'], [tt.m2 - 0.05, vic.x, vic.y - 6, 4.8],
     [tt.m2, gx, gy, 4.2, 'cut'], [tt.m3 - 0.05, gx, gy, 4.4],
-    [tt.m3, hRef.x + 170, hMax + 60, 3.2, 'cut'], [tt.m4 - 0.05, hRef.x + 190, hMax + 60, 3.2],
-    [tt.m4, dfn.x, dfn.y - 4, 5, 'cut'], [tt.cta - 0.05, dfn.x, dfn.y - 4, 5.2],
+    [tt.m3, hRef.x + 170, hMax + 60, 3.2, 'cut'], [tt.cta - 0.05, hRef.x + 190, hMax + 60, 3.2],
     [tt.cta, (hRef.x + cRef.x) / 2, (hMax + cMin) / 2, 2.6, 'cut'], [END, (hRef.x + cRef.x) / 2, (hMax + cMin) / 2, 2.6],
   ]);
-  const MC = [['m1', 'SNIPERS', ''], ['m2', 'GAS', '146 DEAD IN ONE CLOUD'], ['m3', 'RAIDS', '105 DEAD IN ONE RAID'], ['m4', 'TRENCH FIGHTS', '']];
+  const MC = [['m1', 'SNIPERS', ''], ['m2', 'GAS', '146 DEAD IN ONE CLOUD'], ['m3', 'RAIDS', '105 DEAD IN ONE RAID']];
   let shellT = 0;
   function frame(t) {
     const f = fx(t);
@@ -129,11 +125,11 @@ export async function startTrial1Reel({ cam, life, map, soldiers, tex, anims }) 
     cam.set(x, y, z);
     for (const q of soldiers) if (q.sprite && q.vacant && q.sprite.alpha < 1) q.sprite.alpha = 1;
     fight.update(t);
-    const night = t >= tt.m3 && t < tt.m4;
+    const night = t >= tt.m3 && t < tt.cta;
     if (game) game.style.filter = night ? 'brightness(0.72) saturate(0.8) hue-rotate(15deg) contrast(1.15)' : 'sepia(0.15) brightness(0.92) contrast(1.08) saturate(0.85)';
     const k = Math.floor(t * 1.2);
     if (k !== shellT) { shellT = k; if (t < tt.real || night) life.debug.shell?.(hRef.x + 0 + ((k * 61) % 120) - 30, hMax + 60 + ((k * 37) % 90), false); }
-    if (!frame.shot && t >= tt.m1 + 0.7) { frame.shot = true; life.debug.shoot?.([snp]); } // střela ze hry (záblesk a dráha) z odstřelovače
+    if (!frame.shot && t >= tt.m1 + 0.5) { frame.shot = true; life.debug.shoot?.([snp]); } // střela ze hry (záblesk a dráha) z odstřelovače
     paint({ ...f, black: Math.max(f.black, t > END - 0.5 ? clamp01((t - END + 0.5) / 0.4) : 0) }, 0);
     // 1) hook: první snímek už nese větu, číslo se dopočítá do 0,9 s
     $('#t1-n').textContent = Math.round(D.fallen * 1);
