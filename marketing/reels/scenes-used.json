@@ -212,5 +212,13 @@
    "přejezd po linii obou stran s počty a výzva GAS ALERT (MASK / VALVE)"
   ],
   "_": "Day reel Day 32 „The wind turned north“, renderováno lokálně na GPU (scénář web/src/reel-front32.js jen na PC uživatele)."
+ },
+ "front35": {
+  "scenes": [
+   "kreslená scéna pole za frontou: úsvit, kostel a statek ze hry, ovce a jehně, kopa sena, havarované letadlo Concordu s kouřem a ohněm, Wray a farmář (PixelLab 8 směrů) – titulek DAY 35, bubliny „Whose plane is it?“ / „The sky's.“",
+   "karta pilota Nils Koalaman (CONCORD PILOT · ALIVE, BADLY HURT)",
+   "panel ztrát 72 / 70 / 142, přejezd po linii, výzva Hegemony, or Concord?"
+  ],
+  "_": "Day reel Day 35 „A plane in a field“, render přes workflow reel (v4), scénář web/src/reel-front35.js + cinema-d35.js."
  }
 }
