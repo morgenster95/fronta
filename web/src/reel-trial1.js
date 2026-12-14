@@ -28,7 +28,7 @@ export async function startTrial1Reel({ cam, life, map, soldiers, tex, anims }) 
   let vo = files['../../marketing/reels/trial1.vo.json'];
   if (!vo) {
     let c = 0;
-    const at = { hook: 0.2, real: 4.0, one: 6.9, m1: 10.0, m2: 13.4, m3: 16.2, m4: 18.7, cta: 0 };
+    const at = { hook: 0.2, real: 4.0, one: 6.9, m1: 10.0, m2: 13.4, m3: 16.2, m4: 18.7, cta: 22.4 };
     vo = { lines: script.lines.map(([, text, id]) => { const s = Math.max(at[id], c), d = text.length / 15 + 0.2; c = s + d + 0.2; return [s, d, text, id]; }) };
     vo.seconds = c + 1.2;
   }
@@ -64,11 +64,11 @@ export async function startTrial1Reel({ cam, life, map, soldiers, tex, anims }) 
   const snp = cs[Math.floor(cs.length * 0.7)] || cs[0];
   const vic = hs.reduce((m, q) => (Math.abs(q.x - snp.x) < Math.abs(m.x - snp.x) ? q : m), hs[0]);
   fight.puppet({ x: snp.x, y: snp.y, from: tt.m1 - 0.05, to: END + 2, hide: snp, keys: [{ t0: tt.m1 - 0.05, key: 'concord_sniper', dir: 'north' }, { t0: tt.m1 + 0.3, key: 'concord_sniper', anim: 'fire', dir: 'north', fps: 6, loop: false }] });
-  fight.puppet({ x: vic.x, y: vic.y, from: tt.m1 - 0.05, to: END + 2, hide: vic, keys: [Hg.still(tt.m1 - 0.05), Hg.an('idle', tt.m1, { loop: true, fps: 4 }), Hg.an('fall', tt.m1 + 1.9, { fps: 6 }), { t0: tt.m1 + 2.9, key: 'hegemony', dir: 'east', anim: 'lying-wounded', fps: 1 }] });
+  fight.puppet({ x: vic.x, y: vic.y, from: tt.m1 - 0.05, to: END + 2, hide: vic, keys: [Hg.still(tt.m1 - 0.05), Hg.an('idle', tt.m1, { loop: true, fps: 4 }), { t0: tt.m1 + 1.9, key: 'hegemony', dir: 'east', anim: 'die', fps: 6 }] });
   // m2 plyn: pět vojáků Hegemonie v oblaku padne (jejich úsek skutečných vojáků ustoupí)
   const gx = hRef.x - 150, gy = hRef.y;
   away(gx, gy, 70, 18, tt.m2 - 0.05, END + 2);
-  [-2, -1, 0, 1, 2].forEach((k, i) => fight.puppet({ x: gx + k * 26, y: gy, from: tt.m2 - 0.05, to: END + 2, keys: [Hg.still(tt.m2 - 0.05), Hg.an('idle', tt.m2, { loop: true, fps: 4 }), Hg.an('fall', tt.m2 + 0.6 + i * 0.25, { fps: 6 }), { t0: tt.m2 + 1.7 + i * 0.25, key: 'hegemony', dir: 'east', anim: 'lying-wounded', fps: 1 }] }));
+  [-2, -1, 0, 1, 2].forEach((k, i) => fight.puppet({ x: gx + k * 26, y: gy, from: tt.m2 - 0.05, to: END + 2, keys: [Hg.still(tt.m2 - 0.05), Hg.an('idle', tt.m2, { loop: true, fps: 4 }), { t0: tt.m2 + 0.6 + i * 0.3, key: 'hegemony', dir: i % 2 ? 'west' : 'east', anim: 'die', fps: 6 }] }));
   // m3 noční raid: Hegemonie se plazí, padá
   fallers(hRef.x + 160, hMax + 22, tt.m3 - 0.05, 6, 22, 0.9);
   // m4 lopatka v zákopu Hegemonie
