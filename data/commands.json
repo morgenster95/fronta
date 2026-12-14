@@ -1181,5 +1181,11 @@
     "id": "skipwait-edheadl-20261213",
     "cmd": "skipTransferWait",
     "handle": "edheadl"
+  },
+  {
+    "id": "world-digIn-20261214",
+    "cmd": "worldTopic",
+    "topic": "digIn",
+    "_note": "uživatel 14. 12.: generálové obou stran volají k opevnění (Hegemonie má těžkou techniku, Hale slibuje tanky po moři); vyjde v novinách 15. 12.; výzva WIRE po novinách"
   }
 ]

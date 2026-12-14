@@ -5717,6 +5717,30 @@
           ]
         }
       },
+      "digIn": {
+        "multi": true,
+        "vane": {
+          "t": [
+            "Marshal von Brandt told the Hegemony to dig in. \"Iron needs ground that holds,\" he said. \"Dig deeper. Mend the wire. Fill the sandbags before the next machines come up.\" He said the factories send more machines by rail every week, and the trenches must be ready to carry them."
+          ],
+          "h": []
+        },
+        "hale": {
+          "t": [
+            "President Hale told the league that the front will hold. \"We do not fear the Marshal's machines,\" he said, but he asked every post to dig in and mend its wire. \"Ours are on the road,\" he said. \"They cross the water, and water is slow. Until they come, we dig.\" He gave no day."
+          ],
+          "h": []
+        },
+        "wray": {
+          "t": [
+            "Our correspondent walked both lines. He saw spades at work in both trenches, and gaps in the wire on both sides. Both capitals say dig in. Neither says who will carry the wire."
+          ],
+          "h": [
+            "Dig in",
+            "Spades on both sides"
+          ]
+        }
+      },
       "machinesArrive": {
         "multi": true,
         "vane": {

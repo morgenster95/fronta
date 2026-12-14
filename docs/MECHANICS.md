@@ -908,3 +908,8 @@ Místo seznamu: ohrádka (plot) pro každý rod přímo na mapě, `initMapCemete
 
 ## 2026-12-13: Kdo koho ošetřil je v deníku raněného (NASAZENO, nápad z Discordu #ideas)
 Když medik/nosič poprvé ošetří raněného (péče > 0), raněný dostane jednou za zranění zápis „{medik} ... ošetřil ránu“ (`treatedByLight/Heavy/Crit` v `story.json`, `s.wound.savedBy`, `engine/battle.js`). Medik už měl zápis s pacientem (`medicPatient*`). Důvod: osobní vděčnost, hráči nevěděli, kdo je zachránil.
+
+## 2026-12-14: zpráva ze světa „Dig in“ (generálové volají k opevnění)
+- **Stav:** NASAZENO (téma `digIn` v `themes/front-ww1/story.json` `world.topics`, příkaz `worldTopic` v `data/commands.json`, vyjde v novinách 15. 12. 13:00 UTC, jednou).
+- **Proč (uživatel):** po příjezdu tanků Hegemonie a děl Concordu volají obě strany k opevnění; maršál: drát a pytle před dalšími stroji (Hollenwerk, železnice), Hale lehce vystrašený slibuje tanky „po vodě“ (konvoje z Valenu), Wray jen počítá. Žádná nová mechanika, jen příběh; mechanika je existující výzva WIRE (post `wiring: true` po novinách).
+- **Bible:** Hegemonie = těžké stroje a železnice (Hollenwerk), Concord = slabý těžký průmysl, dovoz přes Nordhaven Sound. Bez čísel a data příjezdu tanků Concordu.
