@@ -337,6 +337,14 @@ export function startReel({ name, app, cam, life, map, theme, soldiers, ui, tick
       window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
     });
   }
+  if (name === 'front35') {
+    // Day reel Day 35 (14. 12.): letadlo Concordu v poli, Wray a farmář, ztráty (reel-front35.js)
+    return import('./reel-front35.js').then(async ({ startDay35Reel }) => {
+      await startDay35Reel({ cam, life, map, theme, soldiers, tex, anims });
+      const frame = window.__reel.frame;
+      window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
+    });
+  }
   if (name === 'front34') {
     // Day reel Day 34 (13. 12.): první stroje Hegemonie, děla Concordu v týlu, raid, ztráty (reel-front34.js)
     return import('./reel-front34.js').then(async ({ startDay34Reel }) => {

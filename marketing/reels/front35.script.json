@@ -1,0 +1,14 @@
+{
+ "seconds": 30,
+ "auto": true,
+ "drums": ["day", [], "cta"],
+ "lines": [
+  [0.3, "Day thirty-five. A plane came down in a field.", "day"],
+  [0, "Our correspondent walked out to the wreck.", "wray"],
+  [0, "He asked a farmer whose plane it was.", "ask"],
+  [0, "The sky's, the farmer said. Then he went home for a shovel.", "sky"],
+  [0, "The Concord pilot lived. He is in hospital.", "pilot"],
+  [0, "On the line, seventy-two Hegemony soldiers fell. Seventy from Concord.", "fell"],
+  [0, "Hegemony, or Concord?", "cta"]
+ ]
+}
