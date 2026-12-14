@@ -83,3 +83,10 @@ Support the front: https://www.patreon.com/cw/MudandIron
 #pixelart #ww1 #indiegame #worldbuilding #mudandiron
 ```
 - **Pozor před nahráním (kontrola proti bibli):** ve hlasu jsou dvě věty, které s bible nesedí: „For eighty years, barges moved coal…“ (kanál se stavěl před 80–15 lety, tedy ne 80 let provozu) a „Then came December third.“ (svět nemá kalendářní data; má být „Then came one night.“). Popisek je napsaný bez nich.
+
+## Why This War Started: 3 varianty pro A/B test (Test and Compare)
+| # | Titulek | Thumbnail |
+|---|---|---|
+| 1 | How One Locked Canal Started a War \| Pixel Art WW1 Lore | `promo/youtube/thumb_why_A_canal_1920x1080.jpg` |
+| 2 | They Closed a Canal for 30 Days. Then the War Began. | `promo/youtube/thumb_why_B_locks_1920x1080.jpg` |
+| 3 | How a Canal War Became Bigger Than the Canal | `promo/youtube/thumb_why_C_world_1920x1080.jpg` |

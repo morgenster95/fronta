@@ -69,16 +69,19 @@ if __name__ == "__main__":
     avatar(); banner(); thumb(); print("hotovo", OUT)
 
 
-def thumb_why(frame_png, out):
-    """Thumbnail celého videa „Why This War Started“ (newshist) 1920×1080: snímek z videa (mapa kanálu) + panel s názvem, bez čísla dne."""
+def thumb_why(frame_png, out, big=("WHY", "THIS WAR", "STARTED"), tag="THE STORY SO FAR", l1="ONE CANAL. ONE NIGHT.", l2="TWO ARMIES IN THE MUD."):
+    """Thumbnail celého videa „Why This War Started“ (newshist) 1920×1080: snímek z videa + panel s názvem, bez čísla dne."""
     GW, GH, K = 384, 216, 5
     base = Image.open(frame_png).convert("RGBA").resize((1920, 1080), Image.NEAREST)
     lay = Image.new("RGBA", (GW, GH), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
-    for x in range(190):  # ztmavení vlevo pod textem
+    for x in range(190):
         d.line((x, 0, x, GH), fill=(14, 13, 12, int(max(0, 238 - x * 1.25))))
-    d.rectangle((14, 20, 150, 38), fill=P["rust"], outline=P["ink"]); text_c(d, 82, 25, "THE STORY SO FAR", font(8, True), P["white"])
-    text_c(d, 100, 56, "WHY", font(16, True), P["gold"]); text_c(d, 100, 84, "THIS WAR", font(16, True), P["white"]); text_c(d, 100, 108, "STARTED", font(16, True), P["gold"])
-    d.rectangle((14, 138, 186, 186), fill=P["ink"], outline=P["gold"])
-    text_c(d, 100, 146, "ONE CANAL. ONE NIGHT.", font(8, True), P["pale"]); text_c(d, 100, 160, "TWO ARMIES IN THE MUD.", font(8, True), P["gold"])
-    text_c(d, 100, 197, "MUD AND IRON", font(8, True), P["pale"])
+    d.rectangle((0, 181, GW, GH), fill=(14, 13, 12, 245))  # zakryje titulky vlozene ve snimku videa
+    d.rectangle((0, 181, GW, 181), fill=P["rust"])
+    d.rectangle((14, 20, 150, 38), fill=P["rust"], outline=P["ink"]); text_c(d, 82, 25, tag, font(8, True), P["white"])
+    for i, (txt, c) in enumerate(zip(big, (P["gold"], P["white"], P["gold"]))):
+        text_c(d, 100, 56 + i * 26 - (0 if i else 0), txt, font(16, True), c)
+    d.rectangle((14, 130, 186, 176), fill=P["ink"], outline=P["gold"])
+    text_c(d, 100, 138, l1, font(8, True), P["pale"]); text_c(d, 100, 152, l2, font(8, True), P["gold"])
+    text_c(d, 100, 195, "MUD AND IRON", font(8, True), P["pale"])
     base.alpha_composite(up(lay, K)); base.convert("RGB").save(out, quality=95, subsampling=0); print(out)
