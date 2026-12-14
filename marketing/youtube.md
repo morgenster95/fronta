@@ -52,3 +52,34 @@ Support the front: https://www.patreon.com/cw/MudandIron
 - Výchozí jazyk: angličtina; komentáře ponechat zapnuté.
 - Sociální odkazy a banner nastavit v YouTube Studio, Customization, Branding.
 - Automatický nahrávač (YouTube Data API z GitHub Actions) uděláme, až kanál bude existovat; klíče patří jen do GitHub Secrets, nikdy do chatu ani repa.
+
+## Video „Why This War Started“ (newshist, 2:44, celé video, ne Day reel)
+- **Thumbnail:** `marketing/promo/youtube/thumb_why_war_started_1920x1080.jpg` (snímek mapy z videa, bez čísla dne)
+- **Název:** `Why This War Started | MUD AND IRON`
+- **Popisek:**
+```
+Before the trenches, there was a canal.
+
+The Hegemony had coal, iron and steel. The Concord had grain, ports and ships. For decades, barges carried coal one way and bread the other. Both sides grew rich. Both sides got trapped.
+
+Then the Concord lost its colony in the far south, fell into debt and raised the tolls. The League voted to close the locks for thirty days. The Hegemony called it a death sentence. Its marshal sent divisions into the fog to open the locks by force. The Concord blew the bridges and flooded the basin. Both armies sank into the mud.
+
+This is the story of how it began, and why the war is bigger than the canal.
+
+0:00 The canal
+0:25 The locks close
+0:52 The mud
+1:02 Thirty days later
+1:23 A world bigger than the basin
+1:52 A plane in no-man's-land
+2:07 The south chooses sides
+2:28 Join the front
+
+Every soldier in this war is a real follower. Comment HEGEMONY or CONCORD on Instagram @mudandiron and take your place in the trench.
+
+Play free: https://mudandiron.app
+Support the front: https://www.patreon.com/cw/MudandIron
+
+#pixelart #ww1 #indiegame #worldbuilding #mudandiron
+```
+- **Pozor před nahráním (kontrola proti bibli):** ve hlasu jsou dvě věty, které s bible nesedí: „For eighty years, barges moved coal…“ (kanál se stavěl před 80–15 lety, tedy ne 80 let provozu) a „Then came December third.“ (svět nemá kalendářní data; má být „Then came one night.“). Popisek je napsaný bez nich.
