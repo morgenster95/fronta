@@ -28,12 +28,13 @@ export async function startTrial1Reel({ cam, life, map, soldiers, tex, anims }) 
   let vo = files['../../marketing/reels/trial1.vo.json'];
   if (!vo) {
     let c = 0;
-    const at = { hook: 0.2, real: 4.0, one: 6.5, m1: 9.3, m2: 11.2, m3: 13.2, m4: 15.0, gaz: 16.9, cta: 19.9 };
+    const at = { hook: 0.2, one: 5.4, m1: 8.7, m2: 10.5, m3: 11.9, m4: 13.3, gaz: 15.3, cta: 0 };
     vo = { lines: script.lines.map(([, text, id]) => { const s = Math.max(at[id], c), d = text.length / 15 + 0.2; c = s + d + 0.2; return [s, d, text, id]; }) };
     vo.seconds = c + 1.2;
   }
   const C = cues(vo), END = vo.seconds;
   const tt = Object.fromEntries(script.lines.map((l) => [l[2], C.at(l[2])]));
+  tt.real = tt.hook + C.len('hook') + 0.15; // jména a věta „real person“ jen jako titulek, bez hlasu
   const sub = subtitles(vo);
   const fx = transitions([[tt.real - 0.1, 'whip'], [tt.one - 0.1, 'whip'], [tt.m1 - 0.05, 'whip'], [tt.m2 - 0.05, 'whip'], [tt.m3 - 0.05, 'whip'], [tt.m4 - 0.05, 'whip'], [tt.gaz - 0.1, 'black', 0.4], [tt.cta - 0.1, 'black', 0.4]]);
   const SFX = [[0.2, 'drum', 0], [tt.real, 'drum', 0], [tt.one, 'drum', 0], [tt.m1, 'drum', 0], [tt.m2, 'bell', 0], [tt.m3, 'drum', 0], [tt.m4, 'drum', 0], [tt.gaz, 'drum', 0], [tt.cta, 'drum', 0], [END - 1.2, 'end', 0]];
@@ -86,7 +87,7 @@ export async function startTrial1Reel({ cam, life, map, soldiers, tex, anims }) 
     <div id="t1-one" class="t1" style="top:19%"><div class="cap">ONE COMMENT.<br>YOU ARE ON THE LINE</div></div>
     <div id="t1-mc" class="t1" style="top:19%"><div class="cap"></div><div class="sm"></div></div>
     <div id="t1-fog" style="position:absolute;left:0;right:0;top:0;bottom:0;background:rgba(170,190,40,0.30);opacity:0;pointer-events:none"></div>
-    <div id="t1-gaz2" class="t1" style="top:19%"><div class="big">TRENCH GAZETTE<br><b>13:00 UTC</b></div><div class="sm">TOMORROW DECIDES IF YOU LIVE</div></div>
+    <div id="t1-gaz2" class="t1" style="top:19%"><div class="big">TRENCH GAZETTE<br><b>13:00 UTC</b></div></div>
     <div id="t1-cta" class="t1" style="top:17%"><div class="cap">PICK A SIDE</div><div class="sm" style="margin-top:14px">mudandiron.app · link in bio</div></div>
     <div id="t1-st" class="t1st"><canvas id="t1-h" width="32" height="32" style="left:4%"></canvas><canvas id="t1-c" width="32" height="32" style="right:4%"></canvas>
       <div class="ped" style="left:calc(4% + 33px)"></div><div class="ped" style="right:calc(4% + 33px)"></div>
