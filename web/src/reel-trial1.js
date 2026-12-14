@@ -28,16 +28,15 @@ export async function startTrial1Reel({ cam, life, map, soldiers, tex, anims }) 
   let vo = files['../../marketing/reels/trial1.vo.json'];
   if (!vo) {
     let c = 0;
-    const at = { hook: 0.2, one: 5.4, m1: 8.7, m2: 10.5, m3: 11.9, m4: 13.3, gaz: 15.3, cta: 0 };
+    const at = { hook: 0.2, real: 4.0, one: 6.9, m1: 10.0, m2: 13.4, m3: 16.2, m4: 18.7, cta: 0 };
     vo = { lines: script.lines.map(([, text, id]) => { const s = Math.max(at[id], c), d = text.length / 15 + 0.2; c = s + d + 0.2; return [s, d, text, id]; }) };
     vo.seconds = c + 1.2;
   }
   const C = cues(vo), END = vo.seconds;
   const tt = Object.fromEntries(script.lines.map((l) => [l[2], C.at(l[2])]));
-  tt.real = tt.hook + C.len('hook') + 0.15; // jména a věta „real person“ jen jako titulek, bez hlasu
   const sub = subtitles(vo);
-  const fx = transitions([[tt.real - 0.1, 'whip'], [tt.one - 0.1, 'whip'], [tt.m1 - 0.05, 'whip'], [tt.m2 - 0.05, 'whip'], [tt.m3 - 0.05, 'whip'], [tt.m4 - 0.05, 'whip'], [tt.gaz - 0.1, 'black', 0.4], [tt.cta - 0.1, 'black', 0.4]]);
-  const SFX = [[0.2, 'drum', 0], [tt.real, 'drum', 0], [tt.one, 'drum', 0], [tt.m1, 'drum', 0], [tt.m2, 'bell', 0], [tt.m3, 'drum', 0], [tt.m4, 'drum', 0], [tt.gaz, 'drum', 0], [tt.cta, 'drum', 0], [END - 1.2, 'end', 0]];
+  const fx = transitions([[tt.real - 0.1, 'whip'], [tt.one - 0.1, 'whip'], [tt.m1 - 0.05, 'whip'], [tt.m2 - 0.05, 'whip'], [tt.m3 - 0.05, 'whip'], [tt.m4 - 0.05, 'whip'], [tt.cta - 0.1, 'black', 0.4]]);
+  const SFX = [[0.2, 'drum', 0], [tt.real, 'drum', 0], [tt.one, 'drum', 0], [tt.m1, 'drum', 0], [tt.m2, 'bell', 0], [tt.m3, 'drum', 0], [tt.m4, 'drum', 0], [tt.cta, 'drum', 0], [END - 1.2, 'end', 0]];
   const pos = (q) => (q?.sprite ? { x: q.sprite.x, y: q.sprite.y } : q);
   const fr = soldiers.filter((s) => !s.vacant && s.handle && s.slot?.line === 'front');
   const hs0 = fr.filter((s) => s.faction === 0 && s.y > 1000 && s.y < 1300), cs0 = fr.filter((s) => s.faction === 1 && s.y > 1300);
@@ -64,22 +63,22 @@ export async function startTrial1Reel({ cam, life, map, soldiers, tex, anims }) 
   // m1 odstřelovač: Concord střílí na sever, vojáka Hegemonie zasáhne (oba stojí od začátku záběru, skuteční vojáci na jejich místě se schovají)
   const snp = cs[Math.floor(cs.length * 0.7)] || cs[0];
   const vic = hs.reduce((m, q) => (Math.abs(q.x - snp.x) < Math.abs(m.x - snp.x) ? q : m), hs[0]);
-  fight.puppet({ x: snp.x, y: snp.y, from: tt.m1 - 0.05, to: tt.m2, hide: snp, keys: [{ t0: tt.m1 - 0.05, key: 'concord_sniper', dir: 'north' }, { t0: tt.m1 + 0.2, key: 'concord_sniper', anim: 'fire', dir: 'north', fps: 7, loop: false }] });
-  fight.puppet({ x: vic.x, y: vic.y, from: tt.m1 - 0.05, to: tt.m2, hide: vic, keys: [Hg.still(tt.m1 - 0.05), Hg.an('idle', tt.m1, { loop: true, fps: 4 }), Hg.an('fall', tt.m1 + 1.3, { fps: 7 })] });
+  fight.puppet({ x: snp.x, y: snp.y, from: tt.m1 - 0.05, to: END + 2, hide: snp, keys: [{ t0: tt.m1 - 0.05, key: 'concord_sniper', dir: 'north' }, { t0: tt.m1 + 0.3, key: 'concord_sniper', anim: 'fire', dir: 'north', fps: 6, loop: false }] });
+  fight.puppet({ x: vic.x, y: vic.y, from: tt.m1 - 0.05, to: END + 2, hide: vic, keys: [Hg.still(tt.m1 - 0.05), Hg.an('idle', tt.m1, { loop: true, fps: 4 }), Hg.an('fall', tt.m1 + 1.9, { fps: 6 }), { t0: tt.m1 + 2.9, key: 'hegemony', dir: 'east', anim: 'lying-wounded', fps: 1 }] });
   // m2 plyn: pět vojáků Hegemonie v oblaku padne (jejich úsek skutečných vojáků ustoupí)
   const gx = hRef.x - 150, gy = hRef.y;
-  away(gx, gy, 70, 18, tt.m2 - 0.05, tt.m3);
-  [-2, -1, 0, 1, 2].forEach((k, i) => fight.puppet({ x: gx + k * 26, y: gy, from: tt.m2 - 0.05, to: tt.m3, keys: [Hg.still(tt.m2 - 0.05), Hg.an('idle', tt.m2, { loop: true, fps: 4 }), Hg.an('fall', tt.m2 + 0.55 + i * 0.12, { fps: 7 })] }));
+  away(gx, gy, 70, 18, tt.m2 - 0.05, END + 2);
+  [-2, -1, 0, 1, 2].forEach((k, i) => fight.puppet({ x: gx + k * 26, y: gy, from: tt.m2 - 0.05, to: END + 2, keys: [Hg.still(tt.m2 - 0.05), Hg.an('idle', tt.m2, { loop: true, fps: 4 }), Hg.an('fall', tt.m2 + 0.6 + i * 0.25, { fps: 6 }), { t0: tt.m2 + 1.7 + i * 0.25, key: 'hegemony', dir: 'east', anim: 'lying-wounded', fps: 1 }] }));
   // m3 noční raid: Hegemonie se plazí, padá
   fallers(hRef.x + 160, hMax + 22, tt.m3 - 0.05, 6, 22, 0.9);
   // m4 lopatka v zákopu Hegemonie
   const dfn = hs[Math.floor(hs.length * 0.3)] || hs[0];
-  fight.scene({ at: tt.m4 - 0.05, defender: dfn, side: 1, end: tt.gaz, win: 'hurt' });
+  fight.scene({ at: tt.m4 - 0.05, defender: dfn, side: 1, end: END + 2, win: 'defender' }); // raider padne a zůstane ležet
   fight.update(0);
 
   const style = document.createElement('style'); style.textContent = CSS; document.head.appendChild(style);
   const root = document.createElement('div'); root.id = 'rd';
-  const pick = [cs[Math.floor(cs.length * 0.35)], cs[Math.floor(cs.length * 0.5)], cs[Math.floor(cs.length * 0.65)]];
+  const mi0 = Math.floor(cs.length * 0.5), pick = [cs[mi0 - 2], cs[mi0], cs[mi0 + 2]].map((q, i) => q || cs[i]);
   const you = cs[Math.floor(cs.length * 0.5)] || cs[0];
   root.innerHTML = `
     <div id="t1-hook" class="t1" style="top:18%"><div class="big"><b id="t1-n">0</b> OF MY FOLLOWERS<br>DIED IN ONE DAY</div></div>
@@ -87,7 +86,6 @@ export async function startTrial1Reel({ cam, life, map, soldiers, tex, anims }) 
     <div id="t1-one" class="t1" style="top:19%"><div class="cap">ONE COMMENT.<br>YOU ARE ON THE LINE</div></div>
     <div id="t1-mc" class="t1" style="top:19%"><div class="cap"></div><div class="sm"></div></div>
     <div id="t1-fog" style="position:absolute;left:0;right:0;top:0;bottom:0;background:rgba(170,190,40,0.30);opacity:0;pointer-events:none"></div>
-    <div id="t1-gaz2" class="t1" style="top:19%"><div class="big">TRENCH GAZETTE<br><b>13:00 UTC</b></div></div>
     <div id="t1-cta" class="t1" style="top:17%"><div class="cap">PICK A SIDE</div><div class="sm" style="margin-top:14px">mudandiron.app · link in bio</div></div>
     <div id="t1-st" class="t1st"><canvas id="t1-h" width="32" height="32" style="left:4%"></canvas><canvas id="t1-c" width="32" height="32" style="right:4%"></canvas>
       <div class="ped" style="left:calc(4% + 33px)"></div><div class="ped" style="right:calc(4% + 33px)"></div>
@@ -115,13 +113,12 @@ export async function startTrial1Reel({ cam, life, map, soldiers, tex, anims }) 
   const mid = { x: (snp.x + vic.x) / 2, y: (snp.y + vic.y) / 2 };
   const K = camPath([
     [0, hRef.x - 40, hMax + 50, 3.3], [tt.real - 0.05, hRef.x + 40, hMax + 56, 3.3],
-    [tt.real, cRef.x - 30, cy, 2.6, 'cut'], [tt.one - 0.05, cRef.x + 30, cy, 2.6],
+    [tt.real, pos(pick[1]).x - 10, cy, 2.2, 'cut'], [tt.one - 0.05, pos(pick[1]).x + 10, cy, 2.2],
     [tt.one, ux, uy - 6, 4, 'cut'], [tt.m1 - 0.05, ux, uy - 6, 4.2],
-    [tt.m1, snp.x, snp.y - 8, 4.6, 'cut'], [tt.m1 + 1.05, snp.x, snp.y - 8, 4.8], [tt.m1 + 1.1, vic.x, vic.y - 6, 4.6, 'cut'], [tt.m2 - 0.05, vic.x, vic.y - 6, 4.8],
+    [tt.m1, snp.x, snp.y - 8, 4.6, 'cut'], [tt.m1 + 1.6, snp.x, snp.y - 8, 4.8], [tt.m1 + 1.65, vic.x, vic.y - 6, 4.6, 'cut'], [tt.m2 - 0.05, vic.x, vic.y - 6, 4.8],
     [tt.m2, gx, gy, 4.2, 'cut'], [tt.m3 - 0.05, gx, gy, 4.4],
     [tt.m3, hRef.x + 170, hMax + 60, 3.2, 'cut'], [tt.m4 - 0.05, hRef.x + 190, hMax + 60, 3.2],
-    [tt.m4, dfn.x, dfn.y - 4, 5, 'cut'], [tt.gaz - 0.05, dfn.x, dfn.y - 4, 5.2],
-    [tt.gaz, ux, uy - 6, 4, 'cut'], [tt.cta - 0.05, ux, uy - 6, 4.2],
+    [tt.m4, dfn.x, dfn.y - 4, 5, 'cut'], [tt.cta - 0.05, dfn.x, dfn.y - 4, 5.2],
     [tt.cta, (hRef.x + cRef.x) / 2, (hMax + cMin) / 2, 2.6, 'cut'], [END, (hRef.x + cRef.x) / 2, (hMax + cMin) / 2, 2.6],
   ]);
   const MC = [['m1', 'SNIPERS', ''], ['m2', 'GAS', '146 DEAD IN ONE CLOUD'], ['m3', 'RAIDS', '105 DEAD IN ONE RAID'], ['m4', 'TRENCH FIGHTS', '']];
@@ -135,27 +132,27 @@ export async function startTrial1Reel({ cam, life, map, soldiers, tex, anims }) 
     const night = t >= tt.m3 && t < tt.m4;
     if (game) game.style.filter = night ? 'brightness(0.72) saturate(0.8) hue-rotate(15deg) contrast(1.15)' : 'sepia(0.15) brightness(0.92) contrast(1.08) saturate(0.85)';
     const k = Math.floor(t * 1.2);
-    if (k !== shellT) { shellT = k; if (t < tt.real || night) life.debug.shell?.(hRef.x + (t < tt.real ? 0 : 0) + ((k * 61) % 120) - 30, hMax + 60 + ((k * 37) % 90), false); }
+    if (k !== shellT) { shellT = k; if (t < tt.real || night) life.debug.shell?.(hRef.x + 0 + ((k * 61) % 120) - 30, hMax + 60 + ((k * 37) % 90), false); }
+    if (!frame.shot && t >= tt.m1 + 0.7) { frame.shot = true; life.debug.shoot?.([snp]); } // střela ze hry (záblesk a dráha) z odstřelovače
     paint({ ...f, black: Math.max(f.black, t > END - 0.5 ? clamp01((t - END + 0.5) / 0.4) : 0) }, 0);
     // 1) hook: první snímek už nese větu, číslo se dopočítá do 0,9 s
     $('#t1-n').textContent = Math.round(D.fallen * 1);
     show('#t1-hook', t, 0, tt.real - 0.2); if (t < 0.3) $('#t1-hook').style.opacity = 1;
     // 2) jména nad skutečnými vojáky, jedno přeškrtnuté
     show('#t1-real', t, tt.real + 0.1, tt.one - 0.2);
-    [0, 1, 2].forEach((i) => { const w = pos(pick[i]); const o = t >= tt.real + 0.2 && t < tt.one - 0.1 ? 1 : 0; tagAt($(`#t1-tg${i}`), w, cam, o, 22); });
+    [0, 1, 2].forEach((i) => { const w = pos(pick[i]); const o = t >= tt.real + 0.2 && t < tt.one - 0.1 ? 1 : 0; tagAt($(`#t1-tg${i}`), w, cam, o, [34, 52, 34][i]); });
     // 3) komentář CONCORD padá a stane se @YOU
     show('#t1-one', t, tt.one + 0.1, tt.m1 - 0.2);
     const c0 = tt.one + 0.2, cu = clamp01((t - c0) / 0.9);
     const yw = { x: ux, y: uy };
     tagAt($('#t1-cm'), { x: yw.x, y: yw.y - 60 * (1 - easeOut(cu)) - 8 }, cam, t >= c0 && t < c0 + 1.1 ? 1 : 0, 26);
     // 4) střihy: odstřelovač, plyn, raid, lopatka (popisek + starší čísla z novin)
-    const mi = MC.findIndex(([id], i) => t >= tt[id] && t < (MC[i + 1] ? tt[MC[i + 1][0]] : tt.gaz));
+    const mi = MC.findIndex(([id], i) => t >= tt[id] && t < (MC[i + 1] ? tt[MC[i + 1][0]] : tt.cta));
     const mc = $('#t1-mc');
     if (mi >= 0) { mc.children[0].textContent = MC[mi][1]; mc.children[1].textContent = MC[mi][2]; const u = clamp01((t - tt[MC[mi][0]]) / 0.2); mc.style.opacity = u; mc.style.transform = `translateY(${(1 - u) * 14}px)`; } else mc.style.opacity = 0;
     $('#t1-fog').style.opacity = t >= tt.m2 && t < tt.m3 ? 0.65 + 0.35 * Math.sin(t * 3) : 0;
     $('#t1-st').style.opacity = 0;
-    tagAt($('#t1-you'), yw, cam, t >= c0 + 1.0 && t < tt.m1 - 0.1 || t >= tt.gaz && t < tt.cta - 0.1 ? 1 : 0, 24);
-    slam($('#t1-gaz2'), t, tt.gaz + 0.2, tt.cta - 0.2, 1.25, -2);
+    tagAt($('#t1-you'), yw, cam, t >= c0 + 1.0 && t < tt.m1 - 0.1 ? 1 : 0, 24);
     const stOn = t >= tt.cta + 0.1 && t < END - 1.1;
     $('#t1-st').style.opacity = stOn ? 1 : 0;
     if (stOn) { const k = Math.floor(t / 0.11); drawSprite(ctxH, 'hegemony', DIRS[k % 8]); drawSprite(ctxC, 'concord', DIRS[(k + 4) % 8]); }
