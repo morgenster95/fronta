@@ -95,3 +95,22 @@ def thumb_why(frame_png, out, big=("WHY", "THIS WAR", "STARTED"), tag="THE STORY
         y0 = 1080 - int(big_s.height * vis)
         base.alpha_composite(big_s.crop((0, 0, big_s.width, 1080 - y0)), (x0, y0))
     base.convert("RGB").save(out, quality=95, subsampling=0); print(out)
+
+
+def short_cover(frame_png, out, lines, tag, peek, cta="HEGEMONY, OR CONCORD?"):
+    """Obálka YouTube Shorts 1080×1920 (mřížka 216×384 ×5): čisté pozadí ze hry, text uprostřed (mimo okraje), sprity zespodu, bez „&“."""
+    GW, GH, K = 216, 384, 5
+    base = Image.open(frame_png).convert("RGBA").resize((1080, 1920), Image.NEAREST)
+    lay = Image.new("RGBA", (GW, GH), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    d.rectangle((12, 196, 203, 318), fill=(14, 13, 12, 225), outline=P["gold"])
+    d.rectangle((40, 203, 175, 217), fill=P["rust"], outline=P["ink"]); text_c(d, 108, 207, tag, font(8, True), P["white"])
+    for i, (txt, c) in enumerate(lines):
+        text_c(d, 108, 226 + i * 24, txt, font(16, True), c)
+    d.rectangle((24, 298, 191, 312), fill=P["ink"], outline=P["gold"]); text_c(d, 108, 301, cta, font(8, True), P["gold"])
+    base.alpha_composite(up(lay, K))
+    for name, x0 in peek:
+        sp = sprite(name); sp = sp.crop(sp.getbbox())
+        b = sp.resize((sp.width * 14, sp.height * 14), Image.NEAREST)
+        y0 = 1920 - int(b.height * 0.8)
+        base.alpha_composite(b.crop((0, 0, b.width, 1920 - y0)), (x0, y0))
+    base.convert("RGB").save(out, quality=95, subsampling=0); print(out)
