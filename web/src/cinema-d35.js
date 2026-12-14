@@ -7,6 +7,8 @@ const civ = import.meta.glob('../../art/cine/civ_*_*.png', { eager: true, import
 import fenceSrc from '../../art/cine/prop_fence.png';
 import haySrc from '../../art/cine/prop_haystack.png';
 import cowSrc from '../../art/cine/prop_cow.png';
+import churchSrc from '../../art/village/church.png';
+import farmSrc from '../../art/village/farmhouse.png';
 
 const W = 135, H = 240;
 const P = { ink: '#0e0d0c', dark: '#1c1a17', mud0: '#2b2722', mud1: '#3d3730', mud2: '#524a3f', mud3: '#6b6152', sand: '#857a68', bone: '#a39782', pale: '#c4b8a0', white: '#e3d9c3',
@@ -32,7 +34,7 @@ export async function makeDay35Scenes() {
     people[who] = {};
     for (const d of ['south', 'east', 'north', 'west', 'north-east', 'south-east', 'north-west', 'south-west']) people[who][d] = tint(await load(civ[`../../art/cine/civ_${who}_${d}.png`]), DAWN);
   }
-  const R = { fence: tint(await load(fenceSrc), DAWN), hay: tint(await load(haySrc), DAWN), cow: tint(await load(cowSrc), DAWN), tree: tint(await load('/assets/props/tree.png'), DAWN), plane: tint(await load('/assets/props/plane_con_1.png'), 'rgba(14,13,12,0.18)') };
+  const R = { fence: tint(await load(fenceSrc), DAWN), hay: tint(await load(haySrc), DAWN), cow: tint(await load(cowSrc), DAWN), tree: tint(await load('/assets/props/tree.png'), DAWN), church: tint(await load(churchSrc), DAWN), farm: tint(await load(farmSrc), DAWN), plane: tint(await load('/assets/props/plane_con_1.png'), 'rgba(14,13,12,0.18)') };
   const feet = new Map();
   const put = (c, cx, foot) => { if (!c) return; if (!feet.has(c)) feet.set(c, footOf(c)); g.drawImage(c, Math.round(cx - c.width / 2), Math.round(foot - feet.get(c))); };
   const px = (c, x, y, w = 1, h = 1) => { g.fillStyle = c; g.fillRect(x, y, w, h); };
@@ -50,17 +52,16 @@ export async function makeDay35Scenes() {
   const draw = (t, o = {}) => {
     g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.imageSmoothingEnabled = false; feet.clear();
     field(0, 60, [P.dusk, P.mud3, P.sand, P.pale], (x, y) => 0.15 + (y / 60) * 0.85 + 0.06 * hash(x >> 2, y >> 1, 3));
-    // vesnice na obzoru (domky s okny a komíny), kostelní věž, kouř z komínů
-    px(P.mud2, 0, 54, W, 6);
-    house(4, 40, 30, 15, P.rust2, P.mud3); house(40, 44, 22, 11, P.mud1, P.sand); house(92, 38, 32, 17, P.rust, P.bone);
-    px(P.ink, 66, 22, 9, 33); px(P.mud3, 67, 23, 7, 32); for (let r = 0; r < 7; r++) px(P.ink, 67 + (r >> 1), 14 + r, 7 - (r >> 1) * 2, 1); px(P.rust, 69, 17, 3, 5); px(P.gold, 70, 30, 1, 4);
-    px(P.ink, 24, 32, 3, 8); px(P.ink, 110, 30, 3, 8);
-    smoke(t, 25, 31, 4); smoke(t + 1.3, 111, 29, 4);
+    // vesnice na obzoru: naše budovy z města (art/village: kostel a statek), kouř z komínů
+    px(P.mud2, 0, 58, W, 4);
+    put(R.church, 24, 63); put(R.farm, 92, 63);
+    smoke(t, 66, 20, 4); smoke(t + 1.3, 89, 20, 4);
     // pole: brázdy v perspektivě, jinovatka
     field(58, H, [P.mud1, P.mud2, P.mud3], (x, y) => 0.3 + 0.32 * ((((y - 58) * (y - 58)) / 160 | 0) & 1) + 0.18 * hash(x >> 1, y >> 2, 5) + (y - 58) / 800);
     frost(58, H, 0.22, 9);
     put(R.tree, 9, 90);
     put(R.hay, 122, 108);
+    const cx = 30 + Math.round(2 * Math.sin(t * 0.2)); put(R.cow, cx, 96);
     // rýha po dopadu letadla a spálená zem
     for (let k = 0; k < 40; k++) { const yy = 66 + k * 1.1, xx = 54 + (k * 0.12); px(P.mud0, Math.round(xx), Math.round(yy), 3 + (k % 3), 1); }
     for (let y = 100; y < 156; y++) for (let x = 14; x < 106; x++) { const d = ((x - 60) / 46) ** 2 + ((y - 128) / 26) ** 2; if (d < 1 && (1 - d) > by(x, y) * 1.1) px(P.mud0, x, y); }
