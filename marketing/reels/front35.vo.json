@@ -1,0 +1,48 @@
+{
+ "seconds": 25.1,
+ "voice": "en-GB-RyanNeural",
+ "lines": [
+  [
+   0.3,
+   3.42,
+   "Day thirty-five. A plane came down in a field.",
+   "day"
+  ],
+  [
+   3.97,
+   1.89,
+   "Our correspondent walked out to the wreck.",
+   "wray"
+  ],
+  [
+   6.11,
+   1.71,
+   "He asked a farmer whose plane it was.",
+   "ask"
+  ],
+  [
+   8.07,
+   3.78,
+   "The sky's, the farmer said. Then he went home for a shovel.",
+   "sky"
+  ],
+  [
+   12.1,
+   3.1,
+   "The Concord pilot lived. He is in hospital.",
+   "pilot"
+  ],
+  [
+   15.45,
+   4.57,
+   "On the line, seventy-two Hegemony soldiers fell. Seventy from Concord.",
+   "fell"
+  ],
+  [
+   20.27,
+   1.34,
+   "Hegemony, or Concord?",
+   "cta"
+  ]
+ ]
+}
