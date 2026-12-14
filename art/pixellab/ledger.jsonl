@@ -368,3 +368,5 @@
 {"kind": "char", "name": "civ_wray", "id": "58aac6b5-61f8-4c3a-858d-621932a95abd", "cost": 1, "at": "2026-12-14T18:27:46Z"}
 {"kind": "img", "name": "civ_wray_front_v3", "w": 32, "h": 32, "job": "440965fd-76bb-4400-a396-721313fc8c21", "at": "2026-12-14T18:28:32Z", "desc": "WW1 pixel art war correspondent Tomas Wray, front view, standing, dark navy blue fedora hat with a brown band, clearly visible pale face with dark eyes and short stubble, auburn hair under the hat, gr"}
 {"kind": "char", "name": "civ_wray2", "id": "eac8535f-114a-4895-b05c-66f8a3cb6f0c", "cost": 1, "at": "2026-12-14T18:29:08Z"}
+{"kind": "img", "name": "civ_wray_front_v4", "w": 32, "h": 32, "job": "97d7fc97-6829-46d5-96d6-73a3b0b3868e", "at": "2026-12-14T18:49:38Z", "desc": "WW1 pixel art war correspondent, front view, standing, a wide-brimmed dark navy fedora hat with pinched crown and a brown band (a real hat with a brim all around, NOT a flat cap), clearly visible pale"}
+{"kind": "char", "name": "civ_wray3", "id": "be578d97-6538-4c97-aa53-7b8604b3946c", "cost": 1, "at": "2026-12-14T18:50:31Z"}
