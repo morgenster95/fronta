@@ -1,0 +1,7 @@
+{"seconds": 15, "auto": true, "drums": ["hook", ["pause"], "cta"], "lines": [
+[0.2, "Two hundred thirteen of my followers died yesterday.", "hook"],
+[0, "Every soldier here is a real person.", "real"],
+[0, "One comment puts your name in the trench.", "one"],
+[0, "Tomorrow, the Gazette decides if you live.", "gaz"],
+[0, "Hegemony, or Concord?", "cta"]
+]}
