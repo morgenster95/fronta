@@ -55,7 +55,8 @@ def finish(im, K, big, sub, tag, name):
     g = Image.new('RGBA', (384, 216), (0, 0, 0, 0)); d = ImageDraw.Draw(g)
     d.rectangle((90, 8, 294, 44), fill=(14, 13, 12, 225), outline=P['gold'])
     text_c(d, 192, 12, big, font(16, True), P['gold']); text_c(d, 192, 30, sub, font(8, True), P['pale'])
-    d.rectangle((10, 8, 10 + len(tag) * 6 + 10, 22), fill=P['rust'], outline=P['ink']); d.text((15, 12), tag, font=font(8, True), fill=P['white'])
+    tf = font(8, True); tw_ = int(d.textlength(tag, font=tf)); bx1 = 6 + tw_ + 6
+    d.rectangle((6, 8, bx1, 22), fill=P['rust'], outline=P['ink']); text_c(d, (6 + bx1) // 2, 10, tag, tf, P['white'])
     base.alpha_composite(up(g, 5))
     base.convert('RGB').save(os.path.join(OUT, name), quality=95); print(name)
 
