@@ -77,7 +77,7 @@ def thumb_why(frame_png, out):
     for x in range(190):  # ztmavení vlevo pod textem
         d.line((x, 0, x, GH), fill=(14, 13, 12, int(max(0, 238 - x * 1.25))))
     d.rectangle((14, 20, 150, 38), fill=P["rust"], outline=P["ink"]); text_c(d, 82, 25, "THE STORY SO FAR", font(8, True), P["white"])
-    text_c(d, 100, 52, "WHY", font(32, True), P["gold"]); text_c(d, 100, 88, "THIS WAR", font(16, True), P["white"]); text_c(d, 100, 108, "STARTED", font(16, True), P["white"])
+    text_c(d, 100, 56, "WHY", font(16, True), P["gold"]); text_c(d, 100, 84, "THIS WAR", font(16, True), P["white"]); text_c(d, 100, 108, "STARTED", font(16, True), P["gold"])
     d.rectangle((14, 138, 186, 186), fill=P["ink"], outline=P["gold"])
     text_c(d, 100, 146, "ONE CANAL. ONE NIGHT.", font(8, True), P["pale"]); text_c(d, 100, 160, "TWO ARMIES IN THE MUD.", font(8, True), P["gold"])
     text_c(d, 100, 197, "MUD AND IRON", font(8, True), P["pale"])
