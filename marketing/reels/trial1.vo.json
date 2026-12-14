@@ -1,5 +1,5 @@
 {
- "seconds": 27.2,
+ "seconds": 21.0,
  "voice": "en-GB-RyanNeural",
  "lines": [
   [
@@ -9,43 +9,37 @@
    "hook"
   ],
   [
-   4.0,
+   3.9,
    1.87,
    "Every soldier here is a real person.",
    "real"
   ],
   [
-   6.9,
+   6.5,
    1.84,
    "One comment puts your name in the trench.",
    "one"
   ],
   [
-   10.0,
+   9.3,
    1.18,
    "A sniper takes a shot.",
    "m1"
   ],
   [
-   13.4,
+   11.9,
    0.8,
    "Gas rolls in.",
    "m2"
   ],
   [
-   16.2,
+   14.0,
    1.14,
    "Raiders crawl at night.",
    "m3"
   ],
   [
-   18.7,
-   1.36,
-   "And men fight with shovels.",
-   "m4"
-  ],
-  [
-   22.4,
+   16.2,
    1.34,
    "Hegemony, or Concord?",
    "cta"
