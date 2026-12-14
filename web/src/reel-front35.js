@@ -83,8 +83,9 @@ export async function startDay35Reel({ cam, life, soldiers, tex }) {
     let x, y, z = 3;
     if (t < tt.cta) { x = hRef.x - 60 + 40 * u(tt.fell, tt.cta); y = hRef.y - 14; } else { x = (hRef.x + cRef.x) / 2; y = (hMax + cMin) / 2; z = 2.6; }
     cam.set(x, y, z);
-    if (game) game.style.filter = 'sepia(0.2) brightness(0.9) contrast(1.08) saturate(0.85)';
-    paint({ ...f, black: Math.max(f.black, t > END - 1.1 ? 0.62 * clamp01((t - END + 1.1) / 0.3) : 0, t > END - 0.6 ? clamp01((t - END + 0.6) / 0.5) : 0) }, 0);
+    const dim = t > END - 1.1 ? 0.5 * clamp01((t - END + 1.1) / 0.3) : 0;
+    if (game) game.style.filter = `sepia(0.2) brightness(${(0.9 - dim).toFixed(2)}) contrast(1.08) saturate(0.85)`;
+    paint({ ...f, black: Math.max(f.black, t > END - 0.6 ? clamp01((t - END + 0.6) / 0.5) : 0) }, 0);
     day(t, { n: D.label, sub: 'A PLANE IN A FIELD', from: 0.2, to: tt.wray - 0.1, subAt: 1.0 });
     // dialog: Wray se ptá, farmář odpoví (bubliny nad hlavami, pozice podle scény)
     const bw = $('#f35-bw'), bf = $('#f35-bf');
