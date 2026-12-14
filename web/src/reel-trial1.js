@@ -58,7 +58,9 @@ export async function startTrial1Reel({ cam, life, map, soldiers, tex, anims }) 
     }
   };
   fallers(hRef.x - 20, hMax + 22, 0, 7, 22, 2.6);          // úvod
-  fallers(hRef.x + 160, hMax + 22, tt.gaz - 0.1, 6, 22, 2.0); // noční výpad
+  // noční výpad: Concord skočí do zákopu Hegemonie a mlátí obránce lopatkou (skutečný obránce se na dobu scény schová, herci stojí od 1. snímku)
+  const dfn = hs[Math.floor(hs.length * 0.3)] || hs[0];
+  const duel = fight.scene({ at: tt.gaz - 0.1, defender: dfn, side: 1, end: END + 1, win: 'hurt' });
   fight.update(0);
 
   const style = document.createElement('style'); style.textContent = CSS; document.head.appendChild(style);
@@ -99,7 +101,7 @@ export async function startTrial1Reel({ cam, life, map, soldiers, tex, anims }) 
     [0, hRef.x - 40, hMax + 50, 3.3], [tt.real - 0.05, hRef.x + 40, hMax + 56, 3.3],
     [tt.real, cRef.x - 30, cy, 2.6, 'cut'], [tt.one - 0.05, cRef.x + 30, cy, 2.6],
     [tt.one, ux, uy - 6, 4, 'cut'], [tt.gaz - 0.05, ux, uy - 6, 4.2],
-    [tt.gaz, hRef.x + 170, hMax + 60, 3.2, 'cut'], [tt.cta - 0.05, hRef.x + 190, hMax + 60, 3.2],
+    [tt.gaz, dfn.x, dfn.y - 4, 5, 'cut'], [tt.cta - 0.05, dfn.x, dfn.y - 4, 5.2],
     [tt.cta, (hRef.x + cRef.x) / 2, (hMax + cMin) / 2, 2.6, 'cut'], [END, (hRef.x + cRef.x) / 2, (hMax + cMin) / 2, 2.6],
   ]);
   const gz2 = tt.gaz + 1.7;
@@ -113,7 +115,7 @@ export async function startTrial1Reel({ cam, life, map, soldiers, tex, anims }) 
     const night = t >= tt.gaz;
     if (game) game.style.filter = night ? 'brightness(0.72) saturate(0.8) hue-rotate(15deg) contrast(1.15)' : 'sepia(0.15) brightness(0.92) contrast(1.08) saturate(0.85)';
     const k = Math.floor(t * 1.2);
-    if (k !== shellT) { shellT = k; if (t < tt.real || night) life.debug.shell?.(hRef.x + (t < tt.real ? 0 : 170) + ((k * 61) % 120) - 30, hMax + 60 + ((k * 37) % 90), false); }
+    if (k !== shellT) { shellT = k; if (t < tt.real) life.debug.shell?.(hRef.x + (t < tt.real ? 0 : 0) + ((k * 61) % 120) - 30, hMax + 60 + ((k * 37) % 90), false); }
     paint({ ...f, black: Math.max(f.black, t > END - 0.5 ? clamp01((t - END + 0.5) / 0.4) : 0) }, 0);
     // 1) hook: první snímek už nese větu, číslo se dopočítá do 0,9 s
     $('#t1-n').textContent = Math.round(D.fallen * 1);
