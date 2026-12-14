@@ -664,26 +664,38 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
     if (!owner || $('card-name').dataset.handle !== s.handle) return; // mezitím otevřená jiná karta
     const wait = rec.nextTransfer != null && rec.nextTransfer > roster.day ? rec.nextTransfer - roster.day : 0;
     const days = (n) => `${n} day${n > 1 ? 's' : ''}`;
-    box.innerHTML = '<h3>Request a transfer</h3>' +
-      (wait ? `<p class="muted">Your last transfer was recent. You can ask now; it goes through in ${days(wait)}.</p>`
-            : `<p class="muted">Choose where ${esc(s.name)} serves. One transfer per 7 days. The new role changes your soldier on the map and the stories you get.</p>`) +
-      theme.archetypes.filter((a) => a.id !== 'officer' && !a.special).map((a) =>
-        `<button class="role${a.id === s.archetype?.id ? ' on' : ''}" data-role="${a.id}"><b>${esc(a.name)}</b><span>${esc(a.desc || '')}</span></button>`).join('');
+    const roleList = theme.archetypes.filter((a) => a.id !== 'officer' && !a.special);
+    const cur = roleList.find((a) => a.id === s.archetype?.id);
+    const when = (n) => (n ? `in ${days(n)}` : 'within minutes');
+    const pick = () => {
+      box.innerHTML = '<h3>Request a transfer</h3>' +
+        `<p class="muted">Now serving as <b>${esc(cur?.name || 'rifleman')}</b>. ` +
+        (wait ? `Your last transfer was recent, so a new one goes through ${when(wait)}.`
+              : `Choose a new role. You will confirm it before anything is sent. After a transfer you cannot change again for 7 days.`) + '</p>' +
+        roleList.map((a) =>
+          `<button class="role${a.id === s.archetype?.id ? ' on' : ''}" data-role="${a.id}"><b>${esc(a.name)}</b><span>${esc(a.desc || '')}</span></button>`).join('');
+    };
+    pick();
     box.hidden = false;
     box.onclick = async (ev) => {
+      const c = ev.target.closest('button[data-act]');
+      if (c && c.dataset.act === 'back') { pick(); return; }
+      if (c && c.dataset.act === 'go') {
+        const role = c.dataset.role, nm = esc(c.dataset.name);
+        box.querySelectorAll('button').forEach((x) => (x.disabled = true));
+        const ok = await sendTransfer(owner, role).catch(() => { toast('Orders could not be sent. Try again.'); return false; });
+        if (!ok) { box.querySelectorAll('button').forEach((x) => (x.disabled = false)); return; }
+        box.innerHTML = `<p><b>Orders sent.</b> ${esc(s.name)} moves to <b>${nm}</b> ${when(wait)}. Your role does not change until the transfer shows in your diary. After it, you cannot change again for 7 days.</p>`;
+        toast('Transfer requested');
+        return;
+      }
       const b = ev.target.closest('button[data-role]');
       if (!b || b.classList.contains('on')) return;
-      box.querySelectorAll('button').forEach((x) => (x.disabled = true));
-      const ok = await sendTransfer(owner, b.dataset.role).catch(() => {
-        toast('Orders could not be sent. Try again.');
-        return false;
-      });
-      box.querySelectorAll('button').forEach((x) => (x.disabled = false));
-      if (ok) {
-        const role = esc(b.querySelector('b').textContent);
-        box.innerHTML = `<p><b>Orders sent.</b> If this is your soldier, the transfer to ${role} comes through ${wait ? `in ${days(wait)}` : 'within minutes'}.</p>`;
-        toast('Transfer requested');
-      }
+      const nm = b.querySelector('b').textContent;
+      box.innerHTML = `<h3>Confirm transfer</h3><p>Move <b>${esc(s.name)}</b> from <b>${esc(cur?.name || 'rifleman')}</b> to <b>${esc(nm)}</b>?</p>` +
+        `<p class="muted">It happens ${when(wait)}. After that you cannot change role again for 7 days, so choose carefully.</p>` +
+        `<button class="role" data-act="go" data-role="${esc(b.dataset.role)}" data-name="${esc(nm)}"><b>Yes, transfer me to ${esc(nm)}</b></button>` +
+        `<button class="role" data-act="back"><b>No, go back</b></button>`;
     };
     box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
