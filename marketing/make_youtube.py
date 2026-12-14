@@ -69,7 +69,7 @@ if __name__ == "__main__":
     avatar(); banner(); thumb(); print("hotovo", OUT)
 
 
-def thumb_why(frame_png, out, big=("WHY", "THIS WAR", "STARTED"), tag="THE STORY SO FAR", l1="ONE CANAL. ONE NIGHT.", l2="TWO ARMIES IN THE MUD.", crop=True, peek="hegemony_south.png"):
+def thumb_why(frame_png, out, big=("WHY", "THIS WAR", "STARTED"), tag="THE STORY SO FAR", l1="ONE CANAL. ONE NIGHT.", l2="TWO ARMIES IN THE MUD.", crop=True, peek=(("hegemony_south.png", 1150, 0.8), ("concord_south.png", 1540, 0.8))):
     """Thumbnail celého videa „Why This War Started“ (newshist) 1920×1080: snímek z videa + panel s názvem + silueta vojáka, který vykukuje zespodu.
     crop=True: spodních 18 % snímku (vypálené titulky) se ořízne a zbytek se zvětší na celý formát."""
     GW, GH, K = 384, 216, 5
@@ -88,15 +88,10 @@ def thumb_why(frame_png, out, big=("WHY", "THIS WAR", "STARTED"), tag="THE STORY
     d.rectangle((14, 142, 186, 190), fill=P["ink"], outline=P["gold"])
     text_c(d, 100, 150, l1, font(8, True), P["pale"]); text_c(d, 100, 164, l2, font(8, True), P["gold"])
     base.alpha_composite(up(lay, K))
-    # silueta vojáka, vykukuje zespodu vpravo (jen horní polovina, celá černá)
-    sp = sprite(peek); bb = sp.getbbox(); sp = sp.crop(bb)
-    sil = Image.new("RGBA", (sp.width + 2, sp.height + 2), (0, 0, 0, 0))
-    al = sp.split()[3]; rim = Image.new("RGBA", sil.size, (0, 0, 0, 0))
-    for dx in (-1, 0, 1):
-        for dy in (-1, 0, 1):
-            rim.paste(P["gold"] + (255,), (1 + dx, 1 + dy), al)
-    sil.alpha_composite(rim); sil.paste((10, 9, 8, 255), (1, 1), al)
-    sc = 22; big_s = sil.resize((sil.width * sc, sil.height * sc), Image.NEAREST)
-    x0 = 1330; y0 = 1080 - int(big_s.height * 0.62)
-    base.alpha_composite(big_s.crop((0, 0, big_s.width, 1080 - y0)), (x0, y0))
+    # skutečné sprity ze hry (celé barvy, celočíselné zvětšení), vykukují zespodu vpravo
+    for (name, x0, vis) in peek:
+        sp = sprite(name); sp = sp.crop(sp.getbbox())
+        big_s = sp.resize((sp.width * 20, sp.height * 20), Image.NEAREST)
+        y0 = 1080 - int(big_s.height * vis)
+        base.alpha_composite(big_s.crop((0, 0, big_s.width, 1080 - y0)), (x0, y0))
     base.convert("RGB").save(out, quality=95, subsampling=0); print(out)
