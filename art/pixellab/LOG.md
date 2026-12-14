@@ -209,3 +209,8 @@ Animace (animate_image, 1 gen.): `ars_armoredcar_con_drive_v2`, `ars_staffcar_co
 
 ## 2026-12-13: test 64x80 (Hegemonie puskar zepredu), art/cine/test_heg_rifle_64.png, 5 gen
 Bez animace, jen ukazka velikosti. Omylem s --bg (pozadi zakopu v obraze), postava je cca 58 px vysoka.
+
+## 2026-12-14 · Lehký tank Concordu (FT-17) a tankisti
+- Statické (img, 5 gen. každý): `tank_con_light_a` (zezadu, 40×48), `_b` (Whippet, zamítnuto), `tank_con_light_front_a`, `tank_con_light_side_a` (64×48); styl = hegemonský tank. Animace (aimg, po 1 gen.): jízda zezadu/zepředu/z boku (`tank_con_light_drive_b`, `_front_drive_a`, `_side_drive_a`), výstřel z PixelLabu se zamítl (tank se při něm měnil), proto je výstřel kreslený kódem (`tools/light-tank.py`: zpětný ráz + záblesk + kouř). První pokusy `_a` (jízda a výstřel zezadu) zahozeny.
+- Ve hře: `tank_con_{back,front,side}[_drive|_fire].png` (generuje `tools/light-tank.py`), `web/src/tank-fx.js` (plátno 64×64, 40×48).
+- Tankisti (img 32×32 se stylem kuchaře + create_character v3 s referencí, 8 směrů): `art/cine/tankist_{heg,con}_<směr>.png`, 6 gen. + 2 × 1. Zatím jen sprity, ne ve hře.
