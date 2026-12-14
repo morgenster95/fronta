@@ -69,19 +69,34 @@ if __name__ == "__main__":
     avatar(); banner(); thumb(); print("hotovo", OUT)
 
 
-def thumb_why(frame_png, out, big=("WHY", "THIS WAR", "STARTED"), tag="THE STORY SO FAR", l1="ONE CANAL. ONE NIGHT.", l2="TWO ARMIES IN THE MUD."):
-    """Thumbnail celého videa „Why This War Started“ (newshist) 1920×1080: snímek z videa + panel s názvem, bez čísla dne."""
+def thumb_why(frame_png, out, big=("WHY", "THIS WAR", "STARTED"), tag="THE STORY SO FAR", l1="ONE CANAL. ONE NIGHT.", l2="TWO ARMIES IN THE MUD.", crop=True, peek="hegemony_south.png"):
+    """Thumbnail celého videa „Why This War Started“ (newshist) 1920×1080: snímek z videa + panel s názvem + silueta vojáka, který vykukuje zespodu.
+    crop=True: spodních 18 % snímku (vypálené titulky) se ořízne a zbytek se zvětší na celý formát."""
     GW, GH, K = 384, 216, 5
-    base = Image.open(frame_png).convert("RGBA").resize((1920, 1080), Image.NEAREST)
+    fr = Image.open(frame_png).convert("RGBA")
+    if crop:
+        fr = fr.crop((1920 - 1565, 0, 1920, 880)).resize((1920, 1080), Image.LANCZOS)
+    else:
+        fr = fr.resize((1920, 1080), Image.NEAREST)
+    base = fr
     lay = Image.new("RGBA", (GW, GH), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
     for x in range(190):
         d.line((x, 0, x, GH), fill=(14, 13, 12, int(max(0, 238 - x * 1.25))))
-    d.rectangle((0, 181, GW, GH), fill=(14, 13, 12, 245))  # zakryje titulky vlozene ve snimku videa
-    d.rectangle((0, 181, GW, 181), fill=P["rust"])
     d.rectangle((14, 20, 150, 38), fill=P["rust"], outline=P["ink"]); text_c(d, 82, 25, tag, font(8, True), P["white"])
     for i, (txt, c) in enumerate(zip(big, (P["gold"], P["white"], P["gold"]))):
-        text_c(d, 100, 56 + i * 26 - (0 if i else 0), txt, font(16, True), c)
-    d.rectangle((14, 130, 186, 176), fill=P["ink"], outline=P["gold"])
-    text_c(d, 100, 138, l1, font(8, True), P["pale"]); text_c(d, 100, 152, l2, font(8, True), P["gold"])
-    text_c(d, 100, 195, "MUD AND IRON", font(8, True), P["pale"])
-    base.alpha_composite(up(lay, K)); base.convert("RGB").save(out, quality=95, subsampling=0); print(out)
+        text_c(d, 100, 56 + i * 26, txt, font(16, True), c)
+    d.rectangle((14, 142, 186, 190), fill=P["ink"], outline=P["gold"])
+    text_c(d, 100, 150, l1, font(8, True), P["pale"]); text_c(d, 100, 164, l2, font(8, True), P["gold"])
+    base.alpha_composite(up(lay, K))
+    # silueta vojáka, vykukuje zespodu vpravo (jen horní polovina, celá černá)
+    sp = sprite(peek); bb = sp.getbbox(); sp = sp.crop(bb)
+    sil = Image.new("RGBA", (sp.width + 2, sp.height + 2), (0, 0, 0, 0))
+    al = sp.split()[3]; rim = Image.new("RGBA", sil.size, (0, 0, 0, 0))
+    for dx in (-1, 0, 1):
+        for dy in (-1, 0, 1):
+            rim.paste(P["gold"] + (255,), (1 + dx, 1 + dy), al)
+    sil.alpha_composite(rim); sil.paste((10, 9, 8, 255), (1, 1), al)
+    sc = 22; big_s = sil.resize((sil.width * sc, sil.height * sc), Image.NEAREST)
+    x0 = 1330; y0 = 1080 - int(big_s.height * 0.62)
+    base.alpha_composite(big_s.crop((0, 0, big_s.width, 1080 - y0)), (x0, y0))
+    base.convert("RGB").save(out, quality=95, subsampling=0); print(out)
