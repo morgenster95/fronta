@@ -114,10 +114,9 @@ export async function initTankRoutes({ world, map, soldiers, anims, rearInfo, li
       for (const k of tanks) {
         if (k.f !== r.f) continue;
         const ty = k.body.y, tx = k.body.x, half = k.body.texture.height / 2 + 14;
-        const onRoad = Math.abs(ty - roadY) < half + 12; // tank je právě na cestě nebo se k ní blíží/odjíždí z ní
-        const ahead = (tx - r.x) * r.dir; // + = tank je před autem ve směru jízdy
-        if (onRoad && ahead > -40 && ahead < 190) want = 0;
-        else if (!onRoad && Math.abs(ty - roadY) < half + 90 && ahead > -40 && ahead < 120) want = Math.min(want, 0.35); // blíží se: zvolni
+        const dy = Math.abs(ty - roadY), ahead = (tx - r.x) * r.dir; // ahead > 0: tank je před autem ve směru jízdy
+        if (dy < half + 170 && ahead > -40 && ahead < 260) want = 0; // tank je na cestě nebo se blíží (~10 m): auto stojí, dokud neprojede
+        else if (dy < half + 300 && ahead > -40 && ahead < 320) want = Math.min(want, 0.4); // zdálky zvolní
       }
       r.ramp ??= 1;
       r.ramp += Math.max(-1, Math.min(1, want - r.ramp)) * Math.min(1, dt / 2200);
