@@ -929,3 +929,30 @@ Hráči (andrea.valbo) si spletli výběr role: po prvním kliknutí se převele
 - **Nápady z Discordu, které se dotýkají vozidel a můžeme je zohlednit:** crew (řidič, střelec, velitel; při 2členné posádce Concordu řidič + velitel-střelec), pancéřová auta/traktory před tanky (Concord, nápad k časové ose), mechanik/údržba, protitankové postavení, tank/letadlo dává straně bonus v událostech („kdo má víc, vyhrává útok“), sapéři a drát (společné s tanky), minometčík (jiný nápad, ale stejné vlákno).
 - **Čeká na rozhodnutí:** počet míst v tancích Concordu (6 míst málo → více lehkých tanků?), veteráni v losu (menší šance) nebo jen náhradníci, filtr „tři padlí/dny na frontě“, kdy se tanky objeví Concordu, zda se tank může zničit natrvalo.
 - **#general (15. 12.):** hráči Concordu čekají na tanky a chtějí se hlásit za řidiče („now I just need the Concord to get tanks“), hráči oceňují těžké Mk1; podle autora se mechanika tanků ve hře ještě neděje, jen video na Patreonu. Z toho: tank je pro komunitu hlavní očekávaná novinka, nábor posádky má být jasný a spravedlivý (los).
+
+### 2026-12-15 (upřesnění uživatele k tankům, NÁVRH, nic v enginu)
+**Rozhodnuto uživatelem:** Hegemonie 3 těžké tanky (24 míst), **Concord 5 lehkých (10 míst)**, Concord o něco horší. Zápisy do deníku mají všichni členové posádky a texty se liší podle strany (Hegemonie = život osmi lidí v oceli, Concord = dva lidé a kopance do zad). Zpočátku **vyšší ztráty** (tanky působí šok). Přibudou **nové zápisy obyčejným vojákům** s tanky (i v běžný den, i při nočním přepadu), ale jen když je tank ve hře aktivní (ne zničený). Tank může zabít vojáka i přes den.
+
+**Vyvážení Concord × Hegemonie (první odhad, doladí se v `tools/sim-edition.mjs`):**
+| | Hegemonie (Eisenwurm) | Concord (Alder-L) |
+|---|---|---|
+| kusů / míst | 3 / 24 | 5 / 10 |
+| účinek za den v sektoru (jen přídavek ke stávajícím ztrátám) | ~+14 padlých nepřátel | ~+5 padlých nepřátel (5 kusů dá dohromady ~25, Hegemonie ~42) |
+| porucha za výjezd | ~15 % | ~8 % (jednodušší stroj) |
+| uvíznutí (bláto, příkop, počasí) | ~10 % (těžký) | ~4 % |
+| zničení nepřítelem na cestě | ~4 % (pancíř, ale velký cíl) | ~7 % (tenký bok) |
+| ztráta posádky při zásahu | každý ze 8: 20 % padl / 45 % raněn / 35 % vyvázl | každý ze 2: 35 % padl / 40 % raněn / 25 % vyvázl |
+| oprava | 2 dny | 1 den |
+**Šok z nové zbraně:** první 3 dny od příjezdu je účinek ×1,6, pak klesá do ×1,0 do 8. dne (nepřítel se učí: protitankové postavení, sapéři). Platí pro obě strany zvlášť od data příjezdu.
+
+**Komu počítat smrt (doporučení):** osobní zásahy (`kills`) dostane ten, kdo střílel: u Eisenwurmu přední střelec (kulomet) a dva střelci ze sponsonů (57mm), u Alder-L velitel/střelec; po zásahu losem mezi střelci podle zbraně. Ostatní (řidič, nabíječi, mechanik) mají v deníku „posádka zničila N“, ale kills si nepřičítají; tank sám má počet zásahů za posádku. Spravedlivé, protože stejně se kreditují puškaři a kulometčíci, a kdo jen vozí/nabíjí, dostane zásluhu v deníku, ne číslo.
+
+**Nová příčina smrti `tank` (obyčejní vojáci):**
+1. **Padl pod palbou tanku** (přes den, cíl v sektoru trasy): vstup do `fallen`, `by` = střelec. Stejně jako `shot`, ale texty o oceli a dělu.
+2. **Přejet při nočním přepadu** (zem nikoho, tank na trase): příčina `tank`, jen nepřátelské straně.
+3. **Vlastní tank při přejezdu**: velmi vzácně (≤0,1 % za přejezd vojáka u prkenného přejezdu), jen lehké zranění nebo příběh „stiskl se ke zdi“, ne smrt (návrh; uživatel rozhodne, zda smrt vůbec).
+4. **Zápisy bez smrti** (nová jedinečnost): viděl tank přejet most, zem se třásla, nepřítel utíkal před ocelí, vrak v zemi nikoho; pro druhou stranu zápisy strachu z tanku.
+**Podmínka aktivity (nutná, aby deníky dávaly smysl):** stav tanku `ready` (výjezd ten den) / `repair` (v parku) / `wreck` (zničený). Zápisy 1, 2 a „viděl tank jet“ jen při `ready` a jen pro vojáky v sektoru trasy; při `wreck` místo toho zápisy o vraku (kouří, stojí v zemi nikoho, noční hlídka u vraku); při `repair` zápisy o dílně a kladivech. Zničený tank zůstane jako vrak několik dní, pak se odtáhne; nový kus (nebo žádný) přijde až po rozhodnutí.
+**Zápisy posádky (kategorie, texty až po schválení s kontrolou bible):** `tankCrewLife_<role>` (život u tanku: horko ~45 °C u mechanika, výpary, hluk, jídlo, spaní pod pásem), `tankCombat_<role>` (boj podle role: nabíjí, řídí, střílí ze sponsonu, kopanec do zad), `tankHit` (zásah/střepiny), `tankWound`, `tankDeath`, `tankNewCrew`, `tankWreck`. Hegemonie 8 rolí (velitel, řidič, přední střelec, 2× sponson, 2× nabíječ, mechanik), Concord 2 role (řidič, velitel/střelec).
+**Náhrada:** viz výše (nevylosovaní → veteráni → nejnovější nováček), noviny napíšou jméno.
+**Čeká na rozhodnutí uživatele:** (1) potvrdit kredit střelcům; (2) smí vlastní tank vojáka zabít (zatím jen zranit); (3) délka vraku v zemi nikoho; (4) jména tanků (každý kus má jméno, objevuje se v zápisech); (5) kdy se tanky objeví Concordu (kánon „po vodě“).
