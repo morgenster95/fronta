@@ -1,224 +1,225 @@
 {
- "_": "Evidence filmových scén (pravidlo uživatele 23. 11.: NOVÉ, NIC NEPOUŽÍVÁME VÍCKRÁT). Každá kreslená scéna a každý obraz pozadí smí být v reelu jen jednou. Před výrobou zkontroluj, že scéna tu není; po schválení videa ji sem zapiš. Záběry přímo ve hře (mapa, počty, přejezdy po linii, panely) se nepočítají.",
- "used": {
-  "cinema.js": [
-   "nightshell",
-   "flare",
-   "church",
-   "aidpost",
-   "letter",
-   "grim",
-   "canal",
-   "dawnwire"
+  "_": "Evidence filmových scén (pravidlo uživatele 23. 11.: NOVÉ, NIC NEPOUŽÍVÁME VÍCKRÁT). Každá kreslená scéna a každý obraz pozadí smí být v reelu jen jednou. Před výrobou zkontroluj, že scéna tu není; po schválení videa ji sem zapiš. Záběry přímo ve hře (mapa, počty, přejezdy po linii, panely) se nepočítají.",
+  "used": {
+    "cinema.js": [
+      "nightshell",
+      "flare",
+      "church",
+      "aidpost",
+      "letter",
+      "grim",
+      "canal",
+      "dawnwire"
+    ],
+    "cinema-race.js": [
+      "march",
+      "guns",
+      "shelter",
+      "ribbon",
+      "counter",
+      "graves",
+      "heir",
+      "lineage"
+    ],
+    "cinema-stories.js": [
+      "song",
+      "chess",
+      "initials"
+    ],
+    "cinema-pillbox.js": [
+      "hq",
+      "guns",
+      "boom"
+    ],
+    "cinema-day8.js": [
+      "tea",
+      "rifle"
+    ],
+    "cinema-wire.js": [
+      "flarewire",
+      "factory",
+      "tree",
+      "nml",
+      "stake"
+    ],
+    "cinema-pilot.js": [
+      "field",
+      "archie"
+    ],
+    "cine-vert.js": [
+      "ward",
+      "trench"
+    ],
+    "cine-dogs.js": [
+      "arrive",
+      "breed",
+      "lineup",
+      "diary",
+      "family"
+    ],
+    "cine-trench.js": [
+      "duelA",
+      "duelB",
+      "mg",
+      "sick",
+      "runner",
+      "battery",
+      "ward",
+      "order",
+      "picket",
+      "trenchwounded",
+      "crater",
+      "shelled",
+      "wire"
+    ],
+    "art/cine (pozadí)": [
+      "cine_tea",
+      "cine_rifle",
+      "cine_raid_trench",
+      "cine_raid_flare",
+      "props/mood.png",
+      "d14_wirenight",
+      "d14_trenchnight",
+      "d14_aidstation",
+      "d14_graves",
+      "d14_road (nepoužité, jiné měřítko)"
+    ],
+    "cinema-d14.js (Day 14, 23. 11.)": [
+      "wirenight",
+      "raid",
+      "aid",
+      "graves",
+      "road"
+    ],
+    "cinema-art.js": [
+      "lantern",
+      "medic",
+      "vigil"
+    ],
+    "cinema-d15.js (Day 15, 24. 11.)": [
+      "storm",
+      "letters",
+      "over",
+      "find"
+    ],
+    "cinema-cards.js (reel kartičky, 25. 11.)": [
+      "loot",
+      "wire",
+      "letter"
+    ],
+    "cinema-d16.js (Day 16, 25. 11.)": [
+      "rainback",
+      "mudward",
+      "hospital",
+      "tanks"
+    ],
+    "cinema-d17.js (Day 17, 26. 11.)": [
+      "signing (nábor, cihlové nádvoří)",
+      "ward (lazaret, lůžka jako ve hře)",
+      "office (kancelář, povýšení)"
+    ],
+    "mapa (Day 17, fight-fx): raid Den 11 a střelba Den 17 na skutečné frontě; úvodní záběr = hrdina": [],
+    "cinema-d18.js (Day 18, 27. 11.)": [
+      "pasture (pastvina nad Port Abel, ovce, hůl)",
+      "farm (statek, kráva, děravá střecha)"
+    ],
+    "mapa (Day 18, fight-fx)": [
+      "příchod Karla Hiera do mezery u V-F11 (Den 10)",
+      "zázemí: pásku kaplana dostane od důstojníka (Den 16)",
+      "raid u V-F11: lopata, raider odejde, helma (Den 17)",
+      "lůžko, stužka a pes Sparky u lůžka (Den 18)"
+    ],
+    "cinema-front19.js (Day 19, 28. 11.)": [
+      "widow (úsvit, zničený statek, tři helmy na tyčích, Karel Pavla sleduje okno; úvodní záběr pod titulkem)"
+    ],
+    "cinema-d19.js (reel House of Acquillae, 28. 11.)": [
+      "station (nádraží v Haldenu, Edmund a stuha)",
+      "bunk (zemljanka, pes Toby a Ulrich)"
+    ],
+    "mapa (Day 19, fight-fx)": [
+      "Karel Pavla střílí a protivník padá (Den 13)",
+      "nosítka s raněným Karlem nesou dva medici (Den 16)",
+      "Karel jde zpět po zákopu a čte dopis s kresbou (Den 17)",
+      "nová skrýš (dnes)"
+    ],
+    "front20": [
+      "lotRoom (náborová bouda, los)",
+      "airfield (letiště, vzlet za deště)",
+      "flight (let shora nad nepřátelskou frontou)",
+      "hangar (dílna, kartička Seaside)",
+      "dugout (kryt, hodinky)",
+      "crash on map (pád do země nikoho, výbuch)"
+    ],
+    "front21": [
+      "road (zamrzlá cesta k frontě, nováčci, seržant)",
+      "blackboard (polní dílna shora, tabule na křídle letadla)",
+      "lot on map (proměna medika v pilota)"
+    ],
+    "front22": [
+      "interrog (výslech dezertéra v Concordu a zajatce v Hegemonii)",
+      "conWar (velitelská bouda Concordu s presidentem Halem)",
+      "hegBunker (ocelový kryt Hegemonie s maršálem von Brandtem)",
+      "apron (odletová plocha, nakládání beden s maskami)",
+      "plyn v zákopu na mapě (oblak, vojáci s maskou a bez)"
+    ],
+    "front23": [
+      "burial (pohřeb ve sněhu: nosítka, hrobník, přikrytá těla, kříže)",
+      "rally (generálové Hale a von Brandt promlouvají k mužům u hrobů)",
+      "barracks (kryt, dva vyčerpaní vojáci Concordu, maska na kolenou)"
+    ],
+    "front27": [
+      "tunnel (řez zemí: ženisti kopou, Concord naslouchá)",
+      "hum (píseň přes drát, noc)",
+      "shovel (nájezd v zákopu, úder lopatou)",
+      "shot (poslední výstřel, padá hrdina, helma se kutálí)"
+    ]
+  },
+  "front24": [
+    "cockpit (pohled z kabiny hořícího letadla, křídlo se sluncem, fronta pod námi)",
+    "fall (pád letadla přes ramena Hegemonie, dva zákopy s nepořádkem)",
+    "wreck (svítání, vrak, vítr roznáší papíry)",
+    "reading (čtení papíru, Concord nahoře a Hegemonie dole)",
+    "alliance (Kharsun + Hegemonie, Zahran + Concord, sprity z art/cine)"
   ],
-  "cinema-race.js": [
-   "march",
-   "guns",
-   "shelter",
-   "ribbon",
-   "counter",
-   "graves",
-   "heir",
-   "lineage"
+  "front25": [
+    "mess (stanová hala s kamny, kouty obou stran, nástěnka)",
+    "border (jižní hranice za soumraku, dvojitá stráž, vůz odjíždí)"
   ],
-  "cinema-stories.js": [
-   "song",
-   "chess",
-   "initials"
+  "front26": [
+    "plan (inženýři u břidlicové tabule s křídovým plánem tunelu)",
+    "night (noční raid: země nikoho, drát, světlice, plazící se raideři obou stran)"
   ],
-  "cinema-pillbox.js": [
-   "hq",
-   "guns",
-   "boom"
-  ],
-  "cinema-day8.js": [
-   "tea",
-   "rifle"
-  ],
-  "cinema-wire.js": [
-   "flarewire",
-   "factory",
-   "tree",
-   "nml",
-   "stake"
-  ],
-  "cinema-pilot.js": [
-   "field",
-   "archie"
-  ],
-  "cine-vert.js": [
-   "ward",
-   "trench"
-  ],
-  "cine-dogs.js": [
-   "arrive",
-   "breed",
-   "lineup",
-   "diary",
-   "family"
-  ],
-  "cine-trench.js": [
-   "duelA",
-   "duelB",
-   "mg",
-   "sick",
-   "runner",
-   "battery",
-   "ward",
-   "order",
-   "picket",
-   "trenchwounded",
-   "crater",
-   "shelled",
-   "wire"
-  ],
-  "art/cine (pozadí)": [
-   "cine_tea",
-   "cine_rifle",
-   "cine_raid_trench",
-   "cine_raid_flare",
-   "props/mood.png",
-   "d14_wirenight",
-   "d14_trenchnight",
-   "d14_aidstation",
-   "d14_graves",
-   "d14_road (nepoužité, jiné měřítko)"
-  ],
-  "cinema-d14.js (Day 14, 23. 11.)": [
-   "wirenight",
-   "raid",
-   "aid",
-   "graves",
-   "road"
-  ],
-  "cinema-art.js": [
-   "lantern",
-   "medic",
-   "vigil"
-  ],
-  "cinema-d15.js (Day 15, 24. 11.)": [
-   "storm",
-   "letters",
-   "over",
-   "find"
-  ],
-  "cinema-cards.js (reel kartičky, 25. 11.)": [
-   "loot",
-   "wire",
-   "letter"
-  ],
-  "cinema-d16.js (Day 16, 25. 11.)": [
-   "rainback",
-   "mudward",
-   "hospital",
-   "tanks"
-  ],
-  "cinema-d17.js (Day 17, 26. 11.)": [
-   "signing (nábor, cihlové nádvoří)",
-   "ward (lazaret, lůžka jako ve hře)",
-   "office (kancelář, povýšení)"
-  ],
-  "mapa (Day 17, fight-fx): raid Den 11 a střelba Den 17 na skutečné frontě; úvodní záběr = hrdina": [],
-  "cinema-d18.js (Day 18, 27. 11.)": [
-   "pasture (pastvina nad Port Abel, ovce, hůl)",
-   "farm (statek, kráva, děravá střecha)"
-  ],
-  "mapa (Day 18, fight-fx)": [
-   "příchod Karla Hiera do mezery u V-F11 (Den 10)",
-   "zázemí: pásku kaplana dostane od důstojníka (Den 16)",
-   "raid u V-F11: lopata, raider odejde, helma (Den 17)",
-   "lůžko, stužka a pes Sparky u lůžka (Den 18)"
-  ],
-  "cinema-front19.js (Day 19, 28. 11.)": [
-   "widow (úsvit, zničený statek, tři helmy na tyčích, Karel Pavla sleduje okno; úvodní záběr pod titulkem)"
-  ],
-  "cinema-d19.js (reel House of Acquillae, 28. 11.)": [
-   "station (nádraží v Haldenu, Edmund a stuha)",
-   "bunk (zemljanka, pes Toby a Ulrich)"
-  ],
-  "mapa (Day 19, fight-fx)": [
-   "Karel Pavla střílí a protivník padá (Den 13)",
-   "nosítka s raněným Karlem nesou dva medici (Den 16)",
-   "Karel jde zpět po zákopu a čte dopis s kresbou (Den 17)",
-   "nová skrýš (dnes)"
-  ],
-  "front20": [
-   "lotRoom (náborová bouda, los)",
-   "airfield (letiště, vzlet za deště)",
-   "flight (let shora nad nepřátelskou frontou)",
-   "hangar (dílna, kartička Seaside)",
-   "dugout (kryt, hodinky)",
-   "crash on map (pád do země nikoho, výbuch)"
-  ],
-  "front21": [
-   "road (zamrzlá cesta k frontě, nováčci, seržant)",
-   "blackboard (polní dílna shora, tabule na křídle letadla)",
-   "lot on map (proměna medika v pilota)"
-  ],
-  "front22": [
-   "interrog (výslech dezertéra v Concordu a zajatce v Hegemonii)",
-   "conWar (velitelská bouda Concordu s presidentem Halem)",
-   "hegBunker (ocelový kryt Hegemonie s maršálem von Brandtem)",
-   "apron (odletová plocha, nakládání beden s maskami)",
-   "plyn v zákopu na mapě (oblak, vojáci s maskou a bez)"
-  ],
-  "front23": [
-   "burial (pohřeb ve sněhu: nosítka, hrobník, přikrytá těla, kříže)",
-   "rally (generálové Hale a von Brandt promlouvají k mužům u hrobů)",
-   "barracks (kryt, dva vyčerpaní vojáci Concordu, maska na kolenou)"
-  ],
-  "front27": [
-   "tunnel (řez zemí: ženisti kopou, Concord naslouchá)",
-   "hum (píseň přes drát, noc)",
-   "shovel (nájezd v zákopu, úder lopatou)",
-   "shot (poslední výstřel, padá hrdina, helma se kutálí)"
-  ]
- },
- "front24": [
-  "cockpit (pohled z kabiny hořícího letadla, křídlo se sluncem, fronta pod námi)",
-  "fall (pád letadla přes ramena Hegemonie, dva zákopy s nepořádkem)",
-  "wreck (svítání, vrak, vítr roznáší papíry)",
-  "reading (čtení papíru, Concord nahoře a Hegemonie dole)",
-  "alliance (Kharsun + Hegemonie, Zahran + Concord, sprity z art/cine)"
- ],
- "front25": [
-  "mess (stanová hala s kamny, kouty obou stran, nástěnka)",
-  "border (jižní hranice za soumraku, dvojitá stráž, vůz odjíždí)"
- ],
- "front26": [
-  "plan (inženýři u břidlicové tabule s křídovým plánem tunelu)",
-  "night (noční raid: země nikoho, drát, světlice, plazící se raideři obou stran)"
- ],
- "front28": {
-  "scenes": [
-   "map: tunel roste na mapě hry od Hegemonie pod zákop Concordu (reel-front28.js) + dig: dva ženisté v řezu (cinema-front28.js)",
-   "speech: President Hale u pultíku v síni ligy, vlajky v smutku, svíčky, novináři (cinema-front28.js)",
-   "výbuch miny na mapě hry: ohnivá koule, sloup kouře, letící vojáci (reel-front28.js)"
-  ]
- },
- "front31": {
-  "scenes": [
-   "zemljanka (dřevěná zeď, palandy, lucerna): Walter Ice a Pavel před raidem, Pickle (reel-joshua.js, varianta front31)",
-   "deník při svíčce: Pavel píše „May Walter return to his dog“",
-   "dopis z domova na stole: „look after Pavel's post“",
-   "na mapě hry: noční raid Dne 26, Walter se plazí zpět přes drát; nákladní auto na cestě v týlu; hlídka M-F12 se psem"
-  ],
-  "_": "Day reel Day 31 „The Joshua Brothers“, renderováno lokálně na GPU (scénář web/src/reel-joshua.js jen na PC uživatele)."
- },
- "front32": {
-  "scenes": [
-   "na mapě hry: kráter miny Bone Quarry u drátu Concordu, dva ženisté Concordu s lucernou, zelený oblak nad drátem (titulek DAY 32)",
-   "karty vůdců: Hale, von Brandt, Wray (portréty) přes záběr drátu a kráteru",
-   "přejezd po linii obou stran s počty a výzva GAS ALERT (MASK / VALVE)"
-  ],
-  "_": "Day reel Day 32 „The wind turned north“, renderováno lokálně na GPU (scénář web/src/reel-front32.js jen na PC uživatele)."
- },
- "front35": {
-  "scenes": [
-   "kreslená scéna pole za frontou: úsvit, kostel a statek ze hry, ovce a jehně, kopa sena, havarované letadlo Concordu s kouřem a ohněm, Wray a farmář (PixelLab 8 směrů) – titulek DAY 35, bubliny „Whose plane is it?“ / „The sky's.“",
-   "karta pilota Nils Koalaman (CONCORD PILOT · ALIVE, BADLY HURT)",
-   "panel ztrát 72 / 70 / 142, přejezd po linii, výzva Hegemony, or Concord?"
-  ],
-  "_": "Day reel Day 35 „A plane in a field“, render přes workflow reel (v4), scénář web/src/reel-front35.js + cinema-d35.js."
- }
+  "front28": {
+    "scenes": [
+      "map: tunel roste na mapě hry od Hegemonie pod zákop Concordu (reel-front28.js) + dig: dva ženisté v řezu (cinema-front28.js)",
+      "speech: President Hale u pultíku v síni ligy, vlajky v smutku, svíčky, novináři (cinema-front28.js)",
+      "výbuch miny na mapě hry: ohnivá koule, sloup kouře, letící vojáci (reel-front28.js)"
+    ]
+  },
+  "front31": {
+    "scenes": [
+      "zemljanka (dřevěná zeď, palandy, lucerna): Walter Ice a Pavel před raidem, Pickle (reel-joshua.js, varianta front31)",
+      "deník při svíčce: Pavel píše „May Walter return to his dog“",
+      "dopis z domova na stole: „look after Pavel's post“",
+      "na mapě hry: noční raid Dne 26, Walter se plazí zpět přes drát; nákladní auto na cestě v týlu; hlídka M-F12 se psem"
+    ],
+    "_": "Day reel Day 31 „The Joshua Brothers“, renderováno lokálně na GPU (scénář web/src/reel-joshua.js jen na PC uživatele)."
+  },
+  "front32": {
+    "scenes": [
+      "na mapě hry: kráter miny Bone Quarry u drátu Concordu, dva ženisté Concordu s lucernou, zelený oblak nad drátem (titulek DAY 32)",
+      "karty vůdců: Hale, von Brandt, Wray (portréty) přes záběr drátu a kráteru",
+      "přejezd po linii obou stran s počty a výzva GAS ALERT (MASK / VALVE)"
+    ],
+    "_": "Day reel Day 32 „The wind turned north“, renderováno lokálně na GPU (scénář web/src/reel-front32.js jen na PC uživatele)."
+  },
+  "front35": {
+    "scenes": [
+      "kreslená scéna pole za frontou: úsvit, kostel a statek ze hry, ovce a jehně, kopa sena, havarované letadlo Concordu s kouřem a ohněm, Wray a farmář (PixelLab 8 směrů) – titulek DAY 35, bubliny „Whose plane is it?“ / „The sky's.“",
+      "karta pilota Nils Koalaman (CONCORD PILOT · ALIVE, BADLY HURT)",
+      "panel ztrát 72 / 70 / 142, přejezd po linii, výzva Hegemony, or Concord?"
+    ],
+    "_": "Day reel Day 35 „A plane in a field“, render přes workflow reel (v4), scénář web/src/reel-front35.js + cinema-d35.js."
+  },
+  "wiremachines": "mapa hry: hegemonský tank přejíždí plazícího se vojáka Concordu přes drát (15. 12.)"
 }
