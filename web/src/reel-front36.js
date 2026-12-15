@@ -5,12 +5,14 @@ import { FX_CSS, cues, subtitles, transitions, fxLayers, slam, clamp01, easeOut,
 import { Container, Graphics, Rectangle, Sprite, Texture } from 'pixi.js';
 import { loadTexture } from './assets.js';
 import { makeFight } from './fight-fx.js';
+import { makeDay36Scenes } from './cinema-d36.js';
 import corpseSrc from '../../art/cine/corpse_con_back.png';
 import script from '../../marketing/reels/front36.script.json';
 import D from '../../marketing/reels/front36.data.json';
 
 const files = import.meta.glob('../../marketing/reels/front36.vo.json', { eager: true, import: 'default' });
 const CSS = `${BASE}${FX_CSS}
+#f36-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; opacity: 0; }
 .f36 { position: absolute; text-align: center; font-family: 'Silkscreen', monospace; color: #e3d9c3; text-shadow: 5px 5px 0 #0e0d0c; opacity: 0; }
 .f36 .row { display: flex; justify-content: center; gap: 28px; }
 .f36 .col { background: rgba(14,13,12,0.82); border-bottom: 6px solid currentColor; padding: 12px 18px 10px; min-width: 200px; }
@@ -60,6 +62,8 @@ export async function startDay36Reel({ cam, life, soldiers, anims, tex }) {
     <div id="f36-cta" class="f36" style="top:21%;left:6%;right:6%"><div class="big">WIRE<br>TONIGHT</div><div class="sm">comment WIRE or press WIRE on your card</div></div>
     <div id="rd-big"></div><div id="rd-sub"></div>`;
   document.body.appendChild(root);
+  const d36 = await makeDay36Scenes();
+  d36.canvas.id = 'f36-art'; root.prepend(d36.canvas);
   const paint = fxLayers(root);
   const day = dayTitle(root);
   const $ = (s) => root.querySelector(s);
@@ -98,15 +102,6 @@ export async function startDay36Reel({ cam, life, soldiers, anims, tex }) {
     stand(hs[mid + 1], 'hegemony', 'salute', 'south', from, to, 0.3);
     stand(hs[mid + 2], 'hegemony_officer', null, 'south', from, to);
   }
-  // opravy zákopu (kladivo z animace „work“): 9 nejbližších sousedů kolem vybraného vojáka, různé fáze, ať nikdo nepracuje v tahu
-  const nearest = (list, pv, n, skip = []) => { const P = posOf(pv); return list.filter((q) => !skip.includes(q)).map((q) => [q, Math.hypot(posOf(q).x - P.x, (posOf(q).y - P.y) * 2)]).sort((a, b) => a[1] - b[1]).slice(0, n).map((e) => e[0]); };
-  const grp = (list) => { const ps = list.map(posOf), xs = ps.map((q) => q.x), ys = ps.map((q) => q.y); const span = Math.max(Math.max(...xs) - Math.min(...xs), (Math.max(...ys) - Math.min(...ys)) * 0.56); return { x: (Math.min(...xs) + Math.max(...xs)) / 2, y: (Math.min(...ys) + Math.max(...ys)) / 2, z: Math.max(3.3, Math.min(4.4, 960 / (span + 70))) }; };
-  const brandtGroup = [F, hs[mid - 1], hs[mid + 1], hs[mid + 2]];
-  const workH = nearest(hs, hs[Math.min(hs.length - 1, mid + 12)], 6, brandtGroup), workC = nearest(cs, cs[cmid], 6);
-  workH.forEach((q, i) => stand(q, 'hegemony', 'work', 'south', sB, eB, (i * 0.37) % 1.1));
-  workC.forEach((q, i) => stand(q, 'concord', 'work', 'north', sC, eC, (i * 0.41) % 1.1));
-  const gB = grp(workH), gC = grp(workC);
-  console.log('front36 groups', JSON.stringify([gB, gC]));
 
   const tank = new Sprite(Texture.EMPTY); tank.anchor.set(0.5, 0.5); tank.visible = false;
   const shadow = new Graphics(), dust = new Graphics();
@@ -127,14 +122,15 @@ export async function startDay36Reel({ cam, life, soldiers, anims, tex }) {
     const inA = (t >= sA && t < eA) || (t >= sA2 && t < eA2), inB = t >= sB && t < eB, inC = t >= sC && t < eC;
     const tankShot = filmOn && !inA && !inB && !inC;
     if (inA) { x = FP.x; y = FP.y - 10; z = 5; }
-    else if (inB) { x = gB.x; y = gB.y - 8; z = gB.z; }
-    else if (inC) { x = gC.x; y = gC.y - 4; z = gC.z; }
     else if (!filmOn) {
       if (t < tt.hold) { x = hRef.x - 60 + 40 * u(t, tt.fell, tt.hold); y = hRef.y - 14; z = 3; }
       else if (t < tt.cta) { const k = u(t, tt.hold + 0.4, tt.cta - 0.3); x = hRef.x - 20 + (cRef.x - hRef.x) * k; y = hRef.y - 14 + (cRef.y - hRef.y) * k; z = 3; }
       else { x = (hRef.x + cRef.x) / 2; y = (hMax + cMin) / 2; z = 2.6; }
     }
     cam.set(x, y, z);
+    const art = inB || inC;
+    if (art) d36.draw(t - (inB ? sB : sC), { side: inB ? 'heg' : 'con' });
+    $('#f36-art').style.opacity = art ? 1 : 0;
     const dim = t > END - 1.1 ? 0.5 * clamp01((t - END + 1.1) / 0.3) : 0;
     if (game) game.style.filter = filmOn ? 'sepia(0.25) brightness(0.82) contrast(1.1) saturate(0.8)' : `sepia(0.2) brightness(${(0.9 - dim).toFixed(2)}) contrast(1.08) saturate(0.85)`;
     // tank
