@@ -1,0 +1,24 @@
+{
+ "seconds": 12.6,
+ "voice": "en-GB-RyanNeural",
+ "lines": [
+  [
+   0.3,
+   0.97,
+   "The front is changing.",
+   "front"
+  ],
+  [
+   1.52,
+   0.89,
+   "Machines are coming.",
+   "coming"
+  ],
+  [
+   6.6,
+   2.5,
+   "Dig in. Wire the front tonight.",
+   "cta"
+  ]
+ ]
+}
