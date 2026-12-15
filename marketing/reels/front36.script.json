@@ -1,0 +1,17 @@
+{
+ "seconds": 45,
+ "auto": true,
+ "drums": ["day", [], "cta"],
+ "lines": [
+  [0.3, "Day thirty-six. Iron has reached the railhead.", "day"],
+  [0, "Marshal von Brandt had one order read at every post.", "brandt"],
+  [0, "Dig in. Deepen the trenches. Mend the wire.", "o1"],
+  [0, "Pack the sandbags. Shore up the mud. Iron is coming, and the ground must carry it.", "o2"],
+  [0, "Order holds the line.", "o3"],
+  [0, "President Hale told the League the same. His tanks are still crossing the water.", "hale"],
+  [0, "A tank does not stop for wire. Or for a man in the mud.", "iron"],
+  [0, "Seventy-six Hegemony soldiers fell today. Eighty from Concord.", "fell"],
+  [0, "Two thousand seven hundred and seventy hold the line.", "hold"],
+  [0, "Tonight, comment WIRE and mend it. Or enlist. Hegemony, or Concord?", "cta"]
+ ]
+}
