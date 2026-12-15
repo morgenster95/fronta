@@ -1345,14 +1345,14 @@
     "wreckDays": { "heavy": 4, "light": 2 },
     "radius": 600,
     "crushShare": 0.08,
-    "woundRatio": 1.5,
+    "woundRatio": 1.2,
     "hurtSev": { "light": 0.25, "heavy": 0.5, "crit": 0.25 },
     "ownIncident": 0.1,
     "ownDeathShare": 0.15,
     "witnessMax": 6, "witnessShare": 0.06, "witnessGap": 5,
     "throwRoles": { "rifleman": 1, "sapper": 1.6, "runner": 0.5, "officer": 0.4, "signaller": 0.4, "machinegunner": 0.15 },
     "kinds": {
-      "heavy": { "integrity": 100, "immuneDays": 2, "pClose": 0.8, "closeKills": 5, "farKills": 2, "throwersMin": 2, "throwersMax": 4, "pHit": 0.35, "dmgMin": 12, "dmgMax": 18, "sapperHit": 0.5, "sapperMul": 1.5, "pShell": 0.15, "shellMin": 15, "shellMax": 35, "pStuck": 0.03, "stuckDmg": 10, "pTank": 0.04, "tankMin": 8, "tankMax": 12, "repair": 10, "wear": 0.02, "pFire": 0.08, "fireBelow": 0.4 },
+      "heavy": { "integrity": 100, "immuneDays": 2, "pClose": 0.8, "closeKills": 4, "farKills": 1.5, "throwersMin": 2, "throwersMax": 4, "pHit": 0.35, "dmgMin": 12, "dmgMax": 18, "sapperHit": 0.5, "sapperMul": 1.5, "pShell": 0.15, "shellMin": 15, "shellMax": 35, "pStuck": 0.03, "stuckDmg": 10, "pTank": 0.04, "tankMin": 8, "tankMax": 12, "repair": 10, "wear": 0.02, "pFire": 0.08, "fireBelow": 0.4 },
       "light": { "integrity": 60, "immuneDays": 0, "pClose": 0.8, "closeKills": 3, "farKills": 1, "throwersMin": 2, "throwersMax": 4, "pHit": 0.35, "dmgMin": 12, "dmgMax": 18, "sapperHit": 0.5, "sapperMul": 1.5, "pShell": 0.15, "shellMin": 12, "shellMax": 25, "pStuck": 0.02, "stuckDmg": 6, "pTank": 0.04, "tankMin": 20, "tankMax": 30, "repair": 5, "wear": 0.03, "pFire": 0.08, "fireBelow": 0.4 }
     }
   },
