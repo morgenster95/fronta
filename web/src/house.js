@@ -48,10 +48,11 @@ export function initHouse({ theme, roster, soldiers, show, loadRecord, loadOlder
       gas: 'Died in the gas cloud without a mask.',
       shot: `Shot dead by the enemy${c.by ? ` (@${c.by})` : ''}.`,
       pilot: 'Shot down in the plane over the lines.',
+      tank: c.own ? 'Killed under the tracks of a friendly tank.' : c.crush ? `Crushed when the enemy tank${c.tank ? ` ${c.tank}` : ''} rolled over the trench.` : `Killed by the enemy tank${c.tank ? ` ${c.tank}` : ''}.`,
       line: 'Fell at the front.',
     }[c.kind] || 'Fell at the front.');
   };
-  const causeShort = (c) => (c?.shell ? 'barrage, ' : '') + ({ nobed: 'no bed', wounds: 'of wounds', raid: 'night raid', line: 'at the front', shell: 'direct hit', shot: 'shot dead', pilot: 'plane shot down', gas: 'gassed' }[c?.kind || 'line'] || 'at the front');
+  const causeShort = (c) => (c?.shell ? 'barrage, ' : '') + ({ nobed: 'no bed', wounds: 'of wounds', raid: 'night raid', line: 'at the front', shell: 'direct hit', shot: 'shot dead', pilot: 'plane shot down', gas: 'gassed', tank: 'tank' }[c?.kind || 'line'] || 'at the front');
   const dayL = dayLabel;
 
   async function family(handle) {

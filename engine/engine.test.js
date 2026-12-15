@@ -1782,3 +1782,60 @@ test('převelení: role zděděná nástupcem nezačíná lhůtu 7 dní', () => 
   requestTransfer(s, x, 'sniper', theme);
   assert.equal(applyTransfers(s, theme, story).length, 0, 'teď už lhůta běží');
 });
+
+test('tanky: vypnuté nic nedělají; ochrana těžkého tanku 2 dny; náhrada po 1 dni výpadku; souboj tanků jen s aktivním nepřítelem', async () => {
+  const T = await import('./tank.js');
+  // vypnuto: denní tah nevytvoří žádné tanky
+  const s0 = emptyState(theme);
+  for (let i = 0; i < 60; i++) applyComment(s0, { id: `t${i}`, userId: `tu${i}`, username: `tank${i}`, text: i % 2 ? 'CONCORD' : 'HEGEMONY' }, theme, story, map);
+  dailyTick(s0, theme, story);
+  assert.equal(s0.tanks, undefined);
+  // zapnuto, umělé prostředí: dělostřelectvo každý den obrovská škoda
+  const th = structuredClone(theme);
+  th.tanks.enabled = true;
+  Object.assign(th.tanks.kinds.heavy, { pShell: 1, shellMin: 500, shellMax: 500, pClose: 0, pTank: 1, pStuck: 0 });
+  const st = { day: 1, soldiers: [] };
+  for (let i = 0; i < 40; i++) st.soldiers.push({ id: `x${i}`, handle: `x${i}`, faction: i % 2, line: 'front', status: 'active', archetype: 'rifleman', x: 1000 + i * 10, record: [] });
+  const ctx = (day) => ({ day, stats: [{}, {}], X: (s) => s.x, short: (f) => ['Hegemony', 'Concord'][f], wound: (s, sev, extra) => { s.wound = { sev, ...extra }; s.status = 'wounded'; }, ev: (s, type, text) => s.record.push([day, text]), entry: (k) => k, pool: (f) => st.soldiers.filter((s) => s.faction === f && s.status === 'active' && !s.wound) });
+  const heal = () => st.soldiers.forEach((s) => { s.wound = null; s.status = 'active'; });
+  T.tankDay(st, th, ctx(1));
+  assert.equal(st.tanks.length, 3); // Concord je zatím vypnutý (sides[1].on = false)
+  assert.ok(st.tanks.every((t) => t.st === 'active' && t.I >= 10), 'první den: ochrana, žádný těžký tank nepadne');
+  T.tankNight(st, th, 1); heal();
+  T.tankDay(st, th, ctx(2));
+  assert.ok(st.tanks.every((t) => t.st === 'active'), 'druhý den: pořád ochrana');
+  T.tankNight(st, th, 2); heal();
+  const r = T.tankDay(st, th, ctx(3));
+  assert.ok(st.tanks.every((t) => t.st === 'wreck' && t.destroyedDay === 3), 'třetí den: dělostřelectvo je zničí');
+  assert.equal(r.news.length, 3);
+  assert.ok(r.news.every((n) => /by a shell/.test(n.text)), 'bez nepřátelského tanku souboj tanků není (pTank = 1, ale Concord nemá aktivní tank)');
+  const names = st.tanks.map((t) => t.name);
+  T.tankNight(st, th, 3);
+  assert.ok(st.tanks.every((t) => t.st === 'wreck'), 'den 4 = den výpadku');
+  T.tankNight(st, th, 4);
+  assert.ok(st.tanks.every((t) => t.st === 'active' && t.born === 4 && !names.includes(t.name)), 'noc po dni výpadku přijede nový tank s novým jménem');
+  assert.equal(st.tankWrecks.length, 3);
+  assert.ok(T.tanksPublic({ ...st, day: 5 }, th).wrecks.length === 3, 'vrak zůstává na mapě');
+});
+
+test('tanky: 20 dní se zapnutými tanky obou stran – zápisy bez proměnných, smrt tankem má příčinu i zápis, hodič nebývá obětí', () => {
+  const th = structuredClone(theme);
+  th.tanks.enabled = true; th.tanks.sides[1].on = true;
+  const s = emptyState(th);
+  for (let i = 0; i < 600; i++) applyComment(s, { id: `k${i}`, userId: `ku${i}`, username: `armour${i}`, text: i % 2 ? 'CONCORD' : 'HEGEMONY' }, th, story, map);
+  for (let d = 0; d < 20; d++) dailyTick(s, th, story);
+  assert.equal(s.tanks.length, 8);
+  const all = s.soldiers.flatMap((x) => [x, ...(x.fallen || []).map((f) => ({ ...f, status: 'fallen', handle: x.handle, record: x.record }))]);
+  for (const x of s.soldiers) for (const [, text] of x.record) assert.ok(!/\{[a-zA-Z]+\}/.test(text), `nevyplněná proměnná: ${text}`);
+  const tankDead = all.filter((x) => x.cause?.kind === 'tank');
+  assert.ok(tankDead.length > 0, 'za 20 dní někoho tank zabil');
+  for (const x of s.soldiers) {
+    const byDay = new Map();
+    for (const [day, text] of x.record) byDay.set(day, (byDay.get(day) || '') + ' ' + text);
+    for (const [day, text] of byDay) {
+      const threw = /bundle of grenades|bundle against/.test(text);
+      const hitByTank = /tank \S+ \d+ (came up and opened fire|fired along|swept|raked|fired into|rolled over|came across)|burst from the \S+ tank/.test(text);
+      assert.ok(!(threw && hitByTank), `Den ${day}: @${x.handle} házel a zároveň ho zasáhl tank: ${text.slice(0, 200)}`);
+    }
+  }
+});

@@ -4050,10 +4050,18 @@
   ],
   "tankWitnessEnemy": [
     "At {sector} the men heard it before they saw it: an engine, low and heavy, in no man's land. {name} pressed {his} face to the trench wall and waited for the tank to turn away.",
-    "A {side} tank crawled across no man's land toward {sector}. {name} fired at it until the rifle was hot, and the bullets only rang off the plates."
+    "{name} watched a {side} tank crawl across no man's land toward {sector}. The rifles along the trench fired at it, and the bullets only rang off the plates."
   ],
   "tankOwnHurt": [
     "Our tank {target} passed too close to the trench at {sector} and clipped the wall. {name} was knocked down and came out with a bruised leg."
+  ],
+  "tankThrowAssist": [
+    "{name} threw a bundle of grenades at {target} at {sector}. It burst against the plates just as the tank stopped. Smoke was already coming out of it.",
+    "{name} ran up with a bundle of grenades, but {target} was already burning at {sector}. {name} threw it anyway and dropped back into the trench."
+  ],
+  "tankFelledShare": [
+    "{name}'s bundle of grenades had torn into {target} at {sector} earlier that day. Before night the tank stopped for good, and the men said it was {name}'s work.",
+    "{name} hit {target} hard at {sector} with a bundle of grenades. The tank crawled on for a while, then stopped and burned. The squad gave {name} the credit."
   ],
   "killedShot": [
     "{name} was killed outright at {sector}, a single bullet from across the wire.",

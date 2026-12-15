@@ -41,6 +41,7 @@ export function tankDay(state, theme, ctx) {
   const out = { news: [], felled: [] };
   if (!C) return out;
   const { day } = ctx;
+  const touched = new Set(); // kdo už dnes s některým tankem něco měl (hodič, oběť, svědek): druhý tank ho nebere
   for (const t of state.tanks) {
     const K = C.kinds[t.kind];
     if (t.st !== 'active') continue;
@@ -54,12 +55,12 @@ export function tankDay(state, theme, ctx) {
     const front = foes.filter((s) => s.line === 'front');
     if (!front.length) continue;
     const c = ctx.X(front[Math.floor(rand() * front.length)]);
-    t.trail = [...(t.trail || []), { day, x: Math.round(c) }].slice(-20); // kam tank jel (web: nejbližší ze tří cest)
+    t.trail = [...(t.trail || []), { day, x: Math.round(c) }].slice(-20); // kam tank jel (web: nejbližší z cest na mapě)
     const near = (list, r = C.radius) => list.filter((s) => Math.abs(ctx.X(s) - c) <= r);
     // hodiči se vyberou dřív než oběti (kdo házel, nesmí být zároveň jednou z obětí téhož výpadu)
     const picked = [];
     if (close) {
-      const left = near(front).filter((s) => !s.wound && s.status === 'active' && (C.throwRoles[s.archetype] || 0) > 0);
+      const left = near(front).filter((s) => !s.wound && s.status === 'active' && !touched.has(s.id) && (C.throwRoles[s.archetype] || 0) > 0);
       const n = Math.min(left.length, K.throwersMin + Math.floor(rand() * (K.throwersMax - K.throwersMin + 1)));
       for (let i = 0; i < n; i++) {
         const w = left.map((s) => C.throwRoles[s.archetype]);
@@ -68,18 +69,20 @@ export function tankDay(state, theme, ctx) {
         picked.push(left.splice(j, 1)[0]);
       }
     }
-    const pickedIds = new Set(picked.map((x) => x.id));
-    const victims = shuffle(near(front).filter((s) => !pickedIds.has(s.id)), rand);
+    picked.forEach((x) => touched.add(x.id));
+    const victims = shuffle(near(front).filter((s) => !touched.has(s.id)), rand);
     // 2) palba a přejetí
     const nKill = Math.min(victims.length, poisson(close ? K.closeKills : K.farKills, rand));
     for (const s of victims.slice(0, nKill)) {
+      touched.add(s.id);
       const crush = close && rand() < C.crushShare;
       ctx.wound(s, 'crit', { by: { tank: t.name, tankKind: t.kind, faction: t.f }, outright: 'tank', crush });
       S.kills++; if (crush) S.crush++;
       t.kills = (t.kills || 0) + 1;
     }
-    const nHurt = Math.min(victims.length - nKill, poisson(nKill * C.woundRatio, rand));
+    const nHurt = Math.min(victims.length - nKill, poisson((close ? K.closeKills : K.farKills) * C.woundRatio, rand)); // ranění nezávisle na tom, kolik jich dnes padlo
     for (const s of victims.slice(nKill, nKill + nHurt)) {
+      touched.add(s.id);
       const r = rand(), sev = r < C.hurtSev.light ? 'light' : r < C.hurtSev.light + C.hurtSev.heavy ? 'heavy' : 'crit';
       ctx.wound(s, sev, { by: { tank: t.name, tankKind: t.kind, faction: t.f } });
       S.hurt++;
@@ -104,7 +107,8 @@ export function tankDay(state, theme, ctx) {
     }
     if (rand() < K.pShell) hits.push({ src: 'shell', dmg: between(rand, K.shellMin, K.shellMax) });
     if (rand() < K.pStuck) hits.push({ src: 'mud', dmg: K.stuckDmg });
-    if (rand() < K.pTank) hits.push({ src: 'tank', dmg: between(rand, K.tankMin, K.tankMax) });
+    const duel = state.tanks.some((o) => o.f === e && o.st === 'active');
+    if (duel && rand() < K.pTank) hits.push({ src: 'tank', dmg: between(rand, K.tankMin, K.tankMax) });
     // zásahy dne v náhodném pořadí; poslední, který srazí integritu na 0, tank zničí
     const order = shuffle(hits, rand);
     let dead = null;
@@ -115,10 +119,19 @@ export function tankDay(state, theme, ctx) {
       if (h.s && t.I > 0) { const text = ctx.entry('tankThrowHit', h.s, { target: t.name }); if (text) ctx.ev(h.s, 'tank', text); }
       if (t.I <= 0) { dead = h; break; }
     }
+    if (dead) { // kdo hodil a trefil, ale tank už hořel dřív (zásahy po zničení se nepočítají)
+      for (const h of order.slice(order.indexOf(dead) + 1).filter((x) => x.s)) {
+        delete t.dmgDay[h.s.handle];
+        const text = ctx.entry('tankThrowAssist', h.s, { target: t.name });
+        if (text) ctx.ev(h.s, 'tank', text);
+      }
+    }
     // 4) vlastní nehoda: tank přejede někoho ze svých (vzácné, většinou lehké zranění)
     if (friends.length && rand() < C.ownIncident) {
-      const s = friends.filter((x) => x.line === 'front' && !x.wound)[Math.floor(rand() * friends.length)];
-      if (s && !s.wound) {
+      const near0 = near(friends.filter((x) => x.line === 'front' && !x.wound && !touched.has(x.id))); // jen vlastní vojáci u dnešní cesty tanku
+      const s = near0[Math.floor(rand() * near0.length)];
+      if (s) {
+        touched.add(s.id);
         const dies = rand() < C.ownDeathShare;
         ctx.wound(s, dies ? 'crit' : 'light', { by: { tank: t.name, tankKind: t.kind, faction: t.f, own: true }, ...(dies ? { outright: 'tank', crush: true, own: true } : {}) });
         if (!dies) { const text = ctx.entry('tankOwnHurt', s, { target: t.name }); if (text) ctx.ev(s, 'hit', text); }
@@ -126,10 +139,10 @@ export function tankDay(state, theme, ctx) {
     }
     // 5) svědci: jen pár vojáků z úseku, nejvýš jeden zápis o tanku za `witnessGap` dní
     const seen = (list, key, max) => {
-      const cand = near(list, C.radius * 1.5).filter((s) => !s.wound && (day - (s.tankSeen ?? -99)) >= C.witnessGap && !s.record.some((r) => r[0] === day));
+      const cand = near(list, C.radius * 1.5).filter((s) => !s.wound && !touched.has(s.id) && (day - (s.tankSeen ?? -99)) >= C.witnessGap && !s.record.some((r) => r[0] === day));
       for (const s of shuffle(cand, rand).slice(0, Math.min(max, Math.floor(cand.length * C.witnessShare)))) {
         const text = ctx.entry(key, s, { target: t.name, side: ctx.short(t.f) });
-        if (text) { s.tankSeen = day; ctx.ev(s, 'tank', text); }
+        if (text) { s.tankSeen = day; touched.add(s.id); ctx.ev(s, 'tank', text); }
       }
     };
     seen(friends, 'tankWitnessOwn', C.witnessMax);
@@ -140,11 +153,11 @@ export function tankDay(state, theme, ctx) {
       let credit = dead.s || null;
       if (!credit) { // dělostřelectvo / bahno / tank: zásluha tomu, kdo ten den způsobil aspoň 30 % škod (jen hráč s granátem)
         const tot = Object.values(t.dmgDay).reduce((a, b) => a + b, 0), top = Object.entries(t.dmgDay).sort((a, b) => b[1] - a[1])[0];
-        if (top && top[1] / (tot + order.filter((x) => !x.s).reduce((a, b) => a + b.dmg, 0)) >= 0.3) credit = state.soldiers.find((x) => x.handle === top[0]) || null;
+        if (top && top[1] / (tot + order.filter((x) => !x.s).reduce((a, b) => a + b.dmg, 0)) >= 0.3) credit = state.soldiers.find((x) => x.handle === top[0] && x.faction === e && x.status !== 'fallen') || null;
       }
       if (credit) {
         credit.tankFelled = [...(credit.tankFelled || []), { day, tank: t.name, kind: t.kind }];
-        const text = ctx.entry('tankFelled', credit, { target: t.name });
+        const text = ctx.entry(dead.s ? 'tankFelled' : 'tankFelledShare', credit, { target: t.name });
         if (text) ctx.ev(credit, 'tank', text);
       }
       const how = { grenade: 'a bundle of grenades', shell: 'a shell', mud: 'the mud and a burning engine', tank: 'an enemy tank' }[dead.src];
@@ -171,7 +184,7 @@ export function tankNight(state, theme, day) {
     }
     t.t++;
     if (t.t >= C.replaceDays + 1) { // zničen v den D, výpadek D+1 (replaceDays = 1), nový tank jezdí od D+2; vrak zůstává na mapě `wreckDays`
-      (state.tankWrecks ??= []).push({ f: t.f, kind: t.kind, name: t.name, day: t.destroyedDay });
+      state.tankWrecks = [...(state.tankWrecks || []), { f: t.f, kind: t.kind, name: t.name, day: t.destroyedDay }].slice(-30);
       Object.assign(t, newTank(state, C, t.f, t.slot, t.kind, day));
     }
   }

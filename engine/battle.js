@@ -679,7 +679,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
     stats[f].deaths[cause] = (stats[f].deaths[cause] || 0) + 1;
     const by = s.wound?.by;
     ev(s, 'fallen', eventEntry(kind, s, day, theme, story, vars, today) + (cause === 'shot' && by ? ` ${raid ? 'Killed in the night raid by' : 'Shot by'} ${by.name} of the ${short(theme, by.faction)} (@${by.handle}).` : ''));
-    fallSoldier(s, day, ['wounds', 'shell', 'shot', 'gas', 'tank'].includes(cause) ? cause : 'nobed', cause === 'shot' && by ? { by: by.handle } : {});
+    fallSoldier(s, day, ['wounds', 'shell', 'shot', 'gas', 'tank'].includes(cause) ? cause : 'nobed', cause === 'shot' && by ? { by: by.handle } : cause === 'tank' && by?.tank ? { tank: by.tank, ...(s.wound?.crush ? { crush: true } : {}), ...(s.wound?.own ? { own: true } : {}) } : {});
     if (cause === 'shot' && by) { const k = state.soldiers.find((x) => x.handle === by.handle); if (k) k.kills = (k.kills || 0) + 1; }
     return true;
   };
@@ -693,7 +693,8 @@ export function battleTick(state, theme, story, day, ctx = {}) {
       const how = s.wound.outright, by = s.wound.by;
       delete s.wound.outright;
       const key = how === 'tank' ? (s.wound.own ? 'killedOwnTank' : s.wound.crush ? 'killedCrush' : 'killedTank') : how === 'raid' ? (s.wound.back ? 'nightRaidFell' : 'nightRaidKilled') : how === 'shot' ? 'killedShot' : how === 'gas' ? 'killedGas' : s.wound.mine && story.killedMine ? 'killedMine' : 'killedShell'; // raider padlý na cestě zpět má vlastní texty (19. 11.: dřív dostal text obránce)
-      die(s, story[key] ? key : 'diedNoBed', how === 'raid' ? 'shot' : how, by ? { target: by.name ?? by.tank, targetHandle: by.handle, side: short(theme, by.faction) } : {}, how === 'raid');
+      const fell = die(s, story[key] ? key : 'diedNoBed', how === 'raid' ? 'shot' : how, by ? { target: by.name ?? by.tank, targetHandle: by.handle, side: short(theme, by.faction) } : {}, how === 'raid');
+      if (!fell && how === 'tank' && story.tankHitCrit) ev(s, 'wounded', eventEntry(s.wound.own ? 'tankOwnHurt' : 'tankHitCrit', s, day, theme, story, { target: by?.tank, side: short(theme, by?.faction ?? 0) }, today)); // denní strop smrtí: přežil, ale zápis o zásahu tankem mít musí
     }
     const place = () => {
       side.beds = side.beds.filter((id) => state.soldiers.some((s) => s.id === id && isWounded(s) && s.wound.place === 'bed'));

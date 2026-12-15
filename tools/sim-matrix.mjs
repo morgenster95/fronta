@@ -83,7 +83,7 @@ function sim(size, pair, hosp, war) {
       const st = s.battle.stats.at(-1);
       for (const f of [0, 1]) {
         const a = st.sides[f];
-        const dead = a.deaths.nobed + a.deaths.nocare + a.deaths.wounds + (a.deaths.shell || 0) + (a.deaths.shot || 0);
+        const dead = a.deaths.nobed + a.deaths.nocare + a.deaths.wounds + (a.deaths.shell || 0) + (a.deaths.shot || 0) + (a.deaths.tank || 0);
         (a.hits.shell ? shell : quiet)[f].push(dead);
         if (d < 7) week[f] += dead / runs;
         cover[f].push(a.cover); str[f].push(a.stretchers);

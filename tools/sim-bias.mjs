@@ -47,7 +47,7 @@ for (let r = 0; r < RUNS; r++) {
     for (const f of [0, 1]) {
       const a = st.sides[f];
       P.cover[f].push(a.cover); P.str[f].push(a.stretchers); P.beds[f].push(a.beds ?? 0);
-      P.dead[f].push(a.deaths.nobed + a.deaths.nocare + a.deaths.wounds + (a.deaths.shell || 0) + (a.deaths.shot || 0));
+      P.dead[f].push(a.deaths.nobed + a.deaths.nocare + a.deaths.wounds + (a.deaths.shell || 0) + (a.deaths.shot || 0) + (a.deaths.tank || 0));
       P.hurt[f].push(a.sev.light + a.sev.heavy + a.sev.crit);
       P.shellHits[f].push(a.hits.shell || 0);
     }
