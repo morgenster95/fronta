@@ -12,7 +12,7 @@ const TURN_STEP = 520; // ms na jeden směr při otáčení na místě (8 směr�
 // směry jako u vojáků: 0 = jih (k divákovi), po směru hodin 1 JV, 2 V, 3 SV, 4 S (zády k divákovi), 5 SZ, 6 Z, 7 JZ
 const headingOf = (dx, dy) => (((Math.round(Math.atan2(dx, dy) / (Math.PI / 4)) % 8) + 8) % 8);
 
-export async function initTankRoutes({ world, map, soldiers, anims, rearInfo, life, sfx, hospitals }) {
+export async function initTankRoutes({ world, map, soldiers, anims, rearInfo, life, sfx, hospitals, convoy }) {
   const T = map.tile, H = map.H * T;
   const load = (n) => loadTexture(`/assets/props/${n}.png`).catch(() => null);
   const names = ['tank_heg_front_drive', 'tank_heg_front_fire', 'tank_heg_side_drive_v10', 'tank_heg_side_fire_v10', 'tank_heg_back_drive_v10', 'tank_heg_dir1', 'tank_heg_dir3', 'tank_heg_dir5', 'tank_heg_dir7',
@@ -103,8 +103,34 @@ export async function initTankRoutes({ world, map, soldiers, anims, rearInfo, li
     }
   }
 
+
+  // auta a povozy zásobovací linie (convoy.js) tank poznají: před jeho přejezdem přes cestu plynule zpomalí, počkají a po jeho průjezdu se zase rozjedou
+  // (uživatel 15. 12.). Zpomalení a rozjezd = ease in/out (rampa 0–1 přes smoothstep, ~2,2 s).
+  function yieldConvoy(dt) {
+    if (!convoy?.fleet) return;
+    for (const r of convoy.fleet) {
+      const roadY = convoy.roadY[r.f];
+      let want = 1;
+      for (const k of tanks) {
+        if (k.f !== r.f) continue;
+        const ty = k.body.y, tx = k.body.x, half = k.body.texture.height / 2 + 14;
+        const onRoad = Math.abs(ty - roadY) < half + 12; // tank je právě na cestě nebo se k ní blíží/odjíždí z ní
+        const ahead = (tx - r.x) * r.dir; // + = tank je před autem ve směru jízdy
+        if (onRoad && ahead > -40 && ahead < 190) want = 0;
+        else if (!onRoad && Math.abs(ty - roadY) < half + 90 && ahead > -40 && ahead < 120) want = Math.min(want, 0.35); // blíží se: zvolni
+      }
+      r.ramp ??= 1;
+      r.ramp += Math.max(-1, Math.min(1, want - r.ramp)) * Math.min(1, dt / 2200);
+      r.ramp = Math.max(0, Math.min(1, r.ramp));
+      r.k = r.ramp * r.ramp * (3 - 2 * r.ramp);
+    }
+  }
+
+  let lastNow = null;
   function update(now, view) {
     fxl.clear();
+    const dt = lastNow == null ? 0 : Math.max(0, Math.min(200, now - lastNow)); lastNow = now; // pozn. v náhledu s ručním časem může dt skákat
+    yieldConvoy(dt);
     for (const k of tanks) {
       let ph = (now + k.t0) % k.total, leg = k.legs[0];
       for (const l of k.legs) { if (ph < l.ms) { leg = l; break; } ph -= l.ms; }

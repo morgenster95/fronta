@@ -65,13 +65,13 @@ export async function initConvoy({ world, anchor, map, openX0, openX1, V = '' })
     update(now, dt, view) {
       dt = Math.min(dt, 100);
       for (const r of fleet) {
-        r.x += r.dir * r.v * dt;
+        r.x += r.dir * r.v * (r.k ?? 1) * dt; // r.k: plynulé zpomalení/rozjezd (např. auto pouští tank, web/src/tank-routes.js)
         if (r.x > openX1 + 60) r.x = openX0 - 60; else if (r.x < openX0 - 60) r.x = openX1 + 60;
         const y = roadY[r.f], seen = r.x > view.x0 - 80 && r.x < view.x1 + 80 && y > view.y0 - 60 && y < view.y1 + 60;
         r.sp.visible = seen;
         if (!seen) continue;
         r.sp.x = Math.round(r.x);
-        r.sp.texture = r.frames[(Math.floor(now / (r.horse ? 120 : 90)) + r.ph) % r.frames.length]; // kola, kopyta
+        if ((r.k ?? 1) > 0.02) r.sp.texture = r.frames[(Math.floor(now / (r.horse ? 120 : 90)) + r.ph) % r.frames.length]; // kola, kopyta (stojí-li, nepřepíná)
         r.sp.y = y + 4;
         if (api.sfx) { const id = fleet.indexOf(r); if (r.horse) api.sfx.cart(id, r.x, y); else api.sfx.truck(id, r.x, y, r.dir); } // zvuk jen ve viditelném záběru
         if (!r.horse && Math.random() < dt / 160) smoke.push({ x: r.sp.x - r.dir * 28, y: r.sp.y - 6, life: 900 }); // výfuk vzadu u země
