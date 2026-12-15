@@ -22,7 +22,7 @@ const classify = (text) => RX.filter(([, rx]) => rx.test(text)).map(([k]) => k);
 const problems = [];
 const samples = {};
 const perDay = [];
-let ownHurt = 0, ownDead = 0, felled = 0, credited = 0;
+let ownHurt = 0, ownDead = 0, felled = 0, credited = 0, tankDeaths = 0;
 for (let d = 0; d < DAYS; d++) {
   const before = new Map(state.soldiers.map((s) => [s.id, s.status]));
   dailyTick(state, theme, story);
@@ -41,10 +41,12 @@ for (let d = 0; d < DAYS; d++) {
       if (witness && (thrown || victim)) problems.push(`Den ${day}: @${s.handle} svědek a zároveň účastník`);
       if (ks.filter((k) => k.startsWith('tankWitness')).length > 1) problems.push(`Den ${day}: @${s.handle} dva svědecké zápisy`);
     }
-    if (s.status === 'fallen' && s.fallenDay === day && s.cause?.kind === 'tank') {
+    // padlý je v s.fallen (nástupce ho hned nahradí), jeho zápisy zůstávají v deníku rodu
+    for (const g of [...(s.fallen || []), ...(s.status === 'fallen' ? [{ day: s.fallenDay, cause: s.cause }] : [])].filter((g) => g.day === day && g.cause?.kind === 'tank')) {
+      tankDeaths++;
       const ok = rec.some(([, text]) => classify(text).some((k) => k.startsWith('killed')));
       if (!ok) problems.push(`Den ${day}: @${s.handle} padl tankem bez zápisu o tanku`);
-      if (s.cause.own) ownDead++;
+      if (g.cause.own) ownDead++;
     }
   }
   ownHurt += counts.tankOwnHurt || 0;
@@ -56,6 +58,7 @@ for (let d = 0; d < DAYS; d++) {
 }
 console.table(perDay.map((r) => ({ den: r.den, zapisu: r.zapisu, podil: r.podil, zabit: (r.killedTank || 0) + (r.killedCrush || 0), prejet: r.killedCrush || 0, ranen: (r.tankHitLight || 0) + (r.tankHitHeavy || 0) + (r.tankHitCrit || 0), hod: (r.tankThrowMiss || 0) + (r.tankThrowHit || 0) + (r.tankThrowAssist || 0), znicil: (r.tankFelled || 0) + (r.tankFelledShare || 0), svedek: (r.tankWitnessOwn || 0) + (r.tankWitnessEnemy || 0), vlastni: (r.tankOwnHurt || 0) + (r.killedOwnTank || 0) })));
 console.log('Tanky na konci:', (state.tanks || []).map((t) => `${t.name} ${t.st} I=${Math.round(t.I)}/${Math.round(t.maxI)} věk ${t.age}`).join(' · '));
+console.log(`Smrti tankem podle příčiny (cause.kind = tank): ${tankDeaths}`);
 console.log(`Zničeno ${felled}, zásluha hráči ${credited}; vlastní nehody: zraněno ${ownHurt}, zabito ${ownDead}`);
 const fell = state.soldiers.filter((s) => s.tankFelled?.length).map((s) => `@${s.handle} (${s.tankFelled.map((x) => x.tank).join(', ')})`);
 console.log('Achievement tankFelled:', fell.join(' · ') || 'nikdo');
