@@ -396,3 +396,4 @@
 {"kind": "inpaint", "name": "tank_heg_side_v5_rear", "job": "bf418289-d62f-48cc-acfb-2e0cfbee70c3", "at": "2026-12-15T20:10:28Z", "desc": "the REAR (left) end of the same WW1 rhomboid heavy tank: instead of a flat vertical cut, the rear end slants and narrows to a rounded point, a mirror image of the pointed front end on the right, the t"}
 {"kind": "img", "name": "tank_heg_side_v9", "w": 112, "h": 72, "job": "c2d638cd-f161-471e-87d4-dc25e3b700ab", "at": "2026-12-15T20:19:01Z", "desc": "exactly the same WW1 heavy tank as the style image, same colors, same red stripes, same sponson with cannon, same hatch, same thin segmented track around the outline, same pixel art style and size (ab"}
 {"kind": "rotate", "name": "tank_heg_rot8_v1", "job": "080658be-127e-4f52-8b2b-265fcf72d895", "at": "2026-12-15T20:22:58Z"}
+{"kind": "rotate", "name": "tank_heg_rot8_v2", "job": "b1ea7ba8-ba65-4fcd-9d5e-605d1875230b", "at": "2026-12-15T20:35:48Z"}
