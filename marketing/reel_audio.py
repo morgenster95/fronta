@@ -115,6 +115,18 @@ def drum(strength=1.0):
     return (body * 0.9 + click * 0.3) * strength
 
 
+def tank_engine(dur):
+    """Motor a hrkání pásů tanku: nízký chod s pulzem a drnčení článků."""
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    pulse = 0.55 + 0.45 * np.sin(2 * np.pi * 9 * t) ** 2
+    motor = (np.sin(2 * np.pi * 46 * t) + 0.6 * np.sin(2 * np.pi * 92 * t + 1) + 0.3 * np.sin(2 * np.pi * 138 * t)) * pulse
+    rumble = lowpass_fast(rng.standard_normal(n), 220, 3) * 7
+    clank = lowpass_fast(rng.standard_normal(n), 2200, 1) * (0.5 + 0.5 * np.sin(2 * np.pi * 7 * t) ** 8) * 0.35
+    fade = np.minimum(1, np.minimum(t / 0.8, (dur - t) / 0.8))
+    return (motor * 0.55 + rumble * 0.5 + clank) * fade * 0.55
+
+
 def boom(big=False):
     n = int((3.2 if big else 2.2) * SR)
     t = np.arange(n) / SR
@@ -607,6 +619,8 @@ def build_story(name="story"):
             add(fx, typewriter(arg), at)
         elif kind == "bell":
             add(fx, bell(), at)
+        elif kind == "tank":
+            add(fx, tank_engine(arg), at)
         elif kind == "stamp":
             add(fx, stamp(), at)
         elif kind == "whistle":

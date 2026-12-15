@@ -30,7 +30,7 @@ export async function startWireMachinesReel({ cam, life, soldiers, anims, tex })
   const sub = subtitles(vo);
   const CRUSH = 6.0; // tank vjede na vojáka
   const fx = transitions([]);
-  const SFX = [[CRUSH - 0.3, 'drum', 0], [CRUSH, 'bell', 0], [tt.cta, 'drum', 0], [END - 1.3, 'end', 0]];
+  const SFX = [[0.2, 'tank', 8.6], [CRUSH - 0.1, 'boomv', 0.45], [tt.cta, 'drum', 0], [END - 1.3, 'end', 0]];
 
   const hs0 = soldiers.filter((s) => !s.vacant && s.handle && s.faction === 0 && s.slot?.line === 'front' && s.y > 1000 && s.y < 1300), cs0 = soldiers.filter((s) => !s.vacant && s.handle && s.faction === 1 && s.slot?.line === 'front' && s.y > 1300);
   const hMax = Math.max(...hs0.map((s) => s.y)), cMin = Math.min(...cs0.map((s) => s.y));
@@ -51,17 +51,17 @@ export async function startWireMachinesReel({ cam, life, soldiers, anims, tex })
   const game = document.querySelector('canvas');
 
   const fight = await makeFight({ anims, soldiers, tex });
-  // voják Concordu: plazí se na sever (k nepříteli) od 1. snímku, zmizí, až ho tank celý zakryje
-  const VS = 10, VT = 28; // px/s
+  // voják Concordu: plazí se hlavou na jih stejným směrem jako tank (pokyn uživatele 15. 12.; sprite crawl_north je hlavou dolů) od 1. snímku, zmizí, až ho tank celý zakryje
+  const VS = 6, VT = 28; // px/s
   const sx = XM + 2, tHide = CRUSH;
-  const sy0 = yM + VS * tHide, sy1 = yM;
-  fight.puppet({ x: sx, y: sy0, from: -1, to: tHide, keys: [{ t0: -1, key: 'concord', anim: 'crawl', dir: 'north', flipY: true, fps: 7, loop: true, move: [sx, sy1, tHide + 1] }] });
+  const sy0 = yM - VS * (tHide + 1), sy1 = yM + VS; // plíží se na jih, tank ho dojíždí zezadu
+  fight.puppet({ x: sx, y: sy0, from: -1, to: tHide, keys: [{ t0: -1, key: 'concord', anim: 'crawl', dir: 'north', fps: 7, loop: true, move: [sx, sy1, tHide + 1] }] });
   // mrtvola ze hry: leží pod tankem (z nízko), od okamžiku, kdy je voják zakrytý
   const corpse = await canvasOf(corpseSrc);
   fight.prop({ canvas: corpse, from: tHide, to: END + 1, pos: () => [sx, yM - 6], z: yM - 6 });
 
   // drát ze hry (props/wire_intact_*, wire_broken_*) přes cestu tanku: celý, dokud ho tank nepřejede, pak rozdrcený
-  const WY = yM - 62, WX = [-26, 0, 26], PASS = CRUSH + (WY - yM + 15) / VT;
+  const WY = yM - 72, WX = [-26, 0, 26], PASS = CRUSH + (WY - yM + 15) / VT;
   for (let i = 0; i < 3; i++) {
     const wi = await canvasOf(`/assets/props/wire_intact_${i}.png`), wb = await canvasOf(`/assets/props/wire_broken_${i}.png`);
     const x = XM + 2 + WX[i], y = WY + (i === 1 ? 2 : 0);
