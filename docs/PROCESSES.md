@@ -82,3 +82,12 @@ Uživatel pošle jméno/handle. Najít vojáka (`tools/find-supporter.mjs` při 
 
 ## Plazení (15. 12.)
 `concord@crawl_north` je hlavou dolů; pro plazení na sever použij `flipY`. Při každém plazení zkontroluj snímky po 0,5 s: ruce a helma míří ve směru pohybu.
+
+
+## PixelLab: tank (nebo jiná rekvizita) v 8 směrech (15. 12., schválil uživatel, „zapamatuj si to“)
+Postup, který dal sladěných 8 pohledů tanku Hegemonie za 2 generace (`art/cine/tank_heg_rot8/`, pořadí south, south-east, east, north-east, north, north-west, west, south-west):
+1. Schválené hlavní pohledy (zepředu v7, zezadu v8) vlož na plátno 112×112 (průhledné, uprostřed, bez úpravy velikosti).
+2. `rotate_image` (`image_base64`, `direction` = směr vloženého pohledu, `view` = „low top-down“, `direction_images` jen s protějškem, např. `north`, `description`). Nástroj vrátí vložené směry beze změny a ostatní dokreslí ve stejném stylu. Cena 2 generace pro 112×112.
+3. **Boční pohled NEVKLÁDAT, když má sedět k šikmým:** vložený plochý bok (v9) se vrátil beze změny a styl nesedí k šikmým; bez něj si ho PixelLab dokreslil sám a sedí. Platí i pro jiné pohledy: vkládat jen to, co je opravdu hotové a schválené, a ostatní nechat dokreslit.
+4. Oprava detailu (např. poklop mimo střed): `inpaint_image_pro_flash` s obdélníkovou maskou těsně kolem detailu (6 gen. na 112×112), maska musí zahrnout i místo, kde detail býval (jinak zůstane starý a přibude druhý). `edit_image_pixen` NEPOUŽÍVAT, přemalovává celý sprite a mění styl. Zrcadlová dvojice (NE/NW) se pak dělá zrcadlením opraveného snímku.
+5. Výsledek stahuj z `https://api.pixellab.ai/mcp/images/<job>/download?index=<0-7>`; čekat na dokončení (`status: completed`), nic neposílat dvakrát.
