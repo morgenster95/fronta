@@ -115,14 +115,16 @@ export async function initTankRoutes({ world, map, soldiers, anims, rearInfo, li
         if (k.f !== r.f) continue;
         const ty = k.body.y, tx = k.body.x, half = k.body.texture.height / 2 + 14;
         const dy = Math.abs(ty - roadY), ahead = (tx - r.x) * r.dir; // ahead > 0: tank je před autem ve směru jízdy
-        if (dy < half + 170 && ahead > -40 && ahead < 260) want = 0; // tank je na cestě nebo se blíží (~10 m): auto stojí, dokud neprojede
-        else if (dy < half + 300 && ahead > -40 && ahead < 320) want = Math.min(want, 0.4); // zdálky zvolní
+        const leaving = k.prevDy != null && dy > k.prevDy + 0.01 && dy > half + 25; // už cestu přejel a odjíždí: auto může jet
+        if (!leaving && dy < half + 170 && ahead > -40 && ahead < 260) want = 0; // tank je na cestě nebo se blíží (~10 m): auto stojí, dokud neprojede
+        else if (!leaving && dy < half + 300 && ahead > -40 && ahead < 320) want = Math.min(want, 0.4); // zdálky zvolní
       }
       r.ramp ??= 1;
       r.ramp += Math.max(-1, Math.min(1, want - r.ramp)) * Math.min(1, dt / 2200);
       r.ramp = Math.max(0, Math.min(1, r.ramp));
       r.k = r.ramp * r.ramp * (3 - 2 * r.ramp);
     }
+    if (dt > 0) for (const k of tanks) k.prevDy = Math.abs(k.body.y - convoy.roadY[k.f]);
   }
 
   let lastNow = null;
