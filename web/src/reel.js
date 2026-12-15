@@ -337,6 +337,14 @@ export function startReel({ name, app, cam, life, map, theme, soldiers, ui, tick
       window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
     });
   }
+  if (name === 'wiremachines') {
+    // Krátký reel 15. 12.: Machines are coming, výzva WIRE; tank přejede plazícího se vojáka (reel-wiremachines.js)
+    return import('./reel-wiremachines.js').then(async ({ startWireMachinesReel }) => {
+      await startWireMachinesReel({ cam, life, map, theme, soldiers, tex, anims });
+      const frame = window.__reel.frame;
+      window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
+    });
+  }
   if (name === 'front35') {
     // Day reel Day 35 (14. 12.): letadlo Concordu v poli, Wray a farmář, ztráty (reel-front35.js)
     return import('./reel-front35.js').then(async ({ startDay35Reel }) => {

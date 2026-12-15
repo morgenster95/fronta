@@ -1,0 +1,10 @@
+{
+ "seconds": 12,
+ "auto": true,
+ "drums": ["front", [], "cta"],
+ "lines": [
+  [0.3, "The front is changing.", "front"],
+  [0, "Machines are coming.", "coming"],
+  [6.6, "Dig in. Wire the front tonight.", "cta"]
+ ]
+}
