@@ -117,3 +117,97 @@ if (isMain) {
     console.log(`hody za den: ${r.throwsPerDay.toFixed(2)}, zásahy granátem za den: ${r.hitsPerDay.toFixed(2)}`);
   }
 }
+
+// ====== FLOTILA: dlouhý běh (stovky dní), náhrady, ztráty pěchoty od tanků =====================================
+// node tools/sim-tank.mjs fleet [--days 365] [--runs 300] [--heavy 3] [--light 5]
+// Hegemonie = těžké tanky (zabíjejí vojáky Concordu), Concord = lehké (zabíjejí vojáky Hegemonie).
+export const FLEET = {
+  heavy: { closeKills: 8, farKills: 3, wreckDays: 4, delay: 5, woundRatio: 1.5 },
+  light: { closeKills: 4, farKills: 1.5, wreckDays: 2, delay: 3, woundRatio: 1.5 },
+  crushShare: 0.08,       // podíl přejetých z obětí při blízkém výpadu (u střelby z dálky 0)
+  ownIncidentPerTankDay: 0.1, ownDeathShare: 0.15,
+  baselineDeathsPerSide: 85,  // padlí na stranu za den bez tanků (tools/sim-edition.mjs, Den 36)
+};
+function poisson(l, rand) { const L = Math.exp(-l); let k = 0, p = 1; do { k++; p *= rand(); } while (p > L); return k - 1; }
+
+export function simulateFleet({ days = 365, runs = 300, nHeavy = 3, nLight = 5, seed = 7 } = {}) {
+  const rand = rng(seed);
+  const sides = { heavy: { kind: 'heavy', n: nHeavy, killsOn: 'Concord' }, light: { kind: 'light', n: nLight, killsOn: 'Hegemony' } };
+  const res = {};
+  for (const key of ['heavy', 'light']) res[key] = { activeDays: 0, kills: 0, shot: 0, crush: 0, wounded: 0, throws: 0, hits: 0, destroyed: 0, ownDeaths: 0, ownInc: 0, medals: 0, noneDays: 0, killsPerDay: [], medalsList: 0 };
+  for (let r = 0; r < runs; r++) {
+    for (const key of ['heavy', 'light']) {
+      const S = sides[key], P = DEFAULTS[key], F = FLEET[key];
+      // stav slotů: { state: 'active'|'wreck'|'wait', t, tank }
+      const slots = Array.from({ length: S.n }, () => ({ state: 'active', t: 0, tank: newTank(P) }));
+      for (let d = 1; d <= days; d++) {
+        let dayKills = 0, active = 0;
+        for (const sl of slots) {
+          if (sl.state === 'wreck' || sl.state === 'wait') {
+            sl.t++;
+            if (sl.state === 'wreck' && sl.t >= F.wreckDays) sl.state = 'wait';
+            if (sl.t >= F.delay) { sl.state = 'active'; sl.tank = newTank(P); }
+            continue;
+          }
+          active++;
+          const t = sl.tank; t.age++;
+          const close = rand() < P.pClose;
+          const k = poisson(close ? F.closeKills : F.farKills, rand);
+          const crushed = close ? Array.from({ length: k }).filter(() => rand() < FLEET.crushShare).length : 0;
+          dayKills += k; res[key].kills += k; res[key].crush += crushed; res[key].shot += k - crushed;
+          res[key].wounded += poisson(k * F.woundRatio, rand);
+          if (rand() < FLEET.ownIncidentPerTankDay) { res[key].ownInc++; if (rand() < FLEET.ownDeathShare) res[key].ownDeaths++; }
+          // poškození tanku (stejná logika jako runTank, jen jeden den)
+          const hits = []; let thrown = 0, hit = 0;
+          if (close) { const n = P.throwersMin + Math.floor(rand() * (P.throwersMax - P.throwersMin + 1)); for (let i = 0; i < n; i++) { const sap = rand() < P.sapperShare; thrown++; if (rand() < (sap ? P.sapperHit : P.pHit)) { hit++; hits.push({ src: 'grenade', dmg: (P.dmgMin + rand() * (P.dmgMax - P.dmgMin)) * (sap ? P.sapperMul : 1) }); } } }
+          if (rand() < P.pShell) hits.push({ src: 'shell', dmg: P.shellMin + rand() * (P.shellMax - P.shellMin) });
+          if (rand() < P.pStuck) hits.push({ src: 'mud', dmg: P.stuckDmg });
+          if (rand() < P.pTank) hits.push({ src: 'tank', dmg: P.tankMin + rand() * (P.tankMax - P.tankMin) });
+          res[key].throws += thrown; res[key].hits += hit;
+          for (let i = hits.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [hits[i], hits[j]] = [hits[j], hits[i]]; }
+          let dead = false, dayDmg = { grenade: 0, shell: 0, mud: 0, tank: 0 };
+          for (const h of hits) {
+            const before = t.I; t.I -= h.dmg; dayDmg[h.src] += h.dmg;
+            if (t.I < P.integrity * P.fireBelow && rand() < P.pFire) t.I = 0;
+            if (t.age <= P.immuneDays && t.I < 10) t.I = 10;
+            if (t.I <= 0) { dead = true; res[key].destroyed++; if (h.src === 'grenade' || dayDmg.grenade / Math.max(1, Object.values(dayDmg).reduce((a, b) => a + b, 0)) >= 0.3) res[key].medals++; break; }
+          }
+          if (dead) { sl.state = 'wreck'; sl.t = 0; continue; }
+          t.maxI = Math.max(t.maxI - P.integrity * P.wear, P.integrity * 0.2); t.I = Math.min(t.maxI, t.I + P.repair);
+        }
+        res[key].activeDays += active; if (active === 0) res[key].noneDays++;
+        res[key].killsPerDay.push(dayKills);
+      }
+    }
+  }
+  const totalDays = days * runs;
+  const out = {};
+  for (const key of ['heavy', 'light']) {
+    const R = res[key], S = sides[key];
+    const kpd = R.kills / totalDays;
+    const kd = R.killsPerDay.slice().sort((a, b) => a - b);
+    out[key] = {
+      tanks: S.n, avgActive: R.activeDays / totalDays, zeroActiveDaysPct: 100 * R.noneDays / totalDays,
+      killsPerDay: kpd, killsP90: kd[Math.floor(kd.length * 0.9)], killsMax: kd.at(-1),
+      pctOfEnemyDeaths: 100 * kpd / FLEET.baselineDeathsPerSide,
+      crushPerDay: R.crush / totalDays, woundedPerDay: R.wounded / totalDays,
+      destroyedPer30d: 30 * R.destroyed / totalDays, medalsPer30d: 30 * R.medals / totalDays,
+      throwsPerDay: R.throws / totalDays, ownIncPer30d: 30 * R.ownInc / totalDays, ownDeathsPer30d: 30 * R.ownDeaths / totalDays,
+    };
+  }
+  return out;
+}
+function newTank(P) { return { I: P.integrity, maxI: P.integrity, age: 0 }; }
+
+if (isMain && argv[2] === 'fleet') {
+  const get = (k, d) => { const i = argv.indexOf(k); return i >= 0 ? +argv[i + 1] : d; };
+  const o = simulateFleet({ days: get('--days', 365), runs: get('--runs', 300), nHeavy: get('--heavy', 3), nLight: get('--light', 5) });
+  for (const [k, v] of Object.entries(o)) {
+    console.log(`\n== flotila ${k} (${v.tanks} tanků) ==`);
+    console.log(`  aktivních v průměru ${v.avgActive.toFixed(2)}/${v.tanks}, dny bez aktivního tanku ${v.zeroActiveDaysPct.toFixed(1)} %`);
+    console.log(`  zabití pěšáci/den ${v.killsPerDay.toFixed(1)} (90. percentil ${v.killsP90}, max ${v.killsMax}) = ${v.pctOfEnemyDeaths.toFixed(0)} % denních padlých nepřítele (~${FLEET.baselineDeathsPerSide}/den)`);
+    console.log(`  z toho přejetí/den ${v.crushPerDay.toFixed(2)}, raněných tankem/den ${v.woundedPerDay.toFixed(1)}`);
+    console.log(`  zničených tanků za 30 dní ${v.destroyedPer30d.toFixed(2)}, medailí za 30 dní ${v.medalsPer30d.toFixed(2)}, hody/den ${v.throwsPerDay.toFixed(1)}`);
+    console.log(`  nehody vlastního tanku za 30 dní ${v.ownIncPer30d.toFixed(1)}, z toho smrt ${v.ownDeathsPer30d.toFixed(2)}`);
+  }
+}
