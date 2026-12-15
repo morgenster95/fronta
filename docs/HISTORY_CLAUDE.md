@@ -173,3 +173,4 @@ silné bombardování se smrtí přímým zásahem, spojař proti granátům) je
 - **Další na řadě (domluvený návrh, zatím nepostavený):** změny terénu,
   hlášení se jmény skutečných hráčů. Výměna zajatců jako společná událost.
 
+- 2026-12-15: předávka sezení 14.–15. 12. → `docs/HANDOFF_2026-12-15.md` (Day 35, tank Alder-L, tankisti, bible sloučena, potvrzení převelení, andrea.valbo a lancegribko).
