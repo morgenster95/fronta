@@ -22,7 +22,7 @@ else { execFileSync('git', ['fetch', '-q', 'origin', 'main'], { cwd: ROOT }); ba
 const short = (f) => theme.factions[f].name.replace(/^The /, '');
 const v = (base.victories || []).at(-1);
 console.log(`Stav: Den ${base.day + (theme.dayShift ?? 0)} (hráči vidí), ${base.soldiers.length} vojáků (${[0, 1].map((f) => `${short(f)} ${base.soldiers.filter((s) => s.faction === f).length}`).join(', ')}); ${v ? `${short(v.faction)} ovládl ${v.name} (Den ${v.day}), bombardování ${short(1 - v.faction)} do Dne ${v.barrageTo}` : 'žádná dobytá kóta'}`);
-const dead = [], hurt = [], perDay = [];
+const dead = [], hurt = [], perDay = [], tankAcc = [[], []], wrecksAcc = [];
 for (let r = 0; r < RUNS; r++) {
   const s = JSON.parse(JSON.stringify(base));
   for (const x of s.soldiers) x.id = `${x.id}#${r}`; // jiný los v každém běhu
@@ -37,18 +37,24 @@ for (let r = 0; r < RUNS; r++) {
     const st = s.battle.stats.at(-1);
     for (const f of [0, 1]) {
       const a = st.sides[f];
-      const dd = a.deaths.nobed + a.deaths.nocare + a.deaths.wounds + (a.deaths.shell || 0) + (a.deaths.shot || 0);
+      const dd = a.deaths.nobed + a.deaths.nocare + a.deaths.wounds + (a.deaths.shell || 0) + (a.deaths.shot || 0) + (a.deaths.tank || 0);
       const ww = a.sev.light + a.sev.heavy + a.sev.crit;
       d[f][0] += dd; w[f][0] += ww;
       (perDay[k] ??= [[], []])[f].push([dd, ww]);
+      if (a.tank) tankAcc[f].push(a.tank); // tanky (theme.tanks.enabled): oběti podle strany OBĚTI
+
     }
   }
-  dead.push([d[0][0], d[1][0]]); hurt.push([w[0][0], w[1][0]]);
+  dead.push([d[0][0], d[1][0]]); hurt.push([w[0][0], w[1][0]]); wrecksAcc.push((s.tankWrecks || []).length);
 }
 const mean = (a) => a.reduce((x, y) => x + y, 0) / a.length;
 const sd = (a) => { const m = mean(a); return Math.sqrt(mean(a.map((x) => (x - m) ** 2))); };
 console.log(`\n${RUNS} běhů × ${DAYS} dní. Padlí / raněni za celé období (průměr ± směrodatná odchylka):`);
 for (const f of [0, 1]) console.log(`  ${short(f).padEnd(9)} padlí ${mean(dead.map((x) => x[f])).toFixed(1)} ± ${sd(dead.map((x) => x[f])).toFixed(1)} · raněni ${mean(hurt.map((x) => x[f])).toFixed(1)} ± ${sd(hurt.map((x) => x[f])).toFixed(1)}`);
+if (theme.tanks?.enabled) {
+  const sum = (arr, k) => arr.reduce((a, t) => a + (t[k] || 0), 0) / RUNS / DAYS;
+  console.log(`\nTanky (na den, průměr; strana = oběti): ${[0, 1].map((f) => `${short(f)} zabiti ${sum(tankAcc[f], 'kills').toFixed(1)} (přejetí ${sum(tankAcc[f], 'crush').toFixed(2)}), raněni ${sum(tankAcc[f], 'hurt').toFixed(1)}, hody na tank ${sum(tankAcc[f], 'throws').toFixed(1)}, zásahy ${sum(tankAcc[f], 'hits').toFixed(1)}`).join(' · ')}; zničených tanků za běh ${(wrecksAcc.reduce((a, b) => a + b, 0) / RUNS).toFixed(1)}`);
+}
 console.log('\nPo dnech (průměr padlých / raněných):');
 perDay.forEach((p, k) => console.log(`  Den ${base.day + 1 + k + (theme.dayShift ?? 0)}: ${[0, 1].map((f) => `${short(f)} ${mean(p[f].map((x) => x[0])).toFixed(2)} / ${mean(p[f].map((x) => x[1])).toFixed(1)}`).join(' · ')}`));
 if (v) {

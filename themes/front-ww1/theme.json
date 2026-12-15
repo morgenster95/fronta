@@ -1336,6 +1336,26 @@
     "newsHead": "The guns answered",
     "_": "Souboj komentářů (engine/shells.js, 16. 11.): pod postem s `shells` je každý komentář granát pro stranu komentujícího (strop cap na účet); ranní noviny: vítěz rozbije podíl base + (1 − base) × (víc − míň) / víc bunkrů (rozkaz target) poraženého."
   },
+  "tanks": {
+    "_note": "Tanky (docs/MECHANICS.md 2026-12-15, NÁVRH, VYPNUTO). Čísla naladěná v tools/sim-tank.mjs: Eisenwurm životnost ~8 dní, Alder ~4 dny. sides[f] = frakce (0 Hegemonie, 1 Concord), on:false = zatím nefunguje (Concord: nejdřív sprity). replaceDays = dny výpadku, než přijede náhrada; wreckDays = jak dlouho zůstane vrak na mapě.",
+    "enabled": false,
+    "sides": [{ "kind": "heavy", "n": 3 }, { "kind": "light", "n": 5, "on": false }],
+    "names": { "heavy": "Eisenwurm", "light": "Alder" },
+    "replaceDays": 1,
+    "wreckDays": { "heavy": 4, "light": 2 },
+    "radius": 280,
+    "crushShare": 0.08,
+    "woundRatio": 1.5,
+    "hurtSev": { "light": 0.25, "heavy": 0.5, "crit": 0.25 },
+    "ownIncident": 0.1,
+    "ownDeathShare": 0.15,
+    "witnessMax": 6, "witnessShare": 0.06, "witnessGap": 5,
+    "throwRoles": { "rifleman": 1, "sapper": 1.6, "runner": 0.5, "officer": 0.4, "signaller": 0.4, "machinegunner": 0.15 },
+    "kinds": {
+      "heavy": { "integrity": 100, "immuneDays": 2, "pClose": 0.8, "closeKills": 8, "farKills": 3, "throwersMin": 2, "throwersMax": 4, "pHit": 0.35, "dmgMin": 12, "dmgMax": 18, "sapperHit": 0.5, "sapperMul": 1.5, "pShell": 0.15, "shellMin": 15, "shellMax": 35, "pStuck": 0.03, "stuckDmg": 10, "pTank": 0.04, "tankMin": 8, "tankMax": 12, "repair": 10, "wear": 0.02, "pFire": 0.08, "fireBelow": 0.4 },
+      "light": { "integrity": 60, "immuneDays": 0, "pClose": 0.8, "closeKills": 4, "farKills": 1.5, "throwersMin": 2, "throwersMax": 4, "pHit": 0.35, "dmgMin": 12, "dmgMax": 18, "sapperHit": 0.5, "sapperMul": 1.5, "pShell": 0.15, "shellMin": 12, "shellMax": 25, "pStuck": 0.02, "stuckDmg": 6, "pTank": 0.04, "tankMin": 20, "tankMax": 30, "repair": 5, "wear": 0.03, "pFire": 0.08, "fireBelow": 0.4 }
+    }
+  },
   "pilot": {
     "_note": "Role PILOT (docs/MECHANICS.md 2026-11-17): rifleman = bonus palby puškařů strany, shotDown = denní šance sestřelení, perTenMG = +šance za každých 10 nepřátelských kulometčíků, deathShare = podíl smrti při sestřelení, grounded = počasí bez letu",
     "rifleman": 0.12,

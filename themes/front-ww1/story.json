@@ -4004,6 +4004,57 @@
     "There were not enough beds, or medics, or hours. {name} died on the line of stretchers. The sergeant read a prayer and went back to work.",
     "A bed was freed at dawn. {name} had died an hour earlier. The bed went to the next man."
   ],
+  "killedTank": [
+    "{name} was killed at {sector} when the {side} tank {target} came up and opened fire on the trench. It was over before {his} squad could answer.",
+    "The {side} tank {target} fired along the trench at {sector}. {name} was in the way.",
+    "{name} heard the engine first, then the guns. The {side} tank {target} swept the line at {sector}, and {name} did not get up.",
+    "A {side} tank crawled out of the smoke at {sector}. {name} was killed in the first burst."
+  ],
+  "killedCrush": [
+    "The {side} tank {target} rolled over the trench at {sector}. {name} was crushed under the tracks and never got out.",
+    "{name} had no time to run. The {side} tank {target} came across the parapet at {sector} and the trench wall caved in.",
+    "The ground shook at {sector}. The {side} tank {target} crossed the line, and {name} was buried under the earth it threw down."
+  ],
+  "killedOwnTank": [
+    "Our own tank {target} crossed the trench at {sector} through the smoke. The driver could not see the men below. {name} did not get out.",
+    "{name} was killed at {sector} when our tank {target} rolled over the trench. Nobody blamed the driver. Nobody could see anything."
+  ],
+  "tankHitLight": [
+    "A burst from the {side} tank {target} chipped the parapet at {sector}. {name} was hit in the arm and kept {his} head down for the rest of the day.",
+    "The {side} tank {target} fired along the trench at {sector}. A splinter of stone cut {name}'s face, nothing worse."
+  ],
+  "tankHitHeavy": [
+    "The {side} tank {target} raked the trench at {sector}. {name} was hit hard and carried to the aid post.",
+    "{name} was caught at {sector} when the {side} tank {target} opened fire on the line. The bearers took {him} back."
+  ],
+  "tankHitCrit": [
+    "The {side} tank {target} fired into the trench at {sector}. {name} was torn open by the blast and lay still while the bearers ran.",
+    "A shell from the {side} tank {target} burst in the trench at {sector}. {name} was the worst hurt."
+  ],
+  "tankThrowMiss": [
+    "{name} ran along the trench at {sector} with a bundle of grenades and threw it at {target}. It burst short and the tank rolled on.",
+    "{name} threw a bundle of grenades from the parapet at {sector}. It struck the side of {target}, but the tank did not stop."
+  ],
+  "tankThrowHit": [
+    "{name} threw a bundle of grenades under {target} at {sector}. It went off with a flat crack and the tank shuddered, but it kept coming.",
+    "{name} got close to {target} at {sector} and threw a bundle against the plates. Smoke and a smell of hot iron, and the tank was still moving."
+  ],
+  "tankFelled": [
+    "{name} put the last bundle of grenades against {target}. The engine coughed, smoke poured from the hatches, and the tank stopped for good. The men at {sector} stood and stared.",
+    "It took one more bundle. {name} threw it, and {target} burned where it stood at {sector}. Nobody cheered. They watched the crew climb out."
+  ],
+  "tankWitnessOwn": [
+    "At {sector} the shells were falling thick. Then the tank {target} came up from behind the trench and fired on the enemy line. After a while it went quiet.",
+    "{name} sat in the trench at {sector} while the shooting went on over {his} head. Then the tank {target} rolled out of the dust behind the line, and the guns across the wire stopped.",
+    "The tank {target} passed behind the trench at {sector}, slow and loud. {name} watched it go toward the wire and said nothing. Nobody did."
+  ],
+  "tankWitnessEnemy": [
+    "At {sector} the men heard it before they saw it: an engine, low and heavy, in no man's land. {name} pressed {his} face to the trench wall and waited for the tank to turn away.",
+    "A {side} tank crawled across no man's land toward {sector}. {name} fired at it until the rifle was hot, and the bullets only rang off the plates."
+  ],
+  "tankOwnHurt": [
+    "Our tank {target} passed too close to the trench at {sector} and clipped the wall. {name} was knocked down and came out with a bruised leg."
+  ],
   "killedShot": [
     "{name} was killed outright at {sector}, a single bullet from across the wire.",
     "A rifle cracked from the far side of no man's land. {name} fell at {sector} and never moved again.",

@@ -28,6 +28,7 @@ import { fallSoldier, addEntry, displayName } from './soldier.js';
 import { gunTargets, gunUpkeep } from './gun.js';
 import { mineBlasts } from './mine.js';
 import { findCard, cardsNewsLine } from './cards.js';
+import { tankDay, tankNight } from './tank.js';
 
 const B = (theme) => theme.battle;
 const short = (theme, f) => theme.factions[f].name.replace(/^The /, '');
@@ -169,7 +170,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
   };
   const barrage = activeBarrage(state, day);
   const stats = theme.factions.map(() => ({
-    hits: { bg: 0, shell: 0, fire: {} }, sev: { light: 0, heavy: 0, crit: 0 }, deaths: { nobed: 0, nocare: 0, wounds: 0, shell: 0, shot: 0, gas: 0 },
+    hits: { bg: 0, shell: 0, fire: {} }, sev: { light: 0, heavy: 0, crit: 0 }, deaths: { nobed: 0, nocare: 0, wounds: 0, shell: 0, shot: 0, gas: 0, tank: 0 },
     beds: 0, stretchers: 0, trench: 0, cover: 1, capped: 0, shots: 0,
   }));
   const shelled = new Set();
@@ -586,6 +587,16 @@ export function battleTick(state, theme, story, day, ctx = {}) {
     }
   }
 
+  // tanky (engine/tank.js, theme.tanks.enabled): palba a přejetí, hody svazkem granátů, zničení; zásahy jako běžná zranění (lůžka, ošetření)
+  if (theme.tanks?.enabled) {
+    const tk = tankDay(state, theme, {
+      day, stats, X, short: (f) => short(theme, f), wound, ev,
+      pool: (f) => state.soldiers.filter((s) => s.faction === f && able(s) && onGround(s)),
+      entry: (kind, s, vars = {}) => (story[kind]?.length ? eventEntry(kind, s, day, theme, story, vars, today) : null),
+    });
+    out.news.push(...tk.news);
+  }
+
   // 2) pozadí: dělostřelectvo, granáty, miny; bombardování po výhře
   const signallers = theme.factions.map((_, f) => lineup(state, f, (s) => s.archetype === 'signaller' && able(s)));
   // denní mez nových raněných na stranu (theme.battle.daily): za klidu nejvýš max, pod granáty nejvýš shellMax, a aspoň min;
@@ -668,7 +679,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
     stats[f].deaths[cause] = (stats[f].deaths[cause] || 0) + 1;
     const by = s.wound?.by;
     ev(s, 'fallen', eventEntry(kind, s, day, theme, story, vars, today) + (cause === 'shot' && by ? ` ${raid ? 'Killed in the night raid by' : 'Shot by'} ${by.name} of the ${short(theme, by.faction)} (@${by.handle}).` : ''));
-    fallSoldier(s, day, ['wounds', 'shell', 'shot', 'gas'].includes(cause) ? cause : 'nobed', cause === 'shot' && by ? { by: by.handle } : {});
+    fallSoldier(s, day, ['wounds', 'shell', 'shot', 'gas', 'tank'].includes(cause) ? cause : 'nobed', cause === 'shot' && by ? { by: by.handle } : {});
     if (cause === 'shot' && by) { const k = state.soldiers.find((x) => x.handle === by.handle); if (k) k.kills = (k.kills || 0) + 1; }
     return true;
   };
@@ -681,8 +692,8 @@ export function battleTick(state, theme, story, day, ctx = {}) {
     for (const s of state.soldiers.filter((x) => x.faction === f && x.wound?.outright)) {
       const how = s.wound.outright, by = s.wound.by;
       delete s.wound.outright;
-      const key = how === 'raid' ? (s.wound.back ? 'nightRaidFell' : 'nightRaidKilled') : how === 'shot' ? 'killedShot' : how === 'gas' ? 'killedGas' : s.wound.mine && story.killedMine ? 'killedMine' : 'killedShell'; // raider padlý na cestě zpět má vlastní texty (19. 11.: dřív dostal text obránce)
-      die(s, story[key] ? key : 'diedNoBed', how === 'raid' ? 'shot' : how, by ? { target: by.name, targetHandle: by.handle, side: short(theme, by.faction) } : {}, how === 'raid');
+      const key = how === 'tank' ? (s.wound.own ? 'killedOwnTank' : s.wound.crush ? 'killedCrush' : 'killedTank') : how === 'raid' ? (s.wound.back ? 'nightRaidFell' : 'nightRaidKilled') : how === 'shot' ? 'killedShot' : how === 'gas' ? 'killedGas' : s.wound.mine && story.killedMine ? 'killedMine' : 'killedShell'; // raider padlý na cestě zpět má vlastní texty (19. 11.: dřív dostal text obránce)
+      die(s, story[key] ? key : 'diedNoBed', how === 'raid' ? 'shot' : how, by ? { target: by.name ?? by.tank, targetHandle: by.handle, side: short(theme, by.faction) } : {}, how === 'raid');
     }
     const place = () => {
       side.beds = side.beds.filter((id) => state.soldiers.some((s) => s.id === id && isWounded(s) && s.wound.place === 'bed'));
@@ -990,6 +1001,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
     }
   }
 
+  if (theme.tanks?.enabled) tankNight(state, theme, day); // noc: oprava a opotřebení tanků, vrak, náhrada
   // denní metriky (ladění, upozornění v ostrém provozu)
   out.stats = { day, balance: cfg.balance ?? 1, sides: stats };
   state.battle.stats = [...(state.battle.stats || []), out.stats].slice(-60);
