@@ -7,16 +7,23 @@ import { AnimatedSprite, Container, Graphics, Rectangle, Sprite, Texture } from 
 import { loadTexture } from './assets.js';
 
 const strip = (t, n) => { const w = t.width / n; return Array.from({ length: n }, (_, i) => new Texture({ source: t.source, frame: new Rectangle(i * w, 0, w, t.height) })); };
-const SPEED = 0.034; // px/ms (~2 m/s ve hře; skutečný Eisenwurm 2–6 km/h, zrychleno, ať je pohyb vidět)
+const SPEED = 0.02; // px/ms (~1,2 m/s ve hře; těžký tank, uživatel 15. 12.: původní tempo 0,034 bylo „hrozně rychlé“, teď asi 60 %)
+const TURN_STEP = 520; // ms na jeden směr při otáčení na místě (8 směrů Hegemonie, 4 směry Concordu)
+// směry jako u vojáků: 0 = jih (k divákovi), po směru hodin 1 JV, 2 V, 3 SV, 4 S (zády k divákovi), 5 SZ, 6 Z, 7 JZ
+const headingOf = (dx, dy) => (((Math.round(Math.atan2(dx, dy) / (Math.PI / 4)) % 8) + 8) % 8);
 
 export async function initTankRoutes({ world, map, soldiers, anims, rearInfo, life, sfx, hospitals }) {
   const T = map.tile, H = map.H * T;
   const load = (n) => loadTexture(`/assets/props/${n}.png`).catch(() => null);
-  const [hDrive, hFire, hSide, cDrive, cFire, cSide, hAway, cAway] = await Promise.all(['tank_heg_front_drive', 'tank_heg_front_fire', 'tank_heg_side_drive_v2', 'tank_con_back_drive', 'tank_con_back_fire', 'tank_con_side_drive', 'tank_heg_back', 'tank_con_front_drive'].map(load));
-  if (!hDrive || !cDrive) return { update() {} };
+  const names = ['tank_heg_front_drive', 'tank_heg_front_fire', 'tank_heg_side_drive_v10', 'tank_heg_side_fire_v10', 'tank_heg_back_drive_v10', 'tank_heg_dir1', 'tank_heg_dir3', 'tank_heg_dir5', 'tank_heg_dir7',
+    'tank_con_back_drive', 'tank_con_back_fire', 'tank_con_side_drive', 'tank_con_front_drive'];
+  const [hDrive, hFire, hSide, hSideFire, hBack, d1, d3, d5, d7, cDrive, cFire, cSide, cFront] = await Promise.all(names.map(load));
+  if (!hDrive || !cDrive || !hSide || !hBack || !d1) return { update() {} };
+  const one = (t) => (t ? [t] : null);
+  // KIT[strana].dir[0..7] = { drive: [snímky], fire?: [snímky] }; chybějící směr (Concord šikmo) se při otáčení přeskočí
   const KIT = [
-    { drive: strip(hDrive, 9), fire: strip(hFire, 9), side: strip(hSide, 9), away: hAway ? [hAway] : strip(hDrive, 9), body: [48, 60], muzzle: [[-13, 33], [13, 33]] }, // zezadu zatím jen statický starší sprite (animace jízdy zezadu chybí)
-    { drive: strip(cDrive, 9), fire: strip(cFire, 9), side: strip(cSide, 9), away: cAway ? strip(cAway, 9) : strip(cDrive, 9), body: [40, 48], muzzle: [[0, -24]] },
+    { dir: [{ drive: strip(hDrive, 9), fire: strip(hFire, 9) }, { drive: one(d1) }, { drive: strip(hSide, 9), fire: strip(hSideFire, 9) }, { drive: one(d3) }, { drive: strip(hBack, 9) }, { drive: one(d5) }, { drive: strip(hSide, 9), fire: strip(hSideFire, 9), flip: true }, { drive: one(d7) }], muzzle: [[-13, 33], [13, 33]] },
+    { dir: [{ drive: cFront ? strip(cFront, 9) : strip(cDrive, 9) }, null, { drive: strip(cSide, 9) }, null, { drive: strip(cDrive, 9), fire: strip(cFire, 9) }, null, { drive: strip(cSide, 9), flip: true }, null], muzzle: [[0, -24]] },
   ];
   const ground = new Graphics(), layer = new Container(), fxl = new Graphics();
   layer.sortableChildren = true;
@@ -56,23 +63,32 @@ export async function initTankRoutes({ world, map, soldiers, anims, rearInfo, li
     // tři tanky: každý svou trasu, cykly posunuté, ať je vždy nějaký u fronty
     for (let i = 0; i < 3; i++) {
       const slotX = parkX - 100 + i * 100, lane = lanes[i];
-      const legs = [];
-      const add = (kind, ms, a, b, view) => legs.push({ kind, ms, a, b, view });
-      const dist = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]);
+      const raw = [];
+      const dist = (p, q) => Math.hypot(q[0] - p[0], q[1] - p[1]);
       const P = { park: [slotX, parkY], gate: [slotX, roadY], laneTop: [lane, roadY], fire: [lane, fireY] };
-      add('repair', 11000, P.park, P.park, 'body');
-      add('drive', dist(P.park, P.gate) / SPEED, P.park, P.gate, 'body');
-      add('drive', dist(P.gate, P.laneTop) / SPEED, P.gate, P.laneTop, 'side');
-      add('drive', dist(P.laneTop, P.fire) / SPEED, P.laneTop, P.fire, 'body');
-      add('fire', 9000, P.fire, P.fire, 'body');
-      add('turn', 1400, P.fire, P.fire, 'side'); // otočka na místě (bokem), pak domů zádí k nepříteli
-      add('drive', dist(P.fire, P.laneTop) / SPEED, P.fire, P.laneTop, 'away');
-      add('drive', dist(P.laneTop, P.gate) / SPEED, P.laneTop, P.gate, 'side');
-      add('turn', 900, P.gate, P.gate, 'side');
-      add('drive', dist(P.gate, P.park) / SPEED, P.gate, P.park, 'away');
-      add('turn', 900, P.park, P.park, 'side'); // v parku se postaví zase čelem k frontě
+      const hd = (p, q) => headingOf(q[0] - p[0], q[1] - p[1]);
+      const drive = (p, q) => { if (dist(p, q) > 1) raw.push({ kind: 'drive', a: p, b: q, ms: dist(p, q) / SPEED, h: hd(p, q) }); };
+      const out0 = hd(P.park, P.gate), toEnemy = hd(P.laneTop, P.fire), home = (toEnemy + 4) % 8;
+      raw.push({ kind: 'repair', a: P.park, b: P.park, ms: 15000, h: out0 });
+      drive(P.park, P.gate); drive(P.gate, P.laneTop); drive(P.laneTop, P.fire);
+      raw.push({ kind: 'fire', a: P.fire, b: P.fire, ms: 24000, h: toEnemy });
+      drive(P.fire, P.laneTop); drive(P.laneTop, P.gate); drive(P.gate, P.park);
+      // mezi dvěma úseky s jiným směrem se tank na místě otočí přes mezilehlé směry (Concord jen čtyři hlavní)
+      const stepOf = (f2) => (KIT[f2].dir[1] ? 1 : 2);
+      const legs = [];
+      let cur = raw[raw.length - 1].kind === 'drive' ? raw[raw.length - 1].h : out0;
+      for (const l of raw) {
+        if (l.h !== cur) {
+          const st = stepOf(f), d = (l.h - cur + 8) % 8, cw = d <= 4;
+          const seq = [cur]; let c = cur;
+          while (c !== l.h) { c = (c + (cw ? st : -st) + 8) % 8; seq.push(c); }
+          legs.push({ kind: 'turn', a: l.a, b: l.a, ms: (seq.length - 1) * TURN_STEP + 200, seq, h: l.h });
+          cur = l.h;
+        }
+        legs.push(l);
+      }
       const total = legs.reduce((a, l) => a + l.ms, 0);
-      const body = new Sprite(KIT[f].drive[0]); body.anchor.set(0.5, 0.5);
+      const body = new Sprite(KIT[f].dir[out0].drive[0]); body.anchor.set(0.5, 0.5);
       const shadow = new Graphics();
       layer.addChild(shadow, body);
       // mechanici u parkovacího místa (2 vojáci ze hry s animací práce; pracují, když tank stojí v parku)
@@ -83,7 +99,7 @@ export async function initTankRoutes({ world, map, soldiers, anims, rearInfo, li
         const m = new AnimatedSprite(fr); m.anchor.set(0.5, 1); m.animationSpeed = 0.09 + j * 0.02; m.play();
         m.x = slotX + (j ? 30 : -30); m.y = parkY + 14; m.zIndex = m.y; layer.addChild(m); return m;
       }).filter(Boolean);
-      tanks.push({ f, dir, legs, total, body, shadow, mech, t0: i * (total / 3) + f * 7000, kit: KIT[f], nextShot: 0, shotAt: -1e9, puffs: [], fx: { flash: 0, mz: null } });
+      tanks.push({ f, dir, legs, total, body, shadow, mech, t0: i * (total / 3) + f * 7000, kit: KIT[f], cur: out0, nextShot: 0, shotAt: -1e9, puffs: [], fx: { flash: 0, mz: null } });
     }
   }
 
@@ -94,21 +110,24 @@ export async function initTankRoutes({ world, map, soldiers, anims, rearInfo, li
       for (const l of k.legs) { if (ph < l.ms) { leg = l; break; } ph -= l.ms; }
       const u = Math.min(1, ph / leg.ms), e = u * u * (3 - 2 * u);
       const x = leg.a[0] + (leg.b[0] - leg.a[0]) * e, y = leg.a[1] + (leg.b[1] - leg.a[1]) * e;
-      const side = leg.view === 'side';
-      const moving = leg.kind === 'drive' || leg.kind === 'reverse' || leg.kind === 'turn';
-      const frames = side ? k.kit.side : leg.view === 'away' ? k.kit.away : leg.kind === 'fire' && now - k.shotAt < 765 ? k.kit.fire : k.kit.drive;
-      const fi = leg.kind === 'fire' && now - k.shotAt < 765 ? Math.floor((now - k.shotAt) / 85) : moving ? Math.floor(now / 110) % 8 + 1 : 0;
+      const moving = leg.kind === 'drive';
+      const idx = leg.kind === 'turn' ? leg.seq[Math.min(leg.seq.length - 1, Math.floor(u * leg.seq.length))] : leg.h;
+      const D = k.kit.dir[idx] || k.kit.dir[leg.h];
+      const firing = leg.kind === 'fire' && D.fire && now - k.shotAt < 765;
+      const frames = firing ? D.fire : D.drive;
+      const travel = Math.hypot(x - leg.a[0], y - leg.a[1]);
+      const fi = firing ? Math.floor((now - k.shotAt) / 85) : moving && frames.length > 1 ? Math.floor(travel / 2.2) % 8 + 1 : 0;
       k.body.texture = frames[Math.min(frames.length - 1, fi)];
-      k.body.scale.x = side && (leg.kind === 'turn' ? (k.f === 0) : leg.b[0] < leg.a[0]) ? -1 : 1; // z boku: jede vlevo = zrcadlo; při otočce bokem
-      const rumble = moving ? (Math.floor(now / 90) % 2 ? 0.6 : -0.6) : 0;
+      k.body.scale.x = D.flip ? -1 : 1;
+      const rumble = moving ? (Math.floor(now / 160) % 2 ? 0.5 : -0.5) : 0;
       k.body.x = Math.round(x); k.body.y = Math.round(y + rumble); k.body.zIndex = k.body.y + 20;
-      const [bw, bh] = k.kit.body;
-      k.shadow.clear().ellipse(x + 2, y + 8, (side ? bw * 1.2 : bw) * 0.55, bh * 0.35).fill({ color: 0x000000, alpha: 0.25 }); k.shadow.zIndex = k.body.zIndex - 1;
+      const bw = k.body.texture.width, bh = k.body.texture.height;
+      k.shadow.clear().ellipse(x + 2, y + bh * 0.16, bw * 0.55, bh * 0.35).fill({ color: 0x000000, alpha: 0.25 }); k.shadow.zIndex = k.body.zIndex - 1;
       for (const m of k.mech) m.visible = leg.kind === 'repair';
       // jiskry při opravě
       if (leg.kind === 'repair' && Math.floor(now / 140) % 3 === 0) fxl.rect(x + (Math.floor(now / 50) % 2 ? 10 : -12), y + 4, 2, 2).fill({ color: 0xffe9a8 });
       // prach a výfuk za jízdy
-      if (moving && Math.random() < 0.25) k.puffs.push({ x: x + (Math.random() - 0.5) * bw, y: y - k.dir * bh * 0.4, r: 2.5, a: 0.45, c: 0x6b6152 });
+      if (moving && Math.random() < 0.12) k.puffs.push({ x: x + (Math.random() - 0.5) * bw * 0.8, y: y - k.dir * bh * 0.4, r: 2.5, a: 0.45, c: 0x6b6152 });
       // střelba v zemi nikoho
       if (leg.kind === 'fire' && now >= k.nextShot) {
         k.nextShot = now + 1600 + Math.random() * 900; k.shotAt = now;
