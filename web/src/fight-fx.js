@@ -45,7 +45,7 @@ export async function makeFight({ anims, soldiers, tex = {} }) {
     return { sp, keys: [] };
   }
   // úsek animace: od t0, snímky `fr` rychlostí fps (loop nebo poslední snímek drží), pohyb z (x0,y0) do (x1,y1) za dur
-  const seg = (a, t0, fr, fps, { foot = null, loop = false, from = null, to = null, dur = 0, spin = null } = {}) => a.keys.push({ t0, fr, fps, foot, loop, from, to, dur, spin });
+  const seg = (a, t0, fr, fps, { foot = null, loop = false, from = null, to = null, dur = 0, spin = null, flipY = false } = {}) => a.keys.push({ t0, fr, fps, foot, loop, from, to, dur, spin, flipY });
 
   return {
     // souboj lopatek: raider strany `side` stojí u obránce už od prvního snímku (žádný pád z nebe), oba se rozmáchnou;
@@ -96,7 +96,7 @@ export async function makeFight({ anims, soldiers, tex = {} }) {
       for (let i = 0; i < n; i++) {
         const ax = x + (i - (n - 1) / 2) * 16 + ((i * 7) % 5), ay = y + ((i * 11) % 9);
         const a = actor(ax, ay);
-        seg(a, at + i * 0.1, fr, 7, { loop: true, from: [ax, ay], to: [ax, ay + (side === 1 ? -26 : 26)], dur: end - at });
+        seg(a, at + i * 0.1, fr, 7, { loop: true, flipY: side === 1, from: [ax, ay], to: [ax, ay + (side === 1 ? -26 : 26)], dur: end - at });
         a.from = at; a.to = end;
         acts.push(a);
       }
@@ -108,7 +108,7 @@ export async function makeFight({ anims, soldiers, tex = {} }) {
       for (const k of keys) {
         const fr = k.anim ? A(k.key, k.anim, k.dir) : [tex[k.key]?.[k.dir]].filter(Boolean);
         const mv = k.move ? { from: [px, py], to: [k.move[0], k.move[1]], dur: k.move[2] } : { from: [px, py], to: [px, py], dur: 0 };
-        seg(a, k.t0, fr, k.fps || 8, { loop: !!k.loop, spin: k.spin ?? null, ...mv });
+        seg(a, k.t0, fr, k.fps || 8, { loop: !!k.loop, spin: k.spin ?? null, flipY: !!k.flipY, ...mv });
         if (k.move) { px = k.move[0]; py = k.move[1]; }
       }
       a.from = from; a.to = to;
@@ -142,7 +142,8 @@ export async function makeFight({ anims, soldiers, tex = {} }) {
         const i = Math.floor((t - k.t0) * k.fps);
         const tx = k.fr[k.loop ? ((i % k.fr.length) + k.fr.length) % k.fr.length : Math.max(0, Math.min(k.fr.length - 1, i))];
         if (a.sp.texture !== tx) a.sp.texture = tx;
-        a.sp.anchor.set(...(k.spin != null ? [0.5, 0.6] : anchorOf(tx, k.foot))); // letící voják (spin) se otáčí kolem těžiště
+        a.sp.anchor.set(...(k.spin != null ? [0.5, 0.6] : k.flipY ? [0.5, 0.5] : anchorOf(tx, k.foot))); // letící voják (spin) se otáčí kolem těžiště
+        a.sp.scale.y = k.flipY ? -1 : 1; // PLAZENÍ NA SEVER (15. 12.): sprite concord@crawl_north je hlavou DOLŮ (plazí se na jih), pro pohyb nahoru se překlopí
         a.sp.rotation = k.spin == null ? 0 : Array.isArray(k.spin) ? k.spin[0] + (k.spin[1] - k.spin[0]) * Math.min(1, (t - k.t0) / (k.dur || 1)) : k.spin * Math.min(1, (t - k.t0) / (k.dur || 1));
         if (k.from && k.to) { const u = k.dur ? Math.min(1, (t - k.t0) / k.dur) : 1; a.sp.position.set(k.from[0] + (k.to[0] - k.from[0]) * u, k.from[1] + (k.to[1] - k.from[1]) * u); a.sp.zIndex = a.sp.y + 0.5; }
       }

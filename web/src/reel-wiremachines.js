@@ -55,18 +55,26 @@ export async function startWireMachinesReel({ cam, life, soldiers, anims, tex })
   const VS = 10, VT = 28; // px/s
   const sx = XM + 2, tHide = CRUSH;
   const sy0 = yM + VS * tHide, sy1 = yM;
-  fight.puppet({ x: sx, y: sy0, from: -1, to: tHide, keys: [{ t0: -1, key: 'concord', anim: 'crawl', dir: 'north', fps: 7, loop: true, move: [sx, sy1, tHide + 1] }] });
+  fight.puppet({ x: sx, y: sy0, from: -1, to: tHide, keys: [{ t0: -1, key: 'concord', anim: 'crawl', dir: 'north', flipY: true, fps: 7, loop: true, move: [sx, sy1, tHide + 1] }] });
   // mrtvola ze hry: leží pod tankem (z nízko), od okamžiku, kdy je voják zakrytý
   const corpse = await canvasOf(corpseSrc);
   fight.prop({ canvas: corpse, from: tHide, to: END + 1, pos: () => [sx, yM - 6], z: yM - 6 });
 
+  // drát ze hry (props/wire_intact_*, wire_broken_*) přes cestu tanku: celý, dokud ho tank nepřejede, pak rozdrcený
+  const WY = yM - 62, WX = [-26, 0, 26], PASS = CRUSH + (WY - yM + 15) / VT;
+  for (let i = 0; i < 3; i++) {
+    const wi = await canvasOf(`/assets/props/wire_intact_${i}.png`), wb = await canvasOf(`/assets/props/wire_broken_${i}.png`);
+    const x = XM + 2 + WX[i], y = WY + (i === 1 ? 2 : 0);
+    fight.prop({ canvas: wi, from: -2, to: PASS + i * 0.12, pos: () => [x, y], z: y });
+    fight.prop({ canvas: wb, from: PASS + i * 0.12, to: END + 1, pos: () => [x, y + 3], z: y });
+  }
   // tank Hegemonie ze hry (zepředu, jede na jih = k Concordu), pás jízdy 9 snímků na plátně 64×80
   const tank = new Sprite(Texture.EMPTY); tank.anchor.set(0.5, 0.5); tank.visible = false;
   const shadow = new Graphics(), dust = new Graphics();
   let strip = null;
   loadTexture('/assets/props/tank_heg_front_drive.png').then((t) => { strip = Array.from({ length: 9 }, (_, i) => new Texture({ source: t.source, frame: new Rectangle(i * 64, 0, 64, t.height) })); });
   const puffs = [];
-  let lastPuff = 0, burst = false;
+  let lastPuff = 0, burst = false, wburst = false;
   const tankY = (t) => yM + VT * (t - CRUSH) - 15; // střed tanku; v CRUSH je 15 px nad vojákem = voják úplně zakrytý
   const attach = () => { const L = fight.layer(); if (L && !tank.parent) { L.addChild(shadow, tank, dust); tank.zIndex = 99999; shadow.zIndex = yM - 100; dust.zIndex = 100000; } };
 
@@ -83,6 +91,7 @@ export async function startWireMachinesReel({ cam, life, soldiers, anims, tex })
     shadow.clear().ellipse(XM + 4, ty + 7, 28, 30).fill({ color: 0x000000, alpha: 0.28 });
     // prach z pásů a výbuch prachu při přejetí
     if (t - lastPuff > 0.09 && t < END) { lastPuff = t; for (const s of [-1, 1]) puffs.push({ x: XM + 2 + s * 17, y: ty - 26, vx: s * 3, vy: -6, r: 2.5, a: 0.5, born: t }); }
+    if (!wburst && t >= PASS) { wburst = true; for (let i = 0; i < 12; i++) puffs.push({ x: XM + 2 + (Math.random() - 0.5) * 70, y: WY + (Math.random() - 0.5) * 10, vx: (Math.random() - 0.5) * 24, vy: -3 - Math.random() * 8, r: 2 + Math.random() * 2.5, a: 0.6, born: t }); }
     if (!burst && t >= CRUSH) { burst = true; for (let i = 0; i < 14; i++) puffs.push({ x: sx + (Math.random() - 0.5) * 26, y: yM - 4 + (Math.random() - 0.5) * 14, vx: (Math.random() - 0.5) * 30, vy: -4 - Math.random() * 12, r: 3 + Math.random() * 3, a: 0.7, born: t }); }
     dust.clear();
     for (const p of puffs) { const age = t - p.born; if (age < 0 || age > 1.4) continue; dust.circle(p.x + p.vx * age, p.y + p.vy * age, p.r + age * 4).fill({ color: 0x6b6152, alpha: Math.max(0, p.a * (1 - age / 1.4)) }); }
