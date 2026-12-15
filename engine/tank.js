@@ -55,7 +55,20 @@ export function tankDay(state, theme, ctx) {
     if (!front.length) continue;
     const c = ctx.X(front[Math.floor(rand() * front.length)]);
     const near = (list, r = C.radius) => list.filter((s) => Math.abs(ctx.X(s) - c) <= r);
-    const victims = shuffle(near(front), rand);
+    // hodiči se vyberou dřív než oběti (kdo házel, nesmí být zároveň jednou z obětí téhož výpadu)
+    const picked = [];
+    if (close) {
+      const left = near(front).filter((s) => !s.wound && s.status === 'active' && (C.throwRoles[s.archetype] || 0) > 0);
+      const n = Math.min(left.length, K.throwersMin + Math.floor(rand() * (K.throwersMax - K.throwersMin + 1)));
+      for (let i = 0; i < n; i++) {
+        const w = left.map((s) => C.throwRoles[s.archetype]);
+        let k = rand() * w.reduce((a, b) => a + b, 0), j = 0;
+        while (j < left.length - 1 && (k -= w[j]) > 0) j++;
+        picked.push(left.splice(j, 1)[0]);
+      }
+    }
+    const pickedIds = new Set(picked.map((x) => x.id));
+    const victims = shuffle(near(front).filter((s) => !pickedIds.has(s.id)), rand);
     // 2) palba a přejetí
     const nKill = Math.min(victims.length, poisson(close ? K.closeKills : K.farKills, rand));
     for (const s of victims.slice(0, nKill)) {
@@ -75,30 +88,17 @@ export function tankDay(state, theme, ctx) {
     }
     // 3) hody svazkem granátů (jen při blízkém výpadu); roli určuje váha, sapér má větší šanci a škodu
     const hits = [];
-    if (close) {
-      const pool = near(front).filter((s) => !s.wound && s.status === 'active' && (C.throwRoles[s.archetype] || 0) > 0);
-      const n = Math.min(pool.length, K.throwersMin + Math.floor(rand() * (K.throwersMax - K.throwersMin + 1)));
-      const picked = [];
-      const left = [...pool];
-      for (let i = 0; i < n; i++) {
-        const w = left.map((s) => C.throwRoles[s.archetype]);
-        let k = rand() * w.reduce((a, b) => a + b, 0), j = 0;
-        while (j < left.length - 1 && (k -= w[j]) > 0) j++;
-        picked.push(left.splice(j, 1)[0]);
-      }
-      for (const s of picked) {
-        const sapper = s.archetype === 'sapper';
-        S.throws++;
-        const ok = rand() < (sapper ? K.sapperHit : K.pHit);
-        if (ok) {
-          S.hits++;
-          const dmg = between(rand, K.dmgMin, K.dmgMax) * (sapper ? K.sapperMul : 1);
-          hits.push({ src: 'grenade', dmg, s });
-          t.dmgDay[s.handle] = (t.dmgDay[s.handle] || 0) + dmg;
-        } else {
-          const text = ctx.entry('tankThrowMiss', s, { target: t.name });
-          if (text) ctx.ev(s, 'tank', text);
-        }
+    for (const s of picked) {
+      const sapper = s.archetype === 'sapper';
+      S.throws++;
+      if (rand() < (sapper ? K.sapperHit : K.pHit)) {
+        S.hits++;
+        const dmg = between(rand, K.dmgMin, K.dmgMax) * (sapper ? K.sapperMul : 1);
+        hits.push({ src: 'grenade', dmg, s });
+        t.dmgDay[s.handle] = (t.dmgDay[s.handle] || 0) + dmg;
+      } else {
+        const text = ctx.entry('tankThrowMiss', s, { target: t.name });
+        if (text) ctx.ev(s, 'tank', text);
       }
     }
     if (rand() < K.pShell) hits.push({ src: 'shell', dmg: between(rand, K.shellMin, K.shellMax) });
