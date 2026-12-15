@@ -19,6 +19,7 @@ import { initObservation } from './observation.js';
 import { initGuns } from './guns.js';
 import { initRear } from './rear.js';
 import { initTankWrecks } from './tank-wrecks.js';
+import { initTankRoutes } from './tank-routes.js';
 import { initMines, applyMineScars, moveFromScars } from './mine.js';
 import { initWreck } from './wreck.js';
 import { initGraves } from './graves.js';
@@ -559,6 +560,8 @@ async function boot() {
   }
   const life = createLife({ world, actorLayer, theme, anims, tex, map, dirs: DIRS, fx: fxSheets, aims, breath, sfx, winter: winter.on });
   tankFx.life = life;
+  // trasy tanků park → fronta → park (15. 12., NÁVRH, jen vývojový náhled /?rear=1&tankroutes=1; na živém webu se nespustí)
+  const tankRoutes = import.meta.env.DEV && rearFx && new URLSearchParams(location.search).has('tankroutes') ? await initTankRoutes({ world, map, soldiers, anims, rearInfo: rearFx.info, life: () => life, sfx, hospitals }) : null;
   for (const s of placed) life.setupSprite(s, s.sprite);
 
   // kulometná hnízda: kulometčík v přední linii se přikrčí za kulomet na trojnožce (objekt z PixelLabu, šikmo k nepříteli)
@@ -811,7 +814,7 @@ async function boot() {
   const hospNav = hospitalNav({ world, cam, sites: mineFx?.sites, kind: 'mine', theme, soldiers, hidden: !!reelParam && reelParam !== 'news' });
 
   // --- smyčka ---
-  if (import.meta.env.DEV) window.__front = { map, rearFx, gravesFx, tankFx, convoy, planeFx, obsFx, gunFx, mineFx, life, cam, soldiers, tex, anims, hospitals, orderFx, pick: (x, y) => pickAt(x, y), open: (s) => ui.openSoldier(s) }; // ladění v konzoli
+  if (import.meta.env.DEV) window.__front = { map, rearFx, tankRoutes: () => tankRoutes, gravesFx, tankFx, convoy, planeFx, obsFx, gunFx, mineFx, life, cam, soldiers, tex, anims, hospitals, orderFx, pick: (x, y) => pickAt(x, y), open: (s) => ui.openSoldier(s) }; // ladění v konzoli
   const visibleSoldiers = [];
   // ?slow=N zpomalí animace a efekty N× (jen pro kontrolu výstřelů na snímcích obrazovky)
   const slow = Math.max(1, Number(new URLSearchParams(location.search).get('slow')) || 1);
@@ -881,6 +884,7 @@ async function boot() {
     mineFx?.update(now, app.ticker.deltaMS);
     wreckFx?.update(now, app.ticker.deltaMS);
     rearFx?.update(now, app.ticker.deltaMS);
+    tankRoutes?.update(now, view);
     wrecksFx?.update(now, app.ticker.deltaMS);
     gravesFx?.update(now, app.ticker.deltaMS);
     wireFx?.update(now);
