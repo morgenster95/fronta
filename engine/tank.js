@@ -54,6 +54,7 @@ export function tankDay(state, theme, ctx) {
     const front = foes.filter((s) => s.line === 'front');
     if (!front.length) continue;
     const c = ctx.X(front[Math.floor(rand() * front.length)]);
+    t.trail = [...(t.trail || []), { day, x: Math.round(c) }].slice(-20); // kam tank jel (web: nejbližší ze tří cest)
     const near = (list, r = C.radius) => list.filter((s) => Math.abs(ctx.X(s) - c) <= r);
     // hodiči se vyberou dřív než oběti (kdo házel, nesmí být zároveň jednou z obětí téhož výpadu)
     const picked = [];
