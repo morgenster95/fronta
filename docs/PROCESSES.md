@@ -79,3 +79,6 @@ Uživatel pošle jméno/handle. Najít vojáka (`tools/find-supporter.mjs` při 
 ## 10. Skills
 - `lore-check` (lore, bible), `mud-iron-art` (grafika), `reel-checklist` (video od nápadu po frontu; odkazuje sem). Tabulka „kdy který načíst“ je nahoře v CLAUDE.md; hook `.claude/hooks/skill-reminder.py` při zprávě uživatele o videu/grafice/textu připomene načtení.
 - Když chybí pravidlo, které se opakovaně porušuje: nejdřív sem, pak do skillu.
+
+## Plazení (15. 12.)
+`concord@crawl_north` je hlavou dolů; pro plazení na sever použij `flipY`. Při každém plazení zkontroluj snímky po 0,5 s: ruce a helma míří ve směru pohybu.

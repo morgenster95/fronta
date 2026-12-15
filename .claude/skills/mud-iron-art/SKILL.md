@@ -72,3 +72,5 @@ Kreslené rekvizity vedle sprite vojáků (PixelLab, víc stínování a obrysy)
 
 ## PixelLab ikony (9. 12.)
 - **U archu ikon NEPOUŽÍVAT `--style` s archem rekvizit:** PixelLab pak nakreslí znovu obsah předlohy (bedny, lucerna, láhev) místo zadaných ikon (6 generací pryč, `art/cine/stance_icons_a.png`). Bez předlohy, s paletou Trench-24 a promptem „exactly 8 different objects … TOP ROW left to right: 1. … No boxes, no crates, no text“ vyšel arch napoprvé (`stance_icons_b.png`, 192×96 = 8 × 48×48 za 6 generací).
+
+- **Plazení (15. 12.):** sprit `concord@crawl_north` je hlavou dolů, plazení na sever vyžaduje `flipY` (svislé zrcadlení); kontrola snímků po 0,5 s, hlava ve směru pohybu.
