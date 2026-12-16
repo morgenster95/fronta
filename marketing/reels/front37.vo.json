@@ -1,0 +1,54 @@
+{
+ "seconds": 33.1,
+ "voice": "en-GB-RyanNeural",
+ "lines": [
+  [
+   0.3,
+   2.69,
+   "Day thirty-seven. The tanks are ready.",
+   "day"
+  ],
+  [
+   3.24,
+   3.04,
+   "Three Eisenwurms wait in the Hegemony depot, filled and oiled.",
+   "heg"
+  ],
+  [
+   6.53,
+   2.15,
+   "Five Alders came off the ships for the Concord.",
+   "con"
+  ],
+  [
+   8.93,
+   2.76,
+   "The machines are ready. The crews are not.",
+   "crew"
+  ],
+  [
+   11.94,
+   4.37,
+   "Eighty-two Hegemony soldiers fell today. Seventy-two from Concord.",
+   "fell"
+  ],
+  [
+   16.56,
+   4.88,
+   "Patrons of the front now get a frame on their soldier card. It grows with every month.",
+   "frame"
+  ],
+  [
+   21.69,
+   2.38,
+   "Two thousand seven hundred and eighty-one hold the line.",
+   "hold"
+  ],
+  [
+   24.32,
+   5.36,
+   "Want a tank seat? Comment TANK and your side. Crews are drawn tomorrow.",
+   "cta"
+  ]
+ ]
+}
