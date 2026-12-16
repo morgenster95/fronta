@@ -1893,3 +1893,10 @@ test('tanky: posádky – 8 míst v Eisenwurmu, 2 v Alderu; los TANK má předno
   }
   assert.equal(shotAsTanker, 0, 'tankista nestřílí z pušky (zásahy z doby v zákopu mu zůstávají)');
 });
+
+test('web: každý zdrojový soubor web/src má platnou syntaxi (16. 12.: rozbitý rear.js se k nikomu nedostal jen náhodou)', async () => {
+  const { execFileSync } = await import('node:child_process');
+  for (const f of fs.readdirSync(new URL('../web/src/', import.meta.url)).filter((n) => n.endsWith('.js'))) {
+    assert.doesNotThrow(() => execFileSync(process.execPath, ['--check', new URL(`../web/src/${f}`, import.meta.url).pathname], { stdio: 'pipe' }), `syntaxe ${f}`);
+  }
+});

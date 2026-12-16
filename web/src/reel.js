@@ -125,6 +125,14 @@ export function startReel({ name, app, cam, life, map, theme, soldiers, ui, tick
       window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
     });
   }
+  if (name === 'tankcall') {
+    // nábor tankistů 16. 12.: 13 s, bez hlasu, 34 míst (reel-tankcall.js)
+    return import('./reel-tankcall.js').then(async ({ startTankCallReel }) => {
+      await startTankCallReel({ cam, life, map, theme, soldiers, tex, anims });
+      const frame = window.__reel.frame;
+      window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
+    });
+  }
   if (name === 'trialD') {
     // akviziční trial reel „I gave 2,500 strangers a gun“ (reel-trialD.js)
     return import('./reel-trialD.js').then(async ({ startTrialDReel }) => {

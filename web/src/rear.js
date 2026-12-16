@@ -138,7 +138,7 @@ export async function initRear({ world, anchor, map, theme, tex, anims, openX0, 
       const nT = f === 0 ? 3 : 5, gap = f === 0 ? 90 : 62, x00 = tx0 - ((nT - 1) * gap) / 2;
       for (let k = 0; k < nT; k++) {
         put(f === 0 ? P.tank_heg_front : P.tank_con_back, x00 + k * gap, tY);
-        if (f === 0 || k % 2 === 0) idlers.push(actor(base, x00 + k * gap + (f === 0 ? 30 : 26), tY + 6, 'west'));
+        if (f === 0 || k % 2 === 0) idlers.push(actor(base, x00 + k * gap + (f === 0 ? 30 : 34), tY + 6, 'west'));
       }
       put(P.rear_drums, tx0 - 140, tY + 30); put(P.rear_drums, tx0 + 140, tY - 70); put(P.rear_crates, tx0 + 130, tY + 30);
     }

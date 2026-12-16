@@ -280,7 +280,7 @@ def counter(dur):
 
 
 # bubny podle scénáře: (začátek, tiché úseky, od kdy dvojitý úder)
-DRUMS = {"story": (11.6, [(50.4, 53.5), (59.8, 63.4)], 63.4), "day1": (11.0, [(41.6, 45.0), (52.4, 55.2)], 55.2)}
+DRUMS = {"tankcall": (0.2, [], 12.6), "story": (11.6, [(50.4, 53.5), (59.8, 63.4)], 63.4), "day1": (11.0, [(41.6, 45.0), (52.4, 55.2)], 55.2)}
 
 
 def drums_of(name):
@@ -579,6 +579,8 @@ def build_story(name="story"):
         music = war_score(dur, cue, hits=("day", "fell", "wire", "joined", "cta")) * 1.05 + rain(dur) * 0.2
     elif name in ("front12",):  # Day reel Day 12: psi (klid), pak dělo a válka
         music = war_score(dur, cue, hits=("day", "gun", "fell", "race", "joined", "cta")) * 1.1 + rain(dur) * 0.25
+    elif name in ("tankcall",):  # nábor tankistů: krátká rychlá bojová hudba, bez hlasu
+        music = war_score(dur, cue, hits=()) * 1.3 + rain(dur) * 0.08
     elif name in ("trialD",):  # akviziční trial D: rychlá bojová hudba, výrazné údery
         music = war_score(dur, cue, hits=("hook", "spawn", "real", "raid", "wire", "south", "news", "cta")) * 1.25 + rain(dur) * 0.1
     elif name in ("dig",):  # reel o kopání miny: napětí, údery u zlomů
