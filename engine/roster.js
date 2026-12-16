@@ -14,7 +14,7 @@ import { openRange } from './mapgen.js';
 import { orderDanger, orderRecover, orderShell, orderFire, orderHeal, orderExposed, orderDie, issueOrders } from './orders.js';
 import { resolveShells } from './shells.js';
 import { findCard } from './cards.js';
-import { ensureTanks, fillCrews } from './tank.js';
+import { ensureTanks, fillCrews, tanksPublic } from './tank.js';
 import { resolvePilotCall, autoPilot, pilotFire, pilotShoots, pilotSortie, pilotsPublic } from './pilots.js';
 import { wiringKeyword, joinWiring } from './wiring.js';
 import { raidCall, joinRaid, defendCall, joinDefend } from './nightraid.js';
@@ -870,6 +870,7 @@ export function buildPublic(state, theme) {
     battle: battlePublic(state, theme),
     orders: (state.orders || []).filter((o) => state.day + 1 <= o.to).map(({ faction, kw, label, from, to, ruined, tankX }) => ({ faction, kw, label, from, to, ...(ruined ? { ruined } : {}), ...(tankX != null ? { tankX } : {}) })),
     pilots: pilotsPublic(state), // piloti stran pro web (letadlo nad frontou)
+    ...(theme.tanks?.enabled ? { tanks: tanksPublic(state, theme) } : {}), // 16. 12.: tanky na mapě (dnešní nájezdový uzel, vraky); bez tanků se nic nepřidá
     third: state.third || null, // vrak třetí mocnosti (3. 12.): kouřící letadlo v zemi nikoho na mapě
     signups: theme.signupButtons ? { ...(state.raid?.open ? { RAID: state.raid.open.day } : {}), ...(state.wiring?.open ? { WIRE: state.wiring.open.day } : {}), ...(state.gas?.open ? { MASK: state.gas.open.day } : {}), ...(state.pilotCall ? { PILOT: state.day } : {}) } : {}, // vypnuto, dokud nejsou nasazená pravidla Firestore (theme.signupButtons); otevřené přihlášky (tlačítko na kartě, 4. 12.): druh → den otevření
     stances: !!(theme.stanceButtons && theme.battle?.stance), // záložka Orders na kartě (9. 12.): vypnuto, dokud nejsou nasazená pravidla Firestore s polem stance

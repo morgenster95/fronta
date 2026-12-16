@@ -561,7 +561,11 @@ async function boot() {
   const life = createLife({ world, actorLayer, theme, anims, tex, map, dirs: DIRS, fx: fxSheets, aims, breath, sfx, winter: winter.on });
   tankFx.life = life;
   // trasy tanků park → fronta → park (15. 12., NÁVRH, jen vývojový náhled /?rear=1&tankroutes=1; na živém webu se nespustí)
-  const tankRoutes = import.meta.env.DEV && rearFx && new URLSearchParams(location.search).has('tankroutes') ? await initTankRoutes({ world, map, soldiers, anims, rearInfo: rearFx.info, life: () => life, sfx, hospitals, convoy }) : null;
+  // 16. 12.: skutečné tanky z enginu (roster.tanks, jen když theme.tanks.enabled): každý jede svým dnešním nájezdovým uzlem, vraky stojí u uzlu
+  const tankLive = roster.tanks?.tanks?.length && rearFx && !new URLSearchParams(location.search).has('reel') ? roster.tanks : null;
+  const tankRoutes = tankLive || (import.meta.env.DEV && rearFx && new URLSearchParams(location.search).has('tankroutes'))
+    ? await initTankRoutes({ world, map, soldiers, anims, rearInfo: rearFx.info, life: () => life, sfx, hospitals, convoy, ...(tankLive ? { live: tankLive.tanks, wrecks: tankLive.wrecks, laneStep: theme.tanks?.laneStep || 3200, openX0, openX1, wreckDays: theme.tanks?.wreckDays, day: roster.day } : {}) })
+    : null;
   for (const s of placed) life.setupSprite(s, s.sprite);
 
   // kulometná hnízda: kulometčík v přední linii se přikrčí za kulomet na trojnožce (objekt z PixelLabu, šikmo k nepříteli)

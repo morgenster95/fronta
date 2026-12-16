@@ -33,7 +33,7 @@ export function ensureTanks(state, theme, day) {
 
 // veřejný výpis pro web (kde stojí a jaký je tank; mapa ho zatím kreslí jen ve vývojovém náhledu)
 export const tanksPublic = (state, theme) => ({
-  tanks: (state.tanks || []).map((t) => ({ f: t.f, slot: t.slot, kind: t.kind, name: t.name, st: t.st, hp: Math.round((100 * Math.max(0, t.I)) / (t.maxI || 1)) })),
+  tanks: (state.tanks || []).map((t) => ({ f: t.f, slot: t.slot, kind: t.kind, name: t.name, st: t.st, hp: Math.round((100 * Math.max(0, t.I)) / (t.maxI || 1)), lane: t.lane ?? null, day: t.outDay ?? null })),
   wrecks: (state.tankWrecks || []).filter((w) => state.day - w.day <= (tankCfg(theme)?.wreckDays?.[w.kind] ?? 4)),
 });
 
@@ -43,6 +43,7 @@ export function tankDay(state, theme, ctx) {
   const out = { news: [], felled: [] };
   if (!C) return out;
   const { day } = ctx;
+  const usedLanes = theme.factions.map(() => new Set()); // nájezdové uzly obsazené dnes (každá strana zvlášť)
   const touched = new Set(); // kdo už dnes s některým tankem něco měl (hodič, oběť, svědek): druhý tank ho nebere
   for (const t of state.tanks) {
     const K = C.kinds[t.kind];
@@ -61,12 +62,17 @@ export function tankDay(state, theme, ctx) {
     const foes = ctx.pool(e), friends = ctx.pool(t.f);
     const S = ctx.stats[e].tank ??= { kills: 0, crush: 0, hurt: 0, throws: 0, hits: 0 };
     const close = rand() < K.pClose;
-    // 1) kam jede: střed = náhodný nepřátelský voják v první linii (hustší úseky se losují častěji)
+    // 1) kam jede: jen po pevných nájezdových uzlech (theme.tanks.laneStep, stejné na webu: prkenné přejezdy přes vlastní zákopy).
+    //    Uzel se losuje podle počtu nepřátel v první linii kolem něj; dva tanky jedné strany nejedou týž den stejným uzlem a tank nejede dva dny po sobě tamtéž.
     const front = foes.filter((s) => s.line === 'front');
     if (!front.length) continue;
+    const c = pickLane(C, t, front, ctx.X, usedLanes[t.f], rand);
+    if (c == null) continue;
+    usedLanes[t.f].add(c);
+    const cs = front.filter((s) => Math.abs(ctx.X(s) - c) <= C.radius).sort((a, b) => Math.abs(ctx.X(a) - c) - Math.abs(ctx.X(b) - c))[0] || front[0]; // nejbližší voják k uzlu (úsek pro drát a zápisy)
     t.outDay = day; // vyjel (noviny počítají jen tanky, které dnes opravdu vyjely)
-    const cs = front[Math.floor(rand() * front.length)], c = ctx.X(cs);
-    t.trail = [...(t.trail || []), { day, x: Math.round(c) }].slice(-20); // kam tank jel (web: nejbližší z cest na mapě)
+    t.lane = c; // web: dnešní nájezdový uzel
+    t.trail = [...(t.trail || []), { day, x: c }].slice(-20);
     const near = (list, r = C.radius) => list.filter((s) => Math.abs(ctx.X(s) - c) <= r);
     // hodiči se vyberou dřív než oběti (kdo házel, nesmí být zároveň jednou z obětí téhož výpadu)
     const picked = [];
@@ -221,6 +227,21 @@ export function tankDay(state, theme, ctx) {
   return out;
 }
 
+// nájezdové uzly: x = (k + 0.5) · laneStep; použijí se jen ty, kde v okruhu `radius` stojí nepřátelé v první linii
+export const laneXs = (C, x0, x1) => { const st = C.laneStep || 3200, out = []; for (let k = Math.floor(x0 / st); k * st <= x1; k++) { const x = Math.round((k + 0.5) * st); if (x >= x0 - st / 2 && x <= x1 + st / 2) out.push(x); } return out; };
+function pickLane(C, t, front, X, used, rand) {
+  const xs = front.map(X), lanes = laneXs(C, Math.min(...xs), Math.max(...xs));
+  const yesterday = t.trail?.at(-1)?.x;
+  const all = lanes.map((x) => [x, xs.filter((v) => Math.abs(v - x) <= C.radius).length]).filter(([, n]) => n > 0);
+  const free = all.filter(([x]) => !used.has(x)), cand = free.length ? free : all; // uzlů méně než tanků (malá fronta): smí jet i obsazeným
+  const fresh = cand.filter(([x]) => x !== yesterday);
+  const pool = fresh.length ? fresh : cand;
+  if (!pool.length) return null;
+  let k = rand() * pool.reduce((a, [, n]) => a + n, 0);
+  for (const [x, n] of pool) if ((k -= n) <= 0) return x;
+  return pool.at(-1)[0];
+}
+
 // noc: oprava, opotřebení, vrak, náhrada po `replaceDays` dnech výpadku
 export function tankNight(state, theme, day) {
   const C = tankCfg(theme);
@@ -235,7 +256,7 @@ export function tankNight(state, theme, day) {
     }
     t.t++;
     if (t.t >= (K.replaceDays ?? C.replaceDays) + 1) { // zničen v den D, výpadek D+1 (replaceDays = 1), nový tank jezdí od D+2; vrak zůstává na mapě `wreckDays`
-      state.tankWrecks = [...(state.tankWrecks || []), { f: t.f, kind: t.kind, name: t.name, day: t.destroyedDay }].slice(-30);
+      state.tankWrecks = [...(state.tankWrecks || []), { f: t.f, kind: t.kind, name: t.name, day: t.destroyedDay, x: t.lane ?? null }].slice(-30);
       Object.assign(t, newTank(state, C, t.f, t.slot, t.kind, day));
     }
   }

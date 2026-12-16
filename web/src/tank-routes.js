@@ -12,7 +12,9 @@ const TURN_STEP = 520; // ms na jeden směr při otáčení na místě (8 směr�
 // směry jako u vojáků: 0 = jih (k divákovi), po směru hodin 1 JV, 2 V, 3 SV, 4 S (zády k divákovi), 5 SZ, 6 Z, 7 JZ
 const headingOf = (dx, dy) => (((Math.round(Math.atan2(dx, dy) / (Math.PI / 4)) % 8) + 8) % 8);
 
-export async function initTankRoutes({ world, map, soldiers, anims, rearInfo, life, sfx, hospitals, convoy }) {
+// live (16. 12.): pole tanků z roster.tanks (engine/tank.js tanksPublic); každý jede jen svým dnešním nájezdovým uzlem (lane), přejezdy jsou na všech
+// uzlech mezi openX0 a openX1 (laneStep jako v enginu), vojáci u přejezdu se na živém webu neskrývají (hráč svého vojáka vždy najde).
+export async function initTankRoutes({ world, map, soldiers, anims, rearInfo, life, sfx, hospitals, convoy, live = null, laneStep = 3200, openX0 = 0, openX1 = 0, wreckDays = null, day = 0, wrecks = [] }) {
   const T = map.tile, H = map.H * T;
   const load = (n) => loadTexture(`/assets/props/${n}.png`).catch(() => null);
   const names = ['tank_heg_front_drive', 'tank_heg_front_fire', 'tank_heg_side_drive_v10', 'tank_heg_side_fire_v10', 'tank_heg_back_drive_v10', 'tank_heg_dir1', 'tank_heg_dir3', 'tank_heg_dir5', 'tank_heg_dir7',
@@ -29,7 +31,7 @@ export async function initTankRoutes({ world, map, soldiers, anims, rearInfo, li
   layer.sortableChildren = true;
   world.addChild(ground, layer, fxl);
   const parkX0 = rearInfo?.tank?.x ?? (map.W * T) / 2;
-  const tanks = [];
+  const tanks = [], smokes = [];
   for (let f = 0; f < 2; f++) {
     const dir = f === 0 ? 1 : -1; // k nepříteli: Hegemonie dolů (jih), Concord nahoru (sever)
     const parkX = f === 0 ? parkX0 : parkX0 - 1040, parkY = f === 0 ? -330 : H + 330, roadY = f === 0 ? -56 : H + 56;
@@ -39,7 +41,9 @@ export async function initTankRoutes({ world, map, soldiers, anims, rearInfo, li
     // ani přes nemocnice a obvaziště (střecha krytu)
     const blocks = (hospitals?.sites || []).filter((h) => h.roof).map((h) => [h.roof.x - 40, h.roof.x + h.roof.width + 40]);
     const freeLane = (x0) => { for (let d = 0; d <= 600; d += 16) for (const sg of [1, -1]) { const lx = x0 + sg * d; if (!comm.some((s) => Math.abs(s.x - lx) < 48) && !blocks.some(([a, b]) => lx > a && lx < b)) return lx; } return x0; };
-    const lanes = [-640, 0, 640].map((dx) => freeLane(parkX + dx));
+    const laneGrid = []; for (let k = Math.floor(openX0 / laneStep); (k + 0.5) * laneStep <= openX1 + laneStep / 2; k++) { const x = Math.round((k + 0.5) * laneStep); if (x >= openX0 - laneStep / 2) laneGrid.push(x); }
+    const lanes = live ? laneGrid.map((x) => freeLane(x)) : [-640, 0, 640].map((dx) => freeLane(parkX + dx));
+    const laneAt = (x) => lanes[laneGrid.indexOf(x)] ?? freeLane(x);
     // přejezdy přes vlastní zákopy: na každé trase a každé linii prkenný most; vojáci v okolí přejezdu tam nestojí (v náhledu se skryjí)
     const front = map.slots[f].filter((s) => s.line === 'front');
     const fireY = (f === 0 ? Math.max(...front.map((s) => s.y)) : Math.min(...front.map((s) => s.y))) + dir * 70;
@@ -52,17 +56,18 @@ export async function initTankRoutes({ world, map, soldiers, anims, rearInfo, li
         ground.rect(lx - 21, y - 12, 42, 24).fill({ color: 0x1c1a17 });
         for (let k = 0; k < 7; k++) ground.rect(lx - 20, y - 11 + k * 3, 40, 2).fill({ color: k % 2 ? 0x6b6152 : 0x857a68 });
         ground.rect(lx - 20, y - 11, 2, 22).fill({ color: 0x3d3730 }).rect(lx + 18, y - 11, 2, 22).fill({ color: 0x3d3730 });
-        for (const s of soldiers) if (s.faction === f && s.sprite && Math.abs((s.sprite.x ?? s.x) - lx) < 30 && Math.abs((s.sprite.y ?? s.y) - y) < 40) { s.sprite.visible = false; if (s.dogSprite) s.dogSprite.visible = false; s.__hiddenForTank = true; }
+        if (!live) for (const s of soldiers) if (s.faction === f && s.sprite && Math.abs((s.sprite.x ?? s.x) - lx) < 30 && Math.abs((s.sprite.y ?? s.y) - y) < 40) { s.sprite.visible = false; if (s.dogSprite) s.dogSprite.visible = false; s.__hiddenForTank = true; }
       }
       // vyjeté koleje pásů od cesty k frontě
       const ya = Math.min(roadY, fireY), yb = Math.max(roadY, fireY);
       for (let y = ya; y < yb; y += 4) { const h = (y * 2654435761) >>> 0; ground.rect(lx - 18 + (h % 2), y, 5, 2).fill({ color: 0x2b2722, alpha: 0.35 }).rect(lx + 13 + (h % 2), y, 5, 2).fill({ color: 0x2b2722, alpha: 0.35 }); }
     }
     // park: rozježděná plocha
-    for (let y = parkY - 70; y < parkY + 40; y += 3) for (let x = parkX - 200; x < parkX + 200; x += 3) { const h = ((x * 73856093) ^ (y * 19349663)) >>> 0; if (h % 3 === 0) ground.rect(x, y, 3, 3).fill({ color: 0x3d3730, alpha: 0.3 }); }
+    if (!live) for (let y = parkY - 70; y < parkY + 40; y += 3) for (let x = parkX - 200; x < parkX + 200; x += 3) { const h = ((x * 73856093) ^ (y * 19349663)) >>> 0; if (h % 3 === 0) ground.rect(x, y, 3, 3).fill({ color: 0x3d3730, alpha: 0.3 }); }
     // tři tanky: každý svou trasu, cykly posunuté, ať je vždy nějaký u fronty
-    for (let i = 0; i < 3; i++) {
-      const slotX = parkX - 100 + i * 100, lane = lanes[i];
+    const specs = live ? live.filter((t) => t.f === f && t.st === 'active' && t.lane != null && (t.day == null || t.day === day)).map((t) => ({ lane: laneAt(t.lane), slotX: laneAt(t.lane), park: f === 0 ? roadY - 150 : roadY + 150 })) : [0, 1, 2].map((i) => ({ lane: lanes[i], slotX: parkX - 100 + i * 100, park: parkY }));
+    specs.forEach((sp, i) => {
+      const slotX = sp.slotX, lane = sp.lane, parkY = sp.park;
       const raw = [];
       const dist = (p, q) => Math.hypot(q[0] - p[0], q[1] - p[1]);
       const P = { park: [slotX, parkY], gate: [slotX, roadY], laneTop: [lane, roadY], fire: [lane, fireY] };
@@ -100,6 +105,19 @@ export async function initTankRoutes({ world, map, soldiers, anims, rearInfo, li
         m.x = slotX + (j ? 30 : -30); m.y = parkY + 14; m.zIndex = m.y; layer.addChild(m); return m;
       }).filter(Boolean);
       tanks.push({ f, dir, legs, total, body, shadow, mech, t0: i * (total / 3) + f * 7000, kit: KIT[f], cur: out0, nextShot: 0, shotAt: -1e9, puffs: [], fx: { flash: 0, mz: null } });
+    });
+    // vraky (live): zničený tank stojí v zemi nikoho u svého uzlu, ohořelý a kouří (nic poloprůhledně na vojácích)
+    if (live) {
+      const list = [...live.filter((t) => t.f === f && t.st === 'wreck' && t.lane != null), ...(wrecks || []).filter((w) => w.f === f && w.x != null && day - w.day <= (wreckDays?.[w.kind] ?? 4))];
+      list.forEach((w, j) => {
+        const yH = map.front[0] * T, yC = map.front[1] * T, gap = yC - yH; // vrak uvízl v zemi nikoho blíž nepříteli (útočil a dostal zásah), jako náhled tank-wrecks.js
+        const x = laneAt(w.lane ?? w.x) + (j % 2 ? 46 : -46), y = Math.round(f === 0 ? yH + gap * 0.66 : yC - gap * 0.62);
+        const tex = (KIT[f].dir[f === 0 ? 0 : 4].drive || [])[0];
+        if (!tex) return;
+        const wr = new Sprite(tex); wr.anchor.set(0.5, 0.5); wr.x = x; wr.y = y; wr.zIndex = y + 20; wr.tint = 0x4a4540; // bez natočení: pixelová mřížka zůstane čistá
+        for (let yy = -16; yy < 16; yy += 2) for (let xx = -36; xx < 36; xx += 2) if (((xx * 7 + yy * 13) & 7) < 3 && xx * xx / 1296 + yy * yy / 256 < 1) ground.rect(x + xx, y + yy + 6, 2, 2).fill({ color: 0x1c1a17 });
+        layer.addChild(wr); smokes.push({ x, y: y - 10, t: j * 400 });
+      });
     }
   }
 
@@ -130,6 +148,7 @@ export async function initTankRoutes({ world, map, soldiers, anims, rearInfo, li
   let lastNow = null;
   function update(now, view) {
     fxl.clear();
+    for (const sm of smokes) for (let k = 0; k < 4; k++) { const u = ((now + sm.t + k * 900) % 3600) / 3600; fxl.circle(sm.x + Math.sin(u * 6 + k) * 4, sm.y - u * 40, 3 + u * 6).fill({ color: 0x3d3730, alpha: 0.5 * (1 - u) }); }
     const dt = lastNow == null ? 0 : Math.max(0, Math.min(200, now - lastNow)); lastNow = now; // pozn. v náhledu s ručním časem může dt skákat
     yieldConvoy(dt);
     for (const k of tanks) {

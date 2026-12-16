@@ -1352,6 +1352,7 @@
     "replaceDays": 1,
     "wreckDays": { "heavy": 4, "light": 2 },
     "radius": 600,
+    "laneStep": 3200,
     "crushShare": 0.08,
     "woundRatio": 1.2,
     "hurtSev": { "light": 0.25, "heavy": 0.5, "crit": 0.25 },
