@@ -249,8 +249,8 @@ async function main() {
       }
       if (c.cmd === 'frame') { // 16. 12.: rámeček patrona podle délky podpory; kind field|mess, tier 1–4 (1/3/6/12 měsíců), tier 0 = sundat
         const x = state.soldiers.find((o) => o.handle === String(c.handle || '').toLowerCase().replace(/^@/, ''));
-        if (x && ['field', 'mess'].includes(c.kind) && c.tier >= 1 && c.tier <= 4) x.frame = { k: c.kind, t: c.tier }; else if (x && c.tier === 0) delete x.frame;
-        console.log(x ? `🖼 rámeček @${x.handle}: ${c.kind} ${c.tier}` : `🖼 příkaz ${c.id}: voják nenalezen`);
+        if (x && c.tier >= 1 && c.tier <= 4) x.frame = { t: c.tier }; else if (x && c.tier === 0) delete x.frame; // 16. 12.: jedna řada pro všechny patrony (bez kind)
+        console.log(x ? `🖼 rámeček @${x.handle}: tier ${c.tier}` : `🖼 příkaz ${c.id}: voják nenalezen`);
       }
       if (c.cmd === 'dog') { // Trench Dog (nejvyšší úroveň Patreonu): pes u vojáka, jméno se vylosuje, plemeno náhodně nebo c.breed
         const r = grantDog(state, theme, story, c.handle, { breed: c.breed, name: c.name });

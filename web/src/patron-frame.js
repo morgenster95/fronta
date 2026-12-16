@@ -4,6 +4,10 @@
 export const FRAME_M = 6;
 const C = { ink: '#0e0d0c', iron: '#4a4f52', iron2: '#666d70', silver: '#8a9295', cream: '#e3d9c3', rust2: '#a85a36', olive: '#545639', olive2: '#6f7148', gold: '#d98f3f', yellow: '#c9c26a', red: '#a85a36' };
 export const FRAME_NAMES = { field: ['Dispatch Runner', 'Signal Sergeant', 'Staff Courier', 'Keeper of the Wire'], mess: ['Lieutenant', 'Captain', 'Major', 'Colonel'] };
+// 16. 12. (uživatel): jedna společná řada pro všechny patrony podle délky podpory (úroveň Patreonu nerozhoduje):
+// 1 měsíc železo, 3 měsíce železo s rzí a nýty, 6 měsíců zlato s hvězdami, 12 měsíců zlato s vavřínem a stuhou
+export const FRAME_TIERS = [null, ['field', 1], ['field', 3], ['mess', 2], ['mess', 4]];
+export function drawTierFrame(g, tier, FW = 44, FH = 44) { const [k, t] = FRAME_TIERS[Math.max(1, Math.min(4, tier))]; drawPatronFrame(g, k, t, FW, FH); }
 export const FRAME_MONTHS = [1, 3, 6, 12];
 
 export function drawPatronFrame(g, kind, tier, FW = 44, FH = 44) {
