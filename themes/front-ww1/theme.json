@@ -1345,8 +1345,8 @@
     "_": "Souboj komentářů (engine/shells.js, 16. 11.): pod postem s `shells` je každý komentář granát pro stranu komentujícího (strop cap na účet); ranní noviny: vítěz rozbije podíl base + (1 − base) × (víc − míň) / víc bunkrů (rozkaz target) poraženého."
   },
   "tanks": {
-    "_note": "Tanky (docs/MECHANICS.md 2026-12-15, NÁVRH, VYPNUTO). Čísla naladěná v tools/sim-tank.mjs: Eisenwurm životnost ~8 dní, Alder ~4 dny. sides[f] = frakce (0 Hegemonie, 1 Concord), on:false = zatím nefunguje (Concord: nejdřív sprity). replaceDays = dny výpadku, než přijede náhrada; wreckDays = jak dlouho zůstane vrak na mapě.",
-    "enabled": false,
+    "_note": "Tanky (docs/MECHANICS.md 2026-12-15, NASAZENO 16. 12.). Čísla naladěná v tools/sim-tank.mjs: Eisenwurm životnost ~8 dní, Alder ~4 dny. sides[f] = frakce (0 Hegemonie, 1 Concord), on:false = zatím nefunguje (Concord: nejdřív sprity). replaceDays = dny výpadku, než přijede náhrada; wreckDays = jak dlouho zůstane vrak na mapě.",
+    "enabled": true,
     "sides": [{ "kind": "heavy", "n": 3 }, { "kind": "light", "n": 5 }],
     "names": { "heavy": "Eisenwurm", "light": "Alder" },
     "replaceDays": 1,

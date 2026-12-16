@@ -6,6 +6,7 @@ import { findCard } from './cards.js';
 import { emptyState, applyComment, parseComment, dailyTick, parseRole, roleReply } from './roster.js';
 
 const theme = JSON.parse(fs.readFileSync(new URL('../themes/front-ww1/theme.json', import.meta.url)));
+theme.tanks.enabled = false; // ostatní testy běží bez tanků (testy tanků si je zapínají samy na vlastní kopii tématu)
 const story = JSON.parse(fs.readFileSync(new URL('../themes/front-ww1/story.json', import.meta.url)));
 const map = generateFront(theme.map);
 
