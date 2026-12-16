@@ -943,6 +943,7 @@ export function buildPublic(state, theme) {
       wounds: s.woundsTaken || 0,
       treated: s.treated || 0,
       medals: s.medals || [],
+      frame: s.frame || null, // 16. 12.: rámeček patrona { k: 'field'|'mess', t: 1–4 } (příkaz frame)
       houseBadges: s.houseBadges || [],
       xp: Math.round(s.xp || 0),
       level: theme.battle ? levelOf(theme, s).name : null,

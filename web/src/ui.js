@@ -1,4 +1,5 @@
 // DOM vrstva: počty, hledání @handle, karta vojáka se služebním záznamem, panel „Enlist“, sdílení.
+import { drawPatronFrame, FRAME_M, FRAME_NAMES, FRAME_MONTHS } from './patron-frame.js';
 import { shardOf } from '../../engine/roster.js';
 import { startClaim, sendTransfer, sendMove, sendTankWish, sendLetter, sendSignup, sendStance, signInAsOwner, myAccount, signOutHere, signInHere, warmAuth } from './claim.js';
 import { shareCard } from './share.js';
@@ -399,6 +400,7 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
     $('card-transfer').onclick = () => openTransfer(s, rec);
     $('card-move').onclick = () => openMove(s, rec);
     $('card-tank').onclick = () => openTank(s, rec);
+    drawPortrait(s, rec.frame); // rámeček patrona je ve shardu (načte se s kartou)
     $('card-tank').textContent = tankWished(s, rec) ? 'Tank seat requested \u2713' : 'Request a tank seat';
     $('card-unit').textContent = rec.lead ? `${rec.unit} · ${rec.lead}` : rec.unit; // 11. 12.: „leads the 2nd Squad“
     $('card-sector').textContent = `${rec.sector} · ${theme.lines[rec.line] ?? rec.line}`;
@@ -776,12 +778,22 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
     box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
-  function drawPortrait(s) {
-    const c = $('card-portrait').getContext('2d');
-    c.clearRect(0, 0, 32, 32);
+  // portrét na kartě; patron má kolem něj rámeček podle úrovně a délky podpory (16. 12., web/src/patron-frame.js)
+  function drawPortrait(s, frame = null) {
+    const cv = $('card-portrait');
+    const dev = new URLSearchParams(location.search).get('frame'); // náhled: ?frame=field:3 / mess:4
+    if (dev && import.meta.env.DEV) { const [k, t] = dev.split(':'); frame = { k, t: Number(t) || 1 }; }
+    const fr = frame && (frame.k === 'field' || frame.k === 'mess') && frame.t >= 1 ? frame : null;
+    const S = fr ? 32 + 2 * FRAME_M : 32, o = fr ? FRAME_M : 0;
+    if (cv.width !== S) { cv.width = S; cv.height = S; }
+    cv.classList.toggle('framed', !!fr);
+    cv.title = fr ? `${fr.k === 'field' ? 'Field Post' : "Officers' Mess"}: ${FRAME_NAMES[fr.k][Math.min(4, fr.t) - 1]}, ${FRAME_MONTHS[Math.min(4, fr.t) - 1]}+ months of support` : '';
+    const c = cv.getContext('2d');
+    c.clearRect(0, 0, S, S);
+    if (fr) { drawPatronFrame(c, fr.k, Math.min(4, fr.t), S, S); c.fillStyle = '#2b2722'; c.fillRect(o, o, 32, 32); }
     const t = (s.tex ?? tex[theme.factions[s.faction].sprite]).south;
     const src = t.source.resource;
-    if (src) c.drawImage(src, 0, 0);
+    if (src) c.drawImage(src, o, o);
   }
 
   async function loadOlder(handle) {

@@ -99,6 +99,7 @@ button.primary { background: var(--blood); border-color: #a85a36; }
 .sheet .close { position: absolute; right: 8px; top: 8px; padding: 0 10px; font-size: 26px; background: none; border: 0; }
 .card-head { display: flex; gap: 12px; align-items: center; padding-right: 30px; }
 #card-portrait { width: 64px; height: 64px; image-rendering: pixelated; background: #2b2722; border: 2px solid var(--line); flex: none; }
+#card-portrait.framed { width: 88px; height: 88px; border: 0; background: none; } /* patron: rámeček je v plátně (patron-frame.js) */
 .facts { display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; margin: 12px 0 0; }
 .facts dt { color: var(--muted); }
 .facts dd { margin: 0; }
