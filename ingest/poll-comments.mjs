@@ -95,6 +95,7 @@ async function mediaToPoll(state) {
 // Komentáře našeho účtu se přeskakují: odpovědi bota obsahují hesla frakcí a bot by narukoval sám sebe.
 // full = projít všechny stránky (změnil se počet komentářů: nová odpověď může být i pod starým komentářem).
 let OWN = { id: USER, username: null };
+const tankAddedIds = new Set(); // komentáře TANK, které se právě přijaly jako přihláška (pro větu v odpovědi na narukování)
 const C_FIELDS = 'id,text,username,timestamp,from,like_count';
 async function* comments(mediaId, seen, full = true) {
   const name = (c) => (c.username || c.from?.username || '').toLowerCase();
@@ -390,7 +391,14 @@ async function main() {
       // nábor tankistů (engine/tank.js, NÁVRH): komentář TANK pod náborovým příspěvkem = přihláška; los v ranních novinách, noví hráči mají přednost
       if (state.tankCall?.mediaId === mid) {
         const sol = state.soldiers.find((x) => x.id === c.userId) || state.soldiers.find((x) => x.handle === (c.username || '').toLowerCase());
-        if (sol && addTankApp(state, { commentId: c.id, userId: c.userId, handle: sol.handle, faction: sol.faction, text: c.text, theme, story })) tankApps++;
+        const added = sol && addTankApp(state, { commentId: c.id, userId: c.userId, handle: sol.handle, faction: sol.faction, text: c.text, theme, story });
+        if (added) { tankApps++; tankAddedIds.add(c.id); }
+        // odpověď (16. 12., uživatel: bot pod výzvou mlčel): přihláška přijata / nejdřív narukovat; nováček s HEGEMONY TANK dostane větu v odpovědi na narukování
+        if (/\btanks?\b/i.test(c.text || '') && process.env.IG_REPLY === '1' && !process.env.DRY_RUN && res?.type !== 'enlist') {
+          const text = added ? `@${c.username} Tank application received. Crews are drawn at the morning edition (13:00 UTC). If you are picked, your diary writes it down.`
+            : !sol ? `@${c.username} Only soldiers can apply for a tank. Comment HEGEMONY or CONCORD (with TANK) to enlist and apply at once.` : null;
+          if (text) await replyOnce(c, text, `tank:${c.id}`).catch((e) => console.warn(e.message));
+        }
       }
       if (!res) continue;
       // přihláška na výpravu (heslo místa v komentáři), i u nováčka, který tím zároveň narukoval
@@ -497,6 +505,7 @@ async function main() {
           const extra = rw?.reason === 'granted' || rw?.reason === 'same' ? ` Role: ${role}, as you asked.` : rw?.reason === 'officer' ? ` Lieutenants aren't requested, the front chooses them, so you start as ${role}.` : '';
           text += extra;
           if (res.vote) text += ` Your vote for ${res.vote.kw} is counted.`;
+          if (tankAddedIds.has(c.id)) text += ' Your tank application is in too.';
           // selže-li odeslání (limit IG, výpadek), komentář je už „viděný“ a voják narukoval: odpověď se zkusí znovu v dalších kolech
           await replyOnce(c, text).catch((e) => { console.warn(e.message); s.replyPending = { to: c.replyTo || c.id, text, tries: 1, day: state.day }; });
         }
