@@ -345,6 +345,14 @@ export function startReel({ name, app, cam, life, map, theme, soldiers, ui, tick
       window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
     });
   }
+  if (name === 'front37') {
+    // Day reel Day 37 (16. 12.): tanky v depech čekají na posádku, ztráty, rámečky patronů, počty, výzva TANK (reel-front37.js)
+    return import('./reel-front37.js').then(async ({ startDay37Reel }) => {
+      await startDay37Reel({ cam, life, map, theme, soldiers, tex, anims });
+      const frame = window.__reel.frame;
+      window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
+    });
+  }
   if (name === 'front36') {
     // Day reel Day 36 (15. 12.): rozkaz Brandta Dig in, tank přejede plazícího se vojáka, ztráty, počty (reel-front36.js)
     return import('./reel-front36.js').then(async ({ startDay36Reel }) => {
