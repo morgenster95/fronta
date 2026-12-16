@@ -1,15 +1,66 @@
 {
- "seconds": 40,
+ "seconds": 52,
  "auto": true,
- "drums": ["day", [], "cta"],
+ "drums": [
+  "day",
+  [],
+  "cta"
+ ],
  "lines": [
-  [0.3, "Day thirty-seven. The tanks are ready.", "day"],
-  [0, "Three Eisenwurms wait in the Hegemony depot, filled and oiled.", "heg"],
-  [0, "Five Alders came off the ships for the Concord.", "con"],
-  [0, "The machines are ready. The crews are not.", "crew"],
-  [0, "Eighty-two Hegemony soldiers fell today. Seventy-two from Concord.", "fell"],
-  [0, "Patrons of the front now get a frame on their soldier card. It grows with every month.", "frame"],
-  [0, "Two thousand seven hundred and eighty-one hold the line.", "hold"],
-  [0, "Want a tank seat? Comment TANK and your side. Crews are drawn tomorrow.", "cta"]
+  [
+   0.3,
+   "Day thirty-seven. The tanks are ready.",
+   "day"
+  ],
+  [
+   0,
+   "Three Eisenwurms wait in the Hegemony depot, filled and oiled.",
+   "heg"
+  ],
+  [
+   0,
+   "Five Alders came off the ships for the Concord.",
+   "con"
+  ],
+  [
+   0,
+   "The machines are ready. The crews are not.",
+   "crew"
+  ],
+  [
+   0,
+   "With a crew, the Eisenwurm rolls over its own trenches.",
+   "roll"
+  ],
+  [
+   0,
+   "It stops in no man's land and fires at the enemy line.",
+   "fireh"
+  ],
+  [
+   0,
+   "The Alder is light and quick. It fires from its turret.",
+   "alder"
+  ],
+  [
+   0,
+   "Eighty-two Hegemony soldiers fell today. Seventy-two from Concord.",
+   "fell"
+  ],
+  [
+   0,
+   "Patrons of the front now get a frame on their soldier card. It grows with every month.",
+   "frame"
+  ],
+  [
+   0,
+   "Two thousand seven hundred and eighty-one hold the line.",
+   "hold"
+  ],
+  [
+   0,
+   "Want a tank seat? Comment TANK and your side. Crews are drawn tomorrow.",
+   "cta"
+  ]
  ]
 }
