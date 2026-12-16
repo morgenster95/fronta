@@ -49,7 +49,7 @@ for (let d = 0; d < DAYS; d++) {
     // padlý je v s.fallen (nástupce ho hned nahradí), jeho zápisy zůstávají v deníku rodu
     for (const g of [...(s.fallen || []), ...(s.status === 'fallen' ? [{ day: s.fallenDay, cause: s.cause }] : [])].filter((g) => g.day === day && g.cause?.kind === 'tank')) {
       tankDeaths++;
-      const ok = rec.some(([, text]) => classify(text).some((k) => k.startsWith('killed')));
+      const ok = rec.some(([, text]) => classify(text).some((k) => k.startsWith('killed') || k === 'tankCrewKilled'));
       if (!ok) problems.push(`Den ${day}: @${s.handle} padl tankem bez zápisu o tanku`);
       if (g.cause.own) ownDead++;
     }

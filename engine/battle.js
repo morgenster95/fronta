@@ -202,7 +202,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
     if (s.wound && s.wound.bed && !s.wound.place) s.wound.place = 'bed';
   }
 
-  const able = (s) => s.status === 'active' && !s.wound && !busy.has(s.id);
+  const able = (s) => s.status === 'active' && !s.wound && !busy.has(s.id) && s.archetype !== 'tanker'; // tankista je v tanku: mina, dělo ani palba z úseku ho nezasáhne (engine/tank.js)
   const onGround = (s) => s.archetype !== 'pilot' && s.archetype !== 'tanker'; // tankista je v tanku (engine/tank.js), ne v zákopu; // 9. 12.: pilot je na letišti, v zákopu ho nezasáhne kulka, granát, raid ani mina (jen sestřelení)
   // těžké dělo (reward 'gun', engine/gun.js): každý den nejhustší kus nepřátelské fronty; zásahy jako granát
   const gunFire = gunTargets(state, theme, day, X, able);
@@ -796,7 +796,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
         } else if (rand() < Math.min(1, C.heal * g * (ctx.healOf?.(s) ?? 1) + cookHeal + C.baseHeal)) {
           s.wound = null;
           s.status = 'active';
-          ev(s, 'patched', eventEntry('patched', s, day, theme, story, {}, today));
+          ev(s, 'patched', eventEntry(s.archetype === 'tanker' && story.tankerBack ? 'tankerBack' : 'patched', s, day, theme, story, {}, today));
         }
       } else if (w.place === 'bed') {
         // na lůžku v nemocnici se operuje (domluveno s uživatelem 13. 11.): první noc na lůžku rozhoduje. Kritický ji přežije s rizikem
