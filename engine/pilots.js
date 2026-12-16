@@ -19,6 +19,7 @@ export function pilotSoldier(state, p) {
   const s = p.id ? state.soldiers.find((x) => x.id === p.id) : find(state, p.handle);
   if (!alive(s) || s.archetype !== 'pilot') return null;
   if (p.gen != null && (s.generation || 1) !== p.gen) return null;
+  if (p.f != null && s.faction !== p.f) return null; // přestoupil k druhé straně
   return s;
 }
 // uvolní místa, jejichž pilot padl (nebo ho nahradil nástupce); volá se před losem nového pilota

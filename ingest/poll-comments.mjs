@@ -197,7 +197,7 @@ async function main() {
         console.log(`⇄ výjimka z lhůty převelení @${c.handle}: ${x?.pendingRole || 'žádné čekající převelení'}`);
       }
       if (c.cmd === 'worldTopic') { (state.worldQueue ||= []).push(c.topic); console.log(`📰 téma ze světa ve frontě: ${c.topic}`); }
-      if (c.cmd === 'fixEntry') { // oprava jednoho zápisu v deníku vojáka (jen na výslovný pokyn uživatele; výjimka z nedotknutelných deníků)
+      if (c.cmd === 'fixEntry' && c.find != null) { // (16. 12.: dvě varianty příkazu, find/replace tady, from/to níž; každá jen ta svá) oprava jednoho zápisu v deníku vojáka (jen na výslovný pokyn uživatele; výjimka z nedotknutelných deníků)
         const x = state.soldiers.find((y) => y.handle === c.handle);
         let n = 0;
         for (const r of x?.record || []) if (r[0] === c.day && r[1].includes(c.find)) { r[1] = r[1].replace(c.find, c.replace); n++; }
@@ -237,7 +237,7 @@ async function main() {
       }
       if (c.cmd === 'backfillKills') console.log(`⌖ zabití dřívějších generací dopočítána: ${backfillKills(state)} životů`);
       if (c.cmd === 'rewriteSupport') console.log(`🎗 přepis War Bonds @${c.handle}: ${rewriteSupport(state, theme, c.handle, c.old)} zápis(ů)`);
-      if (c.cmd === 'fixEntry') { const x = state.soldiers.find((o) => o.handle === c.handle); let n = 0; for (const r of x?.record || []) if (r[0] === c.day && typeof r[1] === 'string' && r[1].includes(c.from)) { r[1] = r[1].replace(c.from, c.to ?? '').trim(); n++; } console.log(`✎ oprava zápisu @${c.handle} den ${c.day}: ${n}`); } // jednorázově na pokyn uživatele (staré hlášky o odmítnutí v deníku)
+      if (c.cmd === 'fixEntry' && c.from != null) { const x = state.soldiers.find((o) => o.handle === c.handle); let n = 0; for (const r of x?.record || []) if (r[0] === c.day && typeof r[1] === 'string' && r[1].includes(c.from)) { r[1] = r[1].replace(c.from, c.to ?? '').trim(); n++; } console.log(`✎ oprava zápisu @${c.handle} den ${c.day}: ${n}`); } // jednorázově na pokyn uživatele (staré hlášky o odmítnutí v deníku)
       if (c.cmd === 'rewriteMine') { const f = JSON.parse(fs.readFileSync(c.file, 'utf8')); console.log(`💥 přepis zápisů obětí miny: ${rewriteMine(state, f.items, f.story)} zápisů`); }
       if (c.cmd === 'support') {
         const r = grantSupport(state, theme, c.handle);

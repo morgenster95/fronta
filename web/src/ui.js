@@ -172,8 +172,9 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
       ((roster.victories || []).length ? `<ol class="history">${roster.victories.map((v) => `<li><span class="d">${dayLabel(v.day)} · ${esc(theme.factions[v.faction].name.replace('The ', ''))}</span>took ${esc(v.name)} · deciding rifle: @${esc(v.hero)}</li>`).join('')}</ol>` : '')
     : '<p class="muted">—</p>';
   $('wr-history').innerHTML = (roster.history || []).map((e) => {
-    const tot = Object.values(e.counts || {}).reduce((a, b) => a + b, 0) || 1;
-    const res = Object.entries(e.counts || {}).map(([k, v]) => `${esc(k)} ${Math.round((v / tot) * 100)}%`).join(' · ');
+    const pct = (c) => { const tot = Object.values(c || {}).reduce((a, b) => a + b, 0) || 1; return Object.entries(c || {}).map(([k, v]) => `${esc(k)} ${Math.round((v / tot) * 100)}%`).join(' · '); };
+    // 16. 12.: hlasování po stranách má počty jako pole [Hegemonie, Concord] (dřív se zobrazilo „0 NaN%“)
+    const res = Array.isArray(e.counts) ? e.counts.map((c, f) => `${esc(theme.factions[f]?.name.replace('The ', '') || '')}: ${pct(c)}`).join(' | ') : pct(e.counts);
     return `<li><span class="d">${dayLabel(e.day)} · ${esc(e.winner)}</span>${esc(e.question)}<br><span class="muted">${res}</span><br>${esc(e.text || '')}</li>`;
   }).join('') || '<li class="muted">The war has just begun. The first decision is yours.</li>';
   $('warroom-btn').onclick = () => show('warroom');

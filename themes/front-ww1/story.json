@@ -467,7 +467,7 @@
     {
       "w": 2,
       "archetype": "cook",
-      "text": "{name} carried hot tea up to the front line in petrol cans. Everyone could taste the petrol. Everyone drank it."
+      "text": "{name} carried hot tea up to the front line in old fuel cans. Everyone could taste the fuel. Everyone drank it."
     },
     {
       "w": 2,
@@ -3785,10 +3785,10 @@
     "fate": {
       "ok": [
         "{He} came back without a scratch, mud to the eyebrows.",
-        "{He} was back in the bay before sunrise.",
+        "{He} was back in the trench before sunrise.",
         "Not a scratch on {him}.",
         "{He} came back with nothing worse than torn knees.",
-        "{He} was back in the bay before the tea went cold.",
+        "{He} was back in the trench before the tea went cold.",
         "{He} came back whole and slept for eleven hours."
       ],
       "wounded": [
@@ -4598,7 +4598,7 @@
     "In the dark of the {side} trench {name} swung the shovel at a shape and hit only a post. Men were waking up around the dugouts. The raiders pulled back.",
     "{name} reached the {side} trench but found it crowded. A flare lit the parapet and the raid broke up before anyone could land a blow.",
     "The {side} trench was full of men with rifles. {name} dropped in, took one look, and climbed straight back out into the mud.",
-    "{name} cut through the {side} wire and jumped into the trench. A gun opened up from the next bay. The raiders fought for a minute, got nowhere, and went home."
+    "{name} cut through the {side} wire and jumped into the trench. A machine gun opened up from further down the trench. The raiders fought for a minute, got nowhere, and went home."
   ],
   "nightRaidHurt": [
     "On the way back from the night raid a flare went up. {name} was caught in the open and hit before reaching the wire.",
@@ -6004,7 +6004,7 @@
     "The cloud came and went at {place}. {name} sat inside the mask and counted the seconds until it passed.",
     "{name} pulled the mask on at the first gong. At {sector} the gas rolled over the parapet and found nothing to hurt.",
     "{name} slept with the mask on the pillow, as the sergeant ordered. At {place} the gong rang and {he} had it on in four seconds.",
-    "{name} breathed through the rubber and watched the cloud drift over {sector}. A man next to {him} had forgotten his, and {name} gave {him} the spare.",
+    "{name} breathed through the rubber and watched the cloud drift over {sector}. A man next to {him} had forgotten his, and {name} gave the man the spare.",
     "The squad at {place} had practiced the gong twice that week. {name} was masked before the cloud arrived and the men there took no harm.",
     "{name} kept calm in the mask at {sector}. The glass fogged, the air tasted bad, and {he} came out without a scratch.",
     "{name} and the whole squad stood in masks at {place} until the all-clear. Nobody said a word for ten minutes."

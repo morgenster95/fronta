@@ -272,7 +272,7 @@ const aliveS = (s) => s && s.status !== 'fallen';
 export function crewSoldier(state, c) {
   if (!c) return null;
   const s = state.soldiers.find((x) => x.id === c.id);
-  if (!aliveS(s) || s.archetype !== 'tanker' || (c.gen != null && (s.generation || 1) !== c.gen)) return null;
+  if (!aliveS(s) || s.archetype !== 'tanker' || (c.gen != null && (s.generation || 1) !== c.gen) || (s.tank && c.f != null && s.tank.f !== c.f)) return null;
   return s;
 }
 function seatsOf(C, t) { const pos = C.crew[t.kind]; t.crew ??= pos.map(() => null); if (t.crew.length !== pos.length) t.crew = pos.map((p, i) => t.crew[i] || null); return pos; }

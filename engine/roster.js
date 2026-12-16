@@ -78,6 +78,7 @@ export function wishRole(state, s, role, theme, story) {
   if (!s || s.status === 'fallen') return 'fallen';
   const fresh = !s.record.length; // právě vzniká (komentář s heslem frakce)
   if (s.archetype === 'officer' && !fresh) return 'locked';
+  if ((s.archetype === 'pilot' || s.archetype === 'tanker') && !fresh) return 'locked'; // 16. 12.: pilot a tankista zůstávají ve své roli (místo v letadle/tanku), přání role je nepřevelí
   if (role === s.archetype) return 'same';
   if (s.roleWish || s.transferDay != null) return 'used';
   const nameOf = (id) => theme.archetypes.find((a) => a.id === id)?.name.toLowerCase();
@@ -103,6 +104,7 @@ export function roleReply(theme, s, role, reason) {
     case 'same': return null; // 17. 11.: už tu roli má, není co sdělit (bot mlčí)
     case 'officer': return `@${s.handle} Lieutenants aren't requested, soldier. The front chooses them. Pick another role.`;
     case 'used': return `@${s.handle} ${s.name} already chose a role. Claim your soldier on the front (link in bio) to request a transfer to ${name}.`;
+    case 'locked': return s.archetype === 'pilot' ? `@${s.handle} ${s.name} is a pilot now, and pilots keep their wings until the end. No transfer, soldier.` : s.archetype === 'tanker' ? `@${s.handle} ${s.name} serves in a tank crew now. Tank crews are not transferred.` : null; // 16. 12.: pilot/tankista dostane odpověď (dřív tiché selhání); poručík dál bez odpovědi
     case 'notEnlisted': return `@${s.handle} Pick a side first: comment ${kw} together with ${name} and you'll be enlisted straight into that role.`;
     default: return null;
   }
@@ -378,6 +380,7 @@ export function switchFaction(state, theme, map, handle, faction) {
   if (!s || s.faction === faction || !theme.factions[faction]) return null;
   const from = theme.factions[s.faction].name.replace(/^The /, '');
   const to = theme.factions[faction].name.replace(/^The /, '');
+  if (s.archetype === 'pilot' || s.archetype === 'tanker') { s.archetype = s.prevRole || 'rifleman'; delete s.prevRole; delete s.tank; delete s.tankerDay; } // 16. 12.: pilot/tankista nesmí létat a jezdit za stranu, kterou opustil (místo se uvolní, pilotSoldier/crewSoldier ho už nevrátí)
   s.faction = faction;
   s.pos = null; // staré stanoviště patřilo druhé frontě
   s.slot = null;
@@ -820,6 +823,7 @@ export function applyTransfers(state, theme, story) {
   const nameOf = (id) => theme.archetypes.find((a) => a.id === id)?.name.toLowerCase();
   for (const s of state.soldiers) {
     if (!s.pendingRole || s.status !== 'active') continue;
+    if (s.archetype === 'pilot' || s.archetype === 'tanker') { s.pendingRole = null; continue; } // čekající převelení z doby před výběrem propadá
     if (coolFrom(s) != null && state.day - coolFrom(s) < TRANSFER_COOLDOWN) continue;
     const oldRole = nameOf(s.archetype);
     s.archetype = s.pendingRole;
