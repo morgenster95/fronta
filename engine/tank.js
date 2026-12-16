@@ -266,8 +266,8 @@ export function tankNight(state, theme, day) {
 // Eisenwurm: 8 míst (bible kap. 6: velitel, řidič, přední střelec, 2× sponson, 2× nabíječ, mechanik), Alder: 2 (řidič, velitel/střelec ve věži).
 //   t.crew = [ { pos, id, gen, handle } | null, … ]  (pořadí = theme.tanks.crew[kind]); prázdné místo obsadí vojáci bez jména (tank jezdí dál)
 // Tankista je voják s `archetype: 'tanker'` (nelosuje se, nejde si ho přát ani převelet), `s.tank = { f, slot, pos }`, `s.prevRole` = role předtím.
-// Nábor: komentář TANK pod náborovým příspěvkem (`state.tankCall`, jako piloti); přednost mají noví hráči. Bez náboru se místa doplní
-// z čerstvě narukovaných (první generace, posledních `recruitDays` dní). Kdo v losu zbyl, čeká v `state.tankReserve[f]` na další volné místo.
+// Nábor: komentář TANK pod náborovým příspěvkem (`state.tankCall`, jako piloti); přednost mají noví hráči. Los končí v prvních ranních novinách po lhůtě (`minHours`);
+// vybraní dostanou roli a zápis hned a jedou týž den, ostatní přihlášení mají jen zápis o přihlášce a zůstávají v původní roli (žádná záloha, žádné automatické doplňování).
 const aliveS = (s) => s && s.status !== 'fallen';
 export function crewSoldier(state, c) {
   if (!c) return null;
@@ -296,23 +296,25 @@ export function openTankCall(state, { mediaId, openedAt, minHours = 24 }) {
   return state.tankCall;
 }
 // komentář s heslem TANK pod náborovým příspěvkem (i nováček, který tím zároveň narukoval) = přihláška za stranu vojáka
-export function addTankApp(state, { commentId, userId, handle, faction, text }) {
+export function addTankApp(state, { commentId, userId, handle, faction, text, theme = null, story = null }) {
   const C = state.tankCall;
   if (!C || faction == null || !commentId || !/\btanks?\b/i.test(text || '')) return false;
   if (C.ids.includes(commentId)) return false;
   C.ids.push(commentId);
   const key = String(userId || handle || '').toLowerCase();
   if (!key) return false;
-  C.apps[key] ??= { f: faction, handle: handle ? String(handle).toLowerCase() : null };
+  if (C.apps[key]) return false;
+  C.apps[key] = { f: faction, handle: handle ? String(handle).toLowerCase() : null };
+  const s = theme && story?.tankApplied ? state.soldiers.find((x) => x.handle === C.apps[key].handle) : null; // zápis „přihlásil se, čeká na rozhodnutí štábu“; vybraný dostane až zítra tankerChosen
+  if (s) addEntry(s, state.day, eventEntry('tankApplied', s, state.day, theme, story, {}));
   return true;
 }
 
-// ranní obsazení míst: 1) los z přihlášek (po lhůtě; noví hráči dřív), 2) záloha z minulých losů, 3) čerství nováčci. Vrací počet obsazených míst.
+// ranní obsazení míst: los z přihlášek (po lhůtě; noví hráči dřív) (nevybraní nic). Vrací počet obsazených míst.
 export function fillCrews(state, theme, day, now = null, story = null) {
   const C = tankCfg(theme);
   if (!C || !state.tanks) return 0;
   clearCrew(state, C);
-  state.tankReserve ??= {};
   const T = state.tankCall;
   const t0 = now == null ? Date.now() : typeof now === 'number' ? now : Date.parse(now);
   const callDue = T && (!Number.isFinite(Date.parse(T.openedAt)) || t0 - Date.parse(T.openedAt) >= (T.minHours ?? 24) * 3600e3);
@@ -323,17 +325,11 @@ export function fillCrews(state, theme, day, now = null, story = null) {
     if (!seats.length && !callDue) continue;
     const r = rngFor(theme.id, 'crew', day, f);
     let pool = [];
-    if (callDue) { // přihlášky: noví hráči (narukovali od otevření náboru, první generace) mají přednost, ostatní jdou do zálohy
+    if (callDue) { // přihlášky: noví hráči (narukovali od otevření náboru, první generace) mají přednost, ostatní po nich
       const apps = Object.values(T.apps).filter((a) => a.f === f).map((a) => find(a.handle)).filter((s) => s && fitForSeat(s, f));
       const fresh = apps.filter((s) => (s.generation || 1) === 1 && (s.enlisted ?? -99) >= (T.openDay ?? day) - 1);
       const rest = apps.filter((s) => !fresh.includes(s));
       pool = [...shuffle(fresh, r), ...shuffle(rest, r)];
-    }
-    const reserve = (state.tankReserve[f] || []).map(find).filter((s) => s && fitForSeat(s, f));
-    pool = [...pool, ...reserve.filter((s) => !pool.includes(s))];
-    if (C.autoCrew !== false) {
-      const recruits = state.soldiers.filter((s) => fitForSeat(s, f) && (s.generation || 1) === 1 && (s.enlisted ?? -99) >= day - (C.recruitDays ?? 2) && !pool.includes(s));
-      pool = [...pool, ...shuffle(recruits, r)];
     }
     for (const seat of seats) {
       const s = pool.shift();
@@ -342,7 +338,6 @@ export function fillCrews(state, theme, day, now = null, story = null) {
       if (story?.tankerChosen) addEntry(s, day, eventEntry('tankerChosen', s, day, theme, story, { target: seat.t.name }));
       named.push({ f, s, t: seat.t, pos: seat.pos });
     }
-    if (callDue) state.tankReserve[f] = pool.filter((s) => Object.values(T.apps).some((a) => a.handle === s.handle)).map((s) => s.handle).slice(0, 40);
   }
   if (callDue) state.tankCall = null;
   for (let f = 0; f < theme.factions.length; f++) {

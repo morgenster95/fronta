@@ -385,7 +385,7 @@ async function main() {
       // nábor tankistů (engine/tank.js, NÁVRH): komentář TANK pod náborovým příspěvkem = přihláška; los v ranních novinách, noví hráči mají přednost
       if (state.tankCall?.mediaId === mid) {
         const sol = state.soldiers.find((x) => x.id === c.userId) || state.soldiers.find((x) => x.handle === (c.username || '').toLowerCase());
-        if (sol && addTankApp(state, { commentId: c.id, userId: c.userId, handle: sol.handle, faction: sol.faction, text: c.text })) tankApps++;
+        if (sol && addTankApp(state, { commentId: c.id, userId: c.userId, handle: sol.handle, faction: sol.faction, text: c.text, theme, story })) tankApps++;
       }
       if (!res) continue;
       // přihláška na výpravu (heslo místa v komentáři), i u nováčka, který tím zároveň narukoval

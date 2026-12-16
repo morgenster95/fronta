@@ -6455,5 +6455,10 @@
     "{name} had signed up to hold the trench. Nothing came over the parapet here. The corporal said that a trench nobody attacks is a good trench, and handed round the tea.",
     "{name} held the trench all night with a rifle and a shovel. Nobody came. At dawn the sergeant said thanks and sent {him} to sleep.",
     "Every noise in the dark could have been a raider. None of them were. {name} stood the whole night anyway."
+  ],
+  "tankApplied": [
+    "{name} signed up for the tanks today. The list goes to the staff, and the answer comes with tomorrow's roll call.",
+    "{name} put a name down for the tank crews. Hundreds did the same. The staff will read the list tomorrow.",
+    "Today {name} asked for a place in a tank. Nobody knows yet who gets one. {name} went back to the trench and waited."
   ]
 }
