@@ -222,5 +222,6 @@
     "_": "Day reel Day 35 „A plane in a field“, render přes workflow reel (v4), scénář web/src/reel-front35.js + cinema-d35.js."
   },
   "wiremachines": "mapa hry: hegemonský tank přejíždí plazícího se vojáka Concordu přes drát (15. 12.)",
-  "front36": "Day 36: kreslený řez zákopem při kopání (cinema-d36.js, kopáči s lopatou, pytle, hromada hlíny, oprava drátu), Hegemonie a Concord zrcadlově; Brandt v zákopě na mapě hry (15. 12.)"
+  "front36": "Day 36: kreslený řez zákopem při kopání (cinema-d36.js, kopáči s lopatou, pytle, hromada hlíny, oprava drátu), Hegemonie a Concord zrcadlově; Brandt v zákopě na mapě hry (15. 12.)",
+  "front37": "Day 37: tanky na mapě hry (depo Hegemonie a Concordu, Eisenwurm a Alder jedou po trasách tank-routes a střílí v zemi nikoho), rámečky patronů; žádné nové kreslené scény (16. 12.)"
 }
