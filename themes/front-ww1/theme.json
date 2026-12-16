@@ -1362,7 +1362,7 @@
     "crew": { "heavy": ["commander", "driver", "frontGunner", "leftGunner", "rightGunner", "loader", "loader2", "mechanic"], "light": ["driver", "commander"] },
     "credit": { "heavy": { "frontGunner": 0.4, "leftGunner": 0.3, "rightGunner": 0.3 }, "light": { "commander": 1 } },
     "crewFate": { "heavy": { "killed": 0.25, "wounded": 0.35 }, "light": { "killed": 0.35, "wounded": 0.35 } },
-    "autoCrew": true, "recruitDays": 2, "crewHead": "New tank crews",
+    "autoCrew": false, "recruitDays": 2, "crewHead": "New tank crews",
     "throwRoles": { "rifleman": 1, "sapper": 1.6, "runner": 0.5, "officer": 0.4, "signaller": 0.4, "machinegunner": 0.15 },
     "kinds": {
       "heavy": { "_": "Eisenwurm: drahý, těžký, pomalý. Víc zabití, drtí drát, granáty mu ubírají málo, první 2 dny se nezničí; zapadá v bahně, je velký cíl, opravy pomalé, náhrada po 2 dnech.", "integrity": 100, "immuneDays": 2, "pClose": 0.7, "closeKills": 6, "farKills": 2.5, "wireCut": 0.25, "throwersMin": 2, "throwersMax": 4, "pHit": 0.4, "dmgMin": 8, "dmgMax": 13, "sapperHit": 0.55, "sapperMul": 1.5, "pShell": 0.15, "shellMin": 15, "shellMax": 35, "pStuck": 0.06, "stuckDmg": 10, "pTank": 0.04, "tankMin": 8, "tankMax": 12, "repair": 5, "wear": 0.02, "pFire": 0.08, "fireBelow": 0.4, "replaceDays": 2 },

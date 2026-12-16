@@ -48,14 +48,14 @@ export function tankDay(state, theme, ctx) {
   for (const t of state.tanks) {
     const K = C.kinds[t.kind];
     const seats = seatsOf(C, t);
-    const crew = seats.map((pos, i) => ({ pos, s: crewSoldier(state, t.crew[i]) })).filter((c) => c.s && !c.s.wound && c.s.status === 'active' && (c.s.tankerDay ?? -1) < day); // 16. 12.: kdo byl vybrán dnes, se teprve učí (zápis tankerChosen), do boje jde až zítra; místo zatím drží muži bez jména
+    const crew = seats.map((pos, i) => ({ pos, s: crewSoldier(state, t.crew[i]) })).filter((c) => c.s && !c.s.wound && c.s.status === 'active'); 
     const crewKey = (pos) => `tankCrew${t.kind === 'heavy' ? 'H' : 'L'}_${pos}`;
     if (t.st !== 'active') { // tank je zničený nebo se čeká na nový: posádka v tankovém parku
       for (const { s } of crew) { const text = ctx.entry('tankCrewWait', s, { target: t.name }); if (text) ctx.ev(s, 'tank', text); }
       continue;
     }
-    // celá posádka vybraná dnes (jen se učí, zápis tankerChosen): tank zůstane v parku; vyjede až zítra
-    if (!crew.length && t.crew.some((c) => crewSoldier(state, c)?.tankerDay === day)) continue;
+    // tank bez posádky stojí v tankovém parku (vyjede, až ho někdo obsadí; vylosovaný ráno jede týž den)
+    if (!crew.length) continue;
     t.age++;
     const rand = rngFor(theme.id, 'tank', day, t.id);
     const e = 1 - t.f;

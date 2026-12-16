@@ -148,7 +148,7 @@ export async function initRear({ world, anchor, map, theme, tex, anims, openX0, 
     const A = anims[base] || {};
     const pick = (n, d) => A[n]?.[d] || A[n]?.south || A[n]?.north;
     const face = dir === 'east' || dir === 'west' ? dir : (base === 'concord' ? 'north' : 'south');
-    const opts = queue ? [['idle', face === 'east' || face === 'west' ? (base === 'concord' ? 'north' : 'south') : face], ['stamp', 'any'], ['warmhands', 'any']] : [['work', dir], ['smoke', 'any'], ['warmhands', 'any'], ['work', dir]];
+    const opts = queue ? [['idle', face === 'east' || face === 'west' ? (base === 'concord' ? 'north' : 'south') : face]] : // fronta u kuchyně: jediná animace, žádné střídání (jiné animace mají jiné snímky a vojáka to nadhazuje o pixely) [['work', dir], ['smoke', 'any'], ['warmhands', 'any'], ['work', dir]];
     const frames = (n, d) => pick(n, d === 'any' ? (base === 'concord' ? 'north' : 'south') : d) || [tex[base]?.[dir] || tex[base]?.south];
     const a = new AnimatedSprite(frames(...opts[0])); a.anchor.set(0.5, 30 / 32); a.x = Math.round(x); a.y = Math.round(y); a.zIndex = a.y; a.animationSpeed = 0.1; a.play(); layer.addChild(a);
     a._opts = opts; a._k = 0; a._next = 2500 + Math.random() * 5000; a._frames = frames;
@@ -163,6 +163,7 @@ export async function initRear({ world, anchor, map, theme, tex, anims, openX0, 
     }
     for (const a of idlers) {
       a._next -= dt;
+      if (a._opts.length < 2) continue;
       if (a._next <= 0) { a._k = (a._k + 1) % a._opts.length; a.textures = a._frames(...a._opts[a._k]); a.play(); a._next = 3000 + Math.random() * 5000; }
     }
     // nosič granátů: sklad → dělo → zpět (chůze tam a zpět, otočí se)
