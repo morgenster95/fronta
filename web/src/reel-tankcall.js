@@ -44,6 +44,7 @@ export async function startTankCallReel({ cam, life, soldiers }) {
   const K = innerWidth / 1080; // rozměry níže jsou psané pro 1080 px šířky; natáčí se v okně 540×960 (tools/record-reel.mjs)
   const kpx = (str) => str.replace(/(-?\d+(?:\.\d+)?)px/g, (m, n) => `${Math.round(n * K * 100) / 100}px`);
   const END = 13;
+  const S = 20 / 13; // celé video 20 s
   const T = { s2: 1.8, s3: 4.2, s4: 6.8, s5: 9.3, s6: 11 };
   const info = window.__front?.rearFx?.info || {};
   const dep = info.tank || null; // depo Hegemonie { x, y }
@@ -99,6 +100,7 @@ export async function startTankCallReel({ cam, life, soldiers }) {
   };
 
   function frame(t) {
+    t /= S; // natažení časové osy (vypravěč potřebuje víc času)
     const f = fx(t);
     const u = (a, b) => ease(clamp01((t - a) / (b - a)));
     // 1) kamera
@@ -109,7 +111,7 @@ export async function startTankCallReel({ cam, life, soldiers }) {
     else if (t < T.s6) { x = hRef.x; y = hRef.y - 10; z = 4 - 2.7 * u(T.s5, T.s6 - 0.2); }
     else { x = dep ? dep.x - 70 : hRef.x; y = dep ? dep.y - 20 : hRef.y; z = 7; }
     cam.set(x, y, z * K); // zoom v px okna: stejný záběr v okně 540×960 i 1080×1920
-    if (game) game.style.filter = 'sepia(0.2) brightness(0.62) contrast(1.1) saturate(0.8)';
+    if (game) game.style.filter = 'sepia(0.08) brightness(1.12) contrast(1.05) saturate(1)';
     const c = { x: cam.x ?? x, y: cam.y ?? y, zoom: cam.zoom ?? z, w: cam.w || 1080, h: cam.h || 1920 };
     // 2) S1: nadpis a @YOU nad prvním tankem v depu (první snímek už ukazuje tank, @YOU i číslo)
     const h1 = $('#tc-h1'); op(h1, t < T.s2 ? 1 : 0); h1.style.transform = `scale(${1 + 0.1 * clamp01(1 - t / 0.25)})`;
@@ -167,5 +169,5 @@ export async function startTankCallReel({ cam, life, soldiers }) {
     const h5 = $('#tc-h5'); op(h5, win(t, T.s6 + 0.05, END - 0.25, 0.12)); h5.style.transform = `scale(${1 + 0.12 * clamp01(1 - (t - T.s6) / 0.25)})`;
     paint({ ...f, black: Math.max(f.black, t > END - 0.4 ? clamp01((t - END + 0.4) / 0.35) * 0.0 : 0) }, 0);
   }
-  window.__reel = { seconds: END, sfx: SFX, frame, ready: true };
+  window.__reel = { seconds: Math.round(END * S), sfx: SFX.map(([a, ...r]) => [a * S, ...r]), frame, ready: true };
 }

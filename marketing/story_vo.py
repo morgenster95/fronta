@@ -48,6 +48,14 @@ SECONDS = 97
 
 # Den 1: co se stalo, závod o Verdel Ridge, Trench Gazette (scénář web/src/reel-day1.js)
 SCRIPTS = {
+    "tankcall": ([
+        [0.4, "Thirty-four soldiers will get a tank."],
+        [2.9, "Twenty-four seats for the Hegemony. Only ten for the Concord."],
+        [6.6, "Comment tank and your side. I draw the crews from new comments."],
+        [10.7, "If your tank burns, your diary writes it down."],
+        [14.4, "Everyone else stays in the trench."],
+        [17.0, "One day only. Comment tank and your side."],
+    ], 20),
     "story": (LINES, SECONDS),
     "day1": ([
         [1.2, "Day one."],

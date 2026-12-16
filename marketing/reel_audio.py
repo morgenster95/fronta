@@ -280,7 +280,7 @@ def counter(dur):
 
 
 # bubny podle scénáře: (začátek, tiché úseky, od kdy dvojitý úder)
-DRUMS = {"tankcall": (0.2, [], 12.6), "story": (11.6, [(50.4, 53.5), (59.8, 63.4)], 63.4), "day1": (11.0, [(41.6, 45.0), (52.4, 55.2)], 55.2)}
+DRUMS = {"tankcall": (0.2, [], 19.6), "story": (11.6, [(50.4, 53.5), (59.8, 63.4)], 63.4), "day1": (11.0, [(41.6, 45.0), (52.4, 55.2)], 55.2)}
 
 
 def drums_of(name):
