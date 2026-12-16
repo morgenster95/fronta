@@ -128,16 +128,17 @@ export async function initRear({ world, anchor, map, theme, tex, anims, openX0, 
     put(f === 0 ? P.truck_heg : P.truck_con, cx0 - 150, dumpY + 20);
 
     // park tanků (až přijdou tanky): tanky čelem k nepříteli, sudy s palivem, bedny, mechanici
-    if (tankPark && f === 0) { // zatím jen Hegemonie (uživatel 12. 12.): tanky stojí a mechanici na nich pracují
+    if (tankPark) { // 16. 12.: obě strany (Hegemonie 3 Eisenwurmy, Concord 5 Alderů); tanky stojí a mechanici na nich pracují
       const tx0 = (W0 + W1) / 2 + (f === 0 ? 520 : -520);
       const tY = Y(330);
-      info.tank = { x: tx0, y: tY, roadY };
+      info[f === 0 ? "tank" : "tankC"] = { x: tx0, y: tY, roadY }; // info.tank = Hegemonie (reel-front34), tankC = Concord
       trample(tx0 - 160, tY - 100, tx0 + 160, tY + 40, 0.42);
       // stopy pásů od parku k cestě
       for (const ox of [-90, 0, 90]) for (let d = 0; d < Math.abs(tY - roadY) - 20; d += 4) { const yy = f === 0 ? tY + 8 + d : tY - 70 - d; g.rect(tx0 + ox - 19, yy, 5, 2).fill({ color: C.d, alpha: 0.45 }).rect(tx0 + ox + 14, yy, 5, 2).fill({ color: C.d, alpha: 0.45 }); }
-      for (let k = 0; k < 3; k++) {
-        put(f === 0 ? P.tank_heg_front : P.tank_con_back, tx0 - 90 + k * 90, tY);
-        idlers.push(actor(base, tx0 - 90 + k * 90 + 30, tY + 6, 'west'));
+      const nT = f === 0 ? 3 : 5, gap = f === 0 ? 90 : 62, x00 = tx0 - ((nT - 1) * gap) / 2;
+      for (let k = 0; k < nT; k++) {
+        put(f === 0 ? P.tank_heg_front : P.tank_con_back, x00 + k * gap, tY);
+        if (f === 0 || k % 2 === 0) idlers.push(actor(base, x00 + k * gap + (f === 0 ? 30 : 26), tY + 6, 'west'));
       }
       put(P.rear_drums, tx0 - 140, tY + 30); put(P.rear_drums, tx0 + 140, tY - 70); put(P.rear_crates, tx0 + 130, tY + 30);
     }
@@ -148,7 +149,7 @@ export async function initRear({ world, anchor, map, theme, tex, anims, openX0, 
     const A = anims[base] || {};
     const pick = (n, d) => A[n]?.[d] || A[n]?.south || A[n]?.north;
     const face = dir === 'east' || dir === 'west' ? dir : (base === 'concord' ? 'north' : 'south');
-    const opts = queue ? [['idle', face === 'east' || face === 'west' ? (base === 'concord' ? 'north' : 'south') : face]] : // fronta u kuchyně: jediná animace, žádné střídání (jiné animace mají jiné snímky a vojáka to nadhazuje o pixely) [['work', dir], ['smoke', 'any'], ['warmhands', 'any'], ['work', dir]];
+    const opts = queue ? [['idle', face === 'east' || face === 'west' ? (base === 'concord' ? 'north' : 'south') : face]] : [['work', dir], ['smoke', 'any'], ['warmhands', 'any'], ['work', dir]]; // fronta u kuchyně: jediná animace, žádné střídání (jiné animace mají jiné snímky a vojáka to nadhazuje o pixely)
     const frames = (n, d) => pick(n, d === 'any' ? (base === 'concord' ? 'north' : 'south') : d) || [tex[base]?.[dir] || tex[base]?.south];
     const a = new AnimatedSprite(frames(...opts[0])); a.anchor.set(0.5, 30 / 32); a.x = Math.round(x); a.y = Math.round(y); a.zIndex = a.y; a.animationSpeed = 0.1; a.play(); layer.addChild(a);
     a._opts = opts; a._k = 0; a._next = 2500 + Math.random() * 5000; a._frames = frames;
