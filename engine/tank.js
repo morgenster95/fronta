@@ -117,7 +117,12 @@ export function tankDay(state, theme, ctx) {
     }
     // těžký tank při blízkém výpadu rozdrtí drát v úseku (bible: „rozdrtí ostnatý drát“); drát se pak musí opravit (wiring party)
     const W = state.battle?.sides?.[e]?.wire;
-    if (close && K.wireCut && W && cs.sector && W[cs.sector] != null) { W[cs.sector] = Math.max(0, W[cs.sector] - K.wireCut); t.wireCut = (t.wireCut || 0) + 1; }
+    if (close && K.wireCut && W && cs.sector && W[cs.sector] != null) {
+      W[cs.sector] = Math.max(0, W[cs.sector] - K.wireCut); t.wireCut = (t.wireCut || 0) + 1;
+      // 16. 12. (uživatel): Eisenwurm nechá v drátu průchod i v sousedních úsecích (R-F13 → R-F12, R-F14)
+      const m = K.wireSide && /^(.*?)(\d+)$/.exec(cs.sector);
+      if (m) for (const d of [-1, 1]) { const k = m[1] + (Number(m[2]) + d); if (W[k] != null) W[k] = Math.max(0, W[k] - K.wireSide); }
+    }
     // zásluhy posádky podle místa v tanku (zvláštní počítadlo tankKills, ne kills: hlavní žebříčky zůstávají pěchotě)
     const credit = creditCrew(C, t, nKill, crushedN, rand);
     const killsOf = new Map();
