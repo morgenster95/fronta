@@ -26,6 +26,7 @@ const CSS = `${BASE}${FX_CSS}
 #tc-cards { position: absolute; left: 50%; top: 56%; transform: translate(-50%, -50%); display: grid; grid-template-columns: repeat(8, 1fr); gap: 9px; opacity: 0; }
 .tc-card { width: 108px; height: 130px; background: #e3d9c3; border: 5px solid #0e0d0c; box-shadow: 6px 6px 0 #0e0d0c; display: flex; align-items: center; justify-content: center; }
 .tc-card.h { border-color: #6f777b; } .tc-card.c { border-color: #7b8a4a; } .tc-card.pick { background: #f0d98c; border-color: #d98f3f; box-shadow: 0 0 0 5px rgba(240,201,140,0.55), 6px 6px 0 #0e0d0c; }
+.tc-card { position: relative; } .tc-card.tanker::after { content: 'TANK'; position: absolute; left: 0; right: 0; bottom: 3px; text-align: center; font-family: 'Silkscreen', monospace; font-size: 18px; color: #8c2a1e; }
 .tc-card img { width: 88px; height: 88px; image-rendering: pixelated; }
 #tc-h2 { top: 17%; font-size: 60px; line-height: 1.1; } #tc-h3 { top: 62%; font-size: 62px; line-height: 1.1; }
 #tc-h4 { top: 64%; font-size: 62px; line-height: 1.1; } #tc-h5 { top: 15%; font-size: 76px; line-height: 1.08; }
@@ -126,12 +127,15 @@ export async function startTankCallReel({ cam, life, soldiers }) {
     });
     const cd = $('#tc-cards'); op(cd, win(t, T.s3 + 1.15, T.s4 - 0.08, 0.1));
     cardEls.forEach((e, i) => {
-      const at = T.s3 + 1.25 + i * 0.008, pk = PICKS.indexOf(i), pickAt = T.s3 + 1.95 + pk * 0.1;
-      const picked = pk >= 0 && t >= pickAt;
+      const at = T.s3 + 1.25 + i * 0.008, pk = PICKS.indexOf(i), pickAt = T.s3 + 1.6 + pk * 0.05;
+      const picked = pk >= 0 && t >= pickAt, m = cardMeta[i], fac = m.h ? 'hegemony' : 'concord', face = m.h ? 'south' : 'north';
       e.classList.toggle('pick', picked);
-      if (picked && !e.dataset.p) { e.dataset.p = 1; e.querySelector('img').src = `${ASSETS}/soldiers/${cardMeta[i].h ? 'hegemony_tanker_south' : 'concord_tanker_north'}.png`; }
-      if (!picked && e.dataset.p) { delete e.dataset.p; e.querySelector('img').src = `${ASSETS}/soldiers/${cardMeta[i].h ? 'hegemony' : 'concord'}${cardMeta[i].role ? '_' + cardMeta[i].role : ''}_${cardMeta[i].h ? 'south' : 'north'}.png`; }
-      const dim = t > T.s3 + 1.95 && pk < 0 ? 0.35 + 0.65 * clamp01(1 - (t - T.s3 - 1.95) / 0.3) : 1;
+      // vylosovaný se na kartě otočí (původní role: jih → západ → sever → východ) a skončí jako tankista čelem k nepříteli
+      const turn = picked ? ['south', 'west', 'north', 'east'][Math.floor((t - pickAt) / 0.1)] : null;
+      const want = !picked ? `${fac}${m.role ? '_' + m.role : ''}_${face}` : turn ? `${fac}${m.role ? '_' + m.role : ''}_${turn}` : `${fac}_tanker_${face}`;
+      if (e.dataset.img !== want) { e.dataset.img = want; e.querySelector('img').src = `${ASSETS}/soldiers/${want}.png`; }
+      e.classList.toggle('tanker', picked && !turn);
+      const dim = t > T.s3 + 1.6 && pk < 0 ? 0.35 + 0.65 * clamp01(1 - (t - T.s3 - 1.6) / 0.3) : 1;
       e.style.opacity = dim;
       e.style.transform = `scale(${t < at ? 0 : picked ? 1 + 0.22 * clamp01(1 - (t - pickAt) / 0.2) : 1})`;
     });
