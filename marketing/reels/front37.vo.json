@@ -1,5 +1,5 @@
 {
- "seconds": 33.1,
+ "seconds": 43.2,
  "voice": "en-GB-RyanNeural",
  "lines": [
   [
@@ -28,24 +28,42 @@
   ],
   [
    11.94,
+   2.91,
+   "With a crew, the Eisenwurm rolls over its own trenches.",
+   "roll"
+  ],
+  [
+   15.1,
+   2.81,
+   "It stops in no man's land and fires at the enemy line.",
+   "fireh"
+  ],
+  [
+   18.16,
+   3.55,
+   "The Alder is light and quick. It fires from its turret.",
+   "alder"
+  ],
+  [
+   21.96,
    4.37,
    "Eighty-two Hegemony soldiers fell today. Seventy-two from Concord.",
    "fell"
   ],
   [
-   16.56,
+   26.58,
    4.88,
    "Patrons of the front now get a frame on their soldier card. It grows with every month.",
    "frame"
   ],
   [
-   21.69,
+   31.71,
    2.38,
    "Two thousand seven hundred and eighty-one hold the line.",
    "hold"
   ],
   [
-   24.32,
+   34.34,
    5.36,
    "Want a tank seat? Comment TANK and your side. Crews are drawn tomorrow.",
    "cta"
