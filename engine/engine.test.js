@@ -1866,12 +1866,14 @@ test('tanky: posádky – 8 míst v Eisenwurmu, 2 v Alderu; los TANK má předno
   assert.ok((s.tankReserve[0] || []).length > 0, 'zbylí přihlášení čekají v záloze');
   // denní tah s tanky: tankisté mají zápis z tanku, ne ze zákopu, a nikdo z nich nemá zásah kulkou
   for (let d = 0; d < 6; d++) dailyTick(s, th, story);
+  const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const tankTpl = Object.keys(story).filter((k) => /^tank(Crew|er)/.test(k)).flatMap((k) => story[k].map((tpl) => new RegExp(esc(tpl).replace(/\\\{[a-zA-Z]+\\\}/g, '.+?'))));
   const crew = s.soldiers.filter((x) => x.archetype === 'tanker' && x.status !== 'fallen');
   assert.ok(crew.length > 0);
   for (const x of crew) {
     const last = x.record.filter((r) => r[0] === s.day).map((r) => r[1]).join(' ');
     if (x.wound) continue;
-    assert.ok(/tank|turret|levers|gun|engine|shell|gears|drove|hull|steel|crew/i.test(last), `tankista @${x.handle} má zápis z tanku: ${last.slice(0, 160)}`);
+    assert.ok(tankTpl.some((rx) => rx.test(last)), `tankista @${x.handle} má zápis z tanku: ${last.slice(0, 160)}`);
     assert.ok(!/Shot by/.test(last), 'tankistu netrefí puškař v zákopu');
   }
   assert.ok(!s.soldiers.some((x) => x.archetype === 'tanker' && (x.hits || 0) > 0 && x.tank && x.hitsBy), 'tankista nestřílí z pušky');
