@@ -982,3 +982,27 @@ Hráči (andrea.valbo) si spletli výběr role: po prvním kliknutí se převele
 - Testy: 2 nové v `engine/engine.test.js` (vypnuto = nic, ochrana 2 dny, náhrada po 1 dni, souboj jen s aktivním nepřítelem, 20 dní obou stran bez nevyplněných proměnných a bez hodiče-oběti). `npm test` 102/102.
 - Audit deníků `node tools/audit-tanks.mjs --days 15 --both`: 0 problémů, 398 smrtí tankem, každá se zápisem; zápisy o tanku 2–4 % živých vojáků denně, svědci 8–23 denně.
 - Ztráty (`sim-edition`, 4 × 20 dní, Den 36): jen Eisenwurm Hegemonie → Concord 111 padlých/den místo ~90 (+23 %), Hegemonie beze změny; obě strany (3 Eisenwurm + 5 Alder) → Hegemonie 102 (+21 %), Concord 103 (+14 %), poražený má víc padlých jen ve 2/4 bězích; zničených tanků 21,8 za 20 dní (Alder ~1 denně).
+
+## 2026-12-16 Tanky: těžký × lehký, posádky, revize celé hry (NÁVRH, VYPNUTO `theme.tanks.enabled = false`, jen větev `claude/focused-johnson-7j3anu`)
+**Pokyn uživatele (16. 12.):** těžký a lehký tank musí být jasně odlišné; Eisenwurm je dražší, víc zabíjí, opravy a náhrada trvají déle; Alder se opravuje rychleji, ale dělá menší ztráty; tank má žít déle; zkontrolovat deníky, tabulky a celý kód.
+**Čísla (`theme.tanks.kinds`):**
+| | Eisenwurm (Hegemonie, 3 ks, 8 mužů) | Alder (Concord, 5 ks, 2 muži) |
+|---|---|---|
+| integrita / ochrana | 100 / první 2 dny se nezničí | 70 / bez ochrany |
+| blízký výpad | 70 % dní (pomalý) | 90 % dní (rychlý) |
+| zabitých za výjezd blízko / z dálky | 6 / 2,5 | 2,6 / 1,0, ale přednostně kulometčíci a odstřelovači (60 %) |
+| drát | rozdrtí 25 % drátu úseku | nic |
+| hod svazkem: šance / škoda | 40 % / 8–13 (silný pancíř) | 30 % / 12–18 (tenký bok) |
+| dělostřelectvo / bahno | 15 % / 6 % | 10 % / 1 % |
+| noční oprava / opotřebení | +5 / −2 % maxima | +10 / −2 % maxima |
+| náhrada po zničení | 2 dny výpadku | 1 den výpadku |
+| model `sim-tank` (medián života) | ~8 dní | ~7 dní |
+**Proč „Alder padá každý den“:** jeden Alder žije v průměru ~7 dní, ale jezdí jich 5 najednou, takže celá flotila ztratí zhruba jeden tank za 1–2 dny. Nepadá jen granátem: zničení skládá několik zásahů (svazky granátů, dělostřelectvo, tank proti tanku, opotřebení, výbuch munice pod 40 %).
+**Posádky (`engine/tank.js` `fillCrews`):** Eisenwurm 8 míst (velitel, řidič, přední střelec, 2 boční střelci, 2 nabíječi, mechanik), Alder 2 (řidič, velitel ve věži). Los komentářem TANK pod náborovým postem (`queue.json` položka s `tanks`, `state.tankCall`, lhůta 24 h, noví hráči mají přednost), zbytek do zálohy `state.tankReserve`, jinak čerství nováčci (první generace, posledních 2 dní). Tankista: `archetype: 'tanker'`, nestřílí z pušky, nechodí na drát, raid, do miny, nezasáhne ho dělo ani plyn, nedá se převelet, nemá postoje. **Den výběru se jen učí** (zápis `tankerChosen`), do boje jde až další den. Zásluhy podle místa (`tankKills`: Eisenwurm přední 40 %, boky 30 + 30 %, přejetí řidiči; Alder velitel). Při zničení tanku: zabit 25 % / 35 % (těžký / lehký), těžce raněn 35 %, zbytek vyskočí; bez tanku čeká v parku (`tankCrewWait`), nový tank přebírá stejnou posádku.
+**Tabulky:** nový žebříček **ARMOUR** (`boards.json` `armour`, jen když jsou tanky zapnuté; web ho ukáže v COMBAT jen s daty), oddělený od KILLS. Zásluhy (`tankKills`, `tankFelled`, místo v tanku) se po smrti uloží do historie rodu (`lifeRecord`). Závod o zabití nepočítá smrt od vlastního tanku (`cause.own`).
+**Noviny:** zpráva o zničení tanku + jedno denní shrnutí za stranu („N Hegemony tanks went out today. X Concord soldiers were killed (Y run over) and Z wounded. The Concord threw K bundles of grenades at the tanks, and H hit.“).
+**Grafika:** šikmé pohledy Concord tanku `tank_con_dir1/3/5/7.png` (PixelLab `rotate_image` z pohledu zepředu a zezadu, 1 generace, `art/cine/tank_con_rot8/`), oba tanky se v náhledu tras otáčejí po 8 směrech. Sprity tankistů `hegemony_tanker_*`, `concord_tanker_*` v atlasu (z `art/cine/tankist_hege|cone_*`).
+**Opravy z revize 16. 12.:** tankista mohl jít na drát, kam se přihlásil před výběrem; kopat minu (DIG); hned v den výběru střílet z tanku; zásluhy a achievement se po smrti ztrácely; pilot i tankista měli na kartě tlačítko převelení, které engine odmítne (tiché selhání).
+**Simulace (`sim-edition`, 4 × 20 dní, stav Den 36, obě strany):** bez tanků ~84 (H) / ~90 (C) padlých denně; s tanky Hegemonie 94,7, Concord 104,7. Od tanku přímo: Concord ztrácí 13,4 zabitých denně (Eisenwurmy), Hegemonie 10,8 (Aldery), přejetí ~0,8 denně; zničeno 14,8 tanků za 20 dní (8 tanků). **Audit deníků** (`node tools/audit-tanks.mjs --days 15 --both`): 0 problémů, každá smrt tankem má zápis, žádný hodič není obětí, tankisté nemají zápisy ze zákopu. `npm test` 103/103.
+**Denní strop smrtí** (`battle.maxDeaths`, 25 % strany za den): jen pojistka proti chybě v kódu, v běžném dni se ho nic nedotkne (~100 padlých z ~1400); doporučení nechat.
+**Zbývá (čeká na uživatele):** vykreslení skutečných tanků ze `state.tanks` na mapě (trasa podle `t.trail`), sprite vraku (PixelLab, nejdřív náhled), post náboru TANK do fronty, zveřejnění medailí, zapnutí příznaku.

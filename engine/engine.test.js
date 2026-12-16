@@ -1807,8 +1807,10 @@ test('tanky: vypnuté nic nedělají; ochrana těžkého tanku 2 dny; náhrada t
   T.tankNight(st, th, 2); heal();
   const r = T.tankDay(st, th, ctx(3));
   assert.ok(st.tanks.every((t) => t.st === 'wreck' && t.destroyedDay === 3), 'třetí den: dělostřelectvo je zničí');
-  assert.equal(r.news.length, 3);
-  assert.ok(r.news.every((n) => /by a shell/.test(n.text)), 'bez nepřátelského tanku souboj tanků není (pTank = 1, ale Concord nemá aktivní tank)');
+  const ko = r.news.filter((n) => /knocked out/.test(n.h));
+  assert.equal(ko.length, 3);
+  assert.ok(r.news.filter((n) => /tanks at the front/.test(n.h)).length <= 1, 'denní shrnutí nejvýš jedno za stranu');
+  assert.ok(ko.every((n) => /by a shell/.test(n.text)), 'bez nepřátelského tanku souboj tanků není (pTank = 1, ale Concord nemá aktivní tank)');
   const names = st.tanks.map((t) => t.name);
   T.tankNight(st, th, 3);
   assert.ok(st.tanks.every((t) => t.st === 'wreck'), 'den 4 = den výpadku');

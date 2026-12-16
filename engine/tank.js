@@ -207,6 +207,14 @@ export function tankDay(state, theme, ctx) {
       t.dmgDay = {};
     }
   }
+  // Gazette: jedno shrnutí za stranu (čísla dne; zničení má vlastní zprávu výš)
+  theme.factions.forEach((_, f) => {
+    const e = 1 - f, S = ctx.stats[e].tank, n = state.tanks.filter((t) => t.f === f && t.born <= day && (t.st === 'active' || t.destroyedDay === day)).length;
+    if (!S || !n || !(S.kills || S.hurt)) return;
+    const pl = (k, one, many) => `${k} ${k === 1 ? one : many}`;
+    out.news.push({ day, kind: 'tank', h: `${ctx.short(f)} tanks at the front`,
+      text: `${pl(n, `${ctx.short(f)} tank`, `${ctx.short(f)} tanks`)} went out today. ${pl(S.kills, `${ctx.short(e)} soldier was`, `${ctx.short(e)} soldiers were`)} killed${S.crush ? ` (${S.crush} run over)` : ''} and ${S.hurt} wounded. The ${ctx.short(e)} threw ${pl(S.throws, 'bundle of grenades', 'bundles of grenades')} at the tanks, and ${S.hits} hit.` });
+  });
   return out;
 }
 
