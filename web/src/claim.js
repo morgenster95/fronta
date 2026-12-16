@@ -166,6 +166,13 @@ export async function sendMove(owner, friend, day) {
   return true;
 }
 
+// Žádost o místo v tanku (16. 12.): „ON:den“ / „OFF:den“ do profilu majitele; smyčka vojáka zapíše do čekárny tankistů (engine/tank.js wishTank).
+export async function sendTankWish(owner, on, day) {
+  const { getFirestore, doc, setDoc, serverTimestamp } = await import('firebase/firestore');
+  await setDoc(doc(getFirestore(owner.app), 'profiles', owner.user.uid), { tankWish: `${on ? 'ON' : 'OFF'}:${day}`, updatedAt: serverTimestamp() }, { merge: true });
+  return true;
+}
+
 // Dopis domů (retence): zapíše den války do profilu majitele; smyčka ho přijme jen pro právě běžící den a voják má další noc o 15 % menší riziko zranění.
 // Jeden zápis na hráče a den (~100–1000 zápisů denně, limit Firestore Spark je 20 000).
 export async function sendLetter(owner, day) {

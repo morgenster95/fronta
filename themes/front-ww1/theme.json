@@ -1347,6 +1347,7 @@
   "tanks": {
     "_note": "Tanky (docs/MECHANICS.md 2026-12-15, NASAZENO 16. 12.). Čísla naladěná v tools/sim-tank.mjs: Eisenwurm životnost ~8 dní, Alder ~4 dny. sides[f] = frakce (0 Hegemonie, 1 Concord), on:false = zatím nefunguje (Concord: nejdřív sprity). replaceDays = dny výpadku, než přijede náhrada; wreckDays = jak dlouho zůstane vrak na mapě.",
     "enabled": true,
+    "wishButton": false,
     "sides": [{ "kind": "heavy", "n": 3 }, { "kind": "light", "n": 5 }],
     "names": { "heavy": "Eisenwurm", "light": "Alder" },
     "replaceDays": 1,

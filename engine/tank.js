@@ -285,6 +285,7 @@ function makeTanker(s, t, pos, day) {
   s.roleWish = null; s.pendingRole = null; s.stance = null;
   s.tank = { f: t.f, slot: t.slot, pos };
   s.tankerDay = day;
+  delete s.tankWish; // splněná žádost
   return { pos, id: s.id, gen: s.generation || 1, handle: s.handle };
 }
 const fitForSeat = (s, f) => aliveS(s) && s.faction === f && s.status === 'active' && !s.wound && !['officer', 'pilot', 'tanker'].includes(s.archetype);
@@ -305,9 +306,22 @@ export function addTankApp(state, { commentId, userId, handle, faction, text, th
   if (!key) return false;
   if (C.apps[key]) return false;
   C.apps[key] = { f: faction, handle: handle ? String(handle).toLowerCase() : null };
-  const s = theme && story?.tankApplied ? state.soldiers.find((x) => x.handle === C.apps[key].handle) : null; // zápis „přihlásil se, čeká na rozhodnutí štábu“; vybraný dostane až zítra tankerChosen
-  if (s) addEntry(s, state.day, eventEntry('tankApplied', s, state.day, theme, story, {}));
+  const s = C.apps[key].handle ? state.soldiers.find((x) => x.handle === C.apps[key].handle) : null;
+  if (s && canWish(s)) s.tankWish ??= state.day; // 16. 12.: komentář = stejná žádost jako tlačítko na kartě (čekárna tankistů)
+  if (s && theme && story?.tankApplied) addEntry(s, state.day, eventEntry('tankApplied', s, state.day, theme, story, {})); // zápis „přihlásil se, čeká na rozhodnutí štábu“
   return true;
+}
+
+// Čekárna tankistů (16. 12., uživatel): žádost z karty (tlačítko) i komentář TANK. Voják slouží dál ve své roli;
+// když v tanku jeho strany padne tankista (místo se uvolní jen smrtí), ráno se losuje z čekárny. Vybraný jde do tanku, ostatní čekají dál.
+// Tankista se zpět převelet nedá. Žádost dědí nástupce z rodu, při přechodu ke druhé straně zaniká.
+export const canWish = (s) => aliveS(s) && !['officer', 'pilot', 'tanker'].includes(s.archetype);
+export function wishTank(state, s, on) {
+  if (!on) { const had = s.tankWish != null; delete s.tankWish; return had ? 'cancelled' : 'none'; }
+  if (!canWish(s)) return s.archetype === 'tanker' ? 'tanker' : 'role';
+  if (s.tankWish != null) return 'already';
+  s.tankWish = state.day;
+  return 'ok';
 }
 
 // ranní obsazení míst: los z přihlášek (po lhůtě; noví hráči dřív) (nevybraní nic). Vrací počet obsazených míst.
@@ -322,15 +336,17 @@ export function fillCrews(state, theme, day, now = null, story = null) {
   const named = [];
   for (let f = 0; f < theme.factions.length; f++) {
     const seats = state.tanks.filter((t) => t.f === f).flatMap((t) => seatsOf(C, t).map((pos, i) => ({ t, i, pos })).filter(({ t, i }) => !t.crew[i]));
-    if (!seats.length && !callDue) continue;
+    if (!seats.length) continue;
     const r = rngFor(theme.id, 'crew', day, f);
+    const wishers = state.soldiers.filter((s) => s.tankWish != null && fitForSeat(s, f));
     let pool = [];
-    if (callDue) { // přihlášky: noví hráči (narukovali od otevření náboru, první generace) mají přednost, ostatní po nich
-      const apps = Object.values(T.apps).filter((a) => a.f === f).map((a) => find(a.handle)).filter((s) => s && fitForSeat(s, f));
+    if (callDue) { // první los: přihlášky z komentářů i z karty; noví hráči (narukovali od otevření náboru, první generace) mají přednost, ostatní po nich
+      const apps = [...new Set([...Object.values(T.apps).filter((a) => a.f === f).map((a) => find(a.handle)).filter((s) => s && fitForSeat(s, f)), ...wishers])];
       const fresh = apps.filter((s) => (s.generation || 1) === 1 && (s.enlisted ?? -99) >= (T.openDay ?? day) - 1);
       const rest = apps.filter((s) => !fresh.includes(s));
       pool = [...shuffle(fresh, r), ...shuffle(rest, r)];
-    }
+    } else if (state.tankDrawn != null && !T) pool = shuffle(wishers, r); // po prvním losu: uvolněné místo (padlý tankista) doplní los z čekárny; dokud běží nábor, čeká se na něj
+
     for (const seat of seats) {
       const s = pool.shift();
       if (!s) break;
@@ -339,7 +355,7 @@ export function fillCrews(state, theme, day, now = null, story = null) {
       named.push({ f, s, t: seat.t, pos: seat.pos });
     }
   }
-  if (callDue) state.tankCall = null;
+  if (callDue) { state.tankCall = null; state.tankDrawn ??= day; }
   for (let f = 0; f < theme.factions.length; f++) {
     const n = named.filter((x) => x.f === f);
     if (!n.length) continue;

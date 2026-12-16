@@ -1,6 +1,6 @@
 // DOM vrstva: počty, hledání @handle, karta vojáka se služebním záznamem, panel „Enlist“, sdílení.
 import { shardOf } from '../../engine/roster.js';
-import { startClaim, sendTransfer, sendMove, sendLetter, sendSignup, sendStance, signInAsOwner, myAccount, signOutHere, signInHere, warmAuth } from './claim.js';
+import { startClaim, sendTransfer, sendMove, sendTankWish, sendLetter, sendSignup, sendStance, signInAsOwner, myAccount, signOutHere, signInHere, warmAuth } from './claim.js';
 import { shareCard } from './share.js';
 import { paperTexture, tornClip } from './paper.js';
 import { initValley } from './valley.js';
@@ -347,6 +347,7 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
       $('card-claim').hidden = true;
       $('card-transfer').hidden = true;
       $('card-move').hidden = true;
+      $('card-tank').hidden = true;
       $('card-transfer-box').hidden = true;
       $('card-transfer-box').innerHTML = '';
       $('card-account').hidden = true;
@@ -384,6 +385,7 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
     // převelení: jen převzatý voják, ne důstojník
     $('card-transfer').hidden = true;
     $('card-move').hidden = true;
+    $('card-tank').hidden = true;
     $('card-transfer-box').hidden = true;
     $('card-transfer-box').innerHTML = '';
     $('card-account').hidden = true;
@@ -396,6 +398,8 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
     if (!rec) return;
     $('card-transfer').onclick = () => openTransfer(s, rec);
     $('card-move').onclick = () => openMove(s, rec);
+    $('card-tank').onclick = () => openTank(s, rec);
+    $('card-tank').textContent = tankWished(s, rec) ? 'Tank seat requested \u2713' : 'Request a tank seat';
     $('card-unit').textContent = rec.lead ? `${rec.unit} · ${rec.lead}` : rec.unit; // 11. 12.: „leads the 2nd Squad“
     $('card-sector').textContent = `${rec.sector} · ${theme.lines[rec.line] ?? rec.line}`;
     $('card-enlisted').textContent = dayLabel(rec.enlisted);
@@ -546,7 +550,8 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
     const h = a?.handle;
     if (h) house.setMe(h); // přihlášený hráč: jeho rod (pamětní listina „My house“, žebříčky „You“)
     $('card-transfer').hidden = !(s.claimed && s.archetype?.id !== 'officer' && !s.archetype?.special && h && h === s.handle); // 16. 12.: pilot a tankista se převelet nedají (engine requestTransfer), tlačítko by tiše selhalo
-    $('card-move').hidden = !(s.claimed && s.status !== 4 && h && h === s.handle); // status je číslo (4 = padl): dřív porovnání s textem tlačítko skrylo vždy
+    $('card-move').hidden = !(s.claimed && s.status !== 4 && h && h === s.handle);
+    $('card-tank').hidden = !(roster.tankWishOn && s.claimed && s.status !== 4 && h && h === s.handle && !['officer', 'pilot', 'tanker'].includes(s.archetype?.id)); // 16. 12.: čekárna tankistů (jen žádost, voják zůstává ve své roli) // status je číslo (4 = padl): dřív porovnání s textem tlačítko skrylo vždy
     // dopis domů: jen majitel, jednou za den (denně znovu; kdo ho neodešle, buff nemá)
     const L = $('card-letter'), mine = !!(h && h === s.handle && s.status !== 4); // status je číslo: 0 na linii, 1 raněn, 2 nezvěstný, 3 zajat, 4 padl
     L.hidden = !mine;
@@ -697,6 +702,31 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
         `<p class="muted">It happens ${when(wait)}. After that you cannot change role again for 7 days, so choose carefully.</p>` +
         `<button class="role" data-act="go" data-role="${esc(b.dataset.role)}" data-name="${esc(nm)}"><b>Yes, transfer me to ${esc(nm)}</b></button>` +
         `<button class="role" data-act="back"><b>No, go back</b></button>`;
+    };
+    box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  // čekárna tankistů (16. 12.): žádost zůstává, dokud se neuvolní místo v tanku (padlý tankista) a los ji nevybere; web vysvětlí vše hned, do deníku nic
+  const tankLocal = (s) => { try { return localStorage.getItem(`tank:${s.handle}`); } catch { return null; } };
+  const tankWished = (s, rec) => { const l = tankLocal(s); return l ? l.startsWith('ON') : rec?.tankWish != null; };
+  async function openTank(s, rec) {
+    const box = $('card-transfer-box');
+    const on = tankWished(s, rec);
+    const owner = await signInAsOwner(s, toast).catch(() => null);
+    if (!owner || $('card-name').dataset.handle !== s.handle) return;
+    box.innerHTML = on
+      ? `<h3>You are on the tank list</h3><p class="muted">${rec?.tankWish != null ? `Since Day ${dayNo(rec.tankWish)}. ` : ''}You keep your post and role. When a tank crewman on your side falls, the staff draws his replacement from this list at the morning edition. If you fall first, the next soldier of your family keeps the request.</p><button id="tank-go" class="role"><b>Take me off the tank list</b></button>`
+      : '<h3>Request a tank seat</h3><p class="muted">Your name goes on your side\u2019s tank list. You keep your post and your role for now. A seat opens only when a tank crewman falls. Then the staff draws a new crewman from the list at the morning edition. If you are drawn, you leave the trench for the tank and stay in the crew: tank crews are never transferred back. If you fall first, the next soldier of your family keeps the request.</p><button id="tank-go" class="primary">Put me on the tank list</button>';
+    box.hidden = false;
+    $('tank-go').onclick = async () => {
+      $('tank-go').disabled = true;
+      const ok = await sendTankWish(owner, !on, roster.day).catch(() => false);
+      if (!ok) { $('tank-go').disabled = false; toast('Orders could not be sent. Try again.'); return; }
+      try { localStorage.setItem(`tank:${s.handle}`, `${on ? 'OFF' : 'ON'}:${roster.day}`); } catch { /* bez úložiště */ }
+      $('card-tank').textContent = on ? 'Request a tank seat' : 'Tank seat requested \u2713';
+      box.innerHTML = on ? '<p><b>Request withdrawn.</b> You stay where you are. The front reads orders every 5 minutes.</p>'
+        : '<p><b>Request received.</b> The front reads orders every 5 minutes. Your role does not change now. Nothing goes in your diary unless you are picked for a tank.</p>';
+      toast(on ? 'Taken off the tank list' : 'On the tank list');
     };
     box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }

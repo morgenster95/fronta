@@ -1021,3 +1021,10 @@ Hráči (andrea.valbo) si spletli výběr role: po prvním kliknutí se převele
 - **Přihlášený** dostane do deníku jen zápis `tankApplied` („čeká na rozhodnutí štábu“), roli nemění. **Vybraný** (los, noví hráči dřív): role tankisty, zápis `tankerChosen` a jede týž den. **Nevybraný nedostane nic**, zůstává v původní roli. **Žádná záloha** (`tankReserve` zrušena) a žádné automatické doplňování z nováčků (`autoCrew`, `recruitDays` zrušeny); uvolněná místa zůstanou prázdná do dalšího náboru.
 - Tank bez posádky stojí v tankovém parku. Míst je 24 (Hegemonie, 3 × 8) a 10 (Concord, 5 × 2).
 - V novinách se při zničení tanku jména posádky neuvádějí (jen název tanku); text reelu nesmí slibovat jméno v Gazette.
+
+### 2026-12-16 (doplněk 3) Čekárna tankistů: žádost z karty, doplnění jen po smrti (NASAZENO v enginu, tlačítko VYPNUTÉ `tanks.wishButton`)
+- **Rozhodnutí uživatele:** jeden seznam pro komentář TANK i tlačítko na kartě „Request a tank seat“ (`s.tankWish` = den žádosti). Voják zůstává ve své roli, nic se nepřevádí.
+- **Místo se uvolní jen smrtí tankisty** (tankista nemůže být nezvěstný ani zajatý; raněný si místo drží). Tankisté jsou v pancíři: palba z úseku, dělo, mina, raid ani nezvěstnost se jich netýkají; raní je jen zničení tanku (`crewFate`).
+- **První los** (komentáře po `minHours`): přihlášky z komentářů + čekárna, noví hráči dřív. Potom `state.tankDrawn` a každé ráno: volné místo → los z čekárny téže strany (jen aktivní, nezraněný, ne důstojník/pilot/tankista). Vybraný: role tankisty + `tankerChosen`, žádost zaniká; ostatní čekají dál. Dokud běží nábor (nebo před prvním losem), z čekárny se nedoplňuje.
+- **Žádost dědí nástupce z rodu**, `switchFaction` ji ruší, tankista se zpět převelet nedá.
+- **Web:** tlačítko jen pro majitele živého vojáka (ne důstojník, pilot, tankista), text vysvětlí vše hned; zápis `profiles.tankWish = "ON:den" | "OFF:den"` (pravidla Firestore), smyčka ho vyřídí jednou (`tankWishSeen`); do deníku nic. Soupiska: `tankWish` ve shardu, `roster.tankWishOn` podle `theme.tanks.wishButton`.

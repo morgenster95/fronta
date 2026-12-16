@@ -1894,6 +1894,43 @@ test('tanky: posádky – 8 míst v Eisenwurmu, 2 v Alderu; los TANK má předno
   assert.equal(shotAsTanker, 0, 'tankista nestřílí z pušky (zásahy z doby v zákopu mu zůstávají)');
 });
 
+test('tanky: čekárna (16. 12.) – žádost z karty i komentáře, před prvním losem se nedoplňuje, uvolněné místo po smrti doplní los, nástupce žádost dědí', async () => {
+  const T = await import('./tank.js');
+  const S = await import('./soldier.js');
+  const th = structuredClone(theme);
+  th.tanks.enabled = true;
+  const s = emptyState(th);
+  for (let i = 0; i < 200; i++) applyComment(s, { id: `w${i}`, userId: `wu${i}`, username: `wish${i}`, text: i % 2 ? 'CONCORD' : 'HEGEMONY' }, th, story, map);
+  T.ensureTanks(s, th, s.day);
+  const heg = s.soldiers.filter((x) => x.faction === 0);
+  assert.equal(T.wishTank(s, heg[0], true), 'ok');
+  assert.equal(T.wishTank(s, heg[0], true), 'already');
+  assert.equal(heg[0].archetype !== 'tanker', true, 'žádost voják nepřevelí');
+  assert.equal(T.fillCrews(s, th, s.day, Date.now(), story), 0, 'před prvním losem (bez náboru) se z čekárny nedoplňuje');
+  T.openTankCall(s, { mediaId: 'mw', openedAt: '2026-01-01T00:00:00Z', minHours: 24 });
+  for (const x of s.soldiers.slice(0, 80)) T.addTankApp(s, { commentId: `kw${x.id}`, userId: x.id, handle: x.handle, faction: x.faction, text: 'TANK', theme: th, story });
+  assert.ok(s.soldiers.slice(0, 80).every((x) => x.tankWish != null || !T.canWish(x)), 'komentář TANK = stejná žádost jako tlačítko');
+  assert.equal(T.fillCrews(s, th, s.day, Date.parse('2025-12-31T00:00:00Z'), story), 0, 'dokud běží nábor, nedoplňuje se');
+  const first = T.fillCrews(s, th, s.day, Date.parse('2026-01-03T00:00:00Z'), story);
+  assert.equal(first, 24 + 10);
+  assert.ok(heg[0].archetype === 'tanker' || heg[0].tankWish != null, 'žádost z karty byla v prvním losu');
+  const waiting = s.soldiers.filter((x) => x.tankWish != null);
+  assert.ok(waiting.length > 0 && waiting.every((x) => x.archetype !== 'tanker'), 'nevybraní čekají dál ve své roli');
+  // padlý tankista uvolní místo, ráno ho doplní los z čekárny jeho strany
+  const heavy = s.tanks.find((t) => t.kind === 'heavy');
+  const dead = s.soldiers.find((x) => x.id === heavy.crew[2].id);
+  S.fallSoldier(dead, s.day, 'tank');
+  const pool0 = waiting.filter((x) => x.faction === 0).length;
+  assert.equal(T.fillCrews(s, th, s.day + 1, Date.now(), story), pool0 > 0 ? 1 : 0);
+  if (pool0 > 0) { const nu = s.soldiers.find((x) => x.id === heavy.crew[2].id); assert.equal(nu.archetype, 'tanker'); assert.equal(nu.faction, 0); assert.equal(nu.tankWish, undefined); }
+  // nástupce žádost dědí; tankista žádat nemůže; přechod ke druhé straně žádost ruší
+  const w = s.soldiers.find((x) => x.tankWish != null);
+  S.fallSoldier(w, s.day, 'line');
+  const heir = S.heir(w, s.day, th, story, new Set());
+  assert.equal(heir.tankWish, w.tankWish);
+  assert.equal(T.wishTank(s, s.soldiers.find((x) => x.archetype === 'tanker'), true), 'tanker');
+});
+
 test('web: každý zdrojový soubor web/src má platnou syntaxi (16. 12.: rozbitý rear.js se k nikomu nedostal jen náhodou)', async () => {
   const { execFileSync } = await import('node:child_process');
   for (const f of fs.readdirSync(new URL('../web/src/', import.meta.url)).filter((n) => n.endsWith('.js'))) {

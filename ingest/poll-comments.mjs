@@ -15,7 +15,7 @@ import path from 'node:path';
 import { ROOT, loadTheme, loadMap, loadState, saveState, writePublic } from '../tools/lib.mjs';
 import { addShell } from '../engine/shells.js';
 import { addPilotApp, undoPilots, restorePilot } from '../engine/pilots.js';
-import { addTankApp } from '../engine/tank.js';
+import { addTankApp, wishTank } from '../engine/tank.js';
 import { addEntry } from '../engine/soldier.js';
 import { grantDog, revokeDog, renameDog } from '../engine/dog.js';
 import { awardFirstThousand, inheritMedals, switchFaction, grantSupport, grantStar, revokeStar, rewriteSupport, rewriteMine, backfillKills, linkSupport, grantTitle, lateVote, applyComment, parseComment, requestTransfer, moveToFriend, applyTransfers, parseRole, wishRole, roleReply, findOwnSoldier, TAKEN } from '../engine/roster.js';
@@ -643,6 +643,11 @@ async function main() {
           const r = kind === 'RAID' ? joinRaid(state, s) : kind === 'WIRE' ? joinWiring(state, s, theme) : joinGas(state, s);
           console.log(`🔘 přihláška (web) ${kind} @${s.handle}: ${r}`);
         }
+      }
+      // žádost o místo v tanku z karty (16. 12.): „ON:den“ / „OFF:den“, každá se vyřídí jednou (čekárna tankistů, engine/tank.js); do deníku nic
+      if (typeof p.tankWish === 'string' && /^(ON|OFF):\d{1,5}$/.test(p.tankWish) && s.tankWishSeen !== p.tankWish && s.status !== 'fallen') {
+        s.tankWishSeen = p.tankWish;
+        console.log(`🛡 tank (web) @${s.handle} ${p.tankWish}: ${wishTank(state, s, p.tankWish.startsWith('ON'))}`);
       }
       // dobrovolník na výpravu z webu (tlačítko Volunteer), platí jen pro právě otevřenou výpravu
       if (typeof p.volunteer === 'string' && p.volunteer === state.valley?.open?.id) console.log(`⚑ výprava (web) @${s.handle}: ${volunteer(state, theme, s, 'web').reason}`);

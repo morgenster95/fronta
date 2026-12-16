@@ -381,6 +381,7 @@ export function switchFaction(state, theme, map, handle, faction) {
   const from = theme.factions[s.faction].name.replace(/^The /, '');
   const to = theme.factions[faction].name.replace(/^The /, '');
   if (s.archetype === 'pilot' || s.archetype === 'tanker') { s.archetype = s.prevRole || 'rifleman'; delete s.prevRole; delete s.tank; delete s.tankerDay; } // 16. 12.: pilot/tankista nesmí létat a jezdit za stranu, kterou opustil (místo se uvolní, pilotSoldier/crewSoldier ho už nevrátí)
+  delete s.tankWish; // žádost o tank platila pro tanky staré strany
   s.faction = faction;
   s.pos = null; // staré stanoviště patřilo druhé frontě
   s.slot = null;
@@ -874,6 +875,7 @@ export function buildPublic(state, theme) {
     battle: battlePublic(state, theme),
     orders: (state.orders || []).filter((o) => state.day + 1 <= o.to).map(({ faction, kw, label, from, to, ruined, tankX }) => ({ faction, kw, label, from, to, ...(ruined ? { ruined } : {}), ...(tankX != null ? { tankX } : {}) })),
     pilots: pilotsPublic(state), // piloti stran pro web (letadlo nad frontou)
+    ...(theme.tanks?.enabled && theme.tanks.wishButton ? { tankWishOn: true } : {}), // 16. 12.: tlačítko „Request a tank seat“ na kartě (zapnout až po nasazení pravidel Firestore)
     ...(theme.tanks?.enabled ? { tanks: tanksPublic(state, theme) } : {}), // 16. 12.: tanky na mapě (dnešní nájezdový uzel, vraky); bez tanků se nic nepřidá
     third: state.third || null, // vrak třetí mocnosti (3. 12.): kouřící letadlo v zemi nikoho na mapě
     signups: theme.signupButtons ? { ...(state.raid?.open ? { RAID: state.raid.open.day } : {}), ...(state.wiring?.open ? { WIRE: state.wiring.open.day } : {}), ...(state.gas?.open ? { MASK: state.gas.open.day } : {}), ...(state.pilotCall ? { PILOT: state.day } : {}) } : {}, // vypnuto, dokud nejsou nasazená pravidla Firestore (theme.signupButtons); otevřené přihlášky (tlačítko na kartě, 4. 12.): druh → den otevření
@@ -929,6 +931,7 @@ export function buildPublic(state, theme) {
       xp: Math.round(s.xp || 0), level: theme.battle ? levelOf(theme, s).name : null, // zkušenosti a úroveň (karta vojáka, 5. 12.)
       kills: s.kills || 0, // zabití v tomto životě (karta vojáka a House; dřív chybělo ve shardu, proto 0)
       wiring: s.wiring || 0,
+      tankWish: s.tankWish != null ? s.tankWish : null, // 16. 12.: čeká na místo v tanku (karta ukáže stav žádosti)
       stance: s.stance || null, // denní postoj (9. 12.): záložka Orders na kartě majitele
       // rod: kolikátá generace, odkud v deníku začíná, vztah k předchozímu, vlastní čísla této generace
       generation: s.generation || 1,

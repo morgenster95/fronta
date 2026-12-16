@@ -299,6 +299,7 @@ export function heir(s, day, theme, story, today = null) {
   n.name = displayName(n);
   n.relation = pick(rand, story.relations);
   n.record.push([day, eventEntry('heir', n, day, theme, story, { relation: n.relation, prevName: prev.name }, today)]);
+  if (s.tankWish != null) n.tankWish = s.tankWish; // 16. 12.: žádost o místo v tanku zůstává rodu (čekárna tankistů, engine/tank.js)
   // pes rodu (Trench Dog, engine/dog.js) zůstává s rodinou
   if (s.dog) {
     n.dog = { ...s.dog };
