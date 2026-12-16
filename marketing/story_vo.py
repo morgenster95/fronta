@@ -50,11 +50,11 @@ SECONDS = 97
 SCRIPTS = {
     "tankcall": ([
         [0.4, "Thirty-four soldiers will get a tank."],
-        [2.9, "Twenty-four seats for the Hegemony. Only ten for the Concord."],
-        [6.6, "Comment tank and your side. I draw the crews from new comments."],
+        [2.9, "Twenty-four seats for the Hegemony. Ten for the Concord."],
+        [6.6, "Comment tank and your side. I will draw the crews."],
         [10.7, "If your tank burns, your diary writes it down."],
         [14.4, "Everyone else stays in the trench."],
-        [17.0, "One day only. Comment tank and your side."],
+        [16.9, "Comment tank and your side."],
     ], 20),
     "story": (LINES, SECONDS),
     "day1": ([

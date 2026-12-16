@@ -111,7 +111,7 @@ export async function startTankCallReel({ cam, life, soldiers }) {
     else if (t < T.s6) { x = hRef.x; y = hRef.y - 10; z = 4 - 2.7 * u(T.s5, T.s6 - 0.2); }
     else { x = dep ? dep.x - 70 : hRef.x; y = dep ? dep.y - 20 : hRef.y; z = 7; }
     cam.set(x, y, z * K); // zoom v px okna: stejný záběr v okně 540×960 i 1080×1920
-    if (game) game.style.filter = 'sepia(0.08) brightness(1.12) contrast(1.05) saturate(1)';
+    if (game) game.style.filter = 'sepia(0.08) brightness(0.88) contrast(1.05) saturate(1)';
     const c = { x: cam.x ?? x, y: cam.y ?? y, zoom: cam.zoom ?? z, w: cam.w || 1080, h: cam.h || 1920 };
     // 2) S1: nadpis a @YOU nad prvním tankem v depu (první snímek už ukazuje tank, @YOU i číslo)
     const h1 = $('#tc-h1'); op(h1, t < T.s2 ? 1 : 0); h1.style.transform = `scale(${1 + 0.1 * clamp01(1 - t / 0.25)})`;
