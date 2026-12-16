@@ -1864,7 +1864,7 @@ test('tanky: posádky – 8 míst v Eisenwurmu, 2 v Alderu; los TANK má předno
   assert.deepEqual(light.crew.map((c) => c.pos), ['driver', 'commander']);
   const tanker = s.soldiers.find((x) => x.id === heavy.crew[0].id);
   assert.equal(tanker.archetype, 'tanker');
-  assert.ok(tanker.record.some((r) => /picked for the tanks|tank list/.test(r[1])), 'tankista má zápis o výběru');
+  assert.ok(tanker.record.some((r) => story.tankerChosen.some((tpl) => new RegExp(tpl.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{[a-zA-Z]+\}/g, '.+?')).test(r[1]))), 'tankista má zápis o výběru');
   assert.ok((s.tankReserve[0] || []).length > 0, 'zbylí přihlášení čekají v záloze');
   // denní tah s tanky: tankisté mají zápis z tanku, ne ze zákopu, a nikdo z nich nemá zásah kulkou
   let shotAsTanker = 0;
