@@ -25,6 +25,7 @@ export function lifeRecord(s) {
     cause: s.cause || { kind: 'line' }, relation: s.relation || null,
     medals: s.medals || [], titles: s.titles || [], scars: s.scars || 0, wounds: s.woundsTaken || 0,
     treated: s.treated || 0, raids: s.raids || 0, sector: s.sector || null, xp: Math.round(s.xp || 0), hits: s.hits || 0, kills: s.kills || 0,
+    ...(s.tankKills ? { tankKills: s.tankKills } : {}), ...(s.tankFelled?.length ? { tankFelled: s.tankFelled } : {}), ...(s.tank ? { tank: s.tank } : {}), // tanky (engine/tank.js): zásluhy zůstanou v historii rodu
     rec: [s.recFrom || 0, s.record.length], // rozsah zápisů této generace v deníku rodu
     last: s.record.at(-1)?.[1] || null,
   };

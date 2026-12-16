@@ -2102,5 +2102,25 @@
   "north-west": "leader_hale_north-west.png",
   "west": "leader_hale_west.png",
   "south-west": "leader_hale_south-west.png"
+ },
+ "hegemony_tanker": {
+  "south": "hegemony_tanker_south.png",
+  "south-east": "hegemony_tanker_south-east.png",
+  "east": "hegemony_tanker_east.png",
+  "north-east": "hegemony_tanker_north-east.png",
+  "north": "hegemony_tanker_north.png",
+  "north-west": "hegemony_tanker_north-west.png",
+  "west": "hegemony_tanker_west.png",
+  "south-west": "hegemony_tanker_south-west.png"
+ },
+ "concord_tanker": {
+  "south": "concord_tanker_south.png",
+  "south-east": "concord_tanker_south-east.png",
+  "east": "concord_tanker_east.png",
+  "north-east": "concord_tanker_north-east.png",
+  "north": "concord_tanker_north.png",
+  "north-west": "concord_tanker_north-west.png",
+  "west": "concord_tanker_west.png",
+  "south-west": "concord_tanker_south-west.png"
  }
 }

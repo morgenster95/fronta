@@ -742,6 +742,7 @@ export function leaderboards(state, theme, n = 20) {
     kills: top(live, (s) => s.kills || 0),
     houseKills: top(state.soldiers, (s) => killedBy.get(s.handle) || 0),
     deaths: top(state.soldiers, (s) => (s.fallen || []).length + (s.status === 'fallen' ? 1 : 0)),
+    ...(theme?.tanks?.enabled ? { armour: top(live, (s) => s.tankKills || 0) } : {}), // 16. 12.: zabití z tanku podle místa v tanku (engine/tank.js), zvlášť od KILLS; bez tanků se nic nepřidá
     totals: {
       kills: (theme?.factions || [0, 1]).map((_, f) => state.soldiers.filter((s) => s.faction === f).reduce((a, s) => a + (killedBy.get(s.handle) || 0), 0)),
       deaths: (theme?.factions || [0, 1]).map((_, f) => state.soldiers.filter((s) => s.faction === f).reduce((a, s) => a + (s.fallen || []).length + (s.status === 'fallen' ? 1 : 0), 0)),

@@ -16,14 +16,14 @@ export async function initTankRoutes({ world, map, soldiers, anims, rearInfo, li
   const T = map.tile, H = map.H * T;
   const load = (n) => loadTexture(`/assets/props/${n}.png`).catch(() => null);
   const names = ['tank_heg_front_drive', 'tank_heg_front_fire', 'tank_heg_side_drive_v10', 'tank_heg_side_fire_v10', 'tank_heg_back_drive_v10', 'tank_heg_dir1', 'tank_heg_dir3', 'tank_heg_dir5', 'tank_heg_dir7',
-    'tank_con_back_drive', 'tank_con_back_fire', 'tank_con_side_drive', 'tank_con_front_drive'];
-  const [hDrive, hFire, hSide, hSideFire, hBack, d1, d3, d5, d7, cDrive, cFire, cSide, cFront] = await Promise.all(names.map(load));
+    'tank_con_back_drive', 'tank_con_back_fire', 'tank_con_side_drive', 'tank_con_front_drive', 'tank_con_dir1', 'tank_con_dir3', 'tank_con_dir5', 'tank_con_dir7'];
+  const [hDrive, hFire, hSide, hSideFire, hBack, d1, d3, d5, d7, cDrive, cFire, cSide, cFront, c1, c3, c5, c7] = await Promise.all(names.map(load));
   if (!hDrive || !cDrive || !hSide || !hBack || !d1) return { update() {} };
   const one = (t) => (t ? [t] : null);
-  // KIT[strana].dir[0..7] = { drive: [snímky], fire?: [snímky] }; chybějící směr (Concord šikmo) se při otáčení přeskočí
+  // KIT[strana].dir[0..7] = { drive: [snímky], fire?: [snímky] }; chybějící směr se při otáčení přeskočí (Concord šikmo od 16. 12. má: tank_con_dir1/3/5/7 z PixelLab rotate_image)
   const KIT = [
     { dir: [{ drive: strip(hDrive, 9), fire: strip(hFire, 9) }, { drive: one(d1) }, { drive: strip(hSide, 9), fire: strip(hSideFire, 9) }, { drive: one(d3) }, { drive: strip(hBack, 9) }, { drive: one(d5) }, { drive: strip(hSide, 9), fire: strip(hSideFire, 9), flip: true }, { drive: one(d7) }], muzzle: [[-13, 33], [13, 33]] },
-    { dir: [{ drive: cFront ? strip(cFront, 9) : strip(cDrive, 9) }, null, { drive: strip(cSide, 9) }, null, { drive: strip(cDrive, 9), fire: strip(cFire, 9) }, null, { drive: strip(cSide, 9), flip: true }, null], muzzle: [[0, -24]] },
+    { dir: [{ drive: cFront ? strip(cFront, 9) : strip(cDrive, 9) }, c1 && { drive: one(c1) }, { drive: strip(cSide, 9) }, c3 && { drive: one(c3) }, { drive: strip(cDrive, 9), fire: strip(cFire, 9) }, c5 && { drive: one(c5) }, { drive: strip(cSide, 9), flip: true }, c7 && { drive: one(c7) }], muzzle: [[0, -24]] },
   ];
   const ground = new Graphics(), layer = new Container(), fxl = new Graphics();
   layer.sortableChildren = true;
@@ -73,7 +73,7 @@ export async function initTankRoutes({ world, map, soldiers, anims, rearInfo, li
       drive(P.park, P.gate); drive(P.gate, P.laneTop); drive(P.laneTop, P.fire);
       raw.push({ kind: 'fire', a: P.fire, b: P.fire, ms: 24000, h: toEnemy });
       drive(P.fire, P.laneTop); drive(P.laneTop, P.gate); drive(P.gate, P.park);
-      // mezi dvěma úseky s jiným směrem se tank na místě otočí přes mezilehlé směry (Concord jen čtyři hlavní)
+      // mezi dvěma úseky s jiným směrem se tank na místě otočí přes mezilehlé směry (od 16. 12. obě strany po 8 směrech)
       const stepOf = (f2) => (KIT[f2].dir[1] ? 1 : 2);
       const legs = [];
       let cur = raw[raw.length - 1].kind === 'drive' ? raw[raw.length - 1].h : out0;

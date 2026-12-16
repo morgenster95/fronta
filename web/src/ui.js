@@ -544,13 +544,13 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
     if ($('card-name').dataset.handle !== s.handle) return; // mezitím otevřená jiná karta
     const h = a?.handle;
     if (h) house.setMe(h); // přihlášený hráč: jeho rod (pamětní listina „My house“, žebříčky „You“)
-    $('card-transfer').hidden = !(s.claimed && s.archetype?.id !== 'officer' && h && h === s.handle);
+    $('card-transfer').hidden = !(s.claimed && s.archetype?.id !== 'officer' && !s.archetype?.special && h && h === s.handle); // 16. 12.: pilot a tankista se převelet nedají (engine requestTransfer), tlačítko by tiše selhalo
     $('card-move').hidden = !(s.claimed && s.status !== 4 && h && h === s.handle); // status je číslo (4 = padl): dřív porovnání s textem tlačítko skrylo vždy
     // dopis domů: jen majitel, jednou za den (denně znovu; kdo ho neodešle, buff nemá)
     const L = $('card-letter'), mine = !!(h && h === s.handle && s.status !== 4); // status je číslo: 0 na linii, 1 raněn, 2 nezvěstný, 3 zajat, 4 padl
     L.hidden = !mine;
     // záložka Orders (9. 12.): jen majitel, jen živý voják mimo piloty, jen když jsou nasazená pravidla (roster.stances)
-    const ordersOk = mine && roster.stances && s.archetype?.id !== 'pilot';
+    const ordersOk = mine && roster.stances && s.archetype?.id !== 'pilot' && s.archetype?.id !== 'tanker'; // tankista je v tanku (postoje se ho netýkají, engine/stance.js)
     $('card-tabs').hidden = !ordersOk;
     if (ordersOk) {
       $('card-orders-letter').appendChild(L); // dopis je denní rozkaz: patří do záložky Orders

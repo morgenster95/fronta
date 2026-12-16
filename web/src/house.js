@@ -312,6 +312,7 @@ export function initHouse({ theme, roster, soldiers, show, loadRecord, loadOlder
   const BOARDS = [
     ['kills', 'KILLS', 'combat', 'Enemy soldiers shot in this life. The deadliest rifles at the front right now.', (v) => `${v} kills`, 'deaths'],
     ['houseKills', 'HOUSE KILLS', 'combat', 'Enemy soldiers shot by the whole house, every generation together (counted from the start of the war).', (v) => `${v} kills`, 'deaths'],
+    ['armour', 'ARMOUR', 'combat', 'Enemy soldiers killed from inside a tank: the gun that fired, or the driver for a man run over. Counted apart from KILLS.', (v) => `${v} kills`, null], // jen když boards.json má armour (tanky zapnuté)
     ['marksmen', 'MARKSMEN', 'combat', 'Enemy soldiers hit across the wire.', (v) => `${v} hits`, null],
     ['deaths', 'DEATHS', 'survival', 'Houses that have buried the most soldiers. Each fall counts once.', (v) => `${v} fallen`, 'deaths'],
     ['longest', 'LONGEST ALIVE', 'survival', 'Days at the front without dying. When a soldier falls, his heir starts again from Day 1.', (v) => (v === 1 ? 'Day 1' : `${v} days`), null],
@@ -327,8 +328,9 @@ export function initHouse({ theme, roster, soldiers, show, loadRecord, loadOlder
   async function openBoards(tab = 'kills', side = 'all') {
     show('boards');
     boardsData ??= await fetch('/data/boards.json', { cache: 'no-cache' }).then((r) => r.json()).catch(() => ({}));
-    if (!BOARDS.some((b) => b[0] === tab)) tab = 'kills';
-    const [, , group, desc, fmt, totalKey] = BOARDS.find((b) => b[0] === tab);
+    const shown = BOARDS.filter((b) => b[0] !== 'armour' || boardsData.armour?.length); // ARMOUR až s tanky
+    if (!shown.some((b) => b[0] === tab)) tab = 'kills';
+    const [, , group, desc, fmt, totalKey] = shown.find((b) => b[0] === tab);
     const rows = (boardsData[tab] || []).filter((r) => side === 'all' || r.faction === Number(side)).slice(0, 20);
     const max = Math.max(1, ...rows.map((r) => r.value));
     const me = store.get(ME);
@@ -342,7 +344,7 @@ export function initHouse({ theme, roster, soldiers, show, loadRecord, loadOlder
       <span class="blk"><span class="pl">${pl}</span><span class="nm">${esc(r.name)}</span><span class="muted h">@${esc(r.handle)}</span><span class="val" style="color:${fac(r.faction).color}">${esc(fmt(r.value))}</span></span></button>` : '<div></div>');
     $('boards-body').innerHTML = `
       <div class="groups">${GROUPS.map(([k, l]) => `<button type="button" class="grp ${k === group ? 'on' : ''}" data-g="${k}">${l}</button>`).join('')}</div>
-      <div class="tabs">${BOARDS.filter((b) => b[2] === group).map(([k, l]) => `<button type="button" class="tab ${k === tab ? 'on' : ''}" data-t="${k}">${l}</button>`).join('')}</div>
+      <div class="tabs">${shown.filter((b) => b[2] === group).map(([k, l]) => `<button type="button" class="tab ${k === tab ? 'on' : ''}" data-t="${k}">${l}</button>`).join('')}</div>
       <p class="board-desc">${esc(desc)}</p>
       ${versus}
       <div class="chips">${[['all', 'ALL'], ['0', fac(0).name.replace('The ', '').toUpperCase()], ['1', fac(1).name.replace('The ', '').toUpperCase()]]

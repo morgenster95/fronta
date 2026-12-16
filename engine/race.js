@@ -33,8 +33,8 @@ const counts = (state, theme) => theme.factions.map((_, f) => state.soldiers.fil
 function killCounts(state, theme) {
   const from = state.race.startDay ?? Infinity;
   // 19. 11.: počítají se i dnešní padlí, kteří ještě nemají nástupce (status 'fallen'; nástupci vznikají až po vyhodnocení závodu),
-  // jinak se závod rozhodl o den později a noviny psaly „-20 more“
-  return theme.factions.map((_, f) => state.soldiers.reduce((a, s) => a + (s.faction !== f ? (s.fallen || []).filter((r) => (r.day ?? -1) > from).length + (s.status === 'fallen' && (s.fallenDay ?? -1) > from ? 1 : 0) : 0), 0));
+  // jinak se závod rozhodl o den později a noviny psaly „-20 more“; 16. 12.: koho přejel vlastní tank (cause.own), nepříteli se nepočítá
+  return theme.factions.map((_, f) => state.soldiers.reduce((a, s) => a + (s.faction !== f ? (s.fallen || []).filter((r) => (r.day ?? -1) > from && !r.cause?.own).length + (s.status === 'fallen' && (s.fallenDay ?? -1) > from && !s.cause?.own ? 1 : 0) : 0), 0));
 }
 
 export function raceStatus(state, theme) {
