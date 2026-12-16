@@ -53,6 +53,8 @@ export function tankDay(state, theme, ctx) {
       for (const { s } of crew) { const text = ctx.entry('tankCrewWait', s, { target: t.name }); if (text) ctx.ev(s, 'tank', text); }
       continue;
     }
+    // celá posádka vybraná dnes (jen se učí, zápis tankerChosen): tank zůstane v parku; vyjede až zítra
+    if (!crew.length && t.crew.some((c) => crewSoldier(state, c)?.tankerDay === day)) continue;
     t.age++;
     const rand = rngFor(theme.id, 'tank', day, t.id);
     const e = 1 - t.f;
@@ -62,6 +64,7 @@ export function tankDay(state, theme, ctx) {
     // 1) kam jede: střed = náhodný nepřátelský voják v první linii (hustší úseky se losují častěji)
     const front = foes.filter((s) => s.line === 'front');
     if (!front.length) continue;
+    t.outDay = day; // vyjel (noviny počítají jen tanky, které dnes opravdu vyjely)
     const cs = front[Math.floor(rand() * front.length)], c = ctx.X(cs);
     t.trail = [...(t.trail || []), { day, x: Math.round(c) }].slice(-20); // kam tank jel (web: nejbližší z cest na mapě)
     const near = (list, r = C.radius) => list.filter((s) => Math.abs(ctx.X(s) - c) <= r);
@@ -209,7 +212,7 @@ export function tankDay(state, theme, ctx) {
   }
   // Gazette: jedno shrnutí za stranu (čísla dne; zničení má vlastní zprávu výš)
   theme.factions.forEach((_, f) => {
-    const e = 1 - f, S = ctx.stats[e].tank, n = state.tanks.filter((t) => t.f === f && t.born <= day && (t.st === 'active' || t.destroyedDay === day)).length;
+    const e = 1 - f, S = ctx.stats[e].tank, n = state.tanks.filter((t) => t.f === f && t.outDay === day).length;
     if (!S || !n || !(S.kills || S.hurt)) return;
     const pl = (k, one, many) => `${k} ${k === 1 ? one : many}`;
     out.news.push({ day, kind: 'tank', h: `${ctx.short(f)} tanks at the front`,

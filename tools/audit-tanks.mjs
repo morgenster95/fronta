@@ -70,6 +70,7 @@ const tk = state.soldiers.filter((s) => s.tankKills).sort((a, b) => b.tankKills 
 console.log('Nejvíc tankKills (tabulka Armour):', tk.join(' · '));
 console.log('Posádky:', (state.tanks || []).map((t) => `${t.name} ${t.crew.filter(Boolean).length}/${t.crew.length}`).join(' · '));
 console.log('Achievement tankFelled:', fell.join(' · ') || 'nikdo');
+if (process.argv.includes("--news")) for (const n of (state.chronicle || []).slice(-3).flatMap((c) => (c.blocks || c.news || [])).filter((x) => /tank/i.test(JSON.stringify(x))).slice(-8)) console.log("NEWS", JSON.stringify(n).slice(0, 400));
 console.log('\nUkázky zápisů:');
 for (const [k, v] of Object.entries(samples)) for (const x of v) console.log(`  [${k}] ${x.slice(0, 260)}`);
 console.log(`\nProblémy (${problems.length}):`);
