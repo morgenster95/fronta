@@ -1,0 +1,36 @@
+{
+ "seconds": 20,
+ "voice": "en-GB-RyanNeural",
+ "lines": [
+  [
+   0.4,
+   1.89,
+   "Thirty-four soldiers will get a tank."
+  ],
+  [
+   2.9,
+   4.17,
+   "Twenty-four seats for the Hegemony. Only ten for the Concord."
+  ],
+  [
+   6.6,
+   4.61,
+   "Comment tank and your side. I draw the crews from new comments."
+  ],
+  [
+   10.7,
+   2.89,
+   "If your tank burns, your diary writes it down."
+  ],
+  [
+   14.4,
+   1.76,
+   "Everyone else stays in the trench."
+  ],
+  [
+   17.0,
+   3.41,
+   "One day only. Comment tank and your side."
+  ]
+ ]
+}
