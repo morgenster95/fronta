@@ -23,11 +23,11 @@ const CSS = `${BASE}${FX_CSS}
 #tc-pile { inset: 0; background: rgba(14,13,12,0.62); opacity: 0; }
 .tc-chip { position: absolute; font-family: Arial, Helvetica, sans-serif; font-weight: 700; font-size: 34px; background: #f4f1ea; color: #111; border-radius: 18px; padding: 10px 18px; box-shadow: 0 6px 0 rgba(0,0,0,0.45); white-space: nowrap; opacity: 0; }
 .tc-chip.c { background: #dfe6c8; }
-#tc-cards { position: absolute; left: 50%; top: 56%; transform: translate(-50%, -50%); display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; opacity: 0; }
-.tc-card { width: 122px; height: 160px; background: #e3d9c3; border: 5px solid #0e0d0c; box-shadow: 6px 6px 0 #0e0d0c; display: flex; align-items: center; justify-content: center; }
-.tc-card.h { border-color: #6f777b; } .tc-card.c { border-color: #7b8a4a; } .tc-card.pick { background: #f0d98c; }
-.tc-card img { width: 100px; height: 100px; image-rendering: pixelated; }
-#tc-h2 { top: 17%; font-size: 60px; line-height: 1.1; } #tc-h3 { top: 58%; font-size: 62px; line-height: 1.1; }
+#tc-cards { position: absolute; left: 50%; top: 56%; transform: translate(-50%, -50%); display: grid; grid-template-columns: repeat(8, 1fr); gap: 9px; opacity: 0; }
+.tc-card { width: 108px; height: 130px; background: #e3d9c3; border: 5px solid #0e0d0c; box-shadow: 6px 6px 0 #0e0d0c; display: flex; align-items: center; justify-content: center; }
+.tc-card.h { border-color: #6f777b; } .tc-card.c { border-color: #7b8a4a; } .tc-card.pick { background: #f0d98c; border-color: #d98f3f; box-shadow: 0 0 0 5px rgba(240,201,140,0.55), 6px 6px 0 #0e0d0c; }
+.tc-card img { width: 88px; height: 88px; image-rendering: pixelated; }
+#tc-h2 { top: 17%; font-size: 60px; line-height: 1.1; } #tc-h3 { top: 62%; font-size: 62px; line-height: 1.1; }
 #tc-h4 { top: 64%; font-size: 62px; line-height: 1.1; } #tc-h5 { top: 15%; font-size: 76px; line-height: 1.08; }
 #tc-h5 small { display: block; font-size: 44px; color: #f0c98c; margin-top: 12px; } #tc-h5 i { display: block; font-style: normal; font-family: 'VT323', monospace; font-size: 40px; color: #c9b99a; margin-top: 14px; text-shadow: 3px 3px 0 #0e0d0c; }
 .tc-world { position: absolute; image-rendering: pixelated; opacity: 0; transform-origin: 50% 100%; }
@@ -35,6 +35,7 @@ const CSS = `${BASE}${FX_CSS}
 .tc-tag::after { content: ''; position: absolute; left: 50%; bottom: -16px; transform: translateX(-50%); border: 8px solid transparent; border-top-color: #d98f3f; }
 #tc-duel { inset: 0; background: rgba(14,13,12,0.985); opacity: 0; }
 #tc-duel img { position: absolute; left: 50%; image-rendering: pixelated; transform: translateX(-50%); }
+#tc-tk { position: absolute; image-rendering: pixelated; background-repeat: no-repeat; opacity: 0; }
 #tc-flash { inset: 0; background: #fff6dc; opacity: 0; }
 `;
 
@@ -54,8 +55,11 @@ export async function startTankCallReel({ cam, life, soldiers }) {
   const style = document.createElement('style'); style.textContent = CSS; document.head.appendChild(style);
   const root = document.createElement('div'); root.id = 'rd';
   const seatGrid = (n, cols, color) => `<div class="seats" data-n="${n}" style="grid-template-columns:repeat(${cols},76px)">${Array.from({ length: n }, (_, i) => `<div class="seat" data-i="${i}" data-c="${color}">?</div>`).join('')}</div>`;
-  const chips = Array.from({ length: 14 }, (_, i) => `<div class="tc-chip ${i % 3 === 1 ? 'c' : ''}" data-i="${i}">TANK ${i % 3 === 1 ? 'CONCORD' : 'HEGEMONY'}</div>`).join('');
-  const cards = Array.from({ length: 34 }, (_, i) => `<div class="tc-card ${i < 24 ? 'h' : 'c'}" data-i="${i}"><img src="${ASSETS}/soldiers/${i < 24 ? 'hegemony_tanker_south' : 'concord_tanker_north'}.png" alt=""></div>`).join('');
+  const chips = Array.from({ length: 8 }, (_, i) => `<div class="tc-chip ${i % 3 === 1 ? 'c' : ''}" data-i="${i}">TANK ${i % 3 === 1 ? 'CONCORD' : 'HEGEMONY'}</div>`).join('');
+  const ROLES = ['', 'medic', 'machinegunner', 'sniper', 'sapper', 'runner', 'cook', 'signaller'];
+  const cardMeta = Array.from({ length: 56 }, (_, i) => { const h = (i * 37 + 11) % 5 !== 0 && (i * 53 + 7) % 7 < 5, role = ROLES[(i * 5 + 3) % ROLES.length]; return { h, role }; });
+  const PICKS = [3, 9, 12, 17, 22, 26, 31, 35, 40, 44, 49, 53]; // vylosované karty (jen pár: změní roli na tankistu)
+  const cards = cardMeta.map((m, i) => `<div class="tc-card ${m.h ? 'h' : 'c'}" data-i="${i}"><img src="${ASSETS}/soldiers/${m.h ? 'hegemony' : 'concord'}${m.role ? '_' + m.role : ''}_${m.h ? 'south' : 'north'}.png" alt=""></div>`).join('');
   root.innerHTML = `
     <div id="tc-h1" class="tc"><b>34</b> NEW SOLDIERS<br>GET A TANK</div>
     <div id="tc-split">
@@ -64,7 +68,7 @@ export async function startTankCallReel({ cam, life, soldiers }) {
     </div>
     <div id="tc-pile"></div><div id="tc-chips">${chips}</div><div id="tc-cards">${cards}</div>
     <div id="tc-h2" class="tc">I'M DRAWING THE CREWS<br>FROM <b>NEW COMMENTS</b></div>
-    <img id="tc-tank" class="tc-world" src="${ASSETS}/props/tank_heg_front.png" alt="">
+    <div id="tc-tk"></div>
     <div id="tc-h3" class="tc">IF IT BURNS,<br>YOUR <b>DIARY</b><br>WRITES IT DOWN.</div>
     <div id="tc-h4" class="tc">EVERYONE ELSE<br>STAYS IN THE <b>TRENCH</b></div>
     <div id="tc-duel"><img id="tc-d1" src="${ASSETS}/props/tank_heg_front.png" style="width:200px;height:250px;top:35%"><img id="tc-d2" src="${ASSETS}/props/tank_con_back.png" style="width:200px;height:240px;top:59%"></div>
@@ -82,7 +86,13 @@ export async function startTankCallReel({ cam, life, soldiers }) {
   const grid = (id, top) => { $(id).style.top = top; };
   grid('#tc-ch .seats', '60%'); grid('#tc-cc .seats', '60%');
   const world = (e, x, y, w, h, c, o) => { e.style.width = `${w * c.zoom}px`; e.style.height = `${h * c.zoom}px`; e.style.left = `${(x - c.x) * c.zoom + c.w / 2 - (w * c.zoom) / 2}px`; e.style.top = `${(y - c.y) * c.zoom + c.h / 2 - h * c.zoom}px`; e.style.opacity = o; };
-  let shells = 0;
+  let shells = 0, hidden = [];
+  window.__reelPost = (t) => { // drátaři (wiring party) v zemi nikoho nesmí být pod tankem ani vedle něj: skrýt, dokud jede tank
+    for (const o of hidden) o.visible = true;
+    hidden = [];
+    if (t < T.s4 - 0.3 || t > T.s5) return;
+    for (const q of soldiers) if (q.onWire && q.sprite?.visible && Math.abs(q.sprite.x - hRef.x) < 90) { q.sprite.visible = false; hidden.push(q.sprite); }
+  };
 
   function frame(t) {
     const f = fx(t);
@@ -90,8 +100,8 @@ export async function startTankCallReel({ cam, life, soldiers }) {
     // 1) kamera
     let x, y, z;
     if (t < T.s3) { x = dep ? dep.x - 70 : hRef.x; y = dep ? dep.y - 20 : hRef.y; z = 6.2 + 0.8 * u(0, T.s2); }
-    else if (t < T.s4) { x = hRef.x; y = hRef.y - 20; z = 3; }
-    else if (t < T.s5) { x = hRef.x; y = hRef.y - 10 + 50 * u(T.s4, T.s5) * 0; z = 4; }
+    else if (t < T.s4) { x = hRef.x; y = hRef.y - 4; z = 4.2; }
+    else if (t < T.s5) { x = hRef.x; y = hRef.y + 6; z = 4; }
     else if (t < T.s6) { x = hRef.x; y = hRef.y - 10; z = 4 - 2.7 * u(T.s5, T.s6 - 0.2); }
     else { x = dep ? dep.x - 70 : hRef.x; y = dep ? dep.y - 20 : hRef.y; z = 7; }
     cam.set(x, y, z);
@@ -107,24 +117,37 @@ export async function startTankCallReel({ cam, life, soldiers }) {
       const on = t >= at; s.classList.toggle('on', on);
       s.style.background = on ? s.dataset.c : '#2a2622'; s.style.borderColor = on ? '#e3d9c3' : '#4a443d';
     });
-    // 4) S3: komentáře → 34 karet
+    // 4) S3: komentáře (pevná místa, nepřekrývají se) → karty různých rolí → pár z nich se rozsvítí a změní se na tankisty
     op($('#tc-pile'), win(t, T.s3, T.s4 - 0.05, 0.12));
     chipEls.forEach((e, i) => {
-      const a = T.s3 + 0.05 + i * 0.07, p = easeOut(clamp01((t - a) / 0.5)), gone = t > T.s3 + 1.45;
-      const sx = i % 2 ? 1080 + 80 : -520, sy = 240 + ((i * 137) % 1100), ex = 540 - 190, ey = 900 + ((i * 53) % 160) - 80;
-      e.style.left = `${sx + (ex - sx) * p}px`; e.style.top = `${sy + (ey - sy) * p}px`; op(e, t >= a && !gone ? Math.min(1, p * 2) : 0);
+      const a = T.s3 + 0.15 + i * 0.12, p = easeOut(clamp01((t - a) / 0.45)), gone = t > T.s3 + 1.25;
+      const ex = i % 2 ? 580 : 90, ey = 620 + Math.floor(i / 2) * 120, sx = i % 2 ? 1180 : -440;
+      e.style.left = `${sx + (ex - sx) * p}px`; e.style.top = `${ey}px`; op(e, t >= a && !gone ? Math.min(1, p * 2) * (t > T.s3 + 1.05 ? clamp01((T.s3 + 1.25 - t) / 0.2) : 1) : 0);
     });
-    const cd = $('#tc-cards'); op(cd, win(t, T.s3 + 1.45, T.s4 - 0.08, 0.1));
-    cardEls.forEach((e, i) => { const at = T.s3 + 1.55 + i * 0.02; e.style.transform = `scale(${t < at ? 0 : 1 + 0.15 * clamp01(1 - (t - at) / 0.15)})`; e.classList.toggle('pick', t > T.s3 + 2.3 && i % 2 === 0 ? false : false); });
+    const cd = $('#tc-cards'); op(cd, win(t, T.s3 + 1.15, T.s4 - 0.08, 0.1));
+    cardEls.forEach((e, i) => {
+      const at = T.s3 + 1.25 + i * 0.008, pk = PICKS.indexOf(i), pickAt = T.s3 + 1.95 + pk * 0.1;
+      const picked = pk >= 0 && t >= pickAt;
+      e.classList.toggle('pick', picked);
+      if (picked && !e.dataset.p) { e.dataset.p = 1; e.querySelector('img').src = `${ASSETS}/soldiers/${cardMeta[i].h ? 'hegemony_tanker_south' : 'concord_tanker_north'}.png`; }
+      if (!picked && e.dataset.p) { delete e.dataset.p; e.querySelector('img').src = `${ASSETS}/soldiers/${cardMeta[i].h ? 'hegemony' : 'concord'}${cardMeta[i].role ? '_' + cardMeta[i].role : ''}_${cardMeta[i].h ? 'south' : 'north'}.png`; }
+      const dim = t > T.s3 + 1.95 && pk < 0 ? 0.35 + 0.65 * clamp01(1 - (t - T.s3 - 1.95) / 0.3) : 1;
+      e.style.opacity = dim;
+      e.style.transform = `scale(${t < at ? 0 : picked ? 1 + 0.22 * clamp01(1 - (t - pickAt) / 0.2) : 1})`;
+    });
     const h2 = $('#tc-h2'); op(h2, win(t, T.s3 + 0.2, T.s4 - 0.1, 0.15)); h2.style.transform = `scale(${1 + 0.1 * clamp01(1 - (t - T.s3 - 0.2) / 0.25)})`;
-    // 5) S4: tank jede přes zákop na frontě, dopad granátu u něj, ráz
-    const k4 = clamp01((t - T.s4) / (T.s5 - T.s4));
-    const shake = t > 8.0 && t < 8.5 ? Math.sin(t * 90) * (8.5 - t) * 14 : 0;
-    world($('#tc-tank'), hRef.x + shake / c.zoom, hRef.y - 70 + 70 * u(T.s4 + 0.1, T.s5 - 0.2), 48, 60, c, win(t, T.s4, T.s5 - 0.05, 0.1));
-    if (t >= 8.0 && shells === 0) { shells = 1; life.debug.shell?.(hRef.x + 34, hRef.y - 4, false); }
-    if (t >= 8.25 && shells === 1) { shells = 2; life.debug.shell?.(hRef.x - 40, hRef.y + 8, false); }
-    if (t < 7.9) shells = 0;
-    $('#tc-flash').style.opacity = t >= 8.0 && t < 8.2 ? (1 - (t - 8.0) / 0.2) * 0.7 : 0;
+    // 5) S4: tank (jízda → střelba) v zemi nikoho, drátaři v okolí skryti (reflektor níž), dopady granátů, ráz
+    const shake = t > 8.3 && t < 8.8 ? Math.sin(t * 90) * (8.8 - t) * 14 : 0;
+    const tk = $('#tc-tk'), firing = t >= 7.9, sheet = firing ? 'tank_heg_front_fire' : 'tank_heg_front_drive', fr = Math.floor(t * 10) % 9;
+    const TW = 64, TH = 80, zz = c.zoom, ty = hRef.y - 40 + 52 * u(T.s4 + 0.1, 8.2);
+    tk.style.backgroundImage = `url(${ASSETS}/props/${sheet}.png)`; tk.style.backgroundSize = `${576 * zz}px ${TH * zz}px`; tk.style.backgroundPosition = `${-fr * TW * zz}px 0`;
+    tk.style.width = `${TW * zz}px`; tk.style.height = `${TH * zz}px`;
+    tk.style.left = `${(hRef.x - c.x) * zz + c.w / 2 - (TW * zz) / 2 + shake}px`; tk.style.top = `${(ty - c.y) * zz + c.h / 2 - TH * zz}px`;
+    op(tk, win(t, T.s4, T.s5 - 0.05, 0.1));
+    if (t >= 8.3 && shells === 0) { shells = 1; life.debug.shell?.(hRef.x + 34, ty + 6, false); }
+    if (t >= 8.6 && shells === 1) { shells = 2; life.debug.shell?.(hRef.x - 40, ty + 14, false); }
+    if (t < 8.2) shells = 0;
+    $('#tc-flash').style.opacity = t >= 8.3 && t < 8.5 ? (1 - (t - 8.3) / 0.2) * 0.7 : 0;
     const h3 = $('#tc-h3'); op(h3, win(t, T.s4 + 0.4, T.s5 - 0.1, 0.15)); h3.style.transform = `scale(${1 + 0.1 * clamp01(1 - (t - T.s4 - 0.4) / 0.25)})`;
     // 6) S5: oddálení, @YOU v zákopu
     const h4 = $('#tc-h4'); op(h4, win(t, T.s5 + 0.1, T.s6 - 0.1, 0.15)); h4.style.transform = `scale(${1 + 0.1 * clamp01(1 - (t - T.s5 - 0.1) / 0.25)})`;
