@@ -60,7 +60,7 @@ export async function startTankCallReel({ cam, life, soldiers }) {
   const ROLES = ['', 'medic', 'machinegunner', 'sniper', 'sapper', 'runner', 'cook', 'signaller'];
   const cardMeta = Array.from({ length: 56 }, (_, i) => { const h = (i * 37 + 11) % 5 !== 0 && (i * 53 + 7) % 7 < 5, role = ROLES[(i * 5 + 3) % ROLES.length]; return { h, role }; });
   const PICKS = [3, 9, 12, 17, 22, 26, 31, 35, 40, 44, 49, 53]; // vylosované karty (jen pár: změní roli na tankistu)
-  const cards = cardMeta.map((m, i) => `<div class="tc-card ${m.h ? 'h' : 'c'}" data-i="${i}"><img src="${ASSETS}/soldiers/${m.h ? 'hegemony' : 'concord'}${m.role ? '_' + m.role : ''}_${m.h ? 'south' : 'north'}.png" alt=""></div>`).join('');
+  const cards = cardMeta.map((m, i) => `<div class="tc-card ${m.h ? 'h' : 'c'}" data-i="${i}"><img src="${ASSETS}/soldiers/${m.h ? 'hegemony' : 'concord'}${m.role ? '_' + m.role : ''}_south.png" alt=""></div>`).join('');
   root.innerHTML = `
     <div id="tc-h1" class="tc"><b>34</b> NEW SOLDIERS<br>GET A TANK</div>
     <div id="tc-split">
@@ -128,10 +128,10 @@ export async function startTankCallReel({ cam, life, soldiers }) {
     const cd = $('#tc-cards'); op(cd, win(t, T.s3 + 1.15, T.s4 - 0.08, 0.1));
     cardEls.forEach((e, i) => {
       const at = T.s3 + 1.25 + i * 0.008, pk = PICKS.indexOf(i), pickAt = T.s3 + 1.6 + pk * 0.05;
-      const picked = pk >= 0 && t >= pickAt, m = cardMeta[i], fac = m.h ? 'hegemony' : 'concord', face = m.h ? 'south' : 'north';
+      const picked = pk >= 0 && t >= pickAt, m = cardMeta[i], fac = m.h ? 'hegemony' : 'concord', face = 'south'; // karty vždy zepředu (i Concord)
       e.classList.toggle('pick', picked);
       // vylosovaný se na kartě otočí (původní role: jih → západ → sever → východ) a skončí jako tankista čelem k nepříteli
-      const turn = picked ? ['south', 'west', 'north', 'east'][Math.floor((t - pickAt) / 0.1)] : null;
+      const turn = picked ? ['west', 'south', 'east', 'south'][Math.floor((t - pickAt) / 0.1)] : null;
       const want = !picked ? `${fac}${m.role ? '_' + m.role : ''}_${face}` : turn ? `${fac}${m.role ? '_' + m.role : ''}_${turn}` : `${fac}_tanker_${face}`;
       if (e.dataset.img !== want) { e.dataset.img = want; e.querySelector('img').src = `${ASSETS}/soldiers/${want}.png`; }
       e.classList.toggle('tanker', picked && !turn);
