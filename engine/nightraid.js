@@ -38,6 +38,7 @@ export function joinRaid(state, s) {
   if (s.status === 'fallen') return 'fallen';
   if (s.status === 'captured') return 'captured';
   if (s.archetype === 'pilot') return 'pilot';
+  if (s.archetype === 'tanker') return 'pilot'; // tankista je v tanku, na raid nejde (stejná odpověď jako pilot)
   if (s.wound) return 'wounded'; // na raid jen zdraví
   if (o.ids.includes(s.id)) return 'already';
   o.ids.push(s.id);
@@ -60,6 +61,7 @@ export function joinDefend(state, s) {
   if (s.status === 'fallen') return 'fallen';
   if (s.status === 'captured') return 'captured';
   if (s.archetype === 'pilot') return 'pilot';
+  if (s.archetype === 'tanker') return 'pilot'; // tankista je v tanku, na raid nejde (stejná odpověď jako pilot)
   if (s.wound) return 'wounded';
   o.defIds = o.defIds || [];
   if (o.defIds.includes(s.id)) return 'already';

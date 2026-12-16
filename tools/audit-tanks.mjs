@@ -41,6 +41,11 @@ for (let d = 0; d < DAYS; d++) {
       if (witness && (thrown || victim)) problems.push(`Den ${day}: @${s.handle} svědek a zároveň účastník`);
       if (ks.filter((k) => k.startsWith('tankWitness')).length > 1) problems.push(`Den ${day}: @${s.handle} dva svědecké zápisy`);
     }
+    if (s.archetype === 'tanker' && s.status === 'active' && !s.wound) { // tankista: každý den zápis z tanku, nikdy ze zákopu
+      const txt = rec.map((r) => r[1]).join(' ');
+      if (!rec.some(([, text]) => classify(text).some((k) => k.startsWith('tankCrew') || k.startsWith('tanker')))) problems.push(`Den ${day}: tankista @${s.handle} bez zápisu z tanku: ${txt.slice(0, 140)}`);
+      if (/Shot by/.test(txt)) problems.push(`Den ${day}: tankistu @${s.handle} trefil puškař`);
+    }
     // padlý je v s.fallen (nástupce ho hned nahradí), jeho zápisy zůstávají v deníku rodu
     for (const g of [...(s.fallen || []), ...(s.status === 'fallen' ? [{ day: s.fallenDay, cause: s.cause }] : [])].filter((g) => g.day === day && g.cause?.kind === 'tank')) {
       tankDeaths++;
@@ -61,6 +66,9 @@ console.log('Tanky na konci:', (state.tanks || []).map((t) => `${t.name} ${t.st}
 console.log(`Smrti tankem podle příčiny (cause.kind = tank): ${tankDeaths}`);
 console.log(`Zničeno ${felled}, zásluha hráči ${credited}; vlastní nehody: zraněno ${ownHurt}, zabito ${ownDead}`);
 const fell = state.soldiers.filter((s) => s.tankFelled?.length).map((s) => `@${s.handle} (${s.tankFelled.map((x) => x.tank).join(', ')})`);
+const tk = state.soldiers.filter((s) => s.tankKills).sort((a, b) => b.tankKills - a.tankKills).slice(0, 8).map((s) => `@${s.handle} ${s.tank?.pos || s.prevRole}: ${s.tankKills}`);
+console.log('Nejvíc tankKills (tabulka Armour):', tk.join(' · '));
+console.log('Posádky:', (state.tanks || []).map((t) => `${t.name} ${t.crew.filter(Boolean).length}/${t.crew.length}`).join(' · '));
 console.log('Achievement tankFelled:', fell.join(' · ') || 'nikdo');
 console.log('\nUkázky zápisů:');
 for (const [k, v] of Object.entries(samples)) for (const x of v) console.log(`  [${k}] ${x.slice(0, 260)}`);

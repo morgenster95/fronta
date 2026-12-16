@@ -203,7 +203,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
   }
 
   const able = (s) => s.status === 'active' && !s.wound && !busy.has(s.id);
-  const onGround = (s) => s.archetype !== 'pilot'; // 9. 12.: pilot je na letišti, v zákopu ho nezasáhne kulka, granát, raid ani mina (jen sestřelení)
+  const onGround = (s) => s.archetype !== 'pilot' && s.archetype !== 'tanker'; // tankista je v tanku (engine/tank.js), ne v zákopu; // 9. 12.: pilot je na letišti, v zákopu ho nezasáhne kulka, granát, raid ani mina (jen sestřelení)
   // těžké dělo (reward 'gun', engine/gun.js): každý den nejhustší kus nepřátelské fronty; zásahy jako granát
   const gunFire = gunTargets(state, theme, day, X, able);
   const gunOn = (s) => gunFire.find((g) => g.target === s.faction && g.ids.has(s.id));
@@ -468,7 +468,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
       return pick;
     });
     for (const s of state.soldiers) {
-      if (s.status === 'fallen' || s.status === 'captured' || s.archetype === 'pilot' || !s.sector || !cloudOf[s.faction].has(s.sector)) continue;
+      if (s.status === 'fallen' || s.status === 'captured' || s.archetype === 'pilot' || s.archetype === 'tanker' || !s.sector || !cloudOf[s.faction].has(s.sector)) continue;
       if (s.wound?.place === 'bed') continue;
       const f = s.faction, rr = rngFor(theme.id, s.id, 'gas', day), ok = masked.has(s.id);
       res[f].men++;
@@ -679,7 +679,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
     stats[f].deaths[cause] = (stats[f].deaths[cause] || 0) + 1;
     const by = s.wound?.by;
     ev(s, 'fallen', eventEntry(kind, s, day, theme, story, vars, today) + (cause === 'shot' && by ? ` ${raid ? 'Killed in the night raid by' : 'Shot by'} ${by.name} of the ${short(theme, by.faction)} (@${by.handle}).` : ''));
-    fallSoldier(s, day, ['wounds', 'shell', 'shot', 'gas', 'tank'].includes(cause) ? cause : 'nobed', cause === 'shot' && by ? { by: by.handle } : cause === 'tank' && by?.tank ? { tank: by.tank, ...(s.wound?.crush ? { crush: true } : {}), ...(s.wound?.own ? { own: true } : {}) } : {});
+    fallSoldier(s, day, ['wounds', 'shell', 'shot', 'gas', 'tank'].includes(cause) ? cause : 'nobed', cause === 'shot' && by ? { by: by.handle } : cause === 'tank' && by?.tank ? { tank: by.tank, ...(s.wound?.crush ? { crush: true } : {}), ...(s.wound?.own ? { own: true } : {}), ...(s.wound?.crew ? { crew: true } : {}) } : {});
     if (cause === 'shot' && by) { const k = state.soldiers.find((x) => x.handle === by.handle); if (k) k.kills = (k.kills || 0) + 1; }
     return true;
   };
@@ -692,7 +692,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
     for (const s of state.soldiers.filter((x) => x.faction === f && x.wound?.outright)) {
       const how = s.wound.outright, by = s.wound.by;
       delete s.wound.outright;
-      const key = how === 'tank' ? (s.wound.own ? 'killedOwnTank' : s.wound.crush ? 'killedCrush' : 'killedTank') : how === 'raid' ? (s.wound.back ? 'nightRaidFell' : 'nightRaidKilled') : how === 'shot' ? 'killedShot' : how === 'gas' ? 'killedGas' : s.wound.mine && story.killedMine ? 'killedMine' : 'killedShell'; // raider padlý na cestě zpět má vlastní texty (19. 11.: dřív dostal text obránce)
+      const key = how === 'tank' ? (s.wound.crew ? 'tankCrewKilled' : s.wound.own ? 'killedOwnTank' : s.wound.crush ? 'killedCrush' : 'killedTank') : how === 'raid' ? (s.wound.back ? 'nightRaidFell' : 'nightRaidKilled') : how === 'shot' ? 'killedShot' : how === 'gas' ? 'killedGas' : s.wound.mine && story.killedMine ? 'killedMine' : 'killedShell'; // raider padlý na cestě zpět má vlastní texty (19. 11.: dřív dostal text obránce)
       const fell = die(s, story[key] ? key : 'diedNoBed', how === 'raid' ? 'shot' : how, by ? { target: by.name ?? by.tank, targetHandle: by.handle, side: short(theme, by.faction) } : {}, how === 'raid');
       if (!fell && how === 'tank' && story.tankHitCrit) ev(s, 'wounded', eventEntry(s.wound.own ? 'tankOwnHurt' : 'tankHitCrit', s, day, theme, story, { target: by?.tank, side: short(theme, by?.faction ?? 0) }, today)); // denní strop smrtí: přežil, ale zápis o zásahu tankem mít musí
     }
@@ -914,7 +914,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
     s.scars = (s.scars || 0) + 1;
     s.tough = Math.min(5, toughOf(s) + 1);
     gainXp(theme, s, cfg.xp.gain.scar);
-    const pk = s.archetype === 'pilot' && story.pilotBack ? 'pilotBack' : kind; // 9. 12.: pilot se vrací k letadlu, ne do zákopu
+    const pk = s.archetype === 'pilot' && story.pilotBack ? 'pilotBack' : s.archetype === 'tanker' && story.tankerBack ? 'tankerBack' : kind; // 9. 12.: pilot se vrací k letadlu, ne do zákopu
     if (pk === 'pilotBack') s.pilotDown = null;
     ev(s, 'recovered', eventEntry(pk, s, day, theme, story, {}, today));
   }

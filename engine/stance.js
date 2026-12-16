@@ -8,7 +8,7 @@
 //   drill = +xp za den
 export const STANCES = ['aim', 'digin', 'help', 'mend', 'drill'];
 const cfgOf = (theme) => theme.battle?.stance || null;
-export const stanceOn = (theme, s, id) => !!cfgOf(theme) && s?.stance === id && s.claimed && s.archetype !== 'pilot';
+export const stanceOn = (theme, s, id) => !!cfgOf(theme) && s?.stance === id && s.claimed && s.archetype !== 'pilot' && s.archetype !== 'tanker';
 const natural = (C, s, id) => (C.natural?.[id] || []).includes(s.archetype) ? (C.naturalMult ?? 1.5) : 1;
 // násobek pro boj: aim → palba, digin → zásahy do vojáka
 export function stanceMult(theme, s, id) {

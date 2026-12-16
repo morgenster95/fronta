@@ -13,7 +13,7 @@ export const RK = (theme) => theme.battle?.ranks || null;
 const LC = 1, CPL = 2, SGT = 3, SSGT = 4, LT = 5;
 const DEPOT = 'Replacement depot';
 const company = (s) => String(s.unit || '').split(', ')[1] || '';
-const eligibleRole = (s) => s.archetype !== 'officer' && s.archetype !== 'pilot';
+const eligibleRole = (s) => s.archetype !== 'officer' && s.archetype !== 'pilot' && s.archetype !== 'tanker';
 const able = (s) => s.status === 'active' && !s.wound;
 
 // družstva: každý voják čety dostane trvale číslo 0–2 (do nejmenšího), přestup do jiné čety ho přidělí znovu

@@ -4,6 +4,8 @@
 // Tank jezdí každý den: blízký výpad (hody svazkem granátů, přejetí) nebo palba z dálky. Zničení = integrita na 0.
 // Poslední zásah dělá hráč → `s.tankFelled` (skrytý achievement, medaile Wormbreaker / Alder Felled se zveřejní až s bojovými medailemi).
 import { rngFor } from './rng.js';
+import { addEntry } from './soldier.js';
+import { eventEntry } from './story.js';
 
 export const tankCfg = (theme) => (theme.tanks?.enabled ? theme.tanks : null);
 
@@ -44,7 +46,13 @@ export function tankDay(state, theme, ctx) {
   const touched = new Set(); // kdo už dnes s některým tankem něco měl (hodič, oběť, svědek): druhý tank ho nebere
   for (const t of state.tanks) {
     const K = C.kinds[t.kind];
-    if (t.st !== 'active') continue;
+    const seats = seatsOf(C, t);
+    const crew = seats.map((pos, i) => ({ pos, s: crewSoldier(state, t.crew[i]) })).filter((c) => c.s && !c.s.wound && c.s.status === 'active');
+    const crewKey = (pos) => `tankCrew${t.kind === 'heavy' ? 'H' : 'L'}_${pos}`;
+    if (t.st !== 'active') { // tank je zničený nebo se čeká na nový: posádka v tankovém parku
+      for (const { s } of crew) { const text = ctx.entry('tankCrewWait', s, { target: t.name }); if (text) ctx.ev(s, 'tank', text); }
+      continue;
+    }
     t.age++;
     const rand = rngFor(theme.id, 'tank', day, t.id);
     const e = 1 - t.f;
@@ -54,7 +62,7 @@ export function tankDay(state, theme, ctx) {
     // 1) kam jede: střed = náhodný nepřátelský voják v první linii (hustší úseky se losují častěji)
     const front = foes.filter((s) => s.line === 'front');
     if (!front.length) continue;
-    const c = ctx.X(front[Math.floor(rand() * front.length)]);
+    const cs = front[Math.floor(rand() * front.length)], c = ctx.X(cs);
     t.trail = [...(t.trail || []), { day, x: Math.round(c) }].slice(-20); // kam tank jel (web: nejbližší z cest na mapě)
     const near = (list, r = C.radius) => list.filter((s) => Math.abs(ctx.X(s) - c) <= r);
     // hodiči se vyberou dřív než oběti (kdo házel, nesmí být zároveň jednou z obětí téhož výpadu)
@@ -70,12 +78,20 @@ export function tankDay(state, theme, ctx) {
       }
     }
     picked.forEach((x) => touched.add(x.id));
-    const victims = shuffle(near(front).filter((s) => !touched.has(s.id)), rand);
+    let victims = shuffle(near(front).filter((s) => !touched.has(s.id)), rand);
+    // lehký tank s otočnou věží si vybírá cíle: kulometčíci a odstřelovači jdou přednostně (K.priority, K.priorityShare)
+    if (K.priority?.length) {
+      const pri = victims.filter((s) => K.priority.includes(s.archetype)), rest = victims.filter((s) => !K.priority.includes(s.archetype));
+      victims = [];
+      while (pri.length || rest.length) victims.push((pri.length && (!rest.length || rand() < K.priorityShare) ? pri : rest).shift());
+    }
     // 2) palba a přejetí
     const nKill = Math.min(victims.length, poisson(close ? K.closeKills : K.farKills, rand));
+    let crushedN = 0;
     for (const s of victims.slice(0, nKill)) {
       touched.add(s.id);
       const crush = close && rand() < C.crushShare;
+      if (crush) crushedN++;
       ctx.wound(s, 'crit', { by: { tank: t.name, tankKind: t.kind, faction: t.f }, outright: 'tank', crush });
       S.kills++; if (crush) S.crush++;
       t.kills = (t.kills || 0) + 1;
@@ -90,6 +106,13 @@ export function tankDay(state, theme, ctx) {
       const text = ctx.entry(k, s, { target: t.name, side: ctx.short(t.f) });
       if (text) ctx.ev(s, sev === 'light' ? 'hit' : 'wounded', text);
     }
+    // těžký tank při blízkém výpadu rozdrtí drát v úseku (bible: „rozdrtí ostnatý drát“); drát se pak musí opravit (wiring party)
+    const W = state.battle?.sides?.[e]?.wire;
+    if (close && K.wireCut && W && cs.sector && W[cs.sector] != null) { W[cs.sector] = Math.max(0, W[cs.sector] - K.wireCut); t.wireCut = (t.wireCut || 0) + 1; }
+    // zásluhy posádky podle místa v tanku (zvláštní počítadlo tankKills, ne kills: hlavní žebříčky zůstávají pěchotě)
+    const credit = creditCrew(C, t, nKill, crushedN, rand);
+    const killsOf = new Map();
+    for (const { pos, s } of crew) { const n = credit.get(pos) || 0; if (n) { s.tankKills = (s.tankKills || 0) + n; killsOf.set(s.id, n); } }
     // 3) hody svazkem granátů (jen při blízkém výpadu); roli určuje váha, sapér má větší šanci a škodu
     const hits = [];
     for (const s of picked) {
@@ -147,6 +170,23 @@ export function tankDay(state, theme, ctx) {
     };
     seen(friends, 'tankWitnessOwn', C.witnessMax);
     seen(foes, 'tankWitnessEnemy', C.witnessMax);
+    // posádka: zápis dne (podle místa v tanku); když tank zničili, osud každého z posádky
+    const fate = C.crewFate[t.kind];
+    for (const { pos, s } of crew) {
+      if (dead) {
+        const r = rand();
+        if (r < fate.killed) { ctx.wound(s, 'crit', { by: { tank: t.name, tankKind: t.kind, faction: e }, outright: 'tank', crew: true }); continue; } // zápis dá smrt (battle.js: tankCrewKilled)
+        const hurt = r < fate.killed + fate.wounded;
+        if (hurt) ctx.wound(s, 'heavy', { by: { tank: t.name, tankKind: t.kind, faction: e }, crew: true });
+        const text = ctx.entry(hurt ? 'tankCrewWounded' : 'tankCrewBailed', s, { target: t.name });
+        if (text) ctx.ev(s, hurt ? 'wounded' : 'tank', text);
+        continue;
+      }
+      let text = ctx.entry(crewKey(pos), s, { target: t.name });
+      const n = killsOf.get(s.id);
+      if (text && n) text += ' ' + (ctx.entry(pos === 'driver' ? 'tankCrewCrush' : 'tankCrewKills', s, { target: t.name, n: n === 1 ? 'one' : String(n) }) || '');
+      if (text) ctx.ev(s, 'tank', text.trim());
+    }
     // zničení: kdo ho dorazil
     if (dead) {
       t.st = 'wreck'; t.t = 0; t.destroyedDay = day; t.by = dead.src;
@@ -183,9 +223,115 @@ export function tankNight(state, theme, day) {
       continue;
     }
     t.t++;
-    if (t.t >= C.replaceDays + 1) { // zničen v den D, výpadek D+1 (replaceDays = 1), nový tank jezdí od D+2; vrak zůstává na mapě `wreckDays`
+    if (t.t >= (K.replaceDays ?? C.replaceDays) + 1) { // zničen v den D, výpadek D+1 (replaceDays = 1), nový tank jezdí od D+2; vrak zůstává na mapě `wreckDays`
       state.tankWrecks = [...(state.tankWrecks || []), { f: t.f, kind: t.kind, name: t.name, day: t.destroyedDay }].slice(-30);
       Object.assign(t, newTank(state, C, t.f, t.slot, t.kind, day));
     }
   }
+}
+
+// ====== POSÁDKY (16. 12., NÁVRH) ==========================================================================================
+// Eisenwurm: 8 míst (bible kap. 6: velitel, řidič, přední střelec, 2× sponson, 2× nabíječ, mechanik), Alder: 2 (řidič, velitel/střelec ve věži).
+//   t.crew = [ { pos, id, gen, handle } | null, … ]  (pořadí = theme.tanks.crew[kind]); prázdné místo obsadí vojáci bez jména (tank jezdí dál)
+// Tankista je voják s `archetype: 'tanker'` (nelosuje se, nejde si ho přát ani převelet), `s.tank = { f, slot, pos }`, `s.prevRole` = role předtím.
+// Nábor: komentář TANK pod náborovým příspěvkem (`state.tankCall`, jako piloti); přednost mají noví hráči. Bez náboru se místa doplní
+// z čerstvě narukovaných (první generace, posledních `recruitDays` dní). Kdo v losu zbyl, čeká v `state.tankReserve[f]` na další volné místo.
+const aliveS = (s) => s && s.status !== 'fallen';
+export function crewSoldier(state, c) {
+  if (!c) return null;
+  const s = state.soldiers.find((x) => x.id === c.id);
+  if (!aliveS(s) || s.archetype !== 'tanker' || (c.gen != null && (s.generation || 1) !== c.gen)) return null;
+  return s;
+}
+function seatsOf(C, t) { const pos = C.crew[t.kind]; t.crew ??= pos.map(() => null); if (t.crew.length !== pos.length) t.crew = pos.map((p, i) => t.crew[i] || null); return pos; }
+function clearCrew(state, C) {
+  for (const t of state.tanks || []) { seatsOf(C, t); t.crew = t.crew.map((c) => (crewSoldier(state, c) ? c : null)); }
+}
+function makeTanker(s, t, pos, day) {
+  if (s.archetype !== 'tanker') s.prevRole = s.archetype;
+  s.archetype = 'tanker';
+  s.roleWish = null; s.pendingRole = null; s.stance = null;
+  s.tank = { f: t.f, slot: t.slot, pos };
+  s.tankerDay = day;
+  return { pos, id: s.id, gen: s.generation || 1, handle: s.handle };
+}
+const fitForSeat = (s, f) => aliveS(s) && s.faction === f && s.status === 'active' && !s.wound && !['officer', 'pilot', 'tanker'].includes(s.archetype);
+
+export function openTankCall(state, { mediaId, openedAt, minHours = 24 }) {
+  if (!mediaId) return null;
+  if (state.tankCall?.mediaId === mediaId) return state.tankCall;
+  state.tankCall = { mediaId, openedAt: openedAt || new Date().toISOString(), openDay: state.day, minHours, apps: {}, ids: [] };
+  return state.tankCall;
+}
+// komentář s heslem TANK pod náborovým příspěvkem (i nováček, který tím zároveň narukoval) = přihláška za stranu vojáka
+export function addTankApp(state, { commentId, userId, handle, faction, text }) {
+  const C = state.tankCall;
+  if (!C || faction == null || !commentId || !/\btanks?\b/i.test(text || '')) return false;
+  if (C.ids.includes(commentId)) return false;
+  C.ids.push(commentId);
+  const key = String(userId || handle || '').toLowerCase();
+  if (!key) return false;
+  C.apps[key] ??= { f: faction, handle: handle ? String(handle).toLowerCase() : null };
+  return true;
+}
+
+// ranní obsazení míst: 1) los z přihlášek (po lhůtě; noví hráči dřív), 2) záloha z minulých losů, 3) čerství nováčci. Vrací počet obsazených míst.
+export function fillCrews(state, theme, day, now = null, story = null) {
+  const C = tankCfg(theme);
+  if (!C || !state.tanks) return 0;
+  clearCrew(state, C);
+  state.tankReserve ??= {};
+  const T = state.tankCall;
+  const t0 = now == null ? Date.now() : typeof now === 'number' ? now : Date.parse(now);
+  const callDue = T && (!Number.isFinite(Date.parse(T.openedAt)) || t0 - Date.parse(T.openedAt) >= (T.minHours ?? 24) * 3600e3);
+  const find = (h) => state.soldiers.find((x) => x.handle === h);
+  const named = [];
+  for (let f = 0; f < theme.factions.length; f++) {
+    const seats = state.tanks.filter((t) => t.f === f).flatMap((t) => seatsOf(C, t).map((pos, i) => ({ t, i, pos })).filter(({ t, i }) => !t.crew[i]));
+    if (!seats.length && !callDue) continue;
+    const r = rngFor(theme.id, 'crew', day, f);
+    let pool = [];
+    if (callDue) { // přihlášky: noví hráči (narukovali od otevření náboru, první generace) mají přednost, ostatní jdou do zálohy
+      const apps = Object.values(T.apps).filter((a) => a.f === f).map((a) => find(a.handle)).filter((s) => s && fitForSeat(s, f));
+      const fresh = apps.filter((s) => (s.generation || 1) === 1 && (s.enlisted ?? -99) >= (T.openDay ?? day) - 1);
+      const rest = apps.filter((s) => !fresh.includes(s));
+      pool = [...shuffle(fresh, r), ...shuffle(rest, r)];
+    }
+    const reserve = (state.tankReserve[f] || []).map(find).filter((s) => s && fitForSeat(s, f));
+    pool = [...pool, ...reserve.filter((s) => !pool.includes(s))];
+    if (C.autoCrew !== false) {
+      const recruits = state.soldiers.filter((s) => fitForSeat(s, f) && (s.generation || 1) === 1 && (s.enlisted ?? -99) >= day - (C.recruitDays ?? 2) && !pool.includes(s));
+      pool = [...pool, ...shuffle(recruits, r)];
+    }
+    for (const seat of seats) {
+      const s = pool.shift();
+      if (!s) break;
+      seat.t.crew[seat.i] = makeTanker(s, seat.t, seat.pos, day);
+      if (story?.tankerChosen) addEntry(s, day, eventEntry('tankerChosen', s, day, theme, story, { target: seat.t.name }));
+      named.push({ f, s, t: seat.t, pos: seat.pos });
+    }
+    if (callDue) state.tankReserve[f] = pool.filter((s) => Object.values(T.apps).some((a) => a.handle === s.handle)).map((s) => s.handle).slice(0, 40);
+  }
+  if (callDue) state.tankCall = null;
+  for (let f = 0; f < theme.factions.length; f++) {
+    const n = named.filter((x) => x.f === f);
+    if (!n.length) continue;
+    const short = theme.factions[f].name.replace(/^The /, '');
+    const tanks = [...new Set(n.map((x) => x.t.name))].join(', ');
+    state.news = [...(state.news || []), { day, kind: 'tankCrew', h: C.crewHead || 'New tank crews', text: `${n.length} ${short} ${n.length === 1 ? 'soldier was' : 'soldiers were'} picked for the tanks (${tanks}). They leave the trench for the tank park today.` }];
+  }
+  return named.length;
+}
+
+// zásluhy: kdo v tanku zabil (podle místa); přejetí řidiči. Vrací Map(pos → počet).
+export function creditCrew(C, t, kills, crushed, rand) {
+  const out = new Map();
+  const shares = Object.entries(C.credit[t.kind] || {});
+  for (let i = 0; i < kills - crushed; i++) {
+    let k = rand(), pos = shares[0]?.[0];
+    for (const [p, w] of shares) { k -= w; if (k <= 0) { pos = p; break; } }
+    if (pos) out.set(pos, (out.get(pos) || 0) + 1);
+  }
+  if (crushed) out.set('driver', (out.get('driver') || 0) + crushed);
+  return out;
 }

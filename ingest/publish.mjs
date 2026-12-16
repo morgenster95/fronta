@@ -18,6 +18,7 @@ import { openGas, gasMedia } from '../engine/gas.js';
 import { fireTriggers, openItemVote } from './triggers.mjs';
 import { openShells } from '../engine/shells.js';
 import { openPilotCall } from '../engine/pilots.js';
+import { openTankCall } from '../engine/tank.js';
 
 const API = `https://${process.env.IG_API_HOST || 'graph.facebook.com'}/${process.env.IG_API_VERSION || 'v23.0'}`;
 const TOKEN = process.env.IG_ACCESS_TOKEN;
@@ -228,6 +229,13 @@ async function main() {
       openPilotCall(st, { ...item.pilots, mediaId: item.published.id, openedAt: item.published.at || new Date().toISOString() });
       saveState(st);
       console.log(`✈ ${item.id}: nábor pilotů otevřen`);
+    }
+    // nábor tankistů (engine/tank.js, NÁVRH): komentáře TANK pod tímto postem jsou přihlášky, losuje se v ranních novinách
+    if (item.tanks) {
+      const st = loadState(theme);
+      openTankCall(st, { ...item.tanks, mediaId: item.published.id, openedAt: item.published.at || new Date().toISOString() });
+      saveState(st);
+      console.log(`▣ ${item.id}: nábor tankistů otevřen`);
     }
     // souboj komentářů (granáty) pod tímto postem: počítá se do ranních novin (engine/shells.js)
     if (item.shells) {

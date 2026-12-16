@@ -145,6 +145,7 @@ export function tickSoldier(s, day, theme, story, ctx = {}) {
   const lost = wound + (story.missing ? 0.006 * danger : 0);
   const r = rand();
   if (ctx.battle && s.archetype === 'pilot' && story.pilotFlight) return [pilotDay(s, day, theme, story, ctx)]; // 9. 12.: pilot má jen pilotní zápisy
+  if (ctx.battle && s.archetype === 'tanker' && story.tankCrewWait) return []; // tankista má zápis z tanku (engine/tank.js), ne ze zákopu
   if (ctx.battle) {
     // zásahy a smrt řeší denní boj (engine/battle.js); tady jen nezvěstní, povýšení a příběh
     if (story.missing && r < 0.006 * danger && day - s.enlisted >= 2) {
@@ -268,7 +269,7 @@ export function heir(s, day, theme, story, today = null) {
   const roles = theme.archetypes.filter((a) => a.id !== 'officer').map((a) => [a.id, a.weight]);
   // role, kterou si HRÁČ vybral (přání v komentáři nebo převelení na kartě), patří hráči, ne vojákovi: nástupce v ní pokračuje (20. 11., uživatel);
   // čekající převelení se splní hned. Poručík a pilot se nedědí (vybírá je fronta / los). Bez volby hráče náhodná role jako dřív.
-  const keep = (r) => r && r !== 'officer' && r !== 'pilot' && theme.archetypes.some((a) => a.id === r);
+  const keep = (r) => r && r !== 'officer' && r !== 'pilot' && r !== 'tanker' && theme.archetypes.some((a) => a.id === r);
   const chosen = keep(s.pendingRole) ? s.pendingRole : (s.roleWish || s.transferDay != null) && keep(s.archetype) ? s.archetype : null;
   const n = {
     id: s.id, handle: s.handle, faction: s.faction, order: s.order, family: s.family, pronoun: s.pronoun,

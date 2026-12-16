@@ -14,6 +14,7 @@ import { openRange } from './mapgen.js';
 import { orderDanger, orderRecover, orderShell, orderFire, orderHeal, orderExposed, orderDie, issueOrders } from './orders.js';
 import { resolveShells } from './shells.js';
 import { findCard } from './cards.js';
+import { ensureTanks, fillCrews } from './tank.js';
 import { resolvePilotCall, autoPilot, pilotFire, pilotShoots, pilotSortie, pilotsPublic } from './pilots.js';
 import { wiringKeyword, joinWiring } from './wiring.js';
 import { raidCall, joinRaid, defendCall, joinDefend } from './nightraid.js';
@@ -615,6 +616,7 @@ export function dailyTick(state, theme, story, ctx = {}) {
   const day = state.day;
   if (decided) decided.day = day; // výsledek vyjde v ranním vydání tohoto dne (vyhodnocuje se před přechodem na nový den)
   autoPilot(state, theme, day); // uvolněné místo pilota se losuje z nově narukovaných (29. 11.)
+  if (theme.tanks?.enabled) { ensureTanks(state, theme, day); fillCrews(state, theme, day, ctx.now, story); } // posádky tanků: los TANK, záloha, nováčci (engine/tank.js)
   const weather = weatherFor(theme, story, day);
   state.weather = weather?.id ?? null;
   // výpravy: vyhodnocení té z minulého vydání, vyhlášení nové (účastníci dnes nemají běžný zápis)
@@ -632,7 +634,7 @@ export function dailyTick(state, theme, story, ctx = {}) {
   // pozorovatelna na kótě (theme.race.observation): odstřelovači a kulometčíci strany, která ji drží, střílí přesněji
   const obs = theme.race?.observation && activeObservation(state, day);
   const obsOf = (s) => (obs && s.faction === obs.by && (theme.race.observation.roles || []).includes(s.archetype) ? 1 + (theme.race.observation.fire || 0) : 1);
-  const fireOf = (s) => orderFire(state, s.faction, day, s.archetype) * obsOf(s) * (s.archetype === 'rifleman' ? pilotFire(state, theme, s.faction, weather?.id) : 1) * (s.archetype === 'pilot' ? pilotShoots(state, theme, s, weather?.id) : 1) * stanceMult(theme, s, 'aim'); // letecký průzkum zlepšuje puškaře; postoj AIM
+  const fireOf = (s) => orderFire(state, s.faction, day, s.archetype) * obsOf(s) * (s.archetype === 'rifleman' ? pilotFire(state, theme, s.faction, weather?.id) : 1) * (s.archetype === 'pilot' ? pilotShoots(state, theme, s, weather?.id) : 1) * (s.archetype === 'tanker' ? 0 : 1) * stanceMult(theme, s, 'aim'); // letecký průzkum zlepšuje puškaře; postoj AIM
   // pozorovatel hlásí přesné místo: zásah střelce s pozorovatelnou častěji zabije na místě (×(1 + observation.kill))
   const killOf = (s) => (obsOf(s) > 1 ? 1 + (theme.race.observation.kill || 0) : 1);
   const unsuppressed = (s) => !!(obs && s.faction === obs.by);
@@ -807,7 +809,7 @@ function moveToFriendRaw(state, theme, map, s, friend, day = state.day) {
 }
 export function requestTransfer(state, s, role, theme) {
   const ok = theme.archetypes.some((a) => a.id === role && a.id !== 'officer' && !a.special);
-  if (!ok || !s || !s.claimed || s.archetype === 'officer' || s.archetype === 'pilot') return false;
+  if (!ok || !s || !s.claimed || s.archetype === 'officer' || s.archetype === 'pilot' || s.archetype === 'tanker') return false;
   s.pendingRole = role === s.archetype ? null : role;
   return true;
 }

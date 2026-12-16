@@ -4063,6 +4063,88 @@
     "{name}'s bundle of grenades had torn into {target} at {sector} earlier that day. Before night the tank stopped for good, and the men said it was {name}'s work.",
     "{name} hit {target} hard at {sector} with a bundle of grenades. The tank crawled on for a while, then stopped and burned. The squad gave {name} the credit."
   ],
+  "tankerChosen": [
+    "{name} was picked for the tanks. {name} handed in the rifle and walked back to the tank park, where the steel was waiting.",
+    "The sergeant read out {name}'s name from the tank list. By noon {name} was learning where everything was inside a tank."
+  ],
+  "tankCrewH_commander": [
+    "Inside {target} it was hot as a boiler room. {name} stood at the commander's slit, shouting over the engine, and pointed the gunners at the enemy wire.",
+    "{name} commanded {target} today. Eight men, one engine, and no way to hear each other. {name} used hand signals and a lot of shouting.",
+    "{name} kept {target} moving through the mud and watched the enemy line through a slit in the steel. Every order had to be shouted twice."
+  ],
+  "tankCrewH_driver": [
+    "{name} drove {target} across no man's land at walking pace. Through the slit {he} could see only mud, smoke and the next shell hole.",
+    "{name} held the levers of {target} all day. The tracks slid in the mud twice, and twice {name} got the tank moving again.",
+    "{name} drove {target} over the enemy wire. The steel groaned, the wire snapped, and the tank kept going."
+  ],
+  "tankCrewH_frontGunner": [
+    "{name} worked the heavy machine gun in the front of {target}. Empty cases piled up around {his} boots.",
+    "{name} fired the front gun of {target} through a narrow slit. The water for the barrel boiled, and someone kept filling the can.",
+    "From the front of {target}, {name} swept the enemy trench with the machine gun until the belt ran out."
+  ],
+  "tankCrewH_leftGunner": [
+    "{name} fired the left gun of {target} into the enemy trench. Every shot shook the whole tank.",
+    "{name} sat in the left gun box of {target}, cheek against the hot steel, waiting for the next target.",
+    "{name} fired the left gun of {target} at a machine gun nest until the loader ran short of shells."
+  ],
+  "tankCrewH_rightGunner": [
+    "{name} fired the right gun of {target} into the enemy trench. Every shot shook the whole tank.",
+    "{name} sat in the right gun box of {target}, cheek against the hot steel, waiting for the next target.",
+    "{name} fired the right gun of {target} at a machine gun nest until the loader ran short of shells."
+  ],
+  "tankCrewH_loader": [
+    "{name} loaded shells into the guns of {target} all day. In the heat {his} hands blistered on the hot brass.",
+    "{name} worked the gears and passed shells inside {target}. Nobody could stand up straight, and nobody could hear a word.",
+    "{name} kept the guns of {target} fed. Each shell was heavy, and there were a lot of them."
+  ],
+  "tankCrewH_loader2": [
+    "{name} loaded shells into the guns of {target} all day. In the heat {his} hands blistered on the hot brass.",
+    "{name} worked the gears and passed shells inside {target}. Nobody could stand up straight, and nobody could hear a word.",
+    "{name} kept the guns of {target} fed. Each shell was heavy, and there were a lot of them."
+  ],
+  "tankCrewH_mechanic": [
+    "{name} spent the day next to the engine in the middle of {target}. It was hotter than any summer. {name} drank all {his} water by noon.",
+    "{name} watched the engine of {target} like a sick friend, oil can in hand. The heat in the middle of the tank was almost too much to bear.",
+    "The engine of {target} coughed twice. {name} crawled to it through the heat and the fumes and kept it running."
+  ],
+  "tankCrewL_driver": [
+    "{name} drove {target} from the bottom of the hull. A kick on the left shoulder meant left, a kick on the right meant right, and a kick in the back meant stop.",
+    "{name} sat low in {target} and drove by the commander's boots. {He} could hardly see a thing.",
+    "{name} drove {target} along a plank road and out into the mud. The commander's boot never stopped kicking."
+  ],
+  "tankCrewL_commander": [
+    "{name} stood in the turret of {target}, turning it by hand, firing at the enemy trench and kicking the driver to steer.",
+    "{name} fought {target} from the turret: gunner, commander and lookout at once. The driver below did the rest.",
+    "{name} swung the turret of {target} toward a machine gun nest and fired until it went quiet."
+  ],
+  "tankCrewKills": [
+    "The count for {name}'s gun today: {n}.",
+    "When the shooting stopped, the crew counted. {name}'s gun had killed {n}."
+  ],
+  "tankCrewCrush": [
+    "Under {name}'s tracks today the enemy lost {n}.",
+    "{name} drove across an enemy trench. The crew counted {n} under the tracks and did not talk about it."
+  ],
+  "tankCrewWait": [
+    "{target} is gone and the new tank has not come yet. {name} waited in the tank park, cleaning tools that had nothing to fix.",
+    "{name} sat in the tank park with the rest of the crew of {target}, waiting for new steel to come up the road."
+  ],
+  "tankCrewKilled": [
+    "{name} was inside {target} when it was knocked out. {He} did not get out.",
+    "{target} burned where it stood in no man's land. {name} was still inside."
+  ],
+  "tankCrewWounded": [
+    "{target} was knocked out. {name} got out through a hatch, burned and bleeding, and was carried back.",
+    "A blast tore through {target}. {name} was pulled out by the others, badly hurt, and carried to the aid post."
+  ],
+  "tankCrewBailed": [
+    "{target} was knocked out. {name} climbed out through the smoke, crawled back across the mud, and reached the trench alive.",
+    "{name} got out of {target} a moment before it caught fire, ran for the nearest shell hole and lay there until dark."
+  ],
+  "tankerBack": [
+    "{name} left the hospital today and walked back to the tank park. The crew made room.",
+    "Back from the hospital, {name} climbed into a tank again. The smell of oil and hot steel was the same as before."
+  ],
   "killedShot": [
     "{name} was killed outright at {sector}, a single bullet from across the wire.",
     "A rifle cracked from the far side of no man's land. {name} fell at {sector} and never moved again.",

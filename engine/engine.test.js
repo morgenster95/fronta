@@ -1783,7 +1783,7 @@ test('převelení: role zděděná nástupcem nezačíná lhůtu 7 dní', () => 
   assert.equal(applyTransfers(s, theme, story).length, 0, 'teď už lhůta běží');
 });
 
-test('tanky: vypnuté nic nedělají; ochrana těžkého tanku 2 dny; náhrada po 1 dni výpadku; souboj tanků jen s aktivním nepřítelem', async () => {
+test('tanky: vypnuté nic nedělají; ochrana těžkého tanku 2 dny; náhrada těžkého po 2 dnech výpadku; souboj tanků jen s aktivním nepřítelem', async () => {
   const T = await import('./tank.js');
   // vypnuto: denní tah nevytvoří žádné tanky
   const s0 = emptyState(theme);
@@ -1813,9 +1813,11 @@ test('tanky: vypnuté nic nedělají; ochrana těžkého tanku 2 dny; náhrada p
   T.tankNight(st, th, 3);
   assert.ok(st.tanks.every((t) => t.st === 'wreck'), 'den 4 = den výpadku');
   T.tankNight(st, th, 4);
-  assert.ok(st.tanks.every((t) => t.st === 'active' && t.born === 4 && !names.includes(t.name)), 'noc po dni výpadku přijede nový tank s novým jménem');
+  assert.ok(st.tanks.every((t) => t.st === 'wreck'), 'den 5 = druhý den výpadku (těžký tank: replaceDays 2)');
+  T.tankNight(st, th, 5);
+  assert.ok(st.tanks.every((t) => t.st === 'active' && t.born === 5 && !names.includes(t.name)), 'noc po dnech výpadku přijede nový tank s novým jménem');
   assert.equal(st.tankWrecks.length, 3);
-  assert.ok(T.tanksPublic({ ...st, day: 5 }, th).wrecks.length === 3, 'vrak zůstává na mapě');
+  assert.ok(T.tanksPublic({ ...st, day: 6 }, th).wrecks.length === 3, 'vrak zůstává na mapě');
 });
 
 test('tanky: 20 dní se zapnutými tanky obou stran – zápisy bez proměnných, smrt tankem má příčinu i zápis, hodič nebývá obětí', () => {
@@ -1838,4 +1840,39 @@ test('tanky: 20 dní se zapnutými tanky obou stran – zápisy bez proměnných
       assert.ok(!(threw && hitByTank), `Den ${day}: @${x.handle} házel a zároveň ho zasáhl tank: ${text.slice(0, 200)}`);
     }
   }
+});
+
+test('tanky: posádky – 8 míst v Eisenwurmu, 2 v Alderu; los TANK má přednost a noví hráči dřív; tankista nestřílí z pušky a nejde do zákopu', async () => {
+  const T = await import('./tank.js');
+  const th = structuredClone(theme);
+  th.tanks.enabled = true; th.tanks.sides[1].on = true; th.tanks.autoCrew = false;
+  const s = emptyState(th);
+  for (let i = 0; i < 300; i++) applyComment(s, { id: `c${i}`, userId: `cu${i}`, username: `crew${i}`, text: i % 2 ? 'CONCORD' : 'HEGEMONY' }, th, story, map);
+  T.ensureTanks(s, th, s.day);
+  T.openTankCall(s, { mediaId: 'm1', openedAt: '2026-01-01T00:00:00Z', minHours: 24 });
+  let n = 0;
+  for (const x of s.soldiers.slice(0, 60)) if (T.addTankApp(s, { commentId: `k${x.id}`, userId: x.id, handle: x.handle, faction: x.faction, text: 'TANK please' })) n++;
+  assert.equal(n, 60);
+  assert.equal(T.addTankApp(s, { commentId: 'kX', userId: 'u', handle: 'h', faction: 0, text: 'nice tank pic? no' }), true, 'heslo TANK kdekoli v komentáři');
+  const filled = T.fillCrews(s, th, s.day, Date.parse('2026-01-03T00:00:00Z'), story);
+  assert.equal(filled, 3 * 8 + 5 * 2, 'všechna místa obsazená z přihlášek');
+  assert.equal(s.tankCall, null);
+  const heavy = s.tanks.find((t) => t.kind === 'heavy'), light = s.tanks.find((t) => t.kind === 'light');
+  assert.deepEqual(heavy.crew.map((c) => c.pos), th.tanks.crew.heavy);
+  assert.deepEqual(light.crew.map((c) => c.pos), ['driver', 'commander']);
+  const tanker = s.soldiers.find((x) => x.id === heavy.crew[0].id);
+  assert.equal(tanker.archetype, 'tanker');
+  assert.ok(tanker.record.some((r) => /picked for the tanks|tank list/.test(r[1])), 'tankista má zápis o výběru');
+  assert.ok((s.tankReserve[0] || []).length > 0, 'zbylí přihlášení čekají v záloze');
+  // denní tah s tanky: tankisté mají zápis z tanku, ne ze zákopu, a nikdo z nich nemá zásah kulkou
+  for (let d = 0; d < 6; d++) dailyTick(s, th, story);
+  const crew = s.soldiers.filter((x) => x.archetype === 'tanker' && x.status !== 'fallen');
+  assert.ok(crew.length > 0);
+  for (const x of crew) {
+    const last = x.record.filter((r) => r[0] === s.day).map((r) => r[1]).join(' ');
+    if (x.wound) continue;
+    assert.ok(/tank|turret|levers|gun|engine|shell|gears|drove|hull|steel|crew/i.test(last), `tankista @${x.handle} má zápis z tanku: ${last.slice(0, 160)}`);
+    assert.ok(!/Shot by/.test(last), 'tankistu netrefí puškař v zákopu');
+  }
+  assert.ok(!s.soldiers.some((x) => x.archetype === 'tanker' && (x.hits || 0) > 0 && x.tank && x.hitsBy), 'tankista nestřílí z pušky');
 });
