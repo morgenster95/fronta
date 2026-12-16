@@ -52,7 +52,7 @@ export async function startTankCallReel({ cam, life, soldiers }) {
   const hMax = Math.max(...hs0.map((s) => s.y));
   const hs = hs0.filter((s) => s.y > hMax - 30).sort((a, b) => a.x - b.x);
   const hRef = hs[Math.floor(hs.length * 0.5)] || soldiers[0];
-  const fx = transitions([[T.s2 - 0.1, 'whip'], [T.s3 - 0.1, 'black', 0.3], [T.s4 - 0.1, 'whip'], [T.s5 - 0.1, 'black', 0.3], [T.s6 - 0.1, 'whip']]);
+  const fx = transitions([[T.s2 - 0.1, 'whip'], [T.s4 - 0.1, 'whip'], [T.s5 - 0.1, 'black', 0.3], [T.s6 - 0.1, 'whip']]);
   const SFX = [[0.05, 'drum', 0], [T.s2, 'drum', 0], [T.s3, 'drum', 0], [8.0, 'drum', 0], [T.s5, 'bell', 0], [T.s6, 'drum', 0]];
   life.debug.quiet?.(true);
   document.body.classList.add('reel');
@@ -70,9 +70,8 @@ export async function startTankCallReel({ cam, life, soldiers }) {
       <div class="col" id="tc-ch" style="color:#9aa3a7"><div class="ttl"><small>&nbsp;</small>HEGEMONY<big>24</big><small>SEATS</small></div><img class="tk" src="${ASSETS}/props/tank_heg_front.png" style="width:288px;height:360px;top:36%">${seatGrid(24, 4, '#9aa3a7')}</div>
       <div class="col" id="tc-cc" style="color:#9bad5a"><div class="ttl"><small>ONLY</small>CONCORD<big>10</big><small>SEATS</small></div><img class="tk" src="${ASSETS}/props/tank_con_back.png" style="width:240px;height:288px;top:37%">${seatGrid(10, 4, '#9bad5a')}</div>
     </div>
-    <div id="tc-pile"></div><div id="tc-chips">${chips}</div><div id="tc-cards">${cards}</div>
+    <div id="tc-tk"></div><div id="tc-pile"></div><div id="tc-chips">${chips}</div><div id="tc-cards">${cards}</div>
     <div id="tc-h2" class="tc">I'M DRAWING THE CREWS<br>FROM <b>NEW COMMENTS</b></div>
-    <div id="tc-tk"></div>
     <div id="tc-h3" class="tc">IF IT BURNS,<br>YOUR <b>DIARY</b><br>WRITES IT DOWN.</div>
     <div id="tc-h4" class="tc">EVERYONE ELSE<br>STAYS IN THE <b>TRENCH</b></div>
     <div id="tc-duel"><img id="tc-d1" src="${ASSETS}/props/tank_heg_front.png" style="width:200px;height:250px;top:35%"><img id="tc-d2" src="${ASSETS}/props/tank_con_back.png" style="width:200px;height:240px;top:59%"></div>
@@ -95,7 +94,8 @@ export async function startTankCallReel({ cam, life, soldiers }) {
   window.__reelPost = (t) => { // drátaři (wiring party) v zemi nikoho nesmí být pod tankem ani vedle něj: skrýt, dokud jede tank
     for (const o of hidden) o.visible = true;
     hidden = [];
-    if (t < T.s4 - 0.3 || t > T.s5) return;
+    t /= S; // hodiny světa běží v reálném čase, scény v natažené ose
+    if (t < T.s3 - 0.1 || t > T.s6) return;
     for (const q of soldiers) if (q.onWire && q.sprite?.visible && Math.abs(q.sprite.x - hRef.x) < 90) { q.sprite.visible = false; hidden.push(q.sprite); }
   };
 
@@ -117,14 +117,14 @@ export async function startTankCallReel({ cam, life, soldiers }) {
     const h1 = $('#tc-h1'); op(h1, t < T.s2 ? 1 : 0); h1.style.transform = `scale(${1 + 0.1 * clamp01(1 - t / 0.25)})`;
     if (dep) tagAt($('#tc-you1'), { x: dep.x - 90, y: dep.y - 64 }, c, t < T.s2 - 0.1 ? 1 : 0, 0); else op($('#tc-you1'), 0);
     // 3) S2: rozdělená obrazovka, místa se rozsvěcují
-    const sp = $('#tc-split'); op(sp, win(t, T.s2, T.s3 - 0.05, 0.12));
+    const sp = $('#tc-split'); op(sp, t >= T.s2 && t < T.s3 ? clamp01((t - T.s2) / 0.12) : 0); // tvrdý střih do losu, žádný prázdný záběr mezi
     seatEls.forEach((s, i) => {
       const heg = s.closest('#tc-ch'), k = heg ? i : i - 24, n = heg ? 24 : 10, at = T.s2 + 0.35 + (k / n) * 1.4;
       const on = t >= at; s.classList.toggle('on', on);
       s.style.background = on ? s.dataset.c : '#2a2622'; s.style.borderColor = on ? '#e3d9c3' : '#4a443d';
     });
     // 4) S3: komentáře (pevná místa, nepřekrývají se) → karty různých rolí → pár z nich se rozsvítí a změní se na tankisty
-    op($('#tc-pile'), win(t, T.s3, T.s4 - 0.05, 0.12));
+    op($('#tc-pile'), t >= T.s3 && t < T.s4 ? clamp01((T.s4 - t) / 0.12) : 0);
     chipEls.forEach((e, i) => {
       const a = T.s3 + 0.15 + i * 0.12, p = easeOut(clamp01((t - a) / 0.45)), gone = t > T.s3 + 1.25;
       const ex = i % 2 ? 580 : 90, ey = 620 + Math.floor(i / 2) * 120, sx = i % 2 ? 1180 : -440;
@@ -144,15 +144,15 @@ export async function startTankCallReel({ cam, life, soldiers }) {
       e.style.opacity = dim;
       e.style.transform = `scale(${t < at ? 0 : picked ? 1 + 0.22 * clamp01(1 - (t - pickAt) / 0.2) : 1})`;
     });
-    const h2 = $('#tc-h2'); op(h2, win(t, T.s3 + 0.2, T.s4 - 0.1, 0.15)); h2.style.transform = `scale(${1 + 0.1 * clamp01(1 - (t - T.s3 - 0.2) / 0.25)})`;
+    const h2 = $('#tc-h2'); op(h2, t >= T.s3 && t < T.s4 ? clamp01((T.s4 - 0.1 - t) / 0.12) : 0); h2.style.transform = `scale(${1 + 0.1 * clamp01(1 - (t - T.s3) / 0.25)})`;
     // 5) S4: tank (jízda → střelba) v zemi nikoho, drátaři v okolí skryti (reflektor níž), dopady granátů, ráz
     const shake = t > 8.3 && t < 8.8 ? Math.sin(t * 90) * (8.8 - t) * 14 : 0;
     const tk = $('#tc-tk'), firing = t >= 7.9, sheet = firing ? 'tank_heg_front_fire' : 'tank_heg_front_drive', fr = Math.floor(t * 10) % 9;
-    const TW = 64, TH = 80, zz = c.zoom, ty = hRef.y - 40 + 52 * u(T.s4 + 0.1, 8.2);
+    const TW = 64, TH = 80, zz = c.zoom, ty = hRef.y + 2 + 10 * u(T.s4 + 0.2, 7.8); // stojí před zákopem už od losu, jen popojede
     tk.style.backgroundImage = `url(${ASSETS}/props/${sheet}.png)`; tk.style.backgroundSize = `${576 * zz}px ${TH * zz}px`; tk.style.backgroundPosition = `${-fr * TW * zz}px 0`;
     tk.style.width = `${TW * zz}px`; tk.style.height = `${TH * zz}px`;
     tk.style.left = `${(hRef.x - c.x) * zz + c.w / 2 - (TW * zz) / 2 + shake * K}px`; tk.style.top = `${(ty - c.y) * zz + c.h / 2 - TH * zz}px`;
-    op(tk, win(t, T.s4, T.s5 - 0.05, 0.1));
+    op(tk, t >= T.s3 && t < T.s6 ? 1 : 0); // zůstává i při oddálení, nemizí
     if (t >= 8.3 && shells === 0) { shells = 1; life.debug.shell?.(hRef.x + 34, ty + 6, false); }
     if (t >= 8.6 && shells === 1) { shells = 2; life.debug.shell?.(hRef.x - 40, ty + 14, false); }
     if (t < 8.2) shells = 0;
