@@ -645,8 +645,12 @@ def build_story(name="story"):
     for at in rng.uniform(4, dur - 2, int(dur * (0.25 if name in ("barrage", "ridge") else 0.7))):
         add(fx, rifle(rng.uniform(3, 6)), at)
     # hlas: lehké teplo + krátká ozvěna zákopu
-    with wave.open(os.path.join(REELS, f"_{name}_vo.wav")) as w:
-        voice = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float64) / 32768
+    vp = os.path.join(REELS, f"_{name}_vo.wav")
+    if os.path.exists(vp):
+        with wave.open(vp) as w:
+            voice = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float64) / 32768
+    else:  # reel bez hlasu (např. tankcall): jen hudba a efekty
+        voice = np.zeros(n)
     voice = np.pad(voice, (0, max(0, n - len(voice))))[:n]
     wet = np.zeros(n)
     for d, g in ((0.043, 0.16), (0.089, 0.1), (0.15, 0.06)):
@@ -656,12 +660,12 @@ def build_story(name="story"):
     voice = np.tanh(voice * 2.2) / np.tanh(2.2)
     # ducking: hudba a efekty ustoupí, když vypravěč mluví
     level = lowpass_fast(np.abs(voice), 4, 2)
-    duck = 1 - 0.6 * np.clip(level / (np.percentile(level[level > 1e-4], 60) + 1e-9), 0, 1)
+    duck = 1 - 0.6 * np.clip(level / (np.percentile(level[level > 1e-4], 60) + 1e-9), 0, 1) if (level > 1e-4).any() else np.ones(n)
     bed = (music * 0.75 + fx * 0.85) * duck
     fade = int(1.0 * SR)
     bed[-fade:] *= np.linspace(1, 0, fade)
     bed = np.tanh(bed * 1.3) / np.tanh(1.3)
-    mix = bed * 0.55 + voice * 0.95
+    mix = bed * (0.55 if voice.any() else 1.0) + voice * 0.95
     mix = mix / (np.max(np.abs(mix)) + 1e-9) * 0.89
     stereo = np.stack([mix, np.roll(mix, int(0.008 * SR)) * 0.97], axis=1)
     wav = os.path.join(REELS, f"_{name}.wav")
