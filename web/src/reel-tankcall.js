@@ -41,6 +41,8 @@ const CSS = `${BASE}${FX_CSS}
 `;
 
 export async function startTankCallReel({ cam, life, soldiers }) {
+  const K = innerWidth / 1080; // rozměry níže jsou psané pro 1080 px šířky; natáčí se v okně 540×960 (tools/record-reel.mjs)
+  const kpx = (str) => str.replace(/(-?\d+(?:\.\d+)?)px/g, (m, n) => `${Math.round(n * K * 100) / 100}px`);
   const END = 13;
   const T = { s2: 1.8, s3: 4.2, s4: 6.8, s5: 9.3, s6: 11 };
   const info = window.__front?.rearFx?.info || {};
@@ -53,7 +55,7 @@ export async function startTankCallReel({ cam, life, soldiers }) {
   const SFX = [[0.05, 'drum', 0], [T.s2, 'drum', 0], [T.s3, 'drum', 0], [8.0, 'drum', 0], [T.s5, 'bell', 0], [T.s6, 'drum', 0]];
   life.debug.quiet?.(true);
   document.body.classList.add('reel');
-  const style = document.createElement('style'); style.textContent = CSS; document.head.appendChild(style);
+  const style = document.createElement('style'); style.textContent = kpx(CSS); document.head.appendChild(style);
   const root = document.createElement('div'); root.id = 'rd';
   const seatGrid = (n, cols, color) => `<div class="seats" data-n="${n}" style="grid-template-columns:repeat(${cols},76px)">${Array.from({ length: n }, (_, i) => `<div class="seat" data-i="${i}" data-c="${color}">?</div>`).join('')}</div>`;
   const chips = Array.from({ length: 8 }, (_, i) => `<div class="tc-chip ${i % 3 === 1 ? 'c' : ''}" data-i="${i}">TANK ${i % 3 === 1 ? 'CONCORD' : 'HEGEMONY'}</div>`).join('');
@@ -76,6 +78,7 @@ export async function startTankCallReel({ cam, life, soldiers }) {
     <div id="tc-h5" class="tc">ONE DAY ONLY.<small>COMMENT <b>TANK</b> + YOUR SIDE</small><i>mudandiron.app</i></div>
     <div class="tc-tag" id="tc-you1">@YOU</div><div class="tc-tag" id="tc-you2">@YOU</div><div class="tc-tag" id="tc-you3" style="top:57%;left:50%">@YOU</div>
     <div id="tc-flash"></div>`;
+  root.innerHTML = kpx(root.innerHTML);
   document.body.appendChild(root);
   const paint = fxLayers(root);
   const $ = (s) => root.querySelector(s);
@@ -105,7 +108,7 @@ export async function startTankCallReel({ cam, life, soldiers }) {
     else if (t < T.s5) { x = hRef.x; y = hRef.y + 6; z = 4; }
     else if (t < T.s6) { x = hRef.x; y = hRef.y - 10; z = 4 - 2.7 * u(T.s5, T.s6 - 0.2); }
     else { x = dep ? dep.x - 70 : hRef.x; y = dep ? dep.y - 20 : hRef.y; z = 7; }
-    cam.set(x, y, z);
+    cam.set(x, y, z * K); // zoom v px okna: stejný záběr v okně 540×960 i 1080×1920
     if (game) game.style.filter = 'sepia(0.2) brightness(0.62) contrast(1.1) saturate(0.8)';
     const c = { x: cam.x ?? x, y: cam.y ?? y, zoom: cam.zoom ?? z, w: cam.w || 1080, h: cam.h || 1920 };
     // 2) S1: nadpis a @YOU nad prvním tankem v depu (první snímek už ukazuje tank, @YOU i číslo)
@@ -123,7 +126,7 @@ export async function startTankCallReel({ cam, life, soldiers }) {
     chipEls.forEach((e, i) => {
       const a = T.s3 + 0.15 + i * 0.12, p = easeOut(clamp01((t - a) / 0.45)), gone = t > T.s3 + 1.25;
       const ex = i % 2 ? 580 : 90, ey = 620 + Math.floor(i / 2) * 120, sx = i % 2 ? 1180 : -440;
-      e.style.left = `${sx + (ex - sx) * p}px`; e.style.top = `${ey}px`; op(e, t >= a && !gone ? Math.min(1, p * 2) * (t > T.s3 + 1.05 ? clamp01((T.s3 + 1.25 - t) / 0.2) : 1) : 0);
+      e.style.left = `${(sx + (ex - sx) * p) * K}px`; e.style.top = `${ey * K}px`; op(e, t >= a && !gone ? Math.min(1, p * 2) * (t > T.s3 + 1.05 ? clamp01((T.s3 + 1.25 - t) / 0.2) : 1) : 0);
     });
     const cd = $('#tc-cards'); op(cd, win(t, T.s3 + 1.15, T.s4 - 0.08, 0.1));
     cardEls.forEach((e, i) => {
@@ -146,7 +149,7 @@ export async function startTankCallReel({ cam, life, soldiers }) {
     const TW = 64, TH = 80, zz = c.zoom, ty = hRef.y - 40 + 52 * u(T.s4 + 0.1, 8.2);
     tk.style.backgroundImage = `url(${ASSETS}/props/${sheet}.png)`; tk.style.backgroundSize = `${576 * zz}px ${TH * zz}px`; tk.style.backgroundPosition = `${-fr * TW * zz}px 0`;
     tk.style.width = `${TW * zz}px`; tk.style.height = `${TH * zz}px`;
-    tk.style.left = `${(hRef.x - c.x) * zz + c.w / 2 - (TW * zz) / 2 + shake}px`; tk.style.top = `${(ty - c.y) * zz + c.h / 2 - TH * zz}px`;
+    tk.style.left = `${(hRef.x - c.x) * zz + c.w / 2 - (TW * zz) / 2 + shake * K}px`; tk.style.top = `${(ty - c.y) * zz + c.h / 2 - TH * zz}px`;
     op(tk, win(t, T.s4, T.s5 - 0.05, 0.1));
     if (t >= 8.3 && shells === 0) { shells = 1; life.debug.shell?.(hRef.x + 34, ty + 6, false); }
     if (t >= 8.6 && shells === 1) { shells = 2; life.debug.shell?.(hRef.x - 40, ty + 14, false); }
