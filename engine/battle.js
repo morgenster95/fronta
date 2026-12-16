@@ -254,7 +254,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
   const wireAvg = (f) => { const v = Object.values(state.battle.sides[f].wire); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
   const mended = theme.factions.map(() => null); // { before, after, yards } po nočních opravách (Gazette: co z nich zbylo po ostřelování)
   if (WC && wo && wo.day < day) {
-    const signed = wo.ids.map((id) => state.soldiers.find((s) => s.id === id)).filter((s) => s && s.status !== 'fallen' && !busy.has(s.id));
+    const signed = wo.ids.map((id) => state.soldiers.find((s) => s.id === id)).filter((s) => s && s.status !== 'fallen' && !busy.has(s.id) && onGround(s)); // 16. 12.: kdo se mezitím stal tankistou (nebo pilotem), na drát nejde
     const fit = (s) => !s.wound || s.wound.sev === 'light'; // lehce raněný chodí, jde taky
     const vol = signed.filter(fit);
     const wireBefore = theme.factions.map((_, f) => wireAvg(f));

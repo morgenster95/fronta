@@ -60,7 +60,7 @@ export function mineBlasts(state, theme, day, X, able) {
     const listeners = state.soldiers.filter((s) => s.faction === e && s.archetype === 'sapper' && able(s)).length;
     // přihlášení kopáči (DIG): vlastní navíc zvětšují výbuch, soupeřovi zvyšují šanci zavalit tunel
     const D = M.dig || {}, byId = new Map(state.soldiers.map((x) => [x.id, x]));
-    const called = (m.dig?.ids || []).map((id) => byId.get(id)).filter((x) => x && x.status !== 'fallen' && !x.wound);
+    const called = (m.dig?.ids || []).map((id) => byId.get(id)).filter((x) => x && x.status !== 'fallen' && !x.wound && x.archetype !== 'tanker'); // tankista nekope
     const ours = called.filter((x) => x.faction === m.faction && !m.diggers.includes(x.handle)), theirs = called.filter((x) => x.faction === e);
     m.digCount = { ours: m.diggers.length + ours.length, theirs: theirs.length };
     const chance = Math.max(0, Math.min(D.counterMax ?? M.counterMax ?? 0.25, (M.counterBase ?? 0) + listeners * (M.counterPer ?? 0) + theirs.length * (D.counterPerDigger ?? 0) - ours.length * (D.easePerDigger ?? 0)));

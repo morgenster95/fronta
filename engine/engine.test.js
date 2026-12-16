@@ -1792,14 +1792,14 @@ test('tanky: vypnuté nic nedělají; ochrana těžkého tanku 2 dny; náhrada t
   assert.equal(s0.tanks, undefined);
   // zapnuto, umělé prostředí: dělostřelectvo každý den obrovská škoda
   const th = structuredClone(theme);
-  th.tanks.enabled = true;
+  th.tanks.enabled = true; th.tanks.sides[1].on = false; // tady jen těžké tanky Hegemonie
   Object.assign(th.tanks.kinds.heavy, { pShell: 1, shellMin: 500, shellMax: 500, pClose: 0, pTank: 1, pStuck: 0 });
   const st = { day: 1, soldiers: [] };
   for (let i = 0; i < 40; i++) st.soldiers.push({ id: `x${i}`, handle: `x${i}`, faction: i % 2, line: 'front', status: 'active', archetype: 'rifleman', x: 1000 + i * 10, record: [] });
   const ctx = (day) => ({ day, stats: [{}, {}], X: (s) => s.x, short: (f) => ['Hegemony', 'Concord'][f], wound: (s, sev, extra) => { s.wound = { sev, ...extra }; s.status = 'wounded'; }, ev: (s, type, text) => s.record.push([day, text]), entry: (k) => k, pool: (f) => st.soldiers.filter((s) => s.faction === f && s.status === 'active' && !s.wound) });
   const heal = () => st.soldiers.forEach((s) => { s.wound = null; s.status = 'active'; });
   T.tankDay(st, th, ctx(1));
-  assert.equal(st.tanks.length, 3); // Concord je zatím vypnutý (sides[1].on = false)
+  assert.equal(st.tanks.length, 3); // Concord v tomto testu vypnutý (sides[1].on = false)
   assert.ok(st.tanks.every((t) => t.st === 'active' && t.I >= 10), 'první den: ochrana, žádný těžký tank nepadne');
   T.tankNight(st, th, 1); heal();
   T.tankDay(st, th, ctx(2));
@@ -1865,7 +1865,12 @@ test('tanky: posádky – 8 míst v Eisenwurmu, 2 v Alderu; los TANK má předno
   assert.ok(tanker.record.some((r) => /picked for the tanks|tank list/.test(r[1])), 'tankista má zápis o výběru');
   assert.ok((s.tankReserve[0] || []).length > 0, 'zbylí přihlášení čekají v záloze');
   // denní tah s tanky: tankisté mají zápis z tanku, ne ze zákopu, a nikdo z nich nemá zásah kulkou
-  for (let d = 0; d < 6; d++) dailyTick(s, th, story);
+  let shotAsTanker = 0;
+  for (let d = 0; d < 6; d++) {
+    const before = new Map(s.soldiers.filter((x) => x.archetype === 'tanker').map((x) => [x.id, x.hits || 0]));
+    dailyTick(s, th, story);
+    for (const [id, h] of before) { const x = s.soldiers.find((y) => y.id === id); if (x?.archetype === 'tanker' && (x.hits || 0) > h) shotAsTanker++; }
+  }
   const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const tankTpl = Object.keys(story).filter((k) => /^tank(Crew|er)/.test(k)).flatMap((k) => story[k].map((tpl) => new RegExp(esc(tpl).replace(/\\\{[a-zA-Z]+\\\}/g, '.+?'))));
   const crew = s.soldiers.filter((x) => x.archetype === 'tanker' && x.status !== 'fallen');
@@ -1876,5 +1881,5 @@ test('tanky: posádky – 8 míst v Eisenwurmu, 2 v Alderu; los TANK má předno
     assert.ok(tankTpl.some((rx) => rx.test(last)), `tankista @${x.handle} má zápis z tanku: ${last.slice(0, 160)}`);
     assert.ok(!/Shot by/.test(last), 'tankistu netrefí puškař v zákopu');
   }
-  assert.ok(!s.soldiers.some((x) => x.archetype === 'tanker' && (x.hits || 0) > 0 && x.tank && x.hitsBy), 'tankista nestřílí z pušky');
+  assert.equal(shotAsTanker, 0, 'tankista nestřílí z pušky (zásahy z doby v zákopu mu zůstávají)');
 });
