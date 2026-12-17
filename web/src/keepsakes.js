@@ -17,6 +17,15 @@ export function supporterMedal(theme, medals = [], dog = null, handle = '') {
   return id ? list.find((m) => m.id === id) || null : null;
 }
 
+// bojové medaile (theme.combatMedals): u každého druhu nejvyšší stupeň, který voják má; obrázek podle strany
+export function combatMedals(theme, medals = [], faction = 0) {
+  const out = [];
+  for (const d of theme.combatMedals || []) {
+    const t = [...d.tiers].reverse().find((x) => medals.includes(x.id));
+    if (t) out.push({ id: t.id, img: `combat/${t.id}-${faction === 0 ? 'heg' : 'con'}`, name: `${t.metal} ${d.names[faction] ?? d.names[0]}`, line: d.line.replace('{n}', t.n) });
+  }
+  return out;
+}
 const medalImg = (m) => `<img class="px-medal" src="${BASE}/assets/medals/${esc(m.img)}.png" alt="${esc(m.name)}" width="30" height="46">`;
 const cardImg = (id, cls = '') => `<img class="px-card ${cls}" src="${BASE}/assets/cards/${id ? `card_${esc(id)}` : 'back'}.png" alt="" width="54" height="87">`;
 
@@ -27,11 +36,13 @@ function grouped(theme, cards = []) {
 }
 
 // řádky na kartě vojáka (prázdný řetězec, když nic nemá)
-export function cardRows(theme, rec, handle = '') {
+export function cardRows(theme, rec, handle = '', faction = 0) {
   const m = supporterMedal(theme, rec.medals, rec.dog, handle);
+  const cm = combatMedals(theme, rec.medals, faction);
   const g = grouped(theme, rec.cards);
   let h = '';
-  if (m) h += `<h3>Medals</h3><div class="ks-row">${`<button type="button" class="ks-m" data-medal="${esc(m.id)}" title="${esc(m.name)}">${medalImg(m)}</button>`}</div>`;
+  const all = [...(m ? [m] : []), ...cm];
+  if (all.length) h += `<h3>Medals</h3><div class="ks-row">${all.map((x) => `<button type="button" class="ks-m" data-medal="${esc(x.id)}" title="${esc(x.name)}">${medalImg(x)}</button>`).join('')}</div>`;
   if (g.length) h += `<h3>Sweetheart cards</h3><div class="ks-row">${g.map((x) => `<button type="button" class="ks-c" data-card="${esc(x.card.id)}">${cardImg(x.card.id)}${x.n > 1 ? `<span class="ks-x">×${x.n}</span>` : ''}</button>`).join('')}</div>`;
   return h;
 }
@@ -59,7 +70,9 @@ export function houseShelf(theme, rec, handle = '') {
 export function wireKeepsakes(root, theme, rec, toast) {
   for (const b of root.querySelectorAll('[data-medal]')) b.onclick = () => {
     const m = theme.support?.medals?.find((x) => x.id === b.dataset.medal);
-    if (m) toast(`${m.name}: ${m.line}. Same for both sides, no advantage in battle.`);
+    if (m) return toast(`${m.name}: ${m.line}. Same for both sides, no advantage in battle.`);
+    const c = combatMedals(theme, [b.dataset.medal], rec.faction ?? 0)[0];
+    if (c) toast(`${c.name}: ${c.line}. An honour only, no advantage in battle.`);
   };
   for (const b of root.querySelectorAll('[data-card]')) b.onclick = () => openCard(theme, rec, b.dataset.card);
 }

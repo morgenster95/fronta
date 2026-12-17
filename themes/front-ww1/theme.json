@@ -1293,6 +1293,19 @@
   ],
   "_inheritMedals": "20. 11. (uživatel): na živého nástupce přechází podpora (War Bonds, hvězda) i odznaky narukování (First Wave, First Thousand); vlastní zásluhy (medaile kót, Raider's Cross…) zůstávají padlému, v albu rodu jsou vidět všechny.",
   "discord": { "url": "https://discord.gg/JDPKstQSXG", "_note": "Komunitní Discord (4. 12. 2026). Hra se hraje dál přes Instagram, Discord je jen pro komunitu." },
+  "combatMedals": [
+    {
+      "_note": "17. 12. (uživatel): medaile za počet zranění a zabití v tomto životě, jen nejvyšší stupeň na kartě. Obrázky web/public/assets/medals/combat/<id>-<heg|con>.png (docs/mockups/medals/combat.py).",
+      "kind": "wound", "field": "woundsTaken", "names": ["Wound Clasp", "Wound Stripe"],
+      "tiers": [{ "n": 2, "id": "wound-2", "metal": "Black" }, { "n": 5, "id": "wound-5", "metal": "Silver" }, { "n": 10, "id": "wound-10", "metal": "Gold" }],
+      "line": "wounded {n} times and still on the line"
+    },
+    {
+      "kind": "kill", "field": "kills", "names": ["Marksman's Cross", "Marksman's Star"],
+      "tiers": [{ "n": 3, "id": "kill-3", "metal": "Bronze" }, { "n": 6, "id": "kill-6", "metal": "Silver" }, { "n": 10, "id": "kill-10", "metal": "Gold" }],
+      "line": "{n} enemy soldiers shot in this life"
+    }
+  ],
   "support": {
     "_note": "Dobrovolná podpora přes Patreon (Ko-fi zamítlo platby 14. 11.): medaile bez herní výhody. url = stránka Patreonu (prázdné = tlačítko na webu se neukáže), platform = název služby v textech webu.",
     "url": "https://www.patreon.com/cw/MudandIron",

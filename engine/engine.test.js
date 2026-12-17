@@ -1975,3 +1975,13 @@ test('nemesis: jen část vojáků ho má, odveta končí vlákno; týdenní př
   const wk = (d) => writeChronicle(s, d, { theme, story, weather: null, events: [], news: [] }).blocks.some((b) => b.h === 'The week by role');
   assert.ok(wk(43) && !wk(44) && !wk(42), 'týdenní blok jen v den, kdy zobrazené číslo dne dělitelné 7');
 });
+
+test('bojové medaile: za zranění a zabití jen nejvyšší stupeň, nástupce začíná od nuly', async () => {
+  const { awardCombatMedals } = await import('./house.js');
+  const st = { soldiers: [{ handle: 'a', status: 'active', woundsTaken: 5, kills: 3, medals: ['wound-2'] }, { handle: 'b', status: 'active', woundsTaken: 1, kills: 12 }, { handle: 'c', status: 'fallen', woundsTaken: 10 }] };
+  awardCombatMedals(st, theme);
+  assert.deepEqual(st.soldiers[0].medals.sort(), ['kill-3', 'wound-5']);
+  assert.deepEqual(st.soldiers[1].medals, ['kill-10']);
+  assert.ok(!st.soldiers[2].medals);
+  assert.equal(awardCombatMedals(st, theme).length, 0, 'podruhé se nic nepřidělí');
+});

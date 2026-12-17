@@ -48,6 +48,24 @@ export function awardServiceMedals(state, theme) {
   return out;
 }
 
+// Bojové medaile (17. 12., přání z Discordu): za počet zranění (`woundsTaken`: černá 2, stříbrná 5, zlatá 10) a zabití (`kills`: bronz 3, stříbro 6, zlato 10)
+// v tomto životě. Do `s.medals` jde vždy jen nejvyšší stupeň daného druhu (nižší se nahradí); nástupce začíná od nuly. Prahy a jména: theme.combatMedals.
+export function awardCombatMedals(state, theme) {
+  const out = [];
+  for (const def of theme.combatMedals || []) {
+    const ids = def.tiers.map((t) => t.id);
+    for (const s of state.soldiers) {
+      if (s.status === 'fallen') continue;
+      const v = s[def.field] || 0;
+      const top = [...def.tiers].reverse().find((t) => v >= t.n);
+      if (!top || (s.medals || []).includes(top.id)) continue;
+      s.medals = [...(s.medals || []).filter((m) => !ids.includes(m)), top.id];
+      out.push({ handle: s.handle, id: top.id });
+    }
+  }
+  return out;
+}
+
 // Oznámení „tvůj voják padl, nastoupil nástupce“ (čte ingest/poll-comments.mjs a odpoví pod náborový komentář hráče)
 export function noticeDeath(state, heir) {
   const p = heir.fallen?.at(-1);

@@ -1054,3 +1054,10 @@ Dovětky (`kickers`) ve zprávách ze světa 17. 12. (uživatel): jen u zpráv W
 ## 2026-12-17 Nemesis a týdenní přehled v Gazette (NASAZENO)
 - **Nemesis** (`theme.battle.nemesis` = `assign 0.3`, `boost 3`, `reach 0.12`; `engine/battle.js`): kdo je kulkou zraněn těžce nebo kriticky, dostane s šancí 30 % střelce za soupeře (`s.nemesis`, jen jeden naráz, zápis `nemesisSworn`). Když má soupeř na dostřel, jeho zásah má váhu ×3; mimo dostřel ho voják zaměří s šancí 12 % za výstřel (jinak by se nikdy nepotkali). Zásah soupeře = odveta (`nemesisRevenge`, `s.revenges`, nemesis zmizí); padne-li soupeř, vlákno končí (`nemesisGone`). Karta: řádek „Nemesis“ v sekci Scars (shard `nemesis`, `revenges`). V simulaci ~22 % vojáků má nemesis.
 - **Týdenní přehled** (`engine/chronicle.js` `weeklyBlocks`): každý 7. zobrazený den (Day 42, 49 …) dva bloky v Gazette: „The week by role“ (počty rolí po stranách, role s nejmenším podílem proti druhé straně, ranění a nosiči) a „Best on the line“ (nejvíc zásahů, ošetřených, zabití, nočních raidů; čísla této generace, ne za týden).
+
+## 2026-12-17: Bojové medaile za zranění a zabití — NASAZENO
+- Přání z Discordu (#ideas-board, 8 reakcí) a souhlas uživatele s prahy. `engine/house.js` `awardCombatMedals` (volá denní tah v `engine/roster.js`), definice `theme.combatMedals`.
+- Zranění (`woundsTaken` v tomto životě): černá 2, stříbrná 5, zlatá 10 (Wound Clasp / Wound Stripe). Zabití (`kills`): bronz 3, stříbro 6, zlato 10 (Marksman's Cross / Star). Do `s.medals` jde jen nejvyšší stupeň každého druhu (`wound-N`, `kill-N`).
+- Jen čest, žádný vliv na boj. Nástupce začíná od nuly (nedědí). Při prvním tahu dostanou medaile zpětně všichni, kdo prahy už splňují. Žádný zápis do deníku.
+- Karta: řádek Medals (`web/src/keepsakes.js` `combatMedals`), obrázky `web/public/assets/medals/combat/` z `docs/mockups/medals/combat.py`. Týdenní soutěžní medaile z `docs/MEDALS.md` zůstávají nepostavené.
+- Karta: jméno střelce v seznamu Scars a nemesis je klikací odkaz na jeho kartu (`web/src/scars.js`, `ui.js`).

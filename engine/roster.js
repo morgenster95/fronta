@@ -25,7 +25,7 @@ import { gasCall, gasWord, joinGas, gasPublic } from './gas.js';
 import { thirdNews } from './third.js';
 import { announceNews } from './announce.js';
 import { battleTick, battlePublic, fillBeds, build as buildStructure, ensureBattle, levelOf, gunsSilent } from './battle.js';
-import { awardHouseBadges, awardServiceMedals, noticeDeath } from './house.js';
+import { awardHouseBadges, awardServiceMedals, awardCombatMedals, noticeDeath } from './house.js';
 import { ensureValley, valleyTick, valleyDanger, valleyRecover, raidKeyword, volunteer, valleyPublic } from './valley.js';
 
 export const SHARDS = 64; // nejmenší počet dávek se zápisy pro web
@@ -716,6 +716,7 @@ export function dailyTick(state, theme, story, ctx = {}) {
   dogStories(state, theme, story, day, today); // příběhy psů (Trench Dog): jen vojáci se psem
   awardHouseBadges(state, theme); // odznaky rodu (zůstávají v rodu)
   awardServiceMedals(state, theme); // medaile za čas na frontě (14 / 30 / 60 dní), osobní
+  awardCombatMedals(state, theme); // medaile za zranění a zabití (theme.combatMedals)
   const promoted = promoteTick(state, theme, story, day, today); // 11. 12.: hodnosti podle zásluh (engine/ranks.js)
   const news = [...(state.news || []).filter((n) => n.day >= day - 1), ...raid.news, ...fight.news]; // zprávy o dobytí kóty jdou první
   if (promoted) news.push({ day, h: 'Field promotions', text: `${promoted} ${promoted === 1 ? 'soldier was' : 'soldiers were'} given new stripes today, for days at the front and for what they did there.`, kind: 'promotions' });
