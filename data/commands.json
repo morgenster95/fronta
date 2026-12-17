@@ -1203,5 +1203,6 @@
   },
   {"id": "dog-gndr_bliss-20261217", "cmd": "dog", "handle": "gndr_bliss", "_note": "Patreon Field Post (2026-12-17): Trench Dog, plemeno i jméno losuje hra; stužku už má od War Bonds 2026-11-19"},
   {"id": "rewrite-world-d39-tanksReady", "cmd": "rewriteWorld", "day": 39, "topic": "tanksReady", "_note": "uživatel 17. 12.: blok Whose plane, whose field je nesmysl a není o tancích; přepsáno na tanky připravené a povzbuzení mužů"},
-  {"id": "amend-d39-kicker", "cmd": "amendChronicle", "day": 39, "find": " Prices rose in the capital. So did the mood. Not for the same people.", "replace": "", "_note": "uživatel 17. 12.: nesrozumitelný dovětek v novinách; odstraněn"}
+  {"id": "amend-d39-kicker", "cmd": "amendChronicle", "day": 39, "find": " Prices rose in the capital. So did the mood. Not for the same people.", "replace": "", "_note": "uživatel 17. 12.: nesrozumitelný dovětek v novinách; odstraněn"},
+  {"id": "backfill-marks-1217", "cmd": "backfillMarks", "_note": "jizvy na kartě ze zápisů Shot by (17. 12.)"}
 ]

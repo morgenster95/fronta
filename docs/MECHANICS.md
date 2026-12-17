@@ -1049,3 +1049,4 @@ Dovětky (`kickers`) ve zprávách ze světa 17. 12. (uživatel): jen u zpráv W
 - `s.marks` = trvalé jizvy této generace `{p, d, k (shot/shell/raid/tank/mine/other), v (závažnost), by}`, max 14, nástupce začíná prázdný. Shard karty má `marks: [[místo, den, druh, závažnost, kdo]]`.
 - Karta vojáka (`web/src/scars.js`): silueta s barevnými tečkami a seznam „místo · den · druh · kým“ (jméno střelce, u tanku jeho název).
 - Starší zápisy se nemění; zranění, která už běží, dostanou místo až při prvním navazujícím textu a bez jizvy v siluetě.
+- Příkaz `backfillMarks` (17. 12., jednorázově): jizvy se doplní ze zápisů „Shot by …“ tohoto života (`recFrom`), místo z textu zásahu, jen střelné zásahy (ostatní zdroje ve starých zápisech značku nemají). Vojákům, kteří už jizvy mají, se nic nemění.

@@ -1,5 +1,6 @@
 // Stav světa (soupiska) a jeho změny: komentář → narukování, kód → převzetí, denní tah, export statických dat pro web.
 
+import { partFromText, pickPart } from './parts.js';
 import { promoteTick, leadText } from './ranks.js';
 import { showDay } from './day.js';
 import { createSoldier, tickSoldier, heir, selectForStory, addEntry, fallSoldier } from './soldier.js';
@@ -220,6 +221,23 @@ export function applyComment(state, comment, theme, story, map) {
   const voted = state.vote?.perFaction ? castVote(state, comment) : null;
   if (gasCall(state, theme, comment)) joinGas(state, s, gasWord(state, theme, comment)); // „CONCORD MASK“: nováček narukuje rovnou s maskou
   return { type: 'enlist', soldier: s, victory, raid: raidRes, roleWish, ...(voted ? { vote: voted } : {}) };
+}
+
+// Jednorázové dopočítání jizev (příkaz backfillMarks, 17. 12.): ze zápisů TOHOTO života („... Shot by Jméno of the Strana (@handle).“) se doplní
+// `s.marks` (den, střelec, místo z textu zásahu). Jen střelné zásahy; střepiny, tanky a raidy ve starých zápisech nemají značku. Voják s jizvami se nemění.
+export function backfillMarks(state) {
+  let n = 0;
+  for (const s of state.soldiers) {
+    if (s.marks?.length || !s.record?.length) continue;
+    const marks = [];
+    for (const [d, text] of s.record.slice(s.recFrom || 0)) {
+      const m = /Shot by [^()]*\(@([\w.]+)\)\./.exec(text);
+      if (!m || /Killed in the night raid|\bdied\b/.test(text)) continue;
+      marks.push({ p: partFromText(text.slice(0, m.index)) || pickPart(rngFor(s.id, 'part', d)), d, k: 'shot', v: null, by: m[1] });
+    }
+    if (marks.length) { s.marks = marks.slice(-14); n++; }
+  }
+  return n;
 }
 
 // Jednorázové dopočítání zabití u dřívějších generací (příkaz backfillKills, 4. 12.): u padlých životů bez pole `kills` se zabití čtou

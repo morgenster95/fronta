@@ -1949,3 +1949,15 @@ test('web: každý zdrojový soubor web/src má platnou syntaxi (16. 12.: rozbit
     assert.doesNotThrow(() => execFileSync(process.execPath, ['--check', new URL(`../web/src/${f}`, import.meta.url).pathname], { stdio: 'pipe' }), `syntaxe ${f}`);
   }
 });
+
+import { backfillMarks } from './roster.js';
+test('backfillMarks: jizvy se doplní ze zápisů „Shot by“ jen tohoto života a existující se nemění', () => {
+  const st = { soldiers: [
+    { id: 'a', handle: 'a', recFrom: 1, record: [[1, 'Old. Shot by Old Man of the Concord (@oldman).'], [5, 'A bullet grazed his shoulder at X. Shot by Bob of the Concord (@bob).'], [6, 'Quiet day.']] },
+    { id: 'b', handle: 'b', marks: [{ p: 'leg', d: 1, k: 'shot' }], record: [[2, 'Shot by Z of the Concord (@z).']] },
+  ] };
+  assert.equal(backfillMarks(st), 1);
+  assert.deepEqual(st.soldiers[0].marks, [{ p: 'shoulder', d: 5, k: 'shot', v: null, by: 'bob' }]);
+  assert.equal(st.soldiers[1].marks.length, 1);
+  assert.equal(backfillMarks(st), 0);
+});

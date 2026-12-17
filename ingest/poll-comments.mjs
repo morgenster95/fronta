@@ -18,7 +18,7 @@ import { addPilotApp, undoPilots, restorePilot } from '../engine/pilots.js';
 import { addTankApp, wishTank } from '../engine/tank.js';
 import { addEntry } from '../engine/soldier.js';
 import { grantDog, revokeDog, renameDog } from '../engine/dog.js';
-import { awardFirstThousand, inheritMedals, switchFaction, grantSupport, grantStar, revokeStar, rewriteSupport, rewriteMine, backfillKills, linkSupport, grantTitle, lateVote, applyComment, parseComment, requestTransfer, moveToFriend, applyTransfers, parseRole, wishRole, roleReply, findOwnSoldier, TAKEN } from '../engine/roster.js';
+import { awardFirstThousand, inheritMedals, switchFaction, grantSupport, grantStar, revokeStar, rewriteSupport, rewriteMine, backfillKills, backfillMarks, linkSupport, grantTitle, lateVote, applyComment, parseComment, requestTransfer, moveToFriend, applyTransfers, parseRole, wishRole, roleReply, findOwnSoldier, TAKEN } from '../engine/roster.js';
 import { volunteer, raidReply } from '../engine/valley.js';
 import { wiringReturns, joinWiring } from '../engine/wiring.js';
 import { joinGas } from '../engine/gas.js';
@@ -236,6 +236,7 @@ async function main() {
         const m = (state.mines || []).find((x) => x.id === c.mine && x.status === 'digging'); if (m) m.at = c.at;
         console.log(`⛏ mina ${c.mine}: výbuch ve dni ${c.at} (${m ? 'ok' : 'nenalezena'})`);
       }
+      if (c.cmd === 'backfillMarks') console.log(`⌖ jizvy doplněny ze zápisů: ${backfillMarks(state)} vojákům`);
       if (c.cmd === 'backfillKills') console.log(`⌖ zabití dřívějších generací dopočítána: ${backfillKills(state)} životů`);
       if (c.cmd === 'rewriteSupport') console.log(`🎗 přepis War Bonds @${c.handle}: ${rewriteSupport(state, theme, c.handle, c.old)} zápis(ů)`);
       if (c.cmd === 'fixEntry' && c.from != null) { const x = state.soldiers.find((o) => o.handle === c.handle); let n = 0; for (const r of x?.record || []) if (r[0] === c.day && typeof r[1] === 'string' && r[1].includes(c.from)) { r[1] = r[1].replace(c.from, c.to ?? '').trim(); n++; } console.log(`✎ oprava zápisu @${c.handle} den ${c.day}: ${n}`); } // jednorázově na pokyn uživatele (staré hlášky o odmítnutí v deníku)
