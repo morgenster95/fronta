@@ -2,6 +2,7 @@
 // Pixelová vrstva se kreslí na malé plátno a zvětšuje se celočíselně (ostré pixely), text je ostrý přímo ve velkém rozlišení.
 import { loadImage } from './assets.js';
 import { dayLabel, dayNo } from './day.js';
+import { combatMedals, supporterMedal } from './keepsakes.js';
 
 const W = 1080, H = 1920, K = 5; // pixelová vrstva 216×384, zvětšená ×5
 const PAL = { ink: '#0e0d0c', dark: '#1c1a17', mud: '#2b2722', bone: '#a39782', white: '#e3d9c3', gold: '#d98f3f', rust: '#7e3b2a', grey: '#8a9295', khaki: '#c9c26a' };
@@ -94,6 +95,20 @@ export async function shareCard({ s, rec, theme, tex }) {
     } catch {}
   }
 
+  // okénko s medailemi vlevo od vojáka (17. 12.): bojové medaile a medaile podpory, jen když nějaké má; pixelově 1:1 jako ve hře
+  const mlist = [...(supporterMedal(theme, s.medals, rec?.dog, s.handle) ? [supporterMedal(theme, s.medals, rec?.dog, s.handle)] : []), ...combatMedals(theme, s.medals, s.faction)].slice(0, 3);
+  let medalBox = null;
+  if (mlist.length) {
+    const bx = 6, by = 86, bw = 36, bh = 12 + mlist.length * 27;
+    p.fillStyle = PAL.ink; p.fillRect(bx, by, bw, bh);
+    p.fillStyle = PAL.dark; p.fillRect(bx + 1, by + 1, bw - 2, bh - 2);
+    p.fillStyle = fcol; p.fillRect(bx, by, bw, 1); p.fillRect(bx, by + bh - 1, bw, 1); p.fillRect(bx, by, 1, bh); p.fillRect(bx + bw - 1, by, 1, bh);
+    for (const [i, m] of mlist.entries()) {
+      try { const im = await loadImg(`/assets/medals/${m.img}.png`); p.drawImage(im, bx + 10, by + 11 + i * 27); } catch {}
+    }
+    medalBox = { x: (bx + bw / 2) * K, y: (by + 2) * K };
+  }
+
   // --- výsledné plátno ---
   const c = document.createElement('canvas');
   c.width = W;
@@ -101,6 +116,7 @@ export async function shareCard({ s, rec, theme, tex }) {
   const ctx = c.getContext('2d');
   ctx.imageSmoothingEnabled = false;
   ctx.drawImage(px, 0, 0, W, H);
+  if (medalBox) text(ctx, 'MEDALS', medalBox.x, medalBox.y, 20, PAL.bone);
 
   // hlavička
   text(ctx, 'MUD', W / 2 - 150, 52, 64, PAL.white);
