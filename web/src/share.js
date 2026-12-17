@@ -60,10 +60,16 @@ export async function shareCard({ s, rec, theme, tex }) {
   p.imageSmoothingEnabled = false;
   p.fillStyle = PAL.dark;
   p.fillRect(0, 0, px.width, px.height);
-  // atmosféra fronty nahoře
+  try { // hlavička na prknech místo černého bloku
+    const pl = await loadImg('/assets/ui/planks.png');
+    for (let x = 0; x < 216; x += 100) p.drawImage(pl, 0, 20, 100, 34, x, 0, 100, 34);
+    p.fillStyle = 'rgba(20,17,13,.45)'; p.fillRect(0, 0, 216, 34); p.fillStyle = PAL.ink; p.fillRect(0, 33, 216, 2);
+  } catch {}
+  // pozadí (17. 12., uživatel): jen horizont, drát a krátery z pravé půlky mood.png (levá má vojáky v zákopu); zrcadlená kopie k ní přiléhá bez švu
   try {
     const mood = await loadImg('/assets/props/mood.png');
-    p.drawImage(mood, 20, 0, 216, 144, 0, 34, 216, 144);
+    p.save(); p.translate(88, 0); p.scale(-1, 1); p.drawImage(mood, 128, 0, 128, 144, 0, 34, 128, 144); p.restore(); // zrcadlená půlka vlevo (x −40…88)
+    p.drawImage(mood, 128, 0, 128, 144, 88, 34, 128, 144);
   } catch {}
   // ztmavení k dolní části + barevný pruh frakce
   const g = p.createLinearGradient(0, 120, 0, 190);
@@ -114,19 +120,14 @@ export async function shareCard({ s, rec, theme, tex }) {
   ctx.imageSmoothingEnabled = false;
   ctx.drawImage(px, 0, 0, W, H);
 
-  // vitrína s medailemi vlevo (×8, celé pixely), jen když nějaké má: prkna, rámeček v barvě strany
+  // medaile pod sebou vlevo (×7, celé pixely), jen když nějaké má
   if (mimgs.length) {
-    const M = 8, mw = 15 * M, mh = 23 * M, cols = mimgs.length > 1 ? 2 : 1, rows = Math.ceil(mimgs.length / cols);
-    const pw = cols * mw + (cols + 1) * 24, ph = 56 + rows * (mh + 40) + 8, px0 = 28, py0 = 330;
-    ctx.fillStyle = PAL.ink; ctx.fillRect(px0 - 6, py0 - 6, pw + 12, ph + 12);
-    ctx.fillStyle = fcol; ctx.fillRect(px0 - 2, py0 - 2, pw + 4, ph + 4);
-    ctx.fillStyle = PAL.dark; ctx.fillRect(px0, py0, pw, ph);
-    ctx.fillStyle = 'rgba(14,13,12,.55)'; ctx.fillRect(px0, py0, pw, ph);
-    text(ctx, 'MEDALS', px0 + pw / 2, py0 + 14, 26, PAL.bone);
+    const M = mimgs.length > 2 ? 8 : 9, mw = 15 * M, mh = 23 * M, x0 = 44, y0 = 300;
+    text(ctx, 'MEDALS', x0 + mw / 2, y0 - 36, 26, PAL.bone);
     mimgs.forEach(({ m, im }, i) => {
-      const cx = px0 + 24 + (i % cols) * (mw + 24), cy = py0 + 56 + Math.floor(i / cols) * (mh + 40);
-      ctx.drawImage(im, cx, cy, mw, mh);
-      text(ctx, m.name.split(' ')[0].toUpperCase(), cx + mw / 2, cy + mh + 8, 20, PAL.bone, { shadow: false });
+      const cy = y0 + i * (mh + 52);
+      ctx.drawImage(im, x0, cy, mw, mh);
+      text(ctx, m.name.split(' ')[0].toUpperCase(), x0 + mw / 2, cy + mh + 8, 20, PAL.bone);
     });
   }
 
@@ -194,8 +195,8 @@ export async function shareCard({ s, rec, theme, tex }) {
   }
 
   // výzva
-  ctx.fillStyle = PAL.ink;
-  ctx.fillRect(0, H - 250, W, 200);
+  ctx.fillStyle = 'rgba(14,13,12,.4)'; ctx.fillRect(0, H - 250, W, 200); // prkna prosvítají
+  ctx.fillStyle = PAL.ink; ctx.fillRect(0, H - 252, W, 6); ctx.fillRect(0, H - 54, W, 6);
   text(ctx, 'PICK YOUR SIDE', W / 2, H - 230, 36, PAL.white);
   text(ctx, `COMMENT ${theme.factions[1].keyword} OR ${theme.factions[0].keyword}`, W / 2, H - 180, 34, PAL.gold);
   text(ctx, theme.instagram.toUpperCase(), W / 2, H - 125, 40, PAL.white);
