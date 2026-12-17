@@ -33,7 +33,7 @@ export function ensureTanks(state, theme, day) {
 
 // veřejný výpis pro web (kde stojí a jaký je tank; mapa ho zatím kreslí jen ve vývojovém náhledu)
 export const tanksPublic = (state, theme) => ({
-  tanks: (state.tanks || []).map((t) => ({ f: t.f, slot: t.slot, kind: t.kind, name: t.name, st: t.st, hp: Math.round((100 * Math.max(0, t.I)) / (t.maxI || 1)), lane: t.lane ?? null, day: t.outDay ?? null })),
+  tanks: (state.tanks || []).map((t) => ({ f: t.f, slot: t.slot, kind: t.kind, name: t.name, st: t.st, hp: Math.round((100 * Math.max(0, t.I)) / (t.maxI || 1)), lane: t.lane ?? null, day: t.outDay ?? null, crew: (t.crew || []).map((c) => (c && c.handle ? { pos: c.pos, h: c.handle } : c ? { pos: c.pos } : null)) })),
   wrecks: (state.tankWrecks || []).filter((w) => state.day - w.day <= (tankCfg(theme)?.wreckDays?.[w.kind] ?? 4)),
 });
 

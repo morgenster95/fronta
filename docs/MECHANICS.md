@@ -1035,3 +1035,8 @@ Hráči (andrea.valbo) si spletli výběr role: po prvním kliknutí se převele
 Uživatel: na mapě bylo víc tanků, než jich je. Příčina: stojící tanky v depu (`rear.js`, 3 Eisenwurmy a 5 Alderů) se kreslily navíc k jezdícím (`tank-routes.js`). Teď každý živý tank vyjíždí z místa svého stojícího kusu (`rearInfo.tankSprites`, podle `slot`), ten se po celý den skryje a tank se po akci vrací na totéž místo (mechanici u něj už nejsou dvakrát). Zničený tank z depa zmizí. Tank bez posádky (bez uzlu dnes) zůstává stát v depu.
 Noviny Dne 38: nesmyslný blok o letadle přepsán příkazem `rewriteWorld` na téma `tanksReady` (Hale/Brandt/Wray, povzbuzení mužů); nová věta Halea o ceně letadla z `planeDown` odstraněna.
 Dovětky (`kickers`) ve zprávách ze světa 17. 12. (uživatel): jen u zpráv Wraye, vůdci (Brandt, Hale) dovětek nedostávají; 7 nejasných dovětků smazáno (zbývá 9).
+
+
+## 2026-12-17: klik na tank a přesun k příteli
+- NASAZENO: klepnutí na tank na mapě (jedoucí i stojící v depu) otevře panel s posádkou (místa, jména, odkazy na karty vojáků, integrita). `engine/tank.js` `tanksPublic` má `crew: [{pos, h}]`, `web/src/tank-routes.js` `pick`, `web/src/ui.js` `openTank`.
+- OPRAVA: „Move next to a friend“ (`engine/roster.js` `moveToFriendRaw`): nejbližší volné místo se bere jen do 40 px, dál se zkouší výměna s přilehlým vojákem (dřív až 160 px, hráč pak nestál vedle přítele, i když tam bylo místo).

@@ -756,7 +756,9 @@ async function boot() {
     bounds: { x0: openX0 - sectorPx * 0.25, y0: -rearPx, w: openW + sectorPx * 0.5, h: worldH + 2 * rearPx },
     onTap: (p) => {
       const s = pickAt(p.x, p.y);
+      const tk = !s && tankRoutes?.pick?.(p.x, p.y);
       if (s) ui.openSoldier(s);
+      else if (tk) ui.openTank(tk);
       else ui.closeAll();
     },
   });

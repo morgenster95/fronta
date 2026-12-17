@@ -853,6 +853,22 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
     for (const el of document.querySelectorAll('.sheet')) el.hidden = el.id !== id && !(ui2() && el.id === 'card');
     document.body.classList.add('card-open');
   }
+  // 17. 12.: klepnutí na tank ukáže jeho posádku (místa podle theme.tanks.crew, voják = odkaz na jeho kartu)
+  const SEAT = { commander: 'Commander', driver: 'Driver', frontGunner: 'Front gunner', leftGunner: 'Left gunner', rightGunner: 'Right gunner', loader: 'Loader', loader2: 'Loader', mechanic: 'Mechanic' };
+  function openTank(t) {
+    const f = theme.factions[t.f];
+    const rows = (t.crew || []).map((c, i) => {
+      const pos = c?.pos || (t.kind === 'heavy' ? ['commander', 'driver', 'frontGunner', 'leftGunner', 'rightGunner', 'loader', 'loader2', 'mechanic'] : ['driver', 'commander'])[i];
+      const sd = c?.h ? byHandle.get(c.h) : null;
+      const who = sd ? `<a href="#" data-h="${esc(sd.handle)}">${esc(sd.name || '@' + sd.handle)}</a> <span class="muted">@${esc(sd.handle)}</span>` : c?.h ? `<span class="muted">@${esc(c.h)}</span>` : c ? '<span class="muted">a soldier without a name</span>' : '<span class="muted">empty seat</span>';
+      return `<li><b>${SEAT[pos] || pos}</b> ${who}</li>`;
+    }).join('');
+    const state = t.st === 'wreck' ? 'Wrecked, waiting for a replacement' : t.st === 'wait' ? 'Waiting in the tank park' : `Integrity ${t.hp}%`;
+    $('tank-body').innerHTML = `<h3 style="margin:0 0 4px">${esc(t.name)}</h3><div class="muted" style="margin-bottom:8px">${esc(f.name)} · ${esc(state)}</div><ul class="tank-crew" style="list-style:none;padding:0;margin:0;display:grid;gap:6px">${rows}</ul><p class="muted" style="margin-top:10px">Tank seats open when a crewman falls. Ask for one on your soldier card.</p>`;
+    for (const a of $('tank-body').querySelectorAll('a[data-h]')) a.onclick = (e) => { e.preventDefault(); const sd = byHandle.get(a.dataset.h); if (sd) openSoldier(sd); };
+    show('tankcard');
+  }
+
   function closeAll() {
     for (const el of document.querySelectorAll('.sheet')) el.hidden = !(ui2() && el.id === 'card');
     document.body.classList.remove('card-open');
@@ -887,7 +903,7 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
     if (q.has('cemetery')) ready(() => house.openCemetery(Number(q.get('cemetery')) === 1 ? 1 : 0, h || null)); // odkaz na hřbitov strany (?cemetery=0|1[&s=handle])
   }
 
-  return { openSoldier, closeAll, toast, house };
+  return { openSoldier, openTank, closeAll, toast, house };
 }
 
 function showShareOverlay(src, url) {

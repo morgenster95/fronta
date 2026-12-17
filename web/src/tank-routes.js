@@ -69,7 +69,7 @@ export async function initTankRoutes({ world, map, soldiers, anims, rearInfo, li
     // ten se skryje (po celý den; tank se po akci vrací na totéž místo), takže počet tanků na mapě = počet tanků ve hře. Zničený tank z depa zmizí taky.
     const park = rearInfo?.tankSprites?.[f] || [];
     if (live) for (const t of live) { const ps = t.f === f && park[(t.slot || 1) - 1]; if (ps && (t.st === 'wreck' || (t.st === 'active' && t.lane != null && (t.day == null || t.day === day)))) ps.spr.visible = false; }
-    const specs = live ? live.filter((t) => t.f === f && t.st === 'active' && t.lane != null && (t.day == null || t.day === day)).map((t) => { const ps = park[(t.slot || 1) - 1]; return { lane: laneAt(t.lane), slotX: ps ? ps.x : laneAt(t.lane), park: ps ? ps.y : (f === 0 ? roadY - 150 : roadY + 150), noMech: !!ps, ps }; }) : [0, 1, 2].map((i) => ({ lane: lanes[i], slotX: parkX - 100 + i * 100, park: parkY }));
+    const specs = live ? live.filter((t) => t.f === f && t.st === 'active' && t.lane != null && (t.day == null || t.day === day)).map((t) => { const ps = park[(t.slot || 1) - 1]; return { lane: laneAt(t.lane), slotX: ps ? ps.x : laneAt(t.lane), park: ps ? ps.y : (f === 0 ? roadY - 150 : roadY + 150), noMech: !!ps, ps, rec: t }; }) : [0, 1, 2].map((i) => ({ lane: lanes[i], slotX: parkX - 100 + i * 100, park: parkY }));
     specs.forEach((sp, i) => {
       const slotX = sp.slotX, lane = sp.lane, parkY = sp.park;
       const raw = [];
@@ -108,7 +108,7 @@ export async function initTankRoutes({ world, map, soldiers, anims, rearInfo, li
         const m = new AnimatedSprite(fr); m.anchor.set(0.5, 1); m.animationSpeed = 0.09 + j * 0.02; m.play();
         m.x = slotX + (j ? 30 : -30); m.y = parkY + 14; m.zIndex = m.y; layer.addChild(m); return m;
       }).filter(Boolean);
-      tanks.push({ ps: sp.ps, f, dir, legs, total, body, shadow, mech, t0: i * (total / 3) + f * 7000, kit: KIT[f], cur: out0, nextShot: 0, shotAt: -1e9, puffs: [], fx: { flash: 0, mz: null } });
+      tanks.push({ rec: sp.rec, ps: sp.ps, f, dir, legs, total, body, shadow, mech, t0: i * (total / 3) + f * 7000, kit: KIT[f], cur: out0, nextShot: 0, shotAt: -1e9, puffs: [], fx: { flash: 0, mz: null } });
     });
     // vraky (live): zničený tank stojí v zemi nikoho u svého uzlu, ohořelý a kouří (nic poloprůhledně na vojácích)
     if (live) {
@@ -191,5 +191,13 @@ export async function initTankRoutes({ world, map, soldiers, anims, rearInfo, li
       for (let i = k.puffs.length - 1; i >= 0; i--) { const p = k.puffs[i]; p.y -= 0.25; p.r += 0.06; p.a -= 0.012; if (p.a <= 0) { k.puffs.splice(i, 1); continue; } fxl.circle(p.x, p.y, p.r).fill({ color: p.c, alpha: p.a }); }
     }
   }
-  return { update, tanks };
+  // klepnutí na tank (live): jedoucí tělo, nebo stojící kus v depu; vrací záznam z roster.tanks
+  function pick(wx, wy) {
+    if (!live) return null;
+    const hit = (sp, x, y) => sp && sp.visible !== false && Math.abs(wx - x) < 30 && Math.abs(wy - y) < 24;
+    for (const k of tanks) if (k.rec && hit(k.body, k.body.x, k.body.y)) return k.rec;
+    for (const f of [0, 1]) { const park = rearInfo?.tankSprites?.[f] || []; for (const t of live) { const ps = t.f === f && park[(t.slot || 1) - 1]; if (ps && hit(ps.spr, ps.x, ps.y)) return t; } }
+    return null;
+  }
+  return { update, tanks, pick };
 }

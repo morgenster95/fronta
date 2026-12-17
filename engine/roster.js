@@ -796,7 +796,7 @@ function moveToFriendRaw(state, theme, map, s, friend, day = state.day) {
   let best = null, bd = Infinity;
   for (const x of free) { const d = Math.hypot(x.x - f.pos[0], x.y - f.pos[1]) + (x.line === f.line ? 0 : 400); if (d < bd) { bd = d; best = x; } }
   const place = (o, x) => { o.slot = x.id; o.pos = [x.x, x.y, x.d]; o.sector = x.label; o.line = x.line; o.unit = unitName(o.order); };
-  if (!best || bd > 160) {
+  if (!best || bd > 40) {
     // u kamaráda je plno: prohoď si místo s nejbližším vojákem bez účtu (hráč s účtem se nepřesouvá bez ptaní)
     const sw = state.soldiers.filter((o) => o.faction === s.faction && o.status === 'active' && o.pos && !o.ownerUid && o.id !== s.id && o.id !== f.id).sort((p, q) => Math.hypot(p.pos[0] - f.pos[0], p.pos[1] - f.pos[1]) - Math.hypot(q.pos[0] - f.pos[0], q.pos[1] - f.pos[1]))[0];
     if (sw && (!best || Math.hypot(sw.pos[0] - f.pos[0], sw.pos[1] - f.pos[1]) < bd)) {
