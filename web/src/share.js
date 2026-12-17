@@ -95,19 +95,16 @@ export async function shareCard({ s, rec, theme, tex }) {
     } catch {}
   }
 
-  // okénko s medailemi vlevo od vojáka (17. 12.): bojové medaile a medaile podpory, jen když nějaké má; pixelově 1:1 jako ve hře
+  // podlaha z prken (nové UI, ui/planks.png) pod vojákem: na ní jméno a statistiky
+  try {
+    const pl = await loadImg('/assets/ui/planks.png');
+    for (let x = 0; x < 216; x += 100) p.drawImage(pl, 0, 0, 100, 162, x, 222, 100, 162);
+    p.fillStyle = 'rgba(20,17,13,.5)'; p.fillRect(0, 222, 216, 162);
+    p.fillStyle = PAL.ink; p.fillRect(0, 221, 216, 2);
+  } catch {}
   const mlist = [...(supporterMedal(theme, s.medals, rec?.dog, s.handle) ? [supporterMedal(theme, s.medals, rec?.dog, s.handle)] : []), ...combatMedals(theme, s.medals, s.faction)].slice(0, 3);
-  let medalBox = null;
-  if (mlist.length) {
-    const bx = 6, by = 86, bw = 36, bh = 12 + mlist.length * 27;
-    p.fillStyle = PAL.ink; p.fillRect(bx, by, bw, bh);
-    p.fillStyle = PAL.dark; p.fillRect(bx + 1, by + 1, bw - 2, bh - 2);
-    p.fillStyle = fcol; p.fillRect(bx, by, bw, 1); p.fillRect(bx, by + bh - 1, bw, 1); p.fillRect(bx, by, 1, bh); p.fillRect(bx + bw - 1, by, 1, bh);
-    for (const [i, m] of mlist.entries()) {
-      try { const im = await loadImg(`/assets/medals/${m.img}.png`); p.drawImage(im, bx + 10, by + 11 + i * 27); } catch {}
-    }
-    medalBox = { x: (bx + bw / 2) * K, y: (by + 2) * K };
-  }
+  const mimgs = [];
+  for (const m of mlist) { try { mimgs.push({ m, im: await loadImg(`/assets/medals/${m.img}.png`) }); } catch {} }
 
   // --- výsledné plátno ---
   const c = document.createElement('canvas');
@@ -116,7 +113,22 @@ export async function shareCard({ s, rec, theme, tex }) {
   const ctx = c.getContext('2d');
   ctx.imageSmoothingEnabled = false;
   ctx.drawImage(px, 0, 0, W, H);
-  if (medalBox) text(ctx, 'MEDALS', medalBox.x, medalBox.y, 20, PAL.bone);
+
+  // vitrína s medailemi vlevo (×8, celé pixely), jen když nějaké má: prkna, rámeček v barvě strany
+  if (mimgs.length) {
+    const M = 8, mw = 15 * M, mh = 23 * M, cols = mimgs.length > 1 ? 2 : 1, rows = Math.ceil(mimgs.length / cols);
+    const pw = cols * mw + (cols + 1) * 24, ph = 56 + rows * (mh + 40) + 8, px0 = 28, py0 = 330;
+    ctx.fillStyle = PAL.ink; ctx.fillRect(px0 - 6, py0 - 6, pw + 12, ph + 12);
+    ctx.fillStyle = fcol; ctx.fillRect(px0 - 2, py0 - 2, pw + 4, ph + 4);
+    ctx.fillStyle = PAL.dark; ctx.fillRect(px0, py0, pw, ph);
+    ctx.fillStyle = 'rgba(14,13,12,.55)'; ctx.fillRect(px0, py0, pw, ph);
+    text(ctx, 'MEDALS', px0 + pw / 2, py0 + 14, 26, PAL.bone);
+    mimgs.forEach(({ m, im }, i) => {
+      const cx = px0 + 24 + (i % cols) * (mw + 24), cy = py0 + 56 + Math.floor(i / cols) * (mh + 40);
+      ctx.drawImage(im, cx, cy, mw, mh);
+      text(ctx, m.name.split(' ')[0].toUpperCase(), cx + mw / 2, cy + mh + 8, 20, PAL.bone, { shadow: false });
+    });
+  }
 
   // hlavička
   text(ctx, 'MUD', W / 2 - 150, 52, 64, PAL.white);
@@ -148,26 +160,37 @@ export async function shareCard({ s, rec, theme, tex }) {
 
   // jméno a hodnost
   const rank = theme.ranks[s.rank].toUpperCase();
-  text(ctx, rank, W / 2, 1140, 38, PAL.bone);
+  text(ctx, rank, W / 2, 1128, 34, PAL.bone);
   ctx.font = "64px 'Silkscreen', monospace";
   const nameLines = wrap(ctx, s.name.toUpperCase(), W - 120);
-  nameLines.forEach((l, i) => text(ctx, l, W / 2, 1192 + i * 76, 64, PAL.white));
-  let y = 1192 + nameLines.length * 76 + 6;
-  text(ctx, `@${s.handle}`, W / 2, y, 56, PAL.gold, { font: 'VT323' });
-  y += 78;
+  nameLines.forEach((l, i) => text(ctx, l, W / 2, 1172 + i * 72, 64, PAL.white));
+  let y = 1172 + nameLines.length * 72 + 4;
+  text(ctx, `@${s.handle}`, W / 2, y, 52, PAL.gold, { font: 'VT323' });
+  y += 62;
   if (rec?.dog) {
     const br = theme.dog?.breeds?.find((b) => b.id === rec.dog.breed)?.name || 'dog';
-    text(ctx, `WITH ${rec.dog.name.toUpperCase()}, ${br.toUpperCase()}`, W / 2, y - 8, 30, PAL.khaki); // bez „&“ (v pixelovém písmu vypadá jako $)
-    y += 44;
+    text(ctx, `WITH ${rec.dog.name.toUpperCase()}, ${br.toUpperCase()}`, W / 2, y - 6, 28, PAL.khaki); // bez „&“ (v pixelovém písmu vypadá jako $)
+    y += 36;
   }
+  const where = [f.name.toUpperCase(), rec?.unit ? rec.unit.toUpperCase() : null].filter(Boolean).join(' · ');
+  text(ctx, where, W / 2, y, 30, fcol);
+  y += 40;
+  const facts = [rec?.sector ? `SECTOR ${rec.sector}` : null, s.archetype?.name].filter(Boolean).join(' · ').toUpperCase();
+  if (facts) { text(ctx, facts, W / 2, y, 26, PAL.bone, { shadow: false }); y += 40; }
 
-  // frakce, jednotka, stanoviště
-  text(ctx, f.name.toUpperCase(), W / 2, y, 44, fcol);
-  y += 64;
-  const facts = [rec?.unit, rec?.sector ? `SECTOR ${rec.sector}` : null, s.archetype?.name].filter(Boolean);
-  for (const t of facts) {
-    text(ctx, t.toUpperCase(), W / 2, y, 30, PAL.bone, { shadow: false });
-    y += 44;
+  // statistiky: tabulka na prknech (to, co stojí za sdílení)
+  if (rec) {
+    const stats = [['DAYS ON THE FRONT', (rec.days ?? 0) + 1], ['KILLS', rec.kills || 0], ['WOUNDS', rec.wounds || 0],
+      ['LEVEL', (rec.level || 'RECRUIT').toUpperCase()], [rec.treated ? 'WOUNDED TREATED' : 'NIGHT RAIDS', rec.treated || rec.raids || 0], ['GENERATION', rec.generation || 1]];
+    const top = y + 6, bottom = H - 262, rh = Math.min(104, (bottom - top - 12) / 2), bw = 318, gap = 24, x0 = (W - 3 * bw - 2 * gap) / 2;
+    if (rh > 60) stats.forEach(([lab, val], i) => {
+      const bx = x0 + (i % 3) * (bw + gap), by = top + Math.floor(i / 3) * (rh + 12);
+      ctx.fillStyle = PAL.ink; ctx.fillRect(bx - 4, by - 4, bw + 8, rh + 8);
+      ctx.fillStyle = fcol; ctx.fillRect(bx - 2, by - 2, bw + 4, rh + 4);
+      ctx.fillStyle = 'rgba(14,13,12,.9)'; ctx.fillRect(bx, by, bw, rh);
+      text(ctx, lab, bx + bw / 2, by + 10, 20, PAL.bone, { shadow: false });
+      const v = String(val); text(ctx, v, bx + bw / 2, by + 38, v.length > 8 ? 34 : 52, PAL.gold);
+    });
   }
 
   // výzva
