@@ -4455,6 +4455,12 @@
     "A stretcher was all {name} ever had. {He} recovered on it anyway, mostly out of stubbornness.",
     "{name} spent the day on a stretcher outside the aid post, counting the beds that never came free. {He} is on {his} feet again."
   ],
+  "shotDied": [
+    "{name} heard it at {sector}: {target}, the man {he} shot earlier, had died of the wound.",
+    "Word came up the trench. {target} did not survive the shot from {name}. {name} said nothing and cleaned the rifle.",
+    "{target} died of the wound {name} had given. {name} counted it, and did not like counting it.",
+    "The stretcher bearers told {name} that {target} was gone. The wound from {name}'s shot had been too deep."
+  ],
   "shotHit": [
     "{name} fired at a movement across the wire at {sector}. The man went down: {target}, {how}.",
     "A clear shot from {sector}. {name} {how} {target} and slid back down below the parapet.",
@@ -6272,23 +6278,23 @@
     "{target} dragged {name} out of the line of fire and worked on the wound for a long time. {name} lives because of it."
   ],
   "medicPatientLight": [
-    "{name} cleaned a cut on the arm of {target}. 'Will I get a ribbon for this?' 'You'll get a clean bandage. Same thing out here.'",
-    "{name} wrapped the hand of {target} and tied the knot tight. 'Keep it dry.' 'In this trench?' 'Then keep it less wet.'",
-    "{target} sat on an ammo box while {name} picked a splinter out of a shoulder. 'Hold still.' 'I am holding still.' 'Hold stiller.'",
+    "{name} cleaned the wound of {target}. 'Will I get a ribbon for this?' 'You'll get a clean bandage. Same thing out here.'",
+    "{name} wrapped the wound of {target} and tied the knot tight. 'Keep it dry.' 'In this trench?' 'Then keep it less wet.'",
+    "{target} sat on an ammo box while {name} picked a splinter out of the wound. 'Hold still.' 'I am holding still.' 'Hold stiller.'",
     "{name} checked the bandage on {target} at dawn. 'Does it hurt?' 'Only when I laugh.' 'Then nobody tell any jokes today.'",
-    "{name} found {target} with a bleeding ear after the night. 'Can you hear me?' 'What?' 'Good, that was a joke. You'll be fine.'",
-    "{name} washed the mud out of a scrape on the leg of {target}. 'Two days and you can run again.' 'Run where?' 'Back here, sadly.'",
+    "{name} found {target} bleeding after the night. 'Can you hear me?' 'Barely.' 'Good enough. You'll be fine.'",
+    "{name} washed the mud out of the wound of {target}. 'Two days and you can run again.' 'Run where?' 'Back here, sadly.'",
     "{name} gave {target} a clean dressing and a sip of tea. 'You were lucky.' 'Doesn't feel lucky.' 'It never does. Trust me.'",
     "{target} tried to walk away before the bandage was done. {name} pulled the coat back down. 'Sit. I'm not finished with you yet.'"
   ],
   "medicPatientHeavy": [
     "{name} carried {target} back to the aid post through the mud. 'Talk to me. Tell me about home.' 'There's a dog there.' 'Tell me about the dog.'",
     "{name} held pressure on the wound of {target} for an hour. 'Am I going to make it?' 'You're going to complain about this for years.'",
-    "{name} and another bearer lifted {target} onto the stretcher. 'Mind the left side.' 'I know, I know. Breathe slow for me.'",
+    "{name} and another bearer lifted {target} onto the stretcher. 'Mind the wound.' 'I know, I know. Breathe slow for me.'",
     "{target} asked for water. {name} only wet the lips. 'Not yet. The doctor first. Then all the water you want.'",
     "{name} sat next to {target} at the aid post all night. 'Why are you still here?' 'Someone has to make sure you keep snoring.'",
     "{name} cut the sleeve off the coat of {target}. 'That was my good coat.' 'It was a terrible coat. You'll get a new one.'",
-    "{name} splinted the leg of {target} with a rifle stock and two belts. 'Does it look bad?' 'It looks like you'll walk again. Slowly.'",
+    "{name} bound the wound of {target} with a rifle stock and two belts. 'Does it look bad?' 'It looks like you'll make it. Slowly.'",
     "On the way back {target} kept asking for a cigarette. {name} said yes to every one and lit none. It kept both of them busy until the aid post."
   ],
   "medicPatientCrit": [
