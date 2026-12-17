@@ -677,15 +677,10 @@ export function battleTick(state, theme, story, day, ctx = {}) {
     if (cause !== 'gas' && deathsToday[f] >= cap[f]) { stats[f].capped++; return false; } // pojistka: přežije do zítřka (plyn se nestropuje: bez masky v oblaku je smrt blízko)
     deathsToday[f]++;
     stats[f].deaths[cause] = (stats[f].deaths[cause] || 0) + 1;
-    const by = s.wound?.by, woundDay = s.wound?.day;
+    const by = s.wound?.by;
     ev(s, 'fallen', eventEntry(kind, s, day, theme, story, vars, today) + (cause === 'shot' && by ? ` ${raid ? 'Killed in the night raid by' : 'Shot by'} ${by.name} of the ${short(theme, by.faction)} (@${by.handle}).` : ''));
     fallSoldier(s, day, ['wounds', 'shell', 'shot', 'gas', 'tank'].includes(cause) ? cause : 'nobed', cause === 'shot' && by ? { by: by.handle } : cause === 'tank' && by?.tank ? { tank: by.tank, ...(s.wound?.crush ? { crush: true } : {}), ...(s.wound?.own ? { own: true } : {}), ...(s.wound?.crew ? { crew: true } : {}) } : {});
-    if (cause === 'shot' && by) {
-      const k = state.soldiers.find((x) => x.handle === by.handle);
-      if (k) k.kills = (k.kills || 0) + 1;
-      // 17. 12. (Discord 9. 12.): kdo raněného střelil a ten zemřel až později na zranění, měl v deníku jen „raněn“; teď i zápis o jeho smrti
-      if (k && !raid && k.status !== 'fallen' && woundDay != null && woundDay !== day && story.shotDied?.length) ev(k, 'shot', eventEntry('shotDied', k, day, theme, story, { target: s.name }, today) + ` (@${s.handle})`);
-    }
+    if (cause === 'shot' && by) { const k = state.soldiers.find((x) => x.handle === by.handle); if (k) k.kills = (k.kills || 0) + 1; }
     return true;
   };
 

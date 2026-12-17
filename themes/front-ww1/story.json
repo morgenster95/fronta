@@ -4455,13 +4455,7 @@
     "A stretcher was all {name} ever had. {He} recovered on it anyway, mostly out of stubbornness.",
     "{name} spent the day on a stretcher outside the aid post, counting the beds that never came free. {He} is on {his} feet again."
   ],
-  "shotDied": [
-    "{name} heard it at {sector}: {target}, the man {he} shot earlier, had died of the wound.",
-    "Word came up the trench. {target} did not survive the shot from {name}. {name} said nothing and cleaned the rifle.",
-    "{target} died of the wound {name} had given. {name} counted it, and did not like counting it.",
-    "The stretcher bearers told {name} that {target} was gone. The wound from {name}'s shot had been too deep."
-  ],
-  "shotHit": [
+    "shotHit": [
     "{name} fired at a movement across the wire at {sector}. The man went down: {target}, {how}.",
     "A clear shot from {sector}. {name} {how} {target} and slid back down below the parapet.",
     "{name} had been watching the same gap for an hour. When {target} crossed it, {name} fired. {target} was {how}.",
