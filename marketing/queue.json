@@ -2504,6 +2504,26 @@
       "mediaDropped": [
         "reel_front37.mp4"
       ]
+    },
+    {
+      "id": "reel-front38",
+      "type": "reel",
+      "files": [
+        "reel_front38.mp4"
+      ],
+      "publishAt": "2026-12-17T21:30:00Z",
+      "caption": "Day 38. The tank driver.\n\nDorian Lancegribko put his name down for the tanks. By noon he had his seat in an Eisenwurm: hot, loud, and 29 tons of iron under him. Out in no man's land the tracks caught two Concord men in the open. Another tank was stopped by a bundle of grenades, and a Concord rifleman watched it crawl on.\n\n79 Hegemony and 124 Concord soldiers fell today. 2,797 hold the line: 1,350 Hegemony, 1,447 Concord.\n\nTank seats open when a crewman falls. Ask for one on your soldier card. If your tank burns, your diary writes it down.\n\nNew here? Comment HEGEMONY or CONCORD to enlist. Free game, link in bio.\n\n#pixelart #indiegame #ww1 #strategygame #mudandiron",
+      "_note": "Day reel Day 38 (39 s): příběh Doriana Lancegribka, řidiče Eisenwurmu 2. Schváleno uživatelem 17. 12."
+    },
+    {
+      "id": "story-reel-front38",
+      "type": "story",
+      "files": [
+        "reel_front38.mp4"
+      ],
+      "caption": "",
+      "publishAt": "2026-12-17T21:40:00Z",
+      "_note": "Story k položce reel-front38 (pravidlo: ke každé novince i story). "
     }
   ]
 }
