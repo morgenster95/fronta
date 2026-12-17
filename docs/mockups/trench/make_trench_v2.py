@@ -135,51 +135,58 @@ def station(c, ox, oy, faction=0, lantern=True, ladder_on=False, peri=False, dug
     W = 112
     pass
 
-def trench_base(c, W, y=12, seed=1, snow=True, lantern_at=(6,)):
+def trench_back(c, W, y=12, seed=1, snow=True, lantern_at=(6,)):
+    """Zadní část: parados, zadní stěna, tmavá jáma a palubky (voják stojí na nich)."""
     c.dith(0, y - 4, W, y + 2, 'bone' if snow else 'mud2', 'mud2', .0, 1.)
     bags(c, 0, W, y + 2, rows=1, seed=11 + seed)
-    planks(c, 0, W, y + 7, y + 24, seed=12 + seed)
-    duckboards(c, 0, W, y + 24, y + 31, seed=7 + seed)
-    c.rect(0, y + 31, W, y + 33, 'mud0')
-    planks(c, 0, W, y + 33, y + 44, seed=13 + seed, wet=True)
-    c.rect(0, y + 31, W, y + 32, 'sand')
-    bags(c, 0, W, y + 44, rows=2, seed=14 + seed)
-    for lx in range(14, W, 56): c.rect(lx, y + 44, lx + 6, y + 47, 'ink'); c.rect(lx + 1, y + 44, lx + 5, y + 45, 'steel')
+    c.rect(0, y + 7, W, y + 34, 'mud0')                       # hluboká jáma
+    planks(c, 0, W, y + 7, y + 22, seed=12 + seed)            # zadní stěna kryje jen horní část, pod ní tma
+    c.dith(0, y + 22, W, y + 30, 'mud0', 'ink', 0., .9)       # stín pod stěnou
+    duckboards(c, 0, W, y + 30, y + 35, seed=7 + seed)
     for lx in lantern_at: post_lantern(c, lx, y + 4)
 
-def scene_section(W=224, H=76, seed=1, snow=True):
+def trench_front(c, W, y=12, seed=1, snow=True):
+    """Přední část (kreslí se PŘES nohy vojáků): bednění k nepříteli, 2 řady pytlů s rovným okrajem, střílny."""
+    c.rect(0, y + 32, W, y + 33, 'dark')
+    planks(c, 0, W, y + 32, y + 44, seed=13 + seed, wet=True)
+    c.rect(0, y + 32, W, y + 33, 'sand')
+    bags(c, 0, W, y + 44, rows=2, seed=14 + seed)
+    for lx in range(14, W, 56): c.rect(lx, y + 44, lx + 6, y + 47, 'ink'); c.rect(lx + 1, y + 44, lx + 5, y + 45, 'steel')
+    c.dith(0, y + 54, W, y + 58, 'sand' if not snow else 'bone', 'mud1', 0., .6)  # stín valu na zem
+
+def scene_section(W=224, H=76, seed=1, snow=True, men=()):
     c = C(W, H); ground(c, 0, H, snow, seed)
-    trench_base(c, W, seed=0, snow=snow)
-    ladder(c, 160, y_ladder := 24, 30)
+    trench_back(c, W, seed=0, snow=snow)
+    ladder(c, 160, 24, 22)
+    for x in men: c.paste(SOLDIER, x - 22, 12 + 36 - 31)
+    trench_front(c, W, seed=0, snow=snow)
     wire(c, 0, W, 70)
     return c
 
 def traverse(c, x, y=12, w=14):
-    """Příčná hráz (traverse): blok hlíny s pytli od parapetu po parados; dělí zákop na úseky (kryje před střepinami, vizuálně rytmus)."""
-    c.rect(x, y + 7, x + w, y + 44, 'mud2')
-    c.dith(x, y + 7, x + w, y + 44, 'mud2', 'mud1', .0, .8)
-    bags(c, x - 1, x + w + 1, y + 7, rows=1, seed=21 + x)
-    bags(c, x - 1, x + w + 1, y + 40, rows=1, seed=22 + x)
-    c.rect(x, y + 7, x + 1, y + 44, 'mud3'); c.rect(x + w - 1, y + 7, x + w, y + 44, 'mud0')
-    c.rect(x, y + 31, x + w, y + 33, 'mud0'); c.rect(x, y + 24, x + w, y + 25, 'mud1')
+    """Příčná hráz (traverse): blok hlíny s pytli, dělí zákop na úseky; kreslí se až po vojácích."""
+    c.rect(x, y + 5, x + w, y + 46, 'mud2')
+    c.dith(x, y + 5, x + w, y + 46, 'mud2', 'mud1', .0, .8)
+    bags(c, x - 1, x + w + 1, y + 6, rows=1, seed=21 + x)
+    bags(c, x - 1, x + w + 1, y + 41, rows=1, seed=22 + x)
+    c.rect(x, y + 5, x + 1, y + 46, 'mud3'); c.rect(x + w - 1, y + 5, x + w, y + 46, 'mud0')
 
 def comm_trench(c, x, y=12, w=26):
-    """Spojovací zákop od týlu: svislé bednění, svislé šlapáky, ústí do hlavního zákopu."""
-    c.rect(x, 0, x + w, y + 33, 'mud0')
-    planks(c, x - 4, x, 0, y + 31, seed=31); planks(c, x + w, x + w + 4, 0, y + 31, seed=32)
-    for yy in range(0, y + 31, 6):
+    """Spojovací zákop z týlu: tmavá jáma, svislé palubky, bednění po stranách."""
+    c.rect(x, 0, x + w, y + 34, 'mud0')
+    for yy in range(0, y + 34, 6):
         c.rect(x + 2, yy, x + w - 2, yy + 5, 'mud2'); c.rect(x + 2, yy, x + w - 2, yy + 1, 'mud3'); c.rect(x + 2, yy + 5, x + w - 2, yy + 6, 'dark')
-    c.rect(x + 2, 0, x + 3, y + 31, 'dark'); c.rect(x + w - 3, 0, x + w - 2, y + 31, 'dark')
-    # nápis
+    planks(c, x - 4, x, 0, y + 34, seed=31); planks(c, x + w, x + w + 4, 0, y + 34, seed=32)
     c.rect(x + w + 6, y + 2, x + w + 17, y + 7, 'bone'); c.rect(x + w + 8, y + 4, x + w + 15, y + 5, 'dark'); c.rect(x + w + 11, y + 7, x + w + 12, y + 12, 'mud1')
 
-def scene_junction(W=224, H=76, snow=True):
+def scene_junction(W=224, H=76, snow=True, men=()):
     c = C(W, H); ground(c, 0, H, snow, 5)
-    trench_base(c, W, seed=2, snow=snow, lantern_at=(120,))
-    dugout_door(c, 20, 19)
-    traverse(c, 66)
+    trench_back(c, W, seed=2, snow=snow, lantern_at=(120,))
+    dugout_door(c, 20, 17)
     comm_trench(c, 150)
-    traverse(c, 196)
+    for x in men: c.paste(SOLDIER, x - 22, 12 + 36 - 31)
+    trench_front(c, W, seed=2, snow=snow)
+    traverse(c, 66); traverse(c, 196)
     wire(c, 0, W, 70, seed=4)
     return c
 
@@ -189,13 +196,11 @@ def night(im, amt=.55):
     return Image.blend(r, Image.new('RGB', im.size, (16, 26, 48)), .25)
 
 def sheet(out):
-    h = sprite('hegemony@idle_south_0'); hw = sprite('hegemony@work_south_0') if 'hegemony@work_south_0.png' in AF else h
-    a = scene_section()
-    for x in (40, 92, 128): a.paste(h, x - 22, 8)
-    b = scene_junction()
-    for x in (46, 104, 178): b.paste(h, x - 22, 8)
-    n = scene_junction(snow=False); 
-    for x in (46, 104, 178): n.paste(h, x - 22, 8)
+    global SOLDIER
+    SOLDIER = sprite('hegemony@idle_south_0')
+    a = scene_section(men=(40, 92, 128))
+    b = scene_junction(men=(46, 104, 178))
+    n = scene_junction(snow=False, men=(46, 104, 178))
     K = 5; pad = 16
     imgs = [a.im, b.im, n.im]
     labels = ['A  STRAIGHT BAY: plank revetment with posts, duckboards, fire step, 2 rows of bags, loopholes, ladder',
