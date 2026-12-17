@@ -529,6 +529,8 @@ export function battleTick(state, theme, story, day, ctx = {}) {
     for (const [r, c] of Object.entries(R)) if (c?.ideal) { const sh = alive.filter((x) => x.archetype === r).length / Math.max(1, alive.length); out[r] = sh > c.ideal ? Math.pow(c.ideal / sh, R.crowdPow ?? 1) : 1; }
     return out;
   });
+  const NEM = cfg.nemesis; // 17. 12.: osobní soupeř (kdo tě těžce zranil); jen část vojáků, vždy jeden
+  const byHandle = NEM ? new Map(state.soldiers.map((x) => [x.handle, x])) : null;
   if (cfg.ranks) assignSquads(state, theme);
   const ncoLead = leadMap(state, theme); // 11. 12.: velitel družstva a sergeant čety: malý bonus k palbě
   for (let round = 0; round < rounds; round++) for (const s of (round ? shooters.filter(able) : shooters).filter((x) => shotsOf(x) > round)) { // v dalším kole střílí jen ti, kdo zůstali zdraví po předchozím (obě strany naráz)
@@ -555,13 +557,18 @@ export function battleTick(state, theme, story, day, ctx = {}) {
     const rand = round ? rngFor(s.id, `fire${round}`, day) : rngFor(s.id, 'fire', day);
     if (rand() >= p) continue;
     let pool = near(targetsOf[e], X(s), range).filter((t) => !taken.has(t.id));
+    // nemesis: soupeř v dosahu má větší váhu; mimo dosah ho střelec občas zaměří přesto (NEM.reach), jinak by se nikdy nepotkali
+    const nem = NEM && s.nemesis ? byHandle.get(s.nemesis.handle) : null;
+    const nemOk = nem && nem.faction === e && !taken.has(nem.id) && targetsOf[e].includes(nem);
+    let nemHit = false;
+    if (nemOk && !pool.includes(nem) && rand() < NEM.reach) { pool = [nem]; nemHit = true; }
     if (!pool.length) continue; // naproti nikdo (prázdný úsek)
     if (s.archetype === 'sniper' && rand() < R.sniper.pick) {
       const pri = pool.filter((t) => t.archetype === 'machinegunner' || t.archetype === 'officer');
       if (pri.length) pool = pri;
     }
     // výběr cíle podle vystavení (krytí cíle snižuje šanci, že zásah sedí)
-    const w = pool.map(coverOf);
+    const w = pool.map((x) => coverOf(x) * (nemOk && x === nem && !nemHit ? NEM.boost : 1));
     let k = rand() * w.reduce((a, b) => a + b, 0), t = pool[0];
     for (let i = 0; i < pool.length; i++) { k -= w[i]; if (k <= 0) { t = pool[i]; break; } }
     if (rand() > coverOf(t) / (cfg.line.front || 1)) continue; // krytí zachytilo kulku
@@ -572,6 +579,16 @@ export function battleTick(state, theme, story, day, ctx = {}) {
     taken.add(t.id);
     wound(t, sev, { by: { handle: s.handle, name: s.name, role: s.archetype, faction: f } });
     if (prev && prev.sev !== 'light') t.wound.outright = 'shot';
+    if (NEM) {
+      if (nemOk && t === nem && s.nemesis) { // odveta: voják zasáhl svého soupeře
+        const rv = story.nemesisRevenge?.length ? eventEntry('nemesisRevenge', s, day, theme, story, { target: t.name, targetHandle: t.handle, side: short(theme, e) }, today) : null;
+        if (rv) ev(s, 'nemesis', rv);
+        s.revenges = (s.revenges || 0) + 1; s.nemesis = null;
+      } else if ((sev === 'heavy' || sev === 'crit') && !t.nemesis && t.status !== 'fallen' && rngFor(t.id, 'nemesis', day)() < NEM.assign) { // nový soupeř (ne každý a vždy jen jeden)
+        t.nemesis = { handle: s.handle, name: s.name, day, f };
+        if (story.nemesisSworn?.length) ev(t, 'nemesis', eventEntry('nemesisSworn', t, day, theme, story, { target: s.name, side: short(theme, f) }, today));
+      }
+    }
     // smrtelný zásah kulkou (roles.<role>.kill nebo roles.kill): kritický zásah může zabít na místě
     const kill = R[s.archetype]?.kill ?? R.kill ?? 0;
     const km = ctx.killOf?.(s) ?? 1; // pozorovatelna: přesnější a smrtelnější zásahy
@@ -687,6 +704,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
     deathsToday[f]++;
     stats[f].deaths[cause] = (stats[f].deaths[cause] || 0) + 1;
     const by = s.wound?.by;
+    if (NEM) for (const x of state.soldiers) if (x.nemesis?.handle === s.handle && x.status !== 'fallen') { x.nemesis = null; if (story.nemesisGone?.length) addEntry(x, day, eventEntry('nemesisGone', x, day, theme, story, { target: s.name }, today)); } // soupeř padl (jinou rukou): vlákno končí
     ev(s, 'fallen', eventEntry(kind, s, day, theme, story, vars, today) + (cause === 'shot' && by ? ` ${raid ? 'Killed in the night raid by' : 'Shot by'} ${by.name} of the ${short(theme, by.faction)} (@${by.handle}).` : ''));
     fallSoldier(s, day, ['wounds', 'shell', 'shot', 'gas', 'tank'].includes(cause) ? cause : 'nobed', cause === 'shot' && by ? { by: by.handle } : cause === 'tank' && by?.tank ? { tank: by.tank, ...(s.wound?.crush ? { crush: true } : {}), ...(s.wound?.own ? { own: true } : {}), ...(s.wound?.crew ? { crew: true } : {}) } : {});
     if (cause === 'shot' && by) { const k = state.soldiers.find((x) => x.handle === by.handle); if (k) k.kills = (k.kills || 0) + 1; }

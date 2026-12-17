@@ -691,6 +691,7 @@
       "_bed": "lůžko = operace: první noc na lůžku kritický umírá s dieBase × critRisk místa, kdo přežije, je těžce raněný a druhý den se vrací na frontu (nejvýš 2 dny na lůžku); engine/battle.js",
       "spread": true
     },
+    "nemesis": { "assign": 0.3, "boost": 3, "reach": 0.12 },
     "roles": {
       "_covers": "covers = kolik lidí poblíž jeden voják role pokryje (kulomet: nepřátelské střelce, spojař: vojáky, důstojník/spojka: střelce, kuchař: lehce raněné, kaplan: kriticky raněné na nosítkách). Účinek = plný účinek × min(1, počet role × covers / lidí poblíž): roste s poměrem, nikdy přes plný účinek.",
       "_note": "fire = šance za den, že voják v přední linii trefí nepřítele naproti (do roles.range px). severity = závažnost zásahu (jako u pozadí).",

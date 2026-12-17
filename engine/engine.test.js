@@ -1961,3 +1961,17 @@ test('backfillMarks: jizvy se doplní ze zápisů „Shot by“ jen tohoto živo
   assert.equal(st.soldiers[1].marks.length, 1);
   assert.equal(backfillMarks(st), 0);
 });
+
+import { writeChronicle } from './chronicle.js';
+test('nemesis: jen část vojáků ho má, odveta končí vlákno; týdenní přehled rolí vychází každý 7. den', () => {
+  const s = emptyState(theme);
+  enlist(s, 300, 'nm_');
+  s.soldiers.forEach((x) => { x.enlisted = 0; });
+  for (let day = 30; day < 50; day++) { s.day = day; battleTick(s, theme, story, day); }
+  const withN = s.soldiers.filter((x) => x.nemesis).length;
+  assert.ok(withN > 0 && withN < s.soldiers.length * 0.5, `nemesis má část vojáků (${withN})`);
+  assert.ok(s.soldiers.every((x) => !x.nemesis || x.nemesis.handle !== x.handle));
+  for (const x of s.soldiers) for (const [, t] of x.record) assert.ok(!/\{[a-z]+\}/.test(t), `nevyplněná proměnná: ${t}`);
+  const wk = (d) => writeChronicle(s, d, { theme, story, weather: null, events: [], news: [] }).blocks.some((b) => b.h === 'The week by role');
+  assert.ok(wk(43) && !wk(44) && !wk(42), 'týdenní blok jen v den, kdy zobrazené číslo dne dělitelné 7');
+});

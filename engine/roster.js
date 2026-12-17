@@ -959,6 +959,7 @@ export function buildPublic(state, theme) {
       days: Math.max(0, state.day - s.enlisted),
       scars: s.scars || 0,
       wounds: s.woundsTaken || 0,
+      ...(s.nemesis ? { nemesis: [s.nemesis.handle, s.nemesis.name, s.nemesis.day] } : {}), ...(s.revenges ? { revenges: s.revenges } : {}),
       ...(s.marks?.length ? { marks: s.marks.map((m) => [m.p, m.d, m.k, m.v, m.by || '']) } : {}), // jizvy: silueta na kartě (17. 12.): [místo, den, druh, závažnost, kdo]
       treated: s.treated || 0,
       medals: s.medals || [],

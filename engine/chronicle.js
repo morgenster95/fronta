@@ -17,6 +17,37 @@ const list = (handles, max = 8) => {
   return shown.length > 1 ? `${shown.slice(0, -1).join(', ')} and ${shown.at(-1)}` : shown[0] || '';
 };
 
+// Týdenní přehled (17. 12., přání hráčů z Discordu: „jednou týdně v Gazette, kolik lidí plní kterou roli, ať strany vědí, co je nejvíc potřeba“):
+// každý 7. zobrazený den. Počty rolí po stranách, role, kterých má strana nejméně proti druhé straně, a nejlepší na frontě (celoživotní čísla této generace).
+function weeklyBlocks(state, theme, day) {
+  if (showDay(theme, day) % 7 !== 0) return [];
+  const short = (f) => theme.factions[f].name.replace(/^The /, '');
+  const special = new Set(['pilot', 'tanker', 'officer', 'rifleman']);
+  const live = state.soldiers.filter((s) => s.status !== 'fallen');
+  const side = (f) => live.filter((s) => s.faction === f);
+  const cnt = theme.factions.map((_, f) => { const o = {}; for (const s of side(f)) o[s.archetype] = (o[s.archetype] || 0) + 1; return o; });
+  const tot = theme.factions.map((_, f) => Math.max(1, side(f).length));
+  const name = (id) => theme.archetypes.find((a) => a.id === id)?.name || id;
+  const roles = theme.archetypes.map((a) => a.id).filter((id) => cnt.some((c) => c[id]));
+  const out = [{
+    h: 'The week by role',
+    items: theme.factions.map((_, f) => `${short(f)}: ${roles.filter((id) => cnt[f][id]).map((id) => `${name(id)} ${cnt[f][id]}`).join(', ')}.`),
+  }];
+  // „nejvíc potřeba“: role (mimo speciální), kde má strana nejmenší podíl oproti druhé straně
+  const need = theme.factions.map((_, f) => roles.filter((id) => !special.has(id)).map((id) => ({ id, gap: (cnt[1 - f][id] || 0) / tot[1 - f] - (cnt[f][id] || 0) / tot[f] })).filter((x) => x.gap > 0.004).sort((a, b) => b.gap - a.gap).slice(0, 2).map((x) => name(x.id)));
+  const needLine = need.map((n, f) => (n.length ? `${short(f)}: ${n.join(' and ')}` : null)).filter(Boolean);
+  if (needLine.length) out[0].items.push(`Fewest compared with the enemy: ${needLine.join('. ')}.`);
+  const wounded = theme.factions.map((_, f) => side(f).filter((s) => s.status === 'wounded').length);
+  out[0].items.push(`Wounded waiting for care: ${theme.factions.map((_, f) => `${short(f)} ${wounded[f]} (stretcher bearers ${cnt[f].medic || 0})`).join(' · ')}.`);
+  const top = (fn, label, unit) => {
+    const best = [...live].sort((a, b) => fn(b) - fn(a))[0];
+    return best && fn(best) > 0 ? `${label}: ${best.name} (@${best.handle}), ${short(best.faction)}, ${fn(best)} ${unit}.` : null;
+  };
+  const best = [top((s) => s.hits || 0, 'Best shot', 'hits'), top((s) => s.treated || 0, 'Most patients treated', 'treated'), top((s) => s.kills || 0, 'Most kills', 'kills'), top((s) => s.raids || 0, 'Most night raids', 'raids')].filter(Boolean);
+  if (best.length) out.push({ h: 'Best on the line', items: best });
+  return out;
+}
+
 export function writeChronicle(state, day, { theme, story, weather, events = [], decided = null, news = [] }) {
   const rand = rngFor(theme.id, 'chronicle', day);
   const short = (f) => theme.factions[f].name.replace(/^The /, '');
@@ -95,6 +126,8 @@ export function writeChronicle(state, day, { theme, story, weather, events = [],
       (losses.length ? losses.map(([k, h]) => `${k}: ${h.length}.`).join(' ') + ' ' : 'No losses reported. ') + // 18. 11. (uživatel): jen čísla
       `Strength on the line: ${theme.factions.map((_, f) => `${short(f)} ${alive[f]}`).join(' · ')}.`,
   });
+
+  blocks.splice(blocks.length - 1, 0, ...weeklyBlocks(state, theme, day)); // týdenní přehled rolí a nejlepších (před Roll call)
 
   // stav závodu o kótu
   const race = theme.race && state.race ? (() => {

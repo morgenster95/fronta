@@ -4455,7 +4455,24 @@
     "A stretcher was all {name} ever had. {He} recovered on it anyway, mostly out of stubbornness.",
     "{name} spent the day on a stretcher outside the aid post, counting the beds that never came free. {He} is on {his} feet again."
   ],
-    "shotHit": [
+    "nemesisSworn": [
+    "{name} learned the name of the man who shot {him}: {target} of the {side}. {He} wrote it inside {his} cap.",
+    "{name} will not forget who did it. {target}, {side}. {He} says the name quietly, like a prayer.",
+    "At the aid post {name} asked for one thing: the name of the shooter. It was {target} of the {side}. {He} nodded and said nothing more.",
+    "{target} of the {side} put the bullet in {name}. {name} is going to look for {him} across the wire."
+  ],
+  "nemesisRevenge": [
+    "{name} found {target} in the sights at last. The score between them is settled.",
+    "{name} saw {target} of the {side} move behind the wire and fired. {He} did not say anything for the rest of the day.",
+    "Today {name} hit {target}, the man who once shot {him}. It did not feel the way {he} expected.",
+    "{name} waited for weeks. Then {target} showed {his} head above the parapet, and {name} did not miss."
+  ],
+  "nemesisGone": [
+    "{name} heard that {target} was dead. The name in {his} cap meant nothing now.",
+    "{target} fell, and not by {name}'s hand. {He} folded the paper with the name and put it away.",
+    "News came over the wire: {target} is gone. {name} sat a while with the empty feeling of a debt nobody can pay."
+  ],
+  "shotHit": [
     "{name} fired at a movement across the wire at {sector}. The man went down: {target}, {how}.",
     "A clear shot from {sector}. {name} {how} {target} and slid back down below the parapet.",
     "{name} had been watching the same gap for an hour. When {target} crossed it, {name} fired. {target} was {how}.",
