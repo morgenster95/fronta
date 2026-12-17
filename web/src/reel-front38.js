@@ -5,7 +5,6 @@ import { FX_CSS, cues, subtitles, transitions, fxLayers, slam, clamp01, easeOut,
 import { Graphics, Rectangle, Sprite, Texture } from 'pixi.js';
 import { loadTexture } from './assets.js';
 import { makeFight } from './fight-fx.js';
-import corpseSrc from '../../art/cine/corpse_con_back.png';
 import script from '../../marketing/reels/front38.script.json';
 import D from '../../marketing/reels/front38.data.json';
 
@@ -35,7 +34,8 @@ export async function startDay38Reel({ cam, life, soldiers, anims, tex }) {
   const C = cues(vo), END = vo.seconds;
   const tt = Object.fromEntries(script.lines.map((l) => [l[2], C.at(l[2])]));
   const sub = subtitles(vo);
-  const fx = transitions([[tt.list - 0.1, 'black', 0.3], [tt.learn - 0.1, 'black', 0.3], [tt.grenade - 0.1, 'black', 0.35], [tt.night - 0.1, 'black', 0.4], [tt.fell - 0.1, 'black', 0.4]]);
+  const LIST = tt.day + 5.5; // věta „At dawn the sergeant read it out“
+  const fx = transitions([[tt.learn - 0.1, 'black', 0.3], [tt.grenade - 0.1, 'black', 0.35], [tt.night - 0.1, 'black', 0.4], [tt.fell - 0.1, 'black', 0.4]]);
 
   const hs0 = soldiers.filter((s) => !s.vacant && s.handle && s.faction === 0 && s.slot?.line === 'front' && s.y > 1000 && s.y < 1300), cs0 = soldiers.filter((s) => !s.vacant && s.handle && s.faction === 1 && s.slot?.line === 'front' && s.y > 1300);
   const hMax = Math.max(...hs0.map((s) => s.y));
@@ -59,8 +59,6 @@ export async function startDay38Reel({ cam, life, soldiers, anims, tex }) {
     <div id="f38-name" class="f38" style="left:0;right:0;top:56%"><span class="np" id="f38-nt">DORIAN LANCEGRIBKO</span></div>
     <div id="f38-fl" class="f38" style="left:0;right:0;top:30%"><span class="np">FLORIAN BOI · CONCORD SIGNALLER</span></div>
     <div id="f38-fell" class="f38" style="left:6%;right:6%;top:19%"><div class="cap">FELL TODAY: <span id="f38-sum">0</span></div><div class="row"><div class="col" style="color:#8a9295"><b id="f38-h">0</b><small>HEGEMONY</small></div><div class="col" style="color:#8c8a5c"><b id="f38-c">0</b><small>CONCORD</small></div></div></div>
-    <div id="f38-hold" class="f38 hold" style="left:6%;right:6%;top:19%"><div class="cap">ON THE LINE: <span id="f38-hsum">0</span></div><div class="row"><div class="col" style="color:#8a9295"><b id="f38-hh">0</b><small>HEGEMONY</small></div><div class="col" style="color:#8c8a5c"><b id="f38-hc">0</b><small>CONCORD</small></div></div></div>
-    <div id="f38-cta" class="f38" style="top:21%;left:6%;right:6%"><div class="big">WANT A<br>TANK SEAT?</div><div class="sm">open your soldier card and ask</div></div>
     <div id="rd-big"></div><div id="rd-sub"></div>`;
   document.body.appendChild(root);
   const paint = fxLayers(root);
@@ -86,25 +84,23 @@ export async function startDay38Reel({ cam, life, soldiers, anims, tex }) {
     if (t < tt.cross - 0.2) { const y = CY - 80 + SD * (t - tt.drive), b = Math.sin(Math.PI * clamp01((y - (CY - 58)) / 116)); return [XM - 46 * b, y]; }
     return [XM, WY + SX * (t - tWire)];
   };
-  const corpse = await canvasOf(corpseSrc);
   const near = (arr) => arr.filter((s) => Math.abs(s.x - XM) < 46 && s !== hero);
   const fl = near(cs).sort((a, b) => Math.abs(a.x - XM) - Math.abs(b.x - XM));
   fl.forEach((s, i) => {
     const P = posOf(s), keys = [{ t0: tt.cross - 0.4, key: i === 0 ? 'concord_signaller' : 'concord', dir: 'north' }];
     if (i < 2) keys.push({ t0: tCross - 0.35 + i * 0.25, key: 'concord', anim: 'die', dir: 'north', fps: 8 });
     else keys.push({ t0: tCross - 0.6, key: 'concord', anim: 'duck', dir: 'north', fps: 8 }, { t0: tCross + 2.2, key: 'concord', dir: 'north' });
-    fight.puppet({ x: i === 0 ? XM : P.x, y: P.y, from: tt.cross - 0.4, to: i < 2 ? tCross + 1.1 : tt.grenade - 0.2, hide: s, keys });
-    if (i < 2) fight.prop({ canvas: corpse, from: tCross + 1.1, to: tt.grenade - 0.2, pos: () => [i === 0 ? XM : P.x, P.y + 12], z: P.y + 12 });
+    fight.puppet({ x: i === 0 ? XM : P.x, y: P.y, from: tt.cross - 0.4, to: tt.grenade - 0.2, hide: s, keys });
   });
 
   // ---- scény 1 a 2: Dorian (skutečný voják se na dobu scény schová, herec hraje na jeho místě), drát v noci, pak seznam s důstojníkem
-  fight.puppet({ x: HP.x, y: HP.y, from: -1, to: tt.learn - 0.2, hide: hero, keys: [{ t0: -1, key: 'hegemony', anim: 'work', dir: 'south', fps: 6, loop: true }, { t0: tt.list, key: 'hegemony', dir: 'south' }, { t0: tt.list + 2.0, key: 'hegemony', anim: 'salute', dir: 'south', fps: 7 }] });
-  fight.puppet({ x: HP.x + 17, y: HP.y, from: tt.list - 0.2, to: tt.learn - 0.2, keys: [{ t0: tt.list - 0.2, key: 'hegemony_officer', dir: 'south' }] });
-  fight.puppet({ x: HP.x - 17, y: HP.y, from: tt.list - 0.2, to: tt.learn - 0.2, keys: [{ t0: tt.list - 0.2, key: 'hegemony', anim: 'idle', dir: 'south', fps: 4, loop: true }] });
-  // learn: Dorian jde k tanku, velitel tanku ho čeká, mechanik stojí u pásů; tank stojí a motor kouří
-  fight.puppet({ x: XL - 60, y: YL + 4, from: tt.learn - 0.2, to: tt.drive - 0.1, keys: [{ t0: tt.learn - 0.2, key: 'hegemony', anim: 'walk', dir: 'east', fps: 7, loop: true, move: [XL - 38, YL + 4, 3.0] }, { t0: tt.learn + 2.8, key: 'hegemony', anim: 'salute', dir: 'east', fps: 6 }] });
-  fight.puppet({ x: XL + 38, y: YL + 6, from: tt.learn - 0.2, to: tt.drive - 0.1, keys: [{ t0: tt.learn - 0.2, key: 'hegemony_tanker', dir: 'west' }] });
-  fight.puppet({ x: XL + 36, y: YL - 22, from: tt.learn - 0.2, to: tt.drive - 0.1, keys: [{ t0: tt.learn - 0.2, key: 'hegemony', anim: 'work', dir: 'west', fps: 6, loop: true }] });
+  fight.puppet({ x: HP.x, y: HP.y, from: -1, to: tt.learn - 0.2, hide: hero, keys: [{ t0: -1, key: 'hegemony', anim: 'idle', dir: 'south', fps: 4, loop: true }, { t0: LIST, key: 'hegemony', anim: 'salute', dir: 'south', fps: 7 }] });
+  fight.puppet({ x: HP.x + 17, y: HP.y, from: -1, to: tt.learn - 0.2, keys: [{ t0: -1, key: 'hegemony_officer', dir: 'south' }] });
+  // learn: posádka tanku (sprity tankistů ze hry, v osmi směrech; střídají směr, ať nestojí zkamenělí) a mechanik; Dorian je tankista a řidič
+  const turn = (x, y, from, to, dirs, step, off = 0, key = 'hegemony_tanker') => fight.puppet({ x, y, from, to, keys: Array.from({ length: Math.ceil((to - from) / step) + 1 }, (_, i) => ({ t0: from + i * step, key, dir: dirs[(i + off) % dirs.length] })) });
+  turn(XL - 40, YL + 8, tt.learn - 0.2, tt.drive - 0.1, ['east', 'south-east', 'east', 'north-east'], 1.3, 0);
+  turn(XL + 40, YL + 6, tt.learn - 0.2, tt.drive - 0.1, ['west', 'south-west', 'west'], 1.7, 1);
+  fight.puppet({ x: XL + 38, y: YL - 22, from: tt.learn - 0.2, to: tt.drive - 0.1, keys: [{ t0: tt.learn - 0.2, key: 'hegemony', anim: 'work', dir: 'west', fps: 6, loop: true }] });
 
   // ---- scéna 4: Concord střelec hází svazek granátů pod pásy Eisenwurmu 1 (druhý tank, o 95 px vedle)
   const X2 = XM + 95, G0 = tt.grenade + 0.3, y2a = yC - 250, y2b = yC - 150, tHit = G0 + 3.8;
@@ -116,8 +112,10 @@ export async function startDay38Reel({ cam, life, soldiers, anims, tex }) {
 
   // ---- scéna 5: noc, posádka myje pásy, Dorian kouří stranou
   const XN = XL, YN = YL;
-  [[-40, 8], [-40, -8], [40, 6]].forEach(([dx, dy], i) => fight.puppet({ x: XN + dx, y: YN + dy, from: tt.night - 0.2, to: tt.fell - 0.1, keys: [{ t0: tt.night - 0.2, key: 'hegemony', anim: 'work', dir: i === 2 ? 'west' : 'east', fps: 5 + i, loop: true }] }));
-  fight.puppet({ x: XN + 70, y: YN + 16, from: tt.night - 0.2, to: tt.fell - 0.1, keys: [{ t0: tt.night - 0.2, key: 'hegemony', anim: 'smoke', dir: 'south', fps: 4, loop: true }] });
+  turn(XN - 42, YN + 6, tt.night - 0.2, tt.fell - 0.1, ['east', 'south-east', 'east'], 1.4, 0);
+  turn(XN - 42, YN - 12, tt.night - 0.2, tt.fell - 0.1, ['east', 'north-east', 'east'], 1.9, 1);
+  turn(XN + 42, YN + 4, tt.night - 0.2, tt.fell - 0.1, ['west', 'south-west', 'west'], 1.6, 2);
+  turn(XN + 74, YN + 16, tt.night - 0.2, tt.fell - 0.1, ['south-west', 'west'], 3.0, 0);
 
   // ---- krátery (kolem nichž tank jede), drát před zákopem Concordu
   const crater = await canvasOf('/assets/props/crater_huge.png');
@@ -137,12 +135,14 @@ export async function startDay38Reel({ cam, life, soldiers, anims, tex }) {
     const o = { sp, shadow, dust, strip: null, still: null, puffs: [], last: 0 };
     loadTexture(url).then((t) => { o.strip = Array.from({ length: 9 }, (_, i) => new Texture({ source: t.source, frame: new Rectangle(i * 64, 0, 64, t.height) })); });
     loadTexture('/assets/props/tank_heg_front.png').then((t) => { o.still = t; });
+    loadTexture('/assets/props/tank_heg_dir7.png').then((t) => { o.sw = t; }); loadTexture('/assets/props/tank_heg_dir1.png').then((t) => { o.se = t; }); // šikmo (jihozápad, jihovýchod) při objíždění
     return o;
   };
   const tankA = mkTank('/assets/props/tank_heg_front_drive.png'), tankB = mkTank('/assets/props/tank_heg_front_drive.png');
-  const attach = () => { const L = fight.layer(); if (L && !tankA.sp.parent) for (const k of [tankA, tankB]) { L.addChild(k.shadow, k.sp, k.dust); k.sp.zIndex = 99999; k.shadow.zIndex = hy - 100; k.dust.zIndex = 100000; } };
-  const showTank = (k, t, x, y, moving, speed, on, still = false) => {
-    if (still && k.still) k.sp.texture = k.still; else if (k.strip) k.sp.texture = k.strip[1 + (Math.floor(t * 9 * Math.max(0.3, speed)) % 8)];
+  let world = null;
+  const attach = () => { const L = fight.layer(); if (L && !world && L.parent?.parent) world = L.parent.parent; if (L && world && L !== world.children.at(-1)) world.addChild(L); /* nahoru nad sníh a terén (17. 12.) */ if (L && !tankA.sp.parent) for (const k of [tankA, tankB]) { L.addChild(k.shadow, k.sp, k.dust); k.sp.zIndex = 99999; k.shadow.zIndex = hy - 100; k.dust.zIndex = 100000; } };
+  const showTank = (k, t, x, y, moving, speed, on, still = false, diag = 0) => {
+    if (diag && (diag < 0 ? k.sw : k.se)) k.sp.texture = diag < 0 ? k.sw : k.se; else if (still && k.still) k.sp.texture = k.still; else if (k.strip) k.sp.texture = k.strip[1 + (Math.floor(t * 9 * Math.max(0.3, speed)) % 8)];
     k.sp.visible = on; k.sp.position.set(x, Math.round(y) + (moving && Math.floor(t * 11) % 2 ? 0.6 : -0.6));
     k.shadow.clear(); if (on) k.shadow.ellipse(x + 2, y + 7, 28, 30).fill({ color: 0x000000, alpha: 0.28 });
     if (on && moving && t - k.last > 0.09 / Math.max(0.4, speed)) { k.last = t; for (const s of [-1, 1]) k.puffs.push({ x: x + s * 17, y: y - 26, vx: s * 3, vy: -6, r: 2.5, a: 0.5, born: t }); }
@@ -153,7 +153,7 @@ export async function startDay38Reel({ cam, life, soldiers, anims, tex }) {
   let bw = false, bc = false, bg = false;
 
   const NP = (el, wy, off = 18) => { el.style.top = `${((480 + (wy - cam.y) * cam.zoom + off / 2) / 9.6).toFixed(1)}%`; };
-  const SFX = [[tt.day, 'bell', 0], [tt.drive - 0.2, 'tank', tt.cross - tt.drive], [tt.cross, 'tank', 5], [tWire, 'boomv', 0.4], [tCross, 'boomv', 0.5], [tHit, 'boomv', 0.5], [tt.grenade + 0.2, 'tank', 6], [tt.fell, 'bell', 0], [tt.hold, 'drum', 0], [tt.cta, 'drum', 0], [END - 1.3, 'end', 0]];
+  const SFX = [[tt.day, 'bell', 0], [tt.drive - 0.2, 'tank', tt.cross - tt.drive], [tt.cross, 'tank', 5], [tWire, 'boomv', 0.4], [tCross, 'boomv', 0.5], [tHit, 'boomv', 0.5], [tt.grenade + 0.2, 'tank', 6], [tt.fell, 'bell', 0], [END - 1.3, 'end', 0]];
 
   function frame(t) {
     attach();
@@ -161,22 +161,21 @@ export async function startDay38Reel({ cam, life, soldiers, anims, tex }) {
     const f = fx(t);
     // ---- kamera
     let x = HP.x, y = HP.y - 30, z = 5, night = false;
-    if (t < tt.list) { y = HP.y - 30; }
+    if (t < LIST) { y = HP.y - 30; }
     else if (t < tt.learn) { x = HP.x + 2; y = HP.y - 12; z = 5.5; }
     else if (t < tt.drive) { x = XL; y = YL - 8; z = 4.5; }
     else if (t < tt.cross) { x = XM - 12; y = CY + 4; z = 4; }
     else if (t < tt.grenade) { x = XM; y = yC - 30; z = 4; }
     else if (t < tt.night) { x = X2 + 14; y = yC - 130; z = 4; }
     else if (t < tt.fell) { x = XN + 10; y = YN - 6; z = 5; night = true; }
-    else if (t < tt.hold) { x = hRef.x - 60 + 40 * u(t, tt.fell, tt.hold); y = hRef.y - 14; z = 3; }
-    else if (t < tt.cta) { const k = u(t, tt.hold + 0.4, tt.cta - 0.3); x = hRef.x - 20 + (cRef.x - hRef.x) * k; y = hRef.y - 14 + (cRef.y - hRef.y) * k; z = 3; }
-    else { x = (hRef.x + cRef.x) / 2; y = (hMax + cMin) / 2; z = 2.6; }
+    else { x = hRef.x - 60 + 40 * u(t, tt.fell, END); y = hRef.y - 14; z = 3; }
     cam.set(x, y, z);
     // ---- tank 1 (Eisenwurm 2) a tank 2 (Eisenwurm 1)
     const nightT = t >= tt.night - 0.1 && t < tt.fell - 0.1;
     const a1 = (t >= tt.learn - 0.1 && t < tt.grenade - 0.1 && !(t >= tt.cross - 0.2 && t < tt.cross - 0.1)) || nightT;
     const [tx, ty] = nightT ? [XN, YN] : tankPos(t);
-    showTank(tankA, t, tx + 2, ty, !(stand(t) || nightT), 1, a1, stand(t) || nightT);
+    const [nx, ny] = tankPos(t + 0.15), sl = (nx - tx) / Math.max(0.01, ny - ty), diag = !nightT && t >= tt.drive && t < tt.cross - 0.2 && Math.abs(sl) > 0.22 ? Math.sign(sl) : 0;
+    showTank(tankA, t, tx + 2, ty, !(stand(t) || nightT), 1, a1, stand(t) || nightT, diag);
     if (a1 && stand(t) && t - tankA.last > 0.5) { tankA.last = t; tankA.puffs.push({ x: tx - 14, y: ty - 34, vx: -3, vy: -9, r: 2.5, a: 0.5, born: t }, { x: tx + 14, y: ty - 34, vx: 3, vy: -9, r: 2.5, a: 0.5, born: t }); }
     const a2 = t >= tt.grenade - 0.1 && t < tt.night - 0.1, moving2 = a2 && (t < tHit || t > tHit + 1.1), sp2 = t < tHit ? 1 : 0.5;
     showTank(tankB, t, X2 + 2, y2(Math.max(t, G0)), moving2, sp2, a2);
@@ -190,11 +189,8 @@ export async function startDay38Reel({ cam, life, soldiers, anims, tex }) {
     $('#f38-name').style.opacity = nameOn ? 1 : 0;
     if (nameOn) { const dr = t >= tt.drive && t < tt.cross; if (dr) $('#f38-name').style.top = '27%'; else NP($('#f38-name'), t >= tt.night ? YN + 22 : HP.y); $('#f38-nt').textContent = t >= tt.night ? 'DORIAN LANCEGRIBKO · DRIVER' : dr ? 'EISENWURM 2 · DRIVER DORIAN LANCEGRIBKO' : 'DORIAN LANCEGRIBKO'; }
     $('#f38-fl').style.opacity = win(t, tCross - 1.6, tCross + 2.4);
-    slam($('#f38-fell'), t, tt.fell + 0.2, tt.hold - 0.15, 1.2, 0);
+    slam($('#f38-fell'), t, tt.fell + 0.2, END - 1.2, 1.2, 0);
     num('#f38-h', D.fell[0], t, tt.fell + 0.5); num('#f38-c', D.fell[1], t, tt.fell + 0.5); num('#f38-sum', D.fell[0] + D.fell[1], t, tt.fell + 0.5);
-    slam($('#f38-hold'), t, tt.hold + 0.2, tt.cta - 0.15, 1.2, 0);
-    num('#f38-hh', D.strength[0], t, tt.hold + 0.5); num('#f38-hc', D.strength[1], t, tt.hold + 0.5); num('#f38-hsum', D.strength[0] + D.strength[1], t, tt.hold + 0.5);
-    slam($('#f38-cta'), t, tt.cta + 0.1, END - 1.1, 1.2, 0);
     const logo = t >= END - 1.1, bigEl = $('#rd-big');
     bigEl.style.opacity = logo ? Math.min(1, (t - END + 1.1) / 0.3) : 0;
     if (logo && !bigEl.dataset.on) { bigEl.dataset.on = 1; bigEl.className = 'logo'; bigEl.innerHTML = '<span>MUD <i>AND</i> IRON</span><span>@mudandiron · mudandiron.app</span>'; }

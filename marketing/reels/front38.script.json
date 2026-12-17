@@ -1,17 +1,14 @@
 {
- "seconds": 52,
+ "seconds": 40,
  "auto": true,
- "drums": ["day", [], "cta"],
+ "drums": ["day", [], "fell"],
  "lines": [
-  [0.3, "Day thirty-eight. Dorian Lancegribko wired the trench all night. Then he put his name down for the tanks.", "day"],
-  [0, "At dawn the sergeant read the list. Dorian's name was on it.", "list"],
+  [0.3, "Day thirty-eight. Dorian Lancegribko put his name down for the tanks. At dawn the sergeant read it out.", "day"],
   [0, "By noon he knew his seat in an Eisenwurm. It was hot, and it was loud.", "learn"],
-  [0, "He drove around a shell hole that looked bottomless. The commander slapped his shoulder. That meant well done.", "drive"],
+  [0, "He drove around a shell hole that looked bottomless. The commander slapped his shoulder. Well done.", "drive"],
   [0, "Then came the wire, and the Concord trench. Two men died under the tracks. One was Florian Boi.", "cross"],
-  [0, "On the next tank, a Concord rifleman threw a bundle of grenades at the tracks. A link broke. The tank slowed, then crawled on.", "grenade"],
+  [0, "A Concord rifleman threw a bundle of grenades at another tank. A link broke. It slowed, then crawled on.", "grenade"],
   [0, "That night the crew washed the tracks. Nobody talked.", "night"],
-  [0, "Seventy-nine Hegemony soldiers fell today. One hundred twenty-four from Concord.", "fell"],
-  [0, "Two thousand seven hundred and ninety-seven hold the line.", "hold"],
-  [0, "Want a seat in a tank? Open your soldier card and ask.", "cta"]
+  [0, "Seventy-nine Hegemony soldiers fell today. One hundred twenty-four from Concord.", "fell"]
  ]
 }
