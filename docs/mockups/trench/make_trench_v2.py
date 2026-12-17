@@ -214,5 +214,72 @@ def sheet(out):
         S.paste(im.resize((im.width * K, im.height * K), Image.NEAREST), (pad, y)); y += im.height * K + 16
     S.save(out)
 
+
+
+# ===== v3: více variant (uživatel 17. 12.: nohy vojákovi mají krýt PYTLE, ne dřevo) ===========================================
+def wall(c, x0, x1, y0, y1, style, seed=5):
+    r = random.Random(seed)
+    if style == 'planks': return planks(c, x0, x1, y0, y1, seed)
+    if style == 'wicker':      # proutěné koše (fascines): pletivo ve šikmých pruzích + kůly
+        for y in range(y0, y1):
+            for x in range(x0, x1):
+                k = ((x + (y // 2) * 3) // 3) % 2; c.px(x, y, 'sand' if k and y % 4 < 2 else 'mud3' if k else 'mud2' if y % 4 < 2 else 'mud1')
+        for px_ in range(x0 + 5, x1, 18): c.rect(px_, y0, px_ + 2, y1, 'mud1'); c.rect(px_, y0, px_ + 1, y1, 'mud3')
+    elif style == 'iron':      # vlnitý plech: svislé žlábky, rez, šrouby
+        for y in range(y0, y1):
+            for x in range(x0, x1):
+                g = x % 6; col = 'steel' if g in (1, 2) else 'grey' if g == 3 else 'mud1'
+                if (x * 13 + y * 7) % 23 == 0: col = 'rust'
+                c.px(x, y, col)
+        for px_ in range(x0, x1, 36): c.rect(px_, y0, px_ + 2, y1, 'mud1')
+        for yy in (y0 + 2, y1 - 3):
+            for xx in range(x0 + 1, x1, 6): c.px(xx, yy, 'dark')
+    elif style == 'brick':     # cihlová zeď s maltou (zbořené domy, opevněná farma)
+        for y in range(y0, y1):
+            row = (y - y0) // 4
+            for x in range(x0, x1):
+                off = 5 if row % 2 else 0
+                col = ('rust' if ((x + off) // 10 + row * 3) % 5 == 0 else 'fire' if ((x + off) // 10 + row) % 3 == 0 else 'blood') if ((y - y0) % 4) and ((x + off) % 10) else 'mud3'
+                c.px(x, y, col)
+
+def back_v3(c, W, y, style, snow, seed):
+    c.dith(0, y - 4, W, y + 2, 'bone' if snow else 'mud2', 'mud2', 0., 1.)
+    bags(c, 0, W, y + 2, rows=1, seed=11 + seed)
+    c.rect(0, y + 7, W, y + 34, 'mud0')
+    wall(c, 0, W, y + 7, y + 22, style, seed)
+    c.dith(0, y + 22, W, y + 30, 'mud0', 'ink', 0., .9)
+    duckboards(c, 0, W, y + 30, y + 35, seed=7 + seed)
+    post_lantern(c, 6, y + 4)
+
+def front_v3(c, W, y, snow, rows=3, seed=14):
+    """Přední val = POUZE pytly (3 řady), začíná u kolen vojáka a nahoře má rovný okraj; za pytli stín na zem."""
+    top = y + 44 - rows * 5 + 5
+    bags(c, 0, W, top + (rows - 1) * 5, rows=rows, seed=seed)
+    for lx in range(14, W, 56): c.rect(lx, top + 6, lx + 6, top + 9, 'ink'); c.rect(lx + 1, top + 6, lx + 5, top + 7, 'steel')
+    c.dith(0, top + rows * 5, W, top + rows * 5 + 4, 'bone' if snow else 'sand', 'mud1', 0., .6)
+    return top
+
+def variant(style, snow, seed, W=224, H=74, men=(40, 92, 128), rows=3, sol=None):
+    c = C(W, H); ground(c, 0, H, snow, seed)
+    y = 12
+    back_v3(c, W, y, style, snow, seed)
+    for x in men: c.paste(sol, x - 22, y + 36 - 31)
+    top = front_v3(c, W, y, snow, rows, 14 + seed)
+    wire(c, 0, W, top + rows * 5 + 14, seed=4 + seed)
+    return c
+
+def sheet3(out):
+    sol = sprite('hegemony@idle_south_0'); K = 5; pad = 16
+    f = ImageFont.truetype(os.path.join(ROOT, 'marketing/fonts/Silkscreen-Regular.ttf'), 14)
+    V = [('1  PLANKS BEHIND, 3 ROWS OF SANDBAGS IN FRONT', 'planks', True), ('2  WICKER FASCINES (woven baskets) + SANDBAGS', 'wicker', True),
+         ('3  CORRUGATED IRON + SANDBAGS', 'iron', True), ('4  BRICK WALL (ruined town sectors) + SANDBAGS', 'brick', False)]
+    ims = [variant(st, sn, i, sol=sol).im for i, (_, st, sn) in enumerate(V)]
+    W = ims[0].width * K + 2 * pad; H = sum(i.height * K + 40 for i in ims) + pad
+    S = Image.new('RGB', (W, H), P['dark']); d = ImageDraw.Draw(S); y = pad
+    for (lab, _, _), im in zip(V, ims):
+        d.text((pad, y), lab, fill=P['pale'], font=f); y += 24
+        S.paste(im.resize((im.width * K, im.height * K), Image.NEAREST), (pad, y)); y += im.height * K + 16
+    S.save(out)
+
 if __name__ == '__main__':
-    sheet(sys.argv[1] if len(sys.argv) > 1 else '/tmp/trench_sheet.png')
+    sheet3(sys.argv[1] if len(sys.argv) > 1 else '/tmp/trench_v3.png')
