@@ -26,6 +26,17 @@ export function combatMedals(theme, medals = [], faction = 0) {
   }
   return out;
 }
+// všechny medaile na kartě i sdílecí kartě (17. 12.): zabití, zranění, nálety, služba, podpora; { id, img, name, line, label }
+export function medalList(theme, medals = [], faction = 0, dog = null, handle = '') {
+  const side = faction === 0 ? 'heg' : 'con', has = (id) => medals.includes(id);
+  const out = combatMedals(theme, medals, faction).map((m) => ({ ...m, label: m.img.includes('wound') ? 'Wounds' : 'Kills' }));
+  if (has('raiders-cross') || has('raider')) out.push({ id: 'raid', img: `raid-${side}`, name: faction === 0 ? 'Night Dagger' : "Raider's Star", line: 'came back from the night raids', label: 'Raids' });
+  const svc = ['days60', 'days30', 'days14'].find(has), def = svc && theme.house?.badges?.find((b) => b.id === svc);
+  if (def) out.push({ id: svc, img: `service-${side}`, name: def.name, line: `${def.days} days at the front in a row`, label: `${def.days} days` });
+  const sup = supporterMedal(theme, medals, dog, handle);
+  if (sup) out.push({ ...sup, label: sup.name });
+  return out;
+}
 const medalImg = (m) => `<img class="px-medal" src="${BASE}/assets/medals/${esc(m.img)}.png" alt="${esc(m.name)}" width="30" height="46">`;
 const cardImg = (id, cls = '') => `<img class="px-card ${cls}" src="${BASE}/assets/cards/${id ? `card_${esc(id)}` : 'back'}.png" alt="" width="54" height="87">`;
 
@@ -37,11 +48,9 @@ function grouped(theme, cards = []) {
 
 // řádky na kartě vojáka (prázdný řetězec, když nic nemá)
 export function cardRows(theme, rec, handle = '', faction = 0) {
-  const m = supporterMedal(theme, rec.medals, rec.dog, handle);
-  const cm = combatMedals(theme, rec.medals, faction);
+  const all = medalList(theme, rec.medals, faction, rec.dog, handle);
   const g = grouped(theme, rec.cards);
   let h = '';
-  const all = [...(m ? [m] : []), ...cm];
   if (all.length) h += `<h3>Medals</h3><div class="ks-row">${all.map((x) => `<button type="button" class="ks-m" data-medal="${esc(x.id)}" title="${esc(x.name)}">${medalImg(x)}</button>`).join('')}</div>`;
   if (g.length) h += `<h3>Sweetheart cards</h3><div class="ks-row">${g.map((x) => `<button type="button" class="ks-c" data-card="${esc(x.card.id)}">${cardImg(x.card.id)}${x.n > 1 ? `<span class="ks-x">×${x.n}</span>` : ''}</button>`).join('')}</div>`;
   return h;
@@ -71,7 +80,7 @@ export function wireKeepsakes(root, theme, rec, toast) {
   for (const b of root.querySelectorAll('[data-medal]')) b.onclick = () => {
     const m = theme.support?.medals?.find((x) => x.id === b.dataset.medal);
     if (m) return toast(`${m.name}: ${m.line}. Same for both sides, no advantage in battle.`);
-    const c = combatMedals(theme, [b.dataset.medal], rec.faction ?? 0)[0];
+    const c = medalList(theme, rec.medals, rec.faction ?? 0, rec.dog).find((x) => x.id === b.dataset.medal);
     if (c) toast(`${c.name}: ${c.line}. An honour only, no advantage in battle.`);
   };
   for (const b of root.querySelectorAll('[data-card]')) b.onclick = () => openCard(theme, rec, b.dataset.card);

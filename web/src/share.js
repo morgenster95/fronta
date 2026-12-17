@@ -2,7 +2,7 @@
 // Pixelová vrstva se kreslí na malé plátno a zvětšuje se celočíselně (ostré pixely), text je ostrý přímo ve velkém rozlišení.
 import { loadImage } from './assets.js';
 import { dayLabel, dayNo } from './day.js';
-import { combatMedals, supporterMedal } from './keepsakes.js';
+import { medalList } from './keepsakes.js';
 
 const W = 1080, H = 1920, K = 5; // pixelová vrstva 216×384, zvětšená ×5
 const PAL = { ink: '#0e0d0c', dark: '#1c1a17', mud: '#2b2722', bone: '#a39782', white: '#e3d9c3', gold: '#d98f3f', rust: '#7e3b2a', grey: '#8a9295', khaki: '#c9c26a' };
@@ -108,12 +108,7 @@ export async function shareCard({ s, rec, theme, tex }) {
     p.fillStyle = 'rgba(20,17,13,.5)'; p.fillRect(0, 222, 216, 162);
     p.fillStyle = PAL.ink; p.fillRect(0, 221, 216, 2);
   } catch {}
-  const side = s.faction === 0 ? 'heg' : 'con', has = (id) => s.medals?.includes(id);
-  const sup = supporterMedal(theme, s.medals, rec?.dog, s.handle), svc = ['days60', 'days30', 'days14'].find(has);
-  const mlist = [...combatMedals(theme, s.medals, s.faction).map((m) => ({ img: m.img, label: m.img.includes('wound') ? 'Wounds' : 'Kills' })), // zabití a zranění: bronz/stříbro/zlato
-    ...(has('raiders-cross') || has('raider') ? [{ img: `raid-${side}`, label: 'Raids' }] : []),
-    ...(svc ? [{ img: `service-${side}`, label: `${theme.house?.badges?.find((b) => b.id === svc)?.days ?? ''} days` }] : []),
-    ...(sup ? [{ img: sup.img, label: sup.name }] : [])].slice(0, 4);
+  const mlist = medalList(theme, s.medals, s.faction, rec?.dog, s.handle).slice(0, 4);
   const mimgs = [];
   for (const m of mlist) { try { mimgs.push({ m, im: await loadImg(`/assets/medals/${m.img}.png`) }); } catch {} }
 

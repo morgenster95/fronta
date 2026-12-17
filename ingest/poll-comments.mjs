@@ -18,6 +18,7 @@ import { addPilotApp, undoPilots, restorePilot } from '../engine/pilots.js';
 import { addTankApp, wishTank } from '../engine/tank.js';
 import { addEntry } from '../engine/soldier.js';
 import { grantDog, revokeDog, renameDog } from '../engine/dog.js';
+import { awardCombatMedals } from '../engine/house.js';
 import { awardFirstThousand, inheritMedals, switchFaction, grantSupport, grantStar, revokeStar, rewriteSupport, rewriteMine, backfillKills, backfillMarks, linkSupport, grantTitle, lateVote, applyComment, parseComment, requestTransfer, moveToFriend, applyTransfers, parseRole, wishRole, roleReply, findOwnSoldier, TAKEN } from '../engine/roster.js';
 import { volunteer, raidReply } from '../engine/valley.js';
 import { wiringReturns, joinWiring } from '../engine/wiring.js';
@@ -236,6 +237,7 @@ async function main() {
         const m = (state.mines || []).find((x) => x.id === c.mine && x.status === 'digging'); if (m) m.at = c.at;
         console.log(`⛏ mina ${c.mine}: výbuch ve dni ${c.at} (${m ? 'ok' : 'nenalezena'})`);
       }
+      if (c.cmd === 'awardCombatMedals') console.log(`🏅 bojové medaile přiděleny hned: ${awardCombatMedals(state, theme).length}`);
       if (c.cmd === 'backfillMarks') console.log(`⌖ jizvy doplněny ze zápisů: ${backfillMarks(state)} vojákům`);
       if (c.cmd === 'backfillKills') console.log(`⌖ zabití dřívějších generací dopočítána: ${backfillKills(state)} životů`);
       if (c.cmd === 'rewriteSupport') console.log(`🎗 přepis War Bonds @${c.handle}: ${rewriteSupport(state, theme, c.handle, c.old)} zápis(ů)`);
