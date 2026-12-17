@@ -65,7 +65,11 @@ export async function initTankRoutes({ world, map, soldiers, anims, rearInfo, li
     // park: rozježděná plocha
     if (!live) for (let y = parkY - 70; y < parkY + 40; y += 3) for (let x = parkX - 200; x < parkX + 200; x += 3) { const h = ((x * 73856093) ^ (y * 19349663)) >>> 0; if (h % 3 === 0) ground.rect(x, y, 3, 3).fill({ color: 0x3d3730, alpha: 0.3 }); }
     // tři tanky: každý svou trasu, cykly posunuté, ať je vždy nějaký u fronty
-    const specs = live ? live.filter((t) => t.f === f && t.st === 'active' && t.lane != null && (t.day == null || t.day === day)).map((t) => ({ lane: laneAt(t.lane), slotX: laneAt(t.lane), park: f === 0 ? roadY - 150 : roadY + 150 })) : [0, 1, 2].map((i) => ({ lane: lanes[i], slotX: parkX - 100 + i * 100, park: parkY }));
+    // live (17. 12., uživatel: na mapě bylo tanků víc, než jich je): každý dnes vyjetý tank vyjíždí z místa svého stojícího kusu v depu (rear.js `tankSprites`),
+    // ten se skryje (po celý den; tank se po akci vrací na totéž místo), takže počet tanků na mapě = počet tanků ve hře. Zničený tank z depa zmizí taky.
+    const park = rearInfo?.tankSprites?.[f] || [];
+    if (live) for (const t of live) { const ps = t.f === f && park[(t.slot || 1) - 1]; if (ps && (t.st === 'wreck' || (t.st === 'active' && t.lane != null && (t.day == null || t.day === day)))) ps.spr.visible = false; }
+    const specs = live ? live.filter((t) => t.f === f && t.st === 'active' && t.lane != null && (t.day == null || t.day === day)).map((t) => { const ps = park[(t.slot || 1) - 1]; return { lane: laneAt(t.lane), slotX: ps ? ps.x : laneAt(t.lane), park: ps ? ps.y : (f === 0 ? roadY - 150 : roadY + 150), noMech: !!ps }; }) : [0, 1, 2].map((i) => ({ lane: lanes[i], slotX: parkX - 100 + i * 100, park: parkY }));
     specs.forEach((sp, i) => {
       const slotX = sp.slotX, lane = sp.lane, parkY = sp.park;
       const raw = [];
@@ -98,7 +102,7 @@ export async function initTankRoutes({ world, map, soldiers, anims, rearInfo, li
       layer.addChild(shadow, body);
       // mechanici u parkovacího místa (2 vojáci ze hry s animací práce; pracují, když tank stojí v parku)
       const base = f === 0 ? 'hegemony' : 'concord';
-      const mech = ['east', 'west'].map((d, j) => {
+      const mech = sp.noMech ? [] : ['east', 'west'].map((d, j) => {
         const fr = anims[base]?.work?.[d] || anims[base]?.idle?.[f === 0 ? 'south' : 'north'];
         if (!fr) return null;
         const m = new AnimatedSprite(fr); m.anchor.set(0.5, 1); m.animationSpeed = 0.09 + j * 0.02; m.play();

@@ -137,7 +137,8 @@ export async function initRear({ world, anchor, map, theme, tex, anims, openX0, 
       for (const ox of [-90, 0, 90]) for (let d = 0; d < Math.abs(tY - roadY) - 20; d += 4) { const yy = f === 0 ? tY + 8 + d : tY - 70 - d; g.rect(tx0 + ox - 19, yy, 5, 2).fill({ color: C.d, alpha: 0.45 }).rect(tx0 + ox + 14, yy, 5, 2).fill({ color: C.d, alpha: 0.45 }); }
       const nT = f === 0 ? 3 : 5, gap = f === 0 ? 90 : 62, x00 = tx0 - ((nT - 1) * gap) / 2;
       for (let k = 0; k < nT; k++) {
-        put(f === 0 ? P.tank_heg_front : P.tank_con_back, x00 + k * gap, tY);
+        const ts = put(f === 0 ? P.tank_heg_front : P.tank_con_back, x00 + k * gap, tY);
+        if (ts) (info.tankSprites ||= [[], []])[f].push({ spr: ts, x: x00 + k * gap, y: tY - ts.height / 2 }); // živé tanky (tank-routes) zaujmou místo svého stojícího kusu a ten skryjí
         if (f === 0 || k % 2 === 0) idlers.push(actor(base, x00 + k * gap + (f === 0 ? 30 : 34), tY + 6, 'west'));
       }
       put(P.rear_drums, tx0 - 140, tY + 30); put(P.rear_drums, tx0 + 140, tY - 70); put(P.rear_crates, tx0 + 130, tY + 30);
