@@ -3882,12 +3882,12 @@
     "There were too few medics and too many wounded. {name} waited too long, and the wound grew worse for it.",
     "{name}'s bandage soaked through twice in one night. The medic called the bearers before morning.",
     "{name} stopped talking around midday. The medic took one look and called for a stretcher.",
-    "The wound looked small. It was not. {name} was carried back with a fever and a hand that would not stop shaking.",
+    "The wound looked small. It was not. {name} was carried back with a fever and a {part} that would not stop aching.",
     "{name} tried to stay at {his} post with the wound. By evening {he} could not stand, and the bearers took {him} back.",
     "{name}'s wound turned red and hot overnight. The medic frowned, changed the dressing, and sent for a surgeon.",
     "A fever came for {name} at {sector} and would not leave. {He} was moved to the back of the trench to wait.",
-    "{name} had been fine for a day. Then the leg swelled, and {he} was carried off in a hurry.",
-    "The wound on {name}'s arm opened again at {sector}. The medic said {he} had lifted too much, too soon.",
+    "{name} had been fine for a day. Then the {part} swelled, and {he} was carried off in a hurry.",
+    "The wound on {name}'s {part} opened again at {sector}. The medic said {he} had lifted too much, too soon.",
     "{name} grew pale and quiet this morning. The medics took one look and called for the bearers.",
     "{name} got worse in the night. {His} breath was short, and the medic stayed beside {him} until dawn."
   ],
@@ -3902,19 +3902,19 @@
     "{name} came back to the squad today. The men had kept {his} spot on the fire step and {his} spoon.",
     "{name}'s wound has closed. {He} showed the scar to everyone at {sector} until the sergeant told {him} to put {his} shirt back on.",
     "Three days with a bandage, and {name} is back at {sector}. {He} says the food at the aid post was worse than the food in the trench. Nobody believes {him}.",
-    "The medic cut the last bandage off {name}'s arm and threw it in the stove. {He} went back to {sector} the same hour.",
+    "The medic cut the last bandage off {name}'s {part} and threw it in the stove. {He} went back to {sector} the same hour.",
     "{name} is fit for duty again. {He} celebrated by sleeping a whole afternoon before anyone noticed.",
     "{name} rejoined the squad at {sector}. Someone had written {his} name on the wall with 'still alive' under it. {He} left it there.",
-    "The wound on {name}'s hand healed crooked, but it healed. {He} can hold a rifle and a mug, and those are the two things that matter.",
+    "The wound on {name}'s {part} healed crooked, but it healed. {He} can hold a rifle and a mug, and those are the two things that matter.",
     "{name} walked back up the communication trench to {sector}, slower than before, but on {his} own feet.",
-    "{name} walked out of the aid post today, one arm in a sling. {He} was ordered to carry nothing. {He} carried two buckets anyway.",
-    "The stitches came out of {name}'s leg this morning. The medic checked each one twice and said {he} could go back to {sector}.",
+    "{name} walked out of the aid post today, still careful with {his} {part}. {He} was ordered to carry nothing. {He} carried two buckets anyway.",
+    "The stitches came out of {name}'s {part} this morning. The medic checked each one twice and said {he} could go back to {sector}.",
     "{name} was declared fit for duty by a surgeon who never looked up from his papers. {He} saluted anyway.",
-    "The scar on {name}'s arm has closed. {He} traced it with a finger all the way back to {sector}.",
+    "The scar on {name}'s {part} has closed. {He} traced it with a finger all the way back to {sector}.",
     "A medic told {name} to rest one more day. {name} smiled, thanked the medic, and was at {sector} before lunch.",
     "{name}'s wound is healed. The squad made a place at the fire for {him}, and nobody asked questions.",
-    "The bandage came off {name}'s head today. {His} helmet no longer fits properly. {He} wears it anyway.",
-    "{name} returned to {sector} limping a little. The squad pretended not to notice, and gave {him} the dry spot."
+    "The bandage came off {name}'s {part} today. The scar pulls when {he} moves. {He} ignores it.",
+    "{name} returned to {sector}, still favoring {his} {part}. The squad pretended not to notice, and gave {him} the dry spot."
   ],
   "stretcher": [
     "There was no bed for {name}. {He} lay on a stretcher outside, wrapped in a coat, listening to the guns.",
@@ -6254,8 +6254,8 @@
     "The enemy had dug under {sector} for days. When the mine went up, {name} did not have time to run. The squad stood at the edge of the crater and said nothing."
   ],
   "treatedByLight": [
-    "{target}, a stretcher bearer, cleaned and wrapped the wound of {name}. {name} will remember who tied the knot.",
-    "{target} found {name} in the trench and bandaged the wound. 'Keep it dry,' {target} said. {name} nodded and meant to say thanks.",
+    "{target}, a stretcher bearer, cleaned and wrapped the {part} wound of {name}. {name} will remember who tied the knot.",
+    "{target} found {name} in the trench and bandaged the {part}. 'Keep it dry,' {target} said. {name} nodded and meant to say thanks.",
     "A stretcher bearer named {target} dressed the wound of {name} before the next shell came. {name} owes {target} a cup of tea.",
     "{name} sat still while {target} cleaned the wound and wrapped it tight. {name} asked for a name. It was {target}."
   ],
@@ -6272,12 +6272,12 @@
     "{target} dragged {name} out of the line of fire and worked on the wound for a long time. {name} lives because of it."
   ],
   "medicPatientLight": [
-    "{name} cleaned the wound of {target}. 'Will I get a ribbon for this?' 'You'll get a clean bandage. Same thing out here.'",
-    "{name} wrapped the wound of {target} and tied the knot tight. 'Keep it dry.' 'In this trench?' 'Then keep it less wet.'",
-    "{target} sat on an ammo box while {name} picked a splinter out of the wound. 'Hold still.' 'I am holding still.' 'Hold stiller.'",
+    "{name} cleaned the wound on the {part} of {target}. 'Will I get a ribbon for this?' 'You'll get a clean bandage. Same thing out here.'",
+    "{name} wrapped the {part} of {target} and tied the knot tight. 'Keep it dry.' 'In this trench?' 'Then keep it less wet.'",
+    "{target} sat on an ammo box while {name} picked a splinter out of the {part}. 'Hold still.' 'I am holding still.' 'Hold stiller.'",
     "{name} checked the bandage on {target} at dawn. 'Does it hurt?' 'Only when I laugh.' 'Then nobody tell any jokes today.'",
     "{name} found {target} bleeding after the night. 'Can you hear me?' 'Barely.' 'Good enough. You'll be fine.'",
-    "{name} washed the mud out of the wound of {target}. 'Two days and you can run again.' 'Run where?' 'Back here, sadly.'",
+    "{name} washed the mud out of the {part} wound of {target}. 'Two days and you can run again.' 'Run where?' 'Back here, sadly.'",
     "{name} gave {target} a clean dressing and a sip of tea. 'You were lucky.' 'Doesn't feel lucky.' 'It never does. Trust me.'",
     "{target} tried to walk away before the bandage was done. {name} pulled the coat back down. 'Sit. I'm not finished with you yet.'"
   ],
@@ -6288,7 +6288,7 @@
     "{target} asked for water. {name} only wet the lips. 'Not yet. The doctor first. Then all the water you want.'",
     "{name} sat next to {target} at the aid post all night. 'Why are you still here?' 'Someone has to make sure you keep snoring.'",
     "{name} cut the sleeve off the coat of {target}. 'That was my good coat.' 'It was a terrible coat. You'll get a new one.'",
-    "{name} bound the wound of {target} with a rifle stock and two belts. 'Does it look bad?' 'It looks like you'll make it. Slowly.'",
+    "{name} bound the {part} of {target} with a rifle stock and two belts. 'Does it look bad?' 'It looks like you'll make it. Slowly.'",
     "On the way back {target} kept asking for a cigarette. {name} said yes to every one and lit none. It kept both of them busy until the aid post."
   ],
   "medicPatientCrit": [

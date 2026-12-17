@@ -710,6 +710,18 @@ test('ostrá čísla: střelci za běžného dne náhodou trefí nepřítele (ne
   assert.deepEqual(a.soldiers.map((x) => x.wound?.by?.handle ?? null), b.soldiers.map((x) => x.wound?.by?.handle ?? null));
 });
 
+test('místo zranění: každé zranění má část těla, jizvy zůstanou po uzdravení a v zápisech nezůstane {part}', () => {
+  const s = emptyState(theme);
+  enlist(s, 200, 'pt_');
+  s.soldiers.forEach((x) => { x.enlisted = 0; });
+  for (let day = 30; day < 60; day++) { s.day = day; battleTick(s, theme, story, day); }
+  const marked = s.soldiers.filter((x) => x.marks?.length);
+  assert.ok(marked.length > 20, 'zraněným přibývají jizvy');
+  assert.ok(marked.every((x) => x.marks.every((m) => m.p && m.d && m.k)), 'jizva má místo, den a druh');
+  assert.ok(s.soldiers.some((x) => !x.wound && x.marks?.length), 'po uzdravení jizvy zůstanou');
+  for (const x of s.soldiers) for (const [, t] of x.record) assert.ok(!/\{[a-z]+\}/.test(t), `nevyplněná proměnná v zápisu: ${t}`);
+});
+
 test('zásah → lůžko: těžce/kriticky zasažený palbou jde hned na lůžko (obvaziště i nemocnice), odtud se vrátí do linie', () => {
   for (const withDugout of [false, true]) {
     const s = emptyState(theme);

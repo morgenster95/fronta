@@ -941,6 +941,7 @@ export function buildPublic(state, theme) {
       days: Math.max(0, state.day - s.enlisted),
       scars: s.scars || 0,
       wounds: s.woundsTaken || 0,
+      ...(s.marks?.length ? { marks: s.marks.map((m) => [m.p, m.d, m.k, m.v, m.by || '']) } : {}), // jizvy: silueta na kartě (17. 12.): [místo, den, druh, závažnost, kdo]
       treated: s.treated || 0,
       medals: s.medals || [],
       frame: s.frame || null, // 16. 12.: rámeček patrona { k: 'field'|'mess', t: 1–4 } (příkaz frame)

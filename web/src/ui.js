@@ -10,6 +10,7 @@ import { initCemeteryMap } from './cemetery-map.js';
 import { dayLabel, dayNo } from './day.js';
 import { renderCampaign } from './campaign.js';
 import { BASE } from './assets.js';
+import { scarsHtml } from './scars.js';
 import { cardRows, wireKeepsakes } from './keepsakes.js';
 
 const $ = (id) => document.getElementById(id);
@@ -374,6 +375,7 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
     $('card-sector').textContent = '…';
     $('card-enlisted').textContent = '…';
     $('card-family').innerHTML = '';
+    $('card-scars').innerHTML = '';
     $('card-kit').innerHTML = '';
     $('card-record').innerHTML = '<li class="muted">Fetching papers…</li>';
     drawPortrait(s);
@@ -445,6 +447,7 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
       const br = theme.dog?.breeds?.find((b) => b.id === rec.dog.breed);
       fam.unshift(`<span class="dog-line"><img src="${BASE}/assets/props/dog_${esc(rec.dog.breed)}_sit.png" alt="" width="64" height="64"><span><span class="medal">🐕 ${esc(rec.dog.name)}</span> ${esc(br?.name || 'dog')}, trench dog of the House of ${esc(rec.family)}</span></span>`);
     }
+    $('card-scars').innerHTML = scarsHtml(rec.marks, { esc, dayLabel, nameOf: (h) => byHandle.get(h)?.name });
     $('card-family').innerHTML = fam.join('<br>');
     for (const c of $('card-family').querySelectorAll('canvas.xpbar')) drawXpBar(c, Number(c.dataset.f));
     $('card-kit').innerHTML = cardRows(theme, rec, s.handle); // medaile podpory a kartičky (web/src/keepsakes.js)

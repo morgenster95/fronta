@@ -1043,3 +1043,9 @@ Dovětky (`kickers`) ve zprávách ze světa 17. 12. (uživatel): jen u zpráv W
 - OPRAVA (Discord #bugs 16. 12.): zápisy medika o pacientovi (`medicPatientLight/Heavy`) už nejmenují část těla (ruka, rameno, ucho, noha), protože zranění vojáka má vlastní nezávislý text a hráč pak viděl „obvazuje mi ruku“ u díry ve tváři. Starší zápisy se nemění.
 - Zabití se počítá jen, když zásah zabije na místě (`outright: shot`); smrt později v nemocnici/na nosítkách (`wounds`, `nocare`) střelci zabití nepřidá. Pokus o zápis `shotDied` jsem 17. 12. vrátil (nikdy by se nespustil).
 - NEZMĚNĚNO / nepotvrzeno: zvuk „lopat“ u drátu Concordu (zvuk je jen syntetický `murmur`, `cart`, `truck`, žádný zvuk lopaty; bez poslechu nelze určit), krátery přes pytle (opraveno 10. 12., `settleCraters`), dlouho „vacant“ (nikdo není raněný déle než pár dní, jde o neobsazená místa).
+
+## 2026-12-17 Místo zranění a jizvy na kartě (NASAZENO, nápad uživatele z Discordu #bugs)
+- `engine/parts.js`: každé zranění má `wound.part` (head, cheek, neck, shoulder, chest, side, arm, hand, leg, foot). Text zásahu místo obvykle jmenuje, proto se místo čte z textu (`ev` v `battle.js`, `partSet`); když ho nejmenuje, je náhodné (rng podle vojáka a dne). Navazující texty (medik `medicPatient*`, ošetřen `treatedBy*`, `worsened`, `patched`) berou `{part}` z `wound.part`. Po uzdravení `wound` zmizí, takže se místo dál nepropisuje.
+- `s.marks` = trvalé jizvy této generace `{p, d, k (shot/shell/raid/tank/mine/other), v (závažnost), by}`, max 14, nástupce začíná prázdný. Shard karty má `marks: [[místo, den, druh, závažnost, kdo]]`.
+- Karta vojáka (`web/src/scars.js`): silueta s barevnými tečkami a seznam „místo · den · druh · kým“ (jméno střelce, u tanku jeho název).
+- Starší zápisy se nemění; zranění, která už běží, dostanou místo až při prvním navazujícím textu a bez jizvy v siluetě.

@@ -182,7 +182,7 @@ body.reel #card { bottom: 18%; width: 86%; }
 #reel-caption.con span:first-child { color: #c9c26a; font-size: 48px; }
 #reel-caption.cta { top: auto; bottom: 16%; }
 #reel-caption.cta span { background: rgba(126, 59, 42, 0.92); font-size: 34px; }
-.medal { color: var(--accent); font-family: 'Silkscreen', monospace; font-size: 13px; }
+.medal { color: var(--accent); font-family: 'Silkscreen', monospace; font-size: 15px; }
 /* stužka War Bonds (dobrovolný dar): svislé pruhy v paletě hry */
 .ribbon { display: inline-block; width: 30px; height: 10px; vertical-align: middle; outline: 2px solid #0e0d0c; box-shadow: inset 0 2px 0 rgba(255,255,255,.18), inset 0 -2px 0 rgba(0,0,0,.35);
   background: linear-gradient(90deg, #7e3b2a 0 14%, #d98f3f 14% 26%, #e3d9c3 26% 34%, #d98f3f 34% 44%, #6f7148 44% 56%, #d98f3f 56% 66%, #e3d9c3 66% 74%, #d98f3f 74% 86%, #7e3b2a 86% 100%); }
@@ -284,7 +284,7 @@ body.reel #card { bottom: 18%; width: 86%; }
 #valley-detail .fate { color: var(--accent); }
 .valley-raid { border: 2px dashed var(--accent); padding: 8px 10px; margin-top: 10px; }
 #valley-rules { margin-top: 14px; color: var(--muted); }
-#valley-rules summary { cursor: pointer; color: var(--ink); font-family: 'Silkscreen', monospace; font-size: 13px; }
+#valley-rules summary { cursor: pointer; color: var(--ink); font-family: 'Silkscreen', monospace; font-size: 15px; }
 #valley-rules .roles { padding-left: 16px; display: grid; gap: 6px; }
 #valley-rules b { color: var(--ink); font-weight: 400; }
 @media (max-width: 600px) {
@@ -642,3 +642,7 @@ body.cem-open .sheet { z-index: 70; }
 .respect { font-family: 'Silkscreen', monospace; font-size: 12px; color: #1b1812; background: #f0c85a; border: 2px solid #ffd34a; padding: 8px 12px; margin-top: 8px; display: block; width: 100%; cursor: pointer; }
 .respect:disabled { opacity: .6; }
 body.cem-open #bar{z-index:22}
+.scars { display: flex; gap: 12px; align-items: flex-start; margin: 4px 0 10px; }
+.scars svg { flex: none; background: rgba(0,0,0,.18); border-radius: 4px; }
+.scars ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 15px; }
+.scar-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; border: 1px solid #1b1712; }
