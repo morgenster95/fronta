@@ -1,14 +1,13 @@
 {
- "seconds": 40,
+ "seconds": 34,
  "auto": true,
  "drums": ["day", [], "fell"],
  "lines": [
-  [0.3, "Day thirty-eight. Dorian Lancegribko put his name down for the tanks. At dawn the sergeant read it out.", "day"],
-  [0, "By noon he knew his seat in an Eisenwurm. It was hot, and it was loud.", "learn"],
-  [0, "He drove around a shell hole that looked bottomless. The commander slapped his shoulder. Well done.", "drive"],
-  [0, "Then came the wire, and the Concord trench. Two men died under the tracks. One was Florian Boi.", "cross"],
-  [0, "A Concord rifleman threw a bundle of grenades at another tank. A link broke. It slowed, then crawled on.", "grenade"],
-  [0, "That night the crew washed the tracks. Nobody talked.", "night"],
+  [0.3, "Day thirty-eight. Dorian Lancegribko put his name down for the tanks.", "day"],
+  [0, "By noon he was a tank driver. He learned his seat in an Eisenwurm. It was hot, and it was loud.", "learn"],
+  [0, "Then the tank rolled into no man's land. Two Concord men were caught in the open. One was Florian Boi.", "cross"],
+  [0, "Another tank met a Concord rifleman with a bundle of grenades. A link broke. It slowed, then crawled on.", "grenade"],
+  [0, "That night the crew scrubbed the tracks. Nobody said a word.", "night"],
   [0, "Seventy-nine Hegemony soldiers fell today. One hundred twenty-four from Concord.", "fell"]
  ]
 }
