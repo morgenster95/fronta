@@ -1,0 +1,66 @@
+{
+ "seconds": 57.0,
+ "voice": "en-GB-RyanNeural",
+ "lines": [
+  [
+   0.3,
+   7.0,
+   "Day thirty-eight. Dorian Lancegribko wired the trench all night. Then he put his name down for the tanks.",
+   "day"
+  ],
+  [
+   7.55,
+   3.68,
+   "At dawn the sergeant read the list. Dorian's name was on it.",
+   "list"
+  ],
+  [
+   11.48,
+   4.45,
+   "By noon he knew his seat in an Eisenwurm. It was hot, and it was loud.",
+   "learn"
+  ],
+  [
+   16.18,
+   6.5,
+   "He drove around a shell hole that looked bottomless. The commander slapped his shoulder. That meant well done.",
+   "drive"
+  ],
+  [
+   22.93,
+   6.67,
+   "Then came the wire, and the Concord trench. Two men died under the tracks. One was Florian Boi.",
+   "cross"
+  ],
+  [
+   29.85,
+   8.22,
+   "On the next tank, a Concord rifleman threw a bundle of grenades at the tracks. A link broke. The tank slowed, then crawled on.",
+   "grenade"
+  ],
+  [
+   38.32,
+   3.32,
+   "That night the crew washed the tracks. Nobody talked.",
+   "night"
+  ],
+  [
+   41.89,
+   5.02,
+   "Seventy-nine Hegemony soldiers fell today. One hundred twenty-four from Concord.",
+   "fell"
+  ],
+  [
+   47.16,
+   2.58,
+   "Two thousand seven hundred and ninety-seven hold the line.",
+   "hold"
+  ],
+  [
+   49.99,
+   3.6,
+   "Want a seat in a tank? Open your soldier card and ask.",
+   "cta"
+  ]
+ ]
+}
