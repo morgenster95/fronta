@@ -1,0 +1,15 @@
+{
+ "seconds": 40,
+ "auto": true,
+ "drums": ["day", [], "cta"],
+ "lines": [
+  [0.3, "Day thirty-eight. The tanks went out.", "day"],
+  [0, "Twenty-four Hegemony soldiers and ten from the Concord took their seats.", "crews"],
+  [0, "Three Eisenwurms rolled out of the depot and crossed their own trenches.", "roll"],
+  [0, "They stopped in no man's land and opened fire. Thirteen Concord soldiers fell.", "fireh"],
+  [0, "Five Alders followed, light and fast. Fourteen Hegemony soldiers fell.", "alder"],
+  [0, "Seventy-nine Hegemony soldiers fell today. One hundred twenty-four from Concord.", "fell"],
+  [0, "Two thousand seven hundred and ninety-seven hold the line.", "hold"],
+  [0, "Want a tank seat? Open your soldier card and ask. A seat opens when a crewman falls.", "cta"]
+ ]
+}
