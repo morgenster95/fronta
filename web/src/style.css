@@ -643,6 +643,6 @@ body.cem-open .sheet { z-index: 70; }
 .respect:disabled { opacity: .6; }
 body.cem-open #bar{z-index:22}
 .scars { display: flex; gap: 12px; align-items: flex-start; margin: 4px 0 10px; }
-.scars svg { flex: none; background: rgba(0,0,0,.18); border-radius: 4px; image-rendering: pixelated; }
+.scars svg { flex: none; background: #8d8570; border-radius: 4px; image-rendering: pixelated; }
 .scars ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 15px; }
 .scar-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; border: 1px solid #1b1712; }
