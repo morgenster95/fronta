@@ -17,7 +17,7 @@ const headingOf = (dx, dy) => (((Math.round(Math.atan2(dx, dy) / (Math.PI / 4)) 
 export async function initTankRoutes({ world, map, soldiers, anims, rearInfo, life, sfx, hospitals, convoy, live = null, laneStep = 3200, openX0 = 0, openX1 = 0, wreckDays = null, day = 0, wrecks = [] }) {
   const T = map.tile, H = map.H * T;
   const load = (n) => loadTexture(`/assets/props/${n}.png`).catch(() => null);
-  const names = ['tank_heg_front_drive', 'tank_heg_front_fire', 'tank_heg_side_drive_v10', 'tank_heg_side_fire_v10', 'tank_heg_back_drive_v10', 'tank_heg_dir1', 'tank_heg_dir3', 'tank_heg_dir5', 'tank_heg_dir7',
+  const names = ['tank_heg_front_drive', 'tank_heg_front_fire', 'tank_heg_side_drive_v11', 'tank_heg_side_fire_v10', 'tank_heg_back_drive_v10', 'tank_heg_dir1', 'tank_heg_dir3', 'tank_heg_dir5', 'tank_heg_dir7',
     'tank_con_back_drive', 'tank_con_back_fire', 'tank_con_side_drive', 'tank_con_front_drive', 'tank_con_dir1', 'tank_con_dir3', 'tank_con_dir5', 'tank_con_dir7'];
   const [hDrive, hFire, hSide, hSideFire, hBack, d1, d3, d5, d7, cDrive, cFire, cSide, cFront, c1, c3, c5, c7] = await Promise.all(names.map(load));
   if (!hDrive || !cDrive || !hSide || !hBack || !d1) return { update() {} };
