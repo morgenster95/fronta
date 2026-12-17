@@ -81,7 +81,7 @@ export function resolvePilotCall(state, theme, now = null) {
   const out = [];
   for (let f = 0; f < theme.factions.length; f++) {
     if (state.pilots[f]) continue;
-    const pool = Object.values(C.apps).filter((a) => a.f === f).map((a) => find(state, a.handle)).filter((s) => alive(s) && s.faction === f && s.archetype !== 'officer');
+    const pool = Object.values(C.apps).filter((a) => a.f === f).map((a) => find(state, a.handle)).filter((s) => alive(s) && s.faction === f && s.archetype !== 'officer' && s.archetype !== 'tanker');
     if (!pool.length) continue;
     const s = pool[Math.floor(rngFor(theme.id, 'pilot', state.day, f)() * pool.length)];
     makePilot(state, s, f, theme, state.day);
@@ -100,7 +100,7 @@ export function autoPilot(state, theme, day) {
   const out = [];
   for (let f = 0; f < theme.factions.length; f++) {
     if (state.pilots[f]) continue;
-    const pool = state.soldiers.filter((x) => x.faction === f && alive(x) && x.status !== 'wounded' && (x.generation || 1) === 1 && x.archetype !== 'officer' && x.archetype !== 'pilot' && (x.enlisted ?? -99) >= day - 2);
+    const pool = state.soldiers.filter((x) => x.faction === f && alive(x) && x.status !== 'wounded' && (x.generation || 1) === 1 && x.archetype !== 'officer' && x.archetype !== 'pilot' && x.archetype !== 'tanker' && (x.enlisted ?? -99) >= day - 2);
     if (!pool.length) continue;
     const s = pool[Math.floor(rngFor(theme.id, 'autopilot', day, f)() * pool.length)];
     makePilot(state, s, f, theme, day);
