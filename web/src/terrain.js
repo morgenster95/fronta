@@ -203,6 +203,7 @@ function snowPass(c2, w, h, ox, oy, g, S, over, SNOW) {
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
     const i = (y * w + x) * 4;
     if (d[i + 3] === 0) continue;
+    if (DEPTH && d[i + 3] === 254) { if (hash2(ox + x, oy + y, 47) < 0.75) continue; d[i + 3] = 255; } // svah zákopu: hlína prosvítá (sníh jen ojediněle)
     const wx = ox + x, wy = oy + y, t = g(Math.floor(wx / S), Math.floor(wy / S));
     const inTr = t === T.TRENCH || t === T.DUGOUT;
     const lum = (d[i] * 0.3 + d[i + 1] * 0.59 + d[i + 2] * 0.11) / 255;
@@ -216,7 +217,13 @@ function snowPass(c2, w, h, ox, oy, g, S, over, SNOW) {
     const bag = t === T.PARAPET;
     const si = (wy & (SN - 1)) * SN + (wx & (SN - 1));
     const n = snowN[si];
-    let cover = (0.15 + SNOW * 0.8) * (nml ? 0.85 : 1.05) - near[Math.floor(y / S) * tw + Math.floor(x / S)] * 0.03; // ušlapáno u zákopů, rozryto v zemi nikoho
+    let nr = near[Math.floor(y / S) * tw + Math.floor(x / S)];
+    if (DEPTH) { // plynulé „ušlapání“ místo skoku na hranicích dlaždic (ostré obdélníky sněhu): bilineárně mezi středy dlaždic
+      const fx = (x - S / 2) / S, fy = (y - S / 2) / S, x0 = Math.floor(fx), y0 = Math.floor(fy), ax = fx - x0, ay = fy - y0, th2 = Math.ceil(h / S);
+      const at = (a, b) => near[Math.min(th2 - 1, Math.max(0, b)) * tw + Math.min(tw - 1, Math.max(0, a))];
+      nr = (at(x0, y0) * (1 - ax) + at(x0 + 1, y0) * ax) * (1 - ay) + (at(x0, y0 + 1) * (1 - ax) + at(x0 + 1, y0 + 1) * ax) * ay;
+    }
+    let cover = (0.15 + SNOW * 0.8) * (nml ? 0.85 : 1.05) - nr * (DEPTH ? 0.05 : 0.03); // ušlapáno u zákopů, rozryto v zemi nikoho
     if (bag) { if (lum < 0.66 || SNOW < 0.25) continue; cover = 1; }
     if (n > cover) continue;
     // pod sněhem zůstává tvar terénu: světlá místa bílá, stíny modrošedé
@@ -396,6 +403,7 @@ export function paintOverview(map, snow = 0) {
 
 // Hloubka (17. 12.): stíny a hrany přímo v pixelech terénu; světlo zleva shora, takže val vrhá stín dolů (na jih) a trochu doprava.
 function depthPass(data, odata, w, h, tw, th, cx, cy, g, S, ox, oy) {
+  slopePass(data, w, h, tw, th, cx, cy, g, S);
   const dark = (arr, x, y, k) => { if (x < 0 || y < 0 || x >= w || y >= h) return; const i = (y * w + x) * 4; if (!arr[i + 3]) return; arr[i] *= k; arr[i + 1] *= k; arr[i + 2] *= k; };
   const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
   const bay = (x, y) => (BAYER[((y & 3) << 2) | (x & 3)] + 0.5) / 16;
@@ -423,7 +431,44 @@ function depthPass(data, odata, w, h, tw, th, cx, cy, g, S, ox, oy) {
     const south = g(gx, gy + 1);
     if (south === T.TRENCH || south === T.DUGOUT) continue;
     for (let y = 0; y < LIP_FROM; y++) for (let x = 0; x < S; x++) { const px = tx * S + x, py = ty * S + y; if (bay(px, py) < (y / LIP_FROM) * 0.85) dark(data, px, py, 0.55); }
-    if (south !== T.PARAPET) for (let x = 0; x < S + 4; x++) for (let y = 0; y < 9; y++) { const px = tx * S + x, py = ty * S + S + y; if (bay(px, py) < 1 - y / 9) dark(data, px, py, y < 3 ? 0.5 : y < 6 ? 0.68 : 0.82); } // stín okraje zákopu na zem před ním
     for (let y = 0; y < S; y++) { dark(data, tx * S + 3, ty * S + y, 0.7); dark(data, tx * S + S - 2, ty * S + y, 0.7); } // tmavší svislé hrany jámy
+  }
+}
+
+
+// Svah kolem zákopu (17. 12., uživatel: sníh a zem končí u zákopu ostrou hranou, chybí sklon): země v okruhu SLOPE px od jámy přechází přes dithering
+// do hlíny (světlejší na straně k nepříteli, tmavší a hlubší na straně k nám), takže okraj vypadá jako nasypaný násep, ne jako řez.
+const SLOPE = 7;
+function slopePass(data, w, h, tw, th, cx, cy, g, S) {
+  const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  const bay = (x, y) => (BAYER[((y & 3) << 2) | (x & 3)] + 0.5) / 16;
+  const isPit = (t) => t === T.TRENCH || t === T.DUGOUT;
+  const m2 = PAL[2], m3 = PAL[3], m1 = PAL[1];
+  for (let ty = 0; ty < th; ty++) for (let tx = 0; tx < tw; tx++) {
+    const gx = cx * CHUNK + tx, gy = cy * CHUNK + ty, t = g(gx, gy);
+    if (isPit(t) || t === T.PARAPET) continue;
+    // sousední jámy (8 směrů)
+    const nb = [];
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) if ((dx || dy) && isPit(g(gx + dx, gy + dy)) && !(dy === -1 && g(gx, gy - 1) === T.PARAPET)) nb.push([dx, dy]);
+    if (!nb.length) continue;
+    for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+      let d = 99, south = false;
+      for (const [dx, dy] of nb) {
+        // vzdálenost bodu od obdélníku sousední dlaždice
+        const rx0 = dx * S, rx1 = dx * S + S - 1, ry0 = dy * S, ry1 = dy * S + S - 1;
+        const ddx = x < rx0 ? rx0 - x : x > rx1 ? x - rx1 : 0, ddy = y < ry0 ? ry0 - y : y > ry1 ? y - ry1 : 0;
+        const dd = Math.hypot(ddx, ddy);
+        if (dd < d) { d = dd; south = dy < 0; } // jáma je nad námi → jsme na jižním (blízkém) okraji
+      }
+      if (d >= SLOPE) continue;
+      const px = tx * S + x, py = ty * S + y;
+      if (px >= w || py >= h) continue;
+      const i = (py * w + px) * 4;
+      const k = (1 - d / SLOPE) * (south ? 1.1 : 0.9); // blíž k jámě = víc hlíny
+      const lvl = k * 3 - bay(px, py) * 1.1;
+      let c = null;
+      if (lvl > 2) c = south ? m1 : m2; else if (lvl > 1) c = south ? m2 : m3; else if (lvl > 0) c = [(data[i] + m3[0]) >> 1, (data[i + 1] + m3[1]) >> 1, (data[i + 2] + m3[2]) >> 1];
+      if (c) { data[i] = c[0]; data[i + 1] = c[1]; data[i + 2] = c[2]; data[i + 3] = 254; } // 254 = značka „svah“: sníh ho nepřekryje celý (snowPass)
+    }
   }
 }
