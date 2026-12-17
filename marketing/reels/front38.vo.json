@@ -1,0 +1,42 @@
+{
+ "seconds": 39.0,
+ "voice": "en-GB-RyanNeural",
+ "lines": [
+  [
+   0.3,
+   4.41,
+   "Day thirty-eight. Dorian Lancegribko put his name down for the tanks.",
+   "day"
+  ],
+  [
+   4.96,
+   6.74,
+   "By noon he was a tank driver. He learned his seat in an Eisenwurm. It was hot, and it was loud.",
+   "learn"
+  ],
+  [
+   11.95,
+   6.94,
+   "Then the tank rolled into no man's land. Two Concord men were caught in the open. One was Florian Boi.",
+   "cross"
+  ],
+  [
+   19.14,
+   7.22,
+   "Another tank met a Concord rifleman with a bundle of grenades. A link broke. It slowed, then crawled on.",
+   "grenade"
+  ],
+  [
+   26.61,
+   3.7,
+   "That night the crew scrubbed the tracks. Nobody said a word.",
+   "night"
+  ],
+  [
+   30.56,
+   5.02,
+   "Seventy-nine Hegemony soldiers fell today. One hundred twenty-four from Concord.",
+   "fell"
+  ]
+ ]
+}
