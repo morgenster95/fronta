@@ -108,7 +108,12 @@ export async function shareCard({ s, rec, theme, tex }) {
     p.fillStyle = 'rgba(20,17,13,.5)'; p.fillRect(0, 222, 216, 162);
     p.fillStyle = PAL.ink; p.fillRect(0, 221, 216, 2);
   } catch {}
-  const mlist = [...(supporterMedal(theme, s.medals, rec?.dog, s.handle) ? [supporterMedal(theme, s.medals, rec?.dog, s.handle)] : []), ...combatMedals(theme, s.medals, s.faction)].slice(0, 3);
+  const side = s.faction === 0 ? 'heg' : 'con', has = (id) => s.medals?.includes(id);
+  const sup = supporterMedal(theme, s.medals, rec?.dog, s.handle), svc = ['days60', 'days30', 'days14'].find(has);
+  const mlist = [...combatMedals(theme, s.medals, s.faction).map((m) => ({ img: m.img, label: m.img.includes('wound') ? 'Wounds' : 'Kills' })), // zabití a zranění: bronz/stříbro/zlato
+    ...(has('raiders-cross') || has('raider') ? [{ img: `raid-${side}`, label: 'Raids' }] : []),
+    ...(svc ? [{ img: `service-${side}`, label: `${theme.house?.badges?.find((b) => b.id === svc)?.days ?? ''} days` }] : []),
+    ...(sup ? [{ img: sup.img, label: sup.name }] : [])].slice(0, 4);
   const mimgs = [];
   for (const m of mlist) { try { mimgs.push({ m, im: await loadImg(`/assets/medals/${m.img}.png`) }); } catch {} }
 
@@ -122,12 +127,12 @@ export async function shareCard({ s, rec, theme, tex }) {
 
   // medaile pod sebou vlevo (×7, celé pixely), jen když nějaké má
   if (mimgs.length) {
-    const M = mimgs.length > 2 ? 8 : 9, mw = 15 * M, mh = 23 * M, x0 = 44, y0 = 300;
+    const M = mimgs.length > 3 ? 6 : mimgs.length > 2 ? 8 : 9, mw = 15 * M, mh = 23 * M, x0 = 44, y0 = 300;
     text(ctx, 'MEDALS', x0 + mw / 2, y0 - 36, 26, PAL.bone);
     mimgs.forEach(({ m, im }, i) => {
-      const cy = y0 + i * (mh + 52);
+      const cy = y0 + i * (mh + 50);
       ctx.drawImage(im, x0, cy, mw, mh);
-      text(ctx, m.name.split(' ')[0].toUpperCase(), x0 + mw / 2, cy + mh + 8, 20, PAL.bone);
+      text(ctx, m.label.toUpperCase(), x0 + mw / 2, cy + mh + 8, 20, PAL.bone);
     });
   }
 
@@ -189,8 +194,11 @@ export async function shareCard({ s, rec, theme, tex }) {
       ctx.fillStyle = PAL.ink; ctx.fillRect(bx - 4, by - 4, bw + 8, rh + 8);
       ctx.fillStyle = fcol; ctx.fillRect(bx - 2, by - 2, bw + 4, rh + 4);
       ctx.fillStyle = 'rgba(14,13,12,.9)'; ctx.fillRect(bx, by, bw, rh);
-      text(ctx, lab, bx + bw / 2, by + 10, 20, PAL.bone, { shadow: false });
-      const v = String(val); text(ctx, v, bx + bw / 2, by + 38, v.length > 8 ? 34 : 52, PAL.gold);
+      let ls = 20; for (; ls > 12; ls -= 2) { ctx.font = `${ls}px 'Silkscreen', monospace`; if (ctx.measureText(lab).width <= bw - 20) break; }
+      text(ctx, lab, bx + bw / 2, by + 10, ls, PAL.bone, { shadow: false });
+      const v = String(val); let fs = 52;
+      for (; fs > 20; fs -= 2) { ctx.font = `${fs}px 'Silkscreen', monospace`; if (ctx.measureText(v).width <= bw - 28) break; }
+      text(ctx, v, bx + bw / 2, by + 38 + (52 - fs) / 2, fs, PAL.gold);
     });
   }
 
