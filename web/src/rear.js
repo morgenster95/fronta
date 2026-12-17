@@ -138,8 +138,9 @@ export async function initRear({ world, anchor, map, theme, tex, anims, openX0, 
       const nT = f === 0 ? 3 : 5, gap = f === 0 ? 90 : 62, x00 = tx0 - ((nT - 1) * gap) / 2;
       for (let k = 0; k < nT; k++) {
         const ts = put(f === 0 ? P.tank_heg_front : P.tank_con_back, x00 + k * gap, tY);
-        if (ts) (info.tankSprites ||= [[], []])[f].push({ spr: ts, x: x00 + k * gap, y: tY - ts.height / 2 }); // živé tanky (tank-routes) zaujmou místo svého stojícího kusu a ten skryjí
-        if (f === 0 || k % 2 === 0) idlers.push(actor(base, x00 + k * gap + (f === 0 ? 30 : 34), tY + 6, 'west'));
+        const idler = f === 0 || k % 2 === 0 ? actor(base, x00 + k * gap + (f === 0 ? 30 : 34), tY + 6, 'west') : null;
+        if (idler) idlers.push(idler);
+        if (ts) (info.tankSprites ||= [[], []])[f].push({ spr: ts, x: x00 + k * gap, y: tY - ts.height / 2, idler }); // živé tanky (tank-routes) zaujmou místo svého stojícího kusu a ten skryjí; mechanik u něj pracuje jen, když tank stojí v depu (17. 12.)
       }
       put(P.rear_drums, tx0 - 140, tY + 30); put(P.rear_drums, tx0 + 140, tY - 70); put(P.rear_crates, tx0 + 130, tY + 30);
     }
@@ -154,6 +155,12 @@ export async function initRear({ world, anchor, map, theme, tex, anims, openX0, 
     const frames = (n, d) => pick(n, d === 'any' ? (base === 'concord' ? 'north' : 'south') : d) || [tex[base]?.[dir] || tex[base]?.south];
     const a = new AnimatedSprite(frames(...opts[0])); a.anchor.set(0.5, 30 / 32); a.x = Math.round(x); a.y = Math.round(y); a.zIndex = a.y; a.animationSpeed = 0.1; a.play(); layer.addChild(a);
     a._opts = opts; a._k = 0; a._next = 2500 + Math.random() * 5000; a._frames = frames;
+    a._mode = 'work';
+    a._setMode = (mode) => { // 'stand' = jen stojí čelem k nepříteli (tank je pryč), 'work' = střídá práci (tank stojí v depu)
+      if (a._mode === mode) return; a._mode = mode;
+      if (mode === 'stand') { a.textures = frames('idle', 'any'); a.animationSpeed = 0.05; } else { a._k = 0; a.textures = frames(...opts[0]); a.animationSpeed = 0.1; }
+      a.play();
+    };
     return a;
   }
 
@@ -165,7 +172,7 @@ export async function initRear({ world, anchor, map, theme, tex, anims, openX0, 
     }
     for (const a of idlers) {
       a._next -= dt;
-      if (a._opts.length < 2) continue;
+      if (a._opts.length < 2 || a._mode === 'stand') continue;
       if (a._next <= 0) { a._k = (a._k + 1) % a._opts.length; a.textures = a._frames(...a._opts[a._k]); a.play(); a._next = 3000 + Math.random() * 5000; }
     }
     // nosič granátů: sklad → dělo → zpět (chůze tam a zpět, otočí se)
