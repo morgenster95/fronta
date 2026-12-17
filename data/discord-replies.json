@@ -3,5 +3,15 @@
     "channel": "ideas",
     "match": "Saviors names should be in Entries",
     "text": "Added. The medic already saw the patient's name in their own diary, but the wounded soldier did not see theirs. Now the diary of the wounded soldier names the medic or stretcher bearer who treated the wound, once for each wound. Thanks for the idea!"
+  },
+  {
+    "channel": "ideas",
+    "match": "Should create a form of nemesis system",
+    "text": "Added. When a soldier is badly wounded by a shot, there is a chance the shooter becomes their nemesis (not everyone gets one, and only one at a time). A soldier with a nemesis gets a better chance to hit that enemy, and a small chance to line them up even from another sector. Taking revenge or the nemesis dying closes it with a diary entry. The nemesis shows on the soldier card next to the scars. It starts with the next morning edition. Your idea that an heir inherits the grudge from a killed soldier is not in yet."
+  },
+  {
+    "channel": "ideas",
+    "match": "once a week—perhaps in the",
+    "text": "Yes, we will do it. Once a week the Trench Gazette will list how many soldiers fill each role on both sides, which roles are thinnest compared with the enemy, and the best on the line (shots, patients treated, kills, night raids). The first one comes out with Day 42."
   }
 ]
