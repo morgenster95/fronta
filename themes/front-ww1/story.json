@@ -5773,7 +5773,6 @@
           "t": [
             "President Hale asked the league to pay the family of the downed pilot a full year's wages in advance. The vote was held in one minute.",
             "The president has ordered a search of the fields where the plane came down, and asked the farmers to help. \"He is somebody's son,\" he told the crowd.",
-            "President Hale told the league that every plane lost costs more than a hospital bed and a soldier at the same time. He asked what the plane saw before it fell.",
             "President Hale has asked the generals to stop sending single planes over heavy machine-gun lines. The generals will answer in writing."
           ]
         },
@@ -6044,6 +6043,35 @@
           "h": [
             "Machines and guns reach the front",
             "Iron on both sides"
+          ]
+        }
+      },
+      "tanksReady": {
+        "multi": true,
+        "vane": {
+          "t": [
+            "Marshal von Brandt had the crew lists read out at every post. The Eisenwurms are ready, he said, and eight men are chosen for each. \"A machine is only iron until a man takes his post in it,\" he said. \"Hold your own post, and the steel will carry the line.\""
+          ],
+          "h": [
+            "The iron is ready"
+          ]
+        },
+        "hale": {
+          "t": [
+            "President Hale told the league that the Alders are ready and the crews are chosen from the soldiers who asked. \"Two men to a machine, and every one of them a volunteer,\" he said. He asked every post to cheer the new crews on their way to the depot. \"The League does not send its citizens into steel. It lets them ask.\""
+          ],
+          "h": [
+            "The tanks are ready",
+            "Crews for the Alders"
+          ]
+        },
+        "wray": {
+          "t": [
+            "Our correspondent walked past both depots at dusk. In the Hegemony's, three grey machines with a red stripe stand in a row. In the Concord's, five green ones. Both capitals tell their men the same thing: be brave. The men in the trenches look at the machines, then at the mud, and say nothing."
+          ],
+          "h": [
+            "Steel in the depots",
+            "Two depots, one wait"
           ]
         }
       }
