@@ -1034,3 +1034,4 @@ Hráči (andrea.valbo) si spletli výběr role: po prvním kliknutí se převele
 ### 2026-12-17 Tanky na mapě: počet odpovídá hře (NASAZENO)
 Uživatel: na mapě bylo víc tanků, než jich je. Příčina: stojící tanky v depu (`rear.js`, 3 Eisenwurmy a 5 Alderů) se kreslily navíc k jezdícím (`tank-routes.js`). Teď každý živý tank vyjíždí z místa svého stojícího kusu (`rearInfo.tankSprites`, podle `slot`), ten se po celý den skryje a tank se po akci vrací na totéž místo (mechanici u něj už nejsou dvakrát). Zničený tank z depa zmizí. Tank bez posádky (bez uzlu dnes) zůstává stát v depu.
 Noviny Dne 38: nesmyslný blok o letadle přepsán příkazem `rewriteWorld` na téma `tanksReady` (Hale/Brandt/Wray, povzbuzení mužů); nová věta Halea o ceně letadla z `planeDown` odstraněna.
+Dovětky (`kickers`) ve zprávách ze světa 17. 12. (uživatel): jen u zpráv Wraye, vůdci (Brandt, Hale) dovětek nedostávají; 7 nejasných dovětků smazáno (zbývá 9).

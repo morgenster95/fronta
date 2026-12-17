@@ -99,7 +99,7 @@ export function worldNews(state, theme, story, day, { weather, events = [], news
   const body = fill(pickVaried(rand, pool.t.map((t) => [t, 1]), holder, today), vars, rand);
   const head = fill(pickVaried(rand, pool.h.map((t) => [t, 1]), holder, today), vars, rand);
   const by = pickVaried(rand, W.datelines[who === 'wray' ? 'wray' : who].map((t) => [t, 1]), holder, today);
-  const kicker = topic !== 'bad' && rand() < 0.55 ? pickVaried(rand, W.kickers.map((t) => [t, 1]), holder, today) : '';
+  const kicker = who === 'wray' && topic !== 'bad' && rand() < 0.55 ? pickVaried(rand, W.kickers.map((t) => [t, 1]), holder, today) : '';
   state.worldSeen = holder.seen.slice(-260);
   return { day, kind: 'world', routine: true, topic, who, by: `${WHO_NAME[who]}${who === 'wray' ? '' : ' · reported by Tomas Wray'} · ${by}`, h: head, text: `${body}${kicker ? ' ' + kicker : ''}` };
 }
@@ -132,7 +132,7 @@ export function rewriteWorld(state, theme, story, day, topicOverride = null) {
   const body = fill(pickVaried(rand, pool.t.map((t) => [t, 1]), holder, today), { fallen: '0' }, rand);
   const head = fill(pickVaried(rand, pool.h.map((t) => [t, 1]), holder, today), {}, rand);
   const by = pickVaried(rand, story.world.datelines[who].map((t) => [t, 1]), holder, today);
-  const kicker = topic !== 'bad' && rand() < 0.55 ? pickVaried(rand, story.world.kickers.map((t) => [t, 1]), holder, today) : '';
+  const kicker = who === 'wray' && topic !== 'bad' && rand() < 0.55 ? pickVaried(rand, story.world.kickers.map((t) => [t, 1]), holder, today) : '';
   state.worldSeen = holder.seen.slice(-260);
   Object.assign(b, { topic, h: head, text: `${body}${kicker ? ' ' + kicker : ''}`, by: `${WHO_NAME[who]}${who === 'wray' ? '' : ' · reported by Tomas Wray'} · ${by}` });
   return 1;
