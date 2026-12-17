@@ -15,6 +15,8 @@ export const PAL = [
 
 
 export const CHUNK = 64; // dlaždic
+// NÁHLED 17. 12. (`?depth=1`, jen dev): plastičtější zákop (stín valu na zem, kontaktní stín pod pytli, hrana, tma u paty valu); nic z toho není nasazené
+const DEPTH = typeof location !== 'undefined' && /[?&]depth=1/.test(location.search);
 
 // krátery u zákopů (10. 12., hlášeno na Discordu): obrázek kráteru je ve spodní vrstvě, pytle valu v horní, takže kráter,
 // který zasahoval do zákopu nebo valu, vypadal useknutý. Kráter se proto posune svisle na nejbližší volné místo
@@ -144,6 +146,7 @@ export function paintChunk(map, cx, cy, images = {}) {
           putOver(tx * S + x, ty * S + y, sandbagPixel(wx, wy, hash2(wx, wy, 7)));
         }
     }
+  if (DEPTH) depthPass(data, odata, w, h, tw, th, cx, cy, g, S, ox, oy);
   ctx.putImageData(img, 0, 0);
   octx.putImageData(oimg, 0, 0);
   // krátery z PixelLabu (obrázky); bez nich zůstanou procedurální (výše)
@@ -388,4 +391,39 @@ export function paintOverview(map, snow = 0) {
   }
   ctx.putImageData(img, 0, 0);
   return canvas;
+}
+
+
+// Hloubka (17. 12.): stíny a hrany přímo v pixelech terénu; světlo zleva shora, takže val vrhá stín dolů (na jih) a trochu doprava.
+function depthPass(data, odata, w, h, tw, th, cx, cy, g, S, ox, oy) {
+  const dark = (arr, x, y, k) => { if (x < 0 || y < 0 || x >= w || y >= h) return; const i = (y * w + x) * 4; if (!arr[i + 3]) return; arr[i] *= k; arr[i + 1] *= k; arr[i + 2] *= k; };
+  const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  const bay = (x, y) => (BAYER[((y & 3) << 2) | (x & 3)] + 0.5) / 16;
+  for (let ty = 0; ty < th; ty++) for (let tx = 0; tx < tw; tx++) {
+    const gx = cx * CHUNK + tx, gy = cy * CHUNK + ty;
+    if (g(gx, gy) !== T.PARAPET) continue;
+    const north = g(gx, gy - 1), south = g(gx, gy + 1);
+    const trenchN = north === T.TRENCH || north === T.DUGOUT;
+    if (trenchN && south !== T.PARAPET) {
+      // jižní val: dlouhý stín na zem před ním (6 řádků, zřídnutý ditheringem) + tmavá patka
+      for (let x = 0; x < S + 3; x++) for (let y = 0; y < 7; y++) {
+        const px = tx * S + x, py = ty * S + S + y;
+        if (bay(px, py) < 1 - y / 7) dark(data, px, py, y < 2 ? 0.55 : y < 4 ? 0.7 : 0.82);
+      }
+      for (let x = 0; x < S; x++) dark(data, tx * S + x, ty * S + S - 1, 0.6); // patka
+    }
+    if (!trenchN && (north === T.PARAPET || north === T.MUD || north === T.NML) && south !== T.PARAPET && south !== T.TRENCH) {
+      for (let x = 0; x < S + 3; x++) for (let y = 0; y < 5; y++) { const px = tx * S + x, py = ty * S + S + y; if (bay(px, py) < 1 - y / 5) dark(data, px, py, 0.72); }
+    }
+  }
+  // kontaktní stín uvnitř zákopu u přední stěny (nad pytli): tma pod hranou, ať je zákop hlubší
+  for (let ty = 0; ty < th; ty++) for (let tx = 0; tx < tw; tx++) {
+    const gx = cx * CHUNK + tx, gy = cy * CHUNK + ty, t = g(gx, gy);
+    if (t !== T.TRENCH && t !== T.DUGOUT) continue;
+    const south = g(gx, gy + 1);
+    if (south === T.TRENCH || south === T.DUGOUT) continue;
+    for (let y = 0; y < LIP_FROM; y++) for (let x = 0; x < S; x++) { const px = tx * S + x, py = ty * S + y; if (bay(px, py) < (y / LIP_FROM) * 0.85) dark(data, px, py, 0.55); }
+    if (south !== T.PARAPET) for (let x = 0; x < S + 4; x++) for (let y = 0; y < 9; y++) { const px = tx * S + x, py = ty * S + S + y; if (bay(px, py) < 1 - y / 9) dark(data, px, py, y < 3 ? 0.5 : y < 6 ? 0.68 : 0.82); } // stín okraje zákopu na zem před ním
+    for (let y = 0; y < S; y++) { dark(data, tx * S + 3, ty * S + y, 0.7); dark(data, tx * S + S - 2, ty * S + y, 0.7); } // tmavší svislé hrany jámy
+  }
 }
