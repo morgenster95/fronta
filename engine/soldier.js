@@ -110,7 +110,7 @@ export function tickSoldier(s, day, theme, story, ctx = {}) {
     if (ctx.battle) {
       // zranění vede engine/battle.js (lůžka, medici); ležící voják dostane každý den krátký zápis o tom, jak mu je (jeden zápis za den)
       const kind = s.archetype === 'pilot' && story.pilotWard ? 'pilotWard' : s.wound?.sev === 'light' ? 'wardLight' : ({ bed: 'wardBed', stretcher: 'wardStretcher' }[s.wound?.place] || 'wardTrench'); // raněný pilot: zápis o letci v nemocnici
-      return story[kind] ? [eventEntry(kind, s, day, theme, story, {}, ctx.today)] : out;
+      return story[kind] ? [eventEntry(kind, s, day, theme, story, { part: s.wound?.part || 'wound' }, ctx.today)] : out;
     }
     if (rand() < (ctx.recover ?? 0.35)) {
       s.status = 'active';
