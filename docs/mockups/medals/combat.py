@@ -5,7 +5,7 @@ src = open('/home/user/fronta/docs/mockups/medals/medals.py').read()
 exec(src[:src.index('SET = [')])
 METAL['gold2'] = (9, 22, 22, 21, 19)
 out = R + 'web/public/assets/medals/combat/'; os.makedirs(out, exist_ok=True)
-WOUND = [('wound-2', 'iron', 7), ('wound-5', 'silver', 19), ('wound-10', 'gold2', 19)]
+WOUND = [('wound-2', 'bronze', 19), ('wound-5', 'silver', 19), ('wound-10', 'gold2', 19)]
 KILL = [('kill-3', 'bronze', 19), ('kill-6', 'silver', 19), ('kill-10', 'gold2', 19)]
 for mid, metal, sc in WOUND:
     medal(H_RIB['rust'], oval, metal, 'helmet_h', sc).save(out + f'{mid}-heg.png')

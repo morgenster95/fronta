@@ -1297,7 +1297,7 @@
     {
       "_note": "17. 12. (uživatel): medaile za počet zranění a zabití v tomto životě, jen nejvyšší stupeň na kartě. Obrázky web/public/assets/medals/combat/<id>-<heg|con>.png (docs/mockups/medals/combat.py).",
       "kind": "wound", "field": "woundsTaken", "names": ["Wound Clasp", "Wound Stripe"],
-      "tiers": [{ "n": 2, "id": "wound-2", "metal": "Black" }, { "n": 5, "id": "wound-5", "metal": "Silver" }, { "n": 10, "id": "wound-10", "metal": "Gold" }],
+      "tiers": [{ "n": 2, "id": "wound-2", "metal": "Bronze" }, { "n": 5, "id": "wound-5", "metal": "Silver" }, { "n": 10, "id": "wound-10", "metal": "Gold" }],
       "line": "wounded {n} times and still on the line"
     },
     {

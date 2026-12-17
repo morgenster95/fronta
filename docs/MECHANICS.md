@@ -1057,7 +1057,7 @@ Dovětky (`kickers`) ve zprávách ze světa 17. 12. (uživatel): jen u zpráv W
 
 ## 2026-12-17: Bojové medaile za zranění a zabití — NASAZENO
 - Přání z Discordu (#ideas-board, 8 reakcí) a souhlas uživatele s prahy. `engine/house.js` `awardCombatMedals` (volá denní tah v `engine/roster.js`), definice `theme.combatMedals`.
-- Zranění (`woundsTaken` v tomto životě): černá 2, stříbrná 5, zlatá 10 (Wound Clasp / Wound Stripe). Zabití (`kills`): bronz 3, stříbro 6, zlato 10 (Marksman's Cross / Star). Do `s.medals` jde jen nejvyšší stupeň každého druhu (`wound-N`, `kill-N`).
+- Zranění (`woundsTaken` v tomto životě): bronz 2, stříbro 5, zlato 10 (Wound Clasp / Wound Stripe). Zabití (`kills`): bronz 3, stříbro 6, zlato 10 (Marksman's Cross / Star). Do `s.medals` jde jen nejvyšší stupeň každého druhu (`wound-N`, `kill-N`).
 - Jen čest, žádný vliv na boj. Nástupce začíná od nuly (nedědí). Při prvním tahu dostanou medaile zpětně všichni, kdo prahy už splňují. Žádný zápis do deníku.
 - Karta: řádek Medals (`web/src/keepsakes.js` `combatMedals`), obrázky `web/public/assets/medals/combat/` z `docs/mockups/medals/combat.py`. Týdenní soutěžní medaile z `docs/MEDALS.md` zůstávají nepostavené.
 - Karta: jméno střelce v seznamu Scars a nemesis je klikací odkaz na jeho kartu (`web/src/scars.js`, `ui.js`).
