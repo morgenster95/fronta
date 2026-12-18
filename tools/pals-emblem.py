@@ -8,7 +8,7 @@ PAL = [H(x) for x in '0e0d0c 1c1a17 2b2722 3d3730 524a3f 6b6152 857a68 a39782 c4
 INK = PAL[0]
 # pole odznaku: (světlá, tmavá) pro lem a pozadí; rampy ikony: od tmavé po světlou
 FIELDS = {'bone': (PAL[8], PAL[7]), 'steel': (PAL[10], PAL[11]), 'olive': (PAL[13], PAL[14]), 'rust': (PAL[18], PAL[16]),
-          'blood': (PAL[16], PAL[17]), 'navy': (PAL[21], PAL[22]), 'sand': (PAL[7], PAL[6]), 'khaki': (PAL[12], PAL[13])}
+          'blood': (PAL[16], PAL[17]), 'dusk': (PAL[23], PAL[22]), 'sand': (PAL[7], PAL[6]), 'khaki': (PAL[12], PAL[13])}
 RAMPS = {'ink': [PAL[0], PAL[2], PAL[4], PAL[5]], 'bone': [PAL[3], PAL[6], PAL[8], PAL[9]], 'gold': [PAL[17], PAL[16], PAL[19], PAL[20]],
          'olive': [PAL[15], PAL[14], PAL[13], PAL[12]], 'steel': [PAL[21], PAL[11], PAL[10], PAL[9]], 'rust': [PAL[17], PAL[16], PAL[18], PAL[19]]}
 def quant(im):
@@ -43,8 +43,8 @@ def contrast_ramp(name, field, ramp):
     # ikona se musí od pole výrazně lišit jasem; jinak se přebarví tmavě nebo světle (kontrola proti splynutí)
     fl = lum(FIELDS[field][0]); ic = icon(name, (40, 40), ramp); px = [p for p in ic.getdata() if p[3]]
     m = sum(lum(p) for p in px) / max(1, len(px))
-    if abs(m - fl) >= 0.17: return ramp
-    return 'ink' if fl > 0.4 else 'bone'
+    if abs(m - fl) >= (0.17 if fl > 0.3 else 0.3): return ramp   # na tmavém poli přísnější kontrola
+    return 'ink' if fl > 0.3 else 'bone'
 def badge(name, field='bone', ramp=None, w=29, h=33):
     ramp = contrast_ramp(name, field, ramp)
     light, dark = FIELDS[field]
