@@ -7,10 +7,10 @@ Sběr z 18. 12. (bez jmen autorů). NÁVRH, nic z toho není postavené, nestav�
 - „Allow people to request a transfer to a different unit (platoon and company) and by extension trench section. Get friends together in the same area of trench, going over the top and fighting together.“ (18)
 - „I want a way to change where I stand so I can stand with my friends.“ (2)
 - 14. 12.: přesun přes friend systém: „currently you move spot, but being able to transfer platoon, company, even squad would be great“ (2 + 3). Dnes hra umí jen přesun na místo vedle kamaráda (od 7. 12.).
-- Nahlášený bug 17. 12.: „Move next to a friend“ nepostaví vojáka těsně vedle kamaráda, i když je místo.
+- **HOTOVO:** „Move next to a friend“ je nasazeno od 7. 12. (`docs/MECHANICS.md` 2026-12-07), jednotka (četa, rota) se přebírá podle nového místa. Bug 17. 12. („nepostaví vedle kamaráda, i když je místo“) opraven téhož dne: práh 40 px místo 160 px a výměna s vojákem bez účtu (`moveToFriendRaw`, `docs/MECHANICS.md` 2026-12-17). Nezbývá nic, jen kdyby hráč znovu hlásil po opravě.
 
 **B. Seznam kamarádů a vlastní četa** (7 reakcí, 15. 12., vlákno „friends/personal platoons“)
-- Přidat kamaráda z naší i z druhé strany, po přijetí z vás je „vlastní platoon“, dostanete příběhy o tom, jak se navzájem zabíjíte nebo zraňujete (nebo naopak). (7)
+- Přidat kamaráda, po přijetí z vás je „vlastní platoon“, příběhy o tom, jak se navzájem zabíjíte nebo zraňujete. (7) POZOR: tenhle jediný příspěvek říká „kamarád na Concordu nebo Hegemonii“, tedy i přes strany; ostatní příspěvky (13. 12., 12. 12., 14. 12.) mluví o kamarádech na stejné straně. Pro četu dává smysl jen jedna strana; kamarád z nepřátelské strany je jiné téma (rivalita jen pro příběh) a nepatří do čet.
 - 13. 12.: kamarádi jen na stejné straně, upozornění, když je zraněn nebo padl, když zabil nebo zasáhl; vlastní četa dělá „vlastní nájezdy po sektorech“ (1). Jiný hlas: „system where we can add people as friends and make our own platoons so we can do our own raids“ (2).
 - Pod tím: „Would deffo allow us (squad and platoon leads) to track friends easier.“ (2) a „a mini run down per day of what happened to your friends“ (13. 12., 1).
 - Hráč s 4 kamarády na Concordu: skupiny existují a lidé je už dnes organizují sami.
@@ -51,13 +51,12 @@ Sběr z 18. 12. (bez jmen autorů). NÁVRH, nic z toho není postavené, nestav�
 - Většina nápadů se týká jen nájezdů, ne klidných dnů.
 
 ## 4. Co hra už má a co chybí
-- Má: přesun na místo vedle kamaráda (7. 12.), kamarád s vlastní kartou a rodem, role, nájezdy, nemesis, jizvy, medaile.
-- Chybí: seznam kamarádů, četa jako objekt (název, členové, vůdce), přestup mezi jednotkami, velitel čety s právy, morálka.
-- Otevřený bug: „Move next to a friend“ nepostaví vojáka těsně vedle kamaráda.
+- Má (hotové): přesun na místo vedle kamaráda včetně opravy 17. 12., jednotka podle místa, role, nájezdy, nemesis, jizvy, medaile, převzatý voják se rodem dědí.
+- Chybí: seznam kamarádů/četa jako objekt (název, členové, vůdce) na jedné straně, dědění členství v četě, velitel čety s právy, bonusy, morálka.
 
-## 5. Moje doporučení ve stupních (každý stupeň je samostatně užitečný)
-1. **Oprava „Move next to a friend“ + přestup do jednotky kamaráda** (A): nejvíc hlasů, nejmenší práce, nic nerozbije.
-2. **Kamarádi** (B): žádost a přijetí přes IG komentář/tlačítko na kartě, oboustranně i přes strany; příběhy v deníku o kamarádech (zasáhl, padl) a upozornění; společná četa = jen jméno a seznam.
-3. **Četa s velitelem** (C+D): vůdce Veteran+, četa se dědí na nástupce, bonusy jen v nájezdech; Assault úkol až potom.
-4. **Morálka** (E) až nakonec, je největší zásah do vyvážení.
-Pro Discord (F): jednotkový roster a kanály pro čety; to se dá bez zásahu do enginu.
+## 5. Moje doporučení (čety jen v rámci jedné strany)
+Žádný krok „oprava přesunu“ už není potřeba (hotovo). Zbývá:
+1. **Četa kamarádů** na jedné straně: zakladatel pozve kamaráda z téže strany, po přijetí jmenovka čety na kartě, příběhy v deníku o členech čety (zraněn, padl, zabil), členství se dědí nástupci.
+2. **Velitel čety** (Veteran+) a bonusy čety jen při nájezdech; Assault úkol až potom (čeká jako Storm Platoon).
+3. **Morálka** až nakonec, největší zásah do vyvážení.
+Pro Discord (F): jednotkový roster, kanály pro čety, bez zásahu do enginu.
