@@ -722,6 +722,19 @@ test('místo zranění: každé zranění má část těla, jizvy zůstanou po u
   for (const x of s.soldiers) for (const [, t] of x.record) assert.ok(!/\{[a-z]+\}/.test(t), `nevyplněná proměnná v zápisu: ${t}`);
 });
 
+test('místo zranění: starší zranění s losovaným místem bere místo z deníkového zápisu zásahu (ne „ruka“ po zásahu do hlavy)', () => {
+  const s = emptyState(theme);
+  enlist(s, 60, 'lg_');
+  s.soldiers.forEach((x) => { x.enlisted = 0; });
+  const x = s.soldiers[0];
+  x.status = 'wounded'; x.wound = { sev: 'light', day: 30, part: 'hand', place: 'trench' }; // starý tvar: bez partSet, místo z losu
+  x.marks = [{ p: 'hand', d: 30, k: 'shot', v: 'light' }];
+  x.record.push([30, `A bullet clipped ${x.name}'s helmet and took a strip of scalp with it.`]);
+  for (let day = 31; day < 50 && x.wound; day++) { s.day = day; battleTick(s, theme, story, day); }
+  for (const [d, t] of x.record) if (d > 30) assert.ok(!/\bhands?\b/i.test(t), `po zásahu do hlavy se píše o ruce: ${t}`);
+  assert.equal(x.marks.find((m) => m.d === 30).p, 'head', 'jizva dostane místo ze zápisu, jakmile se místo použije');
+});
+
 test('zásah → lůžko: těžce/kriticky zasažený palbou jde hned na lůžko (obvaziště i nemocnice), odtud se vrátí do linie', () => {
   for (const withDugout of [false, true]) {
     const s = emptyState(theme);

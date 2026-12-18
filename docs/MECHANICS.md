@@ -1061,3 +1061,8 @@ Dovětky (`kickers`) ve zprávách ze světa 17. 12. (uživatel): jen u zpráv W
 - Jen čest, žádný vliv na boj. Nástupce začíná od nuly (nedědí). Při prvním tahu dostanou medaile zpětně všichni, kdo prahy už splňují. Žádný zápis do deníku.
 - Karta: řádek Medals (`web/src/keepsakes.js` `combatMedals`), obrázky `web/public/assets/medals/combat/` z `docs/mockups/medals/combat.py`. Týdenní soutěžní medaile z `docs/MEDALS.md` zůstávají nepostavené.
 - Karta: jméno střelce v seznamu Scars a nemesis je klikací odkaz na jeho kartu (`web/src/scars.js`, `ui.js`).
+
+## 2026-12-18 Místo zranění u starších zranění (NASAZENO)
+- Bug z Discordu #bugs: zápis „kulka škrábla helmu a vzala kus skalpu“ a o den později „zranění na ruce se zahojilo“ (nerdyguy2407). Příčina: zranění vzniklá před zavedením míst (17. 12.) měla `wound.part` jen z losu (`pickPart`), bez `partSet`.
+- Oprava (`engine/battle.js` `partOf`): dokud není `partSet`, přečte se místo z deníkového zápisu dne zranění (`partFromText`), uloží se do `wound.part` a opraví i jizvu (`marks`) téhož dne. Pak ho berou medik, ošetření, zhoršení i uzdravení. Zápisy, které už vyšly, se nepřepisují (deníky jsou nedotknutelné).
+- Test: `místo zranění: starší zranění s losovaným místem bere místo z deníkového zápisu zásahu`.

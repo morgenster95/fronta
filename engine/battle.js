@@ -254,7 +254,17 @@ export function battleTick(state, theme, story, day, ctx = {}) {
     s.woundsTaken = (s.woundsTaken || 0) + 1;
     stats[s.faction].sev[sev]++;
   };
-  const partOf = (s) => (s.wound ? (s.wound.part ??= pickPart(rngFor(s.id, 'part', s.wound.day))) : 'wound'); // místo zranění (engine/parts.js); starší zranění ho dostane až teď
+  // místo zranění (engine/parts.js). Zranění z doby před zavedením míst (nebo bez jmenovaného místa v textu zásahu) má `part` jen z losu:
+  // dřív než ho použije ošetření/uzdravení, přečte se z deníkového zápisu dne zranění (uživatel 18. 12.: „helma, škrábnutí skalpu“ a o den později „ruka se zahojila“)
+  const partOf = (s) => {
+    if (!s.wound) return 'wound';
+    if (!s.wound.partSet) {
+      const e = (s.record || []).findLast?.((r) => r[0] === s.wound.day);
+      const p = e && partFromText(e[1]);
+      if (p) { s.wound.part = p; s.wound.partSet = true; const m = (s.marks || []).findLast?.((q) => q.d === s.wound.day); if (m) m.p = p; }
+    }
+    return (s.wound.part ??= pickPart(rngFor(s.id, 'part', s.wound.day)));
+  };
   const hitKind = (sev) => ({ light: 'hitLight', heavy: 'hitHeavy', crit: 'hitCrit' })[sev];
 
   // 0) wiring party (theme.battle.wiring, engine/wiring.js): dobrovolníci v noci opraví drát svého úseku (nebo nejhoršího, když je jejich celý);
