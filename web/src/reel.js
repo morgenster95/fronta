@@ -345,6 +345,14 @@ export function startReel({ name, app, cam, life, map, theme, soldiers, ui, tick
       window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
     });
   }
+  if (name === 'help199') {
+    // Virální krátký reel 18. 12.: „199 of us died yesterday“ (reel-help199.js)
+    return import('./reel-help199.js').then(async ({ startHelp199Reel }) => {
+      await startHelp199Reel({ cam, life });
+      const frame = window.__reel.frame;
+      window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
+    });
+  }
   if (name === 'front39') {
     // Day reel Day 39 (18. 12.): novinky na kartě (zásah, jizvy, nemesis, medaile, sdílení) a ztráty (reel-front39.js)
     return import('./reel-front39.js').then(async ({ startDay39Reel }) => {

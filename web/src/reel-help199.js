@@ -1,0 +1,94 @@
+// Krátký virální reel 18. 12. 2026 „199 of us died yesterday“ (~12 s): kreslené scény zákopu (cinema-help.js), komentář se mění ve vojáka, výběr strany.
+// Čísla: 199 = Day 39 (84 Hegemonie + 115 Concord, noviny 18. 12.). Žádné vymyšlené cíle ani sliby: noví vojáci vznikají komentářem HEGEMONY/CONCORD, část nováčků si losuje zvláštní roli (pilot, tank, medik).
+import { CSS as BASE } from './reel-day1.js';
+import { FX_CSS, cues, subtitles, transitions, fxLayers, clamp01, easeOut, ease } from './reel-kit.js';
+import { makeHelpScenes } from './cinema-help.js';
+import script from '../../marketing/reels/help199.script.json';
+import qImg from '../../marketing/reels/h199/q.png';
+import planeImg from '../../marketing/reels/h199/plane.png';
+import tankImg from '../../marketing/reels/h199/tank.png';
+import medicImg from '../../marketing/reels/h199/medic.png';
+
+const files = import.meta.glob('../../marketing/reels/help199.vo.json', { eager: true, import: 'default' });
+const CSS = `${BASE}${FX_CSS}
+#h199-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; opacity: 1 !important; }
+.h199 { position: absolute; left: 0; right: 0; text-align: center; font-family: 'Silkscreen', monospace; color: #e3d9c3; text-shadow: 5px 5px 0 #0e0d0c; opacity: 0; }
+.h199 .big { font-size: 118px; line-height: 1; color: #d98f3f; display: block; } .h199 .mid { font-size: 44px; letter-spacing: 0.04em; display: block; margin-top: 8px; background: rgba(14,13,12,0.8); padding: 6px 14px; }
+.h199 .pl { display: inline-block; background: rgba(14,13,12,0.88); padding: 8px 18px; font-size: 40px; letter-spacing: 0.05em; line-height: 1.15; }
+#h199-bub { position: absolute; width: 190px; margin-left: -95px; background: #e3d9c3; color: #0e0d0c; font-family: 'VT323', monospace; font-size: 30px; line-height: 1; padding: 8px 10px; border: 4px solid #0e0d0c; box-shadow: 5px 5px 0 #0e0d0c; opacity: 0; text-align: left; }
+#h199-bub b { font-weight: 400; color: #7e3b2a; display: block; font-size: 22px; }
+.h199-badges { position: absolute; left: 0; right: 0; display: flex; justify-content: center; gap: 26px; opacity: 0; }
+.h199-badges img { width: 116px; image-rendering: pixelated; display: block; }
+#h199-you { position: absolute; font-family: 'Silkscreen', monospace; font-size: 26px; color: #0e0d0c; background: #e3d9c3; padding: 3px 10px; opacity: 0; box-shadow: 4px 4px 0 #0e0d0c; }
+`;
+const SPAWN = [[16, 0.7, 'HEGEMONY', '@you'], [34, 1.35, 'CONCORD', '@your_friend'], [88, 2.0, 'HEGEMONY', '@anyone']];
+
+export async function startHelp199Reel({ cam, life }) {
+  let vo = files['../../marketing/reels/help199.vo.json'];
+  if (!vo) {
+    let c = 0;
+    vo = { lines: script.lines.map(([at, text, id]) => { const s = Math.max(at, c), d = text.length / 15 + 0.2; c = s + d + 0.2; return [s, d, text, id]; }) };
+    vo.seconds = c + 1.6;
+  }
+  const C = cues(vo), END = vo.seconds;
+  const tt = Object.fromEntries(script.lines.map((l) => [l[2], C.at(l[2])]));
+  const sub = subtitles(vo);
+  const fx = transitions([]);
+  life.debug.quiet?.(true);
+  document.body.classList.add('reel');
+  const style = document.createElement('style'); style.textContent = CSS; document.head.appendChild(style);
+  const root = document.createElement('div'); root.id = 'rd';
+  const art = await makeHelpScenes(); art.canvas.id = 'h199-art';
+  root.innerHTML = `
+    <div id="h199-t1" class="h199" style="top:19%"><span class="big" style="color:#d0452f">199</span><span class="mid">OF US DIED YESTERDAY</span></div>
+    <div id="h199-t2" class="h199" style="top:21%"><span class="pl" style="color:#d98f3f">WE NEED REPLACEMENTS</span></div>
+    <div id="h199-t3" class="h199" style="top:19%"><span class="pl">EVERY COMMENT =<br><span style="color:#d98f3f">A REAL SOLDIER</span></span></div>
+    <div id="h199-bub"><b></b><span></span></div>
+    <div id="h199-t4" class="h199" style="top:19%"><span class="pl">SOME DRAW A<br><span style="color:#d98f3f">SPECIAL ROLE</span></span></div>
+    <div id="h199-bd" class="h199-badges" style="top:38%"><img id="h199-b0" src="${qImg}"><img id="h199-b1" src="${qImg}"><img id="h199-b2" src="${qImg}"></div>
+    <div id="h199-t5" class="h199" style="top:19%"><span class="pl">SEND THIS TO<br><span style="color:#d98f3f">YOUR BACKUP</span></span></div>
+    <div id="h199-you">@YOU</div>
+    <div id="h199-t6" class="h199" style="top:19%"><span class="pl" style="font-size:52px">HEGEMONY<br><span style="color:#d98f3f">OR CONCORD?</span></span></div>
+    <div id="rd-big"></div><div id="rd-sub"></div>`;
+  root.prepend(art.canvas);
+  document.body.appendChild(root);
+  const paint = fxLayers(root);
+  const $ = (s) => root.querySelector(s);
+  const game = document.querySelector('canvas:not(#h199-art)');
+  if (game) game.style.visibility = 'hidden';
+  const slam = (el, t, a, b, from = 1.25) => { const k = clamp01((t - a) / 0.22), o = t < b ? 1 : 0; el.style.opacity = (t >= a ? 1 : 0) * o; el.style.transform = `scale(${(1 + (from - 1) * (1 - easeOut(k))).toFixed(3)})`; };
+  const SFX = [[tt.die, 'bell', 0], [tt.need, 'stamp', 0], [tt.comment + 0.7, 'reveal', 0], [tt.comment + 1.35, 'reveal', 0], [tt.comment + 2.0, 'reveal', 0], [tt.role, 'medal', 0], [tt.send, 'reveal', 0], [tt.pick, 'bell', 0], [END - 1.3, 'end', 0]];
+
+  function frame(t) {
+    const f = fx(t);
+    art.draw(t, tt, END);
+    paint({ ...f, black: Math.max(f.black, t > END - 0.6 ? clamp01((t - END + 0.6) / 0.5) : 0) }, 0);
+    slam($('#h199-t1'), t, tt.die + 0.1, tt.need - 0.1, 1.3);
+    slam($('#h199-t2'), t, tt.need + 0.1, tt.comment - 0.1);
+    slam($('#h199-t3'), t, tt.comment + 0.05, tt.role - 0.1);
+    // komentář padá k místu, kde se z něj stane voják (spawn z cinema-help.js): ukázka v bublině
+    const bub = $('#h199-bub'); let on = false;
+    SPAWN.forEach(([x, s, side, who]) => {
+      const a = tt.comment + s - 0.65, e = tt.comment + s;
+      if (t >= a && t < e) {
+        on = true; const k = ease(clamp01((t - a) / 0.65));
+        bub.style.left = `${(x / 90) * 100}%`; bub.style.top = `${24 + k * 44}%`;
+        bub.querySelector('b').textContent = who; bub.querySelector('span').textContent = side;
+        bub.style.transform = `scale(${(1 - 0.35 * k).toFixed(2)})`;
+      }
+    });
+    bub.style.opacity = on ? 1 : 0;
+    slam($('#h199-t4'), t, tt.role + 0.05, tt.send - 0.1);
+    $('#h199-bd').style.opacity = t >= tt.role + 0.15 && t < tt.send - 0.1 ? 1 : 0;
+    [[qImg, planeImg], [qImg, tankImg], [qImg, medicImg]].forEach(([q, r], i) => { $('#h199-b' + i).src = t >= tt.role + 0.9 + i * 0.35 ? r : q; });
+    slam($('#h199-t5'), t, tt.send + 0.05, tt.pick - 0.1);
+    $('#h199-you').style.opacity = t >= tt.send && t < tt.pick - 0.2 ? 1 : 0; $('#h199-you').style.left = '12%'; $('#h199-you').style.top = '47%';
+    slam($('#h199-t6'), t, tt.pick + 0.05, END - 1.2, 1.2);
+    const logo = t >= END - 1.1, bigEl = $('#rd-big');
+    bigEl.style.opacity = logo ? Math.min(1, (t - END + 1.1) / 0.3) : 0;
+    if (logo && !bigEl.dataset.on) { bigEl.dataset.on = 1; bigEl.className = 'logo'; bigEl.innerHTML = '<span>MUD <i>AND</i> IRON</span><span>@mudandiron · mudandiron.app</span>'; }
+    const s = sub(t), subEl = $('#rd-sub');
+    if (s && !logo) { subEl.style.opacity = 1; subEl.style.top = 'auto'; subEl.style.bottom = '17%'; if (subEl.dataset.text !== s) { subEl.dataset.text = s; subEl.innerHTML = `<span>${s}</span>`; } } else subEl.style.opacity = 0;
+  }
+  window.__reel = { seconds: END, sfx: SFX, frame, ready: true, tt };
+}

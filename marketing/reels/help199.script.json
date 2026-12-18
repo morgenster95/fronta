@@ -1,0 +1,41 @@
+{
+ "seconds": 13,
+ "auto": true,
+ "drums": [
+  "die",
+  [],
+  "pick"
+ ],
+ "lines": [
+  [
+   0.3,
+   "One hundred ninety-nine of us died yesterday.",
+   "die"
+  ],
+  [
+   0,
+   "We need replacements.",
+   "need"
+  ],
+  [
+   0,
+   "Every comment becomes a real soldier.",
+   "comment"
+  ],
+  [
+   0,
+   "Some draw a special role.",
+   "role"
+  ],
+  [
+   0,
+   "Send this to your backup.",
+   "send"
+  ],
+  [
+   0,
+   "Hegemony, or Concord?",
+   "pick"
+  ]
+ ]
+}
