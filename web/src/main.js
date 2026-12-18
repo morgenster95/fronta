@@ -12,6 +12,7 @@ import { startReel } from './reel.js';
 import { buildHospitals, roofAlpha, hospitalSize, tarpArt } from './hospital.js';
 import { hospitalNav } from './hospital-nav.js';
 import { initOrderFx } from './orders-fx.js';
+import { initPalsFx } from './pals-fx.js'; // družstva, zatím jen DEV náhled /?palsdemo=1
 import { initTankFx } from './tank-fx.js';
 import { initPlanes } from './planes.js';
 import { initWire, placeVolunteers } from './wire.js';
@@ -821,6 +822,7 @@ async function boot() {
 
   // --- smyčka ---
   if (import.meta.env.DEV) window.__front = { map, rearFx, tankRoutes: () => tankRoutes, gravesFx, tankFx, convoy, planeFx, obsFx, gunFx, mineFx, life, cam, soldiers, tex, anims, hospitals, orderFx, pick: (x, y) => pickAt(x, y), open: (s) => ui.openSoldier(s) }; // ladění v konzoli
+  const palsFx = await initPalsFx({ world, soldiers });
   const visibleSoldiers = [];
   // ?slow=N zpomalí animace a efekty N× (jen pro kontrolu výstřelů na snímcích obrazovky)
   const slow = Math.max(1, Number(new URLSearchParams(location.search).get('slow')) || 1);
@@ -875,6 +877,7 @@ async function boot() {
 
     // simulovaný život (výstřely, granáty, světlice, zdravotníci) + otřes kamery při blízkém dopadu
     orderFx.update(now, view);
+    palsFx.update(now, showSprites);
     tankFx.update(now, view);
     planeFx.update(now, view, sfx);
     gunFx?.update(now, app.ticker.deltaMS, view);
