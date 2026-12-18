@@ -13,5 +13,15 @@
     "channel": "ideas",
     "match": "once a week—perhaps in the",
     "text": "Yes, we will do it. Once a week the Trench Gazette will list how many soldiers fill each role on both sides, which roles are thinnest compared with the enemy, and the best on the line (shots, patients treated, kills, night raids). The first one comes out with Day 42."
+  },
+  {
+    "channel": "bugs",
+    "match": "The wound description and healed wound description",
+    "text": "Thanks, found it. Wounds taken before the wound-place update had their place rolled at random when the medic or the healing entry first needed it, so a scalp graze could heal as a hand. Now the place is read from the diary entry of the hit itself, so treatment, worsening and healing entries name the same spot. Entries that are already written stay as they were (diaries are never rewritten), but every wound from the next morning edition on will match."
+  },
+  {
+    "channel": "bugs",
+    "match": "Looks to be a similar issue here",
+    "text": "Same cause as above, fixed for the next edition. Already written diary lines stay as they are."
   }
 ]
