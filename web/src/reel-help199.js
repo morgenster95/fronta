@@ -43,7 +43,7 @@ export async function startHelp199Reel({ cam, life, soldiers, anims, tex }) {
   const root = document.createElement('div'); root.id = 'rd';
   const art = await makeHelpScenes(); art.canvas.id = 'h199-art';
   root.innerHTML = `
-    <div id="h199-t1" class="h199" style="top:15%"><span class="big" style="color:#d0452f">199</span><span class="mid">OF US DIED YESTERDAY</span></div>
+    <div id="h199-t1" class="h199" style="top:13%"><span class="big" style="color:#d0452f">199</span><span class="mid">OF US DIED YESTERDAY</span></div>
     <div id="h199-t2" class="h199" style="top:21%"><span class="pl" style="color:#d98f3f">WE NEED REPLACEMENTS</span></div>
     <div id="h199-t3" class="h199" style="top:19%"><span class="pl">EVERY COMMENT =<br><span style="color:#d98f3f">A REAL SOLDIER</span></span></div>
     <div id="h199-bub"><b></b><span></span></div>
@@ -58,23 +58,24 @@ export async function startHelp199Reel({ cam, life, soldiers, anims, tex }) {
   const paint = fxLayers(root);
   const $ = (s) => root.querySelector(s);
   const game = document.querySelector('canvas:not(#h199-art)');
-  // ---- úvod na mapě hry: tank Concordu v zemi nikoho střílí na první linii Hegemonie, vojáci padají (skutečné sprity a animace ze hry)
-  const hs0 = soldiers.filter((x) => !x.vacant && x.handle && x.faction === 0 && x.slot?.line === 'front' && x.y > 1000 && x.y < 1300);
-  const hMax = Math.max(...hs0.map((x) => x.y));
-  const hs = hs0.filter((x) => Math.abs(x.y - hMax) < 4).sort((a, b) => a.x - b.x);
-  const m = Math.floor(hs.length * 0.45), vic = hs.slice(m - 2, m + 2);
+  // ---- úvod na mapě hry: tank Hegemonie (zepředu) v zemi nikoho střílí na první linii Concordu, vojáci Concordu padají (skutečné sprity a animace ze hry)
+  const cs0 = soldiers.filter((x) => !x.vacant && x.handle && x.faction === 1 && x.slot?.line === 'front' && x.y > 1300);
+  const mm = {}; cs0.forEach((x) => { mm[x.y] = (mm[x.y] || 0) + 1; });
+  const cMin = +Object.entries(mm).sort((a, b) => b[1] - a[1])[0][0];
+  const cs = cs0.filter((x) => Math.abs(x.y - cMin) < 3).sort((a, b) => a.x - b.x);
+  const m = Math.floor(cs.length * 0.45), vic = cs.slice(m - 2, m + 2);
   const posOf = (q) => (q?.sprite ? { x: q.sprite.x, y: q.sprite.y } : { x: q.x, y: q.y });
-  const VP = vic.map(posOf), TX = VP.reduce((a, q) => a + q.x, 0) / VP.length, TY = hMax + 40;
+  const VP = vic.map(posOf), TX = VP.reduce((a, q) => a + q.x, 0) / VP.length, TY = cMin - 54;
   const fight = await makeFight({ anims, soldiers, tex });
-  const SHOTS = [0.55, 1.15, 1.75, 2.35];   // výstřely tanku; voják padá 0,3 s po výstřelu
+  const SHOTS = [0.4, 0.85, 1.3, 1.75];   // výstřely tanku; voják padá 0,3 s po výstřelu
   vic.forEach((v, i) => {
     const hit = SHOTS[i] + 0.3;
-    fight.puppet({ x: VP[i].x, y: VP[i].y, from: -2, to: tt.need + 1, hide: v, keys: [{ t0: -2, key: 'hegemony', dir: 'south' }, { t0: hit, key: 'hegemony', anim: 'fall', dir: 'south', fps: 10 }, { t0: hit + 0.8, key: 'hegemony', anim: 'lying-wounded', dir: 'south', fps: 1 }] });
+    fight.puppet({ x: VP[i].x, y: VP[i].y, from: -2, to: tt.need + 1, hide: v, keys: [{ t0: -2, key: 'concord', dir: 'north' }, { t0: hit, key: 'concord', anim: 'die', dir: 'north', fps: 9 }, { t0: hit + 0.9, key: 'concord', anim: 'lying-wounded', dir: 'north', fps: 1 }] });
   });
   const tank = new Sprite(Texture.EMPTY); tank.anchor.set(0.5, 0.5); tank.visible = false;
   const fxg = new Graphics(); let strip = null, still = null;
-  loadTexture('/assets/props/tank_con_back_fire.png').then((t) => { strip = Array.from({ length: 9 }, (_, i) => new Texture({ source: t.source, frame: new Rectangle(i * 64, 0, 64, t.height) })); });
-  loadTexture('/assets/props/tank_con_back.png').then((t) => { still = t; });
+  loadTexture('/assets/props/tank_heg_front_fire.png').then((t) => { strip = Array.from({ length: 9 }, (_, i) => new Texture({ source: t.source, frame: new Rectangle(i * 64, 0, 64, t.height) })); });
+  loadTexture('/assets/props/tank_heg_front.png').then((t) => { still = t; });
   const attach = () => { const L = fight.layer(); if (L && !tank.parent) { L.addChild(fxg, tank); tank.zIndex = TY; fxg.zIndex = 100000; } };
   const slam = (el, t, a, b, from = 1.25) => { const k = clamp01((t - a) / 0.22), o = t < b ? 1 : 0; el.style.opacity = (t >= a ? 1 : 0) * o; el.style.transform = `scale(${(1 + (from - 1) * (1 - easeOut(k))).toFixed(3)})`; };
   const SFX = [[0.55, 'boomv', 0.5], [1.15, 'boomv', 0.5], [1.75, 'boomv', 0.5], [2.35, 'boomv', 0.5], [tt.die, 'bell', 0], [tt.need, 'stamp', 0], [tt.comment + 0.7, 'reveal', 0], [tt.comment + 1.35, 'reveal', 0], [tt.comment + 2.0, 'reveal', 0], [tt.role, 'medal', 0], [tt.send, 'reveal', 0], [tt.pick, 'bell', 0], [END - 1.3, 'end', 0]];
@@ -85,15 +86,15 @@ export async function startHelp199Reel({ cam, life, soldiers, anims, tex }) {
     const mapOn = t < tt.need - 0.02;
     if (game) { game.style.visibility = mapOn ? 'visible' : 'hidden'; game.style.filter = `sepia(0.25) brightness(0.85) contrast(1.1) saturate(0.85)`; }
     $('#h199-art').style.visibility = mapOn ? 'hidden' : 'visible';
-    cam.set(TX, hMax - 4, 4.5);
+    cam.set(TX, cMin - 24, 4.6);
     // tank: pás snímků střelby (9 snímků), výstřel = ústí a kouř; dopady prachu u vojáků
     const sh = SHOTS.findIndex((a) => t >= a && t < a + 0.45);
     if (strip) { tank.texture = strip[sh >= 0 ? Math.min(8, Math.floor((t - SHOTS[sh]) * 20)) : 0]; tank.visible = mapOn; } else if (still) { tank.texture = still; tank.visible = mapOn; }
     tank.position.set(TX, TY); fxg.clear();
     SHOTS.forEach((a, i) => {
       const age = t - a; if (age < 0 || age > 1.2) return;
-      fxg.circle(TX + age * 3, TY - 30 - age * 14, 4 + age * 9).fill({ color: 0xc4b8a0, alpha: 0.5 * (1 - age / 1.2) });
-      if (age < 0.15) fxg.circle(TX, TY - 28, 7 * (1 - age / 0.15) + 2).fill({ color: 0xd98f3f, alpha: 0.9 });
+      fxg.circle(TX + age * 3, TY + 30 + age * 14, 4 + age * 9).fill({ color: 0xc4b8a0, alpha: 0.5 * (1 - age / 1.2) });
+      if (age < 0.15) fxg.circle(TX, TY + 28, 7 * (1 - age / 0.15) + 2).fill({ color: 0xd98f3f, alpha: 0.9 });
       const ha = t - (a + 0.3); if (ha >= 0 && ha < 0.9) { fxg.circle(VP[i].x, VP[i].y - 10 + ha * 4, 3 + ha * 12).fill({ color: 0x6b6152, alpha: 0.55 * (1 - ha / 0.9) }); if (ha < 0.12) fxg.circle(VP[i].x, VP[i].y - 12, 9).fill({ color: 0xe3d9c3, alpha: 0.9 }); }
     });
     if (mapOn) art.draw(t, tt, END); else art.draw(t, tt, END);
