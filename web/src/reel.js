@@ -348,7 +348,7 @@ export function startReel({ name, app, cam, life, map, theme, soldiers, ui, tick
   if (name === 'help199') {
     // Virální krátký reel 18. 12.: „199 of us died yesterday“ (reel-help199.js)
     return import('./reel-help199.js').then(async ({ startHelp199Reel }) => {
-      await startHelp199Reel({ cam, life });
+      await startHelp199Reel({ cam, life, soldiers, anims, tex });
       const frame = window.__reel.frame;
       window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
     });

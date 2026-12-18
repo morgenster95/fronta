@@ -48,7 +48,7 @@ export async function makeHelpScenes() {
   const canvas = off(W, H), g = canvas.getContext('2d');
   const bg = background(), fw = frontWall();
   const heg = { idle: await frames('hegemony@idle_south', 4), fall: await frames('hegemony@fall_south', 7), walk: await frames('hegemony@walk_west', 6) };
-  const con = { idle: await frames('concord@idle_north', 8) };
+  const con = { idle: await frames('concord@idle_south', 8) };
   const feet = new Map();
   const put = (c, cx, foot) => { if (!feet.has(c)) feet.set(c, footOf(c)); g.drawImage(c, Math.round(cx - c.width / 2), Math.round(foot - feet.get(c))); };
   const px = (col, x, y, w = 1, h = 1) => { g.fillStyle = col; g.fillRect(x, y, w, h); };
@@ -62,7 +62,7 @@ export async function makeHelpScenes() {
     g.fillStyle = P.dark; g.fillRect(0, 0, W, H);
     g.setTransform(1, 0, 0, 1, 0, -18);   // celé dění o 18 px výš: vojáci jsou v bezpečné zóně Instagramu (nad spodními 20 %)
     g.drawImage(bg, 0, 0);
-    const slots = [12, 29, 46, 63, 80], dieAt = { 1: tt.die + 0.9, 2: tt.die + 1.3, 4: tt.die + 1.7 };
+    const slots = [12, 29, 46, 63, 80], dieAt = { 1: -20, 2: -20, 4: -20 };   // padli už na mapě v úvodu; v zákopě leží
     const duo = t >= tt.send;
     if (!duo) {
       // zadní řada: pět vojáků, tři padnou (animace fall ze hry), místo zůstane prázdné s ležícím tělem a tmavou jmenovkou
