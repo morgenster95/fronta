@@ -14,7 +14,7 @@ for (const it of list) {
   const ms = await api('GET', `/channels/${ch.id}/messages?limit=100`);
   const m = ms.find((x) => !x.author?.bot && x.content.includes(it.match));
   if (!m) { console.log('zpráva nenalezena:', it.match); continue; }
-  if (ms.some((x) => x.author?.id === me.id && x.message_reference?.message_id === m.id)) { console.log('už odpovězeno:', it.match); continue; }
+  if (ms.some((x) => x.author?.id === me.id && x.message_reference?.message_id === m.id && x.content === it.text)) { console.log('už odpovězeno:', it.match); continue; } // 18. 12.: kontrola podle textu, aby šlo k téže zprávě přidat dovětek (dřív stačila jakákoli odpověď bota)
   await api('POST', `/channels/${ch.id}/messages`, { content: it.text, message_reference: { message_id: m.id, fail_if_not_exists: false }, allowed_mentions: { replied_user: true } });
   console.log('odpovězeno:', it.match);
 }

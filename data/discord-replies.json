@@ -23,5 +23,15 @@
     "channel": "bugs",
     "match": "Looks to be a similar issue here",
     "text": "Same cause as above, fixed for the next edition. Already written diary lines stay as they are."
+  },
+  {
+    "channel": "bugs",
+    "match": "The wound description and healed wound description",
+    "text": "Update: the already written diary entries are fixed too. Wherever an old healing, treatment or worsening line named a different body part than the hit, it now names the same one (324 entries, 316 soldiers, plus the scars on the card). Thanks for reporting it."
+  },
+  {
+    "channel": "bugs",
+    "match": "Looks to be a similar issue here",
+    "text": "Update: fixed in the old diary entries too, not only from now on."
   }
 ]
