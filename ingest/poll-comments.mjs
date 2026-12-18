@@ -19,7 +19,7 @@ import { addTankApp, wishTank } from '../engine/tank.js';
 import { addEntry } from '../engine/soldier.js';
 import { grantDog, revokeDog, renameDog } from '../engine/dog.js';
 import { awardCombatMedals } from '../engine/house.js';
-import { awardFirstThousand, inheritMedals, switchFaction, grantSupport, grantStar, revokeStar, rewriteSupport, rewriteMine, backfillKills, backfillMarks, linkSupport, grantTitle, lateVote, applyComment, parseComment, requestTransfer, moveToFriend, applyTransfers, parseRole, wishRole, roleReply, findOwnSoldier, TAKEN } from '../engine/roster.js';
+import { awardFirstThousand, inheritMedals, switchFaction, grantSupport, grantStar, revokeStar, rewriteSupport, rewriteMine, backfillKills, backfillMarks, fixWoundParts, linkSupport, grantTitle, lateVote, applyComment, parseComment, requestTransfer, moveToFriend, applyTransfers, parseRole, wishRole, roleReply, findOwnSoldier, TAKEN } from '../engine/roster.js';
 import { volunteer, raidReply } from '../engine/valley.js';
 import { wiringReturns, joinWiring } from '../engine/wiring.js';
 import { joinGas } from '../engine/gas.js';
@@ -238,6 +238,8 @@ async function main() {
         console.log(`⛏ mina ${c.mine}: výbuch ve dni ${c.at} (${m ? 'ok' : 'nenalezena'})`);
       }
       if (c.cmd === 'awardCombatMedals') console.log(`🏅 bojové medaile přiděleny hned: ${awardCombatMedals(state, theme).length}`);
+      if (c.cmd === 'fixWoundParts') { const r = fixWoundParts(state, story); console.log(`⌖ místa zranění ve starých zápisech opravena: ${r.entries} zápisů, ${r.soldiers} vojáků, ${r.marks} jizev`); } // 18. 12. (uživatel): zápisy uzdravení nesouhlasily s místem zásahu
+      if (c.cmd === 'fixHead') { let n = 0; for (const e of state.chronicle || []) if (e.day === c.day) for (const b of e.blocks || []) if (b.h === c.old) { b.h = c.h; n++; } console.log(`📰 nadpis „${c.old}“ → „${c.h}“: ${n}×`); } // jednorázová oprava nadpisu už vydané zprávy (na pokyn uživatele)
       if (c.cmd === 'backfillMarks') console.log(`⌖ jizvy doplněny ze zápisů: ${backfillMarks(state)} vojákům`);
       if (c.cmd === 'backfillKills') console.log(`⌖ zabití dřívějších generací dopočítána: ${backfillKills(state)} životů`);
       if (c.cmd === 'rewriteSupport') console.log(`🎗 přepis War Bonds @${c.handle}: ${rewriteSupport(state, theme, c.handle, c.old)} zápis(ů)`);

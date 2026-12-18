@@ -1,6 +1,6 @@
 // Stav světa (soupiska) a jeho změny: komentář → narukování, kód → převzetí, denní tah, export statických dat pro web.
 
-import { partFromText, pickPart } from './parts.js';
+import { PARTS, partFromText, pickPart } from './parts.js';
 import { promoteTick, leadText } from './ranks.js';
 import { showDay } from './day.js';
 import { createSoldier, tickSoldier, heir, selectForStory, addEntry, fallSoldier } from './soldier.js';
@@ -1026,4 +1026,57 @@ export function relocateFromCraters(state, theme, map, day = state.day) {
     m.blown.moved = victims.length;
   }
   return moved;
+}
+
+// Jednorázová oprava míst zranění ve starých zápisech (příkaz fixWoundParts, 18. 12., na výslovný pokyn uživatele; výjimka z nedotknutelných deníků).
+// Zranění před 17. 12. mělo místo jen z losu, takže zápisy ošetření/zhoršení/uzdravení („ruka se zahojila“) neseděly s textem zásahu („škrábnutí skalpu“).
+// Postup: zápisy se čtou po řadě; věta zásahu, která jmenuje místo (šablony wounded/hit*/bullet*/shell*/…), určí `pravé místo`; zásah bez místa ho smaže;
+// věty šablon s {part} v navazujících zápisech se přepíšou na pravé místo (mění se jen to jedno slovo; věty medika o cizím pacientovi `medicPatient*` se nemění); jizva téhož dne dostane stejné místo.
+const HIT_KEYS = /^(wounded|hit(Light|Heavy|Crit)|tankHit(Light|Heavy|Crit)|tankThrowHit|tankCrewWounded|shell(Light|Heavy|Crit)|shotHit(_\w+)?|bullet(Light|Heavy|Crit)|gas(Light|Heavy|Crit)|mine(Light|Heavy|Crit)|nightRaidWound|nightRaidRepelledHit)$/;
+const SENT = (t) => t.split(/(?<=[.!?])\s+/);
+const escRx = (t) => t.replace(/[.*+?^$()|[\]\\{}]/g, '\\$&');
+export function fixWoundParts(state, story, { dry = false } = {}) {
+  const wild = '.{1,45}?', P = `(${PARTS.join('|')})`;
+  const mk = (sent, withPart) => {
+    const lit = sent.replace(/\{[a-zA-Z]+\}/g, '');
+    if (lit.length < 18) return null; // příliš obecná věta (skoro samé proměnné) by pasovala na cokoli
+    const re = escRx(sent).replace(/\\\{part\\\}/g, withPart ? P : wild).replace(/\\\{[a-zA-Z]+\\\}/g, wild);
+    try { return new RegExp(re); } catch { return null; }
+  };
+  const hitRx = [], partRx = [];
+  for (const [k, v] of Object.entries(story)) {
+    if (!Array.isArray(v)) continue;
+    for (const t of v) {
+      if (typeof t !== 'string') continue;
+      if (HIT_KEYS.test(k)) for (const sn of SENT(t)) { const r = mk(sn, false); if (r) hitRx.push(r); }
+      if (!/^medicPatient/.test(k) && t.includes('{part}')) for (const sn of SENT(t).filter((x) => x.includes('{part}'))) { const r = mk(sn, true); if (r) partRx.push(r); }
+    }
+  }
+  const res = { soldiers: 0, entries: 0, marks: 0, samples: [] };
+  for (const s of state.soldiers) {
+    if (!s.record?.length) continue;
+    let truth = null, truthDay = 0, changed = false;
+    const dayTruth = new Map();
+    for (let i = s.recFrom || 0; i < s.record.length; i++) {
+      const e = s.record[i], text = e[1];
+      if (typeof text !== 'string') continue;
+      const hits = SENT(text).filter((sn) => hitRx.some((r) => r.test(sn)));
+      if (hits.length) { truth = hits.map((h) => partFromText(h)).find(Boolean) || null; truthDay = e[0]; if (truth) dayTruth.set(e[0], truth); }
+      else if (/Shot by [^()]*\(@/.test(text) || e[0] - truthDay > 8) truth = null; // nový zásah jinou šablonou, nebo už příliš dávno: pravé místo neznáme
+      if (!truth) continue;
+      let out = text;
+      for (const r of partRx) {
+        const g = new RegExp(r.source, 'g');
+        out = out.replace(g, (m, w) => (w === truth ? m : m.replace(new RegExp(`\\b${w}\\b`), truth)));
+      }
+      if (out !== text) {
+        res.entries++; changed = true;
+        if (res.samples.length < 8) res.samples.push({ handle: s.handle, day: e[0], from: text.slice(0, 260), to: out.slice(0, 260) });
+        if (!dry) e[1] = out;
+      }
+    }
+    for (const m of s.marks || []) { const t = dayTruth.get(m.d); if (t && m.p !== t) { res.marks++; if (!dry) m.p = t; changed = true; } }
+    if (changed) res.soldiers++;
+  }
+  return res;
 }

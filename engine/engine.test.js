@@ -1963,7 +1963,7 @@ test('web: každý zdrojový soubor web/src má platnou syntaxi (16. 12.: rozbit
   }
 });
 
-import { backfillMarks } from './roster.js';
+import { backfillMarks, fixWoundParts } from './roster.js';
 test('backfillMarks: jizvy se doplní ze zápisů „Shot by“ jen tohoto života a existující se nemění', () => {
   const st = { soldiers: [
     { id: 'a', handle: 'a', recFrom: 1, record: [[1, 'Old. Shot by Old Man of the Concord (@oldman).'], [5, 'A bullet grazed his shoulder at X. Shot by Bob of the Concord (@bob).'], [6, 'Quiet day.']] },
@@ -1997,4 +1997,25 @@ test('bojové medaile: za zranění a zabití jen nejvyšší stupeň, nástupce
   assert.deepEqual(st.soldiers[1].medals, ['kill-10']);
   assert.ok(!st.soldiers[2].medals);
   assert.equal(awardCombatMedals(st, theme).length, 0, 'podruhé se nic nepřidělí');
+});
+
+test('fixWoundParts: v zápisech po zásahu se místo z losu opraví na místo z textu zásahu; cizí pacient medika a starý zásah se nemění', () => {
+  const st = emptyState(theme);
+  enlist(st, 5, 'fw_');
+  const [a, b] = st.soldiers;
+  a.record = [[30, `A bullet clipped ${a.name}'s helmet at R-F19 and took a strip of scalp with it. He bled into his collar, swore, and lay low. Shot by Foe of the Concord (@foe).`],
+    [31, `The wound on ${a.name}'s hand healed crooked, but it healed. He can hold a rifle and a mug, and those are the two things that matter.`],
+    [60, `The wound on ${a.name}'s leg healed crooked, but it healed. He can hold a rifle and a mug, and those are the two things that matter.`]];
+  a.marks = [{ p: 'hand', d: 30, k: 'shot', v: 'light' }];
+  b.record = [[30, `${b.name} wrapped the hand of Somebody and tied the knot tight. 'Keep it dry.' 'In this trench?' 'Then keep it less wet.'`]];
+  const dry = fixWoundParts(st, story, { dry: true });
+  assert.equal(a.record[1][1].includes("hand"), true, 'dry run nic nemění');
+  assert.ok(dry.entries >= 1);
+  const r = fixWoundParts(st, story);
+  assert.match(a.record[1][1], /on .+'s head healed crooked/);
+  assert.match(a.record[2][1], /leg healed/, 'po 8 dnech už pravé místo neplatí');
+  assert.equal(a.marks[0].p, 'head');
+  assert.match(b.record[0][1], /wrapped the hand of Somebody/);
+  assert.equal(fixWoundParts(st, story).entries, 0, 'podruhé není co opravovat');
+  assert.ok(r.entries >= 1);
 });
