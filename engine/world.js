@@ -7,6 +7,18 @@ import { fill, pickVaried } from './story.js';
 const LEADER = ['vane', 'hale']; // frakce 0 Hegemonie = maršál, 1 Concord = president
 const WHO_NAME = { vane: 'Marshal von Brandt', hale: 'President Hale', wray: 'Tomas Wray' };
 
+// Nadpis ke zprávě (18. 12.): nadpisy a texty šablon jsou dva nezávislé seznamy a dřív se losovaly každý zvlášť, takže nadpis často nesouhlasil s textem
+// („Where the machine guns sleep“ nad zprávou o očích armády). Teď se vybere nadpis, který sdílí s textem nejvíc slov; když žádný, neutrální podle mluvčího.
+const HEAD_STOP = new Set('the a an of to for and in on at is are was were he she they it his her their our we you that this with by from as be has have had not no do does did will would who what when where'.split(' '));
+const words = (t) => new Set(String(t).toLowerCase().replace(/[^a-z ]/g, ' ').split(/\s+/).filter((w) => w.length > 2 && !HEAD_STOP.has(w)).map((w) => w.replace(/(ing|ed|es|s)$/, '')));
+const FALLBACK_HEAD = { vane: "From the marshal's staff", hale: 'From the president', wray: 'From our correspondent' };
+export function pickHead(heads, text, who) {
+  const tw = words(text);
+  let best = null, score = 0;
+  for (const h of heads || []) { let c = 0; for (const w of words(h)) if (tw.has(w)) c++; if (c > score) { score = c; best = h; } }
+  return best || FALLBACK_HEAD[who] || 'From the front';
+}
+
 // průměr padlých za posledních 7 vydání (z kroniky: blok Roll call, „Fallen: N.“)
 function fallenBaseline(state) {
   const nums = (state.chronicle || []).slice(-7).map((c) => {
@@ -80,15 +92,15 @@ export function worldNews(state, theme, story, day, { weather, events = [], news
     const part = (w) => pickVaried(rand, K[w].t.map((x) => [x, 1]), hk, tk);
     state.worldSeen = hk.seen.slice(-260);
     const bk = pickVaried(rand, W.datelines.wray.map((x) => [x, 1]), hk, tk);
-    if (K.only) return { day, kind: 'world', routine: true, topic, who: K.only, by: `${WHO_NAME[K.only]} · reported by Tomas Wray · ${bk}`, h: pick(rand, K[K.only].h), text: part(K.only) }; // 7. 12. (uživatel): po výbuchu jen president Concordu (smutek)
-    return { day, kind: 'world', routine: true, topic, who, by: `${WHO_NAME.wray} · ${bk}`, h: pick(rand, K.wray.h), text: `${part('vane')} ${part('hale')} ${part('wray')}` };
+    if (K.only) return { day, kind: 'world', routine: true, topic, who: K.only, by: `${WHO_NAME[K.only]} · reported by Tomas Wray · ${bk}`, ...(() => { const text = part(K.only); return { h: pickHead(K[K.only].h, text, K.only), text }; })() }; // 7. 12. (uživatel): po výbuchu jen president Concordu (smutek)
+    return { day, kind: 'world', routine: true, topic, who, by: `${WHO_NAME.wray} · ${bk}`, ...(() => { const text = `${part('vane')} ${part('hale')} ${part('wray')}`; return { h: pickHead(K.wray.h, text, 'wray'), text }; })() };
   }
   if (topic === 'kharsun') { // jedna zpráva ze tří dílů: maršál přijímá jednání, Hale odpovídá Zahranem, Wray hlásí nepokoje na jihu
     const K = W.topics.kharsun, holderK = { seen: state.worldSeen || [] }, todayK = new Set();
     const part = (w) => pickVaried(rand, K[w].t.map((t) => [t, 1]), holderK, todayK);
     state.worldSeen = holderK.seen.slice(-260);
     const byK = pickVaried(rand, W.datelines.wray.map((t) => [t, 1]), holderK, todayK);
-    return { day, kind: 'world', routine: true, topic, who, by: `${WHO_NAME.wray} · ${byK}`, h: pick(rand, K.wray.h), text: `${part('vane')} ${part('hale')} ${part('wray')}` };
+    return { day, kind: 'world', routine: true, topic, who, by: `${WHO_NAME.wray} · ${byK}`, ...(() => { const text = `${part('vane')} ${part('hale')} ${part('wray')}`; return { h: pickHead(K.wray.h, text, 'wray'), text }; })() };
   }
   let pool = W.topics[topic]?.[who];
   if (topic === 'weather') pool = W.topics.weather[weather.id]?.[who];
@@ -97,7 +109,7 @@ export function worldNews(state, theme, story, day, { weather, events = [], news
   const holder = { seen: state.worldSeen || [] };
   const today = new Set();
   const body = fill(pickVaried(rand, pool.t.map((t) => [t, 1]), holder, today), vars, rand);
-  const head = fill(pickVaried(rand, pool.h.map((t) => [t, 1]), holder, today), vars, rand);
+  const head = fill(pickHead(pool.h, body, who), vars, rand);
   const by = pickVaried(rand, W.datelines[who === 'wray' ? 'wray' : who].map((t) => [t, 1]), holder, today);
   const kicker = who === 'wray' && topic !== 'bad' && rand() < 0.55 ? pickVaried(rand, W.kickers.map((t) => [t, 1]), holder, today) : '';
   state.worldSeen = holder.seen.slice(-260);
@@ -130,7 +142,7 @@ export function rewriteWorld(state, theme, story, day, topicOverride = null) {
   const holder = { seen: state.worldSeen || [] };
   const today = new Set();
   const body = fill(pickVaried(rand, pool.t.map((t) => [t, 1]), holder, today), { fallen: '0' }, rand);
-  const head = fill(pickVaried(rand, pool.h.map((t) => [t, 1]), holder, today), {}, rand);
+  const head = fill(pickHead(pool.h, body, who), {}, rand);
   const by = pickVaried(rand, story.world.datelines[who].map((t) => [t, 1]), holder, today);
   const kicker = who === 'wray' && topic !== 'bad' && rand() < 0.55 ? pickVaried(rand, story.world.kickers.map((t) => [t, 1]), holder, today) : '';
   state.worldSeen = holder.seen.slice(-260);
