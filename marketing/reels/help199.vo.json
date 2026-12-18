@@ -1,0 +1,42 @@
+{
+ "seconds": 13.7,
+ "voice": "en-GB-RyanNeural",
+ "lines": [
+  [
+   0.3,
+   2.08,
+   "One hundred ninety-nine of us died yesterday.",
+   "die"
+  ],
+  [
+   2.63,
+   1.09,
+   "We need replacements.",
+   "need"
+  ],
+  [
+   3.97,
+   1.8,
+   "Every comment becomes a real soldier.",
+   "comment"
+  ],
+  [
+   6.02,
+   1.3,
+   "Some draw a special role.",
+   "role"
+  ],
+  [
+   7.57,
+   1.07,
+   "Send this to your backup.",
+   "send"
+  ],
+  [
+   8.89,
+   1.34,
+   "Hegemony, or Concord?",
+   "pick"
+  ]
+ ]
+}
