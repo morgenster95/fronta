@@ -39,12 +39,21 @@ def shield(w, h):
 def inset(m, k):
     w, h = m.size; o = Image.new('L', (w, h), 0); o.paste(shield(w-2*k, h-2*k), (k, k)); return o
 def lum(c): return (0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2]) / 255
-def contrast_ramp(name, field, ramp):
-    # ikona se musí od pole výrazně lišit jasem; jinak se přebarví tmavě nebo světle (kontrola proti splynutí)
-    fl = lum(FIELDS[field][0]); ic = icon(name, (40, 40), ramp); px = [p for p in ic.getdata() if p[3]]
+def combo_ok(name, field, ramp):
+    """Platná kombinace: ikona se od pole výrazně liší jasem (průměr) a jen málo její plochy splývá s polem; rampa musí zachovat aspoň 3 odstíny."""
+    fl = lum(FIELDS[field][0]); px = [p for p in icon(name, (40, 40), ramp).getdata() if p[3]]
+    if ramp and len({p[:3] for p in px}) < 3: return False
     m = sum(lum(p) for p in px) / max(1, len(px))
-    if abs(m - fl) >= (0.17 if fl > 0.3 else 0.3): return ramp   # na tmavém poli přísnější kontrola
-    return 'ink' if fl > 0.3 else 'bone'
+    blend = sum(1 for p in px if abs(lum(p) - fl) < 0.1) / max(1, len(px))
+    return abs(m - fl) >= (0.2 if fl > 0.3 else 0.32) and blend < 0.22
+def combos(name):
+    """Všechny platné (pole, rampa) pro motiv; rampa None = původní barvy ikony."""
+    return [(f, r) for f in FIELDS for r in [None] + list(RAMPS) if combo_ok(name, f, r)]
+def contrast_ramp(name, field, ramp):
+    if combo_ok(name, field, ramp): return ramp
+    for r in [None] + list(RAMPS):
+        if combo_ok(name, field, r): return r
+    return 'ink' if lum(FIELDS[field][0]) > 0.3 else 'bone'
 def badge(name, field='bone', ramp=None, w=29, h=33):
     ramp = contrast_ramp(name, field, ramp)
     light, dark = FIELDS[field]
@@ -65,16 +74,10 @@ def flag(name, field='bone', ramp=None, fw=30, fh=22, pole=58):
     return im
 def names(): return sorted(f[:-4] for f in os.listdir(EM) if f.endswith('.png'))
 if __name__ == '__main__' and sys.argv[1:2] == ['demo']:
-    ns = names(); cols = 8; K = 4; W = 36
-    rows = (len(ns) + cols - 1) // cols
-    sheet = Image.new('RGBA', (cols * W, rows * 40 + 40 * 3), (0x3d, 0x37, 0x30, 255))
-    fl = list(FIELDS); rp = [None] + list(RAMPS)
-    for i, n in enumerate(ns):   # všechny motivy, různé barvy
-        f = fl[i % len(fl)]; r = rp[(i // 2) % len(rp)] if i % 3 else None
-        sheet.alpha_composite(badge(n, f, r), ((i % cols) * W + 3, (i // cols) * 40 + 3))
-    y0 = rows * 40
-    for j, f in enumerate(fl):   # vlk ve všech polích a rampách
-        sheet.alpha_composite(badge('wolf', f, None), (j * W + 3, y0 + 3))
-        sheet.alpha_composite(badge('wolf', f, 'ink' if f in ('bone', 'sand', 'khaki', 'steel') else 'bone'), (j * W + 3, y0 + 43))
-        sheet.alpha_composite(badge('wolf', f, 'gold'), (j * W + 3, y0 + 83))
-    sheet.resize((sheet.width * K, sheet.height * K), Image.NEAREST).save(sys.argv[2])
+    ns = names(); K = 3; W = 31; maxc = 14
+    sheet = Image.new('RGBA', (maxc * W, len(ns) * 36), (0x3d, 0x37, 0x30, 255))
+    for i, n in enumerate(ns):
+        cs = combos(n); step = max(1, len(cs) // maxc)
+        for j, (f, r) in enumerate(cs[::step][:maxc]): sheet.alpha_composite(badge(n, f, r), (j * W + 1, i * 36 + 1))
+    sheet.save(sys.argv[2].replace('.png', '_full.png'))
+    print({n: len(combos(n)) for n in ns})
