@@ -59,13 +59,19 @@ export async function startHelp199Reel({ cam, life, soldiers, anims, tex }) {
   const $ = (s) => root.querySelector(s);
   const game = document.querySelector('canvas:not(#h199-art)');
   // ---- úvod na mapě hry: tank Hegemonie (zepředu) v zemi nikoho střílí na první linii Concordu, vojáci Concordu padají (skutečné sprity a animace ze hry)
+  // tank Hegemonie stojí tam, kde ho staví hra (tank-routes.js: fireY = přední linie Hegemonie + 70 px, tedy těsně před jejím zákopem, ne u Concordu)
+  const hs0 = soldiers.filter((x) => !x.vacant && x.handle && x.faction === 0 && x.slot?.line === 'front' && x.y > 1000 && x.y < 1300);
+  const hMax = Math.max(...hs0.map((x) => x.y));
+  const hrow = hs0.filter((x) => Math.abs(x.y - hMax) < 4).sort((a, b) => a.x - b.x);
+  const TX = hrow[Math.floor(hrow.length * 0.45)].x, TY = hMax + 70;
   const cs0 = soldiers.filter((x) => !x.vacant && x.handle && x.faction === 1 && x.slot?.line === 'front' && x.y > 1300);
   const mm = {}; cs0.forEach((x) => { mm[x.y] = (mm[x.y] || 0) + 1; });
   const cMin = +Object.entries(mm).sort((a, b) => b[1] - a[1])[0][0];
   const cs = cs0.filter((x) => Math.abs(x.y - cMin) < 3).sort((a, b) => a.x - b.x);
-  const m = Math.floor(cs.length * 0.45), vic = cs.slice(m - 1, m + 2);
+  const near = cs.reduce((bi, x, i) => (Math.abs(x.x - TX) < Math.abs(cs[bi].x - TX) ? i : bi), 0);
+  const vic = cs.slice(Math.max(0, near - 1), near + 2);
   const posOf = (q) => (q?.sprite ? { x: q.sprite.x, y: q.sprite.y } : { x: q.x, y: q.y });
-  const VP = vic.map(posOf), TX = VP.reduce((a, q) => a + q.x, 0) / VP.length, TY = cMin - 130;   // tank stojí v zemi nikoho, daleko před valem Concordu (ne v zákopě)
+  const VP = vic.map(posOf), VX = VP.reduce((a, q) => a + q.x, 0) / VP.length;
   const fight = await makeFight({ anims, soldiers, tex });
   const SHOTS = [0.3, 0.7, 1.1], HITS = [1.55, 1.9, 2.25], CUT = 1.4;   // záběr 1: tank střílí v zemi nikoho; střih (CUT) na vojáky Concordu, kteří padají
   vic.forEach((v, i) => {
@@ -86,18 +92,22 @@ export async function startHelp199Reel({ cam, life, soldiers, anims, tex }) {
     const mapOn = t < tt.need - 0.02;
     if (game) { game.style.visibility = mapOn ? 'visible' : 'hidden'; game.style.filter = `sepia(0.25) brightness(0.85) contrast(1.1) saturate(0.85)`; }
     $('#h199-art').style.visibility = mapOn ? 'hidden' : 'visible';
-    if (t < CUT) cam.set(TX, TY + 12, 5); else cam.set(TX, cMin - 16, 5);
+    if (t < CUT) cam.set(TX, TY - 10, 5); else cam.set(VX, cMin - 10, 6.5);
     // tank: pás snímků střelby (9 snímků), výstřel = ústí a kouř; dopady prachu u vojáků
     const sh = SHOTS.findIndex((a) => t >= a && t < a + 0.45);
     if (strip) { tank.texture = strip[sh >= 0 ? Math.min(8, Math.floor((t - SHOTS[sh]) * 20)) : 0]; tank.visible = mapOn; } else if (still) { tank.texture = still; tank.visible = mapOn; }
-    tank.position.set(TX, TY); fxg.clear();
+    const rec = SHOTS.some((a) => t >= a && t < a + 0.1) ? -1 : 0; tank.position.set(TX, TY + rec); fxg.clear();
+    // pixelové efekty (čtverečky paletou hry, žádné kruhy): zášleh, kouř a prach u dopadu
+    const hh = (i, k) => { const n = Math.imul(i * 374761393 + k * 668265263, 1274126177) >>> 0; return (n ^ (n >>> 15)) / 4294967296 % 1; };
+    const sq = (x, y, z, col, al = 1) => fxg.rect(Math.round(x), Math.round(y), z, z).fill({ color: col, alpha: al });
     HITS.forEach((_, i) => {
-      const ha = t - HITS[i]; if (ha >= 0 && ha < 0.9) { fxg.circle(VP[i].x, VP[i].y - 10 + ha * 4, 3 + ha * 12).fill({ color: 0x6b6152, alpha: 0.55 * (1 - ha / 0.9) }); if (ha < 0.12) fxg.circle(VP[i].x, VP[i].y - 12, 9).fill({ color: 0xe3d9c3, alpha: 0.9 }); }
+      const ha = t - HITS[i]; if (ha < 0 || ha > 0.9) return;
+      for (let k = 0; k < 12; k++) { const ang = hh(i, k) * Math.PI, sp = 14 + hh(i, k + 20) * 22; sq(VP[i].x + Math.cos(ang) * sp * ha * 1.4, VP[i].y - 14 - Math.sin(ang) * sp * ha + 26 * ha * ha, k % 3 ? 2 : 3, [0x857a68, 0x6b6152, 0xa39782][k % 3], 1 - ha / 0.9); }
     });
-    SHOTS.forEach((a) => {
-      const age = t - a; if (age < 0 || age > 1.2) return;
-      fxg.circle(TX + age * 3, TY + 30 + age * 14, 4 + age * 9).fill({ color: 0xc4b8a0, alpha: 0.5 * (1 - age / 1.2) });
-      if (age < 0.15) fxg.circle(TX, TY + 28, 7 * (1 - age / 0.15) + 2).fill({ color: 0xd98f3f, alpha: 0.9 });
+    SHOTS.forEach((a, si) => {
+      const age = t - a; if (age < 0 || age > 1.3) return;
+      if (age < 0.16) { const r = age < 0.08 ? 7 : 4; sq(TX - r / 2, TY + 24, r, 0xd98f3f); sq(TX - r / 4, TY + 25, Math.max(2, r / 2), 0xc9c26a); sq(TX - 1, TY + 28 + r, 2, 0xe3d9c3); }
+      for (let k = 0; k < 9; k++) { const d = hh(si, k), life = age - d * 0.12; if (life < 0) continue; sq(TX - 12 + d * 24 + life * (d - 0.5) * 20, TY + 26 + life * 16 - d * 6, k % 2 ? 4 : 3, k % 3 ? 0x6b6152 : 0x857a68, 0.7 * (1 - life / 1.2)); }
     });
     if (mapOn) art.draw(t, tt, END); else art.draw(t, tt, END);
     paint({ ...f, black: Math.max(f.black, t > END - 0.6 ? clamp01((t - END + 0.6) / 0.5) : 0) }, 0);

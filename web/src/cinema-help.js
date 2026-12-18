@@ -47,7 +47,9 @@ function frontWall() { // pytle v popředí před nohama druhé řady
 export async function makeHelpScenes() {
   const canvas = off(W, H), g = canvas.getContext('2d');
   const bg = background(), fw = frontWall();
-  const heg = { idle: await frames('hegemony@idle_south', 4), fall: await frames('hegemony@fall_south', 7), walk: await frames('hegemony@walk_west', 6) };
+  // zákop v kresleném záběru je zákop Concordu (na mapě v úvodu padají vojáci Concordu): padlí i příchozí jsou Concord; Hegemonie je jen v závěrečném výběru strany
+  const hegS = { idle: await frames('hegemony@idle_south', 4) };
+  const heg = { idle: await frames('concord@idle_south', 8), fall: await frames('concord@fall_south', 7), walk: await frames('concord@walk_west', 6) };
   const con = { idle: await frames('concord@idle_south', 8) };
   const feet = new Map();
   const put = (c, cx, foot) => { if (!feet.has(c)) feet.set(c, footOf(c)); g.drawImage(c, Math.round(cx - c.width / 2), Math.round(foot - feet.get(c))); };
@@ -85,8 +87,8 @@ export async function makeHelpScenes() {
     } else {
       // dvojice: „ty“ vlevo (jmenovka), prázdné místo vedle něj, letí zpráva
       const a = 26, b = 62; plate(a, false);
-      put(at(heg.idle, t * 4), a, 128);
       const here = t >= tt.pick - 0.2;
+      put(here ? at(hegS.idle, t * 4) : at(heg.idle, t * 4), a, 128);
       if (!here) {
         px(P.ink, b - 8, 96, 17, 1); px(P.ink, b - 8, 128, 17, 1); for (let y = 96; y < 128; y += 3) { px(P.mud3, b - 8, y, 1, 2); px(P.mud3, b + 8, y, 1, 2); }
         px(P.mud3, b - 3, 110, 7, 2); px(P.mud3, b, 106, 1, 10);
