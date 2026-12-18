@@ -3,9 +3,8 @@
 **Images (1920×1080), in this order:**
 1. `marketing/promo/patreon/post_front38_1920x1080.jpg` (Day reel thumbnail)
 2. `post_front38_scars_1920x1080.jpg`
-3. `post_front38_nemesis_1920x1080.jpg`
-4. `post_front38_medals_1920x1080.jpg`
-5. `post_front38_share_1920x1080.jpg`
+3. `post_front38_medals_1920x1080.jpg`
+4. `post_front38_share_1920x1080.jpg`
 
 ---
 
@@ -29,6 +28,6 @@ Dorian Lancegribko put his name down for the tanks. At dawn the sergeant read it
 
 **Behind the scenes (Field Post and up)**
 We rebuilt the Day 38 reel three times. The first version was a list of numbers and the tanks looked like parked props. The second drove a tank through the Concord trench, over the sandbags, which made no sense. The final one is the real story from the diaries, filmed on the game map: two men caught in the open, a tank stopped by a bundle of grenades, the crew washing the tracks at night. We also found that the side view of the Eisenwurm had tracks that did not move, so those are fixed in the game now.
-The scar figure is our own basic soldier sprite painted black, and every dot is a real shot from the diaries. The nemesis picture above is an illustration: the first real rivalries had not been sworn yet when we made it.
+The scar figure is our own basic soldier sprite painted black, and every dot is a real shot from the diaries.
 
 Thank you to everyone who keeps the front fed. Play free: mudandiron.app

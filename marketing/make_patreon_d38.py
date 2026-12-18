@@ -110,7 +110,7 @@ def share():
     for i, s in enumerate(lines):
         txt(d, 128, 44 + i * 8, s, font(8), P["pale"])
     txt(d, 128, 125, "MUD AND IRON", font(8, True), P["gold"])
-    card = Image.open(os.path.join(SHOTS, "_sebs.c__share.png")).convert("RGB").crop((0, 170, 1080, 1650))
+    card = Image.open(os.path.join(SHOTS, "_sebs.c__share.png")).convert("RGB").crop((0, 0, 1080, 1650))
     sc = 1000 / card.height
     card = card.resize((int(card.width * sc), 1000), Image.LANCZOS)
     pastes = []
@@ -151,4 +151,3 @@ if __name__ == "__main__":
     scars()
     medals()
     share()
-    nemesis()
