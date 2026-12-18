@@ -43,8 +43,8 @@ def head(d, title, sub):
 
 def foot(d, lines):
     for i, s in enumerate(lines):
-        txt(d, W / 2, 106 + i * 9, s, font(8), P["pale"], True)
-    txt(d, W / 2, 125, "MUD AND IRON", font(8, True), P["gold"], True)
+        txt(d, W / 2, 97 + i * 9, s, font(8), P["pale"], True)
+    txt(d, W / 2, 115, "MUD AND IRON", font(8, True), P["gold"], True)
 
 
 def finish(im, name, pastes=()):
@@ -73,9 +73,9 @@ def scars():
     head(d, "SCARS", "WHERE YOU WERE HIT. WHEN. BY WHOM.")
     foot(d, ["EVERY SHOT THAT HITS LEAVES A MARK.", "TAP THE SHOOTER TO OPEN HIS CARD."])
     card = Image.open(os.path.join(SHOTS, "_sebs.c__card.png")).convert("RGB").crop((40, 815, 960, 1415))
-    card = card.resize((int(card.width * 0.82), int(card.height * 0.82)), Image.LANCZOS)
+    card = card.resize((int(card.width * 0.72), int(card.height * 0.72)), Image.LANCZOS)
     pastes = []
-    paste_with_frame(pastes, card, (1920 - card.width) // 2, 316)
+    paste_with_frame(pastes, card, (1920 - card.width) // 2, 312)
     finish(im, "scars", pastes)
 
 
@@ -89,13 +89,14 @@ def medals():
     x0 = 34
     txt(d, x0 + cw * 1.5, 39, "WOUNDS", font(8, True), P["gold"], True)
     txt(d, x0 + cw * 4.5, 39, "KILLS", font(8, True), P["gold"], True)
-    for side, y0, lab, col in (("heg", 50, "HEG", P["grey"]), ("con", 86, "CON", P["yellow"])):
+    for i, n in enumerate(nums):
+        txt(d, x0 + i * cw + cw / 2, 49, n, font(8, True), P["white"], True)
+    for side, y0, lab, col in (("heg", 59, "HEG", P["grey"]), ("con", 87, "CON", P["yellow"])):
         txt(d, 4, y0 + 8, lab, font(8, True), col)
         for i, mid in enumerate(cols):
             med = Image.open(os.path.join(ROOT, "web/public/assets/medals/combat", f"{mid}-{side}.png")).convert("RGBA")
             im.paste(med, (x0 + i * cw + (cw - med.width) // 2, y0), med)
-            txt(d, x0 + i * cw + cw / 2, y0 + 23, nums[i], font(8, True), P["white"], True)
-    txt(d, W / 2, 126, "MUD AND IRON", font(8, True), P["gold"], True)
+    txt(d, W / 2, 117, "MUD AND IRON", font(8, True), P["gold"], True)
     finish(im, "medals")
 
 
@@ -109,12 +110,11 @@ def share():
              "STATS: DAYS,", "KILLS, WOUNDS,", "LEVEL, RAIDS,", "GENERATION."]
     for i, s in enumerate(lines):
         txt(d, 128, 44 + i * 8, s, font(8), P["pale"])
-    txt(d, 128, 125, "MUD AND IRON", font(8, True), P["gold"])
     card = Image.open(os.path.join(SHOTS, "_sebs.c__share.png")).convert("RGB").crop((0, 0, 1080, 1650))
-    sc = 1000 / card.height
-    card = card.resize((int(card.width * sc), 1000), Image.LANCZOS)
+    sc = 920 / card.height
+    card = card.resize((int(card.width * sc), 920), Image.LANCZOS)
     pastes = []
-    paste_with_frame(pastes, card, 60, 40)
+    paste_with_frame(pastes, card, 60, 80)
     finish(im, "share", pastes)
 
 
