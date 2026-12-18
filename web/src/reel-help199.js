@@ -36,7 +36,7 @@ export async function startHelp199Reel({ cam, life, soldiers, anims, tex }) {
   const C = cues(vo), END = vo.seconds;
   const tt = Object.fromEntries(script.lines.map((l) => [l[2], C.at(l[2])]));
   const sub = subtitles(vo);
-  const fx = transitions([[tt.need - 0.05, 'black', 0.35]]);
+  const fx = transitions([[1.38, 'flash'], [tt.need - 0.05, 'black', 0.35]]);
   life.debug.quiet?.(true);
   document.body.classList.add('reel');
   const style = document.createElement('style'); style.textContent = CSS; document.head.appendChild(style);
@@ -63,13 +63,13 @@ export async function startHelp199Reel({ cam, life, soldiers, anims, tex }) {
   const mm = {}; cs0.forEach((x) => { mm[x.y] = (mm[x.y] || 0) + 1; });
   const cMin = +Object.entries(mm).sort((a, b) => b[1] - a[1])[0][0];
   const cs = cs0.filter((x) => Math.abs(x.y - cMin) < 3).sort((a, b) => a.x - b.x);
-  const m = Math.floor(cs.length * 0.45), vic = cs.slice(m - 2, m + 2);
+  const m = Math.floor(cs.length * 0.45), vic = cs.slice(m - 1, m + 2);
   const posOf = (q) => (q?.sprite ? { x: q.sprite.x, y: q.sprite.y } : { x: q.x, y: q.y });
-  const VP = vic.map(posOf), TX = VP.reduce((a, q) => a + q.x, 0) / VP.length, TY = cMin - 54;
+  const VP = vic.map(posOf), TX = VP.reduce((a, q) => a + q.x, 0) / VP.length, TY = cMin - 130;   // tank stojí v zemi nikoho, daleko před valem Concordu (ne v zákopě)
   const fight = await makeFight({ anims, soldiers, tex });
-  const SHOTS = [0.4, 0.85, 1.3, 1.75];   // výstřely tanku; voják padá 0,3 s po výstřelu
+  const SHOTS = [0.3, 0.7, 1.1], HITS = [1.55, 1.9, 2.25], CUT = 1.4;   // záběr 1: tank střílí v zemi nikoho; střih (CUT) na vojáky Concordu, kteří padají
   vic.forEach((v, i) => {
-    const hit = SHOTS[i] + 0.3;
+    const hit = HITS[i];
     fight.puppet({ x: VP[i].x, y: VP[i].y, from: -2, to: tt.need + 1, hide: v, keys: [{ t0: -2, key: 'concord', dir: 'north' }, { t0: hit, key: 'concord', anim: 'die', dir: 'north', fps: 9 }, { t0: hit + 0.9, key: 'concord', anim: 'lying-wounded', dir: 'north', fps: 1 }] });
   });
   const tank = new Sprite(Texture.EMPTY); tank.anchor.set(0.5, 0.5); tank.visible = false;
@@ -78,7 +78,7 @@ export async function startHelp199Reel({ cam, life, soldiers, anims, tex }) {
   loadTexture('/assets/props/tank_heg_front.png').then((t) => { still = t; });
   const attach = () => { const L = fight.layer(); if (L && !tank.parent) { L.addChild(fxg, tank); tank.zIndex = TY; fxg.zIndex = 100000; } };
   const slam = (el, t, a, b, from = 1.25) => { const k = clamp01((t - a) / 0.22), o = t < b ? 1 : 0; el.style.opacity = (t >= a ? 1 : 0) * o; el.style.transform = `scale(${(1 + (from - 1) * (1 - easeOut(k))).toFixed(3)})`; };
-  const SFX = [[0.55, 'boomv', 0.5], [1.15, 'boomv', 0.5], [1.75, 'boomv', 0.5], [2.35, 'boomv', 0.5], [tt.die, 'bell', 0], [tt.need, 'stamp', 0], [tt.comment + 0.7, 'reveal', 0], [tt.comment + 1.35, 'reveal', 0], [tt.comment + 2.0, 'reveal', 0], [tt.role, 'medal', 0], [tt.send, 'reveal', 0], [tt.pick, 'bell', 0], [END - 1.3, 'end', 0]];
+  const SFX = [[0.3, 'boomv', 0.5], [0.7, 'boomv', 0.5], [1.1, 'boomv', 0.5], [1.55, 'stamp', 0], [1.9, 'stamp', 0], [2.25, 'stamp', 0], [tt.die, 'bell', 0], [tt.need, 'stamp', 0], [tt.comment + 0.7, 'reveal', 0], [tt.comment + 1.35, 'reveal', 0], [tt.comment + 2.0, 'reveal', 0], [tt.role, 'medal', 0], [tt.send, 'reveal', 0], [tt.pick, 'bell', 0], [END - 1.3, 'end', 0]];
 
   function frame(t) {
     const f = fx(t);
@@ -86,16 +86,18 @@ export async function startHelp199Reel({ cam, life, soldiers, anims, tex }) {
     const mapOn = t < tt.need - 0.02;
     if (game) { game.style.visibility = mapOn ? 'visible' : 'hidden'; game.style.filter = `sepia(0.25) brightness(0.85) contrast(1.1) saturate(0.85)`; }
     $('#h199-art').style.visibility = mapOn ? 'hidden' : 'visible';
-    cam.set(TX, cMin - 24, 4.6);
+    if (t < CUT) cam.set(TX, TY + 12, 5); else cam.set(TX, cMin - 16, 5);
     // tank: pás snímků střelby (9 snímků), výstřel = ústí a kouř; dopady prachu u vojáků
     const sh = SHOTS.findIndex((a) => t >= a && t < a + 0.45);
     if (strip) { tank.texture = strip[sh >= 0 ? Math.min(8, Math.floor((t - SHOTS[sh]) * 20)) : 0]; tank.visible = mapOn; } else if (still) { tank.texture = still; tank.visible = mapOn; }
     tank.position.set(TX, TY); fxg.clear();
-    SHOTS.forEach((a, i) => {
+    HITS.forEach((_, i) => {
+      const ha = t - HITS[i]; if (ha >= 0 && ha < 0.9) { fxg.circle(VP[i].x, VP[i].y - 10 + ha * 4, 3 + ha * 12).fill({ color: 0x6b6152, alpha: 0.55 * (1 - ha / 0.9) }); if (ha < 0.12) fxg.circle(VP[i].x, VP[i].y - 12, 9).fill({ color: 0xe3d9c3, alpha: 0.9 }); }
+    });
+    SHOTS.forEach((a) => {
       const age = t - a; if (age < 0 || age > 1.2) return;
       fxg.circle(TX + age * 3, TY + 30 + age * 14, 4 + age * 9).fill({ color: 0xc4b8a0, alpha: 0.5 * (1 - age / 1.2) });
       if (age < 0.15) fxg.circle(TX, TY + 28, 7 * (1 - age / 0.15) + 2).fill({ color: 0xd98f3f, alpha: 0.9 });
-      const ha = t - (a + 0.3); if (ha >= 0 && ha < 0.9) { fxg.circle(VP[i].x, VP[i].y - 10 + ha * 4, 3 + ha * 12).fill({ color: 0x6b6152, alpha: 0.55 * (1 - ha / 0.9) }); if (ha < 0.12) fxg.circle(VP[i].x, VP[i].y - 12, 9).fill({ color: 0xe3d9c3, alpha: 0.9 }); }
     });
     if (mapOn) art.draw(t, tt, END); else art.draw(t, tt, END);
     paint({ ...f, black: Math.max(f.black, t > END - 0.6 ? clamp01((t - END + 0.6) / 0.5) : 0) }, 0);
