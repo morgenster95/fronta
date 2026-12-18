@@ -1,22 +1,17 @@
-**Title:** Day 39: What is new on your soldier card
+**Title:** Day 39: Behind the lines, and a new update on the way
 
 **Image:** post_front39_1920x1080.jpg  (video: reel_front39.mp4)
 
-Day 39 on the front, and today's reel shows what changed on your soldier card.
+Day 39 is done. 84 Hegemony and 115 Concord soldiers fell, and 2,811 still hold the line.
 
-**What you will see in the video**
-- A Concord rifleman fires. A Hegemony soldier goes down, hit in the leg.
-- That wound is now written on his card: where, which day, and who shot him.
-- A bad wound can make a nemesis. His is Bastian Tylerjohnlas, the rifleman who shot him today.
-- New battle medals for wounds survived (2, 5, 10) and for kills (3, 6, 10), bronze, silver and gold, for both sides.
-- Your card can now be shared. Open it, tap Share, and show your friends the front.
+Quick word from me, because this is the part you do not see in the reel.
 
-**Today's numbers**
-- 84 Hegemony and 115 Concord soldiers fell.
-- 2,811 hold the line: 1,355 Hegemony, 1,456 Concord.
+The last days were about the soldier himself. Wounds now leave scars on his card, a bad hit can make a nemesis, there are new medals, and you can share your card. But that was the small part. I am still working on the mechanics underneath: how fast the front moves, who gets hit, how a soldier's story builds up day after day. Some of it I change, test, and throw away. You only see what survives.
+
+The next big update will be **squads**. A small group of friends, on the same side, fighting side by side. The idea is simple: if you want to be next to your friends, you should be. Your squad gets its own emblem, a diary, and a wall for the ones who fell. When the whole squad stands together, they raise a flag. I am drawing the emblems now, and the first ones already look good on the map. No date yet. I would rather get it right than get it fast.
 
 **Behind the scenes (Field Post)**
-The hit on the map is the real in-game animation. The scars, the nemesis line and both share cards on screen come from real cards in the game. We picked soldiers whose wounds happened today, so the story in the video is true to the front.
+Squads are the hardest thing I have added so far, because the front has to stay fair. Nobody gets a free win for having more friends. I am testing a small bonus for soldiers who stand together, and I will check it in many simulated days before it goes live. If you have ideas for squads, tell me. Your ideas on Discord already shaped the plan.
 
 Thank you to everyone who keeps the front fed. Your ribbons, stars and dogs are on your cards.
 
