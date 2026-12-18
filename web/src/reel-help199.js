@@ -24,7 +24,7 @@ const CSS = `${BASE}${FX_CSS}
 .h199-badges img { width: 116px; image-rendering: pixelated; display: block; }
 #h199-you { position: absolute; font-family: 'Silkscreen', monospace; font-size: 26px; color: #0e0d0c; background: #e3d9c3; padding: 3px 10px; opacity: 0; box-shadow: 4px 4px 0 #0e0d0c; }
 `;
-const SPAWN = [[16, 0.7, 'HEGEMONY', '@you'], [34, 1.35, 'CONCORD', '@your_friend'], [88, 2.0, 'HEGEMONY', '@anyone']];
+const SPAWN = [[16, 0.7, 'HEGEMONY', '@you'], [34, 1.35, 'CONCORD', '@your_friend'], [78, 2.0, 'HEGEMONY', '@anyone']];
 
 export async function startHelp199Reel({ cam, life, soldiers, anims, tex }) {
   let vo = files['../../marketing/reels/help199.vo.json'];
@@ -128,7 +128,7 @@ export async function startHelp199Reel({ cam, life, soldiers, anims, tex }) {
     bub.style.opacity = on ? 1 : 0;
     slam($('#h199-t4'), t, tt.role + 0.05, tt.send - 0.1);
     $('#h199-bd').style.opacity = t >= tt.role + 0.15 && t < tt.send - 0.1 ? 1 : 0;
-    [[qImg, planeImg], [qImg, tankImg], [qImg, medicImg]].forEach(([q, r], i) => { $('#h199-b' + i).src = t >= tt.role + 0.9 + i * 0.35 ? r : q; });
+    [[qImg, planeImg], [qImg, tankImg], [qImg, medicImg]].forEach(([q, r], i) => { $('#h199-b' + i).src = t >= tt.role + 0.5 + i * 0.3 ? r : q; });
     slam($('#h199-t5'), t, tt.send + 0.05, tt.pick - 0.1);
     $('#h199-you').style.opacity = t >= tt.send && t < tt.pick - 0.2 ? 1 : 0; $('#h199-you').style.left = '12%'; $('#h199-you').style.top = '47%';
     slam($('#h199-t6'), t, tt.pick + 0.05, END - 1.2, 1.2);

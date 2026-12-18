@@ -55,7 +55,7 @@ export async function makeHelpScenes() {
   const put = (c, cx, foot) => { if (!feet.has(c)) feet.set(c, footOf(c)); g.drawImage(c, Math.round(cx - c.width / 2), Math.round(foot - feet.get(c))); };
   const px = (col, x, y, w = 1, h = 1) => { g.fillStyle = col; g.fillRect(x, y, w, h); };
   const plate = (x, dead) => { px(P.ink, x - 7, 88, 15, 7); px(dead ? P.mud0 : P.mud3, x - 6, 89, 13, 5); if (!dead) { px(P.pale, x - 4, 90, 9, 1); px(P.bone, x - 4, 92, 6, 1); } else { px(P.mud1, x - 4, 91, 9, 1); } };
-  const flash = (x, y, a) => { if (a <= 0) return; const r = Math.round(4 + 10 * (1 - a)); g.globalAlpha = a; px(P.white, x - 1, y - r * 2, 3, r * 2); px(P.pale, x - 4, y - 14, 9, 3); g.globalAlpha = 1; };
+  const flash = (x, y, a) => { if (a <= 0) return; const r = 3 + Math.round(10 * (1 - a)); for (let k = 0; k < 8; k++) { const ang = k * Math.PI / 4; px(k % 2 ? P.pale : P.white, Math.round(x + Math.cos(ang) * r) - 1, Math.round(y - 14 + Math.sin(ang) * r), 2, 2); } };
   const flag = (x, y, col) => { px(P.ink, x - 1, y, 3, 48); px(P.pale, x, y, 1, 48); px(P.ink, x + 2, y, 19, 13); px(col, x + 3, y + 1, 17, 11); px(P.pale, x + 9, y + 3, 5, 7); px(P.ink, x + 11, y + 4, 1, 5); };
 
   // tt = časy ukazatelů hlasu; t = sekundy od začátku
@@ -82,7 +82,7 @@ export async function makeHelpScenes() {
         const dur = 1.3, p = clamp01((t - s) / dur), cx = 100 - (100 - x) * p;
         put(p < 1 ? at(heg.walk, t * 8) : at(heg.idle, t * 4), cx, 148);
       }
-      const spawns = [[16, tt.comment + 0.7], [34, tt.comment + 1.35], [88, tt.comment + 2.0]];
+      const spawns = [[16, tt.comment + 0.7], [34, tt.comment + 1.35], [78, tt.comment + 2.0]];
       for (const [x, s] of spawns) { if (t < s) continue; put(at(heg.idle, t * 4 + x), x, 148); flash(x, 130, 1 - (t - s) / 0.35); }
     } else {
       // dvojice: „ty“ vlevo (jmenovka), prázdné místo vedle něj, letí zpráva
