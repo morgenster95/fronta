@@ -345,6 +345,14 @@ export function startReel({ name, app, cam, life, map, theme, soldiers, ui, tick
       window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
     });
   }
+  if (name === 'front39') {
+    // Day reel Day 39 (18. 12.): novinky na kartě (zásah, jizvy, nemesis, medaile, sdílení) a ztráty (reel-front39.js)
+    return import('./reel-front39.js').then(async ({ startDay39Reel }) => {
+      await startDay39Reel({ cam, life, map, theme, soldiers, tex, anims });
+      const frame = window.__reel.frame;
+      window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
+    });
+  }
   if (name === 'front38') {
     // Day reel Day 38 (17. 12.): tanky vyjely, zabití, ztráty, počty, výzva na kartě (reel-front38.js)
     return import('./reel-front38.js').then(async ({ startDay38Reel }) => {

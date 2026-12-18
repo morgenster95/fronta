@@ -1,0 +1,51 @@
+{
+ "seconds": 40,
+ "auto": true,
+ "drums": [
+  "day",
+  [],
+  "fell"
+ ],
+ "lines": [
+  [
+   0.3,
+   "Day thirty-nine. Look what is new on the front.",
+   "day"
+  ],
+  [
+   0,
+   "A Concord rifleman takes a shot. A Hegemony soldier goes down.",
+   "shot"
+  ],
+  [
+   0,
+   "Now every wound stays on the soldier's card. Where, when, and who shot him.",
+   "card"
+  ],
+  [
+   0,
+   "A bad wound can make a nemesis. His is Bastian Tylerjohnlas.",
+   "nem"
+  ],
+  [
+   0,
+   "There are new medals too, for wounds survived and for kills.",
+   "medals"
+  ],
+  [
+   0,
+   "And you can share your card. Open it, and tap Share.",
+   "share"
+  ],
+  [
+   0,
+   "Show your friends the front.",
+   "cta"
+  ],
+  [
+   0,
+   "Eighty-four Hegemony soldiers fell today. One hundred fifteen from Concord.",
+   "fell"
+  ]
+ ]
+}

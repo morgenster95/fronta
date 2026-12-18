@@ -1,0 +1,46 @@
+{
+ "label": 39,
+ "fell": [
+  84,
+  115
+ ],
+ "strength": [
+  1355,
+  1456
+ ],
+ "hit": [
+  265,
+  347
+ ],
+ "heroes": {
+  "victim": "jennyschrader",
+  "nemesis": "tylerjohnlaster",
+  "medals": "_sebs.c_"
+ },
+ "scars": [
+  [
+   "LEG",
+   39,
+   "Bastian Tylerjohnlas"
+  ],
+  [
+   "FACE",
+   38,
+   "Pavel Potato"
+  ],
+  [
+   "ARM",
+   32,
+   "Benedikt Zgz"
+  ],
+  [
+   "NECK",
+   31,
+   "Isidor Jacobflamber"
+  ]
+ ],
+ "nemesis": "Bastian Tylerjohnlas",
+ "nemDay": 39,
+ "who": "MAREK JENNYSCHRADE · HEGEMONY",
+ "hitPart": "LEG"
+}
