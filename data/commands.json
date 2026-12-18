@@ -1207,5 +1207,8 @@
   {"id": "backfill-marks-1217", "cmd": "backfillMarks", "_note": "jizvy na kartě ze zápisů Shot by (17. 12.)"},
   {"id": "award-combat-medals-1217", "cmd": "awardCombatMedals", "_note": "bojové medaile hned po nasazení, ne až v ranních novinách (17. 12.)"},
   {"id": "fix-wound-parts-1218", "cmd": "fixWoundParts", "_note": "uživatel 18. 12.: zápisy ošetření/uzdravení neseděly s místem zásahu (škrábnutí hlavy, zahojila se ruka); jen jedno slovo ve větách s místem zranění"},
-  {"id": "fix-head-d40-pilot", "cmd": "fixHead", "day": 40, "old": "Where the machine guns sleep", "h": "The army's eyes", "_note": "uživatel 18. 12.: nadpis nesouhlasil s textem o očích armády"}
+  {"id": "fix-head-d40-pilot", "cmd": "fixHead", "day": 40, "old": "Where the machine guns sleep", "h": "The army's eyes", "_note": "uživatel 18. 12.: nadpis nesouhlasil s textem o očích armády"},
+  {"id": "support-wyatthohbein-20261218", "cmd": "support", "handle": "wyatthohbein", "_note": "Patreon Officers' Mess (2026-12-18)"},
+  {"id": "star-wyatthohbein-20261218", "cmd": "star", "handle": "wyatthohbein"},
+  {"id": "dog-wyatthohbein-20261218", "cmd": "dog", "handle": "wyatthohbein"}
 ]
