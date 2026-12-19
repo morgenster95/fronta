@@ -465,6 +465,14 @@ export function startReel({ name, app, cam, life, map, theme, soldiers, ui, tick
       window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
     });
   }
+  if (name === 'doom') {
+    // „Tohle byl náš Doomsday“ (19. 12.): krátká verze plynového reelu z Day 33 (146 padlých, 127 s maskou, plyn jen nad Hegemonií), jen pro uživatele (reel-doom.js)
+    return import('./reel-doom.js').then(async ({ startDoomReel }) => {
+      await startDoomReel({ cam, life, map, theme, soldiers, tex, anims });
+      const frame = window.__reel.frame;
+      window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
+    });
+  }
   if (name === 'gas') {
     // Plynový poplach (30. 11.): oblak přes obě fronty, maska, výzva MASK (reel-gas.js)
     return import('./reel-gas.js').then(async ({ startGasReel }) => {
