@@ -172,8 +172,7 @@ export async function makeDay40Scenes() {
   }
   const LOCO_RIGHT = 900, GAP = 2, trainParts = []; // [sprite, střed x]; vozy na sebe navazují (každý končí 2 px před předchozím)
   let edge = LOCO_RIGHT;
-  for (const spr of [R.locoS, R.wagS, R.boxS, R.boxS, R.flatS]) { const cx = edge - spr.width / 2; trainParts.push([spr, cx]); edge -= spr.width + GAP; }
-  const flatX = trainParts[trainParts.length - 1][1];
+  for (const spr of [R.locoS, R.wagS, R.boxS, R.boxS, R.boxS]) { const cx = edge - spr.width / 2; trainParts.push([spr, cx]); edge -= spr.width + GAP; }
   const railScene = (t, o = {}) => {
     g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.imageSmoothingEnabled = false; feet.clear();
     const cam = o.cam ?? 0;
@@ -183,10 +182,6 @@ export async function makeDay40Scenes() {
     for (const [spr, cx] of trainParts) put(spr, X(cx), RY + 2);
     // závěje přes kola: bílé hrbolky před sprity
     for (let x = 0; x < WW; x++) { const hgt = 3 + Math.round(3 * vnoise(x / 6, 21, 15)); for (let y = 0; y < hgt; y++) { const sx = X(x); if (sx < -1 || sx > W) continue; px(y === hgt - 1 ? P.white : (hash(x, y, 16) > 0.5 ? P.pale : P.bone), sx, RY + 3 - y); } }
-    // hlídka na plošinovém voze (zrno hlídá Hegemonie): pytlový val s kulometem, vlajka, dva vojáci jdou po pytlích tam a zpět
-    const top = RY + 2 - 44, fx0 = X(flatX);
-    put(R.sandbag, fx0 + 40, top + 1); put(R.flag, fx0 - 56, top + 2);
-    for (const [ph, sp] of [[0, 9], [2.1, 7]]) { const span = 70, u = ((t * sp + ph * 20) % (span * 2)), fwd = u < span, xx = fwd ? u : span * 2 - u, fr = Math.floor(t * 8) % R.walkE.length; put((fwd ? R.walkE : R.walkW)[fr], fx0 - 50 + xx - (xx > 76 ? 0 : 0), top + 2); }
     // tendr a lokomotiva: pára z komína a z kopule (stoupá a rozplývá se, nezastaví)
     smoke(t, X(trainParts[0][1]) + 52, RY - 70, 7, 10); smoke(t + 0.5, X(trainParts[0][1]) - 8, RY - 64, 5, 7);
     // semafor se zvednutým ramenem (červená) před lokomotivou
