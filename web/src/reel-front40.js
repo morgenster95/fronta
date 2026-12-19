@@ -12,8 +12,9 @@ const CSS = `${BASE}${FX_CSS}
 #f40-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; opacity: 0; }
 .f40 { position: absolute; text-align: center; font-family: 'Silkscreen', monospace; color: #e3d9c3; text-shadow: 5px 5px 0 #0e0d0c; opacity: 0; }
 .f40 .row { display: flex; justify-content: center; gap: 28px; }
-.f40 .col { background: rgba(14,13,12,0.82); border-bottom: 6px solid currentColor; padding: 12px 18px 10px; min-width: 200px; }
-.f40 .col b { display: block; font-size: 120px; line-height: 1; font-weight: 400; } .f40 .col small { display: block; font-size: 22px; letter-spacing: 0.08em; color: #c9b99a; margin-top: 4px; }
+.f40 .col { background: rgba(14,13,12,0.82); border-bottom: 6px solid currentColor; padding: 12px 14px 10px; min-width: 190px; }
+.f40 .col b { display: block; font-size: 92px; line-height: 1; font-weight: 400; } #f40-army .col b { font-size: 64px; } #f40-army .col { min-width: 150px; } #f40-army .row { gap: 16px; }
+.f40 .col small { display: block; font-size: 22px; letter-spacing: 0.08em; color: #c9b99a; margin-top: 4px; }
 .f40 .cap { font-size: 34px; margin-bottom: 12px; background: rgba(14,13,12,0.82); display: inline-block; padding: 4px 14px; }
 .f40 .big { font-size: 46px; line-height: 1.1; background: rgba(14,13,12,0.9); border: 4px solid #c9c26a; color: #c9c26a; padding: 16px; }
 .f40 .bub { display: inline-block; background: #e3d9c3; color: #0e0d0c; border: 6px solid #0e0d0c; padding: 10px 18px; font-size: 30px; line-height: 1.15; text-shadow: none; white-space: nowrap; }
