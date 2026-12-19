@@ -2066,3 +2066,27 @@ test('Pals: založení, vstup kódem, odchod s čekáním, velení, zeď padlýc
   const pub = P.publicPals(st.pals.list[0]);
   assert.ok(!('hash' in pub) && !('code' in pub));
 });
+
+test('Pals: příkazy z webu (runCmd) a pozvánka P3-KÓD', async () => {
+  const P = await import('./pals.js');
+  const st = emptyState(theme);
+  enlist(st, 3, 'pc_');
+  const [a, b, c] = st.soldiers; b.faction = a.faction; c.faction = a.faction;
+  st.day = 20;
+  assert.equal(P.runCmd(st, a.handle, 'create|Iron Pals|closed:19').ok, true);
+  const created = P.palsOf(st, a.handle);
+  assert.ok(created && !created.open);
+  assert.equal(P.runCmd(st, b.handle, 'join|invite|XX:20').reason, 'code');
+  const inv = P.inviteOf(created.id, 'ABCDE12345');
+  assert.deepEqual(P.parseInvite(inv.toLowerCase()), { id: created.id, code: 'ABCDE12345' });
+  assert.equal(P.runCmd(st, b.handle, 'join|' + created.id + '|:20').reason, 'code', 'zavřené družstvo jde jen s kódem');
+  assert.equal(P.runCmd(st, b.handle, 'leave:15').reason, 'stale', 'starý příkaz neplatí');
+  const r2 = P.setOpen(st, a.handle, false);
+  assert.ok(r2.invite && r2.invite.startsWith(created.id.toUpperCase() + '-'));
+  assert.ok(P.runCmd(st, b.handle, `join|invite|${r2.invite}:20`).ok);
+  assert.ok(P.runCmd(st, a.handle, 'open|1:20').ok);
+  assert.ok(P.runCmd(st, c.handle, `join|${created.id}|:20`).ok, 'otevřené družstvo podle id');
+  assert.equal(P.runCmd(st, c.handle, 'kick|' + a.handle + ':20').reason, 'notleader');
+  assert.ok(P.runCmd(st, a.handle, 'kick|' + c.handle + ':20').ok);
+  assert.equal(P.runCmd(st, a.handle, 'zzz:20').reason, 'op');
+});

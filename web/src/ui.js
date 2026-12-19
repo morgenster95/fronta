@@ -1,7 +1,8 @@
 // DOM vrstva: počty, hledání @handle, karta vojáka se služebním záznamem, panel „Enlist“, sdílení.
 import { drawTierFrame, FRAME_M, FRAME_MONTHS } from './patron-frame.js';
 import { shardOf } from '../../engine/roster.js';
-import { startClaim, sendTransfer, sendMove, sendTankWish, sendLetter, sendSignup, sendStance, signInAsOwner, myAccount, signOutHere, signInHere, warmAuth } from './claim.js';
+import { palsUiOn, openPals } from './pals-ui.js';
+import { startClaim, sendPals, sendTransfer, sendMove, sendTankWish, sendLetter, sendSignup, sendStance, signInAsOwner, myAccount, signOutHere, signInHere, warmAuth } from './claim.js';
 import { shareCard } from './share.js';
 import { paperTexture, tornClip } from './paper.js';
 import { initValley } from './valley.js';
@@ -389,6 +390,7 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
     $('card-transfer').hidden = true;
     $('card-move').hidden = true;
     $('card-tank').hidden = true;
+    $('card-pals').hidden = true;
     $('card-transfer-box').hidden = true;
     $('card-transfer-box').innerHTML = '';
     $('card-account').hidden = true;
@@ -402,6 +404,7 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
     $('card-transfer').onclick = () => openTransfer(s, rec);
     $('card-move').onclick = () => openMove(s, rec);
     $('card-tank').onclick = () => openTank(s, rec);
+    $('card-pals').onclick = () => openPals({ s, roster, soldiers, box: $('card-transfer-box'), esc, toast, signInAsOwner, sendPals });
     drawPortrait(s, rec.frame); // rámeček patrona je ve shardu (načte se s kartou)
     $('card-tank').textContent = tankWished(s, rec) ? 'Tank seat requested \u2713' : 'Request a tank seat';
     $('card-unit').textContent = rec.lead ? `${rec.unit} · ${rec.lead}` : rec.unit; // 11. 12.: „leads the 2nd Squad“
@@ -557,6 +560,7 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
     if (h) house.setMe(h); // přihlášený hráč: jeho rod (pamětní listina „My house“, žebříčky „You“)
     $('card-transfer').hidden = !(s.claimed && s.archetype?.id !== 'officer' && !s.archetype?.special && h && h === s.handle); // 16. 12.: pilot a tankista se převelet nedají (engine requestTransfer), tlačítko by tiše selhalo
     $('card-move').hidden = !(s.claimed && s.status !== 4 && h && h === s.handle);
+    $('card-pals').hidden = !(palsUiOn() && s.status !== 4 && (new URLSearchParams(location.search).get('palsui') !== 'live' || (s.claimed && h && h === s.handle))); // 19. 12.: družstva jen v DEV náhledu (?palsui=1)
     $('card-tank').hidden = !(roster.tankWishOn && s.claimed && s.status !== 4 && h && h === s.handle && !['officer', 'pilot', 'tanker'].includes(s.archetype?.id)); // 16. 12.: čekárna tankistů (jen žádost, voják zůstává ve své roli) // status je číslo (4 = padl): dřív porovnání s textem tlačítko skrylo vždy
     // dopis domů: jen majitel, jednou za den (denně znovu; kdo ho neodešle, buff nemá)
     const L = $('card-letter'), mine = !!(h && h === s.handle && s.status !== 4); // status je číslo: 0 na linii, 1 raněn, 2 nezvěstný, 3 zajat, 4 padl

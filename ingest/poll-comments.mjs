@@ -19,7 +19,8 @@ import { addTankApp, wishTank } from '../engine/tank.js';
 import { addEntry } from '../engine/soldier.js';
 import { grantDog, revokeDog, renameDog } from '../engine/dog.js';
 import { awardCombatMedals } from '../engine/house.js';
-import { createPals, joinPals, leavePals, kickPals, passLead, setOpen, renamePals } from '../engine/pals.js';
+import { createPals, joinPals, leavePals, kickPals, passLead, setOpen, renamePals, runCmd as palsRun } from '../engine/pals.js';
+import { createHash } from 'node:crypto';
 import { awardFirstThousand, inheritMedals, switchFaction, grantSupport, grantStar, revokeStar, rewriteSupport, rewriteMine, backfillKills, backfillMarks, fixWoundParts, linkSupport, grantTitle, lateVote, applyComment, parseComment, requestTransfer, moveToFriend, applyTransfers, parseRole, wishRole, roleReply, findOwnSoldier, TAKEN } from '../engine/roster.js';
 import { volunteer, raidReply } from '../engine/valley.js';
 import { wiringReturns, joinWiring } from '../engine/wiring.js';
@@ -672,6 +673,22 @@ async function main() {
       if (typeof p.tankWish === 'string' && /^(ON|OFF):\d{1,5}$/.test(p.tankWish) && s.tankWishSeen !== p.tankWish && s.status !== 'fallen') {
         s.tankWishSeen = p.tankWish;
         console.log(`🛡 tank (web) @${s.handle} ${p.tankWish}: ${wishTank(state, s, p.tankWish.startsWith('ON'))}`);
+      }
+      // družstva hráčů z webu (19. 12., Pals, engine/pals.js; pravidla Firestore zatím pole palsCmd nepovolují, takže spí): „op|…:den“, každý příkaz se vyřídí jednou.
+      // Ve veřejném stavu je jen otisk příkazu (v příkazu může být kód pozvánky); odpověď a kód pozvánky jdou do SOUKROMÉHO profilu hráče (palsReply, palsInvite).
+      if (typeof p.palsCmd === 'string' && p.palsCmd.length <= 80 && s.status !== 'fallen') {
+        const seen = createHash('sha256').update(p.palsCmd).digest('hex').slice(0, 12);
+        if (s.palsSeen !== seen) {
+          s.palsSeen = seen;
+          const r = palsRun(state, s.handle, p.palsCmd);
+          console.log(`👥 pals (web) ${r.op} @${s.handle}: ${r.ok ? 'ok' : r.reason}`);
+          if (db && !process.env.DRY_RUN) {
+            const { FieldValue } = await import('firebase-admin/firestore');
+            const upd = { palsReply: `${r.op}:${r.ok ? 'ok' : r.reason}${r.days ? `:${r.days}` : ''}:${state.day}` };
+            if (r.invite) upd.palsInvite = r.invite; else if (r.ok && ['open', 'leave', 'kick'].includes(r.op)) upd.palsInvite = FieldValue.delete();
+            await db.collection('profiles').doc(d.id).set(upd, { merge: true }).catch((e) => console.warn('pals reply:', e.message));
+          }
+        }
       }
       // dobrovolník na výpravu z webu (tlačítko Volunteer), platí jen pro právě otevřenou výpravu
       if (typeof p.volunteer === 'string' && p.volunteer === state.valley?.open?.id) console.log(`⚑ výprava (web) @${s.handle}: ${volunteer(state, theme, s, 'web').reason}`);
