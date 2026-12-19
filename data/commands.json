@@ -1210,5 +1210,11 @@
   {"id": "fix-head-d40-pilot", "cmd": "fixHead", "day": 40, "old": "Where the machine guns sleep", "h": "The army's eyes", "_note": "uživatel 18. 12.: nadpis nesouhlasil s textem o očích armády"},
   {"id": "support-wyatthohbein-20261218", "cmd": "support", "handle": "wyatthohbein", "_note": "Patreon Officers' Mess (2026-12-18)"},
   {"id": "star-wyatthohbein-20261218", "cmd": "star", "handle": "wyatthohbein"},
-  {"id": "dog-wyatthohbein-20261218", "cmd": "dog", "handle": "wyatthohbein"}
+  {"id": "dog-wyatthohbein-20261218", "cmd": "dog", "handle": "wyatthohbein"},
+  {
+    "id": "world-frostRails-20261219",
+    "cmd": "worldTopic",
+    "topic": "frostRails",
+    "_note": "uživatel 19. 12.: text Wraye z Port Ember (sníh zavřel trať z Korsku, ponorky v Nordhaven Sound); jen Wray, bez vůdců; vyjde v novinách 19. 12. 13:00 UTC, jednou"
+  }
 ]

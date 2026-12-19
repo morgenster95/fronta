@@ -92,7 +92,7 @@ export function worldNews(state, theme, story, day, { weather, events = [], news
     const part = (w) => pickVaried(rand, K[w].t.map((x) => [x, 1]), hk, tk);
     state.worldSeen = hk.seen.slice(-260);
     const bk = pickVaried(rand, W.datelines.wray.map((x) => [x, 1]), hk, tk);
-    if (K.only) return { day, kind: 'world', routine: true, topic, who: K.only, by: `${WHO_NAME[K.only]} · reported by Tomas Wray · ${bk}`, ...(() => { const text = part(K.only); return { h: pickHead(K[K.only].h, text, K.only), text }; })() }; // 7. 12. (uživatel): po výbuchu jen president Concordu (smutek)
+    if (K.only) return { day, kind: 'world', routine: true, topic, who: K.only, by: K.only === 'wray' ? `${WHO_NAME.wray} · ${K.dateline || bk}` : `${WHO_NAME[K.only]} · reported by Tomas Wray · ${bk}`, ...(() => { const text = part(K.only); return { h: pickHead(K[K.only].h, text, K.only), text }; })() }; // 7. 12. (uživatel): po výbuchu jen president Concordu (smutek)
     return { day, kind: 'world', routine: true, topic, who, by: `${WHO_NAME.wray} · ${bk}`, ...(() => { const text = `${part('vane')} ${part('hale')} ${part('wray')}`; return { h: pickHead(K.wray.h, text, 'wray'), text }; })() };
   }
   if (topic === 'kharsun') { // jedna zpráva ze tří dílů: maršál přijímá jednání, Hale odpovídá Zahranem, Wray hlásí nepokoje na jihu
