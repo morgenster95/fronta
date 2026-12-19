@@ -1,41 +1,13 @@
 {
  "seconds": 13,
  "auto": true,
- "drums": [
-  "this",
-  [],
-  "join"
- ],
+ "drums": ["this", [], "pick"],
  "lines": [
-  [
-   0.3,
-   "This was our Doomsday.",
-   "this"
-  ],
-  [
-   0,
-   "Hegemony Mask, or Concord Mask?",
-   "pick"
-  ],
-  [
-   0,
-   "Gas rolled over the Hegemony trenches.",
-   "roll"
-  ],
-  [
-   0,
-   "One hundred forty-six died.",
-   "died"
-  ],
-  [
-   0,
-   "One hundred twenty-seven lived because they commented MASK.",
-   "lived"
-  ],
-  [
-   0,
-   "Join before it comes again.",
-   "join"
-  ]
+  [0.3, "This was our Doomsday.", "this"],
+  [0, "Gas rolled over the Hegemony trenches.", "roll"],
+  [0, "One hundred forty-six died.", "died"],
+  [0, "One hundred twenty-seven lived because they commented MASK.", "lived"],
+  [0, "Join before it comes again.", "join"],
+  [0, "Hegemony Mask, or Concord Mask?", "pick"]
  ]
 }

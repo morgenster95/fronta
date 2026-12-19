@@ -1,0 +1,42 @@
+{
+ "seconds": 15.5,
+ "voice": "en-GB-RyanNeural",
+ "lines": [
+  [
+   0.3,
+   1.05,
+   "This was our Doomsday.",
+   "this"
+  ],
+  [
+   1.6,
+   1.82,
+   "Gas rolled over the Hegemony trenches.",
+   "roll"
+  ],
+  [
+   3.67,
+   1.53,
+   "One hundred forty-six died.",
+   "died"
+  ],
+  [
+   5.45,
+   2.67,
+   "One hundred twenty-seven lived because they commented MASK.",
+   "lived"
+  ],
+  [
+   8.37,
+   1.35,
+   "Join before it comes again.",
+   "join"
+  ],
+  [
+   9.97,
+   2.11,
+   "Hegemony Mask, or Concord Mask?",
+   "pick"
+  ]
+ ]
+}
