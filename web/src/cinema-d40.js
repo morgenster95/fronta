@@ -230,8 +230,8 @@ export async function makeDay40Scenes() {
       // záplava sněhu podél tratě východně od vlaku
       for (let i = 0; i < 70; i++) { const u2 = stopU + hash(i, 1, 50) * 0.18, [sx, sy] = alongRoute(rails, u2), a = clamp01((ut - 1.2) / 2); if (hash(i, 2, 50) < a) { mg.fillStyle = hash(i, 3, 50) > 0.4 ? P.white : P.pale; mg.fillRect(Math.round(X(sx)) + Math.round((hash(i, 4, 50) - 0.5) * 14), Math.round(Y(sy)) + Math.round((hash(i, 5, 50) - 0.5) * 8), 3, 2); } }
     }
-    for (let y = 446; y < MH; y++) for (let x = 0; x < MW; x++) { const v = (y - 446) / 34; mg.fillStyle = v + 0.12 * (hash(x >> 1, y, 71) - 0.5) > 0.45 ? P.dark : (hash(x, y, 72) > 0.5 ? P.mud0 : P.mud1); mg.fillRect(x, y, 1, 1); }
-    for (let x = 0; x < MW; x++) { const h2 = 3 + Math.round(3 * vnoise(x / 9, 2, 73)); for (let y = 0; y < h2; y++) { mg.fillStyle = y === 0 ? P.white : P.pale; mg.fillRect(x, 446 + h2 - y, 1, 1); } }
+    for (let y = 428; y < MH; y++) for (let x = 0; x < MW; x++) { const v = (y - 428) / 52; mg.fillStyle = v + 0.12 * (hash(x >> 1, y, 71) - 0.5) > 0.45 ? P.dark : (hash(x, y, 72) > 0.5 ? P.mud0 : P.mud1); mg.fillRect(x, y, 1, 1); }
+    for (let x = 0; x < MW; x++) { const h2 = 3 + Math.round(3 * vnoise(x / 9, 2, 73)); for (let y = 0; y < h2; y++) { mg.fillStyle = y === 0 ? P.white : P.pale; mg.fillRect(x, 428 + h2 - y, 1, 1); } }
     // sníh přes celé okno, po pádu času hustší
     const dens = o.snow ?? 0.3, n = Math.floor(30 + 90 * dens);
     for (let i = 0; i < n; i++) { const x = (hash(i, 1, 60) * (MW + 30) - t * 6 + 400) % (MW + 30) - 10, y = ((t * (18 + 12 * hash(i, 3, 60)) + hash(i, 2, 60) * MH) % (MH + 8)) - 4; mg.fillStyle = hash(i, 4, 60) > 0.4 ? P.white : P.pale; mg.fillRect(Math.round(x), Math.round(y), 2, 2); }
