@@ -1,5 +1,6 @@
 // Stav světa (soupiska) a jeho změny: komentář → narukování, kód → převzetí, denní tah, export statických dat pro web.
 
+import { palsFallen, leaveForSwitch, publicPals } from './pals.js';
 import { PARTS, partFromText, pickPart } from './parts.js';
 import { promoteTick, leadText } from './ranks.js';
 import { showDay } from './day.js';
@@ -400,6 +401,7 @@ export function switchFaction(state, theme, map, handle, faction) {
   const to = theme.factions[faction].name.replace(/^The /, '');
   if (s.archetype === 'pilot' || s.archetype === 'tanker') { s.archetype = s.prevRole || 'rifleman'; delete s.prevRole; delete s.tank; delete s.tankerDay; } // 16. 12.: pilot/tankista nesmí létat a jezdit za stranu, kterou opustil (místo se uvolní, pilotSoldier/crewSoldier ho už nevrátí)
   delete s.tankWish; // žádost o tank platila pro tanky staré strany
+  leaveForSwitch(state, handle); // 19. 12.: družstvo hráčů je jen z jedné strany (engine/pals.js)
   s.faction = faction;
   s.pos = null; // staré stanoviště patřilo druhé frontě
   s.slot = null;
@@ -699,6 +701,7 @@ export function dailyTick(state, theme, story, ctx = {}) {
     if (s.status === 'fallen') {
       // nástupce z rodu: hned ve stejném vydání, kdy se hráč o smrti dozví (theme.heirDelay dní, výchozí 0)
       if (day - s.fallenDay >= (theme.heirDelay ?? 0)) {
+        palsFallen(state, s, day); // zeď padlých družstva (engine/pals.js); nástupce zdědí `pals` v heir()
         state.soldiers[i] = s = heir(s, day, theme, story, today);
         noticeDeath(state, s);
         events.push({ type: 'heir', handle: s.handle, faction: s.faction, text: s.record.at(-1)[1] });
@@ -894,6 +897,7 @@ export function buildPublic(state, theme) {
     battle: battlePublic(state, theme),
     orders: (state.orders || []).filter((o) => state.day + 1 <= o.to).map(({ faction, kw, label, from, to, ruined, tankX }) => ({ faction, kw, label, from, to, ...(ruined ? { ruined } : {}), ...(tankX != null ? { tankX } : {}) })),
     pilots: pilotsPublic(state), // piloti stran pro web (letadlo nad frontou)
+    ...(state.pals?.list?.length ? { pals: state.pals.list.map(publicPals) } : {}), // 19. 12.: družstva hráčů bez kódu a hashe (engine/pals.js)
     ...(theme.tanks?.enabled && theme.tanks.wishButton ? { tankWishOn: true } : {}), // 16. 12.: tlačítko „Request a tank seat“ na kartě (zapnout až po nasazení pravidel Firestore)
     ...(theme.tanks?.enabled ? { tanks: tanksPublic(state, theme) } : {}), // 16. 12.: tanky na mapě (dnešní nájezdový uzel, vraky); bez tanků se nic nepřidá
     third: state.third || null, // vrak třetí mocnosti (3. 12.): kouřící letadlo v zemi nikoho na mapě
@@ -964,6 +968,7 @@ export function buildPublic(state, theme) {
       ...(s.marks?.length ? { marks: s.marks.map((m) => [m.p, m.d, m.k, m.v, m.by || '']) } : {}), // jizvy: silueta na kartě (17. 12.): [místo, den, druh, závažnost, kdo]
       treated: s.treated || 0,
       medals: s.medals || [],
+      ...(s.pals ? { pals: s.pals } : {}), // 19. 12.: id družstva hráčů (engine/pals.js)
       frame: s.frame || null, // 16. 12.: rámeček patrona { k: 'field'|'mess', t: 1–4 } (příkaz frame)
       houseBadges: s.houseBadges || [],
       xp: Math.round(s.xp || 0),

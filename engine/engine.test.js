@@ -2019,3 +2019,50 @@ test('fixWoundParts: v zápisech po zásahu se místo z losu opraví na místo z
   assert.equal(fixWoundParts(st, story).entries, 0, 'podruhé není co opravovat');
   assert.ok(r.entries >= 1);
 });
+
+test('Pals: založení, vstup kódem, odchod s čekáním, velení, zeď padlých, nástupce zůstává, změna strany', async () => {
+  const P = await import('./pals.js');
+  const { switchFaction } = await import('./roster.js');
+  const st = emptyState(theme);
+  enlist(st, 6, 'pl_');
+  const [a, b, c, d] = st.soldiers;
+  c.faction = a.faction; d.faction = 1 - a.faction; b.faction = a.faction;
+  st.day = 10;
+  assert.equal(P.createPals(st, a.handle, 'x').reason, 'length');
+  assert.equal(P.createPals(st, a.handle, 'Fuck Squad').reason, 'banned');
+  assert.equal(P.createPals(st, a.handle, '<b>Hi</b>').reason, 'chars');
+  const r = P.createPals(st, a.handle, 'Iron Pals', { open: false });
+  assert.ok(r.ok && r.code && r.code.length === 10);
+  assert.ok(!JSON.stringify(st.pals).includes(r.code), 'kód není ve stavu čitelně');
+  assert.equal(P.createPals(st, b.handle, 'iron pals').reason, 'taken', 'název unikátní v rámci strany');
+  assert.equal(P.joinPals(st, b.handle, { id: r.pals.id, code: 'WRONG12345' }).reason, 'code');
+  assert.equal(P.joinPals(st, d.handle, { id: r.pals.id, code: r.code }).reason, 'faction', 'jen stejná strana');
+  assert.ok(P.joinPals(st, b.handle, { id: r.pals.id, code: r.code.toLowerCase() }).ok);
+  assert.equal(b.pals, r.pals.id);
+  assert.equal(P.kickPals(st, b.handle, a.handle).reason, 'notleader');
+  assert.ok(P.leavePals(st, b.handle).ok);
+  assert.equal(P.joinPals(st, b.handle, { id: r.pals.id, code: r.code }).reason, 'cooldown', 'po odchodu 3 dny čekání');
+  st.day = 14;
+  assert.ok(P.joinPals(st, b.handle, { id: r.pals.id, code: r.code }).ok);
+  assert.ok(P.passLead(st, a.handle, b.handle).ok);
+  assert.equal(P.palsOf(st, a.handle).leader, b.handle);
+  // velitel odejde: velení přejde na dalšího, prázdné družstvo zanikne
+  assert.ok(P.leavePals(st, b.handle).ok);
+  assert.equal(P.palsOf(st, a.handle).leader, a.handle);
+  // zeď padlých a nástupce
+  a.status = 'fallen'; a.fallenDay = 14;
+  assert.ok(P.palsFallen(st, a, 14));
+  assert.equal(P.palsOf(st, a.handle).fallen[0].handle, a.handle);
+  const { heir } = await import('./soldier.js');
+  const n = heir(a, 15, theme, story);
+  assert.equal(n.pals, a.pals, 'nástupce zdědí družstvo');
+  // změna strany = odchod z družstva bez čekání
+  a.status = 'active'; delete a.fallenDay;
+  switchFaction(st, theme, map, a.handle, 1 - a.faction);
+  assert.ok(!a.pals);
+  assert.equal(st.pals.list.length, 0, 'prázdné družstvo zaniklo');
+  assert.equal(P.createPals(st, a.handle, 'Other Side').ok, true, 'změna strany nedává čekací lhůtu');
+  // veřejný výpis bez kódu a hashe
+  const pub = P.publicPals(st.pals.list[0]);
+  assert.ok(!('hash' in pub) && !('code' in pub));
+});

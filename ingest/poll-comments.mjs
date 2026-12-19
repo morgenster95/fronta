@@ -19,6 +19,7 @@ import { addTankApp, wishTank } from '../engine/tank.js';
 import { addEntry } from '../engine/soldier.js';
 import { grantDog, revokeDog, renameDog } from '../engine/dog.js';
 import { awardCombatMedals } from '../engine/house.js';
+import { createPals, joinPals, leavePals, kickPals, passLead, setOpen, renamePals } from '../engine/pals.js';
 import { awardFirstThousand, inheritMedals, switchFaction, grantSupport, grantStar, revokeStar, rewriteSupport, rewriteMine, backfillKills, backfillMarks, fixWoundParts, linkSupport, grantTitle, lateVote, applyComment, parseComment, requestTransfer, moveToFriend, applyTransfers, parseRole, wishRole, roleReply, findOwnSoldier, TAKEN } from '../engine/roster.js';
 import { volunteer, raidReply } from '../engine/valley.js';
 import { wiringReturns, joinWiring } from '../engine/wiring.js';
@@ -197,6 +198,10 @@ async function main() {
       if (c.cmd === 'skipTransferWait') { // jednorázová výjimka na pokyn uživatele (13. 12., edheadl se spletl): čekající převelení se provede bez 7denní lhůty
         const x = state.soldiers.find((o) => o.handle === c.handle); if (x && x.pendingRole) x.heirRole = true;
         console.log(`⇄ výjimka z lhůty převelení @${c.handle}: ${x?.pendingRole || 'žádné čekající převelení'}`);
+      }
+      if (c.cmd === 'pals') { // 19. 12.: družstva hráčů (NÁVRH, zatím jen ruční příkazy k zkoušce; kód pozvánky se NIKDY nevypisuje): { op: create|join|leave|kick|lead|open|rename, handle, … }
+        const o = { create: () => createPals(state, c.handle, c.name, { open: c.open !== false }), join: () => joinPals(state, c.handle, { id: c.id_pals, code: c.code }), leave: () => leavePals(state, c.handle), kick: () => kickPals(state, c.handle, c.target), lead: () => passLead(state, c.handle, c.target), open: () => setOpen(state, c.handle, c.open !== false), rename: () => renamePals(state, c.handle, c.name) }[c.op]?.() || { ok: false, reason: 'op' };
+        console.log(`👥 pals ${c.op} @${c.handle}: ${o.ok ? 'ok' : o.reason}`);
       }
       if (c.cmd === 'worldTopic') { (state.worldQueue ||= []).push(c.topic); console.log(`📰 téma ze světa ve frontě: ${c.topic}`); }
       if (c.cmd === 'fixEntry' && c.find != null) { // (16. 12.: dvě varianty příkazu, find/replace tady, from/to níž; každá jen ta svá) oprava jednoho zápisu v deníku vojáka (jen na výslovný pokyn uživatele; výjimka z nedotknutelných deníků)
