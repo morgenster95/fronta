@@ -353,6 +353,14 @@ export function startReel({ name, app, cam, life, map, theme, soldiers, ui, tick
       window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
     });
   }
+  if (name === 'front40') {
+    // Day reel Day 40 (19. 12.): příběh z novin Port Ember (mapa, přístav, zaváté koleje), tanky a ztráty (reel-front40.js)
+    return import('./reel-front40.js').then(async ({ startDay40Reel }) => {
+      await startDay40Reel({ cam, life, map, theme, soldiers, tex, anims });
+      const frame = window.__reel.frame;
+      window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
+    });
+  }
   if (name === 'front39') {
     // Day reel Day 39 (18. 12.): novinky na kartě (zásah, jizvy, nemesis, medaile, sdílení) a ztráty (reel-front39.js)
     return import('./reel-front39.js').then(async ({ startDay39Reel }) => {
