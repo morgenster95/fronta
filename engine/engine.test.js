@@ -2020,7 +2020,7 @@ test('fixWoundParts: v zápisech po zásahu se místo z losu opraví na místo z
   assert.ok(r.entries >= 1);
 });
 
-test('Pals: založení, vstup kódem, odchod s čekáním, velení, zeď padlých, nástupce zůstává, změna strany', async () => {
+test('Pals: založení, pozvánka jménem, odchod s čekáním, velení, zeď padlých, nástupce zůstává, změna strany', async () => {
   const P = await import('./pals.js');
   const { switchFaction } = await import('./roster.js');
   const st = emptyState(theme);
@@ -2032,61 +2032,61 @@ test('Pals: založení, vstup kódem, odchod s čekáním, velení, zeď padlýc
   assert.equal(P.createPals(st, a.handle, 'Fuck Squad').reason, 'banned');
   assert.equal(P.createPals(st, a.handle, '<b>Hi</b>').reason, 'chars');
   const r = P.createPals(st, a.handle, 'Iron Pals', { open: false });
-  assert.ok(r.ok && r.code && r.code.length === 10);
-  assert.ok(!JSON.stringify(st.pals).includes(r.code), 'kód není ve stavu čitelně');
+  assert.ok(r.ok && !r.pals.open);
   assert.equal(P.createPals(st, b.handle, 'iron pals').reason, 'taken', 'název unikátní v rámci strany');
-  assert.equal(P.joinPals(st, b.handle, { id: r.pals.id, code: 'WRONG12345' }).reason, 'code');
-  assert.equal(P.joinPals(st, d.handle, { id: r.pals.id, code: r.code }).reason, 'faction', 'jen stejná strana');
-  assert.ok(P.joinPals(st, b.handle, { id: r.pals.id, code: r.code.toLowerCase() }).ok);
+  assert.equal(P.joinPals(st, b.handle, { id: r.pals.id }).reason, 'noinvite', 'zavřené jen na pozvánku');
+  assert.equal(P.invitePals(st, b.handle, c.handle).reason, 'notin');
+  assert.equal(P.invitePals(st, a.handle, d.handle).reason, 'faction', 'jen stejná strana');
+  assert.ok(P.invitePals(st, a.handle, b.handle).ok);
+  assert.equal(P.invitePals(st, a.handle, b.handle).reason, 'invited');
+  assert.deepEqual(P.publicPals(r.pals, 10).invites, [b.handle]);
+  assert.ok(P.declinePals(st, b.handle, r.pals.id).ok);
+  assert.equal(P.joinPals(st, b.handle, { id: r.pals.id }).reason, 'noinvite', 'po odmítnutí pozvánka není');
+  P.invitePals(st, a.handle, b.handle);
+  st.day = 18;
+  assert.equal(P.joinPals(st, b.handle, { id: r.pals.id }).reason, 'noinvite', 'pozvánka po 7 dnech propadla');
+  P.invitePals(st, a.handle, b.handle);
+  assert.ok(P.joinPals(st, b.handle, { id: r.pals.id }).ok);
   assert.equal(b.pals, r.pals.id);
+  assert.deepEqual(P.publicPals(r.pals, 18).invites, [], 'pozvánka se po vstupu smazala');
   assert.equal(P.kickPals(st, b.handle, a.handle).reason, 'notleader');
   assert.ok(P.leavePals(st, b.handle).ok);
-  assert.equal(P.joinPals(st, b.handle, { id: r.pals.id, code: r.code }).reason, 'cooldown', 'po odchodu 3 dny čekání');
-  st.day = 14;
-  assert.ok(P.joinPals(st, b.handle, { id: r.pals.id, code: r.code }).ok);
+  assert.equal(P.joinPals(st, b.handle, { id: r.pals.id }).reason, 'cooldown', 'po odchodu 3 dny čekání');
+  st.day = 22;
+  P.invitePals(st, a.handle, b.handle);
+  assert.ok(P.joinPals(st, b.handle, { id: r.pals.id }).ok);
   assert.ok(P.passLead(st, a.handle, b.handle).ok);
   assert.equal(P.palsOf(st, a.handle).leader, b.handle);
-  // velitel odejde: velení přejde na dalšího, prázdné družstvo zanikne
   assert.ok(P.leavePals(st, b.handle).ok);
-  assert.equal(P.palsOf(st, a.handle).leader, a.handle);
-  // zeď padlých a nástupce
-  a.status = 'fallen'; a.fallenDay = 14;
-  assert.ok(P.palsFallen(st, a, 14));
+  assert.equal(P.palsOf(st, a.handle).leader, a.handle, 'velení přešlo na zbylého');
+  a.status = 'fallen'; a.fallenDay = 22;
+  assert.ok(P.palsFallen(st, a, 22));
   assert.equal(P.palsOf(st, a.handle).fallen[0].handle, a.handle);
   const { heir } = await import('./soldier.js');
-  const n = heir(a, 15, theme, story);
-  assert.equal(n.pals, a.pals, 'nástupce zdědí družstvo');
-  // změna strany = odchod z družstva bez čekání
+  assert.equal(heir(a, 23, theme, story).pals, a.pals, 'nástupce zdědí družstvo');
   a.status = 'active'; delete a.fallenDay;
   switchFaction(st, theme, map, a.handle, 1 - a.faction);
   assert.ok(!a.pals);
   assert.equal(st.pals.list.length, 0, 'prázdné družstvo zaniklo');
   assert.equal(P.createPals(st, a.handle, 'Other Side').ok, true, 'změna strany nedává čekací lhůtu');
-  // veřejný výpis bez kódu a hashe
-  const pub = P.publicPals(st.pals.list[0]);
-  assert.ok(!('hash' in pub) && !('code' in pub));
 });
 
-test('Pals: příkazy z webu (runCmd) a pozvánka P3-KÓD', async () => {
+test('Pals: příkazy z webu (runCmd)', async () => {
   const P = await import('./pals.js');
   const st = emptyState(theme);
   enlist(st, 3, 'pc_');
   const [a, b, c] = st.soldiers; b.faction = a.faction; c.faction = a.faction;
   st.day = 20;
-  assert.equal(P.runCmd(st, a.handle, 'create|Iron Pals|closed:19').ok, true);
-  const created = P.palsOf(st, a.handle);
-  assert.ok(created && !created.open);
-  assert.equal(P.runCmd(st, b.handle, 'join|invite|XX:20').reason, 'code');
-  const inv = P.inviteOf(created.id, 'ABCDE12345');
-  assert.deepEqual(P.parseInvite(inv.toLowerCase()), { id: created.id, code: 'ABCDE12345' });
-  assert.equal(P.runCmd(st, b.handle, 'join|' + created.id + '|:20').reason, 'code', 'zavřené družstvo jde jen s kódem');
+  assert.equal(P.runCmd(st, a.handle, 'create|Iron Pals|closed:19').ok, true, 'včerejšek ještě platí');
+  const id = P.palsOf(st, a.handle).id;
+  assert.equal(P.runCmd(st, b.handle, `join|${id}:20`).reason, 'noinvite');
   assert.equal(P.runCmd(st, b.handle, 'leave:15').reason, 'stale', 'starý příkaz neplatí');
-  const r2 = P.setOpen(st, a.handle, false);
-  assert.ok(r2.invite && r2.invite.startsWith(created.id.toUpperCase() + '-'));
-  assert.ok(P.runCmd(st, b.handle, `join|invite|${r2.invite}:20`).ok);
+  assert.ok(P.runCmd(st, a.handle, `invite|${b.handle}:20`).ok);
+  assert.ok(P.runCmd(st, b.handle, `join|${id}:20`).ok);
   assert.ok(P.runCmd(st, a.handle, 'open|1:20').ok);
-  assert.ok(P.runCmd(st, c.handle, `join|${created.id}|:20`).ok, 'otevřené družstvo podle id');
-  assert.equal(P.runCmd(st, c.handle, 'kick|' + a.handle + ':20').reason, 'notleader');
-  assert.ok(P.runCmd(st, a.handle, 'kick|' + c.handle + ':20').ok);
+  assert.ok(P.runCmd(st, c.handle, `join|${id}:20`).ok, 'otevřené družstvo podle id');
+  assert.equal(P.runCmd(st, c.handle, `kick|${a.handle}:20`).reason, 'notleader');
+  assert.ok(P.runCmd(st, a.handle, `kick|${c.handle}:20`).ok);
   assert.equal(P.runCmd(st, a.handle, 'zzz:20').reason, 'op');
+  assert.equal(P.runCmd(st, a.handle, 'bez dne').reason, 'format');
 });

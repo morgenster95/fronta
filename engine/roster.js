@@ -897,7 +897,7 @@ export function buildPublic(state, theme) {
     battle: battlePublic(state, theme),
     orders: (state.orders || []).filter((o) => state.day + 1 <= o.to).map(({ faction, kw, label, from, to, ruined, tankX }) => ({ faction, kw, label, from, to, ...(ruined ? { ruined } : {}), ...(tankX != null ? { tankX } : {}) })),
     pilots: pilotsPublic(state), // piloti stran pro web (letadlo nad frontou)
-    ...(state.pals?.list?.length ? { pals: state.pals.list.map(publicPals) } : {}), // 19. 12.: družstva hráčů bez kódu a hashe (engine/pals.js)
+    ...(state.pals?.list?.length ? { pals: state.pals.list.map((q) => publicPals(q, state.day)) } : {}), // 19. 12.: družstva hráčů bez kódu a hashe (engine/pals.js)
     ...(theme.tanks?.enabled && theme.tanks.wishButton ? { tankWishOn: true } : {}), // 16. 12.: tlačítko „Request a tank seat“ na kartě (zapnout až po nasazení pravidel Firestore)
     ...(theme.tanks?.enabled ? { tanks: tanksPublic(state, theme) } : {}), // 16. 12.: tanky na mapě (dnešní nájezdový uzel, vraky); bez tanků se nic nepřidá
     third: state.third || null, // vrak třetí mocnosti (3. 12.): kouřící letadlo v zemi nikoho na mapě

@@ -19,7 +19,7 @@ import { addTankApp, wishTank } from '../engine/tank.js';
 import { addEntry } from '../engine/soldier.js';
 import { grantDog, revokeDog, renameDog } from '../engine/dog.js';
 import { awardCombatMedals } from '../engine/house.js';
-import { createPals, joinPals, leavePals, kickPals, passLead, setOpen, renamePals, runCmd as palsRun } from '../engine/pals.js';
+import { runCmd as palsRun } from '../engine/pals.js';
 import { createHash } from 'node:crypto';
 import { awardFirstThousand, inheritMedals, switchFaction, grantSupport, grantStar, revokeStar, rewriteSupport, rewriteMine, backfillKills, backfillMarks, fixWoundParts, linkSupport, grantTitle, lateVote, applyComment, parseComment, requestTransfer, moveToFriend, applyTransfers, parseRole, wishRole, roleReply, findOwnSoldier, TAKEN } from '../engine/roster.js';
 import { volunteer, raidReply } from '../engine/valley.js';
@@ -200,9 +200,9 @@ async function main() {
         const x = state.soldiers.find((o) => o.handle === c.handle); if (x && x.pendingRole) x.heirRole = true;
         console.log(`⇄ výjimka z lhůty převelení @${c.handle}: ${x?.pendingRole || 'žádné čekající převelení'}`);
       }
-      if (c.cmd === 'pals') { // 19. 12.: družstva hráčů (NÁVRH, zatím jen ruční příkazy k zkoušce; kód pozvánky se NIKDY nevypisuje): { op: create|join|leave|kick|lead|open|rename, handle, … }
-        const o = { create: () => createPals(state, c.handle, c.name, { open: c.open !== false }), join: () => joinPals(state, c.handle, { id: c.id_pals, code: c.code }), leave: () => leavePals(state, c.handle), kick: () => kickPals(state, c.handle, c.target), lead: () => passLead(state, c.handle, c.target), open: () => setOpen(state, c.handle, c.open !== false), rename: () => renamePals(state, c.handle, c.name) }[c.op]?.() || { ok: false, reason: 'op' };
-        console.log(`👥 pals ${c.op} @${c.handle}: ${o.ok ? 'ok' : o.reason}`);
+      if (c.cmd === 'pals') { // 19. 12.: družstva hráčů, ruční příkaz k zkoušce: { cmd: 'pals', handle, run: 'create|Název|open' } (stejná slova jako palsCmd z webu, den se doplní)
+        const o = palsRun(state, c.handle, `${c.run}:${state.day}`);
+        console.log(`👥 pals ${o.op} @${c.handle}: ${o.ok ? 'ok' : o.reason}`);
       }
       if (c.cmd === 'worldTopic') { (state.worldQueue ||= []).push(c.topic); console.log(`📰 téma ze světa ve frontě: ${c.topic}`); }
       if (c.cmd === 'fixEntry' && c.find != null) { // (16. 12.: dvě varianty příkazu, find/replace tady, from/to níž; každá jen ta svá) oprava jednoho zápisu v deníku vojáka (jen na výslovný pokyn uživatele; výjimka z nedotknutelných deníků)
@@ -674,20 +674,13 @@ async function main() {
         s.tankWishSeen = p.tankWish;
         console.log(`🛡 tank (web) @${s.handle} ${p.tankWish}: ${wishTank(state, s, p.tankWish.startsWith('ON'))}`);
       }
-      // družstva hráčů z webu (19. 12., Pals, engine/pals.js; pravidla Firestore zatím pole palsCmd nepovolují, takže spí): „op|…:den“, každý příkaz se vyřídí jednou.
-      // Ve veřejném stavu je jen otisk příkazu (v příkazu může být kód pozvánky); odpověď a kód pozvánky jdou do SOUKROMÉHO profilu hráče (palsReply, palsInvite).
+      // družstva hráčů z webu (19. 12., Pals, engine/pals.js): „op|…:den“, každý příkaz se vyřídí jednou (otisk v `s.palsSeen`); odpověď se nepíše, web po pár minutách ukáže výsledek z veřejných dat
       if (typeof p.palsCmd === 'string' && p.palsCmd.length <= 80 && s.status !== 'fallen') {
         const seen = createHash('sha256').update(p.palsCmd).digest('hex').slice(0, 12);
         if (s.palsSeen !== seen) {
           s.palsSeen = seen;
           const r = palsRun(state, s.handle, p.palsCmd);
           console.log(`👥 pals (web) ${r.op} @${s.handle}: ${r.ok ? 'ok' : r.reason}`);
-          if (db && !process.env.DRY_RUN) {
-            const { FieldValue } = await import('firebase-admin/firestore');
-            const upd = { palsReply: `${r.op}:${r.ok ? 'ok' : r.reason}${r.days ? `:${r.days}` : ''}:${state.day}` };
-            if (r.invite) upd.palsInvite = r.invite; else if (r.ok && ['open', 'leave', 'kick'].includes(r.op)) upd.palsInvite = FieldValue.delete();
-            await db.collection('profiles').doc(d.id).set(upd, { merge: true }).catch((e) => console.warn('pals reply:', e.message));
-          }
         }
       }
       // dobrovolník na výpravu z webu (tlačítko Volunteer), platí jen pro právě otevřenou výpravu
