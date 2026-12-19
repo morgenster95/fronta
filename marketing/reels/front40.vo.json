@@ -1,0 +1,66 @@
+{
+ "seconds": 45.3,
+ "voice": "en-GB-RyanNeural",
+ "lines": [
+  [
+   0.3,
+   2.84,
+   "Day forty. Frost came to the rails.",
+   "day"
+  ],
+  [
+   3.39,
+   3.55,
+   "In Port Ember, the harbor pilots raised the storm lanterns before dawn.",
+   "pilots"
+  ],
+  [
+   7.19,
+   2.65,
+   "Two steamers with rifle parts for the League turned back.",
+   "steamers"
+  ],
+  [
+   10.09,
+   2.48,
+   "Out in the fog, a periscope wake showed twice.",
+   "peri"
+  ],
+  [
+   12.82,
+   2.9,
+   "Far inland, snow closed the grain tracks from Korsk.",
+   "korsk"
+  ],
+  [
+   15.97,
+   4.78,
+   "Grain cars sat banked at the signals. Engineers chipped ice from the switches.",
+   "cars"
+  ],
+  [
+   21.0,
+   6.91,
+   "Neither capital changed its tone. Dornstein stopped printing train times. Aldermere hid its ships.",
+   "caps"
+  ],
+  [
+   28.16,
+   7.45,
+   "On the line, eight tanks rolled out. Seventy-four Hegemony soldiers fell. One hundred and four from Concord.",
+   "fell"
+  ],
+  [
+   35.86,
+   4.36,
+   "Now on the line: 1362 Hegemony, and 1463 Concord.",
+   "army"
+  ],
+  [
+   40.47,
+   1.34,
+   "Hegemony, or Concord?",
+   "cta"
+  ]
+ ]
+}
