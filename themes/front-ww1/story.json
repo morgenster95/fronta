@@ -4519,11 +4519,11 @@
   "shotHit_sniper": [
     "{name} lay behind a dead tree trunk at {sector} for six hours without moving. One shot at dusk. {target} was {how}.",
     "{name} had watched a loose sandbag in the enemy wall for two days. This morning it moved. {target} was {how}.",
-    "{name} took the shot at four hundred yards. The spotter whispered the result: {target}, {how}.",
+    "{name} took the shot at {range} yards. The spotter whispered the result: {target}, {how}.",
     "A dummy head on a stick drew the enemy's eye at {sector}. {name} saw where the answering shot came from and fired back. {target} was {how}.",
     "{name} waited for someone in the enemy trench to lift a pair of field glasses. {target} did, and was {how}.",
     "{name} fired once through the steel loophole at {sector} and closed the shutter before the echo came back. {target} was {how}.",
-    "{name} wrote the range on the back of a ration card: 380 yards. Then {name} used it. {target} was {how}.",
+    "{name} wrote the range on the back of a ration card: {range} yards. Then {name} used it. {target} was {how}.",
     "Face blackened with soot, {name} spent the night in a shell hole out in front of the wire. At first light {target} was {how}.",
     "{name} let three easy targets go by. The fourth was the one worth the risk. {target} was {how}.",
     "{name} saw the glint of an enemy scope and fired first. The man behind it, {target}, was {how}.",

@@ -35,6 +35,8 @@ const B = (theme) => theme.battle;
 const short = (theme, f) => theme.factions[f].name.replace(/^The /, '');
 const X = (s) => s.pos?.[0] ?? s.slot?.x ?? 0;
 
+// Vzdálenost výstřelu ve zprávách (yardy): střelec 250 až 800 yardů (historické maximum účelné ostřelovací palby s puškou s mířidly ~800), ostatní jen do 400 (puškař na zákop).
+export const shotRange = (archetype, rand) => (archetype === 'sniper' ? 250 + 10 * Math.floor(rand() * 56) : 100 + 10 * Math.floor(rand() * 31));
 export function ensureBattle(state, theme) {
   if (!B(theme)) return null;
   state.battle ??= { sides: theme.factions.map(() => ({ built: {}, beds: [], wire: {} })) };
@@ -615,7 +617,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
     const own = story[`shotHit_${s.archetype}`];
     // zabil na místě → v deníku střelce „killed“ (10. 12., hráč na Discordu: střelec, který ho zabil, o tom v deníku nic neměl)
     const how = t.wound?.outright ? 'killed' : { light: 'grazed', heavy: 'badly wounded', crit: 'gravely wounded' }[sev];
-    ev(s, 'shot', eventEntry('shotHit', s, day, theme, own?.length ? { ...story, shotHit: s.archetype === 'pilot' ? own : [...story.shotHit, ...own] } : story, { target: t.name, targetHandle: t.handle, how }, today).replace(/, now killed\b/, ', now dead'));
+    ev(s, 'shot', eventEntry('shotHit', s, day, theme, own?.length ? { ...story, shotHit: s.archetype === 'pilot' ? own : [...story.shotHit, ...own] } : story, { target: t.name, targetHandle: t.handle, how, range: shotRange(s.archetype, rand) }, today).replace(/, now killed\b/, ', now dead'));
     if (s.archetype === 'sniper' && t.wound?.outright) nickCands.push({ s, kind: 'sniper' });
     if (s.archetype === 'machinegunner') {
       if (sev === 'crit') nickCands.push({ s, kind: 'mg' });
