@@ -90,7 +90,7 @@ export async function startDay40Reel({ cam, life, soldiers, tex }) {
       d40.mapScene(t, { cam: east ? CAM_PORT + (CAM_EAST - CAM_PORT) * ease(ke) : CAM_PORT, shipAt: t < tt.pilots ? 0.9 : null, trainAt: east ? tt.korsk : null, snow: east ? 0.3 + 0.7 * ke : 0.35 });
     }
     if (harbOn) d40.harbor(t - tt.pilots, { lamps: 0.9, steamerAt: tt.steamers - tt.pilots, peri1: tt.peri - tt.pilots + 0.4, peri2: tt.peri - tt.pilots + 2.4 });
-    if (railOn) d40.railScene(t - tt.cars, { cam: 700 * ease(clamp01((t - tt.cars) / Math.max(1, tt.caps - tt.cars))) });
+    if (railOn) d40.railScene(t - tt.cars, { cam: 865 * ease(clamp01((t - tt.cars) / Math.max(1, tt.caps - tt.cars))) });
     // kamera hry po scénách: ztráty u Hegemonie, pak Concord, pak mezi liniemi
     const u = (a, b) => ease(clamp01((t - a) / (b - a)));
     let x, y, z = 3;

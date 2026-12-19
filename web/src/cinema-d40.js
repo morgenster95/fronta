@@ -6,7 +6,8 @@ import { off } from './cinema.js';
 import { loadImage } from './assets.js';
 import mapSrc from '../../art/world/hist_map.png';
 import steamerSrc from '../../art/cine/d40_steamer.png';
-import locoSrc from '../../art/cine/d40_locoL.png';
+import locoSrc from '../../art/cine/d40_armloco.png';
+import wagSrc from '../../art/cine/d40_armwag.png';
 import boxSrc from '../../art/cine/d40_boxL.png';
 import flatSrc from '../../art/cine/d40_flatL.png';
 import sandSrc from '../../art/cine/prop_sandbag_wall.png';
@@ -56,17 +57,14 @@ export async function makeDay40Scenes() {
   const feet = new Map();
   const put = (c, cx, foot, ctx = g) => { if (!c) return; if (!feet.has(c)) feet.set(c, footOf(c)); ctx.drawImage(c, Math.round(cx - c.width / 2), Math.round(foot - feet.get(c))); };
   const R = {
-    steamer: toCanvas(await load(steamerSrc)), loco: toCanvas(await load(locoSrc)), box: toCanvas(await load(boxSrc)), flat: toCanvas(await load(flatSrc)),
+    steamer: toCanvas(await load(steamerSrc)), loco: toCanvas(await load(locoSrc)), box: toCanvas(await load(boxSrc)), flat: toCanvas(await load(flatSrc)), wag: toCanvas(await load(wagSrc)),
     lantern: toCanvas(await load(lanternSrc)), sign: toCanvas(await load(signSrc)),
     ship: await load(shipIc), sub: await load(subIc), train: await load(trainIc), mapImg: await load(mapSrc),
   };
   R.steamerL = flipped(R.steamer);
   R.sandbag = toCanvas(await load(sandSrc)); R.flag = toCanvas(await load(flagSrc)); R.mg = toCanvas(await load('/assets/props/mg_north-east.png'));
   R.walkE = (await Promise.all([...Array(8).keys()].map((i) => load(`/assets/soldiers/hegemony@walk_east_${i}.png`)))).filter(Boolean).map(toCanvas); R.walkW = R.walkE.map(flipped);
-  { const c = R.loco, d = c.getContext('2d'), im = d.getImageData(0, 0, c.width, c.height), a = im.data; // oranžové ozdoby lokomotivy → tmavě rudý pruh Hegemonie
-    for (let i = 0; i < a.length; i += 4) if (a[i + 3] > 0 && a[i] > a[i + 1] + 35 && a[i] > a[i + 2] + 55) { a[i] = 126; a[i + 1] = 42; a[i + 2] = 34; }
-    d.putImageData(im, 0, 0); }
-  R.locoS = snowCap(R.loco, 3); R.boxS = snowCap(R.box, 5); R.flatS = snowCap(R.flat, 7);
+  R.locoS = snowCap(R.loco, 3); R.boxS = snowCap(R.box, 5); R.wagS = snowCap(R.wag, 9); R.flatS = snowCap(R.flat, 7);
   const wray = {};
   for (const d of ['east', 'south-east', 'north-east', 'west']) wray[d] = toCanvas(await load(civ[`../../art/cine/civ_wray_${d}.png`]));
   const dig = (await Promise.all(Object.keys(shov).sort().map((k) => load(shov[k])))).filter(Boolean).map(toCanvas).slice(3, 9);
@@ -147,7 +145,7 @@ export async function makeDay40Scenes() {
   };
 
   // ---------- 2. zaváté koleje z Korsku (svět široký 340 px, kamera ukazuje 135) ----------
-  const WW = 900, rail = off(WW, H), rg = rail.getContext('2d');
+  const WW = 1000, rail = off(WW, H), rg = rail.getContext('2d');
   const rp = (c, x, y, w = 1, h = 1) => { rg.fillStyle = c; rg.fillRect(Math.round(x), Math.round(y), w, h); };
   const RY = 158; // horní hrana kolejí
   { // pozadí: zamračené nebe, step bez konce, telegrafní sloupy, koleje, závěje
@@ -155,7 +153,7 @@ export async function makeDay40Scenes() {
     fl(0, 100, [P.steel, P.grey, P.bone, P.pale], (x, y) => 0.1 + (y / 100) * 0.85 + 0.07 * (vnoise(x / 18, y / 6, 4) - 0.5) + 0.03 * hash(x >> 1, y, 3));
     for (let x = 0; x < WW; x++) { const hy = 99 + Math.round(2 * vnoise(x / 22, 0, 6)); rp(P.mud3, x, hy, 1, 4); rp(P.pale, x, hy, 1, 1); } // linie obzoru
     fl(102, H, [P.white, P.pale, P.bone, P.sand], (x, y) => 0.12 + ((y - 102) / 138) * 0.6 + 0.2 * (vnoise(x / 11, y / 3, 9) - 0.5) + 0.05 * hash(x, y, 2));
-    for (const tx of [30, 112, 196, 280, 364, 448, 532, 616, 700, 784, 866]) { const ty = 100 + Math.round((tx % 7)); rp(P.ink, tx, ty - 34 + 10, 2, 34); rp(P.ink, tx - 4, ty - 24, 10, 1); rp(P.mud3, tx - 4, ty - 25, 10, 1); rp(P.ink, tx - 3, ty - 24, 1, 2); rp(P.ink, tx + 4, ty - 24, 1, 2); } // sloupy s izolátory
+    for (const tx of [30, 112, 196, 280, 364, 448, 532, 616, 700, 784, 868, 952]) { const ty = 100 + Math.round((tx % 7)); rp(P.ink, tx, ty - 34 + 10, 2, 34); rp(P.ink, tx - 4, ty - 24, 10, 1); rp(P.mud3, tx - 4, ty - 25, 10, 1); rp(P.ink, tx - 3, ty - 24, 1, 2); rp(P.ink, tx + 4, ty - 24, 1, 2); } // sloupy s izolátory
     for (let x = 26; x < WW - 6; x++) { const yy = 98 + ((x / 4) & 1) * 0 + Math.round(1.5 * Math.sin(x * 0.045) + 3); if ((x & 1) === 0) rp(P.ink, x, yy); }
     // těleso trati: štěrk, pražce, dvě kolejnice s lesklou hranou
     rp(P.mud2, 0, RY - 3, WW, 2); rp(P.ink, 0, RY - 4, WW, 1);
@@ -164,17 +162,18 @@ export async function makeDay40Scenes() {
     for (let x = 0; x < WW; x++) if ((x & 7) < 3) rp(P.grey, x, RY + 6, 1, 1);
     rp(P.ink, 0, RY + 5, WW, 1);
     // výhybka na pravém konci: odbočka (koleje se rozdělí)
-    for (let x = 760; x < 900; x++) { const dy = Math.round(Math.max(0, (x - 774) * 0.28)); rp(P.ink, x, RY + 6 + dy, 1, 2); rp(P.steel, x, RY + 6 + dy, 1, 1); rp(P.mud1, x, RY + 8 + dy, 1, 1); }
-    for (let x = 768; x < 890; x += 6) rp(P.mud1, x, RY + 8 + Math.round(Math.max(0, (x - 774) * 0.28)), 3, 3);
+    for (let x = 860; x < 1000; x++) { const dy = Math.round(Math.max(0, (x - 874) * 0.28)); rp(P.ink, x, RY + 6 + dy, 1, 2); rp(P.steel, x, RY + 6 + dy, 1, 1); rp(P.mud1, x, RY + 8 + dy, 1, 1); }
+    for (let x = 868; x < 990; x += 6) rp(P.mud1, x, RY + 8 + Math.round(Math.max(0, (x - 874) * 0.28)), 3, 3);
     // nádražní budova a vodárna v dálce (za tratí), střechy zasypané sněhem, rozsvícené okno
     for (const [bx, kind] of [[420, 'st'], [610, 'tw']]) { const y0 = 128; if (kind === 'st') { rp(P.ink, bx - 1, y0 - 1, 43, 31); rp(P.rust2, bx, y0, 41, 30); rp(P.mud1, bx, y0 + 10, 41, 20); for (let k = 0; k < 4; k++) rp(P.ink, bx + 4 + k * 9, y0 + 14, 5, 7), rp(k === 1 ? P.gold : P.mud0, bx + 5 + k * 9, y0 + 15, 3, 5); for (let r = 0; r < 8; r++) { rp(P.ink, bx - 3 + r, y0 - 8 + r, 47 - 2 * r, 1); rp(P.white, bx - 2 + r, y0 - 7 + r, 45 - 2 * r, 1); } rp(P.ink, bx + 30, y0 - 14, 4, 8); rp(P.white, bx + 30, y0 - 15, 4, 1); } else { rp(P.ink, bx - 1, y0 - 24, 24, 24); rp(P.mud2, bx, y0 - 23, 22, 22); rp(P.ink, bx + 3, y0, 3, 30); rp(P.ink, bx + 16, y0, 3, 30); rp(P.mud3, bx + 4, y0, 1, 30); for (let r = 0; r < 6; r++) { rp(P.ink, bx - 2 + r, y0 - 30 + r, 26 - 2 * r, 1); rp(P.white, bx - 1 + r, y0 - 29 + r, 24 - 2 * r, 1); } rp(P.ink, bx + 22, y0 - 8, 9, 2); rp(P.steel, bx + 23, y0 - 8, 7, 1); } }
     // závěje: bílé vrstvy s ditheringem po stranách tělesa a navátý sníh na hraně
     for (let x = 0; x < WW; x++) { const hgt = 7 + Math.round(6 * vnoise(x / 14, 3, 11) + 3 * vnoise(x / 4, 5, 12)); for (let y = 0; y < hgt; y++) { const yy = RY + 14 - y; rp(y > hgt - 2 ? P.white : (hash(x, y, 13) > 0.55 ? P.pale : P.bone), x, yy); } }
     for (let x = 0; x < WW; x++) { const hgt = 4 + Math.round(5 * vnoise(x / 9, 8, 14)); for (let y = 0; y < hgt; y++) rp(y === hgt - 1 ? P.white : P.pale, x, RY + 28 - y); }
   }
-  const trainParts = [ // [sprite, střed x, foot y]: plošinový vůz, dva vagony, lokomotiva s tendrem, k signálu
-    [R.flatS, 90], [R.boxS, 239], [R.boxS, 385], [R.boxS, 531], [R.locoS, 678],
-  ];
+  const LOCO_RIGHT = 900, GAP = 2, trainParts = []; // [sprite, střed x]; vozy na sebe navazují (každý končí 2 px před předchozím)
+  let edge = LOCO_RIGHT;
+  for (const spr of [R.locoS, R.wagS, R.boxS, R.boxS, R.flatS]) { const cx = edge - spr.width / 2; trainParts.push([spr, cx]); edge -= spr.width + GAP; }
+  const flatX = trainParts[trainParts.length - 1][1];
   const railScene = (t, o = {}) => {
     g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.imageSmoothingEnabled = false; feet.clear();
     const cam = o.cam ?? 0;
@@ -185,16 +184,16 @@ export async function makeDay40Scenes() {
     // závěje přes kola: bílé hrbolky před sprity
     for (let x = 0; x < WW; x++) { const hgt = 3 + Math.round(3 * vnoise(x / 6, 21, 15)); for (let y = 0; y < hgt; y++) { const sx = X(x); if (sx < -1 || sx > W) continue; px(y === hgt - 1 ? P.white : (hash(x, y, 16) > 0.5 ? P.pale : P.bone), sx, RY + 3 - y); } }
     // hlídka na plošinovém voze (zrno hlídá Hegemonie): pytlový val s kulometem, vlajka, dva vojáci jdou po pytlích tam a zpět
-    const top = RY + 2 - 44, fx0 = X(90);
-    put(R.sandbag, fx0 + 40, top + 1); put(R.mg, fx0 + 40, top - 5); put(R.flag, fx0 - 56, top + 2);
+    const top = RY + 2 - 44, fx0 = X(flatX);
+    put(R.sandbag, fx0 + 40, top + 1); put(R.flag, fx0 - 56, top + 2);
     for (const [ph, sp] of [[0, 9], [2.1, 7]]) { const span = 70, u = ((t * sp + ph * 20) % (span * 2)), fwd = u < span, xx = fwd ? u : span * 2 - u, fr = Math.floor(t * 8) % R.walkE.length; put((fwd ? R.walkE : R.walkW)[fr], fx0 - 50 + xx - (xx > 76 ? 0 : 0), top + 2); }
     // tendr a lokomotiva: pára z komína a z kopule (stoupá a rozplývá se, nezastaví)
-    smoke(t, X(678) + 52, RY - 62, 7, 10); smoke(t + 0.5, X(678) - 8, RY - 58, 5, 7);
+    smoke(t, X(trainParts[0][1]) + 52, RY - 70, 7, 10); smoke(t + 0.5, X(trainParts[0][1]) - 8, RY - 64, 5, 7);
     // semafor se zvednutým ramenem (červená) před lokomotivou
-    const sx0 = X(830); put(R.sign, sx0, RY + 5);
+    const sx0 = X(968); put(R.sign, sx0, RY + 5);
     px(P.ink, sx0 - 7, RY - 28, 14, 2); px(P.rust, sx0 - 6, RY - 28, 9, 2); px(P.red || P.rust, sx0 + 2, RY - 31, 3, 3); px(P.rust2, sx0 + 3, RY - 30, 1, 1);
     // topiči/strojníci: dva s lopatou u výhybky, třetí jde po trati s hrncem čaje (neustále se hýbou)
-    const wk = [[X(796), 0], [X(814), 0.45]];
+    const wk = [[X(926), 0], [X(944), 0.45]];
     for (const [wx, ph] of wk) { const fr = dig[Math.floor(t * 5.5 + ph * 6) % dig.length]; put(fr, wx, RY + 17);
       const a = (t * 1.1 + ph) % 1; px(P.white, wx + 8 + Math.round(a * 8), RY + 6 - Math.round(Math.sin(a * Math.PI) * 9), 2, 2); px(P.pale, wx + 9 + Math.round(a * 8), RY + 7 - Math.round(Math.sin(a * Math.PI) * 9), 1, 1); }
     // sněžení: dvě vrstvy různě rychlé, vrstvy se pomalu posouvají do boku
