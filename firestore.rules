@@ -16,13 +16,14 @@ service cloud.firestore {
     match /profiles/{uid} {
       allow read: if request.auth != null && request.auth.uid == uid;
       allow write: if request.auth != null && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['bio', 'pronoun', 'role', 'volunteer', 'letterDay', 'candleDay', 'signup', 'moveTo', 'stance', 'tankWish', 'updatedAt'])
+        && request.resource.data.keys().hasOnly(['bio', 'pronoun', 'role', 'volunteer', 'letterDay', 'candleDay', 'signup', 'moveTo', 'stance', 'tankWish', 'palsCmd', 'updatedAt'])
         && (!('candleDay' in request.resource.data) || (request.resource.data.candleDay is int && request.resource.data.candleDay >= 0 && request.resource.data.candleDay < 100000))
         && (!('letterDay' in request.resource.data) || (request.resource.data.letterDay is int && request.resource.data.letterDay >= 0 && request.resource.data.letterDay < 100000))
         && (!('signup' in request.resource.data) || (request.resource.data.signup is string && request.resource.data.signup.matches('^(RAID|WIRE|MASK|PILOT):[0-9]{1,5}$')))
         && (!('stance' in request.resource.data) || (request.resource.data.stance is string && request.resource.data.stance.matches('^(AIM|DIGIN|HELP|MEND|DRILL|NONE)$')))
         && (!('tankWish' in request.resource.data) || (request.resource.data.tankWish is string && request.resource.data.tankWish.matches('^(ON|OFF):[0-9]{1,5}$')))
         && (!('moveTo' in request.resource.data) || (request.resource.data.moveTo is string && request.resource.data.moveTo.matches('^[a-z0-9._]{1,30}:[0-9]{1,5}$')))
+        && (!('palsCmd' in request.resource.data) || (request.resource.data.palsCmd is string && request.resource.data.palsCmd.size() <= 80 && request.resource.data.palsCmd.matches("^[a-z]{3,6}([|][A-Za-z0-9 _.'@-]{0,40}){0,2}:[0-9]{1,5}$"))) // 19. 12.: družstva hráčů (Pals), příkaz „op|arg|arg:den“, engine/pals.js runCmd
         && (!('volunteer' in request.resource.data) || (request.resource.data.volunteer is string && request.resource.data.volunteer.size() <= 40))
         && (!('bio' in request.resource.data) || (request.resource.data.bio is string && request.resource.data.bio.size() <= 280))
         && (!('pronoun' in request.resource.data) || (request.resource.data.pronoun is string && request.resource.data.pronoun.size() <= 10))
