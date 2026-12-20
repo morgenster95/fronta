@@ -2612,6 +2612,26 @@
       "mediaDropped": [
         "reel_front40.mp4"
       ]
+    },
+    {
+      "id": "reel-share1",
+      "type": "reel",
+      "files": [
+        "reel_share1.mp4"
+      ],
+      "publishAt": "2026-12-20T13:59Z",
+      "caption": "Winter Supply. Share your soldier card.\n\nSnow blocks the rails and both armies are running low on food. Until Christmas Eve, every new soldier who joins your side brings one parcel to your army. The better supplied army loses fewer wounded for a week, and the winner gets the Winter Supply medal.\n\nOpen your soldier card, tap Share, post it to your story and tag @mudandiron. Bring your friends.\n\nNew here? Comment HEGEMONY or CONCORD to enlist. Free game, link in bio.\n\n#pixelart #indiegame #ww1 #strategygame #mudandiron",
+      "_note": "Winter Supply: výzva ke sdílení karty (31 s), schváleno uživatelem 20. 12."
+    },
+    {
+      "id": "story-reel-share1",
+      "type": "story",
+      "files": [
+        "reel_share1.mp4"
+      ],
+      "caption": "",
+      "publishAt": "2026-12-20T14:09:00Z",
+      "_note": "Story k položce reel-share1 (pravidlo: ke každé novince i story). "
     }
   ]
 }
