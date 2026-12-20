@@ -806,7 +806,11 @@ export const MOVE_COOLDOWN = 3; // změna místa u kamaráda: jednou za 3 dny (7
 export function moveToFriend(state, theme, map, s, friend, day = state.day) {
   return moveToFriendRaw(state, theme, map, s, friend, day); // odmítnutí řeší web předem (našeptávač, lhůta, raněný); do deníku patří jen skutečný přesun
 }
-function moveToFriendRaw(state, theme, map, s, friend, day = state.day) {
+// Pals (21. 12.): kdo vstoupí do družstva, přesune se vedle velitele (bez 3denní lhůty, jiný zápis v deníku); stejné hledání místa jako u kamaráda
+export function moveToPals(state, theme, map, s, leader, day = state.day) {
+  return moveToFriendRaw(state, theme, map, s, leader, day, { pals: true });
+}
+function moveToFriendRaw(state, theme, map, s, friend, day = state.day, opts = {}) {
   const h = String(friend || '').toLowerCase().replace(/^@/, '');
   const f = state.soldiers.find((o) => o.handle?.toLowerCase() === h);
   if (!s || s.status !== 'active' || !s.pos) return { ok: false, reason: 'self' };
@@ -814,7 +818,7 @@ function moveToFriendRaw(state, theme, map, s, friend, day = state.day) {
   if (f.id === s.id) return { ok: false, reason: 'self' };
   if (f.faction !== s.faction) return { ok: false, reason: 'side' };
   if (f.status === 'fallen' || !f.pos) return { ok: false, reason: 'nofriend' };
-  if (s.moveDay != null && day - s.moveDay < MOVE_COOLDOWN) return { ok: false, reason: 'cooldown' };
+  if (!opts.pals && s.moveDay != null && day - s.moveDay < MOVE_COOLDOWN) return { ok: false, reason: 'cooldown' };
   const taken = new Set(state.soldiers.filter((o) => o.faction === s.faction && o.pos && o.id !== s.id).map((o) => `${o.pos[0]},${o.pos[1]}`));
   const [from, to] = openRange(map, state.openSectors ?? 8);
   const free = map.slots[s.faction].filter((x) => x.sector >= from && x.sector < to && !taken.has(`${x.x},${x.y}`) && !inCrater(state, s.faction, x.x, x.y, 1.05));
@@ -833,6 +837,7 @@ function moveToFriendRaw(state, theme, map, s, friend, day = state.day) {
   }
   if (!best) return { ok: false, reason: 'full' };
   place(s, best);
+  if (opts.pals) { addEntry(s, day, `You joined your squad. The sergeant moved you to ${best.label}, beside ${f.name}. Squad mates hold the line together.`); return { ok: true, reason: 'ok', to: best.label }; }
   s.moveDay = day;
   addEntry(s, day, `You asked the sergeant to put you beside ${f.name}, and the sergeant made room. You moved to ${best.label}. Friends hold the line better together.`);
   return { ok: true, reason: 'ok', to: best.label };

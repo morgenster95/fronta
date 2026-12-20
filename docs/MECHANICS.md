@@ -1101,3 +1101,7 @@ Chyba: s výzvou je tabulka statistik nižší (`bottom = H − 330`), u voják�
 
 ## 2026-12-21: Pals, znak družstva, řazení tlačítky, tečka u pozvánky (pořád SPÍ, jen DEV náhled)
 Znak družstva = motiv (53 ikon `web/public/assets/pals/icons`) + barva pole (8); ukládá se jako `emblem: "motiv-barva"` (`engine/pals.js` `cleanEmblem`, `defaultEmblem`, `emblemPals`). Hráč ho vybírá při založení v okně Pals (mřížka symbolů + barevné čtverečky + náhled), velitel ho může změnit tlačítkem „Change badge“ (příkaz `emblem|motiv-barva`; při založení `create|Název|closed.motiv-barva`, regex pravidel Firestore se nemění). Řazení při hledání družstev jsou tlačítka ve stylu hry (ne rozbalovací seznam). Tečka u tlačítka Pals na kartě se ukáže, když na vojáka čeká pozvánka (`roster.pals[].invites`). Bonus za družstvo se hráčům nikde nezobrazuje ani nepíše. Odznak na mapě ještě používá ukázkové obrázky.
+
+### 2026-12-21: Pals, karta družstva se sprity a přesun k veliteli (DORMANT, DEV `?palsui=1`)
+- Karta družstva ukazuje členy jako dlaždice: sprite vojáka (role, pohled zepředu), jméno, @handle, hvězda u velitele, prázdná místa čárkovaně. Velitel má u ostatních „Send out“ / „Give command“.
+- Kdo vstoupí do družstva (`join`), se hned přesune vedle velitele (`moveToPals` v `engine/roster.js`, bez 3denní lhůty a bez `moveDay`), do deníku zápis „You joined your squad…“. Zapojeno v `ingest/poll-comments.mjs` (ruční `pals` i `palsCmd`). Bonus za družstvo není postavený a hráčům se nikdy neukazuje.

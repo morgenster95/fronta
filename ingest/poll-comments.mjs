@@ -22,7 +22,7 @@ import { awardCombatMedals } from '../engine/house.js';
 import { runCmd as palsRun } from '../engine/pals.js';
 import { winterStart } from '../engine/winter.js';
 import { createHash } from 'node:crypto';
-import { awardFirstThousand, inheritMedals, switchFaction, grantSupport, grantStar, revokeStar, rewriteSupport, rewriteMine, backfillKills, backfillMarks, fixWoundParts, linkSupport, grantTitle, lateVote, applyComment, parseComment, requestTransfer, moveToFriend, applyTransfers, parseRole, wishRole, roleReply, findOwnSoldier, TAKEN } from '../engine/roster.js';
+import { moveToPals, awardFirstThousand, inheritMedals, switchFaction, grantSupport, grantStar, revokeStar, rewriteSupport, rewriteMine, backfillKills, backfillMarks, fixWoundParts, linkSupport, grantTitle, lateVote, applyComment, parseComment, requestTransfer, moveToFriend, applyTransfers, parseRole, wishRole, roleReply, findOwnSoldier, TAKEN } from '../engine/roster.js';
 import { volunteer, raidReply } from '../engine/valley.js';
 import { wiringReturns, joinWiring } from '../engine/wiring.js';
 import { joinGas } from '../engine/gas.js';
@@ -204,6 +204,7 @@ async function main() {
       if (c.cmd === 'pals') { // 19. 12.: družstva hráčů, ruční příkaz k zkoušce: { cmd: 'pals', handle, run: 'create|Název|open' } (stejná slova jako palsCmd z webu, den se doplní)
         const o = palsRun(state, c.handle, `${c.run}:${state.day}`);
         console.log(`👥 pals ${o.op} @${c.handle}: ${o.ok ? 'ok' : o.reason}`);
+        if (o.op === 'join' && o.ok) { const x = state.soldiers.find((q) => q.handle === c.handle), pl = state.pals?.list?.find((z) => z.members.includes(c.handle)); if (x && pl && pl.leader !== c.handle) console.log(`👥 přesun k veliteli @${c.handle} → @${pl.leader}: ${moveToPals(state, theme, loadMap(theme), x, pl.leader).reason}`); }
       }
       if (c.cmd === 'winterStart') { const w = winterStart(state, theme, c.end); console.log(`❄ zimní závod o zásoby spuštěn do ${c.end}: základ ${w.base}`); }
       if (c.cmd === 'worldTopic') { (state.worldQueue ||= []).push(c.topic); console.log(`📰 téma ze světa ve frontě: ${c.topic}`); }
@@ -683,6 +684,7 @@ async function main() {
           s.palsSeen = seen;
           const r = palsRun(state, s.handle, p.palsCmd);
           console.log(`👥 pals (web) ${r.op} @${s.handle}: ${r.ok ? 'ok' : r.reason}`);
+          if (r.op === 'join' && r.ok) { const pl = state.pals?.list?.find((z) => z.members.includes(s.handle)); if (pl && pl.leader !== s.handle) console.log(`👥 přesun k veliteli @${s.handle} → @${pl.leader}: ${moveToPals(state, theme, loadMap(theme), s, pl.leader).reason}`); }
         }
       }
       // dobrovolník na výpravu z webu (tlačítko Volunteer), platí jen pro právě otevřenou výpravu

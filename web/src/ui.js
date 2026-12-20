@@ -415,7 +415,7 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
     $('card-transfer').onclick = () => openTransfer(s, rec);
     $('card-move').onclick = () => openMove(s, rec);
     $('card-tank').onclick = () => openTank(s, rec);
-    $('card-pals').onclick = () => openPals({ s, roster, soldiers, box: $('card-transfer-box'), esc, toast, signInAsOwner, sendPals });
+    $('card-pals').onclick = () => openPals({ s, roster, soldiers, box: $('card-transfer-box'), esc, toast, signInAsOwner, sendPals, drawSprite: (cv, handle) => { const so = soldiers.find((x) => x.handle === handle); if (!so) return; const t = (so.tex ?? tex[theme.factions[so.faction].sprite])?.south; const f = t?.frame, src = t?.source?.resource; if (!src || !f) return; const c = cv.getContext('2d'); c.imageSmoothingEnabled = false; c.clearRect(0, 0, 32, 32); c.drawImage(src, f.x, f.y, f.width, f.height, (32 - f.width) / 2, 32 - f.height, f.width, f.height); } });
     drawPortrait(s, rec.frame); // rámeček patrona je ve shardu (načte se s kartou)
     $('card-tank').textContent = tankWished(s, rec) ? 'Tank seat requested \u2713' : 'Request a tank seat';
     $('card-unit').textContent = rec.lead ? `${rec.unit} · ${rec.lead}` : rec.unit; // 11. 12.: „leads the 2nd Squad“

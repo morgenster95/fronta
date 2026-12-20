@@ -23,6 +23,10 @@ const CSS = `.pals-sec{margin:10px 0 4px}.pals-row{display:flex;align-items:cent
 .pals-badge{display:inline-flex;align-items:center;justify-content:center;border:2px solid #0e0d0c;box-sizing:border-box;flex:none}.pals-badge img{image-rendering:pixelated;object-fit:contain;width:auto;height:auto}
 .pals-seg{display:flex;gap:4px}.pals-seg button{padding:6px 9px;font-size:.85em}.pals-seg button.on{border-color:#e0a040;color:var(--ink);box-shadow:0 0 6px #e0a04088}
 .pals-pick{margin:8px 0}.pals-pick-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}.pals-grid{display:flex;flex-wrap:wrap;gap:3px;max-height:150px;overflow:auto;padding:2px}.pals-sym{padding:0;border:2px solid transparent;background:none;line-height:0}.pals-sym.on{border-color:#e0a040;box-shadow:0 0 6px #e0a04088}.pals-cols{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.pals-col{width:30px;height:30px;padding:0;border:2px solid #0e0d0c}.pals-col.on{outline:2px solid #e0a040;outline-offset:1px}.pals-head{display:flex;align-items:center;gap:10px}
+.pals-roster{display:grid;align-items:start;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}.pals-mate{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px 5px;background:rgba(0,0,0,.28);border:2px solid var(--pc,#524a3f);text-align:center;min-width:0;position:relative}
+.pals-mate canvas{width:64px;height:64px;image-rendering:pixelated}.pals-mate b{font-size:.74em;line-height:1.1;word-break:break-word;max-width:100%}.pals-mate small{font-size:.62em;opacity:.65;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pals-mate .star{position:absolute;top:1px;left:3px;color:#e0a040;font-size:.9em}.pals-mate.you{border-color:#e0a040}.pals-mate.free{border-style:dashed;opacity:.45;justify-content:center;min-height:98px}.pals-mate.free span{font-size:.7em}
+.pals-mate button{font-size:.62em;padding:2px 4px;margin-top:2px;width:100%}
 .pals-sug{list-style:none;margin:0;padding:0}.pals-sug li{padding:6px 8px;cursor:pointer;background:rgba(255,255,255,.06);margin-top:2px}`;
 
 let mock = null;
@@ -36,7 +40,7 @@ function mockState(roster, soldiers) {
 }
 export const palsMockState = () => mock;
 
-export function openPals({ s, roster, soldiers, box, esc, toast, signInAsOwner, sendPals, onChange }) {
+export function openPals({ s, roster, soldiers, box, esc, toast, signInAsOwner, sendPals, onChange, drawSprite }) {
   const st = mockState(roster, soldiers);
   if (!document.getElementById('pals-css')) { const t = document.createElement('style'); t.id = 'pals-css'; t.textContent = CSS; document.head.appendChild(t); }
   let q = '', sort = 'members', more = 20, emb = s.faction === 0 ? 'eagle-steel' : 'star-khaki', editBadge = false;
@@ -60,7 +64,9 @@ export function openPals({ s, roster, soldiers, box, esc, toast, signInAsOwner, 
       const lead = p.leader === s.handle, inv = activeInvites(p, st.day);
       h += `<div class="pals-head">${badgeHtml(p.emblem || defaultEmblem(p.id), 52)}<p style="margin:0"><b>${esc(p.name)}</b> <span class="pals-tag">${sideName(p.faction)}</span><span class="pals-tag">${p.open ? 'open' : 'private'}</span><br><span class="muted">${p.members.length}/${PALS.maxMembers} soldiers \u00b7 since Day ${p.created}</span></p></div>`;
       if (lead) h += editBadge ? `<div id="pals-pickbox">${pickerHtml(emb)}</div><button id="pals-badge-save">Save badge</button> <button id="pals-badge-cancel">Cancel</button>` : '<p><button id="pals-badge-edit">Change badge</button></p>';
-      h += p.members.map((m) => `<div class="pals-row"><span>${p.leader === m ? '\u2605 ' : ''}${nm(m)}${m === s.handle ? ' <small>you</small>' : ''}</span>${lead && m !== s.handle ? `<button data-kick="${esc(m)}">Send out</button><button data-lead="${esc(m)}">Give command</button>` : ''}</div>`).join('');
+      const pc = FIELD_COL[(cleanEmblem(p.emblem) || defaultEmblem(p.id)).split('-')[1]][1];
+      const tile = (m) => `<div class="pals-mate${m === s.handle ? ' you' : ''}" style="--pc:${pc}">${p.leader === m ? '<span class="star" title="Squad leader">\u2605</span>' : ''}<canvas width="32" height="32" data-sp="${esc(m)}"></canvas><b>${nm(m)}</b><small>@${esc(m)}</small>${lead && m !== s.handle ? `<button data-kick="${esc(m)}">Send out</button><button data-lead="${esc(m)}">Give command</button>` : ''}</div>`;
+      h += `<div class="pals-roster">${[...p.members].sort((a, b) => (b === p.leader) - (a === p.leader)).map(tile).join('')}${Array.from({ length: PALS.maxMembers - p.members.length }, () => '<div class="pals-mate free"><span>free place</span></div>').join('')}</div>`;
       if (inv.length) h += `<p class="muted">Invited, waiting: ${inv.map(nm).join(', ')}</p>`;
       if (lead) h += '<div class="pals-sec"><b>Invite a friend</b></div><div class="friend-pick"><input id="pals-inv" type="text" maxlength="31" placeholder="@friend\u2019s Instagram name" autocomplete="off" autocapitalize="off" spellcheck="false"><ul id="pals-sug" class="pals-sug" hidden></ul></div><p id="pals-invmsg" class="muted"></p>';
       if (p.fallen?.length) h += `<div class="pals-sec"><b>Wall of the fallen</b></div><p class="muted">${p.fallen.map((f) => `${esc(f.name)} (Day ${f.day})`).join(' \u00b7 ')}</p>`;
@@ -105,6 +111,7 @@ export function openPals({ s, roster, soldiers, box, esc, toast, signInAsOwner, 
       pb.querySelectorAll('[data-col]').forEach((b) => b.addEventListener('click', () => { emb = `${emb.split('-')[0]}-${b.dataset.col}`; redraw(); }));
     };
     bindPick();
+    if (drawSprite) box.querySelectorAll('canvas[data-sp]').forEach((cv) => drawSprite(cv, cv.dataset.sp));
     g('pals-badge-edit')?.addEventListener('click', () => { editBadge = true; emb = p.emblem || defaultEmblem(p.id); render(); });
     g('pals-badge-cancel')?.addEventListener('click', () => { editBadge = false; render(); });
     g('pals-badge-save')?.addEventListener('click', () => { editBadge = false; act(`emblem|${emb}`, () => emblemPals(st, s.handle, emb), 'New badge.')(); });
