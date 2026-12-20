@@ -601,7 +601,7 @@ def build_story(name="story"):
             if _k in cue:
                 add(music, gas_gong(), cue[_k])
     elif name in ("share1",):  # výzva Winter Supply: zimní vánoční hudba bez válečných bubnů, údery u zlomů
-        music = winter_score(dur, cue) * 1.0 + rain(dur) * 0.02
+        music = winter_score(dur, cue) * 0.6 + rain(dur) * 0.02
     elif name in ("front21",):  # Day reel Day 21: nový pilot Nils Koalaman, křídlo z tabule, závod
         music = war_score(dur, cue, hits=("day", "lot", "wing", "fell", "race", "cta")) * 1.0 + rain(dur) * 0.1
     elif name in ("war20",):  # náborový reel Day 1 → Day 20: výbuchy v hooku, bubny na střizích montáže, výzva

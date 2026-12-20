@@ -74,16 +74,11 @@ export async function makeShareScenes() {
   const FOOT = Y0.map((y) => y + 52);
   const lerp = (a, b, u) => a + (b - a) * u;
 
-  // stojící voják: jen idle (čelem k divákovi), občas salut nebo cigareta (kouř a žhavý konec kreslené v kódu); žádné otáčení na bok
+  // stojící voják: jen idle (čelem k divákovi), občas salut; žádné otáčení na bok
   const standing = (f, x, foot, side, i, t) => {
     const kind = (i + side) % 3, cyc = 12, ph = (t + side * 3.7 + i * 4.3) % cyc;
-    if (kind === 0 && ph > 5 && ph < 6.7 && salute[f].length) { put(salute[f][Math.min(7, Math.floor((ph - 5) * 8 / 1.7))], x, foot); return; }
+    if (kind < 2 && ph > 5 + kind * 3 && ph < 6.7 + kind * 3 && salute[f].length) { put(salute[f][Math.min(7, Math.floor((ph - 5 - kind * 3) * 8 / 1.7))], x, foot); return; }
     put(idle[f][Math.floor(t * 3 + i) % idle[f].length], x, foot);
-    if (kind === 1 && ph > 4 && ph < 10) {
-      const cx = Math.round(x), my = foot - 24, a = clamp01((10 - ph) / 0.8) * clamp01((ph - 4) / 0.4);
-      px(P.pale, cx + 1, my, 3, 1); px(ph % 1.6 < 0.9 ? P.fire : P.gold, cx + 4, my, 1, 1);
-      for (let k = 0; k < 6; k++) { const u = ((t * 5 + k * 2.7) % 16), yy = my - 1 - u, xx = cx + 4 + Math.round(Math.sin(u * 0.6 + k) * 2 + u * 0.12); if (a > 0.3 && yy > my - 15) px(u > 9 ? P.mud3 : P.grey, xx, yy); }
-    }
   };
 
   // t = čas v sekci, o.drops = časy dopadu balíčků, o.full = vše hotové (druhá půlka příběhu)
