@@ -27,7 +27,13 @@ const logIt = (p, day, text) => { p.log.push([day, text]); if (p.log.length > PA
 const coolLeft = (state, handle) => Math.max(0, PALS.cooldownDays - (state.day - (state.pals?.cool?.[norm(handle)] ?? -99)));
 
 // Založení: voják musí existovat a nesmí být v jiném družstvu ani mít čerstvý odchod. open = veřejné (vstup ze seznamu), jinak zavřené (vstup jen na pozvánku).
-export function createPals(state, handle, rawName, { open = true } = {}) {
+// Znak družstva (21. 12.): motiv (52 ikon, web/public/assets/pals/icons) + barva pole (8), uloženo jako „motiv-barva“; hráč si vybere při založení, velitel může změnit
+export const EMBLEM_MOTIFS = 'anchor anvil bat bayonet bear bell binoculars boar bolt bugle bull bulldog cog compass crown dagger eagle flame fox hammer hawk helmet horse horseshoe key lantern lion moon mountain oak owl pickaxe plane ram raven rifles rooster sheaf shovels skull snake stag star sun sword tank tower wasp wheel wildcat windmill wire wolf'.split(' ');
+export const EMBLEM_FIELDS = ['bone', 'steel', 'olive', 'rust', 'blood', 'dusk', 'sand', 'khaki'];
+export const cleanEmblem = (e) => { const [m, f] = String(e || '').split('-'); return EMBLEM_MOTIFS.includes(m) && EMBLEM_FIELDS.includes(f) ? `${m}-${f}` : null; };
+export const defaultEmblem = (id) => { let h = 0; for (const c of String(id)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return `${EMBLEM_MOTIFS[h % EMBLEM_MOTIFS.length]}-${EMBLEM_FIELDS[(h >> 7) % EMBLEM_FIELDS.length]}`; };
+
+export function createPals(state, handle, rawName, { open = true, emblem = null } = {}) {
   const s = sold(state, handle);
   if (!s) return { ok: false, reason: 'nosoldier' };
   if (s.pals) return { ok: false, reason: 'already' };
@@ -36,8 +42,19 @@ export function createPals(state, handle, rawName, { open = true } = {}) {
   if (!n.ok) return n;
   const r = root(state);
   const p = { id: `p${r.next++}`, name: n.name, faction: s.faction, open: !!open, leader: s.handle, members: [s.handle], invites: {}, created: state.day, renamed: state.day, log: [], fallen: [] };
+  p.emblem = cleanEmblem(emblem) || defaultEmblem(p.id);
   logIt(p, state.day, `${s.name} started ${p.name}.`);
   r.list.push(p); s.pals = p.id;
+  return { ok: true, pals: p };
+}
+
+// Velitel změní znak družstva (kdykoli, bez lhůty).
+export function emblemPals(state, handle, raw) {
+  const s = sold(state, handle), p = s?.pals ? root(state).list.find((x) => x.id === s.pals) : null;
+  if (!p) return { ok: false, reason: 'notin' };
+  if (p.leader !== s.handle) return { ok: false, reason: 'notleader' };
+  const e = cleanEmblem(raw); if (!e) return { ok: false, reason: 'format' };
+  p.emblem = e; logIt(p, state.day, `${s.name} gave ${p.name} a new badge.`);
   return { ok: true, pals: p };
 }
 
@@ -153,7 +170,7 @@ export function palsFallen(state, dead, day) {
 }
 
 // Veřejný výpis pro web a sdílecí kartu (včetně platných pozvánek podle jmen: jména na frontě jsou veřejná).
-export const publicPals = (p, day = 0) => ({ id: p.id, name: p.name, faction: p.faction, open: p.open, leader: p.leader, members: [...p.members], invites: activeInvites(p, day), created: p.created, log: p.log.slice(-20), fallen: (p.fallen || []).slice(-40) });
+export const publicPals = (p, day = 0) => ({ id: p.id, name: p.name, faction: p.faction, open: p.open, leader: p.leader, emblem: p.emblem || defaultEmblem(p.id), members: [...p.members], invites: activeInvites(p, day), created: p.created, log: p.log.slice(-20), fallen: (p.fallen || []).slice(-40) });
 
 // Příkaz z webu (profil `palsCmd`, 19. 12.): „op|arg1|arg2:den“: create|Název|open (nebo closed), join|id, invite|handle, decline|id, kick|handle, lead|handle,
 // open|1 (0 = zavřít), rename|Nový název, leave. Platí jen den, který právě běží, nebo včerejšek; vyřídí se jednou. Vrací { op, ok, reason?, days? }.
@@ -162,7 +179,8 @@ export function runCmd(state, handle, cmd) {
   if (!m) return { op: '?', ok: false, reason: 'format' };
   const [, op, rest, dayS] = m, a = rest.split('|').slice(1), d = Number(dayS);
   if (d !== state.day && d !== state.day - 1) return { op, ok: false, reason: 'stale' };
-  const r = op === 'create' ? createPals(state, handle, a[0], { open: a[1] !== 'closed' })
+  const r = op === 'create' ? createPals(state, handle, a[0], { open: String(a[1] || '').split('.')[0] !== 'closed', emblem: String(a[1] || '').split('.')[1] })
+    : op === 'emblem' ? emblemPals(state, handle, a[0])
     : op === 'join' ? joinPals(state, handle, { id: a[0] })
     : op === 'invite' ? invitePals(state, handle, a[0])
     : op === 'decline' ? declinePals(state, handle, a[0])

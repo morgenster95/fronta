@@ -1,10 +1,16 @@
 // Družstva hráčů („Pals“) na kartě vojáka, NÁVRH 19. 12. 2026: jen vývojový náhled (/?palsui=1 = zkoušení v paměti prohlížeče přes engine/pals.js, nic se neodesílá;
 // /?palsui=live = skutečné odeslání do profilu). V živé hře se tlačítko nezobrazí. Stejný modul běží i v klikací ukázce pro uživatele (marketing/pals-demo).
 // Pravidla a data: engine/pals.js, docs/MECHANICS.md 2026-12-19. Okno: pozvánky pro mě, hledání družstev (název, vedoucí, člen; řazení), založení, vlastní družstvo.
-import { createPals, joinPals, leavePals, kickPals, passLead, setOpen, renamePals, invitePals, declinePals, activeInvites, PALS } from '../../engine/pals.js';
+import { createPals, joinPals, leavePals, kickPals, passLead, setOpen, renamePals, invitePals, declinePals, emblemPals, activeInvites, cleanEmblem, defaultEmblem, EMBLEM_MOTIFS, EMBLEM_FIELDS, PALS } from '../../engine/pals.js';
 
 export const palsUiOn = () => !!import.meta.env.DEV && new URLSearchParams(location.search).has('palsui');
 const live = () => typeof location !== 'undefined' && new URLSearchParams(location.search).get('palsui') === 'live';
+// barvy polí znaku (světlá, tmavá) jako ve hře (tools/pals-emblem.py, paleta Trench-24)
+const FIELD_COL = { bone: ['#c4b8a0', '#a39782'], steel: ['#8a9295', '#666d70'], olive: ['#6f7148', '#52543a'], rust: ['#a85a36', '#7e3b2a'], blood: ['#7e3b2a', '#5c2a22'], dusk: ['#4b4560', '#141a2c'], sand: ['#a39782', '#857a68'], khaki: ['#8c8a5c', '#6f7148'] };
+const badgeHtml = (e, px = 44) => { const [m, f] = (cleanEmblem(e) || defaultEmblem('x')).split('-'), [lt, dk] = FIELD_COL[f]; return `<span class="pals-badge" style="width:${px}px;height:${px}px;background:linear-gradient(${lt},${dk});"><img src="/assets/pals/icons/${m}.png" alt="${m}" style="max-width:${Math.round(px * 0.72)}px;max-height:${Math.round(px * 0.72)}px"></span>`; };
+const pickerHtml = (cur) => { const [cm, cf] = cur.split('-'); return `<div class="pals-pick"><div class="pals-pick-top">${badgeHtml(cur, 56)}<span class="muted">Your squad badge: pick a symbol and a colour.</span></div>` +
+  `<div class="pals-grid">${EMBLEM_MOTIFS.map((m) => `<button type="button" class="pals-sym${m === cm ? ' on' : ''}" data-sym="${m}" title="${m}">${badgeHtml(`${m}-${cf}`, 34)}</button>`).join('')}</div>` +
+  `<div class="pals-cols">${EMBLEM_FIELDS.map((f) => `<button type="button" class="pals-col${f === cf ? ' on' : ''}" data-col="${f}" title="${f}" style="background:linear-gradient(${FIELD_COL[f][0]},${FIELD_COL[f][1]})"></button>`).join('')}</div></div>`; };
 const WHY = {
   length: 'A name needs 3 to 24 characters.', chars: 'Use letters, numbers, spaces, apostrophes and dashes.', banned: 'Pick another name.', taken: 'That name is already taken on your side.',
   already: 'That soldier is already in a squad.', nosoldier: 'Soldier not found.', nopals: 'That squad no longer exists.', faction: 'That soldier serves in the other army.', full: `That squad is full (${PALS.maxMembers}).`,
@@ -14,6 +20,9 @@ const WHY = {
 const reason = (r) => (r.reason === 'cooldown' ? `Wait ${r.days} more day${r.days === 1 ? '' : 's'}.` : WHY[r.reason] || 'Not possible right now.');
 const CSS = `.pals-sec{margin:10px 0 4px}.pals-row{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.08)}.pals-row>span:first-child{flex:1;min-width:0}.pals-row small{display:block;opacity:.7}
 .pals-row button{flex:none;padding:6px 10px}.pals-tag{display:inline-block;padding:0 6px;border:1px solid currentColor;font-size:.75em;opacity:.8;margin-left:4px}.pals-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.pals-tools input[type=text]{flex:1;min-width:120px}
+.pals-badge{display:inline-flex;align-items:center;justify-content:center;border:2px solid #0e0d0c;box-sizing:border-box;flex:none}.pals-badge img{image-rendering:pixelated;object-fit:contain;width:auto;height:auto}
+.pals-seg{display:flex;gap:4px}.pals-seg button{padding:6px 9px;font-size:.85em}.pals-seg button.on{border-color:#e0a040;color:var(--ink);box-shadow:0 0 6px #e0a04088}
+.pals-pick{margin:8px 0}.pals-pick-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}.pals-grid{display:flex;flex-wrap:wrap;gap:3px;max-height:150px;overflow:auto;padding:2px}.pals-sym{padding:0;border:2px solid transparent;background:none;line-height:0}.pals-sym.on{border-color:#e0a040;box-shadow:0 0 6px #e0a04088}.pals-cols{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.pals-col{width:30px;height:30px;padding:0;border:2px solid #0e0d0c}.pals-col.on{outline:2px solid #e0a040;outline-offset:1px}.pals-head{display:flex;align-items:center;gap:10px}
 .pals-sug{list-style:none;margin:0;padding:0}.pals-sug li{padding:6px 8px;cursor:pointer;background:rgba(255,255,255,.06);margin-top:2px}`;
 
 let mock = null;
@@ -30,7 +39,7 @@ export const palsMockState = () => mock;
 export function openPals({ s, roster, soldiers, box, esc, toast, signInAsOwner, sendPals, onChange }) {
   const st = mockState(roster, soldiers);
   if (!document.getElementById('pals-css')) { const t = document.createElement('style'); t.id = 'pals-css'; t.textContent = CSS; document.head.appendChild(t); }
-  let q = '', sort = 'members', more = 20;
+  let q = '', sort = 'members', more = 20, emb = s.faction === 0 ? 'eagle-steel' : 'star-khaki', editBadge = false;
   const render = (msg = '') => {
     st.day = roster.day;
     const me = st.soldiers.find((x) => x.handle === s.handle) || (st.soldiers.push({ handle: s.handle, name: s.name, faction: s.faction }), st.soldiers.at(-1));
@@ -43,13 +52,14 @@ export function openPals({ s, roster, soldiers, box, esc, toast, signInAsOwner, 
       const inv = st.pals.list.filter((z) => z.faction === s.faction && activeInvites(z, st.day).includes(s.handle));
       if (inv.length) h += '<div class="pals-sec"><b>You are invited</b></div>' + inv.map((z) => `<div class="pals-row"><span><b>${esc(z.name)}</b><small>led by ${nm(z.leader)} \u00b7 ${z.members.length}/${PALS.maxMembers}</small></span><button data-join="${esc(z.id)}">Join</button><button data-decline="${esc(z.id)}">No</button></div>`).join('');
       h += '<div class="pals-sec"><b>Find a squad</b></div><div class="pals-tools"><input id="pals-q" type="text" maxlength="30" placeholder="Search by name, leader or member" autocomplete="off" spellcheck="false">' +
-        `<select id="pals-sort"><option value="members"${sort === 'members' ? ' selected' : ''}>Most members</option><option value="new"${sort === 'new' ? ' selected' : ''}>Newest</option><option value="az"${sort === 'az' ? ' selected' : ''}>A to Z</option></select></div><div id="pals-list"></div>`;
+        `</div><div class="pals-seg" id="pals-sort">${[['members', 'Most members'], ['new', 'Newest'], ['az', 'A to Z']].map(([k, l]) => `<button type="button" data-sort="${k}" class="${sort === k ? 'on' : ''}">${l}</button>`).join('')}</div><div id="pals-list"></div>`;
       h += '<div class="pals-sec"><b>Start your own</b></div><p class="muted">2 to 8 players on one side. Only a name and a shared diary tie you together: no chat, no duties.</p>' +
         `<div class="friend-pick"><input id="pals-name" type="text" maxlength="${PALS.maxName}" placeholder="Squad name" autocomplete="off" spellcheck="false"></div>` +
-        '<label class="muted"><input id="pals-priv" type="checkbox"> Private: only invited friends can join</label><br><button id="pals-create" class="role"><b>Start a squad</b></button>';
+        `<div id="pals-pickbox">${pickerHtml(emb)}</div>` + '<label class="muted"><input id="pals-priv" type="checkbox"> Private: only invited friends can join</label><br><button id="pals-create" class="role"><b>Start a squad</b></button>';
     } else {
       const lead = p.leader === s.handle, inv = activeInvites(p, st.day);
-      h += `<p><b>${esc(p.name)}</b> <span class="pals-tag">${sideName(p.faction)}</span><span class="pals-tag">${p.open ? 'open' : 'private'}</span><br><span class="muted">${p.members.length}/${PALS.maxMembers} soldiers \u00b7 since Day ${p.created}</span></p>`;
+      h += `<div class="pals-head">${badgeHtml(p.emblem || defaultEmblem(p.id), 52)}<p style="margin:0"><b>${esc(p.name)}</b> <span class="pals-tag">${sideName(p.faction)}</span><span class="pals-tag">${p.open ? 'open' : 'private'}</span><br><span class="muted">${p.members.length}/${PALS.maxMembers} soldiers \u00b7 since Day ${p.created}</span></p></div>`;
+      if (lead) h += editBadge ? `<div id="pals-pickbox">${pickerHtml(emb)}</div><button id="pals-badge-save">Save badge</button> <button id="pals-badge-cancel">Cancel</button>` : '<p><button id="pals-badge-edit">Change badge</button></p>';
       h += p.members.map((m) => `<div class="pals-row"><span>${p.leader === m ? '\u2605 ' : ''}${nm(m)}${m === s.handle ? ' <small>you</small>' : ''}</span>${lead && m !== s.handle ? `<button data-kick="${esc(m)}">Send out</button><button data-lead="${esc(m)}">Give command</button>` : ''}</div>`).join('');
       if (inv.length) h += `<p class="muted">Invited, waiting: ${inv.map(nm).join(', ')}</p>`;
       if (lead) h += '<div class="pals-sec"><b>Invite a friend</b></div><div class="friend-pick"><input id="pals-inv" type="text" maxlength="31" placeholder="@friend\u2019s Instagram name" autocomplete="off" autocapitalize="off" spellcheck="false"><ul id="pals-sug" class="pals-sug" hidden></ul></div><p id="pals-invmsg" class="muted"></p>';
@@ -83,11 +93,21 @@ export function openPals({ s, roster, soldiers, box, esc, toast, signInAsOwner, 
       paint();
       g('pals-q').value = q;
       g('pals-q').addEventListener('input', (e) => { q = e.target.value; more = 20; paint(); });
-      g('pals-sort').addEventListener('change', (e) => { sort = e.target.value; paint(); });
+      box.querySelectorAll('[data-sort]').forEach((b) => b.addEventListener('click', () => { sort = b.dataset.sort; box.querySelectorAll('[data-sort]').forEach((x) => x.classList.toggle('on', x === b)); paint(); }));
     }
     box.querySelectorAll('[data-join]').forEach((b) => { if (!list?.contains(b)) b.addEventListener('click', act(`join|${b.dataset.join}`, () => joinPals(st, s.handle, { id: b.dataset.join }), 'You joined the squad.')); });
     box.querySelectorAll('[data-decline]').forEach((b) => b.addEventListener('click', act(`decline|${b.dataset.decline}`, () => declinePals(st, s.handle, b.dataset.decline), 'Invitation declined.')));
-    g('pals-create')?.addEventListener('click', () => { const n = g('pals-name').value, pv = g('pals-priv').checked; act(`create|${n}|${pv ? 'closed' : 'open'}`, () => createPals(st, s.handle, n, { open: !pv }), 'Squad started.')(); });
+    g('pals-create')?.addEventListener('click', () => { const n = g('pals-name').value, pv = g('pals-priv').checked; act(`create|${n}|${pv ? 'closed' : 'open'}.${emb}`, () => createPals(st, s.handle, n, { open: !pv, emblem: emb }), 'Squad started.')(); });
+    const bindPick = () => {
+      const pb = g('pals-pickbox'); if (!pb) return;
+      const redraw = () => { pb.innerHTML = pickerHtml(emb); bindPick(); };
+      pb.querySelectorAll('[data-sym]').forEach((b) => b.addEventListener('click', () => { emb = `${b.dataset.sym}-${emb.split('-')[1]}`; redraw(); }));
+      pb.querySelectorAll('[data-col]').forEach((b) => b.addEventListener('click', () => { emb = `${emb.split('-')[0]}-${b.dataset.col}`; redraw(); }));
+    };
+    bindPick();
+    g('pals-badge-edit')?.addEventListener('click', () => { editBadge = true; emb = p.emblem || defaultEmblem(p.id); render(); });
+    g('pals-badge-cancel')?.addEventListener('click', () => { editBadge = false; render(); });
+    g('pals-badge-save')?.addEventListener('click', () => { editBadge = false; act(`emblem|${emb}`, () => emblemPals(st, s.handle, emb), 'New badge.')(); });
     g('pals-leave')?.addEventListener('click', act('leave', () => leavePals(st, s.handle), 'You left the squad.'));
     box.querySelectorAll('[data-kick]').forEach((b) => b.addEventListener('click', act(`kick|${b.dataset.kick}`, () => kickPals(st, s.handle, b.dataset.kick), 'Sent out.')));
     box.querySelectorAll('[data-lead]').forEach((b) => b.addEventListener('click', act(`lead|${b.dataset.lead}`, () => passLead(st, s.handle, b.dataset.lead), 'Command passed.')));

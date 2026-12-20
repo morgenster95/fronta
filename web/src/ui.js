@@ -572,6 +572,7 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
     $('card-transfer').hidden = !(s.claimed && s.archetype?.id !== 'officer' && !s.archetype?.special && h && h === s.handle); // 16. 12.: pilot a tankista se převelet nedají (engine requestTransfer), tlačítko by tiše selhalo
     $('card-move').hidden = !(s.claimed && s.status !== 4 && h && h === s.handle);
     $('card-pals').hidden = !(palsUiOn() && s.status !== 4 && (new URLSearchParams(location.search).get('palsui') !== 'live' || (s.claimed && h && h === s.handle))); // 19. 12.: družstva jen v DEV náhledu (?palsui=1)
+    $('card-pals').innerHTML = 'Pals' + (!s.pals && (roster.pals || []).some((z) => z.faction === s.faction && (z.invites || []).includes(s.handle)) ? '<span class="pals-dot" title="You have an invitation"></span>' : ''); // tečka: čeká pozvánka do družstva
     $('card-tank').hidden = !(roster.tankWishOn && s.claimed && s.status !== 4 && h && h === s.handle && !['officer', 'pilot', 'tanker'].includes(s.archetype?.id)); // 16. 12.: čekárna tankistů (jen žádost, voják zůstává ve své roli) // status je číslo (4 = padl): dřív porovnání s textem tlačítko skrylo vždy
     // dopis domů: jen majitel, jednou za den (denně znovu; kdo ho neodešle, buff nemá)
     const L = $('card-letter'), mine = !!(h && h === s.handle && s.status !== 4); // status je číslo: 0 na linii, 1 raněn, 2 nezvěstný, 3 zajat, 4 padl

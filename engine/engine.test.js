@@ -2092,6 +2092,19 @@ test('Pals: příkazy z webu (runCmd)', async () => {
 });
 
 import * as Wn from './winter.js';
+test('Pals: znak družstva (motiv-barva), výchozí znak, změna jen velitelem', async () => {
+  const { runCmd, cleanEmblem } = await import('./pals.js');
+  const st = { day: 40, soldiers: [{ handle: 'a', name: 'A', faction: 0 }, { handle: 'b', name: 'B', faction: 0 }] };
+  const r = runCmd(st, 'a', 'create|Night Owls|closed.wolf-rust:40');
+  assert.ok(r.ok); assert.equal(st.pals.list[0].emblem, 'wolf-rust'); assert.equal(st.pals.list[0].open, false);
+  assert.ok(!runCmd(st, 'a', 'emblem|nothing-red:40').ok);
+  assert.ok(runCmd(st, 'a', 'emblem|owl-dusk:40').ok); assert.equal(st.pals.list[0].emblem, 'owl-dusk');
+  assert.ok(runCmd(st, 'a', 'invite|b:40').ok && runCmd(st, 'b', 'join|p1:40').ok);
+  assert.equal(runCmd(st, 'b', 'emblem|bear-bone:40').reason, 'notleader');
+  const st2 = { day: 40, soldiers: [{ handle: 'c', name: 'C', faction: 1 }] };
+  runCmd(st2, 'c', 'create|Plain Squad|open:40'); assert.ok(cleanEmblem(st2.pals.list[0].emblem));
+});
+
 test('zimní závod o zásoby: bedny = noví vojáci, na konci bonus na týden, medaile vítězi, zápisy, bez příkazu nečinný', () => {
   const s = emptyState(theme);
   for (let i = 0; i < 20; i++) applyComment(s, { id: `w${i}`, userId: `u${i}`, username: `old${i}`, text: i % 2 ? 'CONCORD' : 'HEGEMONY' }, theme, story, map);
