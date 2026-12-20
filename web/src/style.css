@@ -223,12 +223,12 @@ body.reel #card { bottom: 18%; width: 86%; }
 .race-row .bar { display: block; height: 6px; background: #2b2722; }
 .race-row .bar i { display: block; height: 100%; }
 .title { color: var(--accent); font-family: 'Silkscreen', monospace; font-size: 12px; }
-#card-transfer-box { margin-top: 12px; display: grid; gap: 6px; }
-#card-transfer-box h3 { margin: 0; }
-#card-transfer-box p { margin: 0 0 4px; }
-#card-transfer-box .role { display: grid; text-align: left; gap: 2px; padding: 8px 10px; }
-#card-transfer-box .role span { color: var(--muted); font-size: 0.85em; }
-#card-transfer-box .role.on { border-color: var(--accent); cursor: default; }
+#card-transfer-box, #card-pals-box { margin-top: 12px; display: grid; gap: 6px; }
+#card-transfer-box h3, #card-pals-box h3 { margin: 0; }
+#card-transfer-box p, #card-pals-box p { margin: 0 0 4px; }
+#card-transfer-box .role , #card-pals-box .role { display: grid; text-align: left; gap: 2px; padding: 8px 10px; }
+#card-transfer-box .role span , #card-pals-box .role span { color: var(--muted); font-size: 0.85em; }
+#card-transfer-box .role.on , #card-pals-box .role.on { border-color: var(--accent); cursor: default; }
 
 /* zvuk */
 #zoom #sound { font-size: 18px; }
@@ -504,12 +504,12 @@ body.reel:not(.show-nav) .hosp-ptr { display: none; }
 #gas-alert em { color: #fff; font-style: normal; font-family: 'Silkscreen', monospace; font-size: 12px; background: #7e3b2a; padding: 0 4px; }
 @keyframes gas-blink { 0% { border-color: #c9c26a; } 100% { border-color: #a33b2b; } }
 body.reel #gas-alert { display: none !important; }
-#card-transfer-box input[type="text"] { font: inherit; padding: 8px 10px; background: var(--panel, #1b1a17); color: inherit; border: 1px solid var(--muted, #6b6152); }
+#card-transfer-box input[type="text"], #card-pals-box input[type="text"] { font: inherit; padding: 8px 10px; background: var(--panel, #1b1a17); color: inherit; border: 1px solid var(--muted, #6b6152); }
 .friend-pick { position: relative; }
 #move-suggest { position: absolute; top: 100%; left: 0; right: 0; margin: 2px 0 0; padding: 0; list-style: none; background: var(--panel); border: 2px solid var(--line); max-height: 30vh; overflow: auto; z-index: 5; }
 #move-suggest li { padding: 6px 10px; cursor: pointer; display: flex; justify-content: space-between; gap: 8px; }
 #move-suggest li:hover { background: #3d3730; }
-#card-transfer-box input[type="text"] { width: 100%; box-sizing: border-box; }
+#card-transfer-box input[type="text"], #card-pals-box input[type="text"] { width: 100%; box-sizing: border-box; }
 /* záložky karty a denní rozkazy (9. 12.) */
 #card-tabs { display: flex; gap: 6px; margin: 10px 0 8px; }
 #card-tabs button { flex: 1; font-family: 'Silkscreen', monospace; font-size: 12px; background: none; color: var(--muted); border: 1px solid var(--line); padding: 6px; cursor: pointer; }
