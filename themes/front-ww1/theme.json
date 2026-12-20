@@ -382,6 +382,7 @@
     "reelUtc": 23,
     "_note": "Denní rytmus v UTC (pevně, bez letního času). editionUtc = nový den války: denní tah, nové číslo novin, vyhodnocení hlasování. reelUtc = večerní reel/příspěvek (fronta marketing/queue.json)."
   },
+  "pals": { "enabled": true },
   "valley": {
     "enabled": false,
     "_enabled": "Výpravy (CHURCH…) jsou vypnuté, dokud je uživatel nezapne; hlasuje se jen o stavbách na IG.",

@@ -3,8 +3,10 @@
 // Pravidla a data: engine/pals.js, docs/MECHANICS.md 2026-12-19. Okno: pozvánky pro mě, hledání družstev (název, vedoucí, člen; řazení), založení, vlastní družstvo.
 import { createPals, joinPals, leavePals, kickPals, passLead, setOpen, renamePals, invitePals, declinePals, emblemPals, activeInvites, cleanEmblem, defaultEmblem, EMBLEM_MOTIFS, EMBLEM_FIELDS, PALS } from '../../engine/pals.js';
 
-export const palsUiOn = () => new URLSearchParams(location.search).has('palsui') && (!!import.meta.env.DEV || new URLSearchParams(location.search).get('palsui') !== 'live'); // 21. 12.: náhled v paměti (?palsui=1) jde i na ostré, nic se neukládá ani neodesílá; 'live' jen DEV
-const live = () => !!import.meta.env.DEV && typeof location !== 'undefined' && new URLSearchParams(location.search).get('palsui') === 'live';
+let LIVE = false; // 21. 12.: živý režim (odesílá do profilu) jen když theme.pals.enabled; ?palsui=1 = náhled v paměti
+export const setPalsLive = (v) => { LIVE = !!v; mock = null; };
+export const palsMode = (flag) => { const q = typeof location !== 'undefined' ? new URLSearchParams(location.search) : new URLSearchParams(); return q.has('palsui') ? (q.get('palsui') === 'live' && !!import.meta.env.DEV ? 'live' : 'preview') : (flag ? 'live' : 'off'); };
+const live = () => LIVE;
 // barvy polí znaku (světlá, tmavá) jako ve hře (tools/pals-emblem.py, paleta Trench-24)
 const FIELD_COL = { bone: ['#c4b8a0', '#a39782'], steel: ['#8a9295', '#666d70'], olive: ['#6f7148', '#52543a'], rust: ['#a85a36', '#7e3b2a'], blood: ['#7e3b2a', '#5c2a22'], dusk: ['#4b4560', '#141a2c'], sand: ['#a39782', '#857a68'], khaki: ['#8c8a5c', '#6f7148'] };
 const badgeHtml = (e, px = 44) => { const [m, f] = (cleanEmblem(e) || defaultEmblem('x')).split('-'), [lt, dk] = FIELD_COL[f]; return `<span class="pals-badge" style="width:${px}px;height:${px}px;background:linear-gradient(${lt},${dk});"><img src="/assets/pals/icons/${m}.png" alt="${m}" style="max-width:${Math.round(px * 0.72)}px;max-height:${Math.round(px * 0.72)}px"></span>`; };
@@ -41,7 +43,8 @@ function mockState(roster, soldiers) {
 export const palsMockState = () => mock;
 
 export function openPals({ s, roster, soldiers, box, esc, toast, signInAsOwner, sendPals, onChange, drawSprite }) {
-  const st = mockState(roster, soldiers);
+  if (live()) mock = null;
+  let st = mockState(roster, soldiers);
   if (!document.getElementById('pals-css')) { const t = document.createElement('style'); t.id = 'pals-css'; t.textContent = CSS; document.head.appendChild(t); }
   let q = '', sort = 'members', more = 20, emb = s.faction === 0 ? 'eagle-steel' : 'star-khaki', editBadge = false;
   const render = (msg = '') => {
@@ -79,7 +82,10 @@ export function openPals({ s, roster, soldiers, box, esc, toast, signInAsOwner, 
     const g = (id) => box.querySelector('#' + id);
     const done = (r, ok) => { onChange?.(); render(r.ok ? ok : reason(r)); };
     const act = (cmd, fn, ok) => async () => {
-      if (live()) { const o = await signInAsOwner(s, toast).catch(() => null); if (!o) return; const sent = await sendPals(o, cmd, roster.day).catch(() => false); render(sent ? 'Orders sent. The front reads them every 5 minutes.' : 'Orders could not be sent.'); return; }
+      if (live()) { // předem zkontrolovat proti skutečnému stavu a odmítnutí vysvětlit hned (žádné tiché selhání), pak odeslat
+        const r = fn(); mock = null; st = mockState(roster, soldiers);
+        if (!r.ok) { render(reason(r)); return; }
+        const o = await signInAsOwner(s, toast).catch(() => null); if (!o) return; const sent = await sendPals(o, cmd, roster.day).catch(() => false); render(sent ? 'Orders sent. The front reads them every 5 minutes.' : 'Orders could not be sent.'); return; }
       done(fn(), ok);
     };
     // hledání: filtruje otevřená družstva vlastní strany (název, vedoucí, člen); plná družstva jsou vidět, ale nejdou vybrat

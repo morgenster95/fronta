@@ -1,7 +1,7 @@
 // DOM vrstva: počty, hledání @handle, karta vojáka se služebním záznamem, panel „Enlist“, sdílení.
 import { drawTierFrame, FRAME_M, FRAME_MONTHS } from './patron-frame.js';
 import { shardOf } from '../../engine/roster.js';
-import { palsUiOn, openPals } from './pals-ui.js';
+import { palsMode, setPalsLive, openPals } from './pals-ui.js';
 import { startClaim, sendPals, sendTransfer, sendMove, sendTankWish, sendLetter, sendSignup, sendStance, signInAsOwner, myAccount, signOutHere, signInHere, warmAuth } from './claim.js';
 import { shareCard } from './share.js';
 import { paperTexture, tornClip } from './paper.js';
@@ -572,7 +572,8 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
     if (h) house.setMe(h); // přihlášený hráč: jeho rod (pamětní listina „My house“, žebříčky „You“)
     $('card-transfer').hidden = !(s.claimed && s.archetype?.id !== 'officer' && !s.archetype?.special && h && h === s.handle); // 16. 12.: pilot a tankista se převelet nedají (engine requestTransfer), tlačítko by tiše selhalo
     $('card-move').hidden = !(s.claimed && s.status !== 4 && h && h === s.handle);
-    $('card-pals').hidden = !(palsUiOn() && s.status !== 4 && (new URLSearchParams(location.search).get('palsui') !== 'live' || (s.claimed && h && h === s.handle))); // 19. 12.: družstva jen v DEV náhledu (?palsui=1)
+    const pm = palsMode(theme.pals?.enabled); setPalsLive(pm === 'live'); // 21. 12.: družstva: náhled ?palsui=1, ostře jen s theme.pals.enabled a jen majitel
+    $('card-pals').hidden = !(pm !== 'off' && s.status !== 4 && (pm !== 'live' || (s.claimed && h && h === s.handle)));
     $('card-pals').innerHTML = 'Pals' + (!s.pals && (roster.pals || []).some((z) => z.faction === s.faction && (z.invites || []).includes(s.handle)) ? '<span class="pals-dot" title="You have an invitation"></span>' : ''); // tečka: čeká pozvánka do družstva
     $('card-tank').hidden = !(roster.tankWishOn && s.claimed && s.status !== 4 && h && h === s.handle && !['officer', 'pilot', 'tanker'].includes(s.archetype?.id)); // 16. 12.: čekárna tankistů (jen žádost, voják zůstává ve své roli) // status je číslo (4 = padl): dřív porovnání s textem tlačítko skrylo vždy
     // dopis domů: jen majitel, jednou za den (denně znovu; kdo ho neodešle, buff nemá)
