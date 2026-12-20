@@ -2648,6 +2648,26 @@
       "mediaDropped": [
         "reel_share1.mp4"
       ]
+    },
+    {
+      "id": "reel-front41",
+      "type": "reel",
+      "files": [
+        "reel_front41.mp4"
+      ],
+      "publishAt": "2026-12-20T18:52:00Z",
+      "caption": "Day 41. Snow on the line.\n\nThe rails are blocked and both armies are running low on food. Both capitals ask their people to send parcels. Every new soldier on your side puts one parcel on your wagons, and they close on Christmas Eve.\n\nNew: Pals. Open your soldier card, tap Pals, start a squad with a badge and invite up to 8 friends. When a friend joins, they take a place beside you in the trench.\n\n79 Hegemony and 101 Concord soldiers fell today. 2,834 hold the line: 1,367 Hegemony, 1,467 Concord.\n\nNew here? Comment HEGEMONY or CONCORD to enlist. Free game, link in bio.\n\n#pixelart #indiegame #ww1 #strategygame #mudandiron",
+      "_note": "Day reel Day 41 (52 s): zima, balíčky, Pals, letadlo, ztráty; schváleno uživatelem 20. 12. („nasaď to video“)."
+    },
+    {
+      "id": "story-reel-front41",
+      "type": "story",
+      "files": [
+        "reel_front41.mp4"
+      ],
+      "caption": "",
+      "publishAt": "2026-12-20T19:02:00Z",
+      "_note": "Story k položce reel-front41 (pravidlo: ke každé novince i story). "
     }
   ]
 }
