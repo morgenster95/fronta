@@ -1,0 +1,84 @@
+{
+ "seconds": 52.0,
+ "voice": "en-GB-RyanNeural",
+ "lines": [
+  [
+   0.3,
+   2.63,
+   "Day forty-one. Snow on the line.",
+   "day"
+  ],
+  [
+   3.18,
+   4.27,
+   "The rails are blocked by snow. Stores run thin on both sides.",
+   "snow"
+  ],
+  [
+   7.7,
+   2.91,
+   "Both capitals ask their people to send parcels to the front.",
+   "ask"
+  ],
+  [
+   10.86,
+   5.51,
+   "Every new soldier on your side puts one parcel on your wagons. They close on Christmas Eve.",
+   "send"
+  ],
+  [
+   16.62,
+   3.36,
+   "And now you can fight beside friends. Meet Pals.",
+   "pals"
+  ],
+  [
+   20.23,
+   3.84,
+   "Open your soldier card. Start a squad, and pick a badge.",
+   "make"
+  ],
+  [
+   24.32,
+   3.2,
+   "Invite friends by name. Up to eight soldiers.",
+   "inv"
+  ],
+  [
+   27.77,
+   2.74,
+   "Your friend sees the invitation on the card, and joins.",
+   "join"
+  ],
+  [
+   30.76,
+   2.01,
+   "Then they take a place beside you in the trench.",
+   "beside"
+  ],
+  [
+   33.02,
+   4.21,
+   "A Hegemony plane was shot down. The pilot was pulled out alive.",
+   "plane"
+  ],
+  [
+   37.48,
+   4.79,
+   "Seventy-nine Hegemony soldiers fell today. One hundred and one from Concord.",
+   "fell"
+  ],
+  [
+   42.52,
+   4.47,
+   "Now on the line: 1367 Hegemony, and 1467 Concord.",
+   "army"
+  ],
+  [
+   47.24,
+   1.34,
+   "Hegemony, or Concord?",
+   "cta"
+  ]
+ ]
+}
