@@ -1306,7 +1306,7 @@
       "line": "{n} enemy soldiers shot in this life"
     }
   ],
-  "winterSupply": { "enabled": false, "until": "2026-12-25T00:00:00Z", "need": 100, "days": 7, "cut": { "crit": 0.1, "heavy": 0.05 }, "_": "20. 12. (uživatel): zimní závod o zásoby do Štědrého dne (engine/winter.js). need = beden pro plný bonus, bonus na přežití days dní po konci: smrt kritického −cut.crit a těžkého −cut.heavy (× naplnění vozů). enabled/until řídí jen sdílecí kartu (web/src/share.js winterOn); závod spouští příkaz winterStart." },
+  "winterSupply": { "enabled": false, "until": "2026-12-25T00:00:00Z", "need": 100, "days": 7, "cut": { "crit": 0.3, "heavy": 0.2 }, "_": "20. 12. (uživatel): zimní závod o zásoby do Štědrého dne (engine/winter.js). need = beden pro plný bonus, bonus na přežití days dní po konci: smrt kritického −cut.crit a těžkého −cut.heavy (× naplnění vozů). enabled/until řídí jen sdílecí kartu (web/src/share.js winterOn); závod spouští příkaz winterStart." },
   "support": {
     "_note": "Dobrovolná podpora přes Patreon (Ko-fi zamítlo platby 14. 11.): medaile bez herní výhody. url = stránka Patreonu (prázdné = tlačítko na webu se neukáže), platform = název služby v textech webu.",
     "url": "https://www.patreon.com/cw/MudandIron",

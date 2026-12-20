@@ -2110,7 +2110,7 @@ test('zimní závod o zásoby: bedny = noví vojáci, na konci bonus na týden, 
   assert.ok(h.record.some((r) => /parcel|Parcel/.test(r[1])) && c.record.some((r) => /parcel|Parcel/.test(r[1])));
   const day = s.day;
   h.wound = { sev: 'crit' }; c.wound = { sev: 'heavy' };
-  assert.ok(Math.abs(Wn.winterDie(s, theme, h, day + 1) - (1 - 0.1 * 0.06)) < 1e-9, 'krit: −10 % × naplnění 6/100');
+  assert.ok(Math.abs(Wn.winterDie(s, theme, h, day + 1) - (1 - theme.winterSupply.cut.crit * 0.06)) < 1e-9, 'krit: cut × naplnění 6/100');
   assert.equal(Wn.winterDie(s, theme, h, day + 8), 1, 'po týdnu končí');
   assert.equal(Wn.winterDie(s, theme, h, day), 1, 'začíná další den');
 });
