@@ -24,6 +24,7 @@ import { stanceMult } from './stance.js';
 import { digCall, joinDig, craters, inCrater } from './mine.js';
 import { gasCall, gasWord, joinGas, gasPublic } from './gas.js';
 import { thirdNews } from './third.js';
+import { winterTick, winterStatus, winterDie } from './winter.js';
 import { announceNews } from './announce.js';
 import { battleTick, battlePublic, fillBeds, build as buildStructure, ensureBattle, levelOf, gunsSilent } from './battle.js';
 import { awardHouseBadges, awardServiceMedals, awardCombatMedals, noticeDeath } from './house.js';
@@ -666,7 +667,7 @@ export function dailyTick(state, theme, story, ctx = {}) {
   const shotsOf = (s) => (logi && s.faction === logi.by ? theme.race.logistics.shots || 2 : null); // lepší logistika: víc výstřelů vítězi // strana s pozorovatelnou: kulomety naproti ji nepotlačí
   const healOf = (s) => orderHeal(state, s.faction, day);
   const exposedOf = (s) => orderExposed(state, s.faction, day) * letterOf(s) * digOf(s);
-  const dieOf = (s) => orderDie(state, s.faction, day);
+  const dieOf = (s) => orderDie(state, s.faction, day) * winterDie(state, theme, s, day);
   const sorties = pilotSortie(state, theme, day, weather?.id, fallSoldier, (s, sev) => { s.wound = { sev, day }; s.status = 'wounded'; s.woundsTaken = (s.woundsTaken || 0) + 1; }, story); // denní vzlet: bouře/mlha drží na zemi, jinak malá šance sestřelení
   const fight = theme.battle ? battleTick(state, theme, story, day, { busy: raid.ids, dangerOf, careOf, shellOf, fireOf, killOf, unsuppressed, healOf, exposedOf, dieOf, shotsOf }) : { events: [], news: [], ids: new Set() };
   for (const x of sorties) fight.ids.add(x.id); // sestřelený pilot už má zápis z letu
@@ -728,6 +729,7 @@ export function dailyTick(state, theme, story, ctx = {}) {
   // 24. 11. (edheadl: „v deníku pořád to samé s dopisem“): kdo posílá denně, dostal dřív každý den stejnou větu (výběr jen podle s.order); teď víc vět a střídají se po dnech
   const LETTERS = theme.letters?.lines || ['A letter from home reached {n} before dusk. {n} read it twice and slept a little easier.', 'Mail came up the line with a letter for {n}. {n} read it in the dugout and kept the envelope.', 'A letter from home found {n} before the night shift. {n} folded it small and kept it close.'];
   for (const s of readers) { addEntry(s, day, LETTERS[Math.floor(rngFor(s.id, 'letter', day)() * LETTERS.length)].replaceAll('{n}', s.name).replaceAll('{he}', s.pronoun === 'she' ? 'she' : s.pronoun === 'they' ? 'they' : 'he').replaceAll('{He}', s.pronoun === 'she' ? 'She' : s.pronoun === 'they' ? 'They' : 'He').replaceAll('{his}', s.pronoun === 'she' ? 'her' : s.pronoun === 'they' ? 'their' : 'his')); findCard(state, theme, s, 'letter', day); } // 24. 11.: v dopise občas kartička (theme.cards.chance.letter)
+  news.push(...winterTick(state, theme, day, ctx.now)); // 20. 12.: zimní závod o zásoby (engine/winter.js), bez state.winter nic
   state.news = [];
   backfillQuotes(state, theme, story);
   const third = thirdNews(state, theme, day); // 3. 12.: vrak třetí mocnosti, celé noviny o něm (engine/third.js)
@@ -883,6 +885,7 @@ export function buildPublic(state, theme) {
     dispatch: (state.events || []).slice(-1)[0] || null,
     weather: state.weather ?? null,
     race: raceStatus(state, theme),
+    winter: winterStatus(state, theme),
     victories: (state.victories || []).slice(-10).reverse(),
     barrage: activeBarrage(state, state.day, true),
     observation: activeObservation(state, state.day, true), // pozorovatelna na kótě (web: falešný strom za linií vítěze)

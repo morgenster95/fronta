@@ -122,6 +122,17 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
     $('dispatch').appendChild(el);
   }
 
+  // zimní závod o zásoby (engine/winter.js, jen když běží): bedny po stranách + návod; sdílecí karta dostane výzvu (web/src/share.js winterOn)
+  if (roster.winter) theme.winterSupply = { ...theme.winterSupply, enabled: !roster.winter.done };
+  if (roster.winter && !roster.winter.done) {
+    $('dispatch').hidden = false;
+    const w = roster.winter, el = document.createElement('div');
+    el.className = 'unlock';
+    el.innerHTML = `<span class="d">Winter Supply: fill the wagons</span>${raceBars({ counts: w.crates, need: w.need })}` +
+      `<span class="muted">Every new soldier on your side = 1 crate. Bring friends: share your card and tag ${esc(theme.instagram)}. The wagons close on Christmas Eve.</span>`;
+    $('dispatch').appendChild(el);
+  }
+
   $('zoom-in').onclick = () => onZoom(1.5);
   $('zoom-out').onclick = () => onZoom(1 / 1.5);
 

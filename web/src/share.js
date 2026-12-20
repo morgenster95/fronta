@@ -50,7 +50,7 @@ function wrap(ctx, s, maxW) {
 export function winterOn(theme) {
   const w = theme.winterSupply;
   if (import.meta.env.DEV && new URLSearchParams(location.search).get('winter') === '1') return true;
-  return !!(w?.enabled && Date.now() < Date.parse(w.until));
+  return !!(w?.enabled && (!w.until || Date.now() < Date.parse(w.until)));
 }
 
 export async function shareCard({ s, rec, theme, tex }) {

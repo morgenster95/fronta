@@ -6056,6 +6056,34 @@
           ]
         }
       },
+      "winterSupply": {
+        "multi": true,
+        "dateline": "Blackwater Basin · Parcel Desk",
+        "vane": {
+          "t": [
+            "From Dornstein, Marshal von Brandt sent out his order: \u201cSnow still blocks the grain cars east of Ostwall, and frost bites deeper into every trench seam. To every friend and household from Cinderfell to Kaltmark: send your parcels now. Dark rye, wool, boot grease, and tobacco load in the rear depots and clear Eisenbruck before the rails lock hard. Our men and steel hulls hold the mud for you. Show them who stands behind them. Order holds the line.\u201d"
+          ],
+          "h": [
+            "Order from Marshal von Brandt: send your parcels now"
+          ]
+        },
+        "hale": {
+          "t": [
+            "From Aldermere, President Hale and the field command called on the League: \u201cWinter gales and submarines still pin supply steamers behind Port Ember, and the cold grows sharper by the hour. Towns and friends of the League, pack your parcel sacks today. White bread and hard cheese from Oakhaven, olive wool coats from Reedbrook, dried fruit from Larkspur, and hard biscuits are moving up from the rail yards at Aldermere and the wharves at Bramwell toward the line tonight. Bring every crate you can spare to the cart. The men holding the basin count on you. Together we hold.\u201d"
+          ],
+          "h": [
+            "President Hale calls the League to pack its parcel sacks"
+          ]
+        },
+        "wray": {
+          "t": [
+            "Stores on both sides of the wire are running thin. Grain cars sit banked in snow beyond Ostwall, merchant steamers wait out the storm behind Port Ember, and the frost has hardened the mud enough to crack steel bolts. Yet the men still stand watch beside their trenches and tanks. Both capitals admit it now: official depots will not carry this winter alone. The armies rely on parcels from friends and home: wool, bread, grease, and proof that someone beyond the mud still remembers who stands there. Every crate reaching the line keeps brave men on their feet a day longer. Tonight, the parcel wagons load on both sides of Blackwater Basin. It remains to be seen which army fills its wagons first, and which men face the deepest freeze better supplied."
+          ],
+          "h": [
+            "Thin stores, hard winter"
+          ]
+        }
+      },
       "frostRails": {
         "multi": true,
         "only": "wray",

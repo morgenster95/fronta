@@ -2090,3 +2090,27 @@ test('Pals: příkazy z webu (runCmd)', async () => {
   assert.equal(P.runCmd(st, a.handle, 'zzz:20').reason, 'op');
   assert.equal(P.runCmd(st, a.handle, 'bez dne').reason, 'format');
 });
+
+import * as Wn from './winter.js';
+test('zimní závod o zásoby: bedny = noví vojáci, na konci bonus na týden, medaile vítězi, zápisy, bez příkazu nečinný', () => {
+  const s = emptyState(theme);
+  for (let i = 0; i < 20; i++) applyComment(s, { id: `w${i}`, userId: `u${i}`, username: `old${i}`, text: i % 2 ? 'CONCORD' : 'HEGEMONY' }, theme, story, map);
+  assert.equal(Wn.winterStatus(s, theme), null, 'bez příkazu nic');
+  Wn.winterStart(s, theme, '2026-12-24');
+  for (let i = 0; i < 9; i++) applyComment(s, { id: `n${i}`, userId: `m${i}`, username: `new${i}`, text: i < 6 ? 'HEGEMONY' : 'CONCORD' }, theme, story, map);
+  assert.deepEqual(Wn.winterStatus(s, theme).crates, [6, 3]);
+  const t0 = Date.parse('2026-12-20T13:00:00Z');
+  dailyTick(s, theme, story, { now: t0 });
+  assert.ok(!s.winter.done, 'před koncem jen zpráva');
+  assert.ok(s.chronicle.at(-1).blocks.some((b) => b.kind === 'winter'), 'denní řádek v novinách');
+  dailyTick(s, theme, story, { now: Date.parse('2026-12-24T13:00:00Z') });
+  assert.ok(s.winter.done && s.winter.winner === 0);
+  const h = s.soldiers.find((x) => x.faction === 0 && x.status !== 'fallen'), c = s.soldiers.find((x) => x.faction === 1 && x.status !== 'fallen');
+  assert.ok(h.medals.includes('winter-supply') && !(c.medals || []).includes('winter-supply'));
+  assert.ok(h.record.some((r) => /parcel|Parcel/.test(r[1])) && c.record.some((r) => /parcel|Parcel/.test(r[1])));
+  const day = s.day;
+  h.wound = { sev: 'crit' }; c.wound = { sev: 'heavy' };
+  assert.ok(Math.abs(Wn.winterDie(s, theme, h, day + 1) - (1 - 0.1 * 0.06)) < 1e-9, 'krit: −10 % × naplnění 6/100');
+  assert.equal(Wn.winterDie(s, theme, h, day + 8), 1, 'po týdnu končí');
+  assert.equal(Wn.winterDie(s, theme, h, day), 1, 'začíná další den');
+});

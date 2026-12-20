@@ -31,6 +31,7 @@ export function medalList(theme, medals = [], faction = 0, dog = null, handle = 
   const side = faction === 0 ? 'heg' : 'con', has = (id) => medals.includes(id);
   const out = combatMedals(theme, medals, faction).map((m) => ({ ...m, label: m.img.includes('wound') ? 'Wounds' : 'Kills' }));
   if (has('raiders-cross') || has('raider')) out.push({ id: 'raid', img: `raid-${side}`, name: faction === 0 ? 'Night Dagger' : "Raider's Star", line: 'came back from the night raids', label: 'Raids' });
+  if (has('winter-supply')) out.push({ id: 'winter', img: `winter-${side}`, name: 'Winter Supply', line: 'filled the winter wagons first', label: 'Winter' }); // zimní závod o zásoby (20. 12., engine/winter.js)
   const svc = ['days60', 'days30', 'days14'].find(has), def = svc && theme.house?.badges?.find((b) => b.id === svc);
   if (def) out.push({ id: svc, img: `service-${side}`, name: def.name, line: `${def.days} days at the front in a row`, label: `${def.days} days` });
   const sup = supporterMedal(theme, medals, dog, handle);

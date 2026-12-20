@@ -20,6 +20,7 @@ import { addEntry } from '../engine/soldier.js';
 import { grantDog, revokeDog, renameDog } from '../engine/dog.js';
 import { awardCombatMedals } from '../engine/house.js';
 import { runCmd as palsRun } from '../engine/pals.js';
+import { winterStart } from '../engine/winter.js';
 import { createHash } from 'node:crypto';
 import { awardFirstThousand, inheritMedals, switchFaction, grantSupport, grantStar, revokeStar, rewriteSupport, rewriteMine, backfillKills, backfillMarks, fixWoundParts, linkSupport, grantTitle, lateVote, applyComment, parseComment, requestTransfer, moveToFriend, applyTransfers, parseRole, wishRole, roleReply, findOwnSoldier, TAKEN } from '../engine/roster.js';
 import { volunteer, raidReply } from '../engine/valley.js';
@@ -204,6 +205,7 @@ async function main() {
         const o = palsRun(state, c.handle, `${c.run}:${state.day}`);
         console.log(`👥 pals ${o.op} @${c.handle}: ${o.ok ? 'ok' : o.reason}`);
       }
+      if (c.cmd === 'winterStart') { const w = winterStart(state, theme, c.end); console.log(`❄ zimní závod o zásoby spuštěn do ${c.end}: základ ${w.base}`); }
       if (c.cmd === 'worldTopic') { (state.worldQueue ||= []).push(c.topic); console.log(`📰 téma ze světa ve frontě: ${c.topic}`); }
       if (c.cmd === 'fixEntry' && c.find != null) { // (16. 12.: dvě varianty příkazu, find/replace tady, from/to níž; každá jen ta svá) oprava jednoho zápisu v deníku vojáka (jen na výslovný pokyn uživatele; výjimka z nedotknutelných deníků)
         const x = state.soldiers.find((y) => y.handle === c.handle);
