@@ -199,9 +199,10 @@ export async function shareCard({ s, rec, theme, tex }) {
       ctx.fillStyle = 'rgba(14,13,12,.9)'; ctx.fillRect(bx, by, bw, rh);
       let ls = 20; for (; ls > 12; ls -= 2) { ctx.font = `${ls}px 'Silkscreen', monospace`; if (ctx.measureText(lab).width <= bw - 20) break; }
       text(ctx, lab, bx + bw / 2, by + 10, ls, PAL.bone, { shadow: false });
-      const v = String(val); let fs = 52;
-      for (; fs > 20; fs -= 2) { ctx.font = `${fs}px 'Silkscreen', monospace`; if (ctx.measureText(v).width <= bw - 28) break; }
-      text(ctx, v, bx + bw / 2, by + 38 + (52 - fs) / 2, fs, PAL.gold);
+      // hodnota se přizpůsobí šířce i výšce políčka (s výzvou Winter Supply je tabulka nižší, dřív se číslo useklo)
+      const v = String(val), fmax = Math.min(52, rh - 44); let fs = fmax;
+      for (; fs > 16; fs -= 2) { ctx.font = `${fs}px 'Silkscreen', monospace`; if (ctx.measureText(v).width <= bw - 28) break; }
+      text(ctx, v, bx + bw / 2, by + 34 + (rh - 42 - fs) / 2, fs, PAL.gold);
     });
   }
 

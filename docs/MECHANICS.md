@@ -1095,3 +1095,6 @@ Hráči v jedné straně se spojí do družstev 2–8 (pole `s.pals`, ne `s.squa
 - **Konec (tah 24. 12. po 12:00 UTC):** zpráva „The parcel wagons are full“, každý živý voják dostane zápis o balíčku (3 varianty na stranu, deníky se jen přidávají), vítěz (víc beden) medaili `winter-supply` (obrázek `assets/medals/winter-heg|con.png`, štítek Winter na kartě) a větu o stužce v zápisu. Remíza = bez medaile.
 - **Bonus na přežití (7 dní od dalšího dne):** riziko smrti raněného za noc × (1 − cut × naplnění vozů strany), kritický cut 0,30, těžký 0,20 (20. 12. zvýšeno na pokyn uživatele, hráčům se číslo neukazuje); naplnění = min(1, bedny / 100). Napojeno na `dieOf` v `engine/roster.js` (`winterDie`).
 - **Web:** počítadlo „Winter Supply“ v panelu deníku (bedny po stranách + návod) a výzva na sdílecí kartě, jen dokud `roster.winter` běží (po konci se sama vrací původní karta).
+
+## 2026-12-20: oprava sdílecí karty s výzvou Winter Supply
+Chyba: s výzvou je tabulka statistik nižší (`bottom = H − 330`), u vojáků s delším textem nad ní (pes, dlouhý název jednotky) vyšla políčka jen ~76 px a hodnota (font 52 px) se u spodního okraje useknula. Oprava v `web/src/share.js`: velikost i svislá poloha hodnoty se řídí výškou políčka (`min(52, rh − 44)`). Bez výzvy se karta nemění.
