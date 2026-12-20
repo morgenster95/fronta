@@ -40,7 +40,7 @@ export async function startDay41Reel({ cam, life, soldiers, tex }) {
   const C = cues(vo), END = vo.seconds;
   const tt = Object.fromEntries(script.lines.map((l) => [l[2], C.at(l[2])]));
   const sub = subtitles(vo);
-  const fx = transitions([[tt.snow - 0.1, 'black', 0.35], [tt.ask - 0.1, 'black', 0.3], [tt.send - 0.1, 'black', 0.3], [tt.pals - 0.1, 'black', 0.35], [tt.beside - 0.1, 'black', 0.3], [tt.army - 0.1, 'black', 0.35], [tt.cta - 0.1, 'black', 0.4]]);
+  const fx = transitions([[tt.snow - 0.1, 'black', 0.35], [tt.ask - 0.1, 'black', 0.3], [tt.send - 0.1, 'black', 0.3], [tt.pals - 0.1, 'black', 0.35], [tt.beside - 0.1, 'black', 0.3], [tt.plane - 0.1, 'black', 0.3], [tt.army - 0.1, 'black', 0.35], [tt.cta - 0.1, 'black', 0.4]]);
   const SFX = [[tt.day, 'bell', 0], [tt.fell, 'drum', 0], [tt.plane, 'drum', 0], [tt.snow, 'drum', 0], [tt.ask, 'drum', 0], [tt.send, 'drum', 0], [tt.pals, 'bell', 0], [tt.make, 'drum', 0], [tt.inv, 'drum', 0], [tt.join, 'drum', 0], [tt.beside, 'drum', 0], [tt.army, 'bell', 0], [tt.cta, 'drum', 0], [END - 1.1, 'bell', 0]];
   const hs0 = soldiers.filter((s) => !s.vacant && s.handle && s.faction === 0 && s.slot?.line === 'front' && s.y > 1000 && s.y < 1300), cs0 = soldiers.filter((s) => !s.vacant && s.handle && s.faction === 1 && s.slot?.line === 'front' && s.y > 1000 && s.y < 1400);
   const hMax = Math.max(...hs0.map((s) => s.y)), cMin = Math.min(...cs0.map((s) => s.y));
@@ -51,7 +51,7 @@ export async function startDay41Reel({ cam, life, soldiers, tex }) {
   const style = document.createElement('style'); style.textContent = CSS; document.head.appendChild(style);
   const root = document.createElement('div'); root.id = 'rd';
   root.innerHTML = `
-    <div id="f41-fell" class="f41" style="left:6%;right:6%;top:15%"><div class="cap" style="font-size:26px;display:block;margin:0 auto 6px;width:max-content">8 TANKS ROLLED OUT</div><div class="cap">FELL TODAY: <span id="f41-sum">0</span></div><div class="row"><div class="col" style="color:#8a9295"><b id="f41-h">0</b><small>HEGEMONY</small></div><div class="col" style="color:#c9c26a"><b id="f41-c">0</b><small>CONCORD</small></div></div></div>
+    <div id="f41-fell" class="f41" style="left:6%;right:6%;top:15%"><div class="cap">FELL TODAY: <span id="f41-sum">0</span></div><div class="row"><div class="col" style="color:#8a9295"><b id="f41-h">0</b><small>HEGEMONY</small></div><div class="col" style="color:#c9c26a"><b id="f41-c">0</b><small>CONCORD</small></div></div></div>
     <div id="f41-plane" class="f41" style="left:6%;right:6%;top:21%"><div class="card">PLANE DOWN<small>HEGEMONY PILOT PULLED OUT ALIVE</small></div></div>
     <div id="f41-snow" class="f41" style="left:6%;right:6%;top:15%"><div class="card">SNOW ON THE RAILS<small>STORES RUN THIN ON BOTH SIDES</small></div></div>
     <div id="f41-ask" class="f41" style="left:6%;right:6%;top:15%"><div class="card" style="font-size:36px">DORNSTEIN: SEND PARCELS<small style="font-size:34px">ALDERMERE: PACK YOUR SACKS</small></div></div>
@@ -103,22 +103,21 @@ export async function startDay41Reel({ cam, life, soldiers, tex }) {
     // mapa: ztráty u Hegemonie, pak Concord, letadlo, panely Pals na ztmavené mapě, spolu u linie
     const u = (a, b) => ease(clamp01((t - a) / (b - a)));
     let x, y, z = 3;
-    if (t < tt.fell + 2.5) { x = hRef.x - 60 + 30 * u(0, tt.fell + 2.5); y = hRef.y - 14; }
-    else if (t < tt.snow) { x = cRef.x - 40 + 20 * u(tt.fell + 2.5, tt.snow); y = cRef.y + 10; }
-    else if (t < tt.pals + 0.05) { x = hRef.x; y = hRef.y - 14; }
+    if (t < tt.pals + 0.05) { x = hRef.x; y = hRef.y - 14; }
     else if (t < tt.beside) { x = hRef.x - 20; y = hRef.y - 10; z = 2.6; }
-    else if (t < tt.army) { x = hRef.x + 30 * u(tt.beside, tt.army); y = hRef.y - 14; z = 3.4; }
-    else if (t < tt.cta) { x = hRef.x - 60 + 40 * u(tt.army, tt.cta); y = hRef.y - 14; }
+    else if (t < tt.fell) { x = hRef.x + 30 * u(tt.beside, tt.fell); y = hRef.y - 14; z = 3.4; }
+    else if (t < tt.army) { x = hRef.x - 60 + 30 * u(tt.fell, tt.army); y = hRef.y - 14; }
+    else if (t < tt.cta) { x = cRef.x - 40 + 20 * u(tt.army, tt.cta); y = cRef.y + 10; }
     else { x = (hRef.x + cRef.x) / 2; y = (hMax + cMin) / 2; z = 2.6; }
     cam.set(x, y, z);
     const panels = t >= tt.pals && t < tt.beside - 0.05;
     const dim = t > END - 1.1 ? 0.5 * clamp01((t - END + 1.1) / 0.3) : 0;
     if (game) game.style.filter = `sepia(0.2) brightness(${((panels ? 0.42 : 0.9) - dim).toFixed(2)}) contrast(1.08) saturate(0.85)`;
     paint({ ...f, black: Math.max(f.black, t > END - 0.6 ? clamp01((t - END + 0.6) / 0.5) : 0) }, 0);
-    day(t, { n: D.label, sub: 'SNOW ON THE LINE', from: 0.2, to: tt.fell - 0.1, subAt: 1.0 });
-    slam($('#f41-fell'), t, tt.fell + 0.2, tt.plane - 0.15, 1.2, 0);
+    day(t, { n: D.label, sub: 'SNOW ON THE LINE', from: 0.2, to: tt.snow - 0.1, subAt: 1.0 });
+    slam($('#f41-fell'), t, tt.fell + 0.2, tt.army - 0.15, 1.2, 0);
     num('#f41-h', D.fell[0], t, tt.fell + 0.5); num('#f41-c', D.fell[1], t, tt.fell + 0.5); num('#f41-sum', D.fell[0] + D.fell[1], t, tt.fell + 0.5);
-    $('#f41-plane').style.opacity = win(t, tt.plane + 0.2, tt.snow - 0.15);
+    $('#f41-plane').style.opacity = win(t, tt.plane + 0.2, tt.fell - 0.15);
     $('#f41-snow').style.opacity = win(t, tt.snow + 0.2, tt.ask - 0.1);
     $('#f41-ask').style.opacity = win(t, tt.ask + 0.2, tt.send - 0.1);
     $('#f41-send').style.opacity = win(t, tt.send + 0.2, tt.pals - 0.1);
@@ -135,7 +134,7 @@ export async function startDay41Reel({ cam, life, soldiers, tex }) {
     $('#f41-cp2').style.opacity = win(t, tt.make + 0.7, tt.inv - 0.05);
     $('#f41-cp3').style.opacity = win(t, tt.inv + 0.5, tt.join - 0.05);
     $('#f41-cp4').style.opacity = win(t, tt.join + 0.5, tt.beside - 0.05);
-    $('#f41-bes').style.opacity = win(t, tt.beside + 0.2, tt.army - 0.1);
+    $('#f41-bes').style.opacity = win(t, tt.beside + 0.2, tt.plane - 0.1);
     slam($('#f41-army'), t, tt.army + 0.1, tt.cta - 0.15, 1.2, 0);
     num('#f41-ah', D.army[0], t, tt.army + 0.4); num('#f41-ac', D.army[1], t, tt.army + 0.4);
     const stOn = t >= tt.cta + 0.1 && t < END - 1.1;
