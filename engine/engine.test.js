@@ -725,7 +725,7 @@ test('místo zranění: každé zranění má část těla, jizvy zůstanou po u
 test('místo zranění: starší zranění s losovaným místem bere místo z deníkového zápisu zásahu (ne „ruka“ po zásahu do hlavy)', () => {
   const s = emptyState(theme);
   enlist(s, 60, 'lg_');
-  s.soldiers.forEach((x) => { x.enlisted = 0; });
+  s.soldiers.forEach((x) => { x.enlisted = 0; x.pos = [1000, 1000, 0]; }); // všichni poblíž: osobní zápis o ošetření je jen od medika poblíž (20. 12.)
   const x = s.soldiers[0];
   x.status = 'wounded'; x.wound = { sev: 'light', day: 30, part: 'hand', place: 'trench' }; // starý tvar: bez partSet, místo z losu
   x.marks = [{ p: 'hand', d: 30, k: 'shot', v: 'light' }];

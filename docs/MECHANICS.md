@@ -1110,3 +1110,6 @@ Znak družstva = motiv (53 ikon `web/public/assets/pals/icons`) + barva pole (8)
 - Tlačítko Pals v horní řadě karty (House, Pals, Share) vidí jen přihlášený majitel živého vojáka; panel se otevře pod řadou. `?palsui=1` = náhled v paměti pro kohokoli (nic se neodesílá).
 - Žádost se před odesláním zkontroluje proti skutečnému soupisu (`roster.pals`) a odmítnutí se vysvětlí hned; teprve pak `palsCmd` do profilu, smyčka ho vyřídí do ~5 min (`ingest/poll-comments.mjs`). Pravidla Firestore s `palsCmd` jsou nasazená od 19. 12.
 - Pozvánka: velitel soukromého družstva zadá jméno, pozvaný vidí zlatou tečku u Pals a v panelu Join / No; platnost 7 dní. Vstup = přesun k veliteli. Bonus družstva NENÍ postavený a hráčům se nikdy neukazuje. Vypnutí: `pals.enabled = false`.
+
+### 2026-12-20: Ošetření v deníku jen od medika poblíž (NASAZENO, Discord #bugs)
+- Hráči hlásili, že jim obvazuje ruku medik z druhého konce mapy (zápis o pacientovi a „treatedBy“ v deníku raněného). Osobní zápisy (`medicPatient*`, `treatedBy*`) teď píše jen medik do `roles.range × 2` (x) od raněného; péče, XP a počty ošetřených se počítají jako dřív. Bez medika poblíž se zápis vynechá.

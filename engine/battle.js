@@ -798,9 +798,11 @@ export function battleTick(state, theme, story, day, ctx = {}) {
       if (g > 0 && medics.length) {
         const m = medics[Math.floor(rngFor(s.id, 'medic', day)() * medics.length)];
         m.treated = (m.treated || 0) + 1;
+        // 20. 12. (Discord #bugs: „Tobias z W-F3, který je strašně daleko, mi obvazuje ruku“, zápis o vojákovi 13 rohů zákopu daleko): osobní zápis o ošetření jen od medika, který je poblíž raněného
+        const mc = (() => { const c = near(medics, X(s), range * 2); return c.length ? c[Math.floor(rngFor(s.id, 'medicNear', day)() * c.length)] : null; })();
         // 13. 12. (Discord): kdo raněného ošetřil, je jednou za zranění v deníku RANĚNÉHO (osobní vděčnost)
-        if (!s.wound.savedBy && story['treatedBy' + {light:'Light',heavy:'Heavy',crit:'Crit'}[s.wound.sev]]) { s.wound.savedBy = m.handle; addEntry(s, day, eventEntry('treatedBy' + { light: 'Light', heavy: 'Heavy', crit: 'Crit' }[s.wound.sev], s, day, theme, story, { target: m.name, part: partOf(s) }, today)); }
-        if (!patientOf.has(m.id)) patientOf.set(m.id, s); // 9. 12. (Discord): nosič má v deníku rozhovor s jedním konkrétním pacientem dne
+        if (mc && !s.wound.savedBy && story['treatedBy' + {light:'Light',heavy:'Heavy',crit:'Crit'}[s.wound.sev]]) { s.wound.savedBy = mc.handle; addEntry(s, day, eventEntry('treatedBy' + { light: 'Light', heavy: 'Heavy', crit: 'Crit' }[s.wound.sev], s, day, theme, story, { target: m.name, part: partOf(s) }, today)); }
+        if (mc && !patientOf.has(mc.id)) patientOf.set(mc.id, s); // 9. 12. (Discord): nosič má v deníku rozhovor s jedním konkrétním pacientem dne
         if (cfg.nick?.medicAt && m.treated === cfg.nick.medicAt) nickCands.push({ s: m, kind: 'medic' });
         gainXp(theme, m, cfg.xp.gain.treat * g);
       }
