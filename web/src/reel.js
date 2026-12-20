@@ -353,6 +353,14 @@ export function startReel({ name, app, cam, life, map, theme, soldiers, ui, tick
       window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
     });
   }
+  if (name === 'share1') {
+    // výzva Winter Supply (20. 12.): video jen o sdílení karty a označení účtu, pak bedny a příběh (reel-share1.js)
+    return import('./reel-share1.js').then(async ({ startShare1Reel }) => {
+      await startShare1Reel({ cam, life, soldiers, tex, theme });
+      const frame = window.__reel.frame;
+      window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
+    });
+  }
   if (name === 'front40') {
     // Day reel Day 40 (19. 12.): příběh z novin Port Ember (mapa, přístav, zaváté koleje), tanky a ztráty (reel-front40.js)
     return import('./reel-front40.js').then(async ({ startDay40Reel }) => {

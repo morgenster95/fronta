@@ -1,0 +1,15 @@
+{
+ "seconds": 42,
+ "auto": true,
+ "drums": ["hook", [], "cta"],
+ "lines": [
+  [0.3, "Share your soldier card. Do it now.", "hook"],
+  [0, "Post it to your Instagram story, and tag Mud and Iron.", "tag"],
+  [0, "Every new soldier who joins your side puts one crate on your army's wagon.", "crate"],
+  [0, "It is winter. Snow blocks the rails, and both armies are running out of food.", "story"],
+  [0, "Families at home are packing parcels for the front.", "fam"],
+  [0, "Fill your wagons before Christmas Eve.", "deadline"],
+  [0, "The better supplied army loses fewer wounded for a week.", "bonus"],
+  [0, "Share your card. Tag Mud and Iron. Bring your friends.", "cta"]
+ ]
+}
