@@ -46,7 +46,15 @@ function wrap(ctx, s, maxW) {
   return lines;
 }
 
+// Zimní závod o zásoby (do Štědrého dne): jiná výzva dole na kartě, zbytek karty zůstává. Zapíná se `theme.winterSupply.enabled`, v DEV náhled `?winter=1`.
+export function winterOn(theme) {
+  const w = theme.winterSupply;
+  if (import.meta.env.DEV && new URLSearchParams(location.search).get('winter') === '1') return true;
+  return !!(w?.enabled && Date.now() < Date.parse(w.until));
+}
+
 export async function shareCard({ s, rec, theme, tex }) {
+  const winter = winterOn(theme);
   await document.fonts.load("40px 'Silkscreen'");
   await document.fonts.load("40px 'VT323'");
   const f = theme.factions[s.faction];
@@ -183,7 +191,7 @@ export async function shareCard({ s, rec, theme, tex }) {
   if (rec) {
     const stats = [['DAYS ON THE FRONT', (rec.days ?? 0) + 1], ['KILLS', rec.kills || 0], ['WOUNDS', rec.wounds || 0],
       ['LEVEL', (rec.level || 'RECRUIT').toUpperCase()], [rec.treated ? 'WOUNDED TREATED' : 'NIGHT RAIDS', rec.treated || rec.raids || 0], ['GENERATION', rec.generation || 1]];
-    const top = y + 6, bottom = H - 262, rh = Math.min(104, (bottom - top - 12) / 2), bw = 318, gap = 24, x0 = (W - 3 * bw - 2 * gap) / 2;
+    const top = y + 6, bottom = H - (winter ? 330 : 262), rh = Math.min(104, (bottom - top - 12) / 2), bw = 318, gap = 24, x0 = (W - 3 * bw - 2 * gap) / 2;
     if (rh > 60) stats.forEach(([lab, val], i) => {
       const bx = x0 + (i % 3) * (bw + gap), by = top + Math.floor(i / 3) * (rh + 12);
       ctx.fillStyle = PAL.ink; ctx.fillRect(bx - 4, by - 4, bw + 8, rh + 8);
@@ -198,11 +206,22 @@ export async function shareCard({ s, rec, theme, tex }) {
   }
 
   // výzva
-  ctx.fillStyle = 'rgba(14,13,12,.4)'; ctx.fillRect(0, H - 250, W, 200); // prkna prosvítají
-  ctx.fillStyle = PAL.ink; ctx.fillRect(0, H - 252, W, 6); ctx.fillRect(0, H - 54, W, 6);
-  text(ctx, 'PICK YOUR SIDE', W / 2, H - 230, 36, PAL.white);
-  text(ctx, `COMMENT ${theme.factions[1].keyword} OR ${theme.factions[0].keyword}`, W / 2, H - 180, 34, PAL.gold);
-  text(ctx, theme.instagram.toUpperCase(), W / 2, H - 125, 40, PAL.white);
+  if (winter) {
+    // @ ve Silkscreenu vypadá jako jiný znak → jméno účtu písmem VT323 jako @handle výš
+    ctx.fillStyle = 'rgba(14,13,12,.4)'; ctx.fillRect(0, H - 318, W, 268);
+    ctx.fillStyle = PAL.ink; ctx.fillRect(0, H - 320, W, 6); ctx.fillRect(0, H - 54, W, 6);
+    ctx.fillStyle = PAL.rust; ctx.fillRect(W / 2 - 330, H - 304, 660, 50); ctx.fillStyle = PAL.gold; ctx.fillRect(W / 2 - 330, H - 304, 660, 4); ctx.fillRect(W / 2 - 330, H - 258, 660, 4);
+    text(ctx, 'WINTER SUPPLY · NEW SOLDIER = 1 CRATE', W / 2, H - 294, 26, PAL.white, { shadow: false });
+    text(ctx, 'BECOME A SOLDIER TOO', W / 2, H - 236, 40, PAL.white);
+    text(ctx, `COMMENT ${theme.factions[1].keyword} OR ${theme.factions[0].keyword} ON`, W / 2, H - 182, 30, PAL.gold);
+    text(ctx, theme.instagram, W / 2, H - 140, 84, PAL.white, { font: 'VT323', shadow: false });
+  } else {
+    ctx.fillStyle = 'rgba(14,13,12,.4)'; ctx.fillRect(0, H - 250, W, 200); // prkna prosvítají
+    ctx.fillStyle = PAL.ink; ctx.fillRect(0, H - 252, W, 6); ctx.fillRect(0, H - 54, W, 6);
+    text(ctx, 'PICK YOUR SIDE', W / 2, H - 230, 36, PAL.white);
+    text(ctx, `COMMENT ${theme.factions[1].keyword} OR ${theme.factions[0].keyword}`, W / 2, H - 180, 34, PAL.gold);
+    text(ctx, theme.instagram.toUpperCase(), W / 2, H - 125, 40, PAL.white);
+  }
 
   return new Promise((ok) => c.toBlob(ok, 'image/png'));
 }

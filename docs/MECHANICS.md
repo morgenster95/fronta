@@ -1084,3 +1084,7 @@ Hráči v jedné straně se spojí do družstev 2–8 (pole `s.pals`, ne `s.squa
 
 ## 2026-12-19: vzdálenost výstřelu ve zprávách střelce (NASAZENO)
 - `shotHit` šablony „took the shot at … yards“ a „wrote the range … yards“ mají proměnnou `{range}` (`shotRange` v `engine/battle.js`): ostřelovač 250–800 yardů (historické maximum účelné palby puškou ~800), ostatní role 100–400. Dřív pevných „400“ a „380“. Starší zápisy v deníkách se nepřepisují.
+
+## 2026-12-20: zimní závod o zásoby, sdílecí karta (PŘIPRAVENO, VYPNUTO)
+- Sdílecí karta (`web/src/share.js`, `winterOn(theme)`) zůstává původní (medaile, statistiky, stužky), mění se jen spodní výzva: rudý pruh „WINTER SUPPLY · NEW SOLDIER = 1 CRATE“, „BECOME A SOLDIER TOO“, „COMMENT CONCORD OR HEGEMONY ON @mudandiron“ (@mudandiron písmem VT323, ve Silkscreenu vypadá @ jako jiný znak). Zapíná `theme.winterSupply.enabled` (výchozí false, `until` 25. 12. 00:00 UTC), v DEV náhled `?winter=1`. Po konci se sama vrací původní karta.
+- Zbytek závodu (počítadlo beden, bonus na přežití na týden, achievement, zápis na Štědrý den, texty v novinách) zatím NENÍ postaven; čeká na pokyn uživatele.

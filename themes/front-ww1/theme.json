@@ -1306,6 +1306,7 @@
       "line": "{n} enemy soldiers shot in this life"
     }
   ],
+  "winterSupply": { "enabled": false, "until": "2026-12-25T00:00:00Z", "_": "20. 12. (uživatel): zimní závod o zásoby do Štědrého dne; zapnout enabled:true až na pokyn. Ovlivňuje jen sdílecí kartu (web/src/share.js winterOn)." },
   "support": {
     "_note": "Dobrovolná podpora přes Patreon (Ko-fi zamítlo platby 14. 11.): medaile bez herní výhody. url = stránka Patreonu (prázdné = tlačítko na webu se neukáže), platform = název služby v textech webu.",
     "url": "https://www.patreon.com/cw/MudandIron",
