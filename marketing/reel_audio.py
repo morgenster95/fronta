@@ -494,6 +494,55 @@ def recruit_score(dur, cue):
     return lowpass_fast(out, 5500, 1)
 
 
+def bell_tone(f, dur=1.6, vol=0.12):
+    """celesta / hrací strojek: sinus s nepravidelnými svrchními tóny, rychlý nástup, dlouhá dozvuk"""
+    n = int(dur * SR); t = np.arange(n) / SR
+    s = np.sin(2 * np.pi * f * t) + 0.5 * np.sin(2 * np.pi * f * 2.76 * t) * np.exp(-t * 6) + 0.25 * np.sin(2 * np.pi * f * 5.4 * t) * np.exp(-t * 11) + 0.3 * np.sin(4 * np.pi * f * t) * np.exp(-t * 3)
+    return s * np.exp(-t * 2.4) * np.minimum(1, t / 0.003) * vol
+
+
+def sleigh(vol=0.05):
+    """rolnička: krátký zvonivý šum s několika vysokými rezonancemi"""
+    n = int(0.28 * SR); t = np.arange(n) / SR
+    r = rng.standard_normal(n); r = r - lowpass_fast(r, 3500, 1)
+    ring = sum(np.sin(2 * np.pi * f * t) for f in (4200, 5300, 6100, 7400)) / 4
+    return (r * 0.5 + ring) * np.exp(-t * 16) * np.minimum(1, t / 0.002) * vol
+
+
+def winter_score(dur, cue, hits=()):
+    """zimní a lehce dramatická vánoční hudba (d moll, 80 bpm): měkký sborový pad, hrací strojek s vlastní melodií, rolničky, tympány; síla roste k výzvě"""
+    n = int(dur * SR); out = np.zeros(n)
+    beat = 60 / 80; bar = 4 * beat; hz = lambda m: 440.0 * 2 ** ((m - 69) / 12)
+    prog = [(38, (0, 7, 12, 15)), (34, (0, 7, 12, 14)), (31, (0, 7, 12, 15)), (33, (0, 7, 12, 16))]  # Dm Bb Gm A
+    mel = [[(0, 81, 2), (2, 79, 1), (3, 77, 1)], [(0, 77, 2), (2, 74, 2)], [(0, 79, 2), (2, 77, 1), (3, 74, 1)], [(0, 73, 2), (2, 76, 2)]]
+    keys = [(0, 0.55), (cue.get("tag", 3), 0.45), (cue.get("crate", 6), 0.5), (cue.get("story", 10), 0.7), (cue.get("fam", 15), 0.6), (cue.get("deadline", 18), 0.8), (cue.get("bonus", 20), 0.85), (cue.get("cta", 23), 1.0), (dur, 0.8)]
+    inten = lambda t: float(np.interp(t, [k[0] for k in keys], [k[1] for k in keys]))
+    for b in range(int(dur / bar) + 1):
+        t0 = b * bar; root, ch = prog[b % 4]; I = inten(t0 + bar / 2)
+        add(out, swell([hz(root + 12 + i) for i in ch], bar + 0.8, 0.10 + 0.07 * I, cutoff=780 + 500 * I, attack=0.9), t0)
+        add(out, np.sin(2 * np.pi * hz(root) * np.arange(int(bar * SR)) / SR) * env(int(bar * SR), 0.05, 2.6) * (0.14 + 0.08 * I), t0)
+        for i in range(8):  # arpeggio hracího strojku po akordu
+            add(out, bell_tone(hz(root + 24 + ch[[0, 1, 2, 3, 2, 1, 2, 3][i]]), 1.2, 0.05 + 0.04 * I), t0 + i * beat / 2)
+        for k, m, d in mel[b % 4]:  # melodie nad tím
+            add(out, bell_tone(hz(m), 2.2, 0.15 + 0.05 * I), t0 + k * beat)
+        for k in range(8):  # rolničky na osminy, hustší s intenzitou
+            if k % 2 == 1 or I > 0.75:
+                add(out, sleigh(0.025 + 0.04 * I), t0 + k * beat / 2)
+        if I > 0.5:  # tympány na 1 a 3
+            add(out, drum(0.35 + 0.65 * I), t0)
+            if I > 0.7:
+                add(out, drum(0.3 + 0.4 * I), t0 + 2 * beat)
+        if b % 4 == 3 and I > 0.6:  # tichý smyčcový nástup před novou frází
+            add(out, swell([hz(root + 19), hz(root + 24)], beat * 2, 0.06 * I, cutoff=1800, attack=0.6), t0 + 2 * beat)
+    for k, pk in (("story", 0.35), ("deadline", 0.4), ("bonus", 0.4), ("cta", 0.6)):  # údery v klíčových místech
+        if k in cue:
+            add(out, boom(False) * pk, cue[k]); add(out, swell([hz(38), hz(45), hz(50), hz(53)], 2.0, 0.16 * pk / 0.4, cutoff=1300, attack=0.05), cue[k])
+    wet = np.zeros(n)
+    for d, g in ((0.09, 0.32), (0.19, 0.26), (0.33, 0.2), (0.53, 0.14), (0.8, 0.09)):
+        k = int(d * SR); wet[k:] += out[:-k] * g
+    return lowpass_fast(out + lowpass_fast(wet, 5000, 1), 9000, 1) * 1.15
+
+
 def build_story(name="story"):
     meta = json.load(open(os.path.join(REELS, f"{name}.sfx.json")))
     start, quiet_parts, double = drums_of(name)
@@ -551,6 +600,8 @@ def build_story(name="story"):
         for _k in ("hook", "mask", "friends", "this", "died", "lived"):  # gong z nábojnice na začátku, u masky a u výzvy „tell your friends“
             if _k in cue:
                 add(music, gas_gong(), cue[_k])
+    elif name in ("share1",):  # výzva Winter Supply: zimní vánoční hudba bez válečných bubnů, údery u zlomů
+        music = winter_score(dur, cue) * 1.0 + rain(dur) * 0.02
     elif name in ("front21",):  # Day reel Day 21: nový pilot Nils Koalaman, křídlo z tabule, závod
         music = war_score(dur, cue, hits=("day", "lot", "wing", "fell", "race", "cta")) * 1.0 + rain(dur) * 0.1
     elif name in ("war20",):  # náborový reel Day 1 → Day 20: výbuchy v hooku, bubny na střizích montáže, výzva
@@ -601,7 +652,7 @@ def build_story(name="story"):
     beat = 60 / 70
     # bubny: od Hegemonie, ztichnou před půlnocí a po dědicovi se rozjedou ke konci
     t = start
-    while t < dur - 3 and name not in ("ridge", "hill304", "recruit", "raiddef", "front33", "front9", "front10", "front11", "roll", "lone", "growth", "dogs", "trialC", "trialD", "front12", "front13", "front14", "front15", "cards", "front16", "front17", "front18", "front19", "front20", "war20", "front21", "gas", "doom", "front22", "front23", "front24", "front25", "front26", "front27", "storm", "storm2", "house", "leaders", "wire2") and not name.startswith("news"):  # ridge má bubny přímo v hudbě (epic_score)
+    while t < dur - 3 and name not in ("ridge", "hill304", "recruit", "raiddef", "front33", "front9", "front10", "front11", "roll", "lone", "growth", "dogs", "trialC", "trialD", "share1", "front12", "front13", "front14", "front15", "cards", "front16", "front17", "front18", "front19", "front20", "war20", "front21", "gas", "doom", "front22", "front23", "front24", "front25", "front26", "front27", "storm", "storm2", "house", "leaders", "wire2") and not name.startswith("news"):  # ridge má bubny přímo v hudbě (epic_score)
         quiet = any(a < t < b for a, b in quiet_parts)
         if not quiet:
             strength = 0.3 + 0.7 * min(1, (t - start) / (dur - start - 10))

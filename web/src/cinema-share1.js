@@ -21,8 +21,11 @@ export async function makeShareScenes() {
   const px = (c, x, y, w = 1, h = 1) => { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), w, h); };
   const walk = {};
   for (const [f, d] of [['hegemony', 'east'], ['concord', 'west']]) walk[f] = (await Promise.all([...Array(8).keys()].map((i) => load(`/assets/soldiers/${f}@walk_${d}_${i}.png`)))).filter(Boolean).map(toCanvas);
-  const stand = {};
-  for (const f of ['hegemony', 'concord']) stand[f] = { side: toCanvas(await load(`/assets/soldiers/${f}_${f === 'hegemony' ? 'east' : 'west'}.png`)), front: toCanvas(await load(`/assets/soldiers/${f}_south.png`)) };
+  const idle = {}, salute = {};
+  for (const f of ['hegemony', 'concord']) {
+    idle[f] = (await Promise.all([...Array(8).keys()].map((i) => load(`/assets/soldiers/${f}@idle_south_${i}.png`)))).filter(Boolean).map(toCanvas);
+    salute[f] = (await Promise.all([...Array(8).keys()].map((i) => load(`/assets/soldiers/${f}@salute_south_${i}.png`)))).filter(Boolean).map(toCanvas);
+  }
   const feet = new Map();
   const put = (c, cx, foot) => { if (!c) return; if (!feet.has(c)) feet.set(c, footOf(c)); g.drawImage(c, Math.round(cx - c.width / 2), Math.round(foot - feet.get(c))); };
 
@@ -71,6 +74,18 @@ export async function makeShareScenes() {
   const FOOT = Y0.map((y) => y + 52);
   const lerp = (a, b, u) => a + (b - a) * u;
 
+  // stojící voják: jen idle (čelem k divákovi), občas salut nebo cigareta (kouř a žhavý konec kreslené v kódu); žádné otáčení na bok
+  const standing = (f, x, foot, side, i, t) => {
+    const kind = (i + side) % 3, cyc = 12, ph = (t + side * 3.7 + i * 4.3) % cyc;
+    if (kind === 0 && ph > 5 && ph < 6.7 && salute[f].length) { put(salute[f][Math.min(7, Math.floor((ph - 5) * 8 / 1.7))], x, foot); return; }
+    put(idle[f][Math.floor(t * 3 + i) % idle[f].length], x, foot);
+    if (kind === 1 && ph > 4 && ph < 10) {
+      const cx = Math.round(x), my = foot - 24, a = clamp01((10 - ph) / 0.8) * clamp01((ph - 4) / 0.4);
+      px(P.pale, cx + 1, my, 3, 1); px(ph % 1.6 < 0.9 ? P.fire : P.gold, cx + 4, my, 1, 1);
+      for (let k = 0; k < 6; k++) { const u = ((t * 5 + k * 2.7) % 16), yy = my - 1 - u, xx = cx + 4 + Math.round(Math.sin(u * 0.6 + k) * 2 + u * 0.12); if (a > 0.3 && yy > my - 15) px(u > 9 ? P.mud3 : P.grey, xx, yy); }
+    }
+  };
+
   // t = čas v sekci, o.drops = časy dopadu balíčků, o.full = vše hotové (druhá půlka příběhu)
   const trench = (t, o = {}) => {
     g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.clearRect(0, 0, W, H);
@@ -84,7 +99,7 @@ export async function makeShareScenes() {
         const w0 = dt - 1.25, u = clamp01((t - w0) / 1.0); if (t < w0 || !walk[f].length) return;
         const x = lerp(side ? W + 18 : -18, xs[i], u);
         if (u < 1) put(walk[f][Math.floor(t * 9) % walk[f].length], x, foot);
-        else put(Math.floor(t / 1.3 + i * 0.5) % 2 ? stand[f].front : stand[f].side, x, foot + ((Math.floor(t * 2.2 + i) % 2) ? 0 : 0));
+        else standing(f, x, foot, side, i, t);
       });
     });
     // sníh přes celou scénu
