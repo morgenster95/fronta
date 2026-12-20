@@ -899,12 +899,12 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
     navigator.clipboard?.writeText(text).then(() => toast(msg), () => toast(text));
   }
   let tt;
-  function toast(msg) {
+  function toast(msg, ms = 2600) {
     const el = $('toast');
     el.textContent = msg;
     el.hidden = false;
     clearTimeout(tt);
-    tt = setTimeout(() => (el.hidden = true), 2600);
+    tt = setTimeout(() => (el.hidden = true), ms);
   }
 
   // rod, oznámení o smrti, pamětní listina, žebříčky (web/src/house.js)

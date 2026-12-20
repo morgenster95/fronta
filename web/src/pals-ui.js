@@ -4,7 +4,7 @@
 import { createPals, joinPals, leavePals, kickPals, passLead, setOpen, renamePals, invitePals, declinePals, emblemPals, activeInvites, cleanEmblem, defaultEmblem, EMBLEM_MOTIFS, EMBLEM_FIELDS, PALS } from '../../engine/pals.js';
 
 let LIVE = false; // 21. 12.: živý režim (odesílá do profilu) jen když theme.pals.enabled; ?palsui=1 = náhled v paměti
-export const setPalsLive = (v) => { LIVE = !!v; mock = null; };
+export const setPalsLive = (v) => { LIVE = !!v; };
 export const palsMode = (flag) => { const q = typeof location !== 'undefined' ? new URLSearchParams(location.search) : new URLSearchParams(); return q.has('palsui') ? (q.get('palsui') === 'live' && !!import.meta.env.DEV ? 'live' : 'preview') : (flag ? 'live' : 'off'); };
 const live = () => LIVE;
 // barvy polí znaku (světlá, tmavá) jako ve hře (tools/pals-emblem.py, paleta Trench-24)
@@ -31,10 +31,11 @@ const CSS = `.pals-sec{margin:10px 0 4px}.pals-row{display:flex;align-items:cent
 .pals-mate .act{min-width:74px;min-height:30px;display:flex}.pals-mate button{font-size:.6em;padding:4px 6px;margin:0;width:100%}
 .pals-sug{list-style:none;margin:0;padding:0}.pals-sug li{padding:6px 8px;cursor:pointer;background:rgba(255,255,255,.06);margin-top:2px}`;
 
-let mock = null;
+let mock = null, mockRoster = null;
 export const resetPalsMock = () => { mock = null; };
 function mockState(roster, soldiers) {
-  if (mock) return mock;
+  if (mock && mockRoster === roster) return mock;
+  mockRoster = roster;
   const list = (roster.pals || []).map((p) => ({ ...p, members: [...p.members], invites: Object.fromEntries((p.invites || []).map((h) => [h, roster.day])), log: [...(p.log || [])], fallen: [...(p.fallen || [])], renamed: -99 }));
   const sol = soldiers.filter((x) => x.handle && x.faction != null).map((x) => ({ handle: x.handle, name: x.name, faction: x.faction, pals: list.find((p) => p.members.includes(x.handle))?.id }));
   mock = { day: roster.day, soldiers: sol, pals: { next: 1 + list.length, list, cool: {} } };
@@ -43,10 +44,9 @@ function mockState(roster, soldiers) {
 export const palsMockState = () => mock;
 
 export function openPals({ s, roster, soldiers, box, esc, toast, signInAsOwner, sendPals, onChange, drawSprite }) {
-  if (live()) mock = null;
   let st = mockState(roster, soldiers);
   if (!document.getElementById('pals-css')) { const t = document.createElement('style'); t.id = 'pals-css'; t.textContent = CSS; document.head.appendChild(t); }
-  let q = '', sort = 'members', more = 20, emb = s.faction === 0 ? 'eagle-steel' : 'star-khaki', editBadge = false;
+  let q = '', sort = 'members', more = 20, emb = s.faction === 0 ? 'eagle-steel' : 'star-khaki', editBadge = false, pending = false;
   const render = (msg = '') => {
     st.day = roster.day;
     const me = st.soldiers.find((x) => x.handle === s.handle) || (st.soldiers.push({ handle: s.handle, name: s.name, faction: s.faction }), st.soldiers.at(-1));
@@ -77,15 +77,20 @@ export function openPals({ s, roster, soldiers, box, esc, toast, signInAsOwner, 
       if (lead) h += `<div class="pals-sec"></div><div class="friend-pick"><input id="pals-rename" type="text" maxlength="${PALS.maxName}" placeholder="New name (once a week)" autocomplete="off" spellcheck="false"></div><button id="pals-rn">Rename</button> <button id="pals-toggle">${p.open ? 'Make it private' : 'Make it open'}</button> `;
       h += '<button id="pals-leave">Leave the squad</button>';
     }
+    if (pending) h += '<p class="muted"><b>Orders received.</b> The front confirms this within 5 minutes; until then you see it here only. Reopen your card later to check.</p>';
     h += '<p class="muted">' + (live() ? 'Live: orders go to the front and the map updates in about 5 minutes.' : 'Preview only: nothing is sent, nothing is saved.') + '</p>';
     box.innerHTML = h; box.hidden = false;
     const g = (id) => box.querySelector('#' + id);
     const done = (r, ok) => { onChange?.(); render(r.ok ? ok : reason(r)); };
     const act = (cmd, fn, ok) => async () => {
       if (live()) { // předem zkontrolovat proti skutečnému stavu a odmítnutí vysvětlit hned (žádné tiché selhání), pak odeslat
-        const r = fn(); mock = null; st = mockState(roster, soldiers);
+        const r = fn(); // okamžitě upravený místní pohled (družstvo je na kartě hned), front to potvrdí do ~5 min
         if (!r.ok) { render(reason(r)); return; }
-        const o = await signInAsOwner(s, toast).catch(() => null); if (!o) return; const sent = await sendPals(o, cmd, roster.day).catch(() => false); render(sent ? 'Orders sent. The front reads them every 5 minutes.' : 'Orders could not be sent.'); return; }
+        const o = await signInAsOwner(s, toast).catch(() => null); if (!o) { mock = null; st = mockState(roster, soldiers); render(); return; }
+        const sent = await sendPals(o, cmd, roster.day).catch(() => false);
+        if (!sent) { mock = null; st = mockState(roster, soldiers); render('Orders could not be sent. Try again.'); return; }
+        toast('Orders received. The front confirms your squad within 5 minutes.', 8000);
+        pending = true; render(ok); return; }
       done(fn(), ok);
     };
     // hledání: filtruje otevřená družstva vlastní strany (název, vedoucí, člen); plná družstva jsou vidět, ale nejdou vybrat
