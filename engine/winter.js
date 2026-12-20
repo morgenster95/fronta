@@ -51,8 +51,13 @@ export function winterTick(state, theme, day, now) {
   if (w.done) return [];
   const over = now != null ? now >= w.endMs : false;
   if (!over) {
-    return [{ day, h: 'The parcel wagons', kind: 'winter', routine: true,
-      text: `${st.crates.map((n, f) => `${side(theme, f)} ${n} ${n === 1 ? 'crate' : 'crates'}`).join(', ')}. The wagons close on Christmas Eve.` }];
+    const tally = st.crates.map((n, f) => `${side(theme, f)} ${n} ${n === 1 ? 'crate' : 'crates'}`).join(', ');
+    if (!w.announced) { // první vydání: velká zpráva dne a titulek novin (lead zařadí roster na začátek)
+      w.announced = true;
+      return [{ day, h: 'Thin stores, hard winter', kind: 'winter', lead: true,
+        text: `Parcel wagons are loading on both sides of Blackwater Basin. Every new soldier who joins a side puts one crate on its wagons. ${tally}. The wagons close on Christmas Eve.` }];
+    }
+    return [{ day, h: 'The parcel wagons', kind: 'winter', routine: true, text: `${tally}. The wagons close on Christmas Eve.` }];
   }
   const fill = st.crates.map((n) => Math.min(1, n / w.need));
   const win = st.crates[0] === st.crates[1] ? null : st.crates[0] > st.crates[1] ? 0 : 1;

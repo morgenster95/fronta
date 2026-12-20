@@ -1216,5 +1216,17 @@
     "cmd": "worldTopic",
     "topic": "frostRails",
     "_note": "uživatel 19. 12.: text Wraye z Port Ember (sníh zavřel trať z Korsku, ponorky v Nordhaven Sound); jen Wray, bez vůdců; vyjde v novinách 19. 12. 13:00 UTC, jednou"
+  },
+  {
+    "id": "winter-start-20261220",
+    "cmd": "winterStart",
+    "end": "2026-12-24",
+    "_note": "uživatel 20. 12.: zimní závod o zásoby do Štědrého dne (engine/winter.js); bedny = noví vojáci od teď"
+  },
+  {
+    "id": "world-winterSupply-20261221",
+    "cmd": "worldTopic",
+    "topic": "winterSupply",
+    "_note": "uživatel 20. 12.: rozkaz maršála, výzva presidenta a Wrayův článek o zásobách; vyjde v novinách 21. 12. 13:00 UTC, jednou"
   }
 ]

@@ -729,7 +729,8 @@ export function dailyTick(state, theme, story, ctx = {}) {
   // 24. 11. (edheadl: „v deníku pořád to samé s dopisem“): kdo posílá denně, dostal dřív každý den stejnou větu (výběr jen podle s.order); teď víc vět a střídají se po dnech
   const LETTERS = theme.letters?.lines || ['A letter from home reached {n} before dusk. {n} read it twice and slept a little easier.', 'Mail came up the line with a letter for {n}. {n} read it in the dugout and kept the envelope.', 'A letter from home found {n} before the night shift. {n} folded it small and kept it close.'];
   for (const s of readers) { addEntry(s, day, LETTERS[Math.floor(rngFor(s.id, 'letter', day)() * LETTERS.length)].replaceAll('{n}', s.name).replaceAll('{he}', s.pronoun === 'she' ? 'she' : s.pronoun === 'they' ? 'they' : 'he').replaceAll('{He}', s.pronoun === 'she' ? 'She' : s.pronoun === 'they' ? 'They' : 'He').replaceAll('{his}', s.pronoun === 'she' ? 'her' : s.pronoun === 'they' ? 'their' : 'his')); findCard(state, theme, s, 'letter', day); } // 24. 11.: v dopise občas kartička (theme.cards.chance.letter)
-  news.push(...winterTick(state, theme, day, ctx.now)); // 20. 12.: zimní závod o zásoby (engine/winter.js), bez state.winter nic
+  const wn = winterTick(state, theme, day, ctx.now); // 20. 12.: zimní závod o zásoby (engine/winter.js), bez state.winter nic; zpráva s lead je velká zpráva dne
+  news.unshift(...wn.filter((n) => n.lead)); news.push(...wn.filter((n) => !n.lead));
   state.news = [];
   backfillQuotes(state, theme, story);
   const third = thirdNews(state, theme, day); // 3. 12.: vrak třetí mocnosti, celé noviny o něm (engine/third.js)
