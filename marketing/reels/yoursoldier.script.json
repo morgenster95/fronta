@@ -1,0 +1,52 @@
+{
+ "seconds": 55,
+ "auto": true,
+ "lines": [
+  [
+   0.3,
+   "Kaltmark. A mining town in the mountains.",
+   "village"
+  ],
+  [
+   0,
+   "Every man here carries a smooth piece of coal. For luck.",
+   "village"
+  ],
+  [
+   0,
+   "One comment on Instagram, and you are him.",
+   "enlist"
+  ],
+  [
+   0,
+   "Hardenberg takes him in. Gray coat. Steel helmet. A rifle.",
+   "gate"
+  ],
+  [
+   0,
+   "He gets a real name. And a post in the trench.",
+   "post"
+  ],
+  [
+   0,
+   "Every day, he fights. Even while you sleep.",
+   "night"
+  ],
+  [
+   0,
+   "Every day, he gets a diary entry. A watch. A letter. A wound.",
+   "diary"
+  ],
+  [
+   0,
+   "If he falls, his family goes on. The next soldier carries the name.",
+   "heir"
+  ],
+  [
+   0,
+   "Pick your side. Comment Hegemony or Concord under our pinned reel. Mud and Iron.",
+   "cta"
+  ]
+ ],
+ "_": "NÁVRH 21. 12., čeká na schválení; zatím jen text, nic nerenderováno"
+}
