@@ -1123,3 +1123,4 @@ Znak družstva = motiv (53 ikon `web/public/assets/pals/icons`) + barva pole (8)
 - **Web:** box „Family weapon“ v kartě vojáka, jen pro majitele patrona s odemčenou zbraní (jako box Pals); obrázek zbraně, kolikátá v rodu, počet kills.
 - **BONUS K AIM: ŽÁDNÝ (rozhodnutí uživatele 21. 12.); jen vzhled a příběh.** Později jen se simulací a souhlasem.
 - **Grafika:** náhled `marketing/mock/family_weapon_mock.py` (hrubá kresba v kódu, jen pro koncept); finální sprity v PixelLabu po archech (8 kusů za 6 generací), až po souhlasu s náhledem.
+- Rodová puška (2026-12-21): sprity bez bodáku (bodák se nasazuje jen v útoku, uživatel 21. 12.); hotové sprity `art/weapons/` (heg_*, con_*), zdrojové archy `art/cine/rifle_heg_e.png`, `rifle_con_f.png`.
