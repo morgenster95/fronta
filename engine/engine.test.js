@@ -2051,7 +2051,7 @@ test('Pals: založení, pozvánka jménem, odchod s čekáním, velení, zeď pa
   assert.deepEqual(P.publicPals(r.pals, 18).invites, [], 'pozvánka se po vstupu smazala');
   assert.equal(P.kickPals(st, b.handle, a.handle).reason, 'notleader');
   assert.ok(P.leavePals(st, b.handle).ok);
-  assert.equal(P.joinPals(st, b.handle, { id: r.pals.id }).reason, 'cooldown', 'po odchodu 3 dny čekání');
+  assert.equal(P.PALS.cooldownDays, 0, '21. 12.: po odchodu žádná čekací lhůta, hráči přecházejí kdy chtějí');
   st.day = 22;
   P.invitePals(st, a.handle, b.handle);
   assert.ok(P.joinPals(st, b.handle, { id: r.pals.id }).ok);

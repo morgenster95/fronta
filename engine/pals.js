@@ -3,7 +3,7 @@
 // Stav: `state.pals = { next, list: [{ id, name, faction, open, leader, members: [handle], invites: { handle: den }, created, renamed, log: [[den, text]], fallen: [{ name, handle, day }] }], cool: { handle: den } }`.
 // Zavřené družstvo = vstup jen na pozvánku: vedoucí napíše jméno kamaráda (`invitePals`), ten pozvánku uvidí na své kartě a přijme ji (`joinPals`) nebo odmítne (`declinePals`);
 // pozvánka platí 7 dní. Žádný tajný kód (všechna jména na frontě jsou veřejná). Všechny funkce vrací { ok, reason? } a nic nevypisují.
-export const PALS = { min: 3, maxName: 24, maxMembers: 8, cooldownDays: 3, renameDays: 7, inviteDays: 7, maxInvites: 8, logKeep: 80, wallKeep: 200 };
+export const PALS = { min: 3, maxName: 24, maxMembers: 8, cooldownDays: 0, renameDays: 7, inviteDays: 7, maxInvites: 8, logKeep: 80, wallKeep: 200 };
 const BANNED = ['fuck', 'shit', 'bitch', 'cunt', 'nazi', 'hitler', 'rape', 'nigg', 'fagg', 'retard', 'kill yourself', 'whore', 'slut', 'mudandiron', 'admin', 'moderator'];
 
 const norm = (h) => String(h || '').toLowerCase().replace(/^@/, '');

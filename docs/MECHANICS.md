@@ -1142,3 +1142,6 @@ Znak družstva = motiv (53 ikon `web/public/assets/pals/icons`) + barva pole (8)
 
 ## 2026-12-21 Vánoční výzdoba zákopů (ZAPNUTO 21. 12., `theme.xmas.enabled=true`)
 Stromky (1 na 50 vojáků strany, jen na sněhu těsně za zákopem), svíčky/lucerny rozhozené zvlášť cik cak, věnec a girlanda u krytů DUGOUTS; svíčky blikají teplým světlem. Náhled na živém webu `/?xmas=1`. Zapnout na Štědrý den.
+
+## 2026-12-21 Pals: žádná čekací lhůta po odchodu z družstva (NASAZENO)
+Uživatel: hráči mají přecházet mezi družstvy kdykoli. `PALS.cooldownDays` 3 → 0 (`engine/pals.js`); web už lhůtu zná z `palsCool` (po této změně se nikdy neposílá). Důvod: kyrie_eleisson nemohla založit družstvo hodinu po odchodu a web to tiše potvrdil.
