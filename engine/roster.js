@@ -1,6 +1,6 @@
 // Stav světa (soupiska) a jeho změny: komentář → narukování, kód → převzetí, denní tah, export statických dat pro web.
 
-import { palsFallen, leaveForSwitch, publicPals } from './pals.js';
+import { palsFallen, leaveForSwitch, publicPals, PALS } from './pals.js';
 import { PARTS, partFromText, pickPart } from './parts.js';
 import { promoteTick, leadText } from './ranks.js';
 import { showDay } from './day.js';
@@ -978,6 +978,7 @@ export function buildPublic(state, theme) {
       treated: s.treated || 0,
       medals: s.medals || [],
       ...(s.pals ? { pals: s.pals } : {}), // 19. 12.: id družstva hráčů (engine/pals.js)
+      ...(!s.pals && state.pals?.cool?.[s.handle] != null && state.day - state.pals.cool[s.handle] < PALS.cooldownDays ? { palsCool: state.pals.cool[s.handle] } : {}), // 21. 12.: čerstvý odchod z družstva (lhůta 3 dny), web ji zná předem a nesliby založení, které by smyčka odmítla
       frame: s.frame || null, // 16. 12.: rámeček patrona { k: 'field'|'mess', t: 1–4 } (příkaz frame)
       houseBadges: s.houseBadges || [],
       xp: Math.round(s.xp || 0),

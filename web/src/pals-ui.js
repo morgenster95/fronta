@@ -38,7 +38,8 @@ function mockState(roster, soldiers) {
   mockRoster = roster;
   const list = (roster.pals || []).map((p) => ({ ...p, members: [...p.members], invites: Object.fromEntries((p.invites || []).map((h) => [h, roster.day])), log: [...(p.log || [])], fallen: [...(p.fallen || [])], renamed: -99 }));
   const sol = soldiers.filter((x) => x.handle && x.faction != null).map((x) => ({ handle: x.handle, name: x.name, faction: x.faction, pals: list.find((p) => p.members.includes(x.handle))?.id }));
-  mock = { day: roster.day, soldiers: sol, pals: { next: 1 + list.length, list, cool: {} } };
+  const cool = Object.fromEntries(soldiers.filter((x) => x.handle && x.palsCool != null).map((x) => [x.handle, x.palsCool])); // lhůta po odchodu z družstva
+  mock = { day: roster.day, soldiers: sol, pals: { next: 1 + list.length, list, cool } };
   return mock;
 }
 export const palsMockState = () => mock;

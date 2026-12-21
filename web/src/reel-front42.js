@@ -17,7 +17,7 @@ const CSS = `${BASE}${FX_CSS}
 .f42 .col small { display: block; font-size: 22px; letter-spacing: 0.08em; color: #c9b99a; margin-top: 4px; }
 .f42 .cap { font-size: 34px; margin-bottom: 12px; background: rgba(14,13,12,0.82); display: inline-block; padding: 4px 14px; }
 .f42 .card { background: rgba(14,13,12,0.9); border: 4px solid #c9b99a; padding: 14px 20px; font-size: 40px; line-height: 1.15; } .f42 .card small { display: block; font-family: 'VT323', monospace; font-size: 34px; color: #c9b99a; margin-top: 6px; }
-.f42 .np { font-size: 30px; letter-spacing: 0.06em; background: rgba(14,13,12,0.88); padding: 4px 12px; }
+.f42 .np { white-space: nowrap; font-size: 26px; letter-spacing: 0.06em; background: rgba(14,13,12,0.88); padding: 4px 12px; }
 .t1st { position: absolute; left: 0; right: 0; top: 30%; height: 330px; opacity: 0; }
 .t1st canvas { position: absolute; width: 256px; height: 256px; image-rendering: pixelated; top: 20px; }
 .t1st .ped { position: absolute; width: 190px; height: 26px; top: 252px; background: radial-gradient(ellipse at 50% 50%, rgba(14,13,12,0.85), rgba(14,13,12,0)); }
@@ -34,7 +34,7 @@ export async function startDay42Reel({ cam, life, soldiers, tex, anims }) {
   const C = cues(vo), END = vo.seconds;
   const tt = Object.fromEntries(script.lines.map((l) => [l[2], C.at(l[2])]));
   const sub = subtitles(vo);
-  const TA = tt.heg + 2.6, TB = tt.con + 1.7; // okamžiky zásahu: Eisenwurm 2 (Hegemonie), Alder 5 (Concord)
+  const TA = tt.heg + 2.6, TB = tt.con + 2.0; // okamžiky zásahu: Eisenwurm 2 (Hegemonie), Alder 5 (Concord)
   const fx = transitions([[tt.out - 0.1, 'black', 0.3], [tt.con - 0.1, 'black', 0.3], [TA, 'flash', 0.25], [TB, 'flash', 0.25], [tt.stats - 0.1, 'black', 0.3], [tt.fell - 0.1, 'black', 0.3], [tt.xmas - 0.1, 'black', 0.4], [tt.wagons - 0.1, 'black', 0.3], [tt.army - 0.1, 'black', 0.3], [tt.cta - 0.1, 'black', 0.3]]);
   const SFX = [[tt.day, 'bell', 0], [tt.out, 'tank', 6], [TA, 'boomv', 0.5], [tt.con, 'tank', 6], [TB, 'boomv', 0.5], [tt.fell, 'drum', 0], [tt.xmas, 'bell', 0], [tt.wagons, 'drum', 0], [tt.army, 'drum', 0], [tt.cta, 'drum', 0], [END - 1.3, 'end', 0]];
 
@@ -54,11 +54,11 @@ export async function startDay42Reel({ cam, life, soldiers, tex, anims }) {
   const root = document.createElement('div'); root.id = 'rd';
   root.innerHTML = `
     <div id="f42-out" class="f42" style="left:6%;right:6%;top:15%"><div class="card">8 TANKS OUT<small>2 DID NOT COME BACK</small></div></div>
-    <div id="f42-nh" class="f42" style="left:0;right:0;top:58%"><span class="np" style="color:#a7b4bb">EISENWURM 2 · KNOCKED OUT</span></div>
-    <div id="f42-nc" class="f42" style="left:0;right:0;top:58%"><span class="np" style="color:#c9c26a">ALDER 5 · KNOCKED OUT</span></div>
+    <div id="f42-nh" class="f42" style="left:0;right:0;top:68%"><span class="np" style="color:#a7b4bb">EISENWURM 2 · KNOCKED OUT</span></div>
+    <div id="f42-nc" class="f42" style="left:0;right:0;top:68%"><span class="np" style="color:#c9c26a">ALDER 5 · KNOCKED OUT</span></div>
     <div id="f42-stats" class="f42" style="left:4%;right:4%;top:16%"><div class="cap">TANKS TODAY</div><div class="row"><div class="col" style="color:#d98f3f"><b id="f42-b">0</b><small>BUNDLES</small></div><div class="col" style="color:#d98f3f"><b id="f42-hit">0</b><small>HITS</small></div><div class="col" style="color:#b5402c"><b id="f42-tk">0</b><small>KILLED</small></div></div></div>
     <div id="f42-fell" class="f42" style="left:6%;right:6%;top:15%"><div class="cap">FELL TODAY: <span id="f42-sum">0</span></div><div class="row"><div class="col" style="color:#8a9295"><b id="f42-h">0</b><small>HEGEMONY</small></div><div class="col" style="color:#8c8a5c"><b id="f42-c">0</b><small>CONCORD</small></div></div></div>
-    <div id="f42-xmas" class="f42" style="left:6%;right:6%;top:15%"><div class="card" style="border-color:#d98f3f">CHRISTMAS TREES IN THE TRENCHES<small>REAL CANDLES. ON THE SNOW, BY THE LINE.</small></div></div>
+    <div id="f42-xmas" class="f42" style="left:6%;right:6%;top:15%"><div class="card" style="border-color:#d98f3f;font-size:34px">CHRISTMAS TREES<small>REAL CANDLES BY THE TRENCHES</small></div></div>
     <div id="f42-wag" class="f42" style="left:6%;right:6%;top:15%"><div class="cap">PARCEL WAGONS CLOSE ON CHRISTMAS EVE</div><div class="row"><div class="col" style="color:#8a9295"><b id="f42-wh">0</b><small>HEGEMONY CRATES</small></div><div class="col" style="color:#8c8a5c"><b id="f42-wc">0</b><small>CONCORD CRATES</small></div></div></div>
     <div id="f42-army" class="f42" style="left:6%;right:6%;top:15%"><div class="cap">ON THE LINE NOW</div><div class="row"><div class="col" style="color:#8a9295"><b id="f42-ah">0</b><small>HEGEMONY</small></div><div class="col" style="color:#8c8a5c"><b id="f42-ac">0</b><small>CONCORD</small></div></div></div>
     <div id="f42-cta" class="f42" style="left:6%;right:6%;top:17%"><div class="cap" style="font-size:38px">PICK A SIDE</div></div>
@@ -101,7 +101,7 @@ export async function startDay42Reel({ cam, life, soldiers, tex, anims }) {
   let world = null;
   const attach = () => { const L = fight.layer(); if (L && !world && L.parent?.parent) world = L.parent.parent; if (L && world && L !== world.children.at(-1)) world.addChild(L); if (L && !tankA.sp.parent) for (const k of [tankA, tankB]) { L.addChild(k.shadow, k.sp, k.dust); k.sp.zIndex = 99999; k.shadow.zIndex = 99990; k.dust.zIndex = 100000; } };
   const showTank = (k, t, x, y, moving, speed, on, wreck) => {
-    if (wreck && k.still) { k.sp.texture = k.still; k.sp.tint = 0x4a443b; } else if (k.strip) { k.sp.texture = k.strip[1 + (Math.floor(t * 9 * Math.max(0.3, speed)) % 8)]; k.sp.tint = 0xffffff; }
+    if (wreck && k.still) { k.sp.texture = k.still; k.sp.tint = 0x8a8072; } else if (k.strip) { k.sp.texture = k.strip[1 + (Math.floor(t * 9 * Math.max(0.3, speed)) % 8)]; k.sp.tint = 0xffffff; }
     k.sp.visible = on; k.sp.position.set(x, Math.round(y) + (moving && Math.floor(t * 11) % 2 ? 0.6 : -0.6));
     k.shadow.clear(); if (on) k.shadow.ellipse(x + 2, y + 7, 28, 30).fill({ color: 0x000000, alpha: 0.28 });
     if (on && moving && t - k.last > 0.09 / Math.max(0.4, speed)) { k.last = t; for (const s of [-1, 1]) k.puffs.push({ x: x + s * 17, y: y - 26, vx: s * 3, vy: -6, r: 2.5, a: 0.5, born: t }); }
@@ -118,7 +118,7 @@ export async function startDay42Reel({ cam, life, soldiers, tex, anims }) {
   fight.puppet({ x: XA + 52, y: HIT + 6, from: tt.out, to: tt.con, keys: [{ t0: tt.out, key: 'concord', anim: 'kneel', dir: 'west', fps: 4, loop: false }, { t0: TA - 1.35, key: 'concord', anim: 'grenade', dir: 'west', fps: 7 }, { t0: TA + 0.3, key: 'concord', anim: 'kneel', dir: 'west', fps: 4 }] });
   fight.prop({ canvas: crater, from: tt.out, to: tt.con, pos: () => [XA + 52, HIT + 8], z: HIT });
   // ---- scéna B: Alder 5 jede na sever, Hegemonie hodí svazek zboku
-  const yB0 = yC - 110, SB = (HIT - yB0) / (TB - tt.con);
+  const yB0 = HIT + 95, SB = (HIT - yB0) / (TB - tt.con);
   const tankBy = (t) => yB0 + SB * (Math.min(t, TB) - tt.con);
   fight.puppet({ x: XB - 52, y: HIT + 6, from: tt.con, to: tt.stats, keys: [{ t0: tt.con, key: 'hegemony', anim: 'kneel', dir: 'east', fps: 4, loop: false }, { t0: TB - 1.35, key: 'hegemony', anim: 'grenade', dir: 'east', fps: 7 }, { t0: TB + 0.3, key: 'hegemony', anim: 'kneel', dir: 'east', fps: 4 }] });
   fight.prop({ canvas: crater, from: tt.con, to: tt.stats, pos: () => [XB - 52, HIT + 8], z: HIT });
@@ -138,7 +138,7 @@ export async function startDay42Reel({ cam, life, soldiers, tex, anims }) {
     else if (t < tt.stats) { x = XB - 14; y = HIT - 8; z = 4; }
     else if (t < tt.fell) { x = hRef.x + 20 * u(t, tt.stats, tt.fell); y = hRef.y - 14; z = 3; }
     else if (t < tt.xmas) { x = hRef.x - 40 + 30 * u(t, tt.fell, tt.xmas); y = hRef.y - 14; }
-    else if (t < tt.wagons) { const tr = t < tt.xmas + (tt.wagons - tt.xmas) * 0.5 ? treeH : treeC; [x, y] = tr ? [tr.x, tr.y - 12] : [hRef.x, hRef.y]; z = 5; night = true; }
+    else if (t < tt.wagons) { const tr = t < tt.xmas + (tt.wagons - tt.xmas) * 0.5 ? treeH : treeC; [x, y] = tr ? [tr.x, tr.y - 12] : [hRef.x, hRef.y]; z = 6; night = true; }
     else if (t < tt.army) { x = hRef.x - 60 + 30 * u(t, tt.wagons, tt.army); y = hRef.y - 14; }
     else if (t < tt.cta) { x = cRef.x - 40 + 20 * u(t, tt.army, tt.cta); y = cRef.y + 10; }
     else { x = (hRef.x + cRef.x) / 2; y = (yH + yC) / 2; z = 2.6; }
