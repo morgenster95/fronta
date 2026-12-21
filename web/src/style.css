@@ -651,3 +651,6 @@ body.cem-open #bar{z-index:22}
 
 .weapon-line { display: flex; align-items: center; gap: 10px; }
 .weapon-cv { width: 164px; height: auto; image-rendering: pixelated; flex: none; }
+
+.pals-backbtn { margin: 0 0 6px; }
+#card-pals.on { border-color: #d98f3f; }

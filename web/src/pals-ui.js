@@ -43,7 +43,7 @@ function mockState(roster, soldiers) {
 }
 export const palsMockState = () => mock;
 
-export function openPals({ s, roster, soldiers, box, esc, toast, signInAsOwner, sendPals, onChange, drawSprite }) {
+export function openPals({ s, roster, soldiers, box, esc, toast, signInAsOwner, sendPals, onChange, onClose, drawSprite }) {
   let st = mockState(roster, soldiers);
   if (!document.getElementById('pals-css')) { const t = document.createElement('style'); t.id = 'pals-css'; t.textContent = CSS; document.head.appendChild(t); }
   let q = '', sort = 'members', more = 20, emb = s.faction === 0 ? 'eagle-steel' : 'star-khaki', editBadge = false, pending = false;
@@ -53,7 +53,7 @@ export function openPals({ s, roster, soldiers, box, esc, toast, signInAsOwner, 
     const p = me.pals ? st.pals.list.find((z) => z.id === me.pals) : null;
     const nm = (h) => esc(st.soldiers.find((x) => x.handle === h)?.name || h);
     const sideName = (f) => (f === 0 ? 'Hegemony' : 'Concord');
-    let h = '<h3>Pals</h3>';
+    let h = (onClose ? '<button type="button" id="pals-back" class="pals-backbtn">\u2039 Back to soldier</button>' : '') + '<h3>Pals</h3>';
     if (msg) h += `<p><b>${esc(msg)}</b></p>`;
     if (!p) {
       const inv = st.pals.list.filter((z) => z.faction === s.faction && activeInvites(z, st.day).includes(s.handle));
@@ -81,6 +81,7 @@ export function openPals({ s, roster, soldiers, box, esc, toast, signInAsOwner, 
     h += '<p class="muted">' + (live() ? 'Live: orders go to the front and the map updates in about 5 minutes.' : 'Preview only: nothing is sent, nothing is saved.') + '</p>';
     box.innerHTML = h; box.hidden = false;
     const g = (id) => box.querySelector('#' + id);
+    if (g('pals-back')) g('pals-back').onclick = onClose;
     const done = (r, ok) => { onChange?.(); render(r.ok ? ok : reason(r)); };
     const act = (cmd, fn, ok) => async () => {
       if (live()) { // předem zkontrolovat proti skutečnému stavu a odmítnutí vysvětlit hned (žádné tiché selhání), pak odeslat

@@ -417,7 +417,7 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
     $('card-transfer').onclick = () => openTransfer(s, rec);
     $('card-move').onclick = () => openMove(s, rec);
     $('card-tank').onclick = () => openTank(s, rec);
-    $('card-pals').onclick = () => openPals({ s, roster, soldiers, box: $('card-pals-box'), esc, toast, signInAsOwner, sendPals, drawSprite: (cv, handle) => { const so = soldiers.find((x) => x.handle === handle); if (!so) return; const t = (so.tex ?? tex[theme.factions[so.faction].sprite])?.south; const f = t?.frame, src = t?.source?.resource; if (!src || !f) return; const c = cv.getContext('2d', { willReadFrequently: true }); c.imageSmoothingEnabled = false; c.clearRect(0, 0, 32, 32); c.drawImage(src, f.x, f.y, f.width, f.height, t.trim?.x ?? 0, t.trim?.y ?? 0, f.width, f.height); const d = c.getImageData(0, 0, 32, 32).data; let x0 = 32, x1 = -1, y1 = -1; for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) if (d[(y * 32 + x) * 4 + 3] > 20) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y > y1) y1 = y; } if (y1 < 0) return; const im = c.getImageData(0, 0, 32, 32); c.clearRect(0, 0, 32, 32); c.putImageData(im, Math.round(16 - (x0 + x1) / 2), 30 - y1); } });
+    $('card-pals').onclick = () => { if (!$('card-pals-box').hidden) { closePals(); return; } $('card-pals').classList.add('on'); openPals({ s, roster, soldiers, box: $('card-pals-box'), onClose: closePals, esc, toast, signInAsOwner, sendPals, drawSprite: (cv, handle) => { const so = soldiers.find((x) => x.handle === handle); if (!so) return; const t = (so.tex ?? tex[theme.factions[so.faction].sprite])?.south; const f = t?.frame, src = t?.source?.resource; if (!src || !f) return; const c = cv.getContext('2d', { willReadFrequently: true }); c.imageSmoothingEnabled = false; c.clearRect(0, 0, 32, 32); c.drawImage(src, f.x, f.y, f.width, f.height, t.trim?.x ?? 0, t.trim?.y ?? 0, f.width, f.height); const d = c.getImageData(0, 0, 32, 32).data; let x0 = 32, x1 = -1, y1 = -1; for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) if (d[(y * 32 + x) * 4 + 3] > 20) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y > y1) y1 = y; } if (y1 < 0) return; const im = c.getImageData(0, 0, 32, 32); c.clearRect(0, 0, 32, 32); c.putImageData(im, Math.round(16 - (x0 + x1) / 2), 30 - y1); } }); };
     drawPortrait(s, rec.frame); // rámeček patrona je ve shardu (načte se s kartou)
     $('card-tank').textContent = tankWished(s, rec) ? 'Tank seat requested \u2713' : 'Request a tank seat';
     $('card-unit').textContent = rec.lead ? `${rec.unit} · ${rec.lead}` : rec.unit; // 11. 12.: „leads the 2nd Squad“
@@ -521,9 +521,13 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
   }
 
   // Záložky karty (9. 12.): Soldier | Orders; Orders jen pro přihlášeného majitele živého vojáka.
+  let cardTab = 'soldier';
+  function closePals() { $('card-pals-box').hidden = true; $('card-pals-box').innerHTML = ''; $('card-pals').classList.remove('on'); setCardTab(cardTab); }
   function setCardTab(t) {
-    $('card-main').hidden = t !== 'soldier';
-    $('card-orders').hidden = t !== 'orders';
+    cardTab = t;
+    const pals = !$('card-pals-box').hidden; // Pals je samostatný pohled: když je otevřený, ostatní části karty se schovají (24. 12.: nestackovat pod sebe)
+    $('card-main').hidden = pals || t !== 'soldier';
+    $('card-orders').hidden = pals || t !== 'orders';
     for (const b of $('card-tabs').querySelectorAll('button')) b.classList.toggle('on', b.dataset.tab === t);
   }
   // Orders = všechno, co majitel se svým vojákem dělá (9. 12., uživatel): rozkaz, dopis, House, Share, převelení, přesun.
@@ -534,7 +538,7 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
     if (inOrders) $('card-orders').append(...els);
     else $('card-main').after(...els);
   }
-  $('card-tabs').onclick = (e) => { const t = e.target.closest('button')?.dataset.tab; if (t) setCardTab(t); };
+  $('card-tabs').onclick = (e) => { const t = e.target.closest('button')?.dataset.tab; if (!t) return; $('card-pals-box').hidden = true; $('card-pals-box').innerHTML = ''; $('card-pals').classList.remove('on'); setCardTab(t); };
   const STANCES = [
     ['AIM', 'aim', 'Aim', 'Fires more and hits more often. Riflemen, machine gunners and snipers gain the most.'],
     ['DIGIN', 'digin', 'Dig in', 'Stays low behind the sandbags. Much harder to hit.'],
