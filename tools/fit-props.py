@@ -46,6 +46,14 @@ TARGET = {
     "bowl": ("w", 6),             # miska
     "stool": ("h", 8),            # stolička 45 cm
     "cart": ("w", 22),
+    "xmas_tree1": ("h", 15),      # vánoční stromek se svíčkami 85 cm (zimní dekorace zákopů)
+    "xmas_tree2": ("h", 16),
+    "xmas_tree3": ("h", 15),
+    "xmas_tree_box": ("h", 17),   # stromek v bedně od munice 1 m
+    "xmas_wreath": ("w", 8),      # věnec 45 cm
+    "xmas_garland": ("w", 22),    # papírová girlanda 1,3 m
+    "xmas_lantern_crate": ("h", 11),
+    "xmas_candle_tin": ("h", 6),
 }
 def nearest(c):
     return min(rgb, key=lambda p: (p[0] - c[0]) ** 2 + (p[1] - c[1]) ** 2 + (p[2] - c[2]) ** 2)

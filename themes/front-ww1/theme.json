@@ -1378,7 +1378,7 @@
     "witnessMax": 3, "witnessShare": 0.03, "witnessGap": 5,
     "crew": { "heavy": ["commander", "driver", "frontGunner", "leftGunner", "rightGunner", "loader", "loader2", "mechanic"], "light": ["driver", "commander"] },
     "credit": { "heavy": { "frontGunner": 0.4, "leftGunner": 0.3, "rightGunner": 0.3 }, "light": { "commander": 1 } },
-    "crewFate": { "heavy": { "killed": 0.25, "wounded": 0.35 }, "light": { "killed": 0.35, "wounded": 0.35 } },
+    "crewFate": { "heavy": { "killed": 0.45, "wounded": 0.35 }, "light": { "killed": 0.55, "wounded": 0.30 } },
     "crewHead": "New tank crews",
     "throwRoles": { "rifleman": 1, "sapper": 1.6, "runner": 0.5, "officer": 0.4, "signaller": 0.4, "machinegunner": 0.15 },
     "kinds": {
