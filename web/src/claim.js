@@ -240,6 +240,6 @@ export async function sendCandle(owner, day) {
 // Družstva hráčů (19. 12., Pals): „op|…:den“ do profilu majitele (smyčka ho vyřídí jednou, engine/pals.js runCmd). Pravidla Firestore pole palsCmd zatím NEPOVOLUJÍ (spí do nasazení).
 export async function sendPals(owner, cmd, day) {
   const { getFirestore, doc, setDoc, serverTimestamp } = await import('firebase/firestore');
-  await setDoc(doc(getFirestore(owner.app), 'profiles', owner.user.uid), { palsCmd: `${cmd}:${day}`, updatedAt: serverTimestamp() }, { merge: true });
+  await setDoc(doc(getFirestore(owner.app), 'profiles', owner.user.uid), { palsCmd: `${cmd}:${day}`, palsN: Date.now() % 2000000000, updatedAt: serverTimestamp() }, { merge: true });
   return true;
 }

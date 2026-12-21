@@ -680,7 +680,7 @@ async function main() {
       }
       // družstva hráčů z webu (19. 12., Pals, engine/pals.js): „op|…:den“, každý příkaz se vyřídí jednou (otisk v `s.palsSeen`); odpověď se nepíše, web po pár minutách ukáže výsledek z veřejných dat
       if (typeof p.palsCmd === 'string' && p.palsCmd.length <= 80 && s.status !== 'fallen') {
-        const seen = createHash('sha256').update(p.palsCmd).digest('hex').slice(0, 12);
+        const seen = createHash('sha256').update(p.palsN == null ? p.palsCmd : `${p.palsCmd}#${p.palsN}`).digest('hex').slice(0, 12);
         if (s.palsSeen !== seen) {
           s.palsSeen = seen;
           const r = palsRun(state, s.handle, p.palsCmd);
