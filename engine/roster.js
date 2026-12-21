@@ -797,7 +797,7 @@ export function rollOfHonour(state, n = 300) {
 
 // Statická data pro web: kompaktní soupiska + záznamy rozdělené do shardů (načítají se až po kliknutí).
 // --- převelení (výběr povolání převzatým hráčem) ---
-export const TRANSFER_COOLDOWN = 7;
+export const TRANSFER_COOLDOWN = 3;
 // Lhůta 7 dní se počítá jen od skutečného převelení z karty. Role zděděná nástupcem (`heirRole`) lhůtu nezačíná (13. 12., hráči byli zmatení).
 const coolFrom = (s) => (s.transferDay != null && !s.heirRole ? s.transferDay : null);
 export const MOVE_COOLDOWN = 3; // změna místa u kamaráda: jednou za 3 dny (7. 12., pokyn uživatele)

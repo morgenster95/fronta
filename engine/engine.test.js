@@ -176,7 +176,7 @@ test('závod o kótu: první na 100 vyhraje, dostane výhodu, začne nový závo
   assert.ok(buildPublic(s, theme).roster.barrage?.target === 1);
 });
 
-test('převelení: jen převzatý voják, jednou za 7 dní, ne na důstojníka', () => {
+test('převelení: jen převzatý voják, jednou za 3 dny, ne na důstojníka', () => {
   const s = emptyState(theme);
   const x = applyComment(s, { id: 'c1', userId: 'u1', username: 'jan', text: 'CONCORD' }, theme, story, map).soldier;
   assert.equal(requestTransfer(s, x, 'medic', theme), false, 'nepřevzatý');
@@ -1800,7 +1800,7 @@ test('lore guard: zprávy ze světa neporušují nejhrubší pravidla bible', ()
   }
 });
 
-test('převelení: role zděděná nástupcem nezačíná lhůtu 7 dní', () => {
+test('převelení: role zděděná nástupcem nezačíná lhůtu 3 dny', () => {
   const s = emptyState(theme);
   const x = applyComment(s, { id: 'c9', userId: 'u9', username: 'ed', text: 'CONCORD' }, theme, story, map).soldier;
   x.claimed = true; x.archetype = 'machinegunner'; x.transferDay = x.enlisted; x.heirRole = true; // nástupce s děděnou rolí

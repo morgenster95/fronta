@@ -652,7 +652,8 @@ async function main() {
         s.moveSeen = p.moveTo; // každá žádost se vyřídí jednou a vždy dostane odpověď v deníku (úspěch i důvod odmítnutí)
         if (d === state.day || d === state.day - 1) { const r = moveToFriend(state, theme, loadMap(theme), s, fh); console.log(`👥 přesun k kamarádovi @${s.handle} → @${fh}: ${r.reason}`); }
       }
-      if (typeof p.role === 'string' && requestTransfer(state, s, p.role, theme)) console.log(`žádost o převelení @${s.handle} → ${p.role}`);
+      const roleKey = `${p.role}|${p.updatedAt?.toMillis?.() ?? ''}`; // 21. 12.: žádost o roli se vyřídí jednou na zápis profilu (dřív při každém běhu smyčky a starý požadavek mohl přebít pozdější změnu)
+      if (typeof p.role === 'string' && s.roleSeen !== roleKey) { s.roleSeen = roleKey; if (requestTransfer(state, s, p.role, theme)) console.log(`žádost o převelení @${s.handle} → ${p.role}`); }
       // dopis domů: platí jen den, který právě běží (den války při odeslání); engine ho uplatní v příštím tahu (-15 % zásahů)
       if (Number.isInteger(p.letterDay) && p.letterDay === state.day && s.status !== 'fallen') s.letter = p.letterDay;
       // svíčka na hřbitově (12. 12.): jen úcta, platí do dalšího vydání, bez vlivu na hru

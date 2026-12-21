@@ -1149,3 +1149,6 @@ Uživatel: hráči mají přecházet mezi družstvy kdykoli. `PALS.cooldownDays`
 ## 2026-12-21 Audit tichých selhání (web → fronta)
 Příčina chyby kyrie_eleisson: web ověřuje akce vlastní kopií stavu (`mockState` v `web/src/pals-ui.js`), která nebyla úplná (chyběla lhůta po odchodu `cool`, u přejmenování `renamed` bylo -99), takže předem „potvrdil“ příkaz, který smyčka odmítla bez zprávy. Opraveno: `renamed` je ve veřejných datech, smyčka u každého příkazu družstva ukládá výsledek (`s.palsRes`, v rosteru), web ho ukáže hráči („Your last order was refused: …“). Pravidlo: každá akce z webu s odmítnutím musí mít buď úplnou kontrolu na webu, nebo vrácený výsledek z fronty.
 Zbývá (nahlášeno uživateli): žádost o roli `p.role` se zpracuje při každém běhu smyčky znovu (bez otisku `*Seen`), `tankWish` a `stance` nevracejí výsledek na web.
+
+## 2026-12-21 Převelení: lhůta 3 dny (NASAZENO)
+Uživatel: 7 dní bylo moc. `TRANSFER_COOLDOWN` 7 → 3 (`engine/roster.js`), texty na kartě (`web/src/ui.js`) „3 days“. Žádost o roli z profilu se teď vyřídí jednou na zápis profilu (`s.roleSeen`, `ingest/poll-comments.mjs`), ne při každém běhu smyčky.

@@ -711,7 +711,7 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
       box.innerHTML = '<h3>Request a transfer</h3>' +
         `<p class="muted">Now serving as <b>${esc(cur?.name || 'rifleman')}</b>. ` +
         (wait ? `Your last transfer was recent, so a new one goes through ${when(wait)}.`
-              : `Choose a new role. You will confirm it before anything is sent. After a transfer you cannot change again for 7 days.`) + '</p>' +
+              : `Choose a new role. You will confirm it before anything is sent. After a transfer you cannot change again for 3 days.`) + '</p>' +
         roleList.map((a) =>
           `<button class="role${a.id === s.archetype?.id ? ' on' : ''}" data-role="${a.id}"><b>${esc(a.name)}</b><span>${esc(a.desc || '')}</span></button>`).join('');
     };
@@ -725,7 +725,7 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
         box.querySelectorAll('button').forEach((x) => (x.disabled = true));
         const ok = await sendTransfer(owner, role).catch(() => { toast('Orders could not be sent. Try again.'); return false; });
         if (!ok) { box.querySelectorAll('button').forEach((x) => (x.disabled = false)); return; }
-        box.innerHTML = `<p><b>Orders sent.</b> ${esc(s.name)} moves to <b>${nm}</b> ${when(wait)}. Your role does not change until the transfer shows in your diary. After it, you cannot change again for 7 days.</p>`;
+        box.innerHTML = `<p><b>Orders sent.</b> ${esc(s.name)} moves to <b>${nm}</b> ${when(wait)}. Your role does not change until the transfer shows in your diary. After it, you cannot change again for 3 days.</p>`;
         toast('Transfer requested');
         return;
       }
@@ -733,7 +733,7 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
       if (!b || b.classList.contains('on')) return;
       const nm = b.querySelector('b').textContent;
       box.innerHTML = `<h3>Confirm transfer</h3><p>Move <b>${esc(s.name)}</b> from <b>${esc(cur?.name || 'rifleman')}</b> to <b>${esc(nm)}</b>?</p>` +
-        `<p class="muted">It happens ${when(wait)}. After that you cannot change role again for 7 days, so choose carefully.</p>` +
+        `<p class="muted">It happens ${when(wait)}. After that you cannot change role again for 3 days, so choose carefully.</p>` +
         `<button class="role" data-act="go" data-role="${esc(b.dataset.role)}" data-name="${esc(nm)}"><b>Yes, transfer me to ${esc(nm)}</b></button>` +
         `<button class="role" data-act="back"><b>No, go back</b></button>`;
     };
