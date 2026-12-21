@@ -1,9 +1,0 @@
-{"seconds": 32, "auto": true, "drums": ["hook", [], "cta"],
- "lines": [
-  [0.3, "Two armies. One front. And you can join with a single comment.", "hook"],
-  [0, "Comment Hegemony or Concord. You get a soldier.", "side"],
-  [0, "He has a name, a trench and a diary. He fights even when you sleep.", "life"],
-  [0, "When he falls, his heir takes his place.", "heir"],
-  [0, "Call a night raid. Cut the wire. Hold the line.", "raid"],
-  [0, "Mud and Iron. Comment to enlist. Link in bio.", "cta"]
- ]}
