@@ -31,14 +31,16 @@ export async function initXmas({ world, anchor, map, theme, openX0, openX1, snow
     const men = soldiers.filter((x) => x.faction === f && !x.vacant && x.slot && x.slot.x >= openX0 && x.slot.x <= openX1).length;
     const n = Math.max(1, Math.round(men / 50)); // jeden stromek na 50 vojáků (uživatel 21. 12.)
     // stromky a svíčky (lucerna, plechovka) se rozhazují zvlášť, cik cak: jinak daleko od sebe, různě hluboko za zákopem
+    const frontSlots = slots.filter((x) => x.line === 'front');
     const used = [];
     const hard = (tx, ty) => tx >= 0 && ty >= 0 && tx < map.W && ty < map.H && [T.TRENCH, T.PARAPET, T.DUGOUT].includes(map.grid[ty * map.W + tx]);
     const gap = (x, y) => { let best = 99; for (let dy = -6; dy <= 6; dy++) for (let dx = -3; dx <= 3; dx++) if (hard(Math.floor(x / S) + dx, Math.floor(y / S) + dy)) best = Math.min(best, Math.hypot(dx, dy)); return best; };
     const place = (kind, count, minGap, seed) => {
       let got = 0;
       for (let k = 0; k < count * 12 && got < count; k++) {
-        const sl = slots[h32(k, seed + f) % slots.length];
-        if (sl.line === 'front' || used.some((u) => Math.abs(u.x - sl.x) < minGap)) continue;
+        const pool = k % 3 === 0 && frontSlots.length ? frontSlots : slots; // třetina výzdoby přímo u přední linie
+        const sl = pool[h32(k, seed + f) % pool.length];
+        if (used.some((u) => Math.abs(u.x - sl.x) < minGap)) continue;
         const dir = h32(k, seed + 3) % 2 ? 1 : -1;
         const skip = 0; // první volná dlaždice hned za zákopem
         const off = dir * (h32(k, seed + 9) % 22), tx = Math.floor((sl.x + off) / S);
