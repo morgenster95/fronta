@@ -1,0 +1,61 @@
+{
+ "seconds": 60,
+ "auto": true,
+ "drums": [
+  "day",
+  [],
+  "cta"
+ ],
+ "lines": [
+  [
+   0.3,
+   "Day forty-two. Storm over the line.",
+   "day"
+  ],
+  [
+   0,
+   "Eight tanks rolled out today. Two did not come back.",
+   "out"
+  ],
+  [
+   0,
+   "The Hegemony lost Eisenwurm 2. A bundle of grenades under the tracks.",
+   "heg"
+  ],
+  [
+   0,
+   "The Concord lost Alder 5. The same way.",
+   "con"
+  ],
+  [
+   0,
+   "Twenty-two bundles thrown. Seven hits. Twenty-seven soldiers killed by tanks.",
+   "stats"
+  ],
+  [
+   0,
+   "Fallen today: ninety-two Hegemony. One hundred and two Concord.",
+   "fell"
+  ],
+  [
+   0,
+   "Christmas is coming. Small trees with real candles now stand by the trenches.",
+   "xmas"
+  ],
+  [
+   0,
+   "The parcel wagons close on Christmas Eve. Hegemony, four crates. Concord, ten.",
+   "wagons"
+  ],
+  [
+   0,
+   "On the line now: one thousand three hundred seventy for the Hegemony. One thousand four hundred seventy six for the Concord.",
+   "army"
+  ],
+  [
+   0,
+   "Pick a side. Comment under our pinned reel. Mud and Iron.",
+   "cta"
+  ]
+ ]
+}
