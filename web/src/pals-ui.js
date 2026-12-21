@@ -1,7 +1,7 @@
 // Družstva hráčů („Pals“) na kartě vojáka, NÁVRH 19. 12. 2026: jen vývojový náhled (/?palsui=1 = zkoušení v paměti prohlížeče přes engine/pals.js, nic se neodesílá;
 // /?palsui=live = skutečné odeslání do profilu). V živé hře se tlačítko nezobrazí. Stejný modul běží i v klikací ukázce pro uživatele (marketing/pals-demo).
 // Pravidla a data: engine/pals.js, docs/MECHANICS.md 2026-12-19. Okno: pozvánky pro mě, hledání družstev (název, vedoucí, člen; řazení), založení, vlastní družstvo.
-import { createPals, joinPals, leavePals, kickPals, passLead, setOpen, renamePals, invitePals, declinePals, emblemPals, activeInvites, cleanEmblem, defaultEmblem, EMBLEM_MOTIFS, EMBLEM_FIELDS, PALS } from '../../engine/pals.js';
+import { runCmd, createPals, joinPals, leavePals, kickPals, passLead, setOpen, renamePals, invitePals, declinePals, emblemPals, activeInvites, cleanEmblem, defaultEmblem, EMBLEM_MOTIFS, EMBLEM_FIELDS, PALS } from '../../engine/pals.js';
 
 let LIVE = false; // 21. 12.: živý režim (odesílá do profilu) jen když theme.pals.enabled; ?palsui=1 = náhled v paměti
 export const setPalsLive = (v) => { LIVE = !!v; };
@@ -47,7 +47,17 @@ export const palsMockState = () => mock;
 export function openPals({ s, roster, soldiers, box, esc, toast, signInAsOwner, sendPals, onChange, onClose, drawSprite }) {
   let st = mockState(roster, soldiers);
   if (!document.getElementById('pals-css')) { const t = document.createElement('style'); t.id = 'pals-css'; t.textContent = CSS; document.head.appendChild(t); }
-  let q = '', sort = 'members', more = 20, emb = s.faction === 0 ? 'eagle-steel' : 'star-khaki', editBadge = false, pending = false;
+  // čekající příkaz (21. 12.): přežije zavření karty i reload; fronta ho potvrdí nebo odmítne (palsRes.n === n), do té doby se ukazuje místní pohled
+  const PK = 'palsPending', rd = () => { try { const o = JSON.parse(localStorage.getItem(PK) || 'null'); return o && o.h === s.handle ? o : null; } catch { return null; } };
+  const clr = () => { try { localStorage.removeItem(PK); } catch {} };
+  let answer = '', pend0 = rd();
+  if (pend0) {
+    const lr0 = soldiers.find((x) => x.handle === s.handle)?.palsRes;
+    if (lr0 && lr0.n === pend0.n) { clr(); answer = lr0.ok ? 'The front confirmed your order.' : `The front refused your order. ${reason(lr0)}`; pend0 = null; }
+    else if (Date.now() - pend0.at > 20 * 60 * 1000) { clr(); answer = 'The front has not answered that order yet. If nothing changed, send it again.'; pend0 = null; }
+    else runCmd(st, s.handle, `${pend0.cmd}:${roster.day}`);
+  }
+  let q = '', sort = 'members', more = 20, emb = s.faction === 0 ? 'eagle-steel' : 'star-khaki', editBadge = false, pending = !!pend0;
   const render = (msg = '') => {
     st.day = roster.day;
     const me = st.soldiers.find((x) => x.handle === s.handle) || (st.soldiers.push({ handle: s.handle, name: s.name, faction: s.faction }), st.soldiers.at(-1));
@@ -56,6 +66,7 @@ export function openPals({ s, roster, soldiers, box, esc, toast, signInAsOwner, 
     const sideName = (f) => (f === 0 ? 'Hegemony' : 'Concord');
     let h = (onClose ? '<button type="button" id="pals-back" class="pals-backbtn">\u2039 Back to soldier</button>' : '') + '<h3>Pals</h3>';
     if (msg) h += `<p><b>${esc(msg)}</b></p>`;
+    if (answer) h += `<p><b>${esc(answer)}</b></p>`;
     if (!p) {
       const inv = st.pals.list.filter((z) => z.faction === s.faction && activeInvites(z, st.day).includes(s.handle));
       if (inv.length) h += '<div class="pals-sec"><b>You are invited</b></div>' + inv.map((z) => `<div class="pals-row"><span><b>${esc(z.name)}</b><small>led by ${nm(z.leader)} \u00b7 ${z.members.length}/${PALS.maxMembers}</small></span><button data-join="${esc(z.id)}">Join</button><button data-decline="${esc(z.id)}">No</button></div>`).join('');
@@ -80,7 +91,7 @@ export function openPals({ s, roster, soldiers, box, esc, toast, signInAsOwner, 
     }
     const lr = soldiers.find((x) => x.handle === s.handle)?.palsRes; // výsledek posledního příkazu z fronty (21. 12.): odmítnutí vysvětlit hned
     if (lr && !lr.ok && !pending && roster.day - lr.day <= 1) h += `<p class="muted"><b>Your last order was refused.</b> ${esc(reason(lr))}</p>`;
-    if (pending) h += '<p class="muted"><b>Orders received.</b> The front confirms this within 5 minutes; until then you see it here only. Reopen your card later to check.</p>';
+    if (pending) h += '<p class="muted"><b>Waiting for the front.</b> Your order is sent. The front answers within about 5 minutes; this card then shows if it was confirmed. You can close the card: the answer will be here when you come back.</p>';
     h += '<p class="muted">' + (live() ? 'Live: orders go to the front and the map updates in about 5 minutes.' : 'Preview only: nothing is sent, nothing is saved.') + '</p>';
     box.innerHTML = h; box.hidden = false;
     const g = (id) => box.querySelector('#' + id);
@@ -92,6 +103,7 @@ export function openPals({ s, roster, soldiers, box, esc, toast, signInAsOwner, 
         if (!r.ok) { render(reason(r)); return; }
         const o = await signInAsOwner(s, toast).catch(() => null); if (!o) { mock = null; st = mockState(roster, soldiers); render(); return; }
         const sent = await sendPals(o, cmd, roster.day).catch(() => false);
+        if (sent) { try { localStorage.setItem(PK, JSON.stringify({ h: s.handle, cmd, n: sent, at: Date.now() })); } catch {} answer = ''; }
         if (!sent) { mock = null; st = mockState(roster, soldiers); render('Orders could not be sent. Try again.'); return; }
         toast('Orders received. The front confirms your squad within 5 minutes.', 8000);
         pending = true; render(ok); return; }

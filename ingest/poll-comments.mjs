@@ -684,7 +684,7 @@ async function main() {
         if (s.palsSeen !== seen) {
           s.palsSeen = seen;
           const r = palsRun(state, s.handle, p.palsCmd);
-          s.palsRes = { op: r.op, ok: !!r.ok, ...(r.ok ? {} : { reason: r.reason, ...(r.days != null ? { days: r.days } : {}) }), day: state.day };
+          s.palsRes = { op: r.op, ok: !!r.ok, ...(r.ok ? {} : { reason: r.reason, ...(r.days != null ? { days: r.days } : {}) }), day: state.day, n: p.palsN ?? null };
           console.log(`👥 pals (web) ${r.op} @${s.handle}: ${r.ok ? 'ok' : r.reason}`);
           if (r.op === 'join' && r.ok) { const pl = state.pals?.list?.find((z) => z.members.includes(s.handle)); if (pl && pl.leader !== s.handle) console.log(`👥 přesun k veliteli @${s.handle} → @${pl.leader}: ${moveToPals(state, theme, loadMap(theme), s, pl.leader).reason}`); }
         }

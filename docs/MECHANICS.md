@@ -1158,3 +1158,6 @@ Uživatel: 7 dní bylo moc. `TRANSFER_COOLDOWN` 7 → 3 (`engine/roster.js`), te
 
 ## 2026-12-21: Pals, opakovaný stejný příkaz se tiše zahazoval (Discord #bugs) — NASAZENO
 Smyčka vyřizuje příkaz `palsCmd` jednou podle otisku jeho textu (`s.palsSeen`), proto druhý stejný pokus („create|Název“, „join|id“ po odchodu) vypadl bez odpovědi („zkusil jsem to dvakrát a nic“). Web teď k příkazu posílá `palsN` (čas), otisk = text + `palsN`; příkazy bez `palsN` mají otisk jako dřív, takže se uložené staré příkazy znovu nespustí. Pravidla Firestore povolují pole `palsN` (celé číslo). Ověřit: po nasazení pravidel (`deploy-rules` success) a webu vytvořit družstvo, odejít a vytvořit totéž znovu.
+
+## 2026-12-21: Pals, web si pamatuje čekající příkaz a ukáže odpověď fronty — NASAZENO
+Hráč dřív po odeslání viděl jen místní náhled, který po zavření karty zmizel („přidá mě do družstva, kde nejsem, po reloadu zpět“). Teď: `sendPals` vrací číslo příkazu `n`, smyčka ho zapíše do `palsRes.n`, web si čekající příkaz uloží (`localStorage palsPending`, 20 min) a po otevření karty znovu ukáže místní pohled, dokud fronta neodpoví. Odpověď: „The front confirmed your order.“ nebo „The front refused your order. <důvod>“; bez odpovědi po 20 min: výzva zkusit znovu.
