@@ -313,6 +313,7 @@ export function heir(s, day, theme, story, today = null) {
     const w = inheritWeapon(s, prev.kills) || dueWeapon(n, theme, day, prev.kills);
     if (w) {
       n.weapon = w;
+      if (story.weaponHeir?.length && s.weapon) addEntry(n, day, eventEntry('weaponHeir', n, day, theme, story, { prevName: prev.name }, today));
       if (story.weaponGift?.length && !s.weapon) addEntry(n, day, eventEntry('weaponGift', n, day, theme, story, { prevName: prev.name }, today));
     }
   }

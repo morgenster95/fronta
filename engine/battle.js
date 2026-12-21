@@ -719,7 +719,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
     if (NEM) for (const x of state.soldiers) if (x.nemesis?.handle === s.handle && x.status !== 'fallen') { x.nemesis = null; if (story.nemesisGone?.length) addEntry(x, day, eventEntry('nemesisGone', x, day, theme, story, { target: s.name }, today)); } // soupeř padl (jinou rukou): vlákno končí
     ev(s, 'fallen', eventEntry(kind, s, day, theme, story, vars, today) + (cause === 'shot' && by ? ` ${raid ? 'Killed in the night raid by' : 'Shot by'} ${by.name} of the ${short(theme, by.faction)} (@${by.handle}).` : ''));
     fallSoldier(s, day, ['wounds', 'shell', 'shot', 'gas', 'tank'].includes(cause) ? cause : 'nobed', cause === 'shot' && by ? { by: by.handle } : cause === 'tank' && by?.tank ? { tank: by.tank, ...(s.wound?.crush ? { crush: true } : {}), ...(s.wound?.own ? { own: true } : {}), ...(s.wound?.crew ? { crew: true } : {}) } : {});
-    if (cause === 'shot' && by) { const k = state.soldiers.find((x) => x.handle === by.handle); if (k) k.kills = (k.kills || 0) + 1; }
+    if (cause === 'shot' && by) { const k = state.soldiers.find((x) => x.handle === by.handle); if (k) { k.kills = (k.kills || 0) + 1; if (k.weapon && k.status !== 'fallen' && story.weaponMark?.length) addEntry(k, day, eventEntry('weaponMark', k, day, theme, story, { target: s.name }, today)); } } // rodová puška: nový zářez do deníku
     return true;
   };
 

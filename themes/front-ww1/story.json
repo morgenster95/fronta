@@ -5087,6 +5087,18 @@
     "{name} found a rifle leaning at the end of the trench. The squad had left it there on purpose. It belonged to {prevName}, and to the ones before him. Now it belongs to {name}.",
     "The squad gave {name} the family rifle. Nobody made a speech. Somebody rubbed the stock with a rag, somebody else looked away. {prevName} carried it last."
   ],
+  "weaponHeir": [
+    "The family rifle came down to {name} with {prevName}'s kit. The marks on the stock are still there. {name} ran a thumb along them and did not say a word.",
+    "{name} took the family rifle from the rack. It was {prevName}'s last week. The bolt moves smoothly, and every notch in the wood has a story.",
+    "The squad kept the family rifle for {name}. It still smells of oil and {prevName}'s tobacco. {name} slung it over {his} shoulder.",
+    "{name} was handed the family rifle after {prevName} fell. Nobody said it, but everyone knew: the rifle goes on."
+  ],
+  "weaponMark": [
+    "{name} cut a new mark into the stock of the family rifle. One more for {target}.",
+    "Another notch on the family rifle tonight. {name} cut it slowly, in the light of a candle stub.",
+    "A new mark went into the stock. {name} thinks of {target} for a moment, then wipes the knife and puts the rifle away.",
+    "{name} added one more notch to the family rifle. The wood is getting crowded."
+  ],
   "dogHeir": [
     "{dog} the {breed} was waiting at the end of the trench. It sniffed {name} for a long time, then lay down at {his} feet. It stays with the family.",
     "Nobody had the heart to send {dog} away. The {breed} now follows {name}, the same way it followed {prevName}.",
