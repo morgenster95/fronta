@@ -1140,5 +1140,5 @@ Znak družstva = motiv (53 ikon `web/public/assets/pals/icons`) + barva pole (8)
 - Kills padlého, po kterém puška přešla, se přepíšou do `weapon.base`; další předci je přidávají (`inheritWeapon`).
 - **Zářezy (web/src/weapon-art.js):** tally po pěti sleduje sklon pažby (posun podél osy pažby, čárky lehce nakloněné), kreslí se jen tam, kde se skupina celá vejde do spritu; kapacita 20–25 zářezů podle pažby. Nad kapacitu se kreslí jen to, co se vejde.
 
-## 2026-12-21 Vánoční výzdoba zákopů (NASAZENO VYPNUTÉ, `theme.xmas.enabled=false`)
+## 2026-12-21 Vánoční výzdoba zákopů (ZAPNUTO 21. 12., `theme.xmas.enabled=true`)
 Stromky (1 na 50 vojáků strany, jen na sněhu těsně za zákopem), svíčky/lucerny rozhozené zvlášť cik cak, věnec a girlanda u krytů DUGOUTS; svíčky blikají teplým světlem. Náhled na živém webu `/?xmas=1`. Zapnout na Štědrý den.

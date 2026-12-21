@@ -210,7 +210,7 @@
       "aliases": []
     }
   ],
-  "xmas": { "enabled": false, "_": "21. 12. (uživatel): vánoční výzdoba zákopů, web/src/xmas-fx.js: 1 stromek na 50 vojáků na sněhu za zákopem, svíčky/lucerny zvlášť, věnec a girlanda u krytů. Skrytý náhled /?xmas=1, zapnout na Štědrý den." },
+  "xmas": { "enabled": true, "_": "21. 12. (uživatel): vánoční výzdoba zákopů, web/src/xmas-fx.js: 1 stromek na 50 vojáků na sněhu za zákopem, svíčky/lucerny zvlášť, věnec a girlanda u krytů. Skrytý náhled /?xmas=1, zapnout na Štědrý den." },
   "rear": {
     "enabled": true,
     "rows": 48,
