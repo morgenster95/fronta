@@ -2129,24 +2129,28 @@ test('zimní závod o zásoby: bedny = noví vojáci, na konci bonus na týden, 
 });
 
 import { dueWeapon, inheritWeapon, weaponKills } from './weapon.js';
-test('Rodová puška: patron se psem dostane pušku po 5 padlých, kills 5. padlého jsou odkaz, zdědí se', () => {
-  const on = { ...theme, weapon: { enabled: true, needFallen: 5 } };
-  const mk = (n, dog) => ({ id: 'w1', handle: 'wtest', fallen: Array.from({ length: n }, (_, i) => ({ name: `P${i}`, kills: i + 1 })), dog: dog ? { name: 'Rex', breed: 'collie', since: 1 } : undefined, kills: 0 });
-  assert.equal(dueWeapon(mk(4, true), on, 5), null, 'po 4 padlých ještě ne');
-  assert.equal(dueWeapon(mk(5, false), on, 5), null, 'bez psa (War Bonds) ne');
-  assert.equal(dueWeapon(mk(5, true), { ...theme, weapon: { enabled: false } }, 5), null, 'vypnuto');
-  const w = dueWeapon(mk(5, true), on, 5);
-  assert.ok(w && w.variant >= 0 && w.variant < 4 && w.base === 5, 'kills 5. padlého (5) jsou v pušce');
-  assert.equal(dueWeapon(mk(5, true), on, 9).variant, w.variant, 'varianta je stálá pro rod');
+test('Rodová puška: po 5 padlých je při smrti šance 20 %, kills padlého jsou odkaz, zdědí se', () => {
+  const on = { ...theme, weapon: { enabled: true, needFallen: 5, chance: 0.2 } };
+  const mk = (n, dog, gen = 6) => ({ id: 'w1', handle: 'wtest', generation: gen, fallen: Array.from({ length: n }, (_, i) => ({ name: `P${i}`, kills: i + 1 })), dog: dog ? { name: 'Rex', breed: 'collie', since: 1 } : undefined, kills: 0 });
+  assert.equal(dueWeapon(mk(4, true), { ...on, weapon: { ...on.weapon, chance: 1 } }, 5, 3), null, 'po 4 padlých ještě ne');
+  assert.equal(dueWeapon(mk(5, false), { ...on, weapon: { ...on.weapon, chance: 1 } }, 5, 3), null, 'bez psa (War Bonds) ne');
+  assert.equal(dueWeapon(mk(5, true), { ...theme, weapon: { enabled: false } }, 5, 3), null, 'vypnuto');
+  const sure = { ...on, weapon: { ...on.weapon, chance: 1 } };
+  const w = dueWeapon(mk(5, true), sure, 5, 3);
+  assert.ok(w && w.variant >= 0 && w.variant < 4 && w.base === 3, 'kills padlého jsou v pušce');
+  assert.equal(dueWeapon(mk(5, true), { ...on, weapon: { ...on.weapon, chance: 0 } }, 5, 3), null, 'šance 0 → nikdy');
+  let got = 0; for (let g = 6; g < 506; g++) if (dueWeapon(mk(5, true, g), on, 5, 0)) got++;
+  assert.ok(got > 60 && got < 140, `kolem 20 % ze 500 smrtí (${got})`);
   const heir = inheritWeapon({ weapon: w }, 3);
-  assert.equal(heir.base, 8, 'kills padlého se připočtou');
-  assert.equal(weaponKills({ weapon: heir, kills: 2 }), 10);
-  // nástupce přes heir(): 6. voják dostane pušku s deníkovým zápisem
-  const s = emptyState(on);
-  for (let i = 0; i < 4; i++) applyComment(s, { id: `wg${i}`, userId: `wgu${i}`, username: `wgman${i}`, text: 'HEGEMONY' }, on, story, map);
+  assert.equal(heir.base, 6, 'kills dalšího padlého se připočtou');
+  assert.equal(weaponKills({ weapon: heir, kills: 2 }), 8);
+  const s = emptyState(sure);
+  for (let i = 0; i < 4; i++) applyComment(s, { id: `wg${i}`, userId: `wgu${i}`, username: `wgman${i}`, text: 'HEGEMONY' }, sure, story, map);
   const p = s.soldiers.find((x) => x.handle === 'wgman1');
   p.dog = { name: 'Rex', breed: 'collie', since: 1 }; p.fallen = Array.from({ length: 4 }, (_, i) => ({ name: `P${i}`, kills: 1 })); p.kills = 4;
-  const n = heirOf(p, 3, on, story);
-  assert.ok(n.weapon && n.weapon.base === 4, '5. padlý (kills 4) předal pušku nástupci');
+  const n = heirOf(p, 3, sure, story);
+  assert.ok(n.weapon && n.weapon.base === 4, 'při smrti 5. předka (kills 4) nástupce dostal pušku');
   assert.ok(n.record.some((e) => /rifle/i.test(e[1])), 'zápis do deníku');
+  const q = s.soldiers.find((x) => x.handle === 'wgman2'); q.fallen = Array.from({ length: 2 }, () => ({ name: 'P', kills: 1 })); q.dog = { name: 'Rex', breed: 'collie', since: 1 };
+  assert.equal(heirOf(q, 3, sure, story).weapon, undefined, 'po 3 padlých ještě ne');
 });

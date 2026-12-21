@@ -1133,3 +1133,9 @@ Znak družstva = motiv (53 ikon `web/public/assets/pals/icons`) + barva pole (8)
 - `soldier.js heir()`: puška se zdědí, nově ji dostane 6. voják patrona se psem (deník `story.weaponGift`, 5 šablon); `dog.js grantDog`: patron, kterému už zemřelo 5, ji dostane hned po udělení psa. `roster.js`: `weapon: { variant, since, kills }`.
 - Web: `web/src/weapon-art.js` (sprite `web/public/assets/weapons/*` + zářezy tally po pěti v kódu, ~30 zářezů se vejde u obou stran), řádek „Family rifle“ v rodinné části karty (vidí ho všichni, jako psa), zapíná `theme.weapon.enabled`. Test v `engine.test.js` (116 testů).
 - Zapnout až se souhlasem uživatele: `theme.weapon.enabled = true`.
+
+### 2026-12-21 (změna, uživatel): rodová puška se losuje při smrti, ne napevno u 5. padlého
+- **Pravidlo:** patron se psem (Field Post / Officers' Mess), kterému v rodu zemřelo aspoň 5 vojáků, má při KAŽDÉ další smrti předka šanci 20 % (`theme.weapon.chance`), že nástupce dostane pušku po něm. Kdo ji nedostane, zkouší znovu při další smrti. Losuje se stálým rng podle handle a generace (`engine/weapon.js dueWeapon`).
+- **Zpětně nic:** žádný patron nedostane pušku hned po zapnutí. Teprve při příští smrti (po tahu) se zjistí, jestli ji dostal. `grantDog` pušku už nedává.
+- Kills padlého, po kterém puška přešla, se přepíšou do `weapon.base`; další předci je přidávají (`inheritWeapon`).
+- **Zářezy (web/src/weapon-art.js):** tally po pěti sleduje sklon pažby (posun podél osy pažby, čárky lehce nakloněné), kreslí se jen tam, kde se skupina celá vejde do spritu; kapacita 20–25 zářezů podle pažby. Nad kapacitu se kreslí jen to, co se vejde.

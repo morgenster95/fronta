@@ -5081,9 +5081,9 @@
     "The other wounded men ask to borrow {dog} for a while. {dog} visits each bed and always comes back to {name}."
   ],
   "weaponGift": [
-    "{prevName} was the fifth of the family to fall. The squad cleaned his rifle, oiled the bolt and carried it to {name}. The wood is worn smooth. It is {name}'s now.",
-    "The old sergeant put a rifle in {name}'s hands. \"It was {prevName}'s,\" he said. \"Five of your family have fallen at this front. The rifle remembers all of them.\"",
-    "After {prevName} fell, the men did not hand his rifle to the stores. They kept it for {name}. There are marks cut into the stock. {name} counts them twice.",
+    "After {prevName} fell, the squad cleaned his rifle, oiled the bolt and carried it to {name}. The wood is worn smooth. It is {name}'s now.",
+    "The old sergeant put a rifle in {name}'s hands. \"It was {prevName}'s,\" he said. \"Your family has paid a lot at this front. The rifle remembers every one of them.\"",
+    "The men did not hand {prevName}'s rifle to the stores. They kept it for {name}. There are marks cut into the stock. {name} counts them twice.",
     "{name} found a rifle leaning at the end of the trench. The squad had left it there on purpose. It belonged to {prevName}, and to the ones before him. Now it belongs to {name}.",
     "The squad gave {name} the family rifle. Nobody made a speech. Somebody rubbed the stock with a rag, somebody else looked away. {prevName} carried it last."
   ],

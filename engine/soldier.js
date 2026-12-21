@@ -310,7 +310,7 @@ export function heir(s, day, theme, story, today = null) {
   }
   // rodová puška (engine/weapon.js): zdědí se, kills padlého se připočtou; nově ji dostane patron se psem po 5 padlých
   {
-    const w = inheritWeapon(s, prev.kills) || dueWeapon(n, theme, day);
+    const w = inheritWeapon(s, prev.kills) || dueWeapon(n, theme, day, prev.kills);
     if (w) {
       n.weapon = w;
       if (story.weaponGift?.length && !s.weapon) addEntry(n, day, eventEntry('weaponGift', n, day, theme, story, { prevName: prev.name }, today));
