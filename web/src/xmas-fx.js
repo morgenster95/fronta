@@ -32,19 +32,24 @@ export async function initXmas({ world, anchor, map, theme, openX0, openX1, snow
     const n = Math.max(1, Math.round(men / 50)); // jeden stromek na 50 vojáků (uživatel 21. 12.)
     // stromky a svíčky (lucerna, plechovka) se rozhazují zvlášť, cik cak: jinak daleko od sebe, různě hluboko za zákopem
     const used = [];
+    const hard = (tx, ty) => tx >= 0 && ty >= 0 && tx < map.W && ty < map.H && [T.TRENCH, T.PARAPET, T.DUGOUT].includes(map.grid[ty * map.W + tx]);
+    const gap = (x, y) => { let best = 99; for (let dy = -6; dy <= 6; dy++) for (let dx = -3; dx <= 3; dx++) if (hard(Math.floor(x / S) + dx, Math.floor(y / S) + dy)) best = Math.min(best, Math.hypot(dx, dy)); return best; };
     const place = (kind, count, minGap, seed) => {
       let got = 0;
       for (let k = 0; k < count * 12 && got < count; k++) {
         const sl = slots[h32(k, seed + f) % slots.length];
         if (sl.line === 'front' || used.some((u) => Math.abs(u.x - sl.x) < minGap)) continue;
-        const tx = Math.floor(sl.x / S);
         const dir = h32(k, seed + 3) % 2 ? 1 : -1;
-        const dmin = 1 + (h32(k, seed + 5) % 2);
-        for (let d = dmin; d <= dmin + 3; d++) {
+        const skip = 0; // první volná dlaždice hned za zákopem
+        const off = dir * (h32(k, seed + 9) % 22), tx = Math.floor((sl.x + off) / S);
+        let seen = -1;
+        for (let d = 0; d <= 8; d++) {
           const ty = Math.floor(sl.y / S) + rd * d;
-          if (![-1, 0, 1].every((o) => free(tx + o, ty))) continue;
-          const px = sl.x + dir * (h32(k, seed + 9) % 22), py = rd < 0 ? (ty + 1) * S - 2 : ty * S + 12; // základna u dlaždice blíž k zákopu (Concord je dole, Hegemonie nahoře)
+          if (![-1, 0, 1].every((o) => free(tx + o, ty))) { if (seen >= 0) break; continue; }
+          if (++seen < skip) continue;
+          const px = sl.x + off, py = rd < 0 ? (ty + 1) * S - 2 : ty * S + 12; // základna u dlaždice blíž k zákopu (Concord je dole, Hegemonie nahoře)
           if (map.slots[f].some((o) => Math.abs(o.x - px) < 12 && o.y > py - 22 && o.y < py + 8)) continue; // žádný voják pod stromkem ani v jeho kresbě
+          if (gap(px, py - 4) > 1.5) continue; // stromek smí stát jen u hrany zákopu (nejvýš o dlaždici dál)
           used.push({ x: sl.x, px, py, kind });
           got++;
           break;
@@ -60,7 +65,7 @@ export async function initXmas({ world, anchor, map, theme, openX0, openX1, snow
         const name = variant % 4 === 0 ? 'tree_box' : ['tree1', 'tree2', 'tree3'][variant % 3];
         const t = add(name, u.px, u.py);
         lights.push({ x: t.x, y: t.y - t.height + 2, ph: variant % 97, r: 14 });
-        spots.push({ name, f, x: t.x, y: t.y });
+        spots.push({ name, f, x: t.x, y: t.y, gap: gap(t.x, t.y - 4) });
       } else if (variant % 2) {
         const l = add('lantern_crate', u.px, u.py); lights.push({ x: l.x, y: l.y - l.height + 4, ph: variant % 31, r: 18 }); spots.push({ name: 'lantern_crate', f, x: l.x, y: l.y });
       } else {
