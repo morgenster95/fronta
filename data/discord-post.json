@@ -1,4 +1,4 @@
 {
- "channel": "ideas",
- "text": "🪖 **You asked for squads, so Pals are live.**\nA lot of you wrote about standing with friends, shared units and your own groups, and that is exactly what this is. Up to 8 soldiers from one army, with a badge, a shared diary and a wall of the fallen. Open your soldier card and tap **Pals**.\nPlease be patient after you start a squad, invite someone or join: the front reads orders every 5 minutes, so it can take up to 5 minutes before your friend moves next to you. Full guide in #announcements. Tell us what you think here."
+ "channel": "bugs",
+ "text": "**Fixed today (Dec 21):**\n- **Squads (Pals):** sending the same squad order twice could be ignored with no answer. Fixed. Your card now remembers an order you sent, even if you close it, and then tells you \"The front confirmed your order\" or why it was refused. The front needs up to 5 minutes to answer. Moving between squads has no waiting limit any more.\n- **Wounds:** the diary sometimes named another body part than the wound (\"shot in the foot\", diary says forearm). The game did not recognise some words (forearm, shin, heel, collarbone, hands, legs). Fixed for new wounds.\n\nStill on our list: \"Move next to a friend\" not placing you right beside them, and medics treating soldiers far away. If something still fails, tell us what you pressed and roughly when."
 }
