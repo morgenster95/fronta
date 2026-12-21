@@ -361,6 +361,14 @@ export function startReel({ name, app, cam, life, map, theme, soldiers, ui, tick
       window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
     });
   }
+  if (name === 'yoursoldier') {
+    // reel pro nové hráče „YOUR SOLDIER“ (21. 12.): vesnice, nábor, brána, hrdina na mapě, deník, nástupce (reel-yoursoldier.js)
+    return import('./reel-yoursoldier.js').then(async ({ startYourSoldierReel }) => {
+      await startYourSoldierReel({ cam, life, map, theme, soldiers, tex, anims });
+      const frame = window.__reel.frame;
+      window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
+    });
+  }
   if (name === 'front42') {
     // Day reel Day 42 (21. 12.): dva zničené tanky (svazek granátů), ztráty, vánoční výzdoba zákopů, balíčky (reel-front42.js)
     return import('./reel-front42.js').then(async ({ startDay42Reel }) => {
