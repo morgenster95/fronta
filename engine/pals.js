@@ -170,7 +170,7 @@ export function palsFallen(state, dead, day) {
 }
 
 // Veřejný výpis pro web a sdílecí kartu (včetně platných pozvánek podle jmen: jména na frontě jsou veřejná).
-export const publicPals = (p, day = 0) => ({ id: p.id, name: p.name, faction: p.faction, open: p.open, leader: p.leader, emblem: p.emblem || defaultEmblem(p.id), members: [...p.members], invites: activeInvites(p, day), created: p.created, log: p.log.slice(-20), fallen: (p.fallen || []).slice(-40) });
+export const publicPals = (p, day = 0) => ({ id: p.id, name: p.name, faction: p.faction, open: p.open, leader: p.leader, emblem: p.emblem || defaultEmblem(p.id), members: [...p.members], invites: activeInvites(p, day), created: p.created, renamed: p.renamed, log: p.log.slice(-20), fallen: (p.fallen || []).slice(-40) });
 
 // Příkaz z webu (profil `palsCmd`, 19. 12.): „op|arg1|arg2:den“: create|Název|open (nebo closed), join|id, invite|handle, decline|id, kick|handle, lead|handle,
 // open|1 (0 = zavřít), rename|Nový název, leave. Platí jen den, který právě běží, nebo včerejšek; vyřídí se jednou. Vrací { op, ok, reason?, days? }.

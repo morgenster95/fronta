@@ -36,7 +36,7 @@ export const resetPalsMock = () => { mock = null; };
 function mockState(roster, soldiers) {
   if (mock && mockRoster === roster) return mock;
   mockRoster = roster;
-  const list = (roster.pals || []).map((p) => ({ ...p, members: [...p.members], invites: Object.fromEntries((p.invites || []).map((h) => [h, roster.day])), log: [...(p.log || [])], fallen: [...(p.fallen || [])], renamed: -99 }));
+  const list = (roster.pals || []).map((p) => ({ ...p, members: [...p.members], invites: Object.fromEntries((p.invites || []).map((h) => [h, roster.day])), log: [...(p.log || [])], fallen: [...(p.fallen || [])], renamed: p.renamed ?? -99 }));
   const sol = soldiers.filter((x) => x.handle && x.faction != null).map((x) => ({ handle: x.handle, name: x.name, faction: x.faction, pals: list.find((p) => p.members.includes(x.handle))?.id }));
   const cool = Object.fromEntries(soldiers.filter((x) => x.handle && x.palsCool != null).map((x) => [x.handle, x.palsCool])); // lhůta po odchodu z družstva
   mock = { day: roster.day, soldiers: sol, pals: { next: 1 + list.length, list, cool } };
@@ -78,6 +78,8 @@ export function openPals({ s, roster, soldiers, box, esc, toast, signInAsOwner, 
       if (lead) h += `<div class="pals-sec"></div><div class="friend-pick"><input id="pals-rename" type="text" maxlength="${PALS.maxName}" placeholder="New name (once a week)" autocomplete="off" spellcheck="false"></div><button id="pals-rn">Rename</button> <button id="pals-toggle">${p.open ? 'Make it private' : 'Make it open'}</button> `;
       h += '<button id="pals-leave">Leave the squad</button>';
     }
+    const lr = soldiers.find((x) => x.handle === s.handle)?.palsRes; // výsledek posledního příkazu z fronty (21. 12.): odmítnutí vysvětlit hned
+    if (lr && !lr.ok && !pending && roster.day - lr.day <= 1) h += `<p class="muted"><b>Your last order was refused.</b> ${esc(reason(lr))}</p>`;
     if (pending) h += '<p class="muted"><b>Orders received.</b> The front confirms this within 5 minutes; until then you see it here only. Reopen your card later to check.</p>';
     h += '<p class="muted">' + (live() ? 'Live: orders go to the front and the map updates in about 5 minutes.' : 'Preview only: nothing is sent, nothing is saved.') + '</p>';
     box.innerHTML = h; box.hidden = false;

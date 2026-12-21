@@ -1145,3 +1145,7 @@ Stromky (1 na 50 vojáků strany, jen na sněhu těsně za zákopem), svíčky/l
 
 ## 2026-12-21 Pals: žádná čekací lhůta po odchodu z družstva (NASAZENO)
 Uživatel: hráči mají přecházet mezi družstvy kdykoli. `PALS.cooldownDays` 3 → 0 (`engine/pals.js`); web už lhůtu zná z `palsCool` (po této změně se nikdy neposílá). Důvod: kyrie_eleisson nemohla založit družstvo hodinu po odchodu a web to tiše potvrdil.
+
+## 2026-12-21 Audit tichých selhání (web → fronta)
+Příčina chyby kyrie_eleisson: web ověřuje akce vlastní kopií stavu (`mockState` v `web/src/pals-ui.js`), která nebyla úplná (chyběla lhůta po odchodu `cool`, u přejmenování `renamed` bylo -99), takže předem „potvrdil“ příkaz, který smyčka odmítla bez zprávy. Opraveno: `renamed` je ve veřejných datech, smyčka u každého příkazu družstva ukládá výsledek (`s.palsRes`, v rosteru), web ho ukáže hráči („Your last order was refused: …“). Pravidlo: každá akce z webu s odmítnutím musí mít buď úplnou kontrolu na webu, nebo vrácený výsledek z fronty.
+Zbývá (nahlášeno uživateli): žádost o roli `p.role` se zpracuje při každém běhu smyčky znovu (bez otisku `*Seen`), `tankWish` a `stance` nevracejí výsledek na web.
