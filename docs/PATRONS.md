@@ -17,3 +17,4 @@ Přesunuto z CLAUDE.md 9. 12. 2026. Úrovně Patreon: War Bonds 4 $ = stužka (`
 **Doplněno 15. 12.:** tactical__af (Rafael Tactical, Hegemonie, odstřelovač) Field Post 2026-12-15 (stužka + pes německý ovčák na přání hráče, `support` + `dog` s `breed: shepherd`).
 **Doplněno 17. 12.:** gndr_bliss (Cyril „Lucky“ Bliss, Hegemonie, puškař; rod Bliss, dřív War Bonds 2026-11-19) povýšil na Field Post 2026-12-17 (stužku už má, nově pes: `dog`, plemeno i jméno losuje hra).
 **Doplněno 18. 12.:** wyatthohbein (Bram „Parson“ Wyatthohbein, Hegemonie; historik, specializace německé zákopy WW1) Officers' Mess 2026-12-18 (stužka + hvězda + pes, `support` + `star` + `dog`).
+**Doplněno 21. 12.:** fully_automatic_dark_jokes (Gideon „Hollow“ Jokes, Hegemonie; v den zápisu těžce raněný) Field Post 2026-12-21 (stužka + pes, `support` + `dog`).

@@ -1228,5 +1228,7 @@
     "cmd": "worldTopic",
     "topic": "winterSupply",
     "_note": "uživatel 20. 12.: rozkaz maršála, výzva presidenta a Wrayův článek o zásobách; vyjde v novinách 21. 12. 13:00 UTC, jednou"
-  }
+  },
+  {"id": "support-fully_automatic_dark_jokes-20261221", "cmd": "support", "handle": "fully_automatic_dark_jokes", "_note": "Patreon Field Post (2026-12-21)"},
+  {"id": "dog-fully_automatic_dark_jokes-20261221", "cmd": "dog", "handle": "fully_automatic_dark_jokes", "_note": "Patreon Field Post (2026-12-21): plemeno i jméno losuje hra"}
 ]
