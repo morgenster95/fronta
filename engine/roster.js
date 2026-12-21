@@ -985,6 +985,7 @@ export function buildPublic(state, theme) {
       hits: s.hits || 0,
       hitsBy: s.hitsBy || {},
       dog: s.dog ? { name: s.dog.name, breed: s.dog.breed, since: s.dog.since } : null,
+      weapon: s.weapon ? { variant: s.weapon.variant, since: s.weapon.since, kills: (s.weapon.base || 0) + (s.kills || 0) } : null, // rodová puška (engine/weapon.js)
       cards: s.cards || [], // sběratelské kartičky rodu (engine/cards.js)
     };
   }

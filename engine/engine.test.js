@@ -2127,3 +2127,26 @@ test('zimní závod o zásoby: bedny = noví vojáci, na konci bonus na týden, 
   assert.equal(Wn.winterDie(s, theme, h, day + 8), 1, 'po týdnu končí');
   assert.equal(Wn.winterDie(s, theme, h, day), 1, 'začíná další den');
 });
+
+import { dueWeapon, inheritWeapon, weaponKills } from './weapon.js';
+test('Rodová puška: patron se psem dostane pušku po 5 padlých, kills 5. padlého jsou odkaz, zdědí se', () => {
+  const on = { ...theme, weapon: { enabled: true, needFallen: 5 } };
+  const mk = (n, dog) => ({ id: 'w1', handle: 'wtest', fallen: Array.from({ length: n }, (_, i) => ({ name: `P${i}`, kills: i + 1 })), dog: dog ? { name: 'Rex', breed: 'collie', since: 1 } : undefined, kills: 0 });
+  assert.equal(dueWeapon(mk(4, true), on, 5), null, 'po 4 padlých ještě ne');
+  assert.equal(dueWeapon(mk(5, false), on, 5), null, 'bez psa (War Bonds) ne');
+  assert.equal(dueWeapon(mk(5, true), { ...theme, weapon: { enabled: false } }, 5), null, 'vypnuto');
+  const w = dueWeapon(mk(5, true), on, 5);
+  assert.ok(w && w.variant >= 0 && w.variant < 4 && w.base === 5, 'kills 5. padlého (5) jsou v pušce');
+  assert.equal(dueWeapon(mk(5, true), on, 9).variant, w.variant, 'varianta je stálá pro rod');
+  const heir = inheritWeapon({ weapon: w }, 3);
+  assert.equal(heir.base, 8, 'kills padlého se připočtou');
+  assert.equal(weaponKills({ weapon: heir, kills: 2 }), 10);
+  // nástupce přes heir(): 6. voják dostane pušku s deníkovým zápisem
+  const s = emptyState(on);
+  for (let i = 0; i < 4; i++) applyComment(s, { id: `wg${i}`, userId: `wgu${i}`, username: `wgman${i}`, text: 'HEGEMONY' }, on, story, map);
+  const p = s.soldiers.find((x) => x.handle === 'wgman1');
+  p.dog = { name: 'Rex', breed: 'collie', since: 1 }; p.fallen = Array.from({ length: 4 }, (_, i) => ({ name: `P${i}`, kills: 1 })); p.kills = 4;
+  const n = heirOf(p, 3, on, story);
+  assert.ok(n.weapon && n.weapon.base === 4, '5. padlý (kills 4) předal pušku nástupci');
+  assert.ok(n.record.some((e) => /rifle/i.test(e[1])), 'zápis do deníku');
+});

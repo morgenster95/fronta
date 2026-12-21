@@ -4,6 +4,7 @@
 import { rngFor } from './rng.js';
 import { addEntry } from './soldier.js';
 import { eventEntry } from './story.js';
+import { dueWeapon } from './weapon.js';
 
 const norm = (h) => String(h || '').toLowerCase().replace(/^@/, '');
 export const breedName = (theme, id) => theme.dog?.breeds?.find((b) => b.id === id)?.name || 'dog';
@@ -23,6 +24,9 @@ export function grantDog(state, theme, story, handle, { breed = null, name = nul
   const pool = free.length ? free : story.dogNames || ['Rags'];
   s.dog = { name: name || pool[Math.floor(r() * pool.length)], breed: b, since: state.day };
   if (s.status !== 'fallen') addEntry(s, state.day, eventEntry('dogArrive', s, state.day, theme, story, dogVars(theme, s.dog)));
+  // patron, kterému už zemřelo 5 vojáků v rodu, dostane rodovou pušku hned (engine/weapon.js)
+  const w = dueWeapon(s, theme, state.day);
+  if (w) { s.weapon = w; if (s.status !== 'fallen' && story.weaponGift?.length) addEntry(s, state.day, eventEntry('weaponGift', s, state.day, theme, story, { prevName: s.fallen[s.fallen.length - 1]?.name || 'his father' })); }
   return { handle: s.handle, name: s.name, dog: s.dog };
 }
 

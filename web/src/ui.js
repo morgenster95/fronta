@@ -1,4 +1,5 @@
 // DOM vrstva: počty, hledání @handle, karta vojáka se služebním záznamem, panel „Enlist“, sdílení.
+import { drawWeapon } from './weapon-art.js';
 import { drawTierFrame, FRAME_M, FRAME_MONTHS } from './patron-frame.js';
 import { shardOf } from '../../engine/roster.js';
 import { palsMode, setPalsLive, openPals } from './pals-ui.js';
@@ -462,10 +463,15 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
       const br = theme.dog?.breeds?.find((b) => b.id === rec.dog.breed);
       fam.unshift(`<span class="dog-line"><img src="${BASE}/assets/props/dog_${esc(rec.dog.breed)}_sit.png" alt="" width="64" height="64"><span><span class="medal">🐕 ${esc(rec.dog.name)}</span> ${esc(br?.name || 'dog')}, trench dog of the House of ${esc(rec.family)}</span></span>`);
     }
+    // rodová puška (engine/weapon.js, jen když je zapnutá a rod ji má): sprite + zářezy kills
+    if (theme.weapon?.enabled && rec.weapon) {
+      fam.unshift(`<span class="dog-line weapon-line"><canvas class="weapon-cv" width="246" height="42"></canvas><span><span class="medal">Family rifle</span> handed down in the House of ${esc(rec.family)}. <b>${rec.weapon.kills}</b> ${rec.weapon.kills === 1 ? 'mark' : 'marks'} on the stock.</span></span>`);
+    }
     $('card-scars').innerHTML = scarsHtml(rec.marks, { esc, dayLabel, nameOf: (h) => byHandle.get(h)?.name, has: (h) => byHandle.has(h), nemesis: rec.nemesis, revenges: rec.revenges });
     for (const a of $('card-scars').querySelectorAll('a[data-h]')) a.onclick = (e) => { e.preventDefault(); const sd = byHandle.get(a.dataset.h); if (sd) openSoldier(sd); };
     $('card-family').innerHTML = fam.join('<br>');
     for (const c of $('card-family').querySelectorAll('canvas.xpbar')) drawXpBar(c, Number(c.dataset.f));
+    for (const c of $('card-family').querySelectorAll('canvas.weapon-cv')) if (rec.weapon) drawWeapon(c, s.faction, rec.weapon.variant, rec.weapon.kills).catch(() => {});
     $('card-kit').innerHTML = cardRows(theme, rec, s.handle, s.faction); // medaile podpory a kartičky (web/src/keepsakes.js)
     wireKeepsakes($('card-kit'), theme, { ...rec, faction: s.faction }, toast);
     // zápisy téhož dne (starší záznamy z úvodu, smrt a příchod nástupce) se ukážou pod jedním nadpisem dne

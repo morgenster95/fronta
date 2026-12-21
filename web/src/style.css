@@ -648,3 +648,6 @@ body.cem-open #bar{z-index:22}
 .scar-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; border: 1px solid #1b1712; }
 
 .pals-dot{display:inline-block;width:9px;height:9px;margin-left:8px;background:#e0a040;border:2px solid #0e0d0c;vertical-align:middle;animation:palsdot 1.6s steps(2) infinite}@keyframes palsdot{50%{background:#f2c46a}}
+
+.weapon-line { display: flex; align-items: center; gap: 10px; }
+.weapon-cv { width: 164px; height: auto; image-rendering: pixelated; flex: none; }

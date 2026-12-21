@@ -2,6 +2,7 @@
 
 import { rngFor, pick, weighted } from './rng.js';
 import { exchangeDue } from './valley.js';
+import { inheritWeapon, dueWeapon } from './weapon.js';
 import { dailyEntry, eventEntry, soldierVars, fill, pickVaried, tplKey, makeBackground } from './story.js';
 
 export const STATUS = ['active', 'wounded', 'missing', 'captured', 'fallen'];
@@ -306,6 +307,14 @@ export function heir(s, day, theme, story, today = null) {
   if (s.dog) {
     n.dog = { ...s.dog };
     if (story.dogHeir?.length) addEntry(n, day, eventEntry('dogHeir', n, day, theme, story, { dog: s.dog.name, breed: theme.dog?.breeds?.find((b) => b.id === s.dog.breed)?.name || 'dog', prevName: prev.name }, today));
+  }
+  // rodová puška (engine/weapon.js): zdědí se, kills padlého se připočtou; nově ji dostane patron se psem po 5 padlých
+  {
+    const w = inheritWeapon(s, prev.kills) || dueWeapon(n, theme, day);
+    if (w) {
+      n.weapon = w;
+      if (story.weaponGift?.length && !s.weapon) addEntry(n, day, eventEntry('weaponGift', n, day, theme, story, { prevName: prev.name }, today));
+    }
   }
   return n;
 }

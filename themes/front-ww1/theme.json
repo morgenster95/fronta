@@ -1399,6 +1399,7 @@
     "newsHead": "A pilot takes the air",
     "downHead": "Plane down"
   },
+  "weapon": { "enabled": false, "needFallen": 5 },
   "dog": {
     "storyChance": 0.3,
     "breeds": [
