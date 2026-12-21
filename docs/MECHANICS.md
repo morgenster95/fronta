@@ -1152,3 +1152,6 @@ Zbývá (nahlášeno uživateli): žádost o roli `p.role` se zpracuje při kaž
 
 ## 2026-12-21 Převelení: lhůta 3 dny (NASAZENO)
 Uživatel: 7 dní bylo moc. `TRANSFER_COOLDOWN` 7 → 3 (`engine/roster.js`), texty na kartě (`web/src/ui.js`) „3 days“. Žádost o roli z profilu se teď vyřídí jednou na zápis profilu (`s.roleSeen`, `ingest/poll-comments.mjs`), ne při každém běhu smyčky.
+
+## 2026-12-21: Místo zranění, rozpoznání slov (Discord #bugs) — NASAZENO
+`engine/parts.js` `WORDS` nepoznalo „forearm“, „shin“, „heel“, „collarbone“, „palm“, „knuckles“ ani množná čísla („hands“, „legs“, „feet“, „arms“). Text zásahu pak místo nenašel, `wound.part` se vylosoval a navazující zápisy a uzdravení se rozešly (hráč: „střelen do nohy, deník píše předloktí“; „škrábnutí hlavy, zahojila se ruka“). Regexy rozšířeny o tato slova a nepovinné množné číslo, `neck|throat` opraveno (chybělo seskupení). Starší zranění se nepřepisují. Otevřené z Discordu: „Move next to a friend“ nedá hráče těsně vedle, i když je místo; zápis o setkání se vojákem „13 zákopových ohybů“ daleko; ošetření medikem z W-F3 daleko od zraněného; Pals: vytvoření družstva po 6–7 min nic neudělalo, hráč přidán do cizího družstva a po reloadu zpět (část vyřešena zrušením limitů 21. 12., ověřit).
