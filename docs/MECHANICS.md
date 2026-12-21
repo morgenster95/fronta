@@ -1113,3 +1113,13 @@ Znak družstva = motiv (53 ikon `web/public/assets/pals/icons`) + barva pole (8)
 
 ### 2026-12-20: Ošetření v deníku jen od medika poblíž (NASAZENO, Discord #bugs)
 - Hráči hlásili, že jim obvazuje ruku medik z druhého konce mapy (zápis o pacientovi a „treatedBy“ v deníku raněného). Osobní zápisy (`medicPatient*`, `treatedBy*`) teď píše jen medik do `roles.range × 2` (x) od raněného; péče, XP a počty ošetřených se počítají jako dřív. Bez medika poblíž se zápis vynechá.
+
+## 2026-12-21: Rodová puška (NÁVRH, nic nepostaveno, pokyn uživatele)
+- **Komu:** jen patroni Field Post a Officers' Mess (poznají se podle příkazů `support` + `dog`; War Bonds, tedy jen stužka, ji nedostává).
+- **Podmínka:** v rodu (`family`, stejný handle) padlo 5 předchůdců. Pátý padlý zbraň ještě nedává, dostane ji až 6. voják rodu (`generation ≥ 6`). Počítají se padlí v rodu, ne generace po sobě.
+- **Zápis:** při nástupu 6. vojáka jednou zápis do deníku: ostatní vojáci mu předali pušku po jeho předkovi (5. padlý); do novin jen čísla, žádné jméno.
+- **Zbraň:** vždy PUŠKA pro všechny role (role se mění, zbraň patří rodu). Unikátní kombinace losuje hra podle rodu (dřevo pažby, kování, opotřebení; vzor `engine/dog.js`). Dědí se na nástupce. Přestup k druhé straně (`switchFaction`) nemáme, ale zbraň by zůstala.
+- **Vývoj:** kills se kreslí jako zářezy na pažbě (v kódu, ne sprity), úrovně vzhledu: čistá → zářezy → mosazný pásek (~10 kills) → kování a rytina (~30 kills). Přesné hranice upřesnit při stavbě.
+- **Web:** box „Family weapon“ v kartě vojáka, jen pro majitele patrona s odemčenou zbraní (jako box Pals); obrázek zbraně, kolikátá v rodu, počet kills.
+- **BONUS K AIM: ŽÁDNÝ (rozhodnutí uživatele 21. 12.); jen vzhled a příběh.** Později jen se simulací a souhlasem.
+- **Grafika:** náhled `marketing/mock/family_weapon_mock.py` (hrubá kresba v kódu, jen pro koncept); finální sprity v PixelLabu po archech (8 kusů za 6 generací), až po souhlasu s náhledem.
