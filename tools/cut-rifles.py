@@ -3,7 +3,7 @@ from PIL import Image
 import numpy as np
 from scipy import ndimage as ndi
 SETS = {'heg': ('art/cine/rifle_heg_e.png', ['brown', 'grey', 'rust', 'black']),
-        'con': ('art/cine/rifle_con_f.png', ['beech', 'ash', 'olive', 'walnut'])}
+        'con': ('art/cine/rifle_con_g.png', ['beech', 'ash', 'olive', 'walnut'])}
 for k, (src, names) in SETS.items():
     a = np.array(Image.open(src).convert('RGBA')); al = a[..., 3] > 0
     lab, n = ndi.label(ndi.binary_dilation(al, iterations=2)); lab = lab * al
