@@ -1,8 +1,8 @@
 # Rozstříhá archy pušek z PixelLabu (4 kusy na stranu, bez jakýchkoli úprav) do art/weapons/.
 from PIL import Image
 import numpy as np
-SETS = {'heg': ('art/cine/rifle_heg_d.png', ['brown', 'grey', 'rust', 'black']),
-        'con': ('art/cine/rifle_con_e.png', ['beech', 'ash', 'olive', 'walnut'])}
+SETS = {'heg': ('art/cine/rifle_heg_e.png', ['brown', 'grey', 'rust', 'black']),
+        'con': ('art/cine/rifle_con_f.png', ['beech', 'ash', 'olive', 'walnut'])}
 for k, (src, names) in SETS.items():
     a = np.array(Image.open(src).convert('RGBA'))
     for i, n in enumerate(names):
