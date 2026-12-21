@@ -426,7 +426,7 @@ async function boot() {
   if (wrecksFx) window.__wrecks = wrecksFx.spots; // fronta po příchodu tanků (náhled)
   const rearFx = rearOn ? await initRear({ world, anchor: terrainLayer, map, theme, tex, anims, openX0, openX1, snow: winter.snow, V }) : null; // týl za nemocnicemi (web/src/rear.js, náhled /?rear=1)
   const xmasOn = !!theme.xmas?.enabled || new URLSearchParams(location.search).has('xmas');
-  const xmasFx = xmasOn && !new URLSearchParams(location.search).has('reel') ? await initXmas({ world, anchor: terrainLayer, map, theme, openX0, openX1, snow: Math.max(winter.snow, 0.9), shelters: orderFx.shelters, soldiers, V }) : null; // vánoční výzdoba (web/src/xmas-fx.js)
+  const xmasFx = xmasOn && !new URLSearchParams(location.search).has('reel') ? await initXmas({ world, anchor: terrainLayer, map, theme, openX0, openX1, snow: Math.max(winter.snow, 0.9), soldiers, V }) : null; // vánoční výzdoba (web/src/xmas-fx.js)
   const gunFx = await initGuns({ world, anchor: terrainLayer, roster, map, theme, tex, life: { debug: { shell: (...a) => life.debug.shell(...a) } }, openX0, openX1, V }); // těžké dělo (odměna Grey Mill, web/src/guns.js)
 
   const placed = soldiers.filter((s) => s.slot && s.status !== 4 && s.status !== 2 && s.status !== 3);

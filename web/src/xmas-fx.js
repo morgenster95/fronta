@@ -1,5 +1,5 @@
 // Vánoční výzdoba zákopů (21. 12., uživatel): malé stromky se svíčkami, lucerna na bedně a plechovka se svíčkou stojí JEN na sněhu těsně
-// za zákopem (ne v něm), 1 stromek na ~50 vojáků; věnec a girlanda visí u vchodů krytů (rozkaz DUGOUTS). Sprity v cílové velikosti 1:1
+// za zákopem (ne v něm), 1 stromek na ~50 vojáků; Sprity v cílové velikosti 1:1
 // (art/xmas/tiny → web/public/assets/xmas). Zapíná theme.xmas.enabled, dev náhled /?xmas=1. Svíčky blikají jen teplým světlem (žádná průhlednost vojáků).
 import { Container, Sprite, Graphics } from 'pixi.js';
 import { loadTexture } from './assets.js';
@@ -9,7 +9,7 @@ import { paintOverview } from './terrain.js';
 const NAMES = ['tree1', 'tree2', 'tree3', 'tree_box', 'lantern_crate', 'candle_tin', 'wreath', 'garland'];
 const h32 = (a, b = 0) => { let h = (Math.imul(a | 0, 374761393) + Math.imul(b | 0, 668265263)) >>> 0; h = Math.imul(h ^ (h >>> 13), 1274126177) >>> 0; return (h ^ (h >>> 16)) >>> 0; };
 
-export async function initXmas({ world, anchor, map, theme, openX0, openX1, snow = 1, shelters = [], soldiers = [], V = '' }) {
+export async function initXmas({ world, anchor, map, theme, openX0, openX1, snow = 1, soldiers = [], V = '' }) {
   const tex = {};
   await Promise.all(NAMES.map(async (n) => { tex[n] = await loadTexture(`/assets/xmas/${n}.png${V}`).catch(() => null); }));
   if (!tex.tree1) return null;
@@ -39,12 +39,12 @@ export async function initXmas({ world, anchor, map, theme, openX0, openX1, snow
         if (sl.line === 'front' || used.some((u) => Math.abs(u.x - sl.x) < minGap)) continue;
         const tx = Math.floor(sl.x / S);
         const dir = h32(k, seed + 3) % 2 ? 1 : -1;
-        const dmin = 2 + (h32(k, seed + 5) % 4);
-        for (let d = dmin; d <= dmin + 4; d++) {
+        const dmin = 1 + (h32(k, seed + 5) % 2);
+        for (let d = dmin; d <= dmin + 3; d++) {
           const ty = Math.floor(sl.y / S) + rd * d;
           if (![-1, 0, 1].every((o) => free(tx + o, ty))) continue;
-          const px = sl.x + dir * (h32(k, seed + 9) % 22), py = (ty + 1) * S - 2;
-          if (map.slots[f].some((o) => Math.abs(o.x - px) < 14 && Math.abs(o.y - py) < 14)) continue;
+          const px = sl.x + dir * (h32(k, seed + 9) % 22), py = rd < 0 ? (ty + 1) * S - 2 : ty * S + 12; // základna u dlaždice blíž k zákopu (Concord je dole, Hegemonie nahoře)
+          if (map.slots[f].some((o) => Math.abs(o.x - px) < 12 && o.y > py - 22 && o.y < py + 8)) continue; // žádný voják pod stromkem ani v jeho kresbě
           used.push({ x: sl.x, px, py, kind });
           got++;
           break;
@@ -60,19 +60,13 @@ export async function initXmas({ world, anchor, map, theme, openX0, openX1, snow
         const name = variant % 4 === 0 ? 'tree_box' : ['tree1', 'tree2', 'tree3'][variant % 3];
         const t = add(name, u.px, u.py);
         lights.push({ x: t.x, y: t.y - t.height + 2, ph: variant % 97, r: 14 });
-        spots.push({ name, x: t.x, y: t.y });
+        spots.push({ name, f, x: t.x, y: t.y });
       } else if (variant % 2) {
-        const l = add('lantern_crate', u.px, u.py); lights.push({ x: l.x, y: l.y - l.height + 4, ph: variant % 31, r: 18 }); spots.push({ name: 'lantern_crate', x: l.x, y: l.y });
+        const l = add('lantern_crate', u.px, u.py); lights.push({ x: l.x, y: l.y - l.height + 4, ph: variant % 31, r: 18 }); spots.push({ name: 'lantern_crate', f, x: l.x, y: l.y });
       } else {
-        const c = add('candle_tin', u.px, u.py); lights.push({ x: c.x, y: c.y - c.height + 1, ph: variant % 53, r: 10 }); spots.push({ name: 'candle_tin', x: c.x, y: c.y });
+        const c = add('candle_tin', u.px, u.py); lights.push({ x: c.x, y: c.y - c.height + 1, ph: variant % 53, r: 10 }); spots.push({ name: 'candle_tin', f, x: c.x, y: c.y });
       }
     });
-  });
-  // věnec a girlanda u vchodu krytu (kryt = sprite z rozkazu DUGOUTS, kotva 0,5 / 0,9)
-  shelters.forEach((s) => {
-    if (!s.texture || s.width < 30) return;
-    const w = new Sprite(tex.wreath); w.anchor.set(0.5, 1); w.x = Math.round(s.x); w.y = Math.round(s.y - 3); (s.parent || layer).addChild(w);
-    const g = new Sprite(tex.garland); g.anchor.set(0.5, 1); g.x = Math.round(s.x); g.y = Math.round(s.y - 17); (s.parent || layer).addChild(g);
   });
   layer.addChild(glow);
   let acc = 0;
