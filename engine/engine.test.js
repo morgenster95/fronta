@@ -2158,8 +2158,8 @@ test('Rodová puška: po 5 padlých je při smrti šance 20 %, kills padlého js
   assert.equal(heirOf(q, 3, sure, story).weapon, undefined, 'po 3 padlých ještě ne');
 });
 
-// 22. 12.: příměří: nikdo nepadne (ani na staré rány), zprávy štábů vyjdou v den začátku, slovník bez náboženských slov
-test('příměří: žádný padlý ani zraněný, vydání before / eve / day / back mají své zprávy a titulek', () => {
+// 22. 12.: příměří: nikdo není zasažen (na starší rány se umírá dál), zprávy štábů vyjdou v den začátku, slovník bez náboženských slov
+test('příměří: nikdo zasažen ani nově raněn, na starší rány se umírá dál, vydání before / eve / day / back mají své zprávy a titulek', () => {
   const T = JSON.parse(JSON.stringify(theme));
   const s = emptyState(T);
   for (let i = 0; i < 240; i++) applyComment(s, { id: `t${i}`, userId: `tu${i}`, username: `tr${i}`, text: i % 2 ? 'CONCORD' : 'HEGEMONY' }, T, story, map);
@@ -2173,7 +2173,7 @@ test('příměří: žádný padlý ani zraněný, vydání before / eve / day /
     assert.equal(ch.title, T.truce.titles[phase]);
     assert.equal(ch.blocks[0].h, T.truce.news[phase][0].h);
     if (phase === 'eve' || phase === 'day') for (const side of st.sides) {
-      assert.equal(Object.values(side.deaths).reduce((x, y) => x + y, 0), 0, `${phase}: nikdo nepadl`);
+      for (const c of ['shot', 'shell', 'gas', 'tank']) assert.equal(side.deaths[c] || 0, 0, `${phase}: nikdo nepadl v boji (${c})`);
       assert.equal(side.sev.light + side.sev.heavy + side.sev.crit, 0, `${phase}: nikdo zraněn`);
     }
     seen.push(phase);

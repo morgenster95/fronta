@@ -55,7 +55,7 @@ export async function initGuns({ world, anchor, roster, map, theme, tex, life, o
       const { g } = it;
       // kouř z poškozeného nebo zničeného děla
       if ((g.destroyed || g.cond < 0.6) && Math.random() < dt / 260) it.puffs.push({ x: (Math.random() - 0.5) * 16, y: -6, r: 2, a: 0.55, vy: -0.012, dark: true });
-      if (!g.destroyed && g.cond > 0.01) {
+      if (!g.destroyed && g.cond > 0.01 && !api.quiet) {
         it.next -= dt;
         if (it.next <= 0) {
           it.next = (g.cond >= 0.6 ? 7000 : 14000) + Math.random() * 6000;

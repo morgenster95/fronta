@@ -714,7 +714,6 @@ export function battleTick(state, theme, story, day, ctx = {}) {
   const cap = theme.factions.map((_, f) => Math.max(cfg.maxDeaths.min, Math.floor(alive[f] * cfg.maxDeaths.share)));
   const die = (s, kind, cause, vars = {}, raid = false) => {
     const f = s.faction;
-    if (truce) return false; // příměří: nikdo nezemře ani na starší rány (noviny píšou, že seznam padlých zůstal prázdný)
     if (cause !== 'gas' && deathsToday[f] >= cap[f]) { stats[f].capped++; return false; } // pojistka: přežije do zítřka (plyn se nestropuje: bez masky v oblaku je smrt blízko)
     deathsToday[f]++;
     stats[f].deaths[cause] = (stats[f].deaths[cause] || 0) + 1;
@@ -832,7 +831,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
         const k = share(near(cooks, X(s), range).length, R.cook.covers, near(lights, X(s), range).length);
         const cook = k ? { heal: R.cook.heal * k, worsen: R.cook.worsen * k } : null;
         const cookHeal = cook ? cook.heal * (R.cook.always ? 1 : 1 - g) : 0; // roles.cook.always: kuchař pomáhá i lehce raněným, které ošetřují medici
-        const worsen = truce ? 0 : C.worsen * (1 - g) * (cook ? 1 - cook.worsen : 1); // příměří: nikomu se nepřitíží
+        const worsen = C.worsen * (1 - g) * (cook ? 1 - cook.worsen : 1);
         if (!(day - (s.enlisted ?? day) < cfg.newbieDays) && rand() < worsen) {
           w.sev = 'heavy';
           w.place = null;
@@ -863,7 +862,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
         if (C.maxDays && !fresh && day - w.day >= C.maxDays) {
           const ph = C.resolveHeal + C.resolveCare * g;
           if (rand() < ph + (R.chaplain.heavy ? faith * (1 - ph) : 0)) recover(s, 'patchedStretcher');
-          else if (!truce && C.resolveWorsen != null && rand() < C.resolveWorsen + (C.resolveWorsenCare || 0) * g + (R.chaplain.heavy ? faith * 0.5 : 0)) { // podíl zhoršení (místo smrti) roste s péčí mediků a vírou kaplana // rozhodnutí v jednom dni (26. 11., uživatel): zahojí se, zhorší se na kritického, nebo zemře
+          else if (C.resolveWorsen != null && rand() < C.resolveWorsen + (C.resolveWorsenCare || 0) * g + (R.chaplain.heavy ? faith * 0.5 : 0)) { // podíl zhoršení (místo smrti) roste s péčí mediků a vírou kaplana // rozhodnutí v jednom dni (26. 11., uživatel): zahojí se, zhorší se na kritického, nebo zemře
             w.sev = 'crit'; w.critDays = 0; s.lastCrit = day;
             ev(s, 'wounded', eventEntry('worsened', s, day, theme, story, { part: partOf(s) }, today));
           } else if (die(s, 'diedNoBed', 'nocare')) continue;
@@ -874,7 +873,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
           const p = Math.min(L.max, (L.base + L.perDay * (day - w.day)) * (1 - L.care * g) * (trench ? L.trench : 1) * (ctx.dieOf?.(s) ?? 1)) * (R.chaplain.heavy ? 1 - faith : 1);
           if (rand() < p) { if (die(s, 'diedNoBed', 'nocare')) continue; }
         }
-        if (!truce && !fresh && !newbie && rand() < C.worsen * (1 - g) * (trench ? C.trench : 1)) {
+        if (!fresh && !newbie && rand() < C.worsen * (1 - g) * (trench ? C.trench : 1)) {
           w.sev = 'crit';
           s.lastCrit = day;
           ev(s, 'wounded', eventEntry('worsened', s, day, theme, story, { part: partOf(s) }, today));

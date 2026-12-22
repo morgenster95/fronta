@@ -89,7 +89,7 @@ export function initTankFx({ world, roster, map, theme, openX0, openX1 }) {
       // výfuk (vždy, jemně)
       if (Math.random() < dt / 260) k.puffs.push({ x: k.x + (k.f === 0 ? 8 : -6), y: y - dir * (k.th * 0.45), vx: 0, vy: -0.012, r: 2, a: 0.35, c: 0x2b2722 });
       // střelba na stanicích (ne za jízdy)
-      if (step[0] === 'fire') {
+      if (step[0] === 'fire' && !api.quiet) {
         if (now >= k.nextShot) {
           k.nextShot = now + 1500 + Math.random() * 800;
           k.recoil = 180; k.shotAt = now; if (!k.k0.anim) k.flash = 110; // s animací záblesk kreslí snímky

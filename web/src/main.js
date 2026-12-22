@@ -566,13 +566,14 @@ async function boot() {
     }
     paint();
   }
-  const life = createLife({ world, actorLayer, theme, anims, tex, map, dirs: DIRS, fx: fxSheets, aims, breath, sfx, winter: winter.on });
+  const life = createLife({ world, actorLayer, theme, anims, tex, map, dirs: DIRS, fx: fxSheets, aims, breath, sfx, winter: winter.on, truce: !!truceFx });
   tankFx.life = life;
+  if (truceFx) { theme.__quiet = true; planeFx.quiet = true; tankFx.quiet = true; if (gunFx) gunFx.quiet = true; } // příměří: děla a tanky mlčí
   // trasy tanků park → fronta → park (15. 12., NÁVRH, jen vývojový náhled /?rear=1&tankroutes=1; na živém webu se nespustí)
   // 16. 12.: skutečné tanky z enginu (roster.tanks, jen když theme.tanks.enabled): každý jede svým dnešním nájezdovým uzlem, vraky stojí u uzlu
   const tankLive = roster.tanks?.tanks?.length && rearFx && !new URLSearchParams(location.search).has('reel') ? roster.tanks : null;
   const tankRoutes = tankLive || (import.meta.env.DEV && rearFx && new URLSearchParams(location.search).has('tankroutes'))
-    ? await initTankRoutes({ world, map, soldiers, anims, rearInfo: rearFx.info, life: () => life, sfx, hospitals, convoy, ...(tankLive ? { live: tankLive.tanks, wrecks: tankLive.wrecks, laneStep: theme.tanks?.laneStep || 3200, openX0, openX1, wreckDays: theme.tanks?.wreckDays, day: roster.day } : {}) })
+    ? await initTankRoutes({ truce: !!truceFx, world, map, soldiers, anims, rearInfo: rearFx.info, life: () => life, sfx, hospitals, convoy, ...(tankLive ? { live: tankLive.tanks, wrecks: tankLive.wrecks, laneStep: theme.tanks?.laneStep || 3200, openX0, openX1, wreckDays: theme.tanks?.wreckDays, day: roster.day } : {}) })
     : null;
   for (const s of placed) life.setupSprite(s, s.sprite);
 
@@ -901,7 +902,7 @@ async function boot() {
     wreckFx?.update(now, app.ticker.deltaMS);
     rearFx?.update(now, app.ticker.deltaMS);
     xmasFx?.update(now);
-    truceFx?.update(now);
+    truceFx?.update(now, view, showSprites ? visibleSoldiers : null, sfx);
     tankRoutes?.update(now, view);
     wrecksFx?.update(now, app.ticker.deltaMS);
     gravesFx?.update(now, app.ticker.deltaMS);
@@ -970,7 +971,7 @@ async function boot() {
     // vzdálené záblesky
     flash.clear();
     nextFlash -= app.ticker.deltaMS;
-    if (nextFlash < 0) { flashT = 1; nextFlash = wx === 'storm' ? 900 + Math.random() * 3000 : 2500 + Math.random() * 7000; }
+    if (nextFlash < 0 && !truceFx) { flashT = 1; nextFlash = wx === 'storm' ? 900 + Math.random() * 3000 : 2500 + Math.random() * 7000; }
     if (flashT > 0) {
       flash.rect(0, 0, W, H).fill({ color: 0xd98f3f, alpha: 0.07 * flashT });
       flashT -= app.ticker.deltaMS / 400;

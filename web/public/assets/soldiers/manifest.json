@@ -845,6 +845,19 @@
      "concord@hat_west_7.png",
      "concord@hat_west_8.png"
     ]
+   },
+   "sing": {
+    "south": [
+     "concord@sing_south_0.png",
+     "concord@sing_south_1.png",
+     "concord@sing_south_2.png",
+     "concord@sing_south_3.png",
+     "concord@sing_south_4.png",
+     "concord@sing_south_5.png",
+     "concord@sing_south_6.png",
+     "concord@sing_south_7.png",
+     "concord@sing_south_8.png"
+    ]
    }
   }
  },
@@ -1695,6 +1708,19 @@
      "hegemony@hat_west_6.png",
      "hegemony@hat_west_7.png",
      "hegemony@hat_west_8.png"
+    ]
+   },
+   "sing": {
+    "south": [
+     "hegemony@sing_south_0.png",
+     "hegemony@sing_south_1.png",
+     "hegemony@sing_south_2.png",
+     "hegemony@sing_south_3.png",
+     "hegemony@sing_south_4.png",
+     "hegemony@sing_south_5.png",
+     "hegemony@sing_south_6.png",
+     "hegemony@sing_south_7.png",
+     "hegemony@sing_south_8.png"
     ]
    }
   }

@@ -1,6 +1,6 @@
 // Příměří na mapě (22. 12. 2026, uživatel): v zemi nikoho se napříč frontou scházejí vojáci obou stran. Postavy vycházejí ze SCHVÁLENÉHO předního pohledu
-// (kabát, opasek, postroj, bez pušky), 1:1 jako ve hře. První den (stage 0): lucerna, řeč, kouření, hrnky, harmonika. Druhý den (stage 1): pohřbívání se
-// smeknutou přilbou, zápasy s míčem a důstojníci s píšťalkou. Míč NENÍ ve spritech, je to rekvizita s vlastní fyzikou. Žádní duchové (plné krytí postav).
+// (kabát, opasek, postroj, bez pušky), 1:1 jako ve hře. Oba dny zápasy s míčem, řeč, kouření, hrnky; první den (stage 0) navíc
+// lucerny a harmonika, druhý den (stage 1) pohřbívání se smeknutou přilbou. V zákopech se zpívá (SONGS): strany se střídají, zpívají skuteční vojáci hráčů. Míč NENÍ ve spritech, je to rekvizita s vlastní fyzikou. Žádní duchové (plné krytí postav).
 // Směr east/west u animací = na kterou stranu jde gesto nebo noha, tělo je vždy zepředu. Zapíná theme.truce, dev náhled /?truce=1 a /?truce=2.
 import { Container, Sprite, Graphics } from 'pixi.js';
 import { T } from '../../engine/mapgen.js';
@@ -12,6 +12,15 @@ const KICK = 1, CONTACT = 0.45, REACH = 12; // kopnutí trvá 1 s, noha je nejd�
 // nájezd (jednou), smyčka, odjezd (nájezd pozpátku): všechny animace začínají stejnou klidovou pózou, takže nikdo neposkočí
 const CLIP = { talk: [3, 6], laugh: [3, 6], point: [4, 7], smoking: [3, 0], cheer: [3, 6], mug: [3, 6], music: [3, 6], hat: [8, 1], whistle: [3, 4] };
 const FPS = 7;
+// Dvě vlastní melodie (půltóny od základu, doby; null = nádech). Hegemonie: hornická z Kaltmarku, hluboká a pomalá. Concord: lodnická z Fenwicku, houpavá.
+export const SONGS = [
+  { base: 98, beat: 0.62, notes: [[0, 2], [3, 1], [5, 1], [7, 2], [5, 1], [3, 1], [5, 2], [3, 1], [2, 1], [0, 3], [null, 1], [7, 2], [7, 1], [8, 1], [7, 2], [5, 1], [3, 1], [5, 1], [3, 1], [2, 1], [-2, 1], [0, 3], [null, 1]] },
+  { base: 147, beat: 0.5, notes: [[7, 2], [4, 1], [7, 2], [4, 1], [9, 1], [7, 1], [4, 1], [2, 3], [4, 2], [5, 1], [7, 2], [9, 1], [7, 3], [null, 1], [12, 2], [9, 1], [12, 2], [9, 1], [7, 1], [9, 1], [7, 1], [4, 3], [2, 2], [4, 1], [5, 1], [4, 1], [2, 1], [0, 3], [null, 1]] },
+];
+const SINGERS = /^[a-z]+(_machinegunner|_sapper|_signaller)?$/;
+const PAUSE = 5; // s ticha, než odpoví druhá strana
+for (const s of SONGS) { let b = 0; s.at = s.notes.map(([n, d]) => { const o = { n, t: b * s.beat, d: d * s.beat }; b += d; return o; }); s.len = b * s.beat; }
+const CYCLE = SONGS[0].len + SONGS[1].len + PAUSE * 2;
 
 export function initTruce({ world, anchor, map, theme, anims, openX0, openX1, soldiers = [], avoid = [], stage = 0 }) {
   const S = map.tile;
@@ -26,7 +35,7 @@ export function initTruce({ world, anchor, map, theme, anims, openX0, openX1, so
   const groups = [], actors = [], puffs = [];
   const count = Math.max(3, Math.min(14, Math.round(Math.min(men(0), men(1)) / 70))); // víc hráčů = víc skupin
   const span = (openX1 - openX0) / count;
-  const KINDS = stage ? ['match', 'chat', 'match', 'rites'] : ['chat', 'music', 'chat', 'chat'];
+  const KINDS = stage ? ['match', 'chat', 'match', 'rites'] : ['match', 'chat', 'match', 'music'];
   for (let i = 0; i < count; i++) {
     const x = openX0 + span * (i + 0.5) + ((h32(i, 3) % 40) - 20);
     const yh = around(fh, x, Math.max), yc = around(fc, x, Math.min);
@@ -88,8 +97,27 @@ export function initTruce({ world, anchor, map, theme, anims, openX0, openX1, so
     show(a, c.name, a.dir, Math.min(n - 1, i));
     if (c.name === 'smoking' && left === c.inN && c.puff !== c.t0) { c.puff = c.t0; for (let q = 0; q < 4; q++) puffs.push({ x: a.x + (a.dir === 'east' ? 3 : -3), y: a.y - 22, vx: (a.dir === 'east' ? 1 : -1) * (2 + q), vy: -4 - q * 1.5, t0: t + q * 0.12 }); }
   }
+  // zpěv v zákopech: kdo je na řadě, určuje čas; zpívají skuteční vojáci v první linii (přes s.fidget v life.js, takže se po písni vrátí ke zbrani)
+  const notes = []; let heard = null;
+  const rowY = [fh, fc].map((a) => a.reduce((q, s) => q + s.y, 0) / Math.max(1, a.length));
+  function sing(now, t, view, men2, sfx) {
+    let q = t % CYCLE, f = 0; if (q >= SONGS[0].len + PAUSE) { q -= SONGS[0].len + PAUSE; f = 1; }
+    const song = SONGS[f]; api.singing = q < song.len ? f : null;
+    if (q >= song.len) return;
+    const i = song.at.findIndex((n) => q >= n.t && q < n.t + n.d), n = song.at[i], id = `${Math.floor(t / CYCLE)}:${f}:${i}`;
+    if (view && n?.n != null && heard !== id) { heard = id; if (q - n.t < 0.25) sfx?.sing?.(f, song.base * 2 ** (n.n / 12), n.d, (view.x0 + view.x1) / 2, rowY[f]); }
+    if (!men2) return;
+    for (const s of men2) {
+      if (s.faction !== f || s.slot?.line !== 'front' || s.fidget || s.action || s.stroll || s.wounded || s.onWire || s.nest || h32(s.x, s.y) % 10 > 8) continue;
+      const fr = SINGERS.test(s.texKey || '') && anims[keyOf(f)]?.sing?.south; // kulometčík, ženista a spojař mají stejnou uniformu, výstroj na píseň odloží
+      if (!fr?.length || q < (h32(s.y, s.x) % 12) / 10) continue;
+      const mouth = fr.slice(3), loops = Math.max(1, Math.round(((song.len - q) * 1000) / (150 * mouth.length))); // ústa podle snímků 3–8, ruka na prsou
+      s.fidget = { t0: now, frames: mouth, loops, song: true };
+    }
+    if (n?.n != null && Math.random() < 0.06) { const c = men2.filter((s) => s.fidget?.song); const s = c[Math.floor(Math.random() * c.length)]; if (s) notes.push({ x: s.x + (Math.random() < 0.5 ? -7 : 6), y: s.y - 30, t0: t, two: Math.random() < 0.4 }); }
+  }
   let last = 0;
-  function update(now) {
+  function update(now, view = null, men2 = null, sfx = null) {
     const t = now / 1000, dt = Math.min(0.1, last ? t - last : 0.016); last = t;
     for (const g of groups) {
       if (g.lamp) g.lamp.alpha = 0.94 + 0.06 * Math.sin(t * 5 + g.seed);
@@ -130,7 +158,15 @@ export function initTruce({ world, anchor, map, theme, anims, openX0, openX1, so
       a.sp.x = Math.round(a.x); a.sp.y = Math.round(a.y); a.sp.zIndex = a.y;
     }
     smoke.clear();
+    sing(now, t, view, men2, sfx);
+    for (let i = notes.length - 1; i >= 0; i--) { // noty nad zpěváky, po pixelech
+      const p = notes[i], q = t - p.t0; if (q > 1.8) { notes.splice(i, 1); continue; }
+      const x = Math.round(p.x + Math.sin(q * 4) * 1.5), y = Math.round(p.y - q * 7), c = 0xe3d9c3, k = 0x1c1a17;
+      const draw = (dx, dy, col) => { smoke.rect(x + dx, y + dy, 2, 2).rect(x + 1 + dx, y - 4 + dy, 1, 5); if (p.two) smoke.rect(x + 4 + dx, y + dy, 2, 2).rect(x + 5 + dx, y - 4 + dy, 1, 5).rect(x + 1 + dx, y - 5 + dy, 5, 1); else smoke.rect(x + 2 + dx, y - 3 + dy, 1, 2); smoke.fill(col); };
+      draw(1, 1, k); draw(0, 0, c);
+    }
     for (let i = puffs.length - 1; i >= 0; i--) { const p = puffs[i], q = t - p.t0; if (q > 1.6) { puffs.splice(i, 1); continue; } if (q < 0) continue; const s = q < 0.5 ? 1 : 2; smoke.rect(Math.round(p.x + p.vx * q), Math.round(p.y + p.vy * q), s, s).fill({ color: 0xc4b8a0, alpha: 0.7 * (1 - q / 1.6) }); }
   }
-  return { update, groups, actors };
+  const api = { update, groups, actors, singing: null };
+  return api;
 }

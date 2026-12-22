@@ -239,7 +239,7 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
         </header>`;
       const headline = `<h4 class="headline">${esc(e.title || '')}</h4>`;
       // jeden článek; dlouhý (feature) dostane vlastní dvousloupcovou sazbu přes celou šířku, ať se čte z levého sloupce do pravého (uživatel 22. 12.)
-      const paras = (t) => String(t || '').split('\n\n').map((x) => `<p${/^\d/.test(x) ? ' class="num"' : ''}>${linkify(esc(x))}</p>`).join(''); // číslo na začátku bez iniciály („80“ se jinak trhalo na „8 0“)
+      const paras = (t) => String(t || '').split('\n\n').map((x) => `<p${/^\d/.test(x) ? ' class="num"' : ''}>${linkify(esc(x)).replace(/\n/g, '<br>')}</p>`).join(''); // číslo na začátku bez iniciály („80“ se jinak trhalo na „8 0“)
       const art = (b) => {
         const pic = b.who ? `<img class="wpic" src="${BASE}/assets/leaders/${b.who}.png" alt="" width="44" height="62">` : '';
         const inner = b.items ? `<ul>${b.items.map((x) => `<li>${linkify(esc(x))}</li>`).join('')}</ul>` : paras(b.text);

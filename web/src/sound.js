@@ -282,6 +282,18 @@ export function createSound() {
     l.f1.frequency.setTargetAtTime(480 + Math.random() * 120, ctx.currentTime, 0.6); // hlasy se mění
     placeLoop(l, x, y, Math.min(0.22, 0.03 + crowd * 0.012), 2400);
   }
+  // zpěv zákopu: jeden tón sboru = čtyři mírně rozladěné hlasy (pila) přes tři formanty samohlásky; Hegemonie hluboko, Concord výš a světleji
+  function sing(f, freq, dur, x, y) {
+    if (!on || !ctx || !voice(dur)) return;
+    const t = ctx.currentTime, o = out(x, y, 1.1 * (1 - place(x, y).far * 0.7)), end = t + dur;
+    const mix = ctx.createGain(); mix.gain.setValueAtTime(0.0001, t); mix.gain.linearRampToValueAtTime(1, t + 0.09); mix.gain.setValueAtTime(1, Math.max(t + 0.1, end - 0.12)); mix.gain.linearRampToValueAtTime(0.0001, end + 0.12);
+    for (const [hz, q, g] of f === 0 ? [[430, 5, 1], [820, 7, 0.55], [2400, 9, 0.1]] : [[620, 5, 1], [1080, 7, 0.6], [2600, 9, 0.14]]) { const b = ctx.createBiquadFilter(); b.type = 'bandpass'; b.frequency.value = hz; b.Q.value = q; const bg = ctx.createGain(); bg.gain.value = g; mix.connect(b).connect(bg).connect(o.node); }
+    for (const [mul, cents, g] of [[1, -9, 0.3], [1, 7, 0.3], [1, 15, 0.22], [f === 0 ? 0.5 : 2, 4, f === 0 ? 0.35 : 0.1]]) {
+      const v = ctx.createOscillator(); v.type = 'sawtooth'; v.frequency.setValueAtTime(freq * mul * 0.97, t); v.frequency.linearRampToValueAtTime(freq * mul, t + 0.08); v.detune.value = cents;
+      const l = ctx.createOscillator(); l.frequency.value = 4.6 + Math.random(); const lg = ctx.createGain(); lg.gain.value = freq * mul * 0.006; l.connect(lg).connect(v.frequency);
+      const vg = ctx.createGain(); vg.gain.value = g; v.connect(vg).connect(mix); v.start(t); l.start(t); v.stop(end + 0.15); l.stop(end + 0.15);
+    }
+  }
   // těžké dělo: hluboký výstřel s dlouhým duněním a ozvěnou
   function cannon(x, y) {
     if (!on || !ctx || !voice(3)) return;
@@ -319,7 +331,7 @@ export function createSound() {
   try { wanted = localStorage.getItem(KEY) === '1'; } catch {}
 
   return {
-    rifle, boom, flare, plane, truck, cart, murmur, cannon, tickLoops,
+    rifle, boom, flare, plane, truck, cart, murmur, cannon, sing, tickLoops,
     setView: (v) => (view = v),
     setWeather: (w) => (weather = w),
     get on() { return on; },

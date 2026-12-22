@@ -187,7 +187,7 @@ export async function initRear({ world, anchor, map, theme, tex, anims, openX0, 
     // výstřely baterie: záblesk, kouř (dopad dělá guns.js jen pro skutečné dělo; týl je zatím kulisa)
     for (const g of guns) {
       g.next -= dt; g.fx.clear();
-      if (g.next <= 0) { g.next = 9000 + Math.random() * 9000; g.flash = 140; g.puffs = [...(g.puffs || []), ...Array.from({ length: 4 }, () => ({ x: (g.f === 0 ? 20 : -22) + (Math.random() - 0.5) * 6, y: (g.f === 0 ? -8 : -30), r: 2, a: 0.7 }))]; }
+      if (g.next <= 0 && !theme.__quiet) { g.next = 9000 + Math.random() * 9000; g.flash = 140; g.puffs = [...(g.puffs || []), ...Array.from({ length: 4 }, () => ({ x: (g.f === 0 ? 20 : -22) + (Math.random() - 0.5) * 6, y: (g.f === 0 ? -8 : -30), r: 2, a: 0.7 }))]; }
       const mx = g.x + (g.f === 0 ? 20 : -22), my = g.y + (g.f === 0 ? -8 : -30);
       if (g.flash > 0) { g.fx.circle(mx, my, 6).fill({ color: 0xfff6dc, alpha: 0.9 }).circle(mx, my, 11).fill({ color: C.brass, alpha: 0.35 }); g.flash -= dt; }
       for (const p of g.puffs || []) { p.y -= 0.01 * dt; p.r += 0.006 * dt; p.a -= 0.0004 * dt; if (p.a > 0) g.fx.circle(g.x + p.x, g.y + p.y, p.r).fill({ color: 0x9a958a, alpha: p.a }); }

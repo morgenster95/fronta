@@ -14,7 +14,7 @@ const headingOf = (dx, dy) => (((Math.round(Math.atan2(dx, dy) / (Math.PI / 4)) 
 
 // live (16. 12.): pole tanků z roster.tanks (engine/tank.js tanksPublic); každý jede jen svým dnešním nájezdovým uzlem (lane), přejezdy jsou na všech
 // uzlech mezi openX0 a openX1 (laneStep jako v enginu), vojáci u přejezdu se na živém webu neskrývají (hráč svého vojáka vždy najde).
-export async function initTankRoutes({ world, map, soldiers, anims, rearInfo, life, sfx, hospitals, convoy, live = null, laneStep = 3200, openX0 = 0, openX1 = 0, wreckDays = null, day = 0, wrecks = [] }) {
+export async function initTankRoutes({ truce = false, world, map, soldiers, anims, rearInfo, life, sfx, hospitals, convoy, live = null, laneStep = 3200, openX0 = 0, openX1 = 0, wreckDays = null, day = 0, wrecks = [] }) {
   const T = map.tile, H = map.H * T;
   const load = (n) => loadTexture(`/assets/props/${n}.png`).catch(() => null);
   const names = ['tank_heg_front_drive', 'tank_heg_front_fire', 'tank_heg_side_drive_v11', 'tank_heg_side_fire_v10', 'tank_heg_back_drive_v10', 'tank_heg_dir1', 'tank_heg_dir3', 'tank_heg_dir5', 'tank_heg_dir7',
@@ -156,7 +156,7 @@ export async function initTankRoutes({ world, map, soldiers, anims, rearInfo, li
     const dt = lastNow == null ? 0 : Math.max(0, Math.min(200, now - lastNow)); lastNow = now; // pozn. v náhledu s ručním časem může dt skákat
     yieldConvoy(dt);
     for (const k of tanks) {
-      let ph = (now + k.t0) % k.total, leg = k.legs[0];
+      let ph = truce ? 0 : (now + k.t0) % k.total, leg = k.legs[0];
       for (const l of k.legs) { if (ph < l.ms) { leg = l; break; } ph -= l.ms; }
       const u = Math.min(1, ph / leg.ms), e = u * u * (3 - 2 * u);
       const x = leg.a[0] + (leg.b[0] - leg.a[0]) * e, y = leg.a[1] + (leg.b[1] - leg.a[1]) * e;

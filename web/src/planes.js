@@ -105,7 +105,7 @@ export function initPlanes({ world, map, roster, openX0, openX1 }) {
         const onScreen = !view || (pl.x > view.x0 - 120 && pl.x < view.x1 + 120 && y > view.y0 - 120 && y < view.y1 + 120);
         pl.body.visible = pl.shadow.visible = onScreen;
         if (!onScreen) { pl.puffs.length = 0; continue; }
-        groundFire(flak, pl, now);
+        if (!this.quiet) groundFire(flak, pl, now); // příměří: po letadlech se nestřílí
         // vrtule: tři střídavé stavy rozmazaného kotouče
         const ph = Math.floor(now / 45) % 3;
         pl.prop.clear();

@@ -47,7 +47,7 @@ function setTex(sp, t) {
   sp.anchor.set(0.5, (30 + off) / t.height);
 }
 
-export function createLife({ world, actorLayer, theme, anims, tex, map, dirs, fx = {}, aims = {}, breath = {}, sfx = null, winter = false }) {
+export function createLife({ world, actorLayer, theme, anims, tex, map, dirs, fx = {}, aims = {}, breath = {}, sfx = null, winter = false, truce = false }) {
   const layer = new Container(); // efekty nad terénem i vojáky
   world.addChild(layer);
   const particles = [];
@@ -352,7 +352,7 @@ export function createLife({ world, actorLayer, theme, anims, tex, map, dirs, fx
   }
 
   let lastNow = 0, lastView = null;
-  let quiet = false;
+  let quiet = false; // reel
   function update(now, dt, view, chunkSoldiers, showSprites) {
     lastNow = now;
     lastView = view;
@@ -365,6 +365,7 @@ export function createLife({ world, actorLayer, theme, anims, tex, map, dirs, fx
     t.burst -= dt * heat;
     t.shell -= dt;
     t.flare -= dt;
+    if (truce) { t.shot = t.distant = t.burst = t.shell = t.flare = 1e6; if (barrage) t.barrage = 1e6; } // příměří: nikdo nestřílí, nic nedopadá
     if (quiet) { t.shot = Math.max(t.shot, 400); t.distant = Math.max(t.distant, 400); t.shell = Math.max(t.shell, 400); t.flare = Math.max(t.flare, 400); } // reel řídí palbu sám (Front News)
     t.stroll = (t.stroll ?? rnd(3000, 8000)) - dt;
     if (showSprites && t.stroll < 0) { t.stroll = rnd(6000, 14000); strollTick(visibleSoldiers, now); }

@@ -232,7 +232,7 @@ export function initOrderFx({ world, anchor, roster, map, tex, anims, hospitals,
         flash.clear();
         for (const p of pbs) {
           const { s } = p;
-          if (p.ruin) continue; // z ruiny se nestřílí
+          if (p.ruin || theme.__quiet) continue; // z ruiny se nestřílí, v příměří taky ne
           if (view && (s.x < view.x0 - 40 || s.x > view.x1 + 40 || s.y < view.y0 - 40 || s.y > view.y1 + 40)) continue;
           const u = (now + p.t0) % 3000;
           if (u > 900) continue; // mezi dávkami ticho
