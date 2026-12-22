@@ -808,6 +808,13 @@ async function boot() {
     // náhled týlu: kamera rovnou na baterii děl (?rear=h Hegemonie, ?rear=c Concord)
     const z = cam.w < 600 ? 1.3 : 2.5;
     cam.set((openX0 + openX1) / 2 + (rearView === 'c' ? 260 : -260), rearView === 'c' ? worldH + 230 : -230, z);
+  } else if (truceFx && params.has('truce')) {
+    // náhled příměří: kamera rovnou na scénu (?truce=1&see=match|music|chat|sing|sing2, ?truce=2&see=rites)
+    const see = params.get('see') || 'match', sf = see === 'sing2' ? 1 : 0;
+    const row = soldiers.filter((s) => s.faction === sf && s.slot?.line === 'front' && !s.vacant && !s.wounded && anims[s.texKey]?.sing);
+    const near = (s) => row.filter((o) => Math.abs(o.x - s.x) < 110 && Math.abs(o.y - s.y) < 60).length;
+    const g = (see.startsWith('sing') ? row.reduce((b, s) => { const n = near(s); return n > (b?.n || 0) ? { x: s.x, y: s.y, n } : b; }, null) : truceFx.groups.find((q) => q.kind === see)) || truceFx.groups[0];
+    if (g) cam.set(g.x, g.y - 10, cam.w < 600 ? 2.6 : 3.5);
   } else if (start) {
     cam.set(start.x, start.y - 16 + cardOffset() / Math.max(initZoom, 3), Math.max(initZoom, 3));
     select(start);
