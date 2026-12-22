@@ -309,7 +309,7 @@ export function heir(s, day, theme, story, today = null) {
     n.dog = { ...s.dog };
     if (story.dogHeir?.length) addEntry(n, day, eventEntry('dogHeir', n, day, theme, story, { dog: s.dog.name, breed: theme.dog?.breeds?.find((b) => b.id === s.dog.breed)?.name || 'dog', prevName: prev.name }, today));
   }
-  // rodová puška (engine/weapon.js): zdědí se, kills padlého se připočtou; nově ji dostane patron se psem po 5 padlých
+  // rodová puška (engine/weapon.js): zdědí se, kills padlého se připočtou; nově ji může dostat patron se psem při každé smrti (20 %)
   {
     const w = inheritWeapon(s, prev.kills) || dueWeapon(n, theme, day, prev.kills);
     if (w) {

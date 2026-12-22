@@ -4,14 +4,14 @@ Obrázky: `marketing/promo/patreon/post_family_rifle_1920x1080.jpg` (Patreon), `
 ## Patreon (public)
 **Title:** The rifle remembers
 
-Some families have paid a lot at this front. Five graves, one name, and the next one already standing in the trench.
+A soldier falls. By morning, the next one of his family is already standing in the trench.
 
-From today, the squad may keep a rifle for them.
+From today, the squad may have a rifle waiting for him.
 
 **How it works**
 - It is for Field Post and Officers' Mess, the tiers with a trench dog.
-- Your family must have lost at least five soldiers.
-- From the fifth death on, every time your soldier falls there is a 1 in 5 chance that the squad saves his rifle and hands it to the next in the family. No luck this time? The next death brings another chance.
+- Every time your soldier falls, there is a 1 in 5 chance that the squad saves his rifle and hands it to the next in the family. It can happen on the very first death.
+- No luck this time? Every death is a new chance. Once your family has the rifle, it keeps it.
 - You do not need to do anything. If the rifle comes to you, your diary tells you, and it appears on your soldier card where everyone can see it.
 
 **The marks on the stock**
@@ -29,11 +29,11 @@ Thank you for keeping the front fed.
 Play free: mudandiron.app
 
 ## Instagram
-Five graves. One name. One rifle.
+One falls. The next one steps up.
 
 Family rifles have arrived on the front.
 
-When a family has lost at least five soldiers, the squad may save the rifle of the one who fell and hand it to the next. Every kill is a mark in the wood. The next soldier carries all of them, and adds his own.
+When a soldier falls, the squad may save his rifle and hand it to the next in the family. Every kill is a mark in the wood. The next soldier carries all of them, and adds his own.
 
 It does not shoot straighter. It only remembers.
 

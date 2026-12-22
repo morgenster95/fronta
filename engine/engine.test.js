@@ -2129,7 +2129,14 @@ test('zimní závod o zásoby: bedny = noví vojáci, na konci bonus na týden, 
 });
 
 import { dueWeapon, inheritWeapon, weaponKills } from './weapon.js';
-test('Rodová puška: po 5 padlých je při smrti šance 20 %, kills padlého jsou odkaz, zdědí se', () => {
+test('Rodová puška: při každé smrti šance 20 %, kills padlého jsou odkaz, zdědí se', () => {
+  assert.equal(theme.weapon.needFallen, 1, 'losuje se už od první smrti (uživatel 22. 12.)');
+  {
+    const live = { ...theme, weapon: { ...theme.weapon, enabled: true, chance: 1 } }, st = emptyState(live);
+    applyComment(st, { id: 'wf1', userId: 'wfu1', username: 'wfirst', text: 'CONCORD' }, live, story, map);
+    const f = st.soldiers.find((x) => x.handle === 'wfirst'); f.dog = { name: 'Rex', breed: 'collie', since: 1 };
+    assert.ok(heirOf(f, 3, live, story).weapon, 'puška i po prvním padlém v rodu');
+  }
   const on = { ...theme, weapon: { enabled: true, needFallen: 5, chance: 0.2 } };
   const mk = (n, dog, gen = 6) => ({ id: 'w1', handle: 'wtest', generation: gen, fallen: Array.from({ length: n }, (_, i) => ({ name: `P${i}`, kills: i + 1 })), dog: dog ? { name: 'Rex', breed: 'collie', since: 1 } : undefined, kills: 0 });
   assert.equal(dueWeapon(mk(4, true), { ...on, weapon: { ...on.weapon, chance: 1 } }, 5, 3), null, 'po 4 padlých ještě ne');

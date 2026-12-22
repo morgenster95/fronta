@@ -38,9 +38,9 @@ def how():
     X = [(8, 146), (152, 270), (276, 472)]
     for i, (a, b) in enumerate(X):
         d.rectangle((a, 38, b, 58), fill=P["ink"], outline=P["gold"])
-        text(d, (a + b) // 2, 43, ["1. FIVE HAVE FALLEN", "2. ONE IN FIVE", "3. THE NEXT ONE CARRIES IT"][i], font(8, True), P["white"])
-    for i, (x, y) in enumerate(((30, 206), (77, 206), (124, 206), (53, 240), (100, 240))): put(im, Image.open(os.path.join(A, "graves", f"con_cross{i % 4}.png")).convert("RGBA"), x, y)
-    # police se svíčkami: pět smrtí, jedna puška
+        text(d, (a + b) // 2, 43, ["1. A SOLDIER FALLS", "2. ONE IN FIVE", "3. THE NEXT ONE CARRIES IT"][i], font(8, True), P["white"])
+    put(im, Image.open(os.path.join(A, "graves", "con_cross1.png")).convert("RGBA"), 77, 236)
+    # police se svíčkami: šance 1 z 5
     d = ImageDraw.Draw(im); d.rectangle((158, 134, 264, 139), fill=P["mud3"], outline=P["ink"]); d.line((159, 135, 263, 135), fill=P["sand"])
     for x in (168, 250): d.rectangle((x, 140, x + 4, 148), fill=P["mud2"], outline=P["ink"])
     for i in range(5): candle(im, 166 + i * 20, 103, False)
@@ -49,7 +49,7 @@ def how():
     put(im, sprite("concord_south.png"), 350, 238); put(im, Image.open(os.path.join(A, "props", "dog_collie_sit.png")).convert("RGBA"), 398, 239)
     d = ImageDraw.Draw(im)
     d.rectangle((158, 194, 264, 224), fill=P["ink"], outline=P["gold"])
-    for cx, s in ((211, ("EVERY TIME", "A SOLDIER FALLS")),):
+    for cx, s in ((211, ("EVERY DEATH IS", "A NEW CHANCE")),):
         for k, t in enumerate(s): text(d, cx, 199 + k * 12, t, font(8, True), P["white"])
     d.rectangle((0, 250, W, 269), fill=P["ink"]); text(d, 240, 255, "FIELD POST AND OFFICERS' MESS. A STORY, NOT AN ADVANTAGE.", font(8, True), P["gold"])
     save(im, "how", 4)

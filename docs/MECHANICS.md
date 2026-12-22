@@ -1199,3 +1199,6 @@ Hráč dřív po odeslání viděl jen místní náhled, který po zavření kar
 - **Nástupce** dědí značky vyřízených žádostí (dřív se u něj mohly provést znovu).
 - **Tank:** tlačítko „✕ Cancel tank request“ (dřív „Tank seat requested ✓“).
 - Pravidlo: výsledek žádosti patří do dávky karty (`records/N.json`) a web ho musí číst odtud; po opravě vždy ověřit v prohlížeči, že se odpověď ukáže.
+
+## 2026-12-22: Rodová puška při KAŽDÉ smrti (NASAZENO, oprava pro uživatele)
+`theme.weapon.needFallen` 5 → 1: patron se psem má při každé smrti svého vojáka, už od první, šanci 20 %, že nástupce dostane jeho pušku. Podmínka 5 padlých byla omyl (starší zápisy výše neplatí). Kdo pušku má, dědí ji dál vždy. Dvě šablony deníku upravené (nemluví o více předcích). Nikdo ji zatím nedostal, první losování v novinách 23. 12.

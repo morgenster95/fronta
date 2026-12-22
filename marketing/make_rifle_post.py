@@ -65,18 +65,18 @@ def text(d, x, y, s, f, col, center=True):
     d.text((x, y), s, font=f, fill=col)
 
 
-def family(im, side, x0, step, feet, dog):
+def family(im, side, cx, step, feet, dog):  # jeden padlý → nástupce se psem (losuje se při každé smrti)
     s = "heg" if side == 0 else "con"
-    for i in range(5): put(im, Image.open(os.path.join(A, "graves", f"{s}_cross{i % 4}.png")).convert("RGBA"), x0 + i * step, feet + (i % 2) * 5)
-    put(im, sprite("hegemony@idle_south_0.png" if side == 0 else "concord_south.png"), x0 + 5 * step + 8, feet + 4)
-    put(im, Image.open(os.path.join(A, "props", f"dog_{dog}_sit.png")).convert("RGBA"), x0 + 5 * step + 46, feet + 5)
+    put(im, Image.open(os.path.join(A, "graves", f"{s}_cross1.png")).convert("RGBA"), cx - step, feet)
+    put(im, sprite("hegemony@idle_south_0.png" if side == 0 else "concord_south.png"), cx + step - 22, feet + 4)
+    put(im, Image.open(os.path.join(A, "props", f"dog_{dog}_sit.png")).convert("RGBA"), cx + step + 20, feet + 5)
 
 
 def ig():
     W, H = 360, 450; im = Image.new("RGBA", (W, H), P["dark"] + (255,))
     planks(im, (0, 0, W, 262), seed=11, vertical=True); light(im, 180, 170, 190, strength=1.0, steps=3)
     hang(im, rifle("heg_brown", 7), 57, 148); hang(im, rifle("con_walnut", 4), 84, 204)
-    snow(im, 262); family(im, 0, 38, 50, 338, "shepherd")
+    snow(im, 262); family(im, 0, 180, 62, 338, "shepherd")
     d = ImageDraw.Draw(im)
     text(d, 180, 62, "THE RIFLE", font(32), P["white"]); text(d, 180, 96, "REMEMBERS", font(32), P["gold"])
     d.rectangle((0, 352, W, 392), fill=P["ink"]); d.line((0, 352, W, 352), fill=P["gold"]); d.line((0, 392, W, 392), fill=P["gold"])
@@ -88,7 +88,7 @@ def patreon():
     W, H = 480, 270; im = Image.new("RGBA", (W, H), P["dark"] + (255,))
     planks(im, (0, 0, W, 166), seed=11, vertical=True); light(im, 330, 90, 180, strength=1.0, steps=3)
     hang(im, rifle("heg_brown", 7), 218, 28); hang(im, rifle("con_walnut", 4), 246, 88)
-    snow(im, 166); family(im, 0, 34, 66, 238, "shepherd")
+    snow(im, 166); family(im, 0, 240, 90, 238, "shepherd")
     d = ImageDraw.Draw(im)
     text(d, 16, 26, "THE RIFLE", font(24), P["white"], False); text(d, 16, 52, "REMEMBERS", font(24), P["gold"], False)
     text(d, 16, 92, "NEW FOR FIELD POST", font(8, True), P["white"], False); text(d, 16, 104, "AND OFFICERS' MESS", font(8, True), P["white"], False)
