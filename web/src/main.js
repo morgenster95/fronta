@@ -20,6 +20,8 @@ import { initObservation } from './observation.js';
 import { initGuns } from './guns.js';
 import { initRear } from './rear.js';
 import { initXmas } from './xmas-fx.js';
+import { initTruce } from './truce-fx.js';
+import { truceOn } from '../../engine/truce.js';
 import { initTankWrecks } from './tank-wrecks.js';
 import { initTankRoutes } from './tank-routes.js';
 import { initMines, applyMineScars, moveFromScars } from './mine.js';
@@ -427,6 +429,7 @@ async function boot() {
   const rearFx = rearOn ? await initRear({ world, anchor: terrainLayer, map, theme, tex, anims, openX0, openX1, snow: winter.snow, V }) : null; // týl za nemocnicemi (web/src/rear.js, náhled /?rear=1)
   const xmasOn = !!theme.xmas?.enabled || new URLSearchParams(location.search).has('xmas');
   const xmasFx = xmasOn && (!new URLSearchParams(location.search).has('reel') || new URLSearchParams(location.search).get('reel') === 'front42') ? await initXmas({ world, anchor: terrainLayer, map, theme, openX0, openX1, snow: Math.max(winter.snow, 0.9), soldiers, V }) : null; // vánoční výzdoba (web/src/xmas-fx.js)
+  const truceFx = !new URLSearchParams(location.search).has('reel') && (truceOn(theme, roster.day) || new URLSearchParams(location.search).has('truce')) ? initTruce({ world, anchor: terrainLayer, map, theme, anims, openX0, openX1, soldiers }) : null; // vánoční příměří (web/src/truce-fx.js)
   window.__xmasSpots = xmasFx?.spots || []; // reel Day 42 (kamera na stromky)
   const gunFx = await initGuns({ world, anchor: terrainLayer, roster, map, theme, tex, life: { debug: { shell: (...a) => life.debug.shell(...a) } }, openX0, openX1, V }); // těžké dělo (odměna Grey Mill, web/src/guns.js)
 
@@ -825,7 +828,7 @@ async function boot() {
   const hospNav = hospitalNav({ world, cam, sites: mineFx?.sites, kind: 'mine', theme, soldiers, hidden: !!reelParam && reelParam !== 'news' });
 
   // --- smyčka ---
-  if (import.meta.env.DEV) window.__front = { map, rearFx, tankRoutes: () => tankRoutes, gravesFx, tankFx, convoy, planeFx, obsFx, gunFx, mineFx, life, cam, soldiers, tex, anims, hospitals, orderFx, xmasFx, pick: (x, y) => pickAt(x, y), open: (s) => ui.openSoldier(s) }; // ladění v konzoli
+  if (import.meta.env.DEV) window.__front = { map, rearFx, tankRoutes: () => tankRoutes, gravesFx, tankFx, convoy, planeFx, obsFx, gunFx, mineFx, life, cam, soldiers, tex, anims, hospitals, orderFx, xmasFx, truceFx, pick: (x, y) => pickAt(x, y), open: (s) => ui.openSoldier(s) }; // ladění v konzoli
   const palsFx = await initPalsFx({ world, soldiers });
   const visibleSoldiers = [];
   // ?slow=N zpomalí animace a efekty N× (jen pro kontrolu výstřelů na snímcích obrazovky)
@@ -898,6 +901,7 @@ async function boot() {
     wreckFx?.update(now, app.ticker.deltaMS);
     rearFx?.update(now, app.ticker.deltaMS);
     xmasFx?.update(now);
+    truceFx?.update(now);
     tankRoutes?.update(now, view);
     wrecksFx?.update(now, app.ticker.deltaMS);
     gravesFx?.update(now, app.ticker.deltaMS);
