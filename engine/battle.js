@@ -25,6 +25,7 @@ import { rngFor } from './rng.js';
 import { eventEntry } from './story.js';
 import { activeBarrage, activeObservation } from './race.js';
 import { orderStretchers, orderMedics, orderGuns, orderBarrage, orderTank } from './orders.js';
+import { silentTick } from './truce.js';
 import { fallSoldier, addEntry, displayName } from './soldier.js';
 import { gunTargets, gunUpkeep } from './gun.js';
 import { mineBlasts } from './mine.js';
@@ -160,6 +161,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
   const out = { events: [], news: [], ids: new Set(), stats: null };
   if (!cfg || cfg.enabled === false) return out;
   ensureBattle(state, theme);
+  const truce = silentTick(theme, day); // vánoční příměří: žádné nové zásahy (engine/truce.js)
   const R = cfg.roles, range = R.range;
   const busy = ctx.busy || new Set();
   const today = new Set();
@@ -175,7 +177,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
     addEntry(s, day, text);
     return text;
   };
-  const barrage = activeBarrage(state, day);
+  const barrage = truce ? null : activeBarrage(state, day);
   const stats = theme.factions.map(() => ({
     hits: { bg: 0, shell: 0, fire: {} }, sev: { light: 0, heavy: 0, crit: 0 }, deaths: { nobed: 0, nocare: 0, wounds: 0, shell: 0, shot: 0, gas: 0, tank: 0 },
     beds: 0, stretchers: 0, trench: 0, cover: 1, capped: 0, shots: 0,
@@ -212,11 +214,11 @@ export function battleTick(state, theme, story, day, ctx = {}) {
   const able = (s) => s.status === 'active' && !s.wound && !busy.has(s.id) && s.archetype !== 'tanker'; // tankista je v tanku: mina, dělo ani palba z úseku ho nezasáhne (engine/tank.js)
   const onGround = (s) => s.archetype !== 'pilot' && s.archetype !== 'tanker'; // tankista je v tanku (engine/tank.js), ne v zákopu; // 9. 12.: pilot je na letišti, v zákopu ho nezasáhne kulka, granát, raid ani mina (jen sestřelení)
   // těžké dělo (reward 'gun', engine/gun.js): každý den nejhustší kus nepřátelské fronty; zásahy jako granát
-  const gunFire = gunTargets(state, theme, day, X, able);
+  const gunFire = truce ? [] : gunTargets(state, theme, day, X, able);
   const gunOn = (s) => gunFire.find((g) => g.target === s.faction && g.ids.has(s.id));
   for (const g of gunFire) g.res = { hit: 0, killed: 0 };
   // mina z kóty (reward 'mine', engine/mine.js): po dni kopání vybuchne pod nejhustším úsekem nepřátelské první linie, nebo ji nepřítel zavalí
-  const mineFire = mineBlasts(state, theme, day, X, able);
+  const mineFire = truce ? [] : mineBlasts(state, theme, day, X, able);
   const mineOn = (s) => mineFire.find((m) => m.ids && m.target === s.faction && m.ids.has(s.id));
   // tank (26. 11., NÁVRH): v okně poloměru r kolem tanku střílí vlastní střelci víc (fire) a nepřítel víc zasahuje vlastní vojáky (exposed: tank přitahuje palbu).
   // Poloha = nejhustší okno vlastní první linie (jako mina); ukládá se do rozkazu (`tankX`), web podle ní kreslí tank
@@ -271,7 +273,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
 
   // 0) wiring party (theme.battle.wiring, engine/wiring.js): dobrovolníci v noci opraví drát svého úseku (nebo nejhoršího, když je jejich celý);
   // riziko dává jen palba hlídek nepřítele na dostřel (kdo z nepřátel šel ven, nehlídá) × počasí × bombardování × ženista; zásah = běžné zranění
-  const WC = cfg.wiring, wo = state.wiring?.open;
+  const WC = cfg.wiring, wo = truce ? null : state.wiring?.open;
   const wireAvg = (f) => { const v = Object.values(state.battle.sides[f].wire); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
   const mended = theme.factions.map(() => null); // { before, after, yards } po nočních opravách (Gazette: co z nich zbylo po ostřelování)
   if (WC && wo && wo.day < day) {
@@ -338,7 +340,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
   //     pistole): hlavně těžký a kritický, zabití se počítá do závodu. Raider může padnout nebo být raněn.
   const resting = new Set(); // raideři té noci (ráno nestřílí, když battle.raid.rest)
   const raidHits = theme.factions.map(() => 0); // zásahy raiderů do zákopu strany (opotřebení bunkrů)
-  const RC = cfg.raid, ro = state.raid?.open;
+  const RC = cfg.raid, ro = truce ? null : state.raid?.open;
   const patched = theme.factions.map(() => 0); // nové nášivky útočné čety této noci
   if (RC && ro && ro.day < day) {
     const raiders = ro.ids.map((id) => state.soldiers.find((x) => x.id === id)).filter((x) => x && x.status === 'active' && !x.wound && !busy.has(x.id) && onGround(x));
@@ -474,7 +476,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
 
   // 0c) plynový útok (theme.battle.gas, engine/gas.js, 30. 11. 2026): přes obě fronty přejde oblak. V zasažených úsecích se voják bez masky otráví
   //     s pravděpodobností `exposure` (těžce nebo kriticky), s maskou jen málo (netěsná maska); ležící na lůžku v týlu a piloti ve vzduchu plyn nezasáhne.
-  const GC = GS(theme), go = state.gas?.open;
+  const GC = GS(theme), go = truce ? null : state.gas?.open;
   const gasDue = GC && go && (go.openedAt && GC.minHours ? Date.now() - Date.parse(go.openedAt) >= GC.minHours * 3600e3 : go.day < day);
   if (gasDue) {
     const masked = new Set(go.ids), GO = go.opts || {}, from = GO.from ?? null; // from: plyn jen z jedné strany (11. 12.), oblak dostane jen druhá
@@ -521,7 +523,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
   // střílí přední linie a od 19. 11. i podpůrná (battle.shootLines: linie → násobek palby; dřív jen přední, takže s přibývajícími hráči,
   // kteří se řadí dozadu, palba nerostla); raideři té noci ráno nestřílí (vyčerpaní, battle.raid.rest)
   const SL = cfg.shootLines || { front: 1 };
-  const front = theme.factions.map((_, f) => lineup(state, f, (s) => able(s) && (SL[s.line] ?? 0) > 0 && !resting.has(s.id)));
+  const front = theme.factions.map((_, f) => (truce ? [] : lineup(state, f, (s) => able(s) && (SL[s.line] ?? 0) > 0 && !resting.has(s.id))));
   // cíle: zdraví vojáci v linii a od 15. 11. i ranění, kteří od včerejška leží v zákopu bez nosítek (uživatel: „taky se na ně střílí“)
   const lying = (s) => s.status === 'wounded' && s.wound?.place === 'trench' && s.wound.day < day && !busy.has(s.id);
   const targetsOf = theme.factions.map((_, f) => lineup(state, f, (s) => (able(s) || (cfg.hitLying && lying(s))) && onGround(s) && (cfg.line[s.line] ?? 0) > 0));
@@ -626,7 +628,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
   }
 
   // tanky (engine/tank.js, theme.tanks.enabled): palba a přejetí, hody svazkem granátů, zničení; zásahy jako běžná zranění (lůžka, ošetření)
-  if (theme.tanks?.enabled) {
+  if (theme.tanks?.enabled && !truce) {
     const tk = tankDay(state, theme, {
       day, stats, X, short: (f) => short(theme, f), wound, ev,
       pool: (f) => state.soldiers.filter((s) => s.faction === f && able(s) && onGround(s)),
@@ -659,7 +661,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
   };
   const order = state.soldiers.map((s) => [rngFor(s.id, 'order', day)(), s]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
   for (const s of order) {
-    if (!able(s) || !onGround(s)) continue;
+    if (truce || !able(s) || !onGround(s)) continue;
     if (newToday(s.faction) >= maxOf(s.faction)) continue;
     const side = state.battle.sides[s.faction];
     const rand = rngFor(s.id, 'battle', day);
@@ -694,7 +696,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
     out.news.push({ day, kind: 'mine', mine: 'blown', h: fill(T.h), text: fill(T.text) });
   }
   // klidný den bez raněných nebývá: aspoň D.min zásahů z pozadí na stranu (vybráni podle vystavení, přední linie častěji)
-  if (D?.min) theme.factions.forEach((_, f) => {
+  if (D?.min && !truce) theme.factions.forEach((_, f) => {
     const pool = lineup(state, f, (s) => able(s) && onGround(s) && (cfg.line[s.line] ?? 0) > 0);
     const r = rngFor(theme.id, `floor${f}`, day);
     while (newToday(f) < minOf(f) && pool.length) {

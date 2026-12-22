@@ -605,6 +605,150 @@
      "concord@wave_north_7.png",
      "concord@wave_north_8.png"
     ]
+   },
+   "kick": {
+    "east": [
+     "concord@kick_east_0.png",
+     "concord@kick_east_1.png",
+     "concord@kick_east_2.png",
+     "concord@kick_east_3.png",
+     "concord@kick_east_4.png",
+     "concord@kick_east_5.png",
+     "concord@kick_east_6.png",
+     "concord@kick_east_7.png",
+     "concord@kick_east_8.png"
+    ],
+    "west": [
+     "concord@kick_west_0.png",
+     "concord@kick_west_1.png",
+     "concord@kick_west_2.png",
+     "concord@kick_west_3.png",
+     "concord@kick_west_4.png",
+     "concord@kick_west_5.png",
+     "concord@kick_west_6.png",
+     "concord@kick_west_7.png",
+     "concord@kick_west_8.png"
+    ]
+   },
+   "talk": {
+    "east": [
+     "concord@talk_east_0.png",
+     "concord@talk_east_1.png",
+     "concord@talk_east_2.png",
+     "concord@talk_east_3.png",
+     "concord@talk_east_4.png",
+     "concord@talk_east_5.png",
+     "concord@talk_east_6.png",
+     "concord@talk_east_7.png",
+     "concord@talk_east_8.png"
+    ],
+    "west": [
+     "concord@talk_west_0.png",
+     "concord@talk_west_1.png",
+     "concord@talk_west_2.png",
+     "concord@talk_west_3.png",
+     "concord@talk_west_4.png",
+     "concord@talk_west_5.png",
+     "concord@talk_west_6.png",
+     "concord@talk_west_7.png",
+     "concord@talk_west_8.png"
+    ]
+   },
+   "laugh": {
+    "east": [
+     "concord@laugh_east_0.png",
+     "concord@laugh_east_1.png",
+     "concord@laugh_east_2.png",
+     "concord@laugh_east_3.png",
+     "concord@laugh_east_4.png",
+     "concord@laugh_east_5.png",
+     "concord@laugh_east_6.png",
+     "concord@laugh_east_7.png",
+     "concord@laugh_east_8.png"
+    ],
+    "west": [
+     "concord@laugh_west_0.png",
+     "concord@laugh_west_1.png",
+     "concord@laugh_west_2.png",
+     "concord@laugh_west_3.png",
+     "concord@laugh_west_4.png",
+     "concord@laugh_west_5.png",
+     "concord@laugh_west_6.png",
+     "concord@laugh_west_7.png",
+     "concord@laugh_west_8.png"
+    ]
+   },
+   "point": {
+    "east": [
+     "concord@point_east_0.png",
+     "concord@point_east_1.png",
+     "concord@point_east_2.png",
+     "concord@point_east_3.png",
+     "concord@point_east_4.png",
+     "concord@point_east_5.png",
+     "concord@point_east_6.png",
+     "concord@point_east_7.png",
+     "concord@point_east_8.png"
+    ],
+    "west": [
+     "concord@point_west_0.png",
+     "concord@point_west_1.png",
+     "concord@point_west_2.png",
+     "concord@point_west_3.png",
+     "concord@point_west_4.png",
+     "concord@point_west_5.png",
+     "concord@point_west_6.png",
+     "concord@point_west_7.png",
+     "concord@point_west_8.png"
+    ]
+   },
+   "give": {
+    "east": [
+     "concord@give_east_0.png",
+     "concord@give_east_1.png",
+     "concord@give_east_2.png",
+     "concord@give_east_3.png",
+     "concord@give_east_4.png",
+     "concord@give_east_5.png",
+     "concord@give_east_6.png",
+     "concord@give_east_7.png",
+     "concord@give_east_8.png"
+    ],
+    "west": [
+     "concord@give_west_0.png",
+     "concord@give_west_1.png",
+     "concord@give_west_2.png",
+     "concord@give_west_3.png",
+     "concord@give_west_4.png",
+     "concord@give_west_5.png",
+     "concord@give_west_6.png",
+     "concord@give_west_7.png",
+     "concord@give_west_8.png"
+    ]
+   },
+   "cheer": {
+    "east": [
+     "concord@cheer_east_0.png",
+     "concord@cheer_east_1.png",
+     "concord@cheer_east_2.png",
+     "concord@cheer_east_3.png",
+     "concord@cheer_east_4.png",
+     "concord@cheer_east_5.png",
+     "concord@cheer_east_6.png",
+     "concord@cheer_east_7.png",
+     "concord@cheer_east_8.png"
+    ],
+    "west": [
+     "concord@cheer_west_0.png",
+     "concord@cheer_west_1.png",
+     "concord@cheer_west_2.png",
+     "concord@cheer_west_3.png",
+     "concord@cheer_west_4.png",
+     "concord@cheer_west_5.png",
+     "concord@cheer_west_6.png",
+     "concord@cheer_west_7.png",
+     "concord@cheer_west_8.png"
+    ]
    }
   }
  },
@@ -1213,6 +1357,150 @@
      "hegemony@wave_south_6.png",
      "hegemony@wave_south_7.png",
      "hegemony@wave_south_8.png"
+    ]
+   },
+   "kick": {
+    "east": [
+     "hegemony@kick_east_0.png",
+     "hegemony@kick_east_1.png",
+     "hegemony@kick_east_2.png",
+     "hegemony@kick_east_3.png",
+     "hegemony@kick_east_4.png",
+     "hegemony@kick_east_5.png",
+     "hegemony@kick_east_6.png",
+     "hegemony@kick_east_7.png",
+     "hegemony@kick_east_8.png"
+    ],
+    "west": [
+     "hegemony@kick_west_0.png",
+     "hegemony@kick_west_1.png",
+     "hegemony@kick_west_2.png",
+     "hegemony@kick_west_3.png",
+     "hegemony@kick_west_4.png",
+     "hegemony@kick_west_5.png",
+     "hegemony@kick_west_6.png",
+     "hegemony@kick_west_7.png",
+     "hegemony@kick_west_8.png"
+    ]
+   },
+   "talk": {
+    "east": [
+     "hegemony@talk_east_0.png",
+     "hegemony@talk_east_1.png",
+     "hegemony@talk_east_2.png",
+     "hegemony@talk_east_3.png",
+     "hegemony@talk_east_4.png",
+     "hegemony@talk_east_5.png",
+     "hegemony@talk_east_6.png",
+     "hegemony@talk_east_7.png",
+     "hegemony@talk_east_8.png"
+    ],
+    "west": [
+     "hegemony@talk_west_0.png",
+     "hegemony@talk_west_1.png",
+     "hegemony@talk_west_2.png",
+     "hegemony@talk_west_3.png",
+     "hegemony@talk_west_4.png",
+     "hegemony@talk_west_5.png",
+     "hegemony@talk_west_6.png",
+     "hegemony@talk_west_7.png",
+     "hegemony@talk_west_8.png"
+    ]
+   },
+   "laugh": {
+    "east": [
+     "hegemony@laugh_east_0.png",
+     "hegemony@laugh_east_1.png",
+     "hegemony@laugh_east_2.png",
+     "hegemony@laugh_east_3.png",
+     "hegemony@laugh_east_4.png",
+     "hegemony@laugh_east_5.png",
+     "hegemony@laugh_east_6.png",
+     "hegemony@laugh_east_7.png",
+     "hegemony@laugh_east_8.png"
+    ],
+    "west": [
+     "hegemony@laugh_west_0.png",
+     "hegemony@laugh_west_1.png",
+     "hegemony@laugh_west_2.png",
+     "hegemony@laugh_west_3.png",
+     "hegemony@laugh_west_4.png",
+     "hegemony@laugh_west_5.png",
+     "hegemony@laugh_west_6.png",
+     "hegemony@laugh_west_7.png",
+     "hegemony@laugh_west_8.png"
+    ]
+   },
+   "point": {
+    "east": [
+     "hegemony@point_east_0.png",
+     "hegemony@point_east_1.png",
+     "hegemony@point_east_2.png",
+     "hegemony@point_east_3.png",
+     "hegemony@point_east_4.png",
+     "hegemony@point_east_5.png",
+     "hegemony@point_east_6.png",
+     "hegemony@point_east_7.png",
+     "hegemony@point_east_8.png"
+    ],
+    "west": [
+     "hegemony@point_west_0.png",
+     "hegemony@point_west_1.png",
+     "hegemony@point_west_2.png",
+     "hegemony@point_west_3.png",
+     "hegemony@point_west_4.png",
+     "hegemony@point_west_5.png",
+     "hegemony@point_west_6.png",
+     "hegemony@point_west_7.png",
+     "hegemony@point_west_8.png"
+    ]
+   },
+   "give": {
+    "east": [
+     "hegemony@give_east_0.png",
+     "hegemony@give_east_1.png",
+     "hegemony@give_east_2.png",
+     "hegemony@give_east_3.png",
+     "hegemony@give_east_4.png",
+     "hegemony@give_east_5.png",
+     "hegemony@give_east_6.png",
+     "hegemony@give_east_7.png",
+     "hegemony@give_east_8.png"
+    ],
+    "west": [
+     "hegemony@give_west_0.png",
+     "hegemony@give_west_1.png",
+     "hegemony@give_west_2.png",
+     "hegemony@give_west_3.png",
+     "hegemony@give_west_4.png",
+     "hegemony@give_west_5.png",
+     "hegemony@give_west_6.png",
+     "hegemony@give_west_7.png",
+     "hegemony@give_west_8.png"
+    ]
+   },
+   "cheer": {
+    "east": [
+     "hegemony@cheer_east_0.png",
+     "hegemony@cheer_east_1.png",
+     "hegemony@cheer_east_2.png",
+     "hegemony@cheer_east_3.png",
+     "hegemony@cheer_east_4.png",
+     "hegemony@cheer_east_5.png",
+     "hegemony@cheer_east_6.png",
+     "hegemony@cheer_east_7.png",
+     "hegemony@cheer_east_8.png"
+    ],
+    "west": [
+     "hegemony@cheer_west_0.png",
+     "hegemony@cheer_west_1.png",
+     "hegemony@cheer_west_2.png",
+     "hegemony@cheer_west_3.png",
+     "hegemony@cheer_west_4.png",
+     "hegemony@cheer_west_5.png",
+     "hegemony@cheer_west_6.png",
+     "hegemony@cheer_west_7.png",
+     "hegemony@cheer_west_8.png"
     ]
    }
   }

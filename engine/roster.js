@@ -1,5 +1,6 @@
 // Stav světa (soupiska) a jeho změny: komentář → narukování, kód → převzetí, denní tah, export statických dat pro web.
 
+import { silentTick } from './truce.js';
 import { palsFallen, leaveForSwitch, publicPals, PALS } from './pals.js';
 import { PARTS, partFromText, pickPart } from './parts.js';
 import { promoteTick, leadText } from './ranks.js';
@@ -631,7 +632,7 @@ export function storyFor(state, theme, story) {
 export function dailyTick(state, theme, story, ctx = {}) {
   story = storyFor(state, theme, story);
   const decided = resolveVote(state, theme, ctx.now);
-  resolveShells(state, theme, ctx.now); // souboj komentářů (granáty): zpráva do novin, rozbité bunkry poraženého
+  if (!silentTick(theme, state.day + 1)) resolveShells(state, theme, ctx.now); // souboj komentářů (granáty): zpráva do novin, rozbité bunkry poraženého
   resolvePilotCall(state, theme, ctx.now); // nábor pilotů: los mezi přihlášenými, jeden pilot na stranu
   if (decided && !decided.perFaction) {
     ctx = { ...ctx, danger: ctx.danger ?? decided.danger };
@@ -668,7 +669,7 @@ export function dailyTick(state, theme, story, ctx = {}) {
   const healOf = (s) => orderHeal(state, s.faction, day);
   const exposedOf = (s) => orderExposed(state, s.faction, day) * letterOf(s) * digOf(s);
   const dieOf = (s) => orderDie(state, s.faction, day) * winterDie(state, theme, s, day);
-  const sorties = pilotSortie(state, theme, day, weather?.id, fallSoldier, (s, sev) => { s.wound = { sev, day }; s.status = 'wounded'; s.woundsTaken = (s.woundsTaken || 0) + 1; }, story); // denní vzlet: bouře/mlha drží na zemi, jinak malá šance sestřelení
+  const sorties = silentTick(theme, day) ? [] : pilotSortie(state, theme, day, weather?.id, fallSoldier, (s, sev) => { s.wound = { sev, day }; s.status = 'wounded'; s.woundsTaken = (s.woundsTaken || 0) + 1; }, story); // denní vzlet: bouře/mlha drží na zemi, jinak malá šance sestřelení
   const fight = theme.battle ? battleTick(state, theme, story, day, { busy: raid.ids, dangerOf, careOf, shellOf, fireOf, killOf, unsuppressed, healOf, exposedOf, dieOf, shotsOf }) : { events: [], news: [], ids: new Set() };
   for (const x of sorties) fight.ids.add(x.id); // sestřelený pilot už má zápis z letu
   for (const g of (state.guns || []).filter((x) => x.until != null && x.until <= day)) { // děla s koncem platnosti (příkaz endGun) po poslední palbě odjedou
