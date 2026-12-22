@@ -301,6 +301,7 @@ export function heir(s, day, theme, story, today = null) {
   n.relation = pick(rand, story.relations);
   n.record.push([day, eventEntry('heir', n, day, theme, story, { relation: n.relation, prevName: prev.name }, today)]);
   if (s.frame) n.frame = { ...s.frame }; // rámeček patrona patří hráči, přechází na nástupce
+  for (const k of ['palsSeen', 'palsN', 'palsLog', 'moveSeen', 'roleSeen', 'tankWishSeen']) if (s[k] != null) n[k] = s[k]; // 22. 12.: vyřízené žádosti z webu patří hráči; bez toho by je smyčka u nástupce provedla znovu
   if (s.pals) n.pals = s.pals; // 19. 12.: družstvo hráčů (Pals, engine/pals.js) patří hráči, ne vojákovi: nástupce zůstává ve stejném družstvu
   if (s.tankWish != null) n.tankWish = s.tankWish; // 16. 12.: žádost o místo v tanku zůstává rodu (čekárna tankistů, engine/tank.js)
   // pes rodu (Trench Dog, engine/dog.js) zůstává s rodinou

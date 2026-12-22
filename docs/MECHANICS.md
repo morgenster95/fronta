@@ -1184,3 +1184,18 @@ Hráč dřív po odeslání viděl jen místní náhled, který po zavření kar
 ### 2026-12-22: Rodová puška, kontrola před zapnutím (stále VYPNUTÁ)
 - 8 z 9 patronů, kteří by ji mohli dostat při příští smrti, má vojáka bez kills: puška by přišla s 0 zářezy a deník by mluvil o zářezech. `heir()` teď u pušky s `base` 0 vybírá jen šablony bez „mark/notch“; karta píše „No marks on the stock yet.“; ze šablony `weaponHeir` zmizelo „last week“ (nemusela to být pravda).
 - Ověřeno na kopii živého stavu (smrt 5 patronů, šance 100 %) a na kartě v prohlížeči na velikosti mobilu.
+- **ZAPNUTO 22. 12.** (`theme.weapon.enabled = true`, uživatel: „patroni teď mají tuto možnost“). První losování při smrtích v novinách 23. 12. Návrh postů: `marketing/drafts/family-rifle.md`.
+
+## 2026-12-22: Společné příhody v deníku jen se sousedem (NASAZENO, Discord #bugs)
+`comrade` v `engine/roster.js` bral ve 30 % kohokoli z celé fronty, jinak kohokoli ze sektoru, a druhému se příhoda nezapsala, když už ten den zápis měl. Nově jen voják do 160 px (`MATE_RANGE`), nepřítel do 320 px naproti (`FOE_RANGE`), a jen kdo dnes ještě zápis nemá. Měření na jednom vydání: největší vzdálenost 16 498 → 160 px, zapsáno oběma 42 ze 133 → 107 ze 107. S družstvy to nesouvisí. Starší zápisy se nemění.
+
+## 2026-12-22: Tichá selhání žádostí z webu, 2. kolo (NASAZENO)
+- **Odpověď fronty u družstev se nikdy neukázala:** `palsRes` je v dávce karty, web ho hledal v rosteru (chyba opravy z 21. 12.). Teď `palsLog` (posledních 12 výsledků) z dávky; otevřená karta se ptá každých 45 s.
+- **Dva příkazy družstva během 5 minut:** v profilu bylo místo na jeden, první se ztratil. Teď fronta `palsQ` („číslo#příkaz:den“, max 12).
+- **Zápis během zpracování smyčky** se ztratil (`profilesSyncedAt` = čas po zpracování). Teď se čte s překryvem 3 min.
+- **Přesun k příteli:** výsledek `moveRes`, karta ukáže důvod odmítnutí a hned dovolí nový pokus (dřív 2 dny „rozkaz čeká“). Vstup do družstva bez přesunu k veliteli karta vysvětlí.
+- **Přihláška RAID/WIRE/MASK:** odmítnutí `signupRes` (dřív karta tvrdila, že je na seznamu).
+- **Role:** stará žádost se opakovala při každé změně profilu (dopis, postoj). Teď číslo `roleN`. Raněnému karta říká, že převelení čeká na návrat.
+- **Nástupce** dědí značky vyřízených žádostí (dřív se u něj mohly provést znovu).
+- **Tank:** tlačítko „✕ Cancel tank request“ (dřív „Tank seat requested ✓“).
+- Pravidlo: výsledek žádosti patří do dávky karty (`records/N.json`) a web ho musí číst odtud; po opravě vždy ověřit v prohlížeči, že se odpověď ukáže.

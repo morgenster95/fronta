@@ -695,13 +695,12 @@ export function dailyTick(state, theme, story, ctx = {}) {
   }
   const onLine = theme.factions.map((_, f) => state.soldiers.filter((s) => s.faction === f && s.status === 'active' && !raid.ids.has(s.id)));
   const comrade = (s, rand) => {
-    const mates = onLine[s.faction].filter((o) => o !== s && o.status === 'active');
-    if (!mates.length) return null;
-    const near = mates.filter((o) => o.sector === s.sector);
-    return pick(rand, near.length && rand() < 0.7 ? near : mates);
+    // 22. 12. (Discord #bugs): společná příhoda jen se sousedem z okolních zákopů (dřív ve 30 % s kýmkoli z celé fronty), který dnes ještě nemá zápis: příhodu pak mají v deníku oba
+    const near = s.pos ? onLine[s.faction].filter((o) => o !== s && o.status === 'active' && o.pos && Math.hypot(o.pos[0] - s.pos[0], o.pos[1] - s.pos[1]) <= MATE_RANGE && o.record.at(-1)?.[0] !== day) : [];
+    return near.length ? pick(rand, near) : null;
   };
   const foe = (s, rand) => {
-    const them = onLine[1 - s.faction]?.filter((o) => o.status === 'active') || [];
+    const them = s.pos ? (onLine[1 - s.faction] || []).filter((o) => o.status === 'active' && o.pos && Math.abs(o.pos[0] - s.pos[0]) <= FOE_RANGE && o.record.at(-1)?.[0] !== day) : []; // jen nepřítel naproti
     return them.length ? pick(rand, them) : null;
   };
   for (let i = 0; i < state.soldiers.length; i++) {
@@ -812,6 +811,7 @@ const coolFrom = (s) => (s.transferDay != null && !s.heirRole ? s.transferDay : 
 export const MOVE_COOLDOWN = 3; // změna místa u kamaráda: jednou za 3 dny (7. 12., pokyn uživatele)
 // Přesun vojáka na nejbližší volné místo vedle kamaráda (jeho handle zná každý, souhlas není potřeba). Role, XP, medaile zůstanou.
 // Vrací { ok, reason }; reason: self | notfound | side | cooldown | nofriend | full | ok.
+const MATE_RANGE = 160, FOE_RANGE = 320; // px: s kým se voják může potkat v deníku (soused v zákopu / nepřítel naproti)
 export function moveToFriend(state, theme, map, s, friend, day = state.day) {
   return moveToFriendRaw(state, theme, map, s, friend, day); // odmítnutí řeší web předem (našeptávač, lhůta, raněný); do deníku patří jen skutečný přesun
 }
@@ -822,7 +822,7 @@ export function moveToPals(state, theme, map, s, leader, day = state.day) {
 function moveToFriendRaw(state, theme, map, s, friend, day = state.day, opts = {}) {
   const h = String(friend || '').toLowerCase().replace(/^@/, '');
   const f = state.soldiers.find((o) => o.handle?.toLowerCase() === h);
-  if (!s || s.status !== 'active' || !s.pos) return { ok: false, reason: 'self' };
+  if (!s || s.status !== 'active' || !s.pos) return { ok: false, reason: 'hurt' };
   if (!f) return { ok: false, reason: 'notfound' };
   if (f.id === s.id) return { ok: false, reason: 'self' };
   if (f.faction !== s.faction) return { ok: false, reason: 'side' };
@@ -986,6 +986,7 @@ export function buildPublic(state, theme) {
       ...(s.marks?.length ? { marks: s.marks.map((m) => [m.p, m.d, m.k, m.v, m.by || '']) } : {}), // jizvy: silueta na kartě (17. 12.): [místo, den, druh, závažnost, kdo]
       treated: s.treated || 0,
       medals: s.medals || [],
+      ...(s.palsLog?.length ? { palsLog: s.palsLog } : {}), ...(s.moveRes ? { moveRes: s.moveRes } : {}), ...(s.signupRes ? { signupRes: s.signupRes } : {}), ...(s.pendingRole ? { pendingRole: s.pendingRole } : {}), // 22. 12.: výsledky žádostí z webu
       ...(s.palsRes ? { palsRes: s.palsRes } : {}), // 21. 12.: výsledek posledního příkazu družstva (ok / důvod odmítnutí), web ho ukáže hráči (žádné tiché selhání)
       ...(s.pals ? { pals: s.pals } : {}), // 19. 12.: id družstva hráčů (engine/pals.js)
       ...(!s.pals && state.pals?.cool?.[s.handle] != null && state.day - state.pals.cool[s.handle] < PALS.cooldownDays ? { palsCool: state.pals.cool[s.handle] } : {}), // 21. 12.: čerstvý odchod z družstva (lhůta 3 dny), web ji zná předem a nesliby založení, které by smyčka odmítla

@@ -639,21 +639,26 @@ async function main() {
   if (db) try {
     const owners = new Map(state.soldiers.filter((s) => s.ownerUid).map((s) => [s.ownerUid, s]));
     const since = new Date(state.profilesSyncedAt || 0);
+    const readAt = Date.now() - 180e3; // 22. 12.: další čtení začne 3 min před tímto dotazem; dřív se bral čas PO zpracování a zápis odeslaný mezitím se tiše ztratil (vše níž se vyřídí jen jednou)
     const snap = await db.collection('profiles').where('updatedAt', '>', since).get();
-    for (const d of snap.docs) {
+    for (const d of snap.docs) try { // chyba u jednoho hráče nesmí zastavit ostatní
       const s = owners.get(d.id);
       if (!s) continue;
       const p = d.data();
       if (typeof p.bio === 'string') s.bio = p.bio.slice(0, 280);
       if (['he', 'she', 'they'].includes(p.pronoun)) s.pronoun = p.pronoun;
       // změna místa u kamaráda (7. 12.): „handle:den“, platí jen pro právě běžící den nebo včerejšek; jednou za 3 dny (engine)
-      if (typeof p.moveTo === 'string' && s.status !== 'fallen' && s.moveSeen !== p.moveTo) {
+      const moveKey = p.moveN ? `${p.moveTo}#${p.moveN}` : p.moveTo;
+      if (typeof p.moveTo === 'string' && s.status !== 'fallen' && s.moveSeen !== moveKey) {
         const [fh, dS] = p.moveTo.split(':'), d = Number(dS);
-        s.moveSeen = p.moveTo; // každá žádost se vyřídí jednou a vždy dostane odpověď v deníku (úspěch i důvod odmítnutí)
-        if (d === state.day || d === state.day - 1) { const r = moveToFriend(state, theme, loadMap(theme), s, fh); console.log(`👥 přesun k kamarádovi @${s.handle} → @${fh}: ${r.reason}`); }
+        s.moveSeen = moveKey; // každá žádost se vyřídí jednou; výsledek (i odmítnutí) ukáže karta
+        const r = d === state.day || d === state.day - 1 ? moveToFriend(state, theme, loadMap(theme), s, fh) : { ok: false, reason: 'late' };
+        if (p.moveN) s.moveRes = { n: p.moveN, ok: !!r.ok, reason: r.reason, day: state.day };
+        console.log(`👥 přesun k kamarádovi @${s.handle} → @${fh}: ${r.reason}`);
       }
-      const roleKey = `${p.role}|${p.updatedAt?.toMillis?.() ?? ''}`; // 21. 12.: žádost o roli se vyřídí jednou na zápis profilu (dřív při každém běhu smyčky a starý požadavek mohl přebít pozdější změnu)
-      if (typeof p.role === 'string' && s.roleSeen !== roleKey) { s.roleSeen = roleKey; if (requestTransfer(state, s, p.role, theme)) console.log(`žádost o převelení @${s.handle} → ${p.role}`); }
+      // žádost o roli se vyřídí jednou. 22. 12.: klíč je číslo žádosti (roleN); dřív čas změny profilu, takže každý dopis nebo postoj znovu poslal i starou žádost (i u nástupce)
+      const roleKey = p.roleN ? `${p.role}#${p.roleN}` : p.role, roleOld = !p.roleN && String(s.roleSeen ?? '').split(/[|#]/)[0] === p.role;
+      if (typeof p.role === 'string' && s.roleSeen !== roleKey && !roleOld) { s.roleSeen = roleKey; if (requestTransfer(state, s, p.role, theme)) console.log(`žádost o převelení @${s.handle} → ${p.role}`); }
       // dopis domů: platí jen den, který právě běží (den války při odeslání); engine ho uplatní v příštím tahu (-15 % zásahů)
       if (Number.isInteger(p.letterDay) && p.letterDay === state.day && s.status !== 'fallen') s.letter = p.letterDay;
       // svíčka na hřbitově (12. 12.): jen úcta, platí do dalšího vydání, bez vlivu na hru
@@ -670,6 +675,7 @@ async function main() {
           console.log(`🔘 přihláška (web) PILOT @${s.handle}: ${ok ? 'ok' : 'already'}`);
         } else if (open && open.day === day) {
           const r = kind === 'RAID' ? joinRaid(state, s) : kind === 'WIRE' ? joinWiring(state, s, theme) : joinGas(state, s);
+          if (['wounded', 'captured', 'pilot', 'defendSide', 'wrongSide', 'upwind'].includes(r)) s.signupRes = { k: p.signup, r }; else delete s.signupRes; // odmítnutí ukáže karta
           console.log(`🔘 přihláška (web) ${kind} @${s.handle}: ${r}`);
         }
       }
@@ -679,20 +685,30 @@ async function main() {
         console.log(`🛡 tank (web) @${s.handle} ${p.tankWish}: ${wishTank(state, s, p.tankWish.startsWith('ON'))}`);
       }
       // družstva hráčů z webu (19. 12., Pals, engine/pals.js): „op|…:den“, každý příkaz se vyřídí jednou (otisk v `s.palsSeen`); odpověď se nepíše, web po pár minutách ukáže výsledek z veřejných dat
+      const pals = (cmd, n) => {
+        const r = palsRun(state, s.handle, cmd);
+        s.palsRes = { op: r.op, ok: !!r.ok, ...(r.ok ? {} : { reason: r.reason, ...(r.days != null ? { days: r.days } : {}) }), day: state.day, n: n ?? null };
+        console.log(`👥 pals (web) ${r.op} @${s.handle}: ${r.ok ? 'ok' : r.reason}`);
+        if (r.op === 'join' && r.ok) {
+          const pl = state.pals?.list?.find((z) => z.members.includes(s.handle));
+          if (pl && pl.leader !== s.handle) { const m = moveToPals(state, theme, loadMap(theme), s, pl.leader); if (!m.ok) s.palsRes.move = m.reason; console.log(`👥 přesun k veliteli @${s.handle} → @${pl.leader}: ${m.reason}`); }
+        }
+        if (n != null) s.palsLog = [...(s.palsLog || []), s.palsRes].slice(-12);
+      };
       if (typeof p.palsCmd === 'string' && p.palsCmd.length <= 80 && s.status !== 'fallen') {
         const seen = createHash('sha256').update(p.palsN == null ? p.palsCmd : `${p.palsCmd}#${p.palsN}`).digest('hex').slice(0, 12);
-        if (s.palsSeen !== seen) {
-          s.palsSeen = seen;
-          const r = palsRun(state, s.handle, p.palsCmd);
-          s.palsRes = { op: r.op, ok: !!r.ok, ...(r.ok ? {} : { reason: r.reason, ...(r.days != null ? { days: r.days } : {}) }), day: state.day, n: p.palsN ?? null };
-          console.log(`👥 pals (web) ${r.op} @${s.handle}: ${r.ok ? 'ok' : r.reason}`);
-          if (r.op === 'join' && r.ok) { const pl = state.pals?.list?.find((z) => z.members.includes(s.handle)); if (pl && pl.leader !== s.handle) console.log(`👥 přesun k veliteli @${s.handle} → @${pl.leader}: ${moveToPals(state, theme, loadMap(theme), s, pl.leader).reason}`); }
-        }
+        if (s.palsSeen !== seen) { s.palsSeen = seen; pals(p.palsCmd, p.palsN); }
+      }
+      // 22. 12.: fronta příkazů „číslo#příkaz:den“. Dřív bylo v profilu místo jen na jeden: kdo poslal dva během 5 minut (vyhodit dva hráče, otevřít družstvo), o první tiše přišel
+      if (Array.isArray(p.palsQ) && s.status !== 'fallen') for (const x of p.palsQ.slice(0, 12)) {
+        const m = typeof x === 'string' && x.length <= 100 && /^(\d{10,15})#(.+)$/.exec(x), n = m && Number(m[1]);
+        if (!m || n <= (s.palsN || 0)) continue;
+        s.palsN = n; pals(m[2], n);
       }
       // dobrovolník na výpravu z webu (tlačítko Volunteer), platí jen pro právě otevřenou výpravu
       if (typeof p.volunteer === 'string' && p.volunteer === state.valley?.open?.id) console.log(`⚑ výprava (web) @${s.handle}: ${volunteer(state, theme, s, 'web').reason}`);
-    }
-    state.profilesSyncedAt = new Date().toISOString();
+    } catch (e) { console.warn(`⚠ profil ${owners.get(d.id)?.handle}: ${e.message}`); }
+    state.profilesSyncedAt = new Date(readAt).toISOString();
   } catch (e) {
     console.warn('Firestore:', e.message);
   }
