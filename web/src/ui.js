@@ -472,7 +472,7 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
     }
     // rodová puška (engine/weapon.js, jen když je zapnutá a rod ji má): sprite + zářezy kills
     if (theme.weapon?.enabled && rec.weapon) {
-      fam.unshift(`<span class="dog-line weapon-line"><canvas class="weapon-cv" width="246" height="42"></canvas><span><span class="medal">Family rifle</span> handed down in the House of ${esc(rec.family)}. <b>${rec.weapon.kills}</b> ${rec.weapon.kills === 1 ? 'mark' : 'marks'} on the stock.</span></span>`);
+      fam.unshift(`<span class="dog-line weapon-line"><canvas class="weapon-cv" width="246" height="42"></canvas><span><span class="medal">Family rifle</span> handed down in the House of ${esc(rec.family)}. ${rec.weapon.kills ? `<b>${rec.weapon.kills}</b> ${rec.weapon.kills === 1 ? 'mark' : 'marks'} on the stock.` : 'No marks on the stock yet.'}</span></span>`);
     }
     $('card-scars').innerHTML = scarsHtml(rec.marks, { esc, dayLabel, nameOf: (h) => byHandle.get(h)?.name, has: (h) => byHandle.has(h), nemesis: rec.nemesis, revenges: rec.revenges });
     for (const a of $('card-scars').querySelectorAll('a[data-h]')) a.onclick = (e) => { e.preventDefault(); const sd = byHandle.get(a.dataset.h); if (sd) openSoldier(sd); };

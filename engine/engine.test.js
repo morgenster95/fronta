@@ -2154,6 +2154,12 @@ test('Rodová puška: po 5 padlých je při smrti šance 20 %, kills padlého js
   n.kills = 3; const n2 = heirOf(n, 8, sure, story);
   assert.equal(n2.weapon.base, 7, 'puška putuje dál, kills 2. držitele se připočtou (4 + 3)');
   assert.ok(n2.record.slice(n.record.length).some((e) => /family rifle/i.test(e[1])), 'zápis o zdědění pušky');
+  for (let d = 10; d < 40; d++) { // předek bez kills: puška bez zářezů, deník o zářezech mlčí
+    const z = { ...p, kills: 0, fallen: p.fallen.map((f) => ({ ...f, kills: 0 })), record: [...p.record], generation: d };
+    const zn = heirOf(z, d, sure, story);
+    assert.ok(zn.weapon && zn.weapon.base === 0);
+    assert.ok(!zn.record.slice(p.record.length).some((e) => /rifle/i.test(e[1]) && /\b(marks?|notch(es)?)\b/i.test(e[1])), 'žádné zářezy, když žádné nejsou');
+  }
   const q = s.soldiers.find((x) => x.handle === 'wgman2'); q.fallen = Array.from({ length: 2 }, () => ({ name: 'P', kills: 1 })); q.dog = { name: 'Rex', breed: 'collie', since: 1 };
   assert.equal(heirOf(q, 3, sure, story).weapon, undefined, 'po 3 padlých ještě ne');
 });

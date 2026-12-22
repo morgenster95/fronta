@@ -313,8 +313,9 @@ export function heir(s, day, theme, story, today = null) {
     const w = inheritWeapon(s, prev.kills) || dueWeapon(n, theme, day, prev.kills);
     if (w) {
       n.weapon = w;
-      if (story.weaponHeir?.length && s.weapon) addEntry(n, day, eventEntry('weaponHeir', n, day, theme, story, { prevName: prev.name }, today));
-      if (story.weaponGift?.length && !s.weapon) addEntry(n, day, eventEntry('weaponGift', n, day, theme, story, { prevName: prev.name }, today));
+      const key = s.weapon ? 'weaponHeir' : 'weaponGift';
+      const fit = (story[key] || []).filter((t) => w.base > 0 || !/\b(mark|marks|notch|notches)\b/i.test(t)); // 22. 12.: puška bez zářezů → žádná věta o zářezech
+      if (fit.length) addEntry(n, day, eventEntry(key, n, day, theme, { ...story, [key]: fit }, { prevName: prev.name }, today));
     }
   }
   return n;

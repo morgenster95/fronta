@@ -1180,3 +1180,7 @@ Hráč dřív po odeslání viděl jen místní náhled, který po zavření kar
   - Barvy sady Concordu převedené na olivovou schváleného vojáka (`tools/fix-concord-olive.py`).
   - Noviny: fáze `before` (24. 12.), `eve` (25. 12.), `day` (26. 12.), `back` (27. 12.), titulky `theme.truce.titles`; v těchto vydáních se nelosuje „News from the world“ (vůdci už mluví).
   - Sazba novin (`web/src/ui.js`, `style.css`): článek nad 420 znaků má vlastní dva sloupce přes celou šířku, čte se zleva doprava; kratší se smí zalomit (dřív `break-inside: avoid` přesunul celý článek vpravo). Číslo na začátku nemá iniciálu.
+
+### 2026-12-22: Rodová puška, kontrola před zapnutím (stále VYPNUTÁ)
+- 8 z 9 patronů, kteří by ji mohli dostat při příští smrti, má vojáka bez kills: puška by přišla s 0 zářezy a deník by mluvil o zářezech. `heir()` teď u pušky s `base` 0 vybírá jen šablony bez „mark/notch“; karta píše „No marks on the stock yet.“; ze šablony `weaponHeir` zmizelo „last week“ (nemusela to být pravda).
+- Ověřeno na kopii živého stavu (smrt 5 patronů, šance 100 %) a na kartě v prohlížeči na velikosti mobilu.
