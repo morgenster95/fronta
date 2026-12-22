@@ -900,7 +900,7 @@ async function boot() {
     if (sfx) {
       sfx.tickLoops();
       // hlahol vojáků: jen při přiblížení, střed viditelných vojáků, hlasitost podle počtu
-      if (showSprites && visibleSoldiers.length > 2) {
+      if (showSprites && visibleSoldiers.length > 2 && !truceFx?.loud) { // při písni mlčí hovor
         let sx = 0, sy = 0; for (const q of visibleSoldiers) { sx += q.x; sy += q.y; }
         sfx.murmur(sx / visibleSoldiers.length, sy / visibleSoldiers.length, visibleSoldiers.length);
       }

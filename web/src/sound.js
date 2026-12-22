@@ -282,10 +282,21 @@ export function createSound() {
     l.f1.frequency.setTargetAtTime(480 + Math.random() * 120, ctx.currentTime, 0.6); // hlasy se mění
     placeLoop(l, x, y, Math.min(0.22, 0.03 + crowd * 0.012), 2400);
   }
+  // harmonika: dva jazýčky mírně proti sobě, ostrý střed, chvění dechu
+  function harp(freq, dur, x, y, g0 = 1) {
+    if (!on || !ctx) return;
+    const t = ctx.currentTime, o = out(x, y, 0.34 * g0), end = t + dur * 0.92;
+    const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(1, t + 0.03); g.gain.setValueAtTime(0.85, Math.max(t + 0.04, end - 0.05)); g.gain.linearRampToValueAtTime(0.0001, end + 0.05);
+    const trem = ctx.createGain(); trem.gain.value = 0.82; const l = ctx.createOscillator(); l.frequency.value = 5.6; const lg = ctx.createGain(); lg.gain.value = 0.18; l.connect(lg).connect(trem.gain);
+    const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 280; const pk = ctx.createBiquadFilter(); pk.type = 'peaking'; pk.frequency.value = 1900; pk.Q.value = 0.9; pk.gain.value = 9; const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 4200;
+    g.connect(trem).connect(hp).connect(pk).connect(lp).connect(o.node);
+    for (const [type, cents, a] of [['sawtooth', -5, 0.32], ['square', 5, 0.2]]) { const v = ctx.createOscillator(); v.type = type; v.frequency.value = freq; v.detune.value = cents; const vg = ctx.createGain(); vg.gain.value = a; v.connect(vg).connect(g); v.start(t); v.stop(end + 0.1); }
+    l.start(t); l.stop(end + 0.1);
+  }
   // zpěv zákopu: jeden tón sboru = čtyři mírně rozladěné hlasy (pila) přes tři formanty samohlásky; Hegemonie hluboko, Concord výš a světleji
   function sing(f, freq, dur, x, y) {
     if (!on || !ctx || !voice(dur)) return;
-    const t = ctx.currentTime, o = out(x, y, 1.1 * (1 - place(x, y).far * 0.7)), end = t + dur;
+    const t = ctx.currentTime, o = out(x, y, 2 * (1 - place(x, y).far * 0.7)), end = t + dur;
     const mix = ctx.createGain(); mix.gain.setValueAtTime(0.0001, t); mix.gain.linearRampToValueAtTime(1, t + 0.09); mix.gain.setValueAtTime(1, Math.max(t + 0.1, end - 0.12)); mix.gain.linearRampToValueAtTime(0.0001, end + 0.12);
     for (const [hz, q, g] of f === 0 ? [[430, 5, 1], [820, 7, 0.55], [2400, 9, 0.1]] : [[620, 5, 1], [1080, 7, 0.6], [2600, 9, 0.14]]) { const b = ctx.createBiquadFilter(); b.type = 'bandpass'; b.frequency.value = hz; b.Q.value = q; const bg = ctx.createGain(); bg.gain.value = g; mix.connect(b).connect(bg).connect(o.node); }
     for (const [mul, cents, g] of [[1, -9, 0.3], [1, 7, 0.3], [1, 15, 0.22], [f === 0 ? 0.5 : 2, 4, f === 0 ? 0.35 : 0.1]]) {
@@ -331,7 +342,7 @@ export function createSound() {
   try { wanted = localStorage.getItem(KEY) === '1'; } catch {}
 
   return {
-    rifle, boom, flare, plane, truck, cart, murmur, cannon, sing, tickLoops,
+    rifle, boom, flare, plane, truck, cart, murmur, cannon, sing, harp, tickLoops,
     setView: (v) => (view = v),
     setWeather: (w) => (weather = w),
     get on() { return on; },

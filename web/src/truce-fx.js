@@ -18,9 +18,15 @@ export const SONGS = [
   { base: 147, beat: 0.5, notes: [[7, 2], [4, 1], [7, 2], [4, 1], [9, 1], [7, 1], [4, 1], [2, 3], [4, 2], [5, 1], [7, 2], [9, 1], [7, 3], [null, 1], [12, 2], [9, 1], [12, 2], [9, 1], [7, 1], [9, 1], [7, 1], [4, 3], [2, 2], [4, 1], [5, 1], [4, 1], [2, 1], [0, 3], [null, 1]] },
 ];
 const SINGERS = /^[a-z]+(_machinegunner|_sapper|_signaller)?$/;
-const PAUSE = 5; // s ticha, než odpoví druhá strana
+const PAUSE = 2.5; // s ticha, než odpoví druhá strana
 for (const s of SONGS) { let b = 0; s.at = s.notes.map(([n, d]) => { const o = { n, t: b * s.beat, d: d * s.beat }; b += d; return o; }); s.len = b * s.beat; }
-const CYCLE = SONGS[0].len + SONGS[1].len + PAUSE * 2;
+// Harmonika: vlastní veselá písnička A A' B A' (16 taktů), pod ní akordy C, F, G po taktech
+const HARP = { base: 523.25, beat: 0.33, notes: (() => {
+  const A = [[4, 1], [5, 1], [7, 2], [7, 1], [9, 1], [7, 2], [4, 2], [5, 1], [4, 1], [2, 4]], A2 = [[4, 1], [5, 1], [7, 2], [7, 1], [9, 1], [12, 2], [9, 1], [7, 1], [4, 1], [2, 1], [0, 4]], B = [[9, 2], [9, 1], [12, 1], [11, 1], [9, 1], [7, 2], [5, 2], [5, 1], [9, 1], [7, 4]];
+  return [...A, ...A2, ...B, ...A2]; })(), chords: 'CCCGCFGCFGFGCFGC' };
+const CHORD = { C: [-12, -8, -5], F: [-7, -3, 0], G: [-5, -1, 2] };
+{ let b = 0; HARP.at = HARP.notes.map(([n, d]) => { const o = { n, t: b * HARP.beat, d: d * HARP.beat }; b += d; return o; }); HARP.len = b * HARP.beat; for (let k = 0; k < b; k += 2) HARP.at.push({ chord: CHORD[HARP.chords[k >> 2]], t: k * HARP.beat, d: HARP.beat * (k % 4 ? 0.7 : 1.3) }); HARP.at.sort((p, q) => p.t - q.t); }
+export { HARP };
 
 export function initTruce({ world, anchor, map, theme, anims, openX0, openX1, soldiers = [], avoid = [], stage = 0 }) {
   const S = map.tile;
@@ -98,14 +104,28 @@ export function initTruce({ world, anchor, map, theme, anims, openX0, openX1, so
     if (c.name === 'smoking' && left === c.inN && c.puff !== c.t0) { c.puff = c.t0; for (let q = 0; q < 4; q++) puffs.push({ x: a.x + (a.dir === 'east' ? 3 : -3), y: a.y - 22, vx: (a.dir === 'east' ? 1 : -1) * (2 + q), vy: -4 - q * 1.5, t0: t + q * 0.12 }); }
   }
   // zpěv v zákopech: kdo je na řadě, určuje čas; zpívají skuteční vojáci v první linii (přes s.fidget v life.js, takže se po písni vrátí ke zbrani)
-  const notes = []; let heard = null;
-  const rowY = [fh, fc].map((a) => a.reduce((q, s) => q + s.y, 0) / Math.max(1, a.length));
+  const notes = []; let heard = null, turn = null, harp = null;
+  const rowAt = (f, x) => { const a = f ? fc : fh; let m = a[0]; for (const s of a) if (Math.abs(s.x - x) < Math.abs(m.x - x)) m = s; return m?.y ?? 0; };
+  function playHarp(t, view, sfx) { // harmonika hraje, jen když je její skupina v záběru; sbor pak mlčí, ať je písnička slyšet
+    const g = view && view.x1 - view.x0 < 900 && groups.find((q) => q.kind === 'music' && q.x > view.x0 && q.x < view.x1 && q.y > view.y0 && q.y < view.y1);
+    if (!g) { harp = null; return false; }
+    if (!harp || harp.g !== g || t > harp.t0 + HARP.len + 2) harp = { g, t0: t + 0.3, i: 0 };
+    while (harp.i < HARP.at.length && t >= harp.t0 + HARP.at[harp.i].t) {
+      const n = HARP.at[harp.i++]; if (t - harp.t0 - n.t > 0.25) continue;
+      if (n.chord) for (const c of n.chord) sfx?.harp?.(HARP.base * 2 ** (c / 12), n.d, g.x, g.y, 0.28); else { sfx?.harp?.(HARP.base * 2 ** (n.n / 12), n.d, g.x, g.y, 1); if (harp.i % 3 === 0) notes.push({ x: g.x + (harp.i % 2 ? -18 : 14), y: g.y - 24, t0: t, two: harp.i % 4 === 0 }); }
+    }
+    return true;
+  }
   function sing(now, t, view, men2, sfx) {
-    let q = t % CYCLE, f = 0; if (q >= SONGS[0].len + PAUSE) { q -= SONGS[0].len + PAUSE; f = 1; }
-    const song = SONGS[f]; api.singing = q < song.len ? f : null;
-    if (q >= song.len) return;
-    const i = song.at.findIndex((n) => q >= n.t && q < n.t + n.d), n = song.at[i], id = `${Math.floor(t / CYCLE)}:${f}:${i}`;
-    if (view && n?.n != null && heard !== id) { heard = id; if (q - n.t < 0.25) sfx?.sing?.(f, song.base * 2 ** (n.n / 12), n.d, (view.x0 + view.x1) / 2, rowY[f]); }
+    const cx = view ? (view.x0 + view.x1) / 2 : 0, cy = view ? (view.y0 + view.y1) / 2 : 0;
+    const harpOn = playHarp(t, view, sfx); api.loud = harpOn;
+    if (!turn) { if (!view) return; turn = { f: Math.abs(rowAt(1, cx) - cy) < Math.abs(rowAt(0, cx) - cy) ? 1 : 0, t0: t + 1, k: 0 }; } // první zpívá zákop, na který se hráč dívá
+    if (t > turn.t0 + SONGS[turn.f].len + PAUSE) turn = { f: 1 - turn.f, t0: t, k: turn.k + 1 };
+    const f = turn.f, song = SONGS[f], q = t - turn.t0; api.singing = q >= 0 && q < song.len ? f : null;
+    if (api.singing == null) return;
+    api.loud = true;
+    const i = song.at.findIndex((n) => q >= n.t && q < n.t + n.d), n = song.at[i], id = `${turn.k}:${i}`;
+    if (view && !harpOn && n?.n != null && heard !== id) { heard = id; if (q - n.t < 0.25) sfx?.sing?.(f, song.base * 2 ** (n.n / 12), n.d, cx, rowAt(f, cx)); }
     if (!men2) return;
     for (const s of men2) {
       if (s.faction !== f || s.slot?.line !== 'front' || s.fidget || s.action || s.stroll || s.wounded || s.onWire || s.nest || h32(s.x, s.y) % 10 > 8) continue;
@@ -132,7 +152,11 @@ export function initTruce({ world, anchor, map, theme, anims, openX0, openX1, so
       }
       if (g.goalT > 0 && t - g.goalT > 3.2 && t - g.goalT < 4.4) { b.vx = (g.x - b.x) * 1.4; b.vy = (g.y - b.y) * 1.4; }
       g.ballG.x = Math.round(b.x); g.ballG.y = Math.round(b.y); g.ballG.zIndex = b.y + 0.5;
-      g.chase = [0, 1].map((f) => actors.filter((a) => a.role === 'play' && a.g === g && a.f === f).sort((p, q) => Math.hypot(b.x - p.x, b.y - p.y) - Math.hypot(b.x - q.x, b.y - q.y))[0]);
+      g.chase = [0, 1].map((f) => { // za míčem jde jeden z týmu; vystřídá ho jen o dost bližší spoluhráč
+        const dist = (a) => Math.hypot(b.x - a.x, b.y - a.y), team = actors.filter((a) => a.role === 'play' && a.g === g && a.f === f), cur = g.chase?.[f], best = team.reduce((p, q) => (dist(q) < dist(p) ? q : p));
+        if (cur && (t - cur.kickT < KICK || t - (cur.chaseT || 0) < 1.5 || dist(best) > dist(cur) - 14)) return cur;
+        if (cur) cur.think = 0; best.chaseT = t; return best;
+      });
     }
     for (const a of actors) {
       if (a.role !== 'play') perform(a, t);
@@ -145,14 +169,24 @@ export function initTruce({ world, anchor, map, theme, anims, openX0, openX1, so
         } else if (party) { a.clip ||= { name: 'cheer' }; const q = Math.floor((t - g.goalT) * FPS); show(a, 'cheer', dir, q < 3 ? q : 3 + ((q - 3) % 6)); }
         else {
           a.clip = null;
+          // klidný pohyb: cíl drží, rozběhne se až od 8 px a stojí, dokud nemusí; otočí se nejvýš 1× za 0,7 s (dřív se stavy střídaly po snímcích a postavy blikaly)
           const mine = g.chase[a.f] === a && t - g.goalT > 4.4;
-          const tx = mine ? b.x - to * REACH : a.hx + (b.x - g.x) * 0.4, ty = mine ? b.y : a.hy + (b.y - g.y) * 0.25;
-          let dx = tx - a.x, dy = ty - a.y; const d = Math.hypot(dx, dy);
-          if (mine && d < 3 && Math.hypot(b.vx, b.vy) < 26 && t > a.cool) { a.kickT = t; a.hit = false; a.cool = t + 1.6 + (h32(a.seed, a.n) % 10) / 10; }
-          else if (d > 2) { const sp = Math.min(d / dt, mine ? 30 : 14); a.x += (dx / d) * sp * dt; a.y += (dy / d) * sp * dt; show(a, 'jog', dx >= 0 ? 'east' : 'west', Math.floor((t + a.ph) * (mine ? 11 : 8)) % 8); }
-          else if (Math.floor(t / 2 + a.ph * 3) % 2) show(a, 'jog', dir, Math.floor((t + a.ph) * 6) % 8); else show(a, 'rest', dir, Math.floor(t * 1.5 + a.ph * 3) % 3);
-          // dva hráči nestojí v sobě
-          for (const o of actors) if (o !== a && o.g === g && o.role === 'play') { const ox = a.x - o.x, oy = a.y - o.y, od = Math.hypot(ox, oy) || 1; if (od < 18) { a.x += (ox / od) * 14 * dt; a.y += ((oy / od) || 1) * 14 * dt; } }
+          if (mine) { a.tx = b.x - to * REACH; a.ty = b.y; }
+          else if (!(t < a.think)) {
+            a.think = t + 1.6 + (h32(a.seed, a.n++) % 12) / 10; a.tx = a.hx + (b.x - g.x) * 0.4; a.ty = a.hy + (b.y - g.y) * 0.25;
+            for (const o of actors) if (o !== a && o.g === g && o.role === 'play') { const ox = a.tx - (o.tx ?? o.x), oy = a.ty - (o.ty ?? o.y); if (Math.abs(ox) < 20 && Math.abs(oy) < 14) a.ty += oy >= 0 ? 14 - oy : -14 - oy; } // místo pro sebe
+          }
+          const dx = a.tx - a.x, dy = a.ty - a.y, d = Math.hypot(dx, dy);
+          if (mine && d < 3 && Math.hypot(b.vx, b.vy) < 26 && t > a.cool) { a.run = false; a.face = dir; a.faceT = t; a.kickT = t; a.hit = false; a.cool = t + 1.6 + (h32(a.seed, a.n) % 10) / 10; show(a, 'kick', dir, 0); }
+          else {
+            if (a.run ? d < 1.5 && t - a.runT > 0.35 : d > 8 && t - (a.runT || -9) > 0.6) { a.run = !a.run; a.runT = t; }
+            if (a.run) {
+              const v = Math.min(d / dt, mine ? 32 : 18), want = dx >= 0 ? 'east' : 'west';
+              if (want !== a.face && Math.abs(dx) > 6 && t - (a.faceT || -9) > 0.7) { a.face = want; a.faceT = t; }
+              if (d > 0.1) { a.x += (dx / d) * v * dt; a.y += (dy / d) * v * dt; }
+              show(a, 'jog', a.face || dir, Math.floor((t - a.runT) * (mine ? 11 : 8)) % 8);
+            } else show(a, 'rest', a.face || dir, Math.floor(t * 1.5 + a.ph * 3) % 3);
+          }
         }
       }
       a.sp.x = Math.round(a.x); a.sp.y = Math.round(a.y); a.sp.zIndex = a.y;
@@ -167,6 +201,6 @@ export function initTruce({ world, anchor, map, theme, anims, openX0, openX1, so
     }
     for (let i = puffs.length - 1; i >= 0; i--) { const p = puffs[i], q = t - p.t0; if (q > 1.6) { puffs.splice(i, 1); continue; } if (q < 0) continue; const s = q < 0.5 ? 1 : 2; smoke.rect(Math.round(p.x + p.vx * q), Math.round(p.y + p.vy * q), s, s).fill({ color: 0xc4b8a0, alpha: 0.7 * (1 - q / 1.6) }); }
   }
-  const api = { update, groups, actors, singing: null };
+  const api = { update, groups, actors, singing: null, loud: false };
   return api;
 }
