@@ -1400,7 +1400,7 @@
     "newsHead": "A pilot takes the air",
     "downHead": "Plane down"
   },
-  "weapon": { "enabled": true, "needFallen": 1, "chance": 0.2 },
+  "weapon": { "enabled": true, "needFallen": 1, "chance": 0.2, "memoryChance": 0.15 },
   "dog": {
     "storyChance": 0.3,
     "breeds": [

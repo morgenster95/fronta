@@ -1,6 +1,7 @@
 // Stav světa (soupiska) a jeho změny: komentář → narukování, kód → převzetí, denní tah, export statických dat pro web.
 
 import { silentTick, truceTickPhase } from './truce.js';
+import { weaponStories } from './weapon.js';
 import { palsFallen, leaveForSwitch, publicPals, PALS } from './pals.js';
 import { PARTS, partFromText, pickPart } from './parts.js';
 import { promoteTick, leadText } from './ranks.js';
@@ -723,6 +724,7 @@ export function dailyTick(state, theme, story, ctx = {}) {
     const sctx = { active: active.has(s.id), danger, weather, events, comrade, foe, today, recover, battle: !!theme.battle };
     for (const text of tickSoldier(s, day, theme, story, sctx)) addEntry(s, day, text);
   }
+  for (const [s, text] of weaponStories(state, theme, story, day, today)) addEntry(s, day, text); // rodová puška: vzpomínka na předka, který ji nosil
   dogStories(state, theme, story, day, today); // příběhy psů (Trench Dog): jen vojáci se psem
   awardHouseBadges(state, theme); // odznaky rodu (zůstávají v rodu)
   awardServiceMedals(state, theme); // medaile za čas na frontě (14 / 30 / 60 dní), osobní

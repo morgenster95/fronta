@@ -315,7 +315,7 @@ export function heir(s, day, theme, story, today = null) {
     if (w) {
       n.weapon = w;
       const key = s.weapon ? 'weaponHeir' : 'weaponGift';
-      const fit = (story[key] || []).filter((t) => w.base > 0 || !/\b(mark|marks|notch|notches)\b/i.test(t)); // 22. 12.: puška bez zářezů → žádná věta o zářezech
+      const fit = (story[key] || []).filter((t) => w.base > 1 || !/\b(mark|marks|notch|notches)\b/i.test(t)); // 22. 12.: puška bez zářezů → žádná věta o zářezech
       if (fit.length) addEntry(n, day, eventEntry(key, n, day, theme, { ...story, [key]: fit }, { prevName: prev.name }, today));
     }
   }

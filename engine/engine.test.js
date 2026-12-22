@@ -2128,7 +2128,7 @@ test('zimní závod o zásoby: bedny = noví vojáci, na konci bonus na týden, 
   assert.equal(Wn.winterDie(s, theme, h, day), 1, 'začíná další den');
 });
 
-import { dueWeapon, inheritWeapon, weaponKills } from './weapon.js';
+import { dueWeapon, inheritWeapon, weaponKills, weaponStories } from './weapon.js';
 test('Rodová puška: při každé smrti šance 20 %, kills padlého jsou odkaz, zdědí se', () => {
   assert.equal(theme.weapon.needFallen, 1, 'losuje se už od první smrti (uživatel 22. 12.)');
   {
@@ -2166,6 +2166,14 @@ test('Rodová puška: při každé smrti šance 20 %, kills padlého jsou odkaz,
     const zn = heirOf(z, d, sure, story);
     assert.ok(zn.weapon && zn.weapon.base === 0);
     assert.ok(!zn.record.slice(p.record.length).some((e) => /rifle/i.test(e[1]) && /\b(marks?|notch(es)?)\b/i.test(e[1])), 'žádné zářezy, když žádné nejsou');
+  }
+  { // vzpomínky: jen na toho, kdo pušku opravdu nosil; žádná nevyplněná proměnná; zářezy a den podle historie rodu
+    const all = { ...sure, weapon: { ...sure.weapon, memoryChance: 1 } }, st = { soldiers: [n2] }, names = new Set(n2.fallen.slice(n2.weapon.from).map((x) => `${x.first} ${n2.family}`)), txt = new Set();
+    assert.equal(names.size, 2, 'pušku nosili dva padlí');
+    for (const status of ['active', 'wounded']) for (let d = 20; d < 220; d++) { n2.status = status; const [[, t]] = weaponStories(st, all, story, d); txt.add(t);
+      assert.ok(!/[{}]|undefined|null/.test(t), t); assert.ok([...names].some((x) => t.includes(x)), t); assert.ok(!/\bP\d\b/.test(t), 'předek, který pušku nenosil'); }
+    n2.status = 'active'; assert.ok(txt.size > 25, `rozmanitost ${txt.size}`);
+    assert.equal(weaponStories(st, all, story, n2.enlisted).length, 0, 'v den převzetí žádná vzpomínka');
   }
   const q = s.soldiers.find((x) => x.handle === 'wgman2'); q.fallen = Array.from({ length: 2 }, () => ({ name: 'P', kills: 1 })); q.dog = { name: 'Rex', breed: 'collie', since: 1 };
   assert.equal(heirOf(q, 3, sure, story).weapon, undefined, 'po 3 padlých ještě ne');

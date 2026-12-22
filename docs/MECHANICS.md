@@ -1202,3 +1202,6 @@ Hráč dřív po odeslání viděl jen místní náhled, který po zavření kar
 
 ## 2026-12-22: Rodová puška při KAŽDÉ smrti (NASAZENO, oprava pro uživatele)
 `theme.weapon.needFallen` 5 → 1: patron se psem má při každé smrti svého vojáka, už od první, šanci 20 %, že nástupce dostane jeho pušku. Podmínka 5 padlých byla omyl (starší zápisy výše neplatí). Kdo pušku má, dědí ji dál vždy. Dvě šablony deníku upravené (nemluví o více předcích). Nikdo ji zatím nedostal, první losování v novinách 23. 12.
+
+## 2026-12-22: Rodová puška, vzpomínky na předky (NASAZENO, nápad uživatele)
+Živý držitel pušky má každý den šanci 15 % (`theme.weapon.memoryChance`, asi jednou týdně) na zápis, ve kterém si s puškou vzpomene na předka (`weaponStories` v `engine/weapon.js`, 21 šablon `weaponMemory*` ve `story.json`: obecné, zářezy předka, den jeho smrti, dva předci, raněný). Vzpomíná jen na toho, kdo pušku opravdu nosil (`weapon.from`); jméno, den i počet zářezů jsou z historie rodu. Ne v den převzetí.

@@ -5093,6 +5093,37 @@
     "The squad kept the family rifle for {name}. It still smells of oil and {prevName}'s tobacco. {name} slung it over {his} shoulder.",
     "{name} was handed the family rifle after {prevName} fell. Nobody said it, but everyone knew: the rifle goes on."
   ],
+  "weaponMemory": [
+    "{name} cleaned the family rifle by candlelight and thought of {prev}, who had done the same job with the same rifle.",
+    "The stock of the family rifle is worn where {prev} used to hold it. {name}'s hand fits the same spot.",
+    "{name} talked to the family rifle tonight, very quietly. The words were for {prev}.",
+    "On watch, {name} held the family rifle close and wondered what {prev} thought about on nights like this.",
+    "A new man asked whose rifle it was. {name} said, \"{prev}'s.\" Then, after a moment: \"And mine.\"",
+    "The bolt of the family rifle stuck. {name} worked it slowly with both hands and asked {prev} for a little help. It opened.",
+    "{name} wrote home tonight: \"I still have {prev}'s rifle. I am looking after it.\"",
+    "{name} could not sleep. The family rifle lay under the blanket, the way you would keep something that belonged to {prev}.",
+    "Someone offered {name} a newer rifle. {name} said no. {prev} carried this one.",
+    "{name} wiped the mud off the family rifle before wiping {his} own face. {prev} would have understood."
+  ],
+  "weaponMemoryKills": [
+    "{name} ran a thumb over the marks on the family rifle. {pmarks} {prev}'s. {name} knows exactly where they are.",
+    "A friend asked about the marks on the family rifle. \"{pmarks} {prev}'s,\" said {name}, and did not say more.",
+    "{name} counted the marks on the family rifle again. {pmarks} {prev}'s. {name} wondered if {prev} counted them too."
+  ],
+  "weaponMemoryDay": [
+    "{name} thought about Day {pday}, when {prev} fell. The rifle was there. It is still here.",
+    "{prev} fell on Day {pday}. {name} said the name out loud once, put a hand on the family rifle and went back to work.",
+    "{name} asked an old hand about Day {pday}, the day {prev} fell. He told what he knew. {name} held the rifle the whole time."
+  ],
+  "weaponMemoryTwo": [
+    "{prev} carried this rifle. So did {prev2}. {name} thinks of them both when the trench gets quiet.",
+    "{name} said two names before going on watch: {prev} and {prev2}. Then {he} picked up the rifle they both carried."
+  ],
+  "weaponMemoryWard": [
+    "The family rifle leans right beside {name}. An orderly wanted to take it away. {name} said it was {prev}'s, and the orderly left it there.",
+    "{name} asked for the family rifle before asking for water. \"It was {prev}'s,\" {he} told the medic.",
+    "Lying still, {name} looked at the family rifle and thought of {prev}. \"Not yet,\" {he} told it."
+  ],
   "weaponMark": [
     "{name} cut a new mark into the stock of the family rifle. One more for {target}.",
     "Another notch on the family rifle tonight. {name} cut it slowly, in the light of a candle stub.",

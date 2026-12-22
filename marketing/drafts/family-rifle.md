@@ -19,6 +19,9 @@ Every enemy your family's rifle has killed is a mark cut into the wood. It start
 
 There are four different stocks on each side. The front picks one for your family, and it stays the same for good.
 
+**The rifle in the diary**
+Your diary tells the day the rifle came to you, and every new mark you cut. And now and then, about once a week, your soldier holds it and remembers someone from your own family who carried it before: the real name, the day they fell, the marks they left.
+
 **What it does not do**
 It does not shoot straighter. It does not keep anyone alive. It is a story, not an advantage, and the war stays the same for everyone.
 
@@ -33,7 +36,7 @@ One falls. The next one steps up.
 
 Family rifles have arrived on the front.
 
-When a soldier falls, the squad may save his rifle and hand it to the next in the family. Every kill is a mark in the wood. The next soldier carries all of them, and adds his own.
+When a soldier falls, the squad may save his rifle and hand it to the next in the family. Every kill is a mark in the wood. The next soldier carries all of them, and adds his own. And some nights, in his diary, he remembers the one who held it before.
 
 It does not shoot straighter. It only remembers.
 
