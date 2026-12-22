@@ -4,6 +4,7 @@ import { off } from './cinema.js';
 import { loadImage } from './assets.js';
 import { drawWeapon } from './weapon-art.js';
 import cratesSrc from '../../art/cine/prop_crates_s.png';
+import knifeSrc from '../../art/cine/knife_hand.png';
 import bunkSrc from '../../art/cine/prop_bunk.png';
 import rackSrc from '../../art/cine/prop_rifle_rack.png';
 
@@ -26,7 +27,7 @@ export async function makeRifleScenes() {
   const img = async (s) => toC(await loadImage(s));
   const anim = (n, k) => Promise.all([...Array(k).keys()].map((i) => img(`/assets/soldiers/hegemony@${n}_${i}.png`)));
   const [hatE, hatW, talkW, talkE, jogW, pointE, idleS] = await Promise.all([anim('hat_east', 9), anim('hat_west', 9), anim('talk_west', 9), anim('talk_east', 9), anim('jog_west', 8), anim('point_east', 9), anim('idle_south', 4)]);
-  const [dog, cross, crates, bunk, rack] = await Promise.all([img('/assets/props/dog_shepherd_sit.png'), img('/assets/graves/heg_cross1.png'), img(cratesSrc), img(bunkSrc), img(rackSrc)]);
+  const [dog, cross, crates, bunk, rack, knife] = await Promise.all([img('/assets/props/dog_shepherd_sit.png'), img('/assets/graves/heg_cross1.png'), img(cratesSrc), img(bunkSrc), img(rackSrc), img(knifeSrc)]);
   const feet = new Map();
   const put = (c, cx, foot, flip = false) => {
     if (!feet.has(c)) feet.set(c, footOf(c));
@@ -70,19 +71,9 @@ export async function makeRifleScenes() {
       const [tx, ty] = S[Math.min(S.length - 1, done)], wob = Math.floor(t * 9) % 2, away = Math.max(0, k - 1) * 60, X = gx + tx + away, Y = gy + ty + wob + away;
       // hobliny
       for (let i = 0; i < 7; i++) { const a = (t * 1.3 + i / 7) % 1; if (k < 1) px(i % 2 ? P.gold : P.fire, X - 3 - a * 9 + i, Y + 2 + a * a * 34, 2, 1); }
-      // nůž: čepel od hrotu šikmo vpravo dolů, střenka, pěst v rukavici a rukáv kabátu
-      for (let i = 0; i < 20; i++) { const w = i < 7 ? 1 + (i >> 1) : 5; px(P.ink, X + i, Y + i - 1, 1, w + 2); px(P.grey, X + i, Y + i, 1, w); px(P.white, X + i, Y + i, 1, 1); }
-      for (let i = 20; i < 24; i++) { px(P.ink, X + i, Y + i - 3, 1, 11); px(P.gold, X + i, Y + i - 2, 1, 2); px(P.steel, X + i, Y + i, 1, 6); }
-      // rukavice a rukáv: v osách nože (a = podél čepele, b = kolmo), zaoblená pěst se čtyřmi prsty a palcem
-      for (let yy = 8; yy < 110; yy++) for (let xx = 8; xx < 110; xx++) {
-        const a = (xx + yy) / 2 - 2, q = (yy - xx) / 2; let c = null;
-        if (a > 21 && a < 26 && Math.abs(q - 1) < 3.5) c = Math.abs(q - 1) > 2.6 ? P.ink : q < 0 ? P.fire : P.rust;
-        if (a >= 25 && a < 47) { const f = Math.floor((a - 25) / 5.5), u = ((a - 25) % 5.5) / 5.5, r = 9.5 + 1.8 * Math.sin(u * 3.14) - (f === 3 ? 1.5 : 0); if (q > -r + 1 && q < 9) c = q < -r + 2 || q > 8 ? P.ink : (u < 0.13 && q < 3) ? P.ink : q < -5 ? P.bone : by(xx, yy) < (q + 7) / 15 ? P.mud3 : P.sand; }
-        if (a >= 27 && a < 40 && Math.abs(q - 5) < 3.4) c = Math.abs(q - 5) > 2.4 || a < 28 ? P.ink : q < 5 ? P.bone : P.sand;
-        if (a >= 46 && a < 51 && Math.abs(q) < 12) c = Math.abs(q) > 11 || a < 47 ? P.ink : q < -4 ? P.sand : P.mud2;
-        if (a >= 51 && Math.abs(q) < 15 + (a - 51) * 0.1) c = Math.abs(q) > 14 + (a - 51) * 0.1 || a < 52 ? P.ink : by(xx, yy) < (q + 13) / 24 + 0.12 * Math.sin(a / 5) ? '#3f474b' : q < -9 ? P.grey : P.steel;
-        if (c) px(c, X + xx, Y + yy);
-      }
+      // nůž s rukou z PixelLabu (art/cine/knife_hand.png, tools/knife-hand.py), hrot v zářezu, pod ním krátký stín
+      g.save(); g.filter = 'brightness(0)'; g.globalAlpha = 0.45; g.drawImage(knife, X + 2, Y + 5); g.restore();
+      g.drawImage(knife, X - 1, Y - 1);
     }
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const d = Math.hypot((x - 60) / 92, (y - 112) / 135); if (d > 0.85 && by(x, y) < (d - 0.85) * (day ? 1.2 : 2.4)) px(P.ink, x, y); }
   };

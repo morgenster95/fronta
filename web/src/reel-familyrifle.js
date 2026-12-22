@@ -86,7 +86,7 @@ export async function startFamilyRifleReel({ cam, life, soldiers, tex, anims }) 
     } else film = false;
     S.art.style.opacity = film ? 1 : 0;
     // nájezd kamery na kreslenou scénu (celé plátno se zvětší najednou, všechny pixely zůstanou stejně velké): [měřítko, střed x, střed y]
-    const Z = t < KEEP ? [2.0 + 0.3 * ease(u(t, CUT, FALL)), 54, 112] : t < HEIR ? [1.4 + 0.12 * u(t, KEEP, HEIR), 67, 128] : t < COUNT ? [1.0 + 0.16 * ease(u(t, HEIR, COUNT)), 67, 128] : [2.1 + 0.25 * ease(u(t, COUNT, LAST)), 54, 112];
+    const Z = t < KEEP ? [1.75 + 0.2 * ease(u(t, CUT, FALL)), 65, 116] : t < HEIR ? [1.4 + 0.12 * u(t, KEEP, HEIR), 67, 128] : t < COUNT ? [1.0 + 0.16 * ease(u(t, HEIR, COUNT)), 67, 128] : [1.8 + 0.2 * ease(u(t, COUNT, LAST)), 65, 116];
     const lim = (Z[0] - 1) * 50, cl = (v) => Math.max(-lim, Math.min(lim, v)); // plátno vždy kryje celý obraz
     if (film) S.art.style.transform = `translate(${cl((67.5 - Z[1]) / 135 * 100 * Z[0]).toFixed(2)}%, ${cl((108 - Z[2]) / 240 * 100 * Z[0]).toFixed(2)}%) scale(${Z[0].toFixed(3)})`;
     // mapa: noc, stejné místo; po smrti pomalý odjezd nahoru; na konci svítání

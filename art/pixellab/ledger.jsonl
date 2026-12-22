@@ -480,3 +480,4 @@
 {"time": "2026-12-22T10:01:08Z", "character": "dc3ddbe4-b5a4-4de5-b05d-fd89d36197cb", "name": "tr_whistle", "direction": "south", "group": "9edfc1df-255c-4ea6-8551-cdd6aad4ac88", "cost": 1, "error": null}
 {"time": "2026-12-22T10:15:58Z", "character": "2ee9db43-cb50-4e01-b3d3-1d34ea29cdf4", "name": "tr_sing", "direction": "south", "group": "e9b490c3-3edb-4726-ac1b-90c69fbdc94e", "cost": 1, "error": null}
 {"time": "2026-12-22T10:16:01Z", "character": "950a1f6d-d64b-488b-a833-e5571cc9bb26", "name": "tr_sing", "direction": "south", "group": "d6004adc-4637-4a59-8cb2-cadd26a1658c", "cost": 1, "error": null}
+{"kind": "img", "name": "knife_hand_a", "w": 128, "h": 128, "job": "d3608d3d-9ec4-4352-89d9-703b219dc4e2", "at": "2026-12-22T15:54:03Z", "desc": "sprite sheet of 4 separate variants in a strict grid of 2 columns and 2 rows, each cell exactly 64 pixels by 64 pixels, clear empty space between them. Each cell shows the same subject: a soldier's ba"}
