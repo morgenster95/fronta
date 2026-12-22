@@ -424,9 +424,9 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
     $('card-transfer').onclick = () => openTransfer(s, rec);
     $('card-move').onclick = () => openMove(s, rec);
     $('card-tank').onclick = () => openTank(s, rec);
-    $('card-pals').onclick = () => { if (!$('card-pals-box').hidden) { closePals(); return; } $('card-pals').classList.add('on'); openPals({ s, roster, soldiers, box: $('card-pals-box'), onClose: closePals, esc, toast, signInAsOwner, sendPals, drawSprite: (cv, handle) => { const so = soldiers.find((x) => x.handle === handle); if (!so) return; const t = (so.tex ?? tex[theme.factions[so.faction].sprite])?.south; const f = t?.frame, src = t?.source?.resource; if (!src || !f) return; const c = cv.getContext('2d', { willReadFrequently: true }); c.imageSmoothingEnabled = false; c.clearRect(0, 0, 32, 32); c.drawImage(src, f.x, f.y, f.width, f.height, t.trim?.x ?? 0, t.trim?.y ?? 0, f.width, f.height); const d = c.getImageData(0, 0, 32, 32).data; let x0 = 32, x1 = -1, y1 = -1; for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) if (d[(y * 32 + x) * 4 + 3] > 20) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y > y1) y1 = y; } if (y1 < 0) return; const im = c.getImageData(0, 0, 32, 32); c.clearRect(0, 0, 32, 32); c.putImageData(im, Math.round(16 - (x0 + x1) / 2), 30 - y1); } }); };
+    $('card-pals').onclick = () => { if (!$('card-pals-box').hidden) { closePals(); return; } $('card-pals').classList.add('on'); openPals({ s, roster, soldiers, box: $('card-pals-box'), onClose: closePals, esc, toast, signInAsOwner, sendPals, results: rec.palsLog || [], refresh: () => freshRecord(s.handle), drawSprite: (cv, handle) => { const so = soldiers.find((x) => x.handle === handle); if (!so) return; const t = (so.tex ?? tex[theme.factions[so.faction].sprite])?.south; const f = t?.frame, src = t?.source?.resource; if (!src || !f) return; const c = cv.getContext('2d', { willReadFrequently: true }); c.imageSmoothingEnabled = false; c.clearRect(0, 0, 32, 32); c.drawImage(src, f.x, f.y, f.width, f.height, t.trim?.x ?? 0, t.trim?.y ?? 0, f.width, f.height); const d = c.getImageData(0, 0, 32, 32).data; let x0 = 32, x1 = -1, y1 = -1; for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) if (d[(y * 32 + x) * 4 + 3] > 20) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y > y1) y1 = y; } if (y1 < 0) return; const im = c.getImageData(0, 0, 32, 32); c.clearRect(0, 0, 32, 32); c.putImageData(im, Math.round(16 - (x0 + x1) / 2), 30 - y1); } }); };
     drawPortrait(s, rec.frame); // rámeček patrona je ve shardu (načte se s kartou)
-    $('card-tank').textContent = tankWished(s, rec) ? 'Tank seat requested \u2713' : 'Request a tank seat';
+    $('card-tank').textContent = tankWished(s, rec) ? '\u2715 Cancel tank request' : 'Request a tank seat';
     $('card-unit').textContent = rec.lead ? `${rec.unit} · ${rec.lead}` : rec.unit; // 11. 12.: „leads the 2nd Squad“
     $('card-sector').textContent = `${rec.sector} · ${theme.lines[rec.line] ?? rec.line}`;
     $('card-enlisted').textContent = dayLabel(rec.enlisted);
@@ -672,6 +672,13 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
           toast('Signed up. Your name reaches the sergeant within a few minutes. Results in the Trench Gazette at 13:00 UTC.');
         };
         SU.appendChild(b);
+        loadRecord(s.handle).then((rec) => { // 22. 12.: smyčka přihlášku odmítla → karta to řekne, netvrdí dál, že je na seznamu
+          if (rec?.signupRes?.k !== `${kind}:${day}` || (roster.signed?.[kind] || []).includes(s.handle)) return;
+          done = false; label(); try { localStorage.removeItem(key); } catch { /* bez úložiště */ }
+          const p = document.createElement('p'); p.className = 'muted';
+          p.textContent = `Your sign-up was refused. ${{ wounded: 'Wounded soldiers stay with the medics.', captured: 'Your soldier is a prisoner.', pilot: 'Pilots and tank crews do not go.', defendSide: 'The other side attacks tonight.' }[rec.signupRes.r] || 'This call is not for your side.'}`;
+          b.after(p);
+        }).catch(() => {});
       }
     }
     // kdo už vojáka má (nebo na něj čeká), nemá u cizích karet nabízené převzetí
@@ -713,12 +720,14 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
     const days = (n) => `${n} day${n > 1 ? 's' : ''}`;
     const roleList = theme.archetypes.filter((a) => a.id !== 'officer' && !a.special);
     const cur = roleList.find((a) => a.id === s.archetype?.id);
-    const when = (n) => (n ? `in ${days(n)}` : 'within minutes');
+    const when = (n) => (s.status !== 0 ? 'when your soldier is back on the line' : n ? `in ${days(n)}` : 'within minutes'); // raněný se převelí až po návratu
+    const asked = rec.pendingRole && roleList.find((a) => a.id === rec.pendingRole);
     const pick = () => {
       box.innerHTML = '<h3>Request a transfer</h3>' +
         `<p class="muted">Now serving as <b>${esc(cur?.name || 'rifleman')}</b>. ` +
         (wait ? `Your last transfer was recent, so a new one goes through ${when(wait)}.`
               : `Choose a new role. You will confirm it before anything is sent. After a transfer you cannot change again for 3 days.`) + '</p>' +
+        (asked ? `<p><b>Waiting:</b> your transfer to ${esc(asked.name)} goes through ${when(wait)}. Picking another role replaces it.</p>` : '') +
         roleList.map((a) =>
           `<button class="role${a.id === s.archetype?.id ? ' on' : ''}" data-role="${a.id}"><b>${esc(a.name)}</b><span>${esc(a.desc || '')}</span></button>`).join('');
     };
@@ -749,23 +758,23 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
 
   // čekárna tankistů (16. 12.): žádost zůstává, dokud se neuvolní místo v tanku (padlý tankista) a los ji nevybere; web vysvětlí vše hned, do deníku nic
   const tankLocal = (s) => { try { return localStorage.getItem(`tank:${s.handle}`); } catch { return null; } };
-  const tankWished = (s, rec) => { const l = tankLocal(s); return l ? l.startsWith('ON') : rec?.tankWish != null; };
+  const tankWished = (s, rec) => { const [on, , at] = (tankLocal(s) || '').split(':'); return at && Date.now() - Number(at) < 15 * 60e3 ? on === 'ON' : rec?.tankWish != null; }; // 22. 12.: místní volba platí jen 15 min, pak rozhoduje skutečný stav z fronty
   async function openTank(s, rec) {
     const box = $('card-transfer-box');
     const on = tankWished(s, rec);
     const owner = await signInAsOwner(s, toast).catch(() => null);
     if (!owner || $('card-name').dataset.handle !== s.handle) return;
     box.innerHTML = on
-      ? `<h3>You are on the tank list</h3><p class="muted">${rec?.tankWish != null ? `Since Day ${dayNo(rec.tankWish)}. ` : ''}You keep your post and role. When a tank crewman on your side falls, the staff draws his replacement from this list at the morning edition. If you fall first, the next soldier of your family keeps the request.</p><button id="tank-go" class="role"><b>Take me off the tank list</b></button>`
+      ? `<h3>You are on the tank list</h3><p class="muted">${rec?.tankWish != null ? `Since Day ${dayNo(rec.tankWish)}. ` : ''}You keep your post and role. When a tank crewman on your side falls, the staff draws his replacement from this list at the morning edition. If you fall first, the next soldier of your family keeps the request.</p><button id="tank-go" class="primary">Cancel my tank request</button>`
       : '<h3>Request a tank seat</h3><p class="muted">Your name goes on your side\u2019s tank list. You keep your post and your role for now. A seat opens only when a tank crewman falls. Then the staff draws a new crewman from the list at the morning edition. If you are drawn, you leave the trench for the tank and stay in the crew: tank crews are never transferred back. If you fall first, the next soldier of your family keeps the request.</p><button id="tank-go" class="primary">Put me on the tank list</button>';
     box.hidden = false;
     $('tank-go').onclick = async () => {
       $('tank-go').disabled = true;
       const ok = await sendTankWish(owner, !on, roster.day).catch(() => false);
       if (!ok) { $('tank-go').disabled = false; toast('Orders could not be sent. Try again.'); return; }
-      try { localStorage.setItem(`tank:${s.handle}`, `${on ? 'OFF' : 'ON'}:${roster.day}`); } catch { /* bez úložiště */ }
-      $('card-tank').textContent = on ? 'Request a tank seat' : 'Tank seat requested \u2713';
-      box.innerHTML = on ? '<p><b>Request withdrawn.</b> You stay where you are. The front reads orders every 5 minutes.</p>'
+      try { localStorage.setItem(`tank:${s.handle}`, `${on ? 'OFF' : 'ON'}:${roster.day}:${Date.now()}`); } catch { /* bez úložiště */ }
+      $('card-tank').textContent = on ? 'Request a tank seat' : '\u2715 Cancel tank request';
+      box.innerHTML = on ? '<p><b>Request canceled.</b> You stay where you are. The front reads orders every 5 minutes.</p>'
         : '<p><b>Request received.</b> The front reads orders every 5 minutes. Your role does not change now. Nothing goes in your diary unless you are picked for a tank.</p>';
       toast(on ? 'Taken off the tank list' : 'On the tank list');
     };
@@ -773,16 +782,22 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
   }
 
   // změna místa u kamaráda (7. 12.): majitel napíše handle kamaráda ze stejné strany; smyčka ho do ~5 minut přesune na nejbližší volné místo vedle něj (jednou za 3 dny)
+  const MOVE_WHY = { hurt: 'Your soldier was not on the line.', notfound: 'No soldier with that name.', self: 'That is your own soldier.', side: 'That soldier serves in the other army.', nofriend: 'Your friend has no post on the line right now.', cooldown: 'One move every 3 days.', full: 'There is no free place beside your friend.', late: 'The order came too late.' };
   async function openMove(s, rec) {
     const box = $('card-transfer-box');
     const say = (m) => { box.innerHTML = `<p>${m}</p>`; box.hidden = false; box.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); };
     if (s.status !== 0) return say(s.status === 1 ? 'Wounded soldiers stay with the medics. Ask again when you are back on the line.' : 'Only a soldier on the line can be moved.');
     if (rec?.nextMove != null && rec.nextMove > roster.day) return say(`You moved recently. The sergeant allows one move every 3 days. You can ask again on Day ${dayNo(rec.nextMove)}.`);
-    let sentAt = null; try { sentAt = Number(localStorage.getItem(`move:${s.handle}`)); } catch { /* bez úložiště */ }
-    if (sentAt && sentAt >= roster.day - 1 && !(rec?.nextMove != null && rec.nextMove > sentAt)) return say('Your orders are already with the sergeant. The front reads orders every 5 minutes, then the map updates. Check your diary in a few minutes.');
+    let sent = null, why = ''; try { sent = JSON.parse(localStorage.getItem(`move:${s.handle}`)); } catch { /* bez úložiště */ }
+    if (sent?.n) { // 22. 12.: výsledek poslední žádosti (dřív karta po odmítnutí dva dny tvrdila, že rozkaz čeká)
+      const res = (await freshRecord(s.handle).catch(() => rec))?.moveRes;
+      if (res?.n === sent.n) { if (res.ok) return say('Done. The sergeant moved you. Reload the page to see your new post.'); why = `Your last order was refused. ${MOVE_WHY[res.reason] || 'It was not possible.'}`; }
+      else if (Date.now() - sent.n > 20 * 60e3) why = 'The front has not answered your last order. You can send it again.';
+    }
+    if (sent?.n && !why) return say('Your orders are already with the sergeant. The front reads orders every 5 minutes, then the map updates. Check your diary in a few minutes.');
     const owner = await signInAsOwner(s, toast).catch(() => null);
     if (!owner || $('card-name').dataset.handle !== s.handle) return;
-    box.innerHTML = '<h3>Move next to a friend</h3><p class="muted">Start typing your friend\u2019s Instagram name and pick them from the list. They must serve on your side and still be alive. Your sergeant finds the nearest free place beside them. One move per 3 days. Your role and rank stay.</p>' +
+    box.innerHTML = '<h3>Move next to a friend</h3><p class="muted">Start typing your friend\u2019s Instagram name and pick them from the list. They must serve on your side and still be alive. Your sergeant finds the nearest free place beside them. One move per 3 days. Your role and rank stay.</p>' + (why ? `<p><b>${why}</b></p>` : '') +
       '<div class="friend-pick"><input id="move-friend" type="text" maxlength="31" placeholder="@friend\u2019s name" autocomplete="off" autocapitalize="off" spellcheck="false"><ul id="move-suggest" hidden></ul></div><p id="move-msg" class="muted"></p><button id="move-go" class="primary" disabled>Send orders</button>';
     box.hidden = false;
     const inp = $('move-friend'), ul = $('move-suggest'), msg = $('move-msg'), go = $('move-go');
@@ -811,7 +826,7 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
       if (!picked) { msg.textContent = 'Pick your friend from the list first.'; return; }
       go.disabled = true;
       const ok = await sendMove(owner, picked.handle.toLowerCase(), roster.day).catch(() => false);
-      if (ok) { try { localStorage.setItem(`move:${s.handle}`, String(roster.day)); } catch { /* bez úložiště */ } box.innerHTML = `<p><b>Orders received. Nothing moves yet.</b> The front reads orders every 5 minutes and the map updates a few minutes after that, so allow up to 10 minutes. When it is done, your diary on this card says you moved beside ${esc(picked.name)}. Close and reopen your card in about 10 minutes.</p>`; toast('Orders received. Allow up to 10 minutes.'); }
+      if (ok) { try { localStorage.setItem(`move:${s.handle}`, JSON.stringify({ n: ok })); } catch { /* bez úložiště */ } box.innerHTML = `<p><b>Orders received. Nothing moves yet.</b> The front reads orders every 5 minutes and the map updates a few minutes after that, so allow up to 10 minutes. When it is done, your diary on this card says you moved beside ${esc(picked.name)}. Close and reopen your card in about 10 minutes.</p>`; toast('Orders received. Allow up to 10 minutes.'); }
       else { go.disabled = false; toast('Orders could not be sent. Try again.'); }
     };
     box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -854,6 +869,13 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
     } catch {
       return null;
     }
+  }
+
+  // výsledek žádosti: dávka karty znovu ze serveru (bez mezipaměti)
+  async function freshRecord(handle) {
+    const k = shardOf(handle, roster.shards), d = await fetch(`/data/records/${k}.json`, { cache: 'no-cache' }).then((r) => r.json());
+    if (d[handle]) shardCache.set(k, Promise.resolve(d));
+    return d[handle] ?? null;
   }
 
   async function share(s) {

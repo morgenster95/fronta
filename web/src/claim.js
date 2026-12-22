@@ -155,15 +155,16 @@ export async function signInAsOwner(soldier, toast) {
 // Převelení: zapíše přání do profilu majitele; smyčka ho provede u jeho vojáka.
 export async function sendTransfer(owner, role) {
   const { getFirestore, doc, setDoc, serverTimestamp } = await import('firebase/firestore');
-  await setDoc(doc(getFirestore(owner.app), 'profiles', owner.user.uid), { role, updatedAt: serverTimestamp() }, { merge: true });
+  await setDoc(doc(getFirestore(owner.app), 'profiles', owner.user.uid), { role, roleN: Date.now(), updatedAt: serverTimestamp() }, { merge: true });
   return true;
 }
 
 // Změna místa u kamaráda (7. 12.): zapíše „handle:den“ do profilu majitele; smyčka vojáka přesune na nejbližší volné místo vedle kamaráda (jednou za 3 dny).
-export async function sendMove(owner, friend, day) {
+export async function sendMove(owner, friend, day) { // vrací číslo žádosti; smyčka ho vrátí v moveRes.n
+  const n = Date.now();
   const { getFirestore, doc, setDoc, serverTimestamp } = await import('firebase/firestore');
-  await setDoc(doc(getFirestore(owner.app), 'profiles', owner.user.uid), { moveTo: `${friend}:${day}`, updatedAt: serverTimestamp() }, { merge: true });
-  return true;
+  await setDoc(doc(getFirestore(owner.app), 'profiles', owner.user.uid), { moveTo: `${friend}:${day}`, moveN: n, updatedAt: serverTimestamp() }, { merge: true });
+  return n;
 }
 
 // Žádost o místo v tanku (16. 12.): „ON:den“ / „OFF:den“ do profilu majitele; smyčka vojáka zapíše do čekárny tankistů (engine/tank.js wishTank).
@@ -238,9 +239,9 @@ export async function sendCandle(owner, day) {
 }
 
 // Družstva hráčů (19. 12., Pals): „op|…:den“ do profilu majitele (smyčka ho vyřídí jednou, engine/pals.js runCmd). Pravidla Firestore pole palsCmd zatím NEPOVOLUJÍ (spí do nasazení).
-export async function sendPals(owner, cmd, day) {
+export async function sendPals(owner, cmd, day, waiting = []) { // waiting = dosud nepotvrzené příkazy [{ n, line }], posílají se znovu spolu s novým, aby se žádný neztratil
   const { getFirestore, doc, setDoc, serverTimestamp } = await import('firebase/firestore');
-  const n = Date.now() % 2000000000; // číslo příkazu: smyčka ho vrátí v palsRes.n, web podle něj pozná odpověď fronty
-  await setDoc(doc(getFirestore(owner.app), 'profiles', owner.user.uid), { palsCmd: `${cmd}:${day}`, palsN: n, updatedAt: serverTimestamp() }, { merge: true });
-  return n;
+  const n = Math.max(Date.now(), 1 + Math.max(0, ...waiting.map((x) => x.n))), line = `${n}#${cmd}:${day}`; // číslo příkazu: smyčka ho vrátí v palsLog, web podle něj pozná odpověď
+  await setDoc(doc(getFirestore(owner.app), 'profiles', owner.user.uid), { palsQ: [...waiting.map((x) => x.line), line].slice(-12), updatedAt: serverTimestamp() }, { merge: true });
+  return { n, line };
 }

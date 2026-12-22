@@ -19,6 +19,10 @@ const WHY = {
   noinvite: 'This squad is private. You need an invitation.', invited: 'Already invited.', toomany: 'Too many open invitations. Wait for answers.', notleader: 'Only the squad leader can do that.',
   notmember: 'That soldier is not in your squad.', notin: 'You are not in a squad.', format: 'Orders could not be read.', stale: 'Those orders are too old. Try again.', op: 'Unknown order.',
 };
+const MOVE = { // vstup do družstva prošel, ale přesun k veliteli ne
+  hurt: 'Your soldier is not on the line right now, so he was not moved beside the leader. When he is back, use Move next to a friend.',
+  nofriend: 'The leader has no post on the line right now, so you were not moved.', full: 'There was no free place beside the leader, so you were not moved.',
+};
 const reason = (r) => (r.reason === 'cooldown' ? `Wait ${r.days} more day${r.days === 1 ? '' : 's'}.` : WHY[r.reason] || 'Not possible right now.');
 const CSS = `.pals-sec{margin:10px 0 4px}.pals-row{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.08)}.pals-row>span:first-child{flex:1;min-width:0}.pals-row small{display:block;opacity:.7}
 .pals-row button{flex:none;padding:6px 10px}.pals-tag{display:inline-block;padding:0 6px;border:1px solid currentColor;font-size:.75em;opacity:.8;margin-left:4px}.pals-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.pals-tools input[type=text]{flex:1;min-width:120px}
@@ -44,20 +48,29 @@ function mockState(roster, soldiers) {
 }
 export const palsMockState = () => mock;
 
-export function openPals({ s, roster, soldiers, box, esc, toast, signInAsOwner, sendPals, onChange, onClose, drawSprite }) {
+export function openPals({ s, roster, soldiers, box, esc, toast, signInAsOwner, sendPals, onChange, onClose, drawSprite, results = [], refresh = null }) {
   let st = mockState(roster, soldiers);
   if (!document.getElementById('pals-css')) { const t = document.createElement('style'); t.id = 'pals-css'; t.textContent = CSS; document.head.appendChild(t); }
   // čekající příkaz (21. 12.): přežije zavření karty i reload; fronta ho potvrdí nebo odmítne (palsRes.n === n), do té doby se ukazuje místní pohled
-  const PK = 'palsPending', rd = () => { try { const o = JSON.parse(localStorage.getItem(PK) || 'null'); return o && o.h === s.handle ? o : null; } catch { return null; } };
-  const clr = () => { try { localStorage.removeItem(PK); } catch {} };
-  let answer = '', pend0 = rd();
-  if (pend0) {
-    const lr0 = soldiers.find((x) => x.handle === s.handle)?.palsRes;
-    if (lr0 && lr0.n === pend0.n) { clr(); answer = lr0.ok ? 'The front confirmed your order.' : `The front refused your order. ${reason(lr0)}`; pend0 = null; }
-    else if (Date.now() - pend0.at > 20 * 60 * 1000) { clr(); answer = 'The front has not answered that order yet. If nothing changed, send it again.'; pend0 = null; }
-    else runCmd(st, s.handle, `${pend0.cmd}:${roster.day}`);
-  }
-  let q = '', sort = 'members', more = 20, emb = s.faction === 0 ? 'eagle-steel' : 'star-khaki', editBadge = false, pending = !!pend0;
+  // 22. 12.: příkazů může čekat víc najednou; výsledky jsou v dávce karty (`palsLog`), karta se na ně sama ptá každých 45 s
+  const PK = 'palsPending', all = () => { try { const o = JSON.parse(localStorage.getItem(PK) || '[]'); return Array.isArray(o) ? o : []; } catch { return []; } };
+  let wait = all().filter((x) => x.h === s.handle && x.line), answer = '';
+  const save = () => { try { localStorage.setItem(PK, JSON.stringify([...all().filter((x) => x.h !== s.handle), ...wait])); } catch { /* bez úložiště */ } };
+  const replay = () => { mock = null; st = mockState(roster, soldiers); for (const x of [...confirmed, ...wait]) runCmd(st, s.handle, `${x.cmd}:${roster.day}`); };
+  const confirmed = [];
+  const settle = (res) => { // porovná čekající příkazy s výsledky fronty; vrací, jestli se něco změnilo
+    const said = [], before = wait.length;
+    wait = wait.filter((x) => {
+      const r = res.find((y) => y.n === x.n);
+      if (r) { if (r.ok) { confirmed.push(x); said.push(MOVE[r.move] ? `You are in the squad. ${MOVE[r.move]}` : 'The front confirmed your order.'); } else said.push(`The front refused your order. ${reason(r)}`); return false; }
+      if (Date.now() - x.at > 20 * 60 * 1000) { said.push('The front has not answered one of your orders. If nothing changed, send it again.'); return false; }
+      return true;
+    });
+    if (wait.length === before) return false;
+    answer = [...new Set(said)].join(' '); save(); return true;
+  };
+  settle(results); if (wait.length || confirmed.length) replay();
+  let q = '', sort = 'members', more = 20, emb = s.faction === 0 ? 'eagle-steel' : 'star-khaki', editBadge = false;
   const render = (msg = '') => {
     st.day = roster.day;
     const me = st.soldiers.find((x) => x.handle === s.handle) || (st.soldiers.push({ handle: s.handle, name: s.name, faction: s.faction }), st.soldiers.at(-1));
@@ -89,10 +102,8 @@ export function openPals({ s, roster, soldiers, box, esc, toast, signInAsOwner, 
       if (lead) h += `<div class="pals-sec"></div><div class="friend-pick"><input id="pals-rename" type="text" maxlength="${PALS.maxName}" placeholder="New name (once a week)" autocomplete="off" spellcheck="false"></div><button id="pals-rn">Rename</button> <button id="pals-toggle">${p.open ? 'Make it private' : 'Make it open'}</button> `;
       h += '<button id="pals-leave">Leave the squad</button>';
     }
-    const lr = soldiers.find((x) => x.handle === s.handle)?.palsRes; // výsledek posledního příkazu z fronty (21. 12.): odmítnutí vysvětlit hned
-    if (lr && !lr.ok && !pending && roster.day - lr.day <= 1) h += `<p class="muted"><b>Your last order was refused.</b> ${esc(reason(lr))}</p>`;
-    if (pending) h += '<p class="muted"><b>Waiting for the front.</b> Your order is sent. The front answers within about 5 minutes; this card then shows if it was confirmed. You can close the card: the answer will be here when you come back.</p>';
-    h += '<p class="muted">' + (live() ? 'Live: orders go to the front and the map updates in about 5 minutes.' : 'Preview only: nothing is sent, nothing is saved.') + '</p>';
+    if (wait.length) h += `<p class="muted"><b>Waiting for the front.</b> ${wait.length > 1 ? `${wait.length} orders are` : 'Your order is'} sent. The front usually answers in 5 to 10 minutes and this card then shows if it was confirmed. You can close the card: the answer will be here when you come back.</p>`;
+    h += '<p class="muted">' + (live() ? 'Live: orders go to the front and the map updates in 5 to 10 minutes.' : 'Preview only: nothing is sent, nothing is saved.') + '</p>';
     box.innerHTML = h; box.hidden = false;
     const g = (id) => box.querySelector('#' + id);
     if (g('pals-back')) g('pals-back').onclick = onClose;
@@ -101,12 +112,13 @@ export function openPals({ s, roster, soldiers, box, esc, toast, signInAsOwner, 
       if (live()) { // předem zkontrolovat proti skutečnému stavu a odmítnutí vysvětlit hned (žádné tiché selhání), pak odeslat
         const r = fn(); // okamžitě upravený místní pohled (družstvo je na kartě hned), front to potvrdí do ~5 min
         if (!r.ok) { render(reason(r)); return; }
-        const o = await signInAsOwner(s, toast).catch(() => null); if (!o) { mock = null; st = mockState(roster, soldiers); render(); return; }
-        const sent = await sendPals(o, cmd, roster.day).catch(() => false);
-        if (sent) { try { localStorage.setItem(PK, JSON.stringify({ h: s.handle, cmd, n: sent, at: Date.now() })); } catch {} answer = ''; }
-        if (!sent) { mock = null; st = mockState(roster, soldiers); render('Orders could not be sent. Try again.'); return; }
-        toast('Orders received. The front confirms your squad within 5 minutes.', 8000);
-        pending = true; render(ok); return; }
+        const o = await signInAsOwner(s, toast).catch(() => null); if (!o) { replay(); render(); return; }
+        if (wait.length >= 11) { replay(); render('Too many orders are waiting. Let the front answer first.'); return; }
+        const sent = await sendPals(o, cmd, roster.day, wait).catch(() => false);
+        if (!sent) { replay(); render('Orders could not be sent. Try again.'); return; }
+        wait.push({ h: s.handle, cmd, n: sent.n, line: sent.line, at: Date.now() }); save(); answer = '';
+        toast('Orders sent. The front usually answers in 5 to 10 minutes.', 8000);
+        watch(); render(ok); return; }
       done(fn(), ok);
     };
     // hledání: filtruje otevřená družstva vlastní strany (název, vedoucí, člen); plná družstva jsou vidět, ale nejdou vybrat
@@ -163,5 +175,18 @@ export function openPals({ s, roster, soldiers, box, esc, toast, signInAsOwner, 
       });
     }
   };
+  // dokud je karta otevřená a něco čeká, ptát se na výsledek (jen malá dávka karty, bez obnovení stránky)
+  const watch = () => {
+    clearInterval(box._palsWatch);
+    if (!refresh || !live() || !wait.length) return;
+    box._palsWatch = setInterval(async () => {
+      if (box.hidden || !box.isConnected || !wait.length) { clearInterval(box._palsWatch); return; }
+      const rec = await refresh().catch(() => null);
+      if (box.hidden || !settle(rec?.palsLog || [])) return;
+      toast(answer, 8000);
+      if (!box.contains(document.activeElement) || !document.activeElement.value) { replay(); render(); }
+    }, 45000);
+  };
+  watch();
   render();
 }
