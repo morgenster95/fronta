@@ -3,3 +3,6 @@
 // plyn ani drát; přihlášky (raid, wiring, plyn) se nepropadnou, vyřídí se první den po příměří. Zotavení raněných a péče běží dál.
 export const truceOn = (theme, stateDay) => { const t = theme?.truce; return !!(t && t.enabled && Array.isArray(t.days) && stateDay >= t.days[0] && stateDay <= t.days[1]); };
 export const silentTick = (theme, tickDay) => truceOn(theme, tickDay - 1);
+
+// Fáze tahu: 'eve' = první uzavřený den (večer 24. 12.), 'day' = druhý (25. 12.), 'back' = první den po příměří (návrat do boje), jinak null.
+export const truceTickPhase = (theme, tickDay) => { const t = theme?.truce; if (!t?.enabled || !Array.isArray(t.days)) return null; const [a, b] = t.days; return tickDay - 1 === a ? 'eve' : tickDay - 1 === b ? 'day' : tickDay - 1 === b + 1 ? 'back' : null; };

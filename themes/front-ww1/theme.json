@@ -1538,5 +1538,70 @@
   "announce": [{ "id": "discord-open", "at": "2026-12-04T12:00:00Z", "h": "The Mess Hall is open", "text": "Behind the lines the quartermaster has put up a long tent with a stove, a bench and a kettle. The men call it the Mess Hall. Soldiers of both armies may sit there when the guns are quiet: to trade stories, argue about the next push and read the notices pinned to the tent pole. Each side has its own corner, and the sergeants ask that nobody throws anything before the soup. Our correspondent Wray ate there last night and says the stew was better than the rumours. A board at the tent flap shows the way: discord.gg/JDPKstQSXG. The war itself is still fought where it always was, in the trenches.", "_": "4. 12. (uživatel): Discord v lore stylu, jednorázově v novinách 4. 12. 13:00 UTC" },
     {"id": "tanks-depot-heg", "at": "2026-12-16T12:30:00Z", "h": "The Eisenwurms are ready", "text": "The three Eisenwurms in the Hegemony depot are ready to roll. The mechanics have filled them, oiled them and run the engines all night. Each one is a steel giant, eight meters long, riveted from grey plates made in Cinderfell, with two smoking stacks on top. A wide dark red stripe runs across the hull, so our own gunners never take it for a bunker in the fog. Two cannons from Stahlberg sit in the side guns, and a Cinder machine gun in the nose. It rolls over barbed wire and fills a trench with fire from both sides. It is slow, and when it breaks, the mechanics need days to get it moving again. Deep mud can swallow it. It needs eight men: a commander, a driver, three gunners, two loaders, and a mechanic who sits by the engine in heat no man should stand. The Marshal's staff has one line for the front: the iron is here, now we need the men. Crews will be chosen from the soldiers who ask.", "_": "16. 12. (uživatel): tanky v depu Hegemonie, čekají na posádku (vede k reelu tankcall)"},
     {"id": "tanks-depot-con", "at": "2026-12-16T12:30:00Z", "h": "The Alders have landed", "text": "The Concord tanks are here. Five of them came off the ships last night and crawled up the plank roads to the depot behind the League's lines. The men call them Alders. They are small and olive green, with the yellow star of the League on the front and a steel tail at the back to keep them from tipping into a trench. The engines come from Valen and the armor plate was bought in Port Ember. An Alder is light and quick on the plank roads, and when one breaks, its mechanics have it back on its tracks sooner. Its sides are thin. It carries only two men: a driver low in the hull, and a commander in the turret who steers him with his boots. The machines are ready. The crews are not. The League will pick them from the soldiers who ask.", "_": "16. 12. (uživatel): Concord tanky dorazily, čekají na posádku (vede k reelu tankcall)"}],
-  "third": { "at": "2026-12-03T12:45:00Z", "_": "3. 12. (uživatel): jednorázová velká zpráva v novinách o vraku Kharsunu, docs/THIRD_POWER.md" }
+  "third": { "at": "2026-12-03T12:45:00Z", "_": "3. 12. (uživatel): jednorázová velká zpráva v novinách o vraku Kharsunu, docs/THIRD_POWER.md" },
+  "truce": {
+    "enabled": true,
+    "days": [
+      46,
+      47
+    ],
+    "_": "22. 12. (uživatel): vánoční příměří dva dny (24.–25. 12.), engine/truce.js, web/src/truce-fx.js. days = state.day, kdy příměří běží (od 13:00 UTC 24. 12. do 13:00 UTC 26. 12.). Zápis do deníku každému zdravému vojákovi; zprávy: Wray neutrální, generálové proti bratříčkování, každý po svém.",
+    "lines": {
+      "eve": [
+        "Candles came up on the trench trees at dusk. {name} heard singing from the other side, and nobody told it to stop.",
+        "The guns stayed quiet tonight. {name} stood on the fire step and listened to a song in a language {name} did not know.",
+        "A lantern rose above the enemy wire. {name} watched it for a long time and did not fire.",
+        "No shots at dusk. A voice across the wire shouted Merry Christmas in clumsy words. Someone near {name} shouted it back.",
+        "The sergeant said to hold fire unless fired on. Nobody fired. {name} ate the extra ration slowly and counted the stars.",
+        "{name} sang with the trench choir until the song ran out. Then the other side sang one of its own.",
+        "{name} set a candle on the parapet. It was the first light on the line since the war began.",
+        "Parcels were opened in the dugout. {name} split a cake with everyone in it, even the man who had not shared anything all week."
+      ],
+      "day": [
+        "At dawn men from both lines climbed out. {name} walked into no man's land and shook a stranger's hand.",
+        "{name} traded a tin of beef for a pouch of foreign tobacco. Both sides called it a fair price.",
+        "A ball appeared from nowhere. {name} played until dark and lost every argument about the score.",
+        "{name} helped carry the dead off the wire. The other side carried theirs. Nobody spoke much.",
+        "{name} swapped a button for a button. It sits in a pocket now, next to a letter from home.",
+        "{name} stood in a ring of men from both sides while a corporal told a joke in the wrong language. Everyone laughed anyway.",
+        "{name} showed a photograph of home. The man across the wire showed one back.",
+        "{name} stayed in the trench today. The truce felt wrong. From the fire step {name} watched the football and counted the men."
+      ],
+      "back": [
+        "Orders came down: back to the trenches, rifles loaded. {name} gave a last wave over the wire and went down the ladder.",
+        "The truce ended at dawn. {name} fired the first shot of the day high, and so did the other side.",
+        "A shell fell on the old football ground. {name} kept the button from yesterday.",
+        "{name} was told that talking to the enemy was a crime. {name} said nothing and cleaned the rifle.",
+        "The guns spoke again. {name} did not hate anyone more than the day before, and not less."
+      ]
+    },
+    "news": {
+      "eve": [
+        {
+          "h": "Silence on the line",
+          "text": "At dusk the guns on both sides went quiet. Candles stand on the parapets and songs carry over the wire. Dispatch from abroad, Tomas Wray: \"I saw lights and heard singing. I did not hear a single shot. I cannot tell you who stopped first.\""
+        },
+        {
+          "h": "Marshal von Brandt: no handshakes",
+          "text": "Marshal Ludwig von Brandt has issued an order to every company of the Machine: no man leaves his trench to speak with the enemy. \"The enemy lit these candles to count our wire. Any man who crosses it answers to me.\""
+        }
+      ],
+      "day": [
+        {
+          "h": "Football in no man's land",
+          "text": "Along the whole front, men from both armies climbed out of their trenches. They traded tobacco and buttons, buried their dead, and played football. Dispatch from abroad, Tomas Wray: \"I watched a Hegemony rifleman and a Concord corporal argue about a goal. They agreed on nothing, and it was the happiest argument I have seen.\""
+        },
+        {
+          "h": "President Hale: the line holds",
+          "text": "President Elias Hale spoke from Aldermere: \"The League wants peace, but not a peace the Machine can use. They crossed our wire to count our guns. Hold your positions. Any soldier who trades with them is helping them.\""
+        }
+      ],
+      "back": [
+        {
+          "h": "The guns speak again",
+          "text": "The truce is over. Both armies were ordered back into their trenches at dawn, and the first shells fell before noon. Dispatch from abroad, Tomas Wray: \"Both capitals say the other side broke the silence. Nobody on the line told me so.\""
+        }
+      ]
+    }
+  }
 }

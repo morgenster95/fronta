@@ -1,6 +1,6 @@
 // Stav světa (soupiska) a jeho změny: komentář → narukování, kód → převzetí, denní tah, export statických dat pro web.
 
-import { silentTick } from './truce.js';
+import { silentTick, truceTickPhase } from './truce.js';
 import { palsFallen, leaveForSwitch, publicPals, PALS } from './pals.js';
 import { PARTS, partFromText, pickPart } from './parts.js';
 import { promoteTick, leadText } from './ranks.js';
@@ -687,6 +687,12 @@ export function dailyTick(state, theme, story, ctx = {}) {
   const chosen = new Set(selectForStory(state.soldiers, day, active, theme.storyShare ?? 0.25).map((s) => s.id));
   // kdo je dnes k dispozici pro společné příhody (stav na začátku dne)
   // účastníci výpravy mají dnes svůj zápis z výpravy, do společných historek je nebrat
+  // vánoční příměří (engine/truce.js): každý zdravý voják má dnes jeden zápis o večeru / dni příměří / návratu do boje; zprávy v novinách po výčtu níž
+  const truceLn = theme.truce?.lines?.[truceTickPhase(theme, day)];
+  if (truceLn?.length) for (const s of state.soldiers) {
+    if (s.status !== 'active' || s.record.at(-1)?.[0] === day) continue;
+    addEntry(s, day, truceLn[Math.floor(rngFor(s.id, 'truce', day)() * truceLn.length)].replaceAll('{name}', s.name));
+  }
   const onLine = theme.factions.map((_, f) => state.soldiers.filter((s) => s.faction === f && s.status === 'active' && !raid.ids.has(s.id)));
   const comrade = (s, rand) => {
     const mates = onLine[s.faction].filter((o) => o !== s && o.status === 'active');
@@ -731,6 +737,7 @@ export function dailyTick(state, theme, story, ctx = {}) {
   const LETTERS = theme.letters?.lines || ['A letter from home reached {n} before dusk. {n} read it twice and slept a little easier.', 'Mail came up the line with a letter for {n}. {n} read it in the dugout and kept the envelope.', 'A letter from home found {n} before the night shift. {n} folded it small and kept it close.'];
   for (const s of readers) { addEntry(s, day, LETTERS[Math.floor(rngFor(s.id, 'letter', day)() * LETTERS.length)].replaceAll('{n}', s.name).replaceAll('{he}', s.pronoun === 'she' ? 'she' : s.pronoun === 'they' ? 'they' : 'he').replaceAll('{He}', s.pronoun === 'she' ? 'She' : s.pronoun === 'they' ? 'They' : 'He').replaceAll('{his}', s.pronoun === 'she' ? 'her' : s.pronoun === 'they' ? 'their' : 'his')); findCard(state, theme, s, 'letter', day); } // 24. 11.: v dopise občas kartička (theme.cards.chance.letter)
   const wn = winterTick(state, theme, day, ctx.now); // 20. 12.: zimní závod o zásoby (engine/winter.js), bez state.winter nic; zpráva s lead je velká zpráva dne
+  for (const n of theme.truce?.news?.[truceTickPhase(theme, day)] || []) news.push({ day, kind: 'truce', h: n.h, text: n.text }); // zprávy o příměří (Wray, Brandt, Hale)
   news.unshift(...wn.filter((n) => n.lead)); news.push(...wn.filter((n) => !n.lead));
   state.news = [];
   backfillQuotes(state, theme, story);
