@@ -2157,3 +2157,27 @@ test('Rodová puška: po 5 padlých je při smrti šance 20 %, kills padlého js
   const q = s.soldiers.find((x) => x.handle === 'wgman2'); q.fallen = Array.from({ length: 2 }, () => ({ name: 'P', kills: 1 })); q.dog = { name: 'Rex', breed: 'collie', since: 1 };
   assert.equal(heirOf(q, 3, sure, story).weapon, undefined, 'po 3 padlých ještě ne');
 });
+
+// 22. 12.: příměří: nikdo nepadne (ani na staré rány), zprávy štábů vyjdou v den začátku, slovník bez náboženských slov
+test('příměří: žádný padlý ani zraněný, vydání before / eve / day / back mají své zprávy a titulek', () => {
+  const T = JSON.parse(JSON.stringify(theme));
+  const s = emptyState(T);
+  for (let i = 0; i < 240; i++) applyComment(s, { id: `t${i}`, userId: `tu${i}`, username: `tr${i}`, text: i % 2 ? 'CONCORD' : 'HEGEMONY' }, T, story, map);
+  for (let d = 0; d < 6; d++) dailyTick(s, T, story);
+  const a = s.day + 1;
+  T.truce = { ...T.truce, enabled: true, days: [a, a + 1] };
+  const seen = [];
+  for (const phase of ['before', 'eve', 'day', 'back']) {
+    dailyTick(s, T, story);
+    const ch = s.chronicle.at(-1), st = s.battle.stats.at(-1);
+    assert.equal(ch.title, T.truce.titles[phase]);
+    assert.equal(ch.blocks[0].h, T.truce.news[phase][0].h);
+    if (phase === 'eve' || phase === 'day') for (const side of st.sides) {
+      assert.equal(Object.values(side.deaths).reduce((x, y) => x + y, 0), 0, `${phase}: nikdo nepadl`);
+      assert.equal(side.sev.light + side.sev.heavy + side.sev.crit, 0, `${phase}: nikdo zraněn`);
+    }
+    seen.push(phase);
+  }
+  assert.equal(seen.length, 4);
+  assert.ok(!/christmas|church|prayer|carol|choir|\bgod\b|&/i.test(JSON.stringify([T.truce.news, T.truce.lines, T.truce.titles])));
+});

@@ -238,14 +238,21 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
           <div class="mast-sub">${e.kind === 'note' ? `Dispatch from ${esc(e.by || 'Field HQ')}` : 'Printed in a dugout behind Verdel Ridge · by field telegraph'}</div>
         </header>`;
       const headline = `<h4 class="headline">${esc(e.title || '')}</h4>`;
+      // jeden článek; dlouhý (feature) dostane vlastní dvousloupcovou sazbu přes celou šířku, ať se čte z levého sloupce do pravého (uživatel 22. 12.)
+      const paras = (t) => String(t || '').split('\n\n').map((x) => `<p${/^\d/.test(x) ? ' class="num"' : ''}>${linkify(esc(x))}</p>`).join(''); // číslo na začátku bez iniciály („80“ se jinak trhalo na „8 0“)
+      const art = (b) => {
+        const pic = b.who ? `<img class="wpic" src="${BASE}/assets/leaders/${b.who}.png" alt="" width="44" height="62">` : '';
+        const inner = b.items ? `<ul>${b.items.map((x) => `<li>${linkify(esc(x))}</li>`).join('')}</ul>` : paras(b.text);
+        const by = b.by ? `<i class="wby">${esc(b.by)}</i>` : '';
+        if (b.kind === 'world') return `<section class="art world"><h5>News from the world</h5><b class="wh">${esc(b.h)}</b><div class="flow">${pic}${inner}${by}</div></section>`;
+        return `<section class="art${b.h === 'Roll call' || b.kind === 'expedition-call' ? ' notice' : ''}">${b.h ? `<h5>${esc(b.h)}</h5>` : ''}${b.kind === 'truce' ? by : ''}<div class="flow">${pic}${inner}</div></section>`;
+      };
+      const isLong = (b) => (b.text || '').length > 420;
+      const runs = []; // krátké zprávy za sebou sdílejí sloupce, dlouhá stojí samostatně
+      for (const b of e.blocks || []) { if (isLong(b)) runs.push({ long: b }); else if (runs.at(-1)?.short) runs.at(-1).short.push(b); else runs.push({ short: [b] }); }
       const body = e.kind === 'note'
         ? `<div class="cols">${para(e.text)}</div>`
-        : `<div class="cols">${(e.blocks || []).map((b) => b.kind === 'world'
-          ? `<section class="art world"><h5>News from the world</h5><div class="wn"><img class="wpic" src="${BASE}/assets/leaders/${b.who}.png" alt="" width="44" height="62"><div><b class="wh">${esc(b.h)}</b><p>${esc(b.text)}</p><i class="wby">${esc(b.by || '')}</i></div></div></section>`
-          : `<section class="art${b.h === 'Roll call' || b.kind === 'expedition-call' ? ' notice' : ''}">` +
-            (b.h ? `<h5>${esc(b.h)}</h5>` : '') +
-            (b.items ? `<ul>${b.items.map((x) => `<li>${linkify(esc(x))}</li>`).join('')}</ul>` : `<p>${linkify(esc(b.text))}</p>`) +
-            '</section>').join('')}</div>`;
+        : runs.map((r) => (r.long ? `<div class="feature">${art(r.long)}</div>` : `<div class="cols">${r.short.map(art).join('')}</div>`)).join('');
       const style = `background-image:url(${paperTexture(seed)});clip-path:${tornClip(seed)};--tilt:${i % 2 ? 0.5 : -0.4}deg`;
       return `<div class="paper-wrap"><article class="paper ${e.kind}" style="${style}">${mast}${headline}${body}</article></div>`;
     }).join('');

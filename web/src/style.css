@@ -250,7 +250,14 @@ body.reel #card { bottom: 18%; width: 86%; }
 #diary-list .paper .headline { font-family: 'Silkscreen', monospace; font-weight: 400; font-size: clamp(16px, 4.6vw, 22px); line-height: 1.15; text-align: center;
   text-transform: uppercase; margin: 4px 0 10px; color: var(--ink); }
 #diary-list .paper .cols { columns: 2 220px; column-gap: 18px; column-rule: 1px solid rgba(42, 33, 24, 0.35); font-size: 17px; line-height: 1.25; }
-#diary-list .paper .art { break-inside: avoid; margin-bottom: 10px; }
+#diary-list .paper .cols + .feature, #diary-list .paper .feature + .cols, #diary-list .paper .feature + .feature { border-top: 1px solid rgba(42, 33, 24, 0.55); padding-top: 8px; margin-top: 4px; }
+/* zpráva se smí zalomit do dalšího sloupce (dřív break-inside: avoid ji celou přesunul vpravo) */
+#diary-list .paper .art { margin-bottom: 10px; orphans: 3; widows: 3; }
+#diary-list .paper .art.notice, #diary-list .paper li { break-inside: avoid; }
+#diary-list .paper h5, #diary-list .paper .wh, #diary-list .paper .art > .wby { break-after: avoid; }
+/* dlouhý článek: titulek přes celou šířku, text zleva doprava */
+#diary-list .paper .feature .flow { columns: 2 220px; column-gap: 18px; column-rule: 1px solid rgba(42, 33, 24, 0.35); font-size: 17px; line-height: 1.25; }
+#diary-list .paper .feature h5 { font-size: 14px; }
 #diary-list .paper h5 { font-family: 'Silkscreen', monospace; font-size: 11px; color: var(--ink); border-bottom: 1px solid var(--ink); margin: 0 0 4px; padding-bottom: 2px; }
 #diary-list .paper p { margin: 0 0 8px; }
 #diary-list .paper p:first-child::first-letter { font-family: 'Silkscreen', monospace; font-size: 2.2em; float: left; line-height: 0.9; margin: 2px 4px 0 0; }
@@ -474,11 +481,11 @@ body.reel:not(.show-nav) .hosp-ptr { display: none; }
 #ks-zoom .r-rare { color: #c4b8a0; } #ks-zoom .r-legendary, #ks-zoom .r-common { color: #e8b84a; } #ks-zoom .r-common { color: var(--muted); }
 #diary-list .paper .world { border: 2px double var(--ink); padding: 6px 8px; }
 #diary-list .paper .world h5 { color: var(--red); }
-#diary-list .paper .wn { display: flex; gap: 8px; align-items: flex-start; }
-#diary-list .paper .wpic { width: 44px; height: 62px; image-rendering: pixelated; flex: none; border: 2px solid var(--ink); background: #0e0d0c; }
+#diary-list .paper .flow { min-width: 0; }
+#diary-list .paper .wpic { width: 44px; height: 62px; image-rendering: pixelated; float: left; margin: 2px 8px 4px 0; border: 2px solid var(--ink); background: #0e0d0c; }
 #diary-list .paper .wh { display: block; font-family: 'Silkscreen', monospace; font-size: 11px; text-transform: uppercase; margin-bottom: 3px; }
 #diary-list .paper .world p { margin: 0 0 3px; font-size: 16px; }
-#diary-list .paper .world p:first-child::first-letter { all: unset; }
+#diary-list .paper .world p::first-letter, #diary-list .paper .wpic + p::first-letter, #diary-list .paper p.num::first-letter { all: unset; }
 #diary-list .paper .wby { display: block; font-size: 12px; color: var(--ink-soft); }
 .camp-quote { display: block; font-style: italic; margin-top: 3px; color: #e3d9c3; quotes: '\201C' '\201D'; }
 /* žebříčky 29. 11.: skupiny, souhrn stran, proužky hodnot */

@@ -90,7 +90,8 @@ export async function initWire({ world, anchor, roster, map, anims, theme, openX
   const T = map.tile;
   const dev = import.meta.env.DEV ? new URLSearchParams(location.search) : null;
   const devWire = Object.fromEntries((dev?.get('wire') || '').split(',').filter(Boolean).map((x) => x.split(':').map(Number)));
-  const put = (k, x, y) => { const s = new Sprite(tex[k]); s.anchor.set(0.5, 1); s.x = Math.round(x); s.y = Math.round(y); layer.addChild(s); return s; };
+  const hogs = []; // polohy překážek v zemi nikoho (truce-fx.js se jim vyhne)
+  const put = (k, x, y) => { if (/^hedgehog/.test(k)) hogs.push({ x, y }); const s = new Sprite(tex[k]); s.anchor.set(0.5, 1); s.x = Math.round(x); s.y = Math.round(y); layer.addChild(s); return s; };
 
   const busySegs = new Set((volunteers || []).map((v) => `${v.faction}:${v.onWire.seg}`));
   theme.factions.forEach((fac, f) => {
@@ -127,6 +128,7 @@ export async function initWire({ world, anchor, roster, map, anims, theme, openX
   });
 
   return {
+    hogs,
     update(now) {
       // skuteční dobrovolníci u drátu: práce (klečí a zatloukají) nebo plazení sem a tam
       for (const s of volunteers) {

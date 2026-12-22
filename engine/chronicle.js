@@ -48,7 +48,7 @@ function weeklyBlocks(state, theme, day) {
   return out;
 }
 
-export function writeChronicle(state, day, { theme, story, weather, events = [], decided = null, news = [] }) {
+export function writeChronicle(state, day, { theme, story, weather, events = [], decided = null, news = [], title: fixedTitle = null }) {
   const rand = rngFor(theme.id, 'chronicle', day);
   const short = (f) => theme.factions[f].name.replace(/^The /, '');
   const place = pick(rand, story.places);
@@ -57,7 +57,7 @@ export function writeChronicle(state, day, { theme, story, weather, events = [],
   if (weather) blocks.push({ text: pick(rand, weather.diary) });
 
   // velké zprávy (dobytí kóty) jdou na začátek
-  blocks.unshift(...[...news.filter((n) => !n.routine), ...news.filter((n) => n.routine)].map((n) => ({ h: n.h, text: n.text, kind: n.kind, ...(n.kind === 'world' ? { who: n.who, by: n.by, topic: n.topic } : {}) })));
+  blocks.unshift(...[...news.filter((n) => !n.routine), ...news.filter((n) => n.routine)].map((n) => ({ h: n.h, text: n.text, kind: n.kind, ...(n.kind === 'world' ? { who: n.who, by: n.by, topic: n.topic } : n.kind === 'truce' ? { who: n.who, by: n.by } : {}) })));
 
   // noví vojáci: narukovali během včerejška (state.day byl day-1)
   const fresh = state.soldiers.filter((s) => s.enlisted === day - 1 && s.generation === 1);
@@ -151,6 +151,6 @@ export function writeChronicle(state, day, { theme, story, weather, events = [],
     const fresh = all.filter((t) => !recent.has(t));
     return pick(rand, fresh.length ? fresh : all);
   };
-  const title = lead ? lead.h : weather ? fromWeather() : `Day ${showDay(theme, day)}`;
+  const title = fixedTitle || (lead ? lead.h : weather ? fromWeather() : `Day ${showDay(theme, day)}`);
   return { day, kind: 'chronicle', by: 'Field Telegraph', title, weather: weather?.id ?? null, blocks };
 }

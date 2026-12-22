@@ -737,16 +737,17 @@ export function dailyTick(state, theme, story, ctx = {}) {
   const LETTERS = theme.letters?.lines || ['A letter from home reached {n} before dusk. {n} read it twice and slept a little easier.', 'Mail came up the line with a letter for {n}. {n} read it in the dugout and kept the envelope.', 'A letter from home found {n} before the night shift. {n} folded it small and kept it close.'];
   for (const s of readers) { addEntry(s, day, LETTERS[Math.floor(rngFor(s.id, 'letter', day)() * LETTERS.length)].replaceAll('{n}', s.name).replaceAll('{he}', s.pronoun === 'she' ? 'she' : s.pronoun === 'they' ? 'they' : 'he').replaceAll('{He}', s.pronoun === 'she' ? 'She' : s.pronoun === 'they' ? 'They' : 'He').replaceAll('{his}', s.pronoun === 'she' ? 'her' : s.pronoun === 'they' ? 'their' : 'his')); findCard(state, theme, s, 'letter', day); } // 24. 11.: v dopise občas kartička (theme.cards.chance.letter)
   const wn = winterTick(state, theme, day, ctx.now); // 20. 12.: zimní závod o zásoby (engine/winter.js), bez state.winter nic; zpráva s lead je velká zpráva dne
-  for (const n of theme.truce?.news?.[truceTickPhase(theme, day)] || []) news.push({ day, kind: 'truce', h: n.h, text: n.text }); // zprávy o příměří (Wray, Brandt, Hale)
   news.unshift(...wn.filter((n) => n.lead)); news.push(...wn.filter((n) => !n.lead));
   state.news = [];
   backfillQuotes(state, theme, story);
   const third = thirdNews(state, theme, day); // 3. 12.: vrak třetí mocnosti, celé noviny o něm (engine/third.js)
   if (third) news.unshift(...third);
   news.push(...announceNews(state, theme, day)); // 4. 12.: jednorázová oznámení (engine/announce.js, theme.announce)
-  const world = third ? null : worldNews(state, theme, story, day, { weather, events, news, decided }); // 29. 11.: News from the world (vůdci reagují na dění)
+  const trucePhase = truceTickPhase(theme, day), truceNews = theme.truce?.news?.[trucePhase] || [];
+  news.unshift(...truceNews.map((n) => ({ day, kind: 'truce', h: n.h, by: n.by, who: n.who, text: n.text }))); // příměří: rozkazy štábů a Wray, vždy na začátku vydání
+  const world = third || truceNews.length ? null : worldNews(state, theme, story, day, { weather, events, news, decided }); // 29. 11.: News from the world (vůdci reagují na dění)
   if (world) news.push(world);
-  state.chronicle = [...(state.chronicle || []), writeChronicle(state, day, { theme, story, weather, events, decided, news })]; // celá historie, nic se nemaže
+  state.chronicle = [...(state.chronicle || []), writeChronicle(state, day, { theme, story, weather, events, decided, news, title: truceNews.length ? theme.truce.titles?.[trucePhase] : null })]; // celá historie, nic se nemaže
   return state;
 }
 
