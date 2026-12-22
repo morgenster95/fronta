@@ -1,0 +1,14 @@
+{
+ "seconds": 40,
+ "auto": true,
+ "lines": [
+  [0.8, "He cut a mark for every man he killed.", "mark"],
+  [6.6, "Then one night, someone did the same to him.", "fall"],
+  [12.6, "The army wanted his rifle back. His squad kept it.", "keep"],
+  [18.6, "The next of his family arrived. They gave him the rifle, and said nothing.", "heir"],
+  [26.6, "He counted the marks. Then he added his own.", "count"],
+  [32.8, "It does not shoot straighter. It only remembers.", "end"]
+ ],
+ "_": "NÁVRH 22. 12., rodové pušky, filmový reel; čeká na schválení náhledu",
+ "drums": ["heir", [], "end"]
+}

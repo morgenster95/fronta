@@ -361,6 +361,14 @@ export function startReel({ name, app, cam, life, map, theme, soldiers, ui, tick
       window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
     });
   }
+  if (name === 'familyrifle') {
+    // filmový reel „The rifle remembers“ (22. 12.): rodové pušky (reel-familyrifle.js)
+    return import('./reel-familyrifle.js').then(async ({ startFamilyRifleReel }) => {
+      await startFamilyRifleReel({ cam, life, map, theme, soldiers, tex, anims });
+      const frame = window.__reel.frame;
+      window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
+    });
+  }
   if (name === 'yoursoldier') {
     // reel pro nové hráče „YOUR SOLDIER“ (21. 12.): vesnice, nábor, brána, hrdina na mapě, deník, nástupce (reel-yoursoldier.js)
     return import('./reel-yoursoldier.js').then(async ({ startYourSoldierReel }) => {

@@ -560,6 +560,8 @@ def build_story(name="story"):
         music = war_score(dur, cue, hits=("hook", "him", "team", "result", "moral", "cta")) * 1.2 + rain(dur) * 0.15
     elif name in ("roll",):  # akviziční: dlouhý seznam jmen, rytmická válečná hudba
         music = war_score(dur, cue, hits=("hook", "count", "pause", "cta")) * 1.1 + rain(dur) * 0.15
+    elif name in ("familyrifle",):  # filmový reel o rodové pušce: tichý lament a dron, bez válečných bubnů
+        music = lament(dur) * 1.15 + drone(dur) * 0.45 + rain(dur) * 0.03
     elif name in ("zaza",):  # akviziční: tíživý příběh rodu (lament), na konci bubny
         music = lament(dur) * 1.3 + drone(dur) * 0.4 + rain(dur) * 0.4
     elif name in ("wire2",):  # výzva WIRE před zimou: tichá noc, pak bubny u stavu drátu a výzvy
