@@ -10,7 +10,10 @@ const h32 = (a, b = 0) => { let h = (Math.imul(a | 0, 374761393) + Math.imul(b |
 const FEET = 47 / 64; // chodidla na řádku 46 plátna 64 (tools/import-anim.py)
 const KICK = 1, CONTACT = 0.45, REACH = 12; // kopnutí trvá 1 s, noha je nejdál ve 45 %, špička 12 px od středu postavy
 // nájezd (jednou), smyčka, odjezd (nájezd pozpátku): všechny animace začínají stejnou klidovou pózou, takže nikdo neposkočí
-const CLIP = { talk: [3, 6], laugh: [3, 6], point: [4, 7], smoking: [3, 0], cheer: [3, 6], mug: [3, 6], music: [3, 6], hat: [8, 1], whistle: [3, 4] };
+const CLIP = { talk: [3, 6], laugh: [3, 6], point: [4, 7], smoking: [3, 0], cheer: [3, 6], mug: [3, 6], music: [3, 6], hat: [8, 1], whistle: [3, 4],
+  pour: [2, 5], tend: [3, 5], bow: [4, 1], shake: [3, 4], fly: [2, 6], wave: [2, 6], salute: [4, 1], kick: [4, 1] };
+// Hosté: další role vedle řadových vojáků (23. 12. 2026), každá má dva vlastní pohyby začínající jejím schváleným spritem zepředu
+const GUEST = { cook: ['pour', 'laugh'], medic: ['tend', 'mug'], chaplain: ['bow', 'shake'], pilot: ['fly', 'laugh'], tanker: ['wave', 'mug'], runner: ['cheer', 'kick'], officer: ['salute', 'smoking'], sniper: ['hat', 'smoking'] };
 const FPS = 7;
 // Dvě vlastní melodie (půltóny od základu, doby; null = nádech). Hegemonie: hornická z Kaltmarku, hluboká a pomalá. Concord: lodnická z Fenwicku, houpavá.
 export const SONGS = [
@@ -59,12 +62,14 @@ export function initTruce({ world, anchor, map, theme, anims, openX0, openX1, so
     groups.push({ ...spot, kind: KINDS[i % KINDS.length], w: big ? 58 : 44, h: big ? 24 : 16, seed: i });
   }
   const frames = (a, anim, dir) => anims[a.key]?.[anim]?.[dir] || null;
-  const mk = (g, f, dx, dy, role, plays, officer) => {
+  const mk = (g, f, dx, dy, role, plays, suffix = '') => {
+    if (suffix && !anims[`${keyOf(f)}_${suffix}`]?.[plays[0]]) suffix = '';
     const sp = new Sprite(); sp.anchor.set(0.5, FEET); layer.addChild(sp);
     const x = g.x + dx, y = g.y + dy, seed = h32(Math.round(x) + actors.length * 7, Math.round(y));
-    const a = { f, key: keyOf(f) + (officer ? '_officer' : ''), sp, x, y, hx: x, hy: y, role, g, plays, dir: dx < 0 ? 'east' : 'west', seed, n: 0, clip: null, next: (seed % 40) / 10, kickT: -9, cool: 0, ph: (seed % 100) / 100 };
+    const a = { f, key: keyOf(f) + (suffix ? `_${suffix}` : ''), idle: suffix ? plays[0] : 'rest', sp, x, y, hx: x, hy: y, role, g, plays, dir: dx < 0 ? 'east' : 'west', seed, n: 0, clip: null, next: (seed % 40) / 10, kickT: -9, cool: 0, ph: (seed % 100) / 100 };
     actors.push(a); return a;
   };
+  const guest = (g, f, dx, dy, who) => { if (anims[`${keyOf(f)}_${who}`]?.[GUEST[who][0]]) mk(g, f, dx, dy, 'chat', GUEST[who], who); else mk(g, f, dx, dy, 'chat', ['cheer', 'mug', 'laugh']); };
   const prop = (g, y, draw) => { const p = new Graphics(); draw(p); p.x = g.x; p.y = g.y + y; p.zIndex = p.y; layer.addChild(p); return p; };
   for (const g of groups) {
     if (g.kind === 'match') {
@@ -73,17 +78,22 @@ export function initTruce({ world, anchor, map, theme, anims, openX0, openX1, so
       // branky: dva kabáty z Reedbrooku a dvě plechovky od tuku
       for (const s of [-1, 1]) for (const dy of [-9, 9]) prop(g, dy, (p) => { const x = s * (g.w + 6); if (s < 0) { p.rect(x - 3, -3, 7, 3).fill(0x52543a); p.rect(x - 2, -4, 4, 1).fill(0x6f7148); p.rect(x - 3, 0, 7, 1).fill(0x1c1a17); } else { p.rect(x - 1, -4, 3, 4).fill(0x8a9295); p.rect(x - 1, -4, 3, 1).fill(0xc4b8a0); p.rect(x - 1, 0, 3, 1).fill(0x1c1a17); } });
       for (let k = 0; k < 6; k++) { const f = k % 2, r = k >> 1; mk(g, f, (f ? 1 : -1) * (r === 1 ? 40 : 20), (r - 1) * (g.h + 2), 'play', ['cheer']); }
-      if (g.seed % 4 === 0) mk(g, g.seed % 8 ? 1 : 0, g.seed % 8 ? 62 : -62, -g.h - 24, 'officer', ['whistle'], true);
+      if (g.seed % 4 === 0) mk(g, g.seed % 8 ? 1 : 0, g.seed % 8 ? 62 : -62, -g.h - 24, 'officer', ['whistle'], 'officer');
       mk(g, 1, 30, -g.h - 20, 'chat', ['cheer', 'point', 'mug']); mk(g, 0, -30, -g.h - 20, 'chat', ['laugh', 'cheer', 'smoking']);
+      const off = g.seed % 4 ? 0 : g.seed % 8 ? 1 : -1; // u rozhodčího už nikdo další nestojí
+      for (const s of [-1, 1]) if (s !== off) { const f = s > 0 ? 1 : 0; guest(g, f, s * 50, -g.h - 20, ['runner', 'tanker', 'sniper', 'pilot'][(g.seed + (s > 0 ? 1 : 0)) % 4]); }
     } else if (g.kind === 'rites') { // společný pohřeb: muži obou stran stojí se smeknutou přilbou
       // schválené hroby ze hry: hlína a přilba na kůlu, jeden za každou stranu
       for (const [dx, k] of [[-14, 'heg'], [14, 'con']]) loadTexture(`/assets/graves/${k}_cross1.png`).then((tx) => { const sp = new Sprite(tx); sp.anchor.set(0.5, 1); sp.x = g.x + dx; sp.y = g.y + 18; sp.zIndex = sp.y; layer.addChild(sp); }).catch(() => {});
-      for (let k = 0; k < 6; k++) { const f = k % 2; mk(g, f, (f ? 1 : -1) * (9 + (k >> 1) * 15), -8 - ((k >> 1) % 2) * 3, 'rite', ['hat']); }
+      for (let k = 0; k < 6; k++) { const f = k % 2, x = (f ? 1 : -1) * (9 + (k >> 1) * 15), y = -8 - ((k >> 1) % 2) * 3; if (k < 2 && anims[`${keyOf(f)}_chaplain`]?.bow) mk(g, f, x, y, 'rite', ['bow', 'shake', 'bow'], 'chaplain'); else mk(g, f, x, y, 'rite', ['hat']); }
     } else {
       const music = g.kind === 'music';
       const sets = music ? [['music'], ['music'], ['laugh', 'cheer'], ['mug', 'talk'], ['smoking', 'point']] : [['talk', 'laugh', 'point'], ['laugh', 'talk'], ['smoking', 'talk'], ['mug', 'laugh'], ['point', 'talk', 'smoking']];
       const at = [[-14, 4], [14, 4], [-27, -4], [27, -4], [0, -12]];
-      for (let k = 0; k < 4 + (g.seed % 2 || music ? 1 : 0); k++) mk(g, k === 4 ? g.seed % 2 : k % 2, at[k][0], at[k][1], 'chat', sets[k]);
+      for (let k = 0; k < 4 + (g.seed % 2 || music ? 1 : 0); k++) {
+        const f = k === 4 ? g.seed % 2 : k % 2, who = k === 2 ? ['cook', 'medic', 'pilot'][g.seed % 3] : k === 3 ? ['officer', 'tanker', 'cook', 'sniper'][(g.seed >> 1) % 4] : '';
+        if (who) guest(g, f, at[k][0] * 1.1, at[k][1], who); else mk(g, f, at[k][0], at[k][1], 'chat', sets[k]);
+      }
       if (!stage) { // papírová lucerna z Copperwicku na kůlu mezi nimi
         const p = prop(g, 6, (q) => { q.circle(0, -17, 13).fill({ color: 0xd98f3f, alpha: 0.12 }); q.circle(0, -17, 7).fill({ color: 0xd98f3f, alpha: 0.18 }); q.rect(0, -13, 1, 13).fill(0x3d2a1c); q.rect(-2, -20, 5, 7).fill(0xd98f3f); q.rect(-1, -19, 3, 5).fill(0xe3d9c3); q.rect(0, -17, 1, 1).fill(0xc9c26a); q.rect(-2, -21, 5, 1).fill(0x1c1a17); });
         g.lamp = p;
@@ -92,13 +102,13 @@ export function initTruce({ world, anchor, map, theme, anims, openX0, openX1, so
   }
   const smoke = new Graphics(); smoke.zIndex = 1e6; layer.addChild(smoke);
 
-  const show = (a, anim, dir, i) => { const fr = frames(a, anim, dir) || frames(a, 'rest', dir) || frames(a, 'whistle', dir); if (fr?.length) a.sp.texture = fr[Math.max(0, Math.min(fr.length - 1, i))]; };
+  const show = (a, anim, dir, i) => { const fr = frames(a, anim, dir) || frames(a, a.idle, dir); if (fr?.length) a.sp.texture = fr[Math.max(0, Math.min(fr.length - 1, i))]; };
   // jeden pohyb: nájezd → smyčka → odjezd; mezi pohyby chvíle klidu
   function perform(a, t) {
-    if (!a.clip && t >= a.next) { const name = a.plays[(a.seed + a.n++) % a.plays.length], [inN, loopN] = CLIP[name]; a.clip = { name, t0: t, inN, loopN, dur: inN * 2 + loopN * (name === 'hat' ? 60 : name === 'music' ? 8 : loopN > 1 ? 3 : 1) + (name === 'smoking' ? 6 : 0) }; }
-    if (!a.clip) { show(a, a.role === 'officer' ? 'whistle' : 'rest', a.dir, a.role === 'officer' ? 0 : Math.floor(t * 1.5 + a.ph * 3) % 3); return; }
+    if (!a.clip && t >= a.next) { const name = a.plays[(a.seed + a.n++) % a.plays.length], [inN, loopN] = CLIP[name]; a.clip = { name, t0: t, inN, loopN, dur: inN * 2 + loopN * (name === 'hat' ? 60 : name === 'music' ? 8 : name === 'bow' || name === 'salute' ? 12 : loopN > 1 ? 3 : 1) + (name === 'smoking' ? 6 : 0) }; }
+    if (!a.clip) { show(a, a.idle, a.dir, a.idle !== 'rest' ? 0 : Math.floor(t * 1.5 + a.ph * 3) % 3); return; }
     const c = a.clip, k = Math.floor((t - c.t0) * FPS), left = c.dur - k;
-    if (left <= 0) { a.clip = null; a.next = t + 0.8 + (h32(a.seed, a.n) % 25) / 10; show(a, a.role === 'officer' ? 'whistle' : 'rest', a.dir, 0); return; }
+    if (left <= 0) { a.clip = null; a.next = t + 0.8 + (h32(a.seed, a.n) % 25) / 10; show(a, a.idle, a.dir, 0); return; }
     const n = frames(a, c.name, a.dir)?.length || 1, i = k < c.inN ? k : left <= c.inN ? left - 1 : c.loopN ? c.inN + ((k - c.inN) % c.loopN) : c.inN;
     show(a, c.name, a.dir, Math.min(n - 1, i));
     if (c.name === 'smoking' && left === c.inN && c.puff !== c.t0) { c.puff = c.t0; for (let q = 0; q < 4; q++) puffs.push({ x: a.x + (a.dir === 'east' ? 3 : -3), y: a.y - 22, vx: (a.dir === 'east' ? 1 : -1) * (2 + q), vy: -4 - q * 1.5, t0: t + q * 0.12 }); }
