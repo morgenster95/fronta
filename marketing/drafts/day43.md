@@ -9,7 +9,7 @@ The Hegemony plane was hit from the ground and went down in flames behind the li
 
 Some soldiers do not stand alone. Field Post and Officers' Mess patrons get a trench dog, and now a chance at the family rifle: when their soldier falls, one time in five the squad saves his rifle for the next in the family. No advantage in the fight. The game stays free.
 
-New here? Comment HEGEMONY or CONCORD to enlist. Link in bio.
+New here? Comment HEGEMONY or CONCORD under our pinned reel to enlist.
 
 #pixelart #indiegame #ww1 #strategygame #mudandiron
 
