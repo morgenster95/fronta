@@ -221,3 +221,6 @@ Bez animace, jen ukazka velikosti. Omylem s --bg (pozadi zakopu v obraze), posta
 - 2026-12-18: arch e, f, g (6 gen. každý, +18): 22 dalších motivů (tank, letadlo, helma, polnice, dalekohled, bajonet; kůň, buldok, kohout, jestřáb, kočka, beran, vosa, netopýr; dub, hora, mlýn, snop, kovadlina, krumpáč, kormidlo, kompas). Arch e vyšel jen se 6 (kanón a granát chybí). Celkem 52 motivů v art/cine/emblems_map. Tmavé modré pole nahrazeno světlejším 'dusk'.
 - 2026-12-18: sun, star, wire (PixelLab je nakreslil vadně) předělány v kódu: tools/pals-draw-icons.py. Platné kombinace barev: tools/pals-emblem.py combos(name) (kontrast + splývání + min. 3 odstíny).
 - 2026-12-22 knife_hand_a (128×128, 4 varianty nože s rukou, 6 generací): použita vpravo nahoře, art/cine/knife_hand.png (tools/knife-hand.py), reel familyrifle
+
+## 2026-12-23 · Revize chůze a příměří pro další role (101 generací, `pm`, 9 snímků)
+- `t2_<role>_a|b` (32) a `w2_<role>` (69) v postavách řadových vojáků 2ee9db43… (Hegemonie) a 950a1f6d… (Concord); import `python tools/import-roles.py <h/ c/> <starší postavy>`. Zahozené snímky: kouř a uhlík u důstojníka a odstřelovače, konec chůze zdravotníka Hegemonie vpravo a kuchaře Concordu (blikající hrnec).

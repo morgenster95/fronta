@@ -8,6 +8,11 @@ Stavy: **NASAZENO** (běží ve hře) · **SCHVÁLENO** (domluveno, zatím nepos
 
 ---
 
+## 2026-12-23 (večer) · Revize spritů a další role v příměří · SCHVÁLENO generování, NASAZENÍ ČEKÁ na náhled uživatele
+- Vzor je sprite zepředu. Nová chůze (PixelLab `w2_*`, 69 animací) pro 10 rolí, starší chůze důstojníka, odstřelovače a kaplana převedena do barev herního spritu (`tools/import-roles.py`). Odstřelovač a spojka Concordu bez červeného kříže (`tools/fix-red-cross.py`).
+- Příměří: 8 dalších rolí, 32 pohybů (`t2_*`), ve skupinách, u zápasů a u hrobů (kaplani); pes u zápasu.
+- Procházky po zákopu nově i kuchař, spojka, spojař a ženista, najednou nejvýš 3 (dřív 2). Jen vzhled, na boj to nemá vliv.
+
 ## 2026-12-23 · Příměří: povýšení bez palby · NASAZENO
 Zkouška nanečisto ukázala, že během příměří vycházela povýšení „after bringing a message through a barrage“. Ve dvou tichých dnech se proto losuje jen z povýšení, která nemluví o palbě ani o padlých (`calmStory` v `engine/ranks.js`), nášivky po padlém se nepředávají. Kdo a kdy je povýšen, se nemění.
 

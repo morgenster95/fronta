@@ -1,0 +1,53 @@
+diff --git a/web/src/life.js b/web/src/life.js
+index f7dbad918..2ad5b2363 100644
+--- a/web/src/life.js
++++ b/web/src/life.js
+@@ -119,7 +119,8 @@ export function createLife({ world, actorLayer, theme, anims, tex, map, dirs, fx
+   // --- procházky po zákopu (10. 12., uživatel): poručík projde kus zákopu, kaplan dojde k raněnému, odstřelovač změní stanoviště.
+   //     Chodí vojákův VLASTNÍ sprite (žádný dvojník), jen pár políček po zákopu a vrátí se přesně na své místo; engine o tom neví.
+   //     Klepnutí funguje i za chůze (strollers → main.js pickAt). V reelech vypnuto (nikdo se nesmí objevit ani zmizet).
+-  const STROLL = { officer: { cells: [3, 6], pause: [2500, 5000] }, sniper: { cells: [2, 4], pause: [3000, 6000] }, chaplain: { cells: [3, 7], pause: [5000, 9000], wounded: true } };
++  const STROLL = { officer: { cells: [3, 6], pause: [2500, 5000] }, sniper: { cells: [2, 4], pause: [3000, 6000] }, chaplain: { cells: [3, 7], pause: [5000, 9000], wounded: true },
++    cook: { cells: [3, 7], pause: [4000, 7000] }, runner: { cells: [5, 9], pause: [1500, 3000] }, signaller: { cells: [2, 5], pause: [4000, 7000] }, sapper: { cells: [2, 5], pause: [4000, 7000] } }; // 23. 12. 2026: chůze i pro další role
+   const STROLL_SPEED = 0.012; // px/ms, klidná chůze
+   const strollers = new Set();
+   const noStroll = new URLSearchParams(location.search).has('reel');
+@@ -177,7 +178,7 @@ export function createLife({ world, actorLayer, theme, anims, tex, map, dirs, fx
+     s.restTex?.();
+   }
+   function strollTick(visible, now) {
+-    if (noStroll || quiet || strollers.size >= 2) return;
++    if (noStroll || quiet || strollers.size >= 3) return;
+     const pool = visible.filter((s) => STROLL[s.archetype?.id] && !s.stroll && !s.action && !s.fidget && !s.wounded && !s.onWire && !s.nest && !s.dog && s.slot && !keep(s) && !(s.sprite && s.sprite.visible === false));
+     if (!pool.length) return;
+     const s = pool[Math.floor(Math.random() * pool.length)];
+diff --git a/web/src/truce-fx.js b/web/src/truce-fx.js
+index e6fd93db5..a4ed13835 100644
+--- a/web/src/truce-fx.js
++++ b/web/src/truce-fx.js
+@@ -11,7 +11,7 @@ const FEET = 47 / 64; // chodidla na řádku 46 plátna 64 (tools/import-anim.py
+ const KICK = 1, CONTACT = 0.45, REACH = 12; // kopnutí trvá 1 s, noha je nejdál ve 45 %, špička 12 px od středu postavy
+ // nájezd (jednou), smyčka, odjezd (nájezd pozpátku): všechny animace začínají stejnou klidovou pózou, takže nikdo neposkočí
+ const CLIP = { talk: [3, 6], laugh: [3, 6], point: [4, 7], smoking: [3, 0], cheer: [3, 6], mug: [3, 6], music: [3, 6], hat: [8, 1], whistle: [3, 4],
+-  pour: [2, 5], tend: [3, 5], bow: [4, 1], shake: [3, 4], fly: [2, 6], wave: [2, 6], salute: [4, 1], kick: [4, 1] };
++  pour: [2, 5], tend: [8, 1], bow: [4, 1], shake: [3, 4], fly: [8, 1], wave: [4, 5], salute: [4, 1], kick: [4, 1] };
+ // Hosté: další role vedle řadových vojáků (23. 12. 2026), každá má dva vlastní pohyby začínající jejím schváleným spritem zepředu
+ const GUEST = { cook: ['pour', 'laugh'], medic: ['tend', 'mug'], chaplain: ['bow', 'shake'], pilot: ['fly', 'laugh'], tanker: ['wave', 'mug'], runner: ['cheer', 'kick'], officer: ['salute', 'smoking'], sniper: ['hat', 'smoking'] };
+ const FPS = 7;
+@@ -80,6 +80,7 @@ export function initTruce({ world, anchor, map, theme, anims, openX0, openX1, so
+       for (let k = 0; k < 6; k++) { const f = k % 2, r = k >> 1; mk(g, f, (f ? 1 : -1) * (r === 1 ? 40 : 20), (r - 1) * (g.h + 2), 'play', ['cheer']); }
+       if (g.seed % 4 === 0) mk(g, g.seed % 8 ? 1 : 0, g.seed % 8 ? 62 : -62, -g.h - 24, 'officer', ['whistle'], 'officer');
+       mk(g, 1, 30, -g.h - 20, 'chat', ['cheer', 'point', 'mug']); mk(g, 0, -30, -g.h - 20, 'chat', ['laugh', 'cheer', 'smoking']);
++      if (g.seed % 4 !== 0) { const br = ['collie', 'airedale', 'jackrussell', 'dachshund', 'shepherd'][g.seed % 5]; loadTexture(`/assets/props/dog_${br}_sit.png`).then((tx) => { const sp = new Sprite(tx); sp.anchor.set(0.5, 1); sp.x = g.x + 8; sp.y = g.y + g.h + 17; sp.zIndex = sp.y; layer.addChild(sp); }).catch(() => {}); } // pes kouká na zápas
+       const off = g.seed % 4 ? 0 : g.seed % 8 ? 1 : -1; // u rozhodčího už nikdo další nestojí
+       for (const s of [-1, 1]) if (s !== off) { const f = s > 0 ? 1 : 0; guest(g, f, s * 50, -g.h - 20, ['runner', 'tanker', 'sniper', 'pilot'][(g.seed + (s > 0 ? 1 : 0)) % 4]); }
+     } else if (g.kind === 'rites') { // společný pohřeb: muži obou stran stojí se smeknutou přilbou
+@@ -105,7 +106,7 @@ export function initTruce({ world, anchor, map, theme, anims, openX0, openX1, so
+   const show = (a, anim, dir, i) => { const fr = frames(a, anim, dir) || frames(a, a.idle, dir); if (fr?.length) a.sp.texture = fr[Math.max(0, Math.min(fr.length - 1, i))]; };
+   // jeden pohyb: nájezd → smyčka → odjezd; mezi pohyby chvíle klidu
+   function perform(a, t) {
+-    if (!a.clip && t >= a.next) { const name = a.plays[(a.seed + a.n++) % a.plays.length], [inN, loopN] = CLIP[name]; a.clip = { name, t0: t, inN, loopN, dur: inN * 2 + loopN * (name === 'hat' ? 60 : name === 'music' ? 8 : name === 'bow' || name === 'salute' ? 12 : loopN > 1 ? 3 : 1) + (name === 'smoking' ? 6 : 0) }; }
++    if (!a.clip && t >= a.next) { const name = a.plays[(a.seed + a.n++) % a.plays.length], [inN, loopN] = CLIP[name]; a.clip = { name, t0: t, inN, loopN, dur: inN * 2 + loopN * (name === 'hat' ? 60 : name === 'music' ? 8 : name === 'bow' || name === 'salute' || name === 'tend' ? 12 : loopN > 1 ? 3 : 1) + (name === 'smoking' ? 6 : 0) }; }
+     if (!a.clip) { show(a, a.idle, a.dir, a.idle !== 'rest' ? 0 : Math.floor(t * 1.5 + a.ph * 3) % 3); return; }
+     const c = a.clip, k = Math.floor((t - c.t0) * FPS), left = c.dur - k;
+     if (left <= 0) { a.clip = null; a.next = t + 0.8 + (h32(a.seed, a.n) % 25) / 10; show(a, a.idle, a.dir, 0); return; }
