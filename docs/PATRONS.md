@@ -19,3 +19,4 @@ Přesunuto z CLAUDE.md 9. 12. 2026. Úrovně Patreon: War Bonds 4 $ = stužka (`
 **Doplněno 18. 12.:** wyatthohbein (Bram „Parson“ Wyatthohbein, Hegemonie; historik, specializace německé zákopy WW1) Officers' Mess 2026-12-18 (stužka + hvězda + pes, `support` + `star` + `dog`).
 **Doplněno 21. 12.:** fully_automatic_dark_jokes (Gideon „Hollow“ Jokes, Hegemonie; v den zápisu těžce raněný) Field Post 2026-12-21 (stužka + pes, `support` + `dog`).
 **Doplněno 23. 12.:** hayden.dt (Marek Hayden, Hegemonie, odstřelovač) Officers' Mess 2026-12-23 (stužka + hvězda + pes, `support` + `star` + `dog`).
+**Doplněno 23. 12.:** thejangerbreadman (Severin Thejangerbre, Hegemonie, kulometčík) Field Post 2026-12-23 (stužka + pes, `support` + `dog`). Ptal se, jestli jde z příjmení rodu odebrat „The“.
