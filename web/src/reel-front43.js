@@ -23,7 +23,7 @@ const CSS = `${BASE}${FX_CSS}
 .f43 .np small { display: block; font-family: 'VT323', monospace; font-size: 28px; line-height: 1; color: #d98f3f; letter-spacing: 0; }
 .f43 .gun { background: rgba(14,13,12,0.92); border: 4px solid #d98f3f; padding: 14px 8px 12px; }
 .f43 .gun canvas { width: 440px; image-rendering: pixelated; display: block; margin: 8px auto; }
-.f43 .side canvas { border: 0; outline: 0; box-shadow: none; background: none; width: 224px; height: 224px; image-rendering: pixelated; display: block; } .f43 .side .fl { font-size: 28px; background: rgba(14,13,12,0.88); padding: 4px 8px; margin-top: 8px; }
+.f43 .sd43 canvas { border: 0; outline: 0; box-shadow: none; background: none; width: 224px; height: 224px; image-rendering: pixelated; display: block; } .f43 .sd43 .fl { font-size: 28px; background: rgba(14,13,12,0.88); padding: 4px 8px; margin-top: 8px; }
 .f43 .gun .ti { font-size: 30px; color: #d98f3f; } .f43 .gun .li { font-family: 'VT323', monospace; font-size: 34px; line-height: 1; min-height: 34px; white-space: nowrap; }
 `;
 
@@ -69,7 +69,7 @@ export async function startDay43Reel({ cam, life, soldiers, anims, tex }) {
     <div id="f43-gun" class="f43" style="left:3%;right:3%;top:15%"><div class="gun"><div class="ti">THE FAMILY RIFLE</div><canvas></canvas><div class="li"></div></div></div>
     <div id="f43-army" class="f43" style="left:4%;right:4%;top:15%"><div class="cap">ON THE LINE NOW</div><div class="row">${col(0, 'f43-ah', 'HEGEMONY')}${col(1, 'f43-ac', 'CONCORD')}</div></div>
     <div id="f43-cta" class="f43" style="left:4%;right:4%;top:17%"><div class="card">PICK A SIDE<small>Comment HEGEMONY or CONCORD</small></div></div>
-    <div id="f43-st" class="f43" style="left:0;right:0;top:36%"><div class="row" style="gap:20px">${[0, 1].map((f) => `<div class="side"><canvas width="32" height="32"></canvas><div class="fl" style="color:${f ? '#c9c26a' : '#a7b4bb'}">${f ? 'CONCORD' : 'HEGEMONY'}</div></div>`).join('')}</div></div>
+    <div id="f43-st" class="f43" style="left:0;right:0;top:36%"><div class="row" style="gap:20px">${[0, 1].map((f) => `<div class="sd43"><canvas width="32" height="32"></canvas><div class="fl" style="color:${f ? '#c9c26a' : '#a7b4bb'}">${f ? 'CONCORD' : 'HEGEMONY'}</div></div>`).join('')}</div></div>
     <div id="rd-big"></div><div id="rd-sub"></div>`;
   document.body.appendChild(root);
   const paint = fxLayers(root), day = dayTitle(root), $ = (s) => root.querySelector(s), game = document.querySelector('canvas');
