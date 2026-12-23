@@ -1550,6 +1550,10 @@
     "out": {
       "returned": "{name} walked back out of the dark, off the missing list. The guns were quiet. {name} kept walking, out past the wire, to where the others stood.",
       "lines": {
+        "before": [
+          "{name} put a name on a list tonight. No officer has seen the list. When the guns go quiet, {name} will leave the rifle in the trench and climb out.",
+          "Word went along the trench today: if they stop, we stop. {name} said yes before the others did."
+        ],
         "eve": [
           "{name} climbed out of the trench with empty hands. Nobody fired. A man from the other side was already walking over.",
           "{name} left the rifle in the trench and walked out past the wire. They shook hands and did not know what to say.",
@@ -1566,6 +1570,10 @@
         ]
       },
       "news": {
+        "before": {
+          "h": "A list nobody ordered",
+          "text": "{h} Hegemony and {c} Concord soldiers have promised to leave their rifles in the trench and walk out past the wire. Both headquarters forbid it. This afternoon the guns went quiet."
+        },
         "eve": {
           "h": "Out past the wire",
           "text": "{h} Hegemony and {c} Concord soldiers left their rifles behind and walked out into no man's land. Not one shot was fired at them."

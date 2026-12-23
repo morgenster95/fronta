@@ -2229,7 +2229,7 @@ test('příměří: CHRISTMAS pošle vojáka ven hned, nováček narukuje a jde 
   assert.equal(say('q2', 'CHRISTMAS please').reason, 'already');
   assert.equal(say('q3', 'Merry Christmas', 'jiny').reason, 'ok');
   assert.equal(say('q5', 'what do you all do at christmas at home', 'jiny'), null);
-  own('q4').wound = { sev: 'light' }; assert.equal(say('q4', 'CHRISTMAS').reason, 'wounded'); delete own('q4').wound;
+  own('q4').wound = { sev: 'light' }; assert.equal(say('q4', 'CHRISTMAS').reason, 'wounded'); assert.ok(!truceOut(s, T).some((x) => x.handle === 'q4'), 'raněný venku není'); s.truceCall.ids.pop(); delete own('q4').wound;
   assert.equal(say('nobody', 'CHRISTMAS').reason, 'notEnlisted');
   const n = say('newbie', 'CONCORD CHRISTMAS'); assert.equal(n.type, 'enlist'); assert.equal(n.truce, 'ok');
   assert.equal(truceOut(s, T).length, 3);

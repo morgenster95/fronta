@@ -1,6 +1,6 @@
 // Stav světa (soupiska) a jeho změny: komentář → narukování, kód → převzetí, denní tah, export statických dat pro web.
 
-import { silentTick, truceTickPhase, truceWord, joinTruce, truceOut } from './truce.js';
+import { silentTick, truceTickPhase, truceWord, joinTruce, truceOut, truceFit } from './truce.js';
 import { weaponStories } from './weapon.js';
 import { palsFallen, leaveForSwitch, publicPals, PALS } from './pals.js';
 import { PARTS, partFromText, pickPart } from './parts.js';
@@ -757,7 +757,7 @@ export function dailyTick(state, theme, story, ctx = {}) {
   news.push(...announceNews(state, theme, day)); // 4. 12.: jednorázová oznámení (engine/announce.js, theme.announce)
   const trucePhase = truceTickPhase(theme, day), truceNews = theme.truce?.news?.[trucePhase] || [];
   news.unshift(...truceNews.map((n) => ({ day, kind: 'truce', h: n.h, by: n.by, who: n.who, text: n.text }))); // příměří: rozkazy štábů a Wray, vždy na začátku vydání
-  const outNews = theme.truce?.out?.news?.[trucePhase], outN = [0, 1].map((f) => state.soldiers.filter((s) => s.faction === f && state.truceCall?.ids.includes(s.id)).length);
+  const outNews = theme.truce?.out?.news?.[trucePhase], outN = [0, 1].map((f) => state.soldiers.filter((s) => s.faction === f && truceFit(s) && state.truceCall?.ids.includes(s.id)).length);
   if (outNews && outN[0] + outN[1] > 0) news.splice(truceNews.length, 0, { day, kind: 'truce', h: outNews.h, text: outNews.text.replace('{h}', outN[0].toLocaleString('en-US')).replace('{c}', outN[1].toLocaleString('en-US')) });
   const world = third || truceNews.length ? null : worldNews(state, theme, story, day, { weather, events, news, decided }); // 29. 11.: News from the world (vůdci reagují na dění)
   if (world) news.push(world);

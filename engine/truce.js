@@ -23,15 +23,16 @@ export function truceWord(state, theme, comment) {
   if (!new RegExp(`\\b${theme.truce.keyword || 'CHRISTMAS'}\\b`, 'i').test(t)) return false;
   return truceMedia(state, comment.mediaId) || (truceOn(theme, state.day) && t.trim().split(/\s+/).length <= 3);
 }
+export const truceFit = (s) => s.status === 'active' && !s.wound;
 // ok | returned (nezvěstný se vrátil) | early (příměří ještě nezačalo, voják vyjde hned po jeho začátku) | already | wounded | fallen | captured | closed
 export function joinTruce(state, s, theme) {
   const c = state.truceCall;
   if (!c || state.day > theme.truce.days[1]) return 'closed';
   if (s.status === 'fallen') return 'fallen';
   if (s.status === 'captured') return 'captured';
-  if (s.wound || s.status === 'wounded') return 'wounded';
   if (c.ids.includes(s.id)) return 'already';
-  c.ids.push(s.id);
+  c.ids.push(s.id); // přihláška platí i za raněného: vyleze, jakmile ho medici pustí (truceOut); po pádu platí za dědice, který převezme id rodu
+  if (s.wound || s.status === 'wounded') return 'wounded';
   if (s.status === 'missing') { s.status = 'active'; delete s.missingDay; addEntry(s, state.day, (theme.truce.out?.returned || '{name} came back.').replaceAll('{name}', s.name)); return 'returned'; }
   return truceOn(theme, state.day) ? 'ok' : 'early';
 }

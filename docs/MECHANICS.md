@@ -1214,7 +1214,7 @@ Hráč dřív po odeslání viděl jen místní náhled, který po zavření kar
 ## 2026-12-22: Rodová puška, vzpomínky na předky (NASAZENO, nápad uživatele)
 Živý držitel pušky má každý den šanci 15 % (`theme.weapon.memoryChance`, asi jednou týdně) na zápis, ve kterém si s puškou vzpomene na předka (`weaponStories` v `engine/weapon.js`, 21 šablon `weaponMemory*` ve `story.json`: obecné, zářezy předka, den jeho smrti, dva předci, raněný). Vzpomíná jen na toho, kdo pušku opravdu nosil (`weapon.from`); jméno, den i počet zářezů jsou z historie rodu. Ne v den převzetí.
 
-## 2026-12-23 · Příměří: CHRISTMAS = voják vyleze ze zákopu (NASAZENO, zapne ho reel-christmas 24. 12. 16:03 UTC)
+## 2026-12-23 · Příměří: CHRISTMAS = voják vyleze ze zákopu (NASAZENO, zapne ho reel-christmas 23. 12. večer; uživatel: přihlášky už den předem, vojáci vylezou po 24. 12. 13:00 UTC, počet už v novinách 24. 12.; raněný je na listině a vyleze, až ho medici pustí)
 - Uživatel: ven mají vyjít jen vojáci těch, kdo to napíšou do komentáře, jako u wiring party. Položka fronty s `"truceCall": true` otevře výzvu (`engine/truce.js`, `state.truceCall`), platí po celé příměří a projeví se do dalšího kola smyčky, nečeká na noviny.
 - Heslo CHRISTMAS pod tím postem kdekoli v komentáři, jinde jen v komentáři do 3 slov. Nováček píše „CONCORD CHRISTMAS“: narukuje a jde ven rovnou. Raněný nemůže (bot to napíše), nezvěstný se vrátí.
 - Mapa: přihlášení nahradí bezejmenné postavy, další dostanou vlastní skupinky poblíž svého zákopu (zkoušeno s 480). Klepnutí otevře kartu, hvězda i pes jdou s nimi, jejich místo v zákopu je prázdné. Dev náhled `/?truce=1&truceout=500`.

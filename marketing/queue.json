@@ -2799,7 +2799,7 @@
       "files": [
         "reel_front44.mp4"
       ],
-      "publishAt": "2026-12-23T21:00:00Z",
+      "publishAt": "2026-12-23T17:12:00Z",
       "caption": "Day 44. The front remembers.\n\n112 Hegemony and 108 Concord soldiers fell today. 2,866 hold the line: 1,381 Hegemony, 1,485 Concord.\n\nThis is the story of one of them. A ribbon on his coat. His name in the morning paper. A dog that would not leave. A gold star over his head. And when he fell, the next of his family found it all waiting.\n\nThat is what our patrons get. None of it stops a bullet, and the game stays free. Link in bio.\n\nNew here? Comment HEGEMONY or CONCORD under our pinned reel to enlist.\n\n#pixelart #indiegame #ww1 #strategygame #mudandiron",
       "_note": "Day reel Day 44 + výhody patronů, schválil uživatel 23. 12. (22:00 CZ = 16:00 New York)"
     },
@@ -2809,10 +2809,10 @@
       "files": [
         "reel_christmas.mp4"
       ],
-      "publishAt": "2026-12-24T16:03:00Z",
+      "publishAt": "2026-12-23T21:00:00Z",
       "truceCall": true,
-      "caption": "The guns are quiet. For two days, nobody shoots.\n\nComment CHRISTMAS and your soldier puts the rifle down and climbs out of the trench. Find your soldier out there at mudandiron.app, link in bio.\n\nNew here? Comment HEGEMONY CHRISTMAS or CONCORD CHRISTMAS. You get a soldier with a name and a diary, and your soldier goes straight out to meet the other side. It is free.\n\nWounded soldiers stay with the medics.\n\n#pixelart #indiegame #ww1 #browsergame #mudandiron",
-      "_note": "Náborový reel k příměří, schválil uživatel 23. 12.; truceCall zapne přihlášku CHRISTMAS; NESMÍ vyjít před začátkem příměří 24. 12. 13:00 UTC (17:03 CZ = 11:03 New York)"
+      "caption": "What if, for two days, nobody fired?\n\nComment CHRISTMAS and your soldier is on the list. When the guns go quiet, your soldier puts the rifle down and climbs out of the trench to meet the other side. Watch it on the map at mudandiron.app, link in bio.\n\nNew here? Comment HEGEMONY CHRISTMAS or CONCORD CHRISTMAS. You get a soldier with a name and a diary, and a place on the list. It is free.\n\nWounded soldiers follow when the medics let them go.\n\n#pixelart #indiegame #ww1 #browsergame #mudandiron",
+      "_note": "Náborový reel k příměří, schválil uživatel 23. 12. (dnes večer, přihlášky dopředu); truceCall zapne přihlášku CHRISTMAS; čeká na nový render v3"
     },
     {
       "id": "story-reel-front44",
@@ -2821,7 +2821,7 @@
         "reel_front44.mp4"
       ],
       "caption": "",
-      "publishAt": "2026-12-23T21:10:00Z",
+      "publishAt": "2026-12-23T17:22:00Z",
       "_note": "Story k položce reel-front44 (pravidlo: ke každé novince i story). "
     },
     {
@@ -2831,7 +2831,7 @@
         "reel_christmas.mp4"
       ],
       "caption": "",
-      "publishAt": "2026-12-24T16:13:00Z",
+      "publishAt": "2026-12-23T21:10:00Z",
       "_note": "Story k položce reel-christmas (pravidlo: ke každé novince i story). "
     }
   ]
