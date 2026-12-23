@@ -1,0 +1,66 @@
+{
+ "seconds": 60,
+ "auto": true,
+ "drums": [
+  "day",
+  [],
+  "cta"
+ ],
+ "lines": [
+  [
+   0.3,
+   "Day forty-three. Plane down.",
+   "day"
+  ],
+  [
+   0,
+   "The Hegemony plane was hit from the ground. Its pilot, Marek, did not get out.",
+   "plane"
+  ],
+  [
+   0,
+   "The Concord lost a tank. Alder 4, to a bundle of grenades.",
+   "tank"
+  ],
+  [
+   0,
+   "Fallen today: eighty-one Hegemony. One hundred and thirteen Concord.",
+   "fell"
+  ],
+  [
+   0,
+   "Some soldiers do not stand alone. Our patrons get a trench dog.",
+   "dog"
+  ],
+  [
+   0,
+   "Now there is something new. The family rifle.",
+   "rifle"
+  ],
+  [
+   0,
+   "When a patron's soldier falls, one time in five the squad saves his rifle for the next in the family.",
+   "odds"
+  ],
+  [
+   0,
+   "Every kill is a mark in the wood.",
+   "marks"
+  ],
+  [
+   0,
+   "Both come with Field Post and Officers' Mess on Patreon. The game stays free.",
+   "join"
+  ],
+  [
+   0,
+   "On the line: one thousand three hundred eighty-one for the Hegemony. One thousand four hundred eighty-five for the Concord.",
+   "army"
+  ],
+  [
+   0,
+   "Pick a side. Comment under our pinned reel. Mud and Iron.",
+   "cta"
+  ]
+ ]
+}

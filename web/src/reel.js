@@ -377,6 +377,14 @@ export function startReel({ name, app, cam, life, map, theme, soldiers, ui, tick
       window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
     });
   }
+  if (name === 'front43') {
+    // Day reel Day 43 (22. 12.): sestřelené letadlo, Alder 4, ztráty, psi a rodové pušky patronů (reel-front43.js)
+    return import('./reel-front43.js').then(async ({ startDay43Reel }) => {
+      await startDay43Reel({ cam, life, map, theme, soldiers, tex, anims });
+      const frame = window.__reel.frame;
+      window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
+    });
+  }
   if (name === 'front42') {
     // Day reel Day 42 (21. 12.): dva zničené tanky (svazek granátů), ztráty, vánoční výzdoba zákopů, balíčky (reel-front42.js)
     return import('./reel-front42.js').then(async ({ startDay42Reel }) => {
