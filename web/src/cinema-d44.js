@@ -28,6 +28,8 @@ const clean = (c) => {
 };
 const footOf = (c) => { const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; for (let y = c.height - 1; y >= 0; y--) for (let x = 0; x < c.width; x++) if (d[(y * c.width + x) * 4 + 3] > 40) return y + 1; return c.height; };
 
+export { P, SNOW, WOOD, NIGHT, by, hash, vn, c01, toC, footOf };
+
 export async function makeD44Scenes() {
   await Promise.all([document.fonts.load("8px 'Silkscreen'"), document.fonts.load("16px 'VT323'")]).catch(() => {});
   const art = off(W, H), g = art.getContext('2d', { willReadFrequently: true });

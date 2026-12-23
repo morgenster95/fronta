@@ -377,6 +377,14 @@ export function startReel({ name, app, cam, life, map, theme, soldiers, ui, tick
       window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
     });
   }
+  if (name === 'christmas') {
+    // náborový reel k příměří (23. 12.): výzva CHRISTMAS (reel-christmas.js, cinema-xmas.js, skutečné zápasy z truce-fx.js)
+    return import('./reel-christmas.js').then(async ({ startChristmasReel }) => {
+      await startChristmasReel({ cam, life, map, theme, soldiers, tex, anims });
+      const frame = window.__reel.frame;
+      window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
+    });
+  }
   if (name === 'front44') {
     // Day reel Day 44 (23. 12.): celý filmový, příběh jednoho vojáka patrona a všechny výhody (reel-front44.js, cinema-d44.js)
     return import('./reel-front44.js').then(async ({ startDay44Reel }) => {

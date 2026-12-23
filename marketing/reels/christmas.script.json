@@ -1,0 +1,17 @@
+{
+ "seconds": 36,
+ "auto": true,
+ "drums": ["lantern", [], "end"],
+ "_": "NÁVRH 23. 12., náborový reel k příměří (výzva CHRISTMAS), zveřejnit až po novinách 24. 12. 13:00 UTC; čeká na schválení náhledu",
+ "lines": [
+  [0.5, "For forty-four days, they shot at each other.", "open"],
+  [0, "Tonight, nobody does.", "quiet"],
+  [0, "Someone lifted a lantern above the wire.", "lantern"],
+  [0, "One man put his rifle down, and climbed out.", "climb"],
+  [0, "And someone came to meet him.", "meet"],
+  [0, "They kicked a ball around. Nobody gave the order.", "ball"],
+  [0, "Your soldier can go too. Comment Christmas, and he climbs out of the trench.", "cta"],
+  [0, "New here? Comment Hegemony or Concord, and Christmas. It is free.", "new"],
+  [0, "Two days. Then the guns start again.", "end"]
+ ]
+}
