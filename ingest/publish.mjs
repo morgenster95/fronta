@@ -12,6 +12,7 @@ import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { ROOT, loadTheme, loadState, saveState } from '../tools/lib.mjs';
 import { openWiring, wiringMedia } from '../engine/wiring.js';
+import { openTruceCall, truceMedia } from '../engine/truce.js';
 import { openRaid, raidMedia } from '../engine/nightraid.js';
 import { openDig } from '../engine/mine.js';
 import { openGas, gasMedia } from '../engine/gas.js';
@@ -169,6 +170,7 @@ async function main() {
       // kolo se opakovalo (stav z origin/main): hlasování otevřít znovu, jen pokud ještě neběží
       const st = loadState(theme);
       if (item.wiring && !wiringMedia(st, item.published.id) && !(st.wiring?.nights || []).some((n) => n.media === item.published.id)) { openWiring(st, item.published.id, st.day); saveState(st); }
+      if (item.truceCall && !truceMedia(st, item.published.id)) { openTruceCall(st, item.published.id, st.day); saveState(st); }
       if (item.raid && !raidMedia(st, item.published.id) && !(st.raid?.nights || []).some((n) => n.media === item.published.id)) { openRaid(st, item.published.id, st.day, typeof item.raid === 'object' ? item.raid : null); saveState(st); }
       if (item.gas && !gasMedia(st, item.published.id) && !(st.gas?.nights || []).some((n) => n.media === item.published.id)) { openGas(st, item.published.id, st.day, item.published.at, item.gas); saveState(st); }
       if (item.shells && !st.shells && !(st.chronicle || []).some((c) => (c.blocks || []).some((b) => b.kind === 'shells')) ) { openShells(st, { ...item.shells, mediaId: item.published.id, openedAt: item.published.at }); saveState(st); }
@@ -204,6 +206,12 @@ async function main() {
       const st = loadState(theme);
       if (!wiringMedia(st, item.published.id)) { openWiring(st, item.published.id, st.day); saveState(st); }
       console.log(`⛓ ${item.id}: wiring party otevřena (heslo ${theme.battle?.wiring?.keyword || 'WIRE'})`);
+    }
+    // příměří (engine/truce.js): komentář CHRISTMAS pod tímto postem = voják vyleze ze zákopu, platí po celé příměří
+    if (item.truceCall) {
+      const st = loadState(theme);
+      if (!truceMedia(st, item.published.id)) { openTruceCall(st, item.published.id, st.day); saveState(st); }
+      console.log(`🕯 ${item.id}: výzva příměří otevřena (heslo ${theme.truce?.keyword || 'CHRISTMAS'})`);
     }
     // noční raid pod tímto postem (engine/nightraid.js): přihlášky RAID do příštího denního tahu
     if (item.raid) {

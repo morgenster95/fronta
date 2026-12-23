@@ -2213,3 +2213,32 @@ test('příměří: povýšení nemluví o palbě ani o padlých, mimo přímě�
   assert.equal(calmStory(T, story, 46), story);
   assert.equal(calmStory(T, story, 49), story);
 });
+
+test('příměří: CHRISTMAS pošle vojáka ven hned, nováček narukuje a jde ven, raněný zůstane, deník a noviny mají své texty, po konci zavřeno', async () => {
+  const { openTruceCall, truceOut } = await import('./truce.js');
+  const T = JSON.parse(JSON.stringify(theme)), s = emptyState(T);
+  const say = (h, text, mediaId = 'tp') => applyComment(s, { id: `${h}-${text}-${mediaId}-${s.day}`, userId: `u-${h}`, username: h, text, mediaId }, T, story, map);
+  for (let i = 0; i < 60; i++) say(`q${i}`, i % 2 ? 'CONCORD' : 'HEGEMONY', 'x');
+  T.truce = { ...T.truce, enabled: true, days: [s.day + 1, s.day + 2] };
+  assert.equal(say('q0', 'CHRISTMAS'), null, 'bez výzvy nic');
+  dailyTick(s, T, story); // before → příměří běží
+  openTruceCall(s, 'tp', s.day);
+  const own = (h) => s.soldiers.find((x) => x.handle === h);
+  for (const h of ['q2', 'q3', 'q4']) { const x = own(h); x.status = 'active'; delete x.wound; }
+  assert.equal(say('q2', 'christmas!').reason, 'ok');
+  assert.equal(say('q2', 'CHRISTMAS please').reason, 'already');
+  assert.equal(say('q3', 'Merry Christmas', 'jiny').reason, 'ok');
+  assert.equal(say('q5', 'what do you all do at christmas at home', 'jiny'), null);
+  own('q4').wound = { sev: 'light' }; assert.equal(say('q4', 'CHRISTMAS').reason, 'wounded'); delete own('q4').wound;
+  assert.equal(say('nobody', 'CHRISTMAS').reason, 'notEnlisted');
+  const n = say('newbie', 'CONCORD CHRISTMAS'); assert.equal(n.type, 'enlist'); assert.equal(n.truce, 'ok');
+  assert.equal(truceOut(s, T).length, 3);
+  assert.deepEqual(buildPublic(s, T).roster.truceOut.sort(), ['newbie', 'q2', 'q3']);
+  dailyTick(s, T, story);
+  assert.ok(s.chronicle.at(-1).blocks.some((b) => b.h === T.truce.out.news.eve.h && /^1 Hegemony and 2 Concord/.test(b.text)));
+  assert.ok(T.truce.out.lines.eve.some((l) => own('q2').record.some((e) => e[1].includes(l.replace('{name} ', '')))));
+  dailyTick(s, T, story); // konec příměří
+  assert.equal(truceOut(s, T).length, 0);
+  assert.equal(say('q6', 'CHRISTMAS').reason, 'closed');
+  assert.ok(!/christmas|church|prayer|carol|\bgod\b|&/i.test(JSON.stringify(T.truce.out)));
+});

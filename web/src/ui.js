@@ -390,7 +390,7 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
     $('card-faction').innerHTML = `<span style="color:${f.color}">■</span> ${esc(f.name)}`;
     $('card-role').textContent = s.archetype?.name ?? '';
     { const d = (theme.archetypes || []).find((x) => x.id === s.archetype?.id)?.desc; if (d && s.archetype?.id !== 'officer') $('card-role').insertAdjacentHTML('beforeend', `<span class="role-desc">${esc(d)}</span>`); } // co role dělá (9. 12.: hráči se ptali, k čemu je spojař)
-    $('card-status').textContent = s.onWire ? 'Out on the wire tonight (wiring party)' : STATUS[s.status] ?? '';
+    $('card-status').textContent = s.onWire?.truce ? 'Out between the trenches. Nobody is shooting.' : s.onWire ? 'Out on the wire tonight (wiring party)' : STATUS[s.status] ?? '';
     $('card-unit').textContent = '…';
     $('card-sector').textContent = '…';
     $('card-enlisted').textContent = '…';

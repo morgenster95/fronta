@@ -1,6 +1,6 @@
 // Stav světa (soupiska) a jeho změny: komentář → narukování, kód → převzetí, denní tah, export statických dat pro web.
 
-import { silentTick, truceTickPhase } from './truce.js';
+import { silentTick, truceTickPhase, truceWord, joinTruce, truceOut } from './truce.js';
 import { weaponStories } from './weapon.js';
 import { palsFallen, leaveForSwitch, publicPals, PALS } from './pals.js';
 import { PARTS, partFromText, pickPart } from './parts.js';
@@ -168,6 +168,11 @@ export function applyComment(state, comment, theme, story, map) {
   if (existing === TAKEN) return null; // jméno patří vojákovi jiného účtu: nic nepřebírá, nenarukuje pod cizím jménem
   if (parsed?.type === 'claim') return { type: 'claim', handle: existing?.handle ?? handle, code: parsed.code, soldier: existing };
   if (parsed?.type === 'claimLink') return { type: 'claimLink', handle: existing?.handle ?? handle, soldier: existing };
+  // příměří (engine/truce.js, 23. 12.): CHRISTMAS = voják vyleze do země nikoho; nováček s heslem strany nejdřív narukuje (níž)
+  if (truceWord(state, theme, comment) && (existing || parsed?.type !== 'enlist')) {
+    if (!existing) return { type: 'truce', handle, soldier: { handle }, reason: 'notEnlisted' };
+    return { type: 'truce', handle, soldier: existing, reason: joinTruce(state, existing, theme) };
+  }
   // wiring party (engine/wiring.js): heslo WIRE pod otevřeným postem = přihláška dobrovolníka na noc
   if (wiringKeyword(state, theme, comment)) {
     if (!existing) return { type: 'wiring', handle, soldier: { handle }, reason: 'notEnlisted' };
@@ -224,7 +229,8 @@ export function applyComment(state, comment, theme, story, map) {
   const raidRes = raid ? volunteer(state, theme, s, 'comment') : null;
   const voted = state.vote?.perFaction ? castVote(state, comment) : null;
   if (gasCall(state, theme, comment)) joinGas(state, s, gasWord(state, theme, comment)); // „CONCORD MASK“: nováček narukuje rovnou s maskou
-  return { type: 'enlist', soldier: s, victory, raid: raidRes, roleWish, ...(voted ? { vote: voted } : {}) };
+  const truce = truceWord(state, theme, comment) ? joinTruce(state, s, theme) : null; // „CONCORD CHRISTMAS“: nováček jde rovnou ven
+  return { type: 'enlist', soldier: s, victory, raid: raidRes, roleWish, ...(truce ? { truce } : {}), ...(voted ? { vote: voted } : {}) };
 }
 
 // Jednorázové dopočítání jizev (příkaz backfillMarks, 17. 12.): ze zápisů TOHOTO života („... Shot by Jméno of the Strana (@handle).“) se doplní
@@ -690,6 +696,11 @@ export function dailyTick(state, theme, story, ctx = {}) {
   // účastníci výpravy mají dnes svůj zápis z výpravy, do společných historek je nebrat
   // vánoční příměří (engine/truce.js): každý zdravý voják má dnes jeden zápis o večeru / dni příměří / návratu do boje; zprávy v novinách po výčtu níž
   const truceLn = theme.truce?.lines?.[truceTickPhase(theme, day)];
+  const outIds = new Set(state.truceCall?.ids || []), outLn = theme.truce?.out?.lines?.[truceTickPhase(theme, day)];
+  if (outLn?.length) for (const s of state.soldiers) { // kdo se přihlásil komentářem, má vlastní zápis o cestě mezi zákopy
+    if (!outIds.has(s.id) || s.status !== 'active') continue; // zápis se spojí s případným jiným z téhož dne
+    addEntry(s, day, outLn[Math.floor(rngFor(s.id, 'truceOut', day)() * outLn.length)].replaceAll('{name}', s.name));
+  }
   if (truceLn?.length) for (const s of state.soldiers) {
     if (s.status !== 'active' || s.record.at(-1)?.[0] === day) continue;
     addEntry(s, day, truceLn[Math.floor(rngFor(s.id, 'truce', day)() * truceLn.length)].replaceAll('{name}', s.name));
@@ -746,6 +757,8 @@ export function dailyTick(state, theme, story, ctx = {}) {
   news.push(...announceNews(state, theme, day)); // 4. 12.: jednorázová oznámení (engine/announce.js, theme.announce)
   const trucePhase = truceTickPhase(theme, day), truceNews = theme.truce?.news?.[trucePhase] || [];
   news.unshift(...truceNews.map((n) => ({ day, kind: 'truce', h: n.h, by: n.by, who: n.who, text: n.text }))); // příměří: rozkazy štábů a Wray, vždy na začátku vydání
+  const outNews = theme.truce?.out?.news?.[trucePhase], outN = [0, 1].map((f) => state.soldiers.filter((s) => s.faction === f && state.truceCall?.ids.includes(s.id)).length);
+  if (outNews && outN[0] + outN[1] > 0) news.splice(truceNews.length, 0, { day, kind: 'truce', h: outNews.h, text: outNews.text.replace('{h}', outN[0].toLocaleString('en-US')).replace('{c}', outN[1].toLocaleString('en-US')) });
   const world = third || truceNews.length ? null : worldNews(state, theme, story, day, { weather, events, news, decided }); // 29. 11.: News from the world (vůdci reagují na dění)
   if (world) news.push(world);
   state.chronicle = [...(state.chronicle || []), writeChronicle(state, day, { theme, story, weather, events, decided, news, title: truceNews.length ? theme.truce.titles?.[trucePhase] : null })]; // celá historie, nic se nemaže
@@ -926,6 +939,7 @@ export function buildPublic(state, theme) {
     signed: theme.signupButtons ? signedPublic(state) : {}, // kdo je už přihlášen na otevřenou výzvu (jen vojáci s účtem): tlačítko na jiném zařízení ukáže správný stav
     gas: gasPublic(state), // plynový poplach (30. 11.): oblak na mapě a výstraha na webu, dokud se nevyhodnotí v novinách
     shells: state.shells ? { counts: state.shells.counts, target: state.shells.target, openedAt: state.shells.openedAt } : null, // souboj komentářů: živé počty granátů
+    ...(state.truceCall ? { truceOut: truceOut(state, theme).map((s) => s.handle) } : {}), // příměří: kdo je venku mezi zákopy
     updated: new Date().toISOString(),
     nextEdition: nextEdition(state, theme),
     fields: ['handle', 'faction', 'x', 'y', 'dir', 'line', 'medals', 'archetype', 'rank', 'status', 'variant', 'claimed', 'generation', 'name', 'dog'],

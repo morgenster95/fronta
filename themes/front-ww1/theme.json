@@ -1546,6 +1546,36 @@
       47
     ],
     "_": "22. 12. (uživatel): příměří dva dny (24.–25. 12.), engine/truce.js, web/src/truce-fx.js. days = state.day, kdy příměří běží (13:00 UTC 24. 12. až 13:00 UTC 26. 12.). Vydání: before = 24. 12. (varování štábů), eve = 25. 12. (Wray o večeru), day = 26. 12. (zápas, rozkaz, popření), back = 27. 12. Texty podle předloh uživatele, zkrácené; bez náboženských slov, stejný jazyk obou stran.",
+    "keyword": "CHRISTMAS",
+    "out": {
+      "returned": "{name} walked back out of the dark, off the missing list. The guns were quiet. {name} kept walking, out past the wire, to where the others stood.",
+      "lines": {
+        "eve": [
+          "{name} climbed out of the trench with empty hands. Nobody fired. A man from the other side was already walking over.",
+          "{name} left the rifle in the trench and walked out past the wire. They shook hands and did not know what to say.",
+          "{name} traded a tin of tobacco for a piece of bread in the middle of no man's land. Both sides thought they got the better deal.",
+          "{name} ran after the ball until there was no breath left. Nobody could agree on the score.",
+          "{name} sat on an old crate between the trenches and shared a hot mug with a man in the wrong coat."
+        ],
+        "day": [
+          "{name} carried a spade out past the wire and helped bury men from both sides.",
+          "{name} stood in no man's land without a helmet for a full minute. So did the men from the other trench.",
+          "{name} went out past the wire this morning. A man from the other side was waiting with two mugs.",
+          "{name} swapped a coat button with a man from the other side. Neither of them asked for a name.",
+          "{name} walked back to the trench at dusk and turned around once. Someone on the other side was waving."
+        ]
+      },
+      "news": {
+        "eve": {
+          "h": "Out past the wire",
+          "text": "{h} Hegemony and {c} Concord soldiers left their rifles behind and walked out into no man's land. Not one shot was fired at them."
+        },
+        "day": {
+          "h": "Out past the wire",
+          "text": "{h} Hegemony and {c} Concord soldiers stood between the trenches while the quiet held. All of them walked back."
+        }
+      }
+    },
     "lines": {
       "eve": [
         "No shots at dusk. {name} heard an old boatmen's tune from one trench and a pit song from the other. Nobody told them to stop.",

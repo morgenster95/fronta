@@ -31,7 +31,7 @@ const CHORD = { C: [-12, -8, -5], F: [-7, -3, 0], G: [-5, -1, 2] };
 { let b = 0; HARP.at = HARP.notes.map(([n, d]) => { const o = { n, t: b * HARP.beat, d: d * HARP.beat }; b += d; return o; }); HARP.len = b * HARP.beat; for (let k = 0; k < b; k += 2) HARP.at.push({ chord: CHORD[HARP.chords[k >> 2]], t: k * HARP.beat, d: HARP.beat * (k % 4 ? 0.7 : 1.3) }); HARP.at.sort((p, q) => p.t - q.t); }
 export { HARP };
 
-export function initTruce({ world, anchor, map, theme, anims, openX0, openX1, soldiers = [], avoid = [], stage = 0 }) {
+export function initTruce({ world, anchor, map, theme, anims, openX0, openX1, soldiers = [], out = [], avoid = [], stage = 0 }) {
   const S = map.tile;
   const keyOf = (f) => theme.factions[f].sprite;
   const layer = new Container(); layer.sortableChildren = true;
@@ -100,6 +100,43 @@ export function initTruce({ world, anchor, map, theme, anims, openX0, openX1, so
       }
     }
   }
+  // Přihlášení komentářem CHRISTMAS (roster.truceOut): skuteční vojáci hráčů nahradí bezejmenné postavy, další dostanou vlastní skupinky blízko svého zákopu.
+  // Poloha se zapíše do s.x/s.y ještě před vznikem spritů (jako u wire.js), takže karta, klepnutí, hvězda i pes je najdou venku.
+  const wanted = new Set(out), real = [0, 1].map((f) => soldiers.filter((s) => s.faction === f && wanted.has(s.handle) && s.slot && s.status === 0).sort((p, q) => p.x - q.x));
+  const roleOf = (s) => (GUEST[s.archetype?.id] && anims[`${keyOf(s.faction)}_${s.archetype.id}`]?.[GUEST[s.archetype.id][0]] ? s.archetype.id : '');
+  const seat = (a, s) => {
+    const who = roleOf(s);
+    if (a.role === 'chat' && who) { a.key = `${keyOf(a.f)}_${who}`; a.plays = GUEST[who]; a.idle = GUEST[who][0]; }
+    else if (a.idle !== 'rest') { a.key = keyOf(a.f); a.plays = a.role === 'rite' ? ['hat'] : ['cheer', 'mug', 'laugh']; a.idle = 'rest'; }
+    a.s = s; s.x = Math.round(a.x); s.y = Math.round(a.y); s.onWire = { truce: true };
+  };
+  const rest = [[], []];
+  for (const f of [0, 1]) {
+    const free = actors.filter((a) => a.f === f && a.role !== 'officer');
+    for (const s of real[f]) { let b = null, bd = 5000; for (const a of free) { const d = Math.abs(a.hx - s.x) + (a.role === 'chat' && roleOf(s) && a.key.endsWith(roleOf(s)) ? -800 : 0); if (!a.s && d < bd) { bd = d; b = a; } } if (b) seat(b, s); else rest[f].push(s); }
+  }
+  for (let i = 0; i < Math.max(rest[0].length, rest[1].length); i += 3) {
+    const p = [rest[0].slice(i, i + 3), rest[1].slice(i, i + 3)], all = [...p[0], ...p[1]], x0 = all.reduce((q, s) => q + s.x, 0) / all.length;
+    let spot = null;
+    for (let r = 0; r < 60 && !spot; r++) for (const sg of r ? [-1, 1] : [1]) {
+      const x = x0 + sg * r * 56, yh = around(fh, x, Math.max), yc = around(fc, x, Math.min); if (yh == null || yc == null || yc - yh < 60) continue;
+      for (const off of [0, -34, 34]) {
+        const tx = Math.floor(x / S) - 3, ty = Math.floor(((yh + yc) / 2 + off) / S) - 1; let ok = true;
+        for (let q = 0; ok && q < 7; q++) for (let w = 0; ok && w < 2; w++) ok = open(tx + q, ty + w);
+        const c = { x: (tx + 3.5) * S, y: (ty + 1.5) * S };
+        if (ok && !groups.some((g) => Math.abs(g.x - c.x) < (g.kind === 'match' ? 124 : 96) && Math.abs(g.y - c.y) < (g.kind === 'match' ? 84 : 44)) && !avoid.some((o) => Math.abs(o.x - c.x) < 64 && o.y > c.y - 40 && o.y < c.y + 50)) { spot = c; break; }
+      }
+      if (spot) break;
+    }
+    if (!spot) continue; // nenašlo se místo: zůstane na svém stanovišti
+    const g = { ...spot, kind: 'chat', w: 44, h: 16, seed: groups.length }; groups.push(g);
+    const PL = [['talk', 'laugh', 'point'], ['mug', 'cheer', 'talk'], ['smoking', 'laugh']];
+    for (const f of [0, 1]) p[f].forEach((s, k) => seat(mk(g, f, (f ? 1 : -1) * [13, 30, 46][k], [4, -5, 5][k], 'chat', PL[(k + g.seed) % 3]), s));
+  }
+  // sprite z bloku vojáků ustoupí postavě venku (karta a hvězda pak sledují ji), pes jde s ní
+  const bind = (a) => { const s = a.s; if (!s.sprite || a.bound) return; a.bound = true; s.sprite.visible = false; s.sprite = a.sp; a.sp.soldier = s; };
+  const follow = (a) => { bind(a); a.s.x = a.x; a.s.y = a.y; const d = a.s.dogSprite; if (d) { const left = a.dir === 'east'; if (d.parent !== layer) layer.addChild(d); d.x = a.x + (left ? -5 : 5); d.y = a.y + 13; d.zIndex = d.y; d.scale.x = left ? 1 : -1; } };
+
   const smoke = new Graphics(); smoke.zIndex = 1e6; layer.addChild(smoke);
 
   const show = (a, anim, dir, i) => { const fr = frames(a, anim, dir) || frames(a, a.idle, dir); if (fr?.length) a.sp.texture = fr[Math.max(0, Math.min(fr.length - 1, i))]; };
@@ -169,6 +206,7 @@ export function initTruce({ world, anchor, map, theme, anims, openX0, openX1, so
       });
     }
     for (const a of actors) {
+      if (a.s) follow(a);
       if (a.role !== 'play') perform(a, t);
       else {
         const g = a.g, b = g.ball, to = a.f === 0 ? 1 : -1, dir = to > 0 ? 'east' : 'west', party = t - g.goalT < 3 && g.scorer === a.f;
