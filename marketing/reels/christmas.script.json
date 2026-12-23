@@ -8,9 +8,9 @@
   [0, "Tonight, nobody does.", "quiet"],
   [0, "Someone lifted a lantern above the wire.", "lantern"],
   [0, "One man put his rifle down, and climbed out.", "climb"],
-  [0, "And someone came to meet him.", "meet"],
-  [0, "They kicked a ball around. Nobody gave the order.", "ball"],
-  [0, "Your soldier can go too. Comment Christmas, and he climbs out of the trench.", "cta"],
+  [10.8, "And someone came to meet him.", "meet"],
+  [14.6, "They kicked a ball around. Nobody gave the order.", "ball"],
+  [18.6, "Your soldier can go too. Comment Christmas, and he climbs out of the trench.", "cta"],
   [0, "New here? Comment Hegemony or Concord, and Christmas. It is free.", "new"],
   [0, "Two days. Then the guns start again.", "end"]
  ]

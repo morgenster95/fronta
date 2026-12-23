@@ -55,8 +55,8 @@ export async function makeXmasScenes() {
     for (let y = 92; y < F; y += 9) { px(P.ink, 60, y - 1, 16, 4); px(P.sand, 61, y, 14, 1); px(P.mud2, 61, y + 1, 14, 1); }
     lantern(104, 140, t); px(P.ink, 104, 126, 1, 6);
     for (let k = 0; k < 23; k++) { const x = 90 + Math.round(k * 0.22), y = F + 2 - k; px(P.ink, x - 1, y, 4, 1); px(k < 14 ? (k < 5 ? P.fire : P.rust) : P.steel, x, y, k < 14 ? 2 : 1, 1); }
-    const c = Math.max(0, t - 0.7), y = F + 5 - c * 27; // leze plynule, nahoře zmizí za hranu záběru (střih)
-    if (c <= 0) { shadow(68, F + 5, 9); put(cN[0], 68, F + 5); } else put(cN[Math.floor(c * 5) % cN.length], 68 + (Math.floor(c * 5) % 2 ? 0.6 : -0.6), Math.max(96, y));
+    const c = Math.max(0, t - 0.7), y = F + 5 - c * 34; // leze plynule, nahoře zmizí za hranu záběru (střih)
+    if (c <= 0) { shadow(68, F + 5, 9); put(cN[0], 68, F + 5); } else put(cN[Math.floor(c * 6) % cN.length], 68 + (Math.floor(c * 6) % 2 ? 0.6 : -0.6), Math.max(96, y));
     snow(t); vig(68, 134, 84, 124);
   };
 
