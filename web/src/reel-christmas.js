@@ -80,7 +80,7 @@ export async function startChristmasReel({ cam, life, soldiers, tex, anims }) {
     const logo = t >= END - 1.2, big = $('#rd-big'); big.style.opacity = logo ? Math.min(1, (t - END + 1.2) / 0.3) : 0;
     if (logo && !big.dataset.on) { big.dataset.on = 1; big.className = 'logo'; big.innerHTML = '<span>MUD <i>AND</i> IRON</span>'; }
     const s = sub(t), se = $('#rd-sub');
-    if (s && !logo && t >= 0.3) { se.style.opacity = 1; const hi = t >= T.climb && t < T.meet; se.style.top = hi ? '17%' : 'auto'; se.style.bottom = hi ? 'auto' : '21%'; // u žebříku nahoře, ať je vidět odložená puška if (se.dataset.text !== s) { se.dataset.text = s; se.innerHTML = `<span>${s}</span>`; } } else se.style.opacity = 0;
+    if (s && !logo && t >= 0.3) { se.style.opacity = 1; const hi = t >= T.climb && t < T.meet; se.style.top = hi ? '17%' : 'auto'; se.style.bottom = hi ? 'auto' : '21%'; /* u žebříku nahoře, ať je vidět odložená puška */ if (se.dataset.text !== s) { se.dataset.text = s; se.innerHTML = `<span>${s}</span>`; } } else se.style.opacity = 0;
   }
   window.__reel = { seconds: END, sfx: SFX, frame, ready: true, tt, T };
 }
