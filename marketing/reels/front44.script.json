@@ -1,0 +1,20 @@
+{
+ "seconds": 58,
+ "auto": true,
+ "drums": ["day", [], "end"],
+ "_": "NÁVRH 23. 12., Day reel Day 44 celý filmově, výhody patronů; čeká na schválení náhledu",
+ "lines": [
+  [0.4, "Day forty-four. Two hundred and twenty soldiers fell.", "day"],
+  [0, "Two thousand, eight hundred and sixty-six still hold the line. This is the story of one.", "hold"],
+  [0, "The quartermaster pinned a ribbon on his coat.", "ribbon"],
+  [0, "The morning paper thanked him by name.", "paper"],
+  [0, "A dog came up with the mail cart, and would not leave his side.", "dog"],
+  [0, "When the shells came, it lay down next to him.", "shell"],
+  [0, "It got its own pages in his diary. And he got letters from behind the lines.", "diary"],
+  [0, "The officers called him in from the cold, and poured him real coffee.", "mess"],
+  [0, "They put a gold star over his head. You can find him from anywhere on the map.", "star"],
+  [0, "None of it stops a bullet.", "bullet"],
+  [0, "But the dog waits for the next of his family. The ribbon and the star are his now. And sometimes, the rifle.", "heir"],
+  [0, "Our patrons keep this front alive. Join them. The game stays free.", "end"]
+ ]
+}
