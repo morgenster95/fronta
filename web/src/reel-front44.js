@@ -10,11 +10,11 @@ const files = import.meta.glob('../../marketing/reels/front44.vo.json', { eager:
 const CSS = `${BASE}${FX_CSS}
 #d4-art, #d4-snow { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; opacity: 0; }
 #rd-sub span { display: inline-block; text-wrap: balance; }
-#d4-tier { position: absolute; left: 0; right: 0; top: 14.5%; display: flex; justify-content: center; align-items: center; gap: 26px; opacity: 0; font-family: 'Silkscreen', monospace; padding: 22px 0; background: linear-gradient(90deg, rgba(14,13,12,0), rgba(14,13,12,0.8) 25%, rgba(14,13,12,0.8) 75%, rgba(14,13,12,0)); }
-#d4-tier canvas { width: 75px; height: 115px; image-rendering: pixelated; } #d4-tier b { font-weight: 400; font-size: 46px; color: #e3d9c3; text-shadow: 4px 4px 0 #0e0d0c; }
-#d4-title { position: absolute; left: 0; right: 0; top: 16%; text-align: center; font-family: 'Silkscreen', monospace; opacity: 0; background: linear-gradient(180deg, rgba(14,13,12,0), rgba(14,13,12,0.78) 18%, rgba(14,13,12,0.78) 82%, rgba(14,13,12,0)); padding: 44px 0; }
-#d4-title .a { font-size: 54px; line-height: 1.15; color: #e3d9c3; text-shadow: 5px 5px 0 #0e0d0c; } #d4-title .a i { font-style: normal; color: #d98f3f; }
-#d4-title .b { font-size: 34px; color: #c9b99a; text-shadow: 3px 3px 0 #0e0d0c; margin-top: 20px; line-height: 1.4; }
+#d4-tier { position: absolute; left: 0; right: 0; top: 14.5%; display: flex; justify-content: center; align-items: center; gap: 13px; opacity: 0; font-family: 'Silkscreen', monospace; padding: 11px 0; background: linear-gradient(90deg, rgba(14,13,12,0), rgba(14,13,12,0.8) 25%, rgba(14,13,12,0.8) 75%, rgba(14,13,12,0)); }
+#d4-tier canvas { width: 45px; height: 69px; image-rendering: pixelated; } #d4-tier b { font-weight: 400; font-size: 23px; color: #e3d9c3; text-shadow: 2px 2px 0 #0e0d0c; }
+#d4-title { position: absolute; left: 0; right: 0; top: 16%; text-align: center; font-family: 'Silkscreen', monospace; opacity: 0; background: linear-gradient(180deg, rgba(14,13,12,0), rgba(14,13,12,0.78) 18%, rgba(14,13,12,0.78) 82%, rgba(14,13,12,0)); padding: 22px 0; }
+#d4-title .a { font-size: 27px; line-height: 1.15; color: #e3d9c3; text-shadow: 2px 2px 0 #0e0d0c; } #d4-title .a i { font-style: normal; color: #d98f3f; }
+#d4-title .b { font-size: 17px; color: #c9b99a; text-shadow: 2px 2px 0 #0e0d0c; margin-top: 10px; line-height: 1.4; }
 #d4-night { position: fixed; z-index: 1; pointer-events: none; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; mix-blend-mode: multiply; }
 `;
 

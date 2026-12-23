@@ -10,8 +10,8 @@ const files = import.meta.glob('../../marketing/reels/christmas.vo.json', { eage
 const CSS = `${BASE}${FX_CSS}
 #xm-art, #xm-snow { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; opacity: 0; }
 #rd-sub span { display: inline-block; text-wrap: balance; }
-.xm-t { position: absolute; left: 0; right: 0; top: 17%; text-align: center; font-family: 'Silkscreen', monospace; opacity: 0; background: linear-gradient(180deg, rgba(14,13,12,0), rgba(14,13,12,0.8) 18%, rgba(14,13,12,0.8) 82%, rgba(14,13,12,0)); padding: 48px 0; }
-.xm-t .s { font-size: 40px; color: #c9b99a; text-shadow: 4px 4px 0 #0e0d0c; line-height: 1.3; } .xm-t .a { font-size: 92px; line-height: 1.15; color: #d98f3f; text-shadow: 6px 6px 0 #0e0d0c; } .xm-t .m { font-size: 58px; line-height: 1.2; color: #e3d9c3; text-shadow: 5px 5px 0 #0e0d0c; } .xm-t .m i { font-style: normal; color: #d98f3f; }
+.xm-t { position: absolute; left: 0; right: 0; top: 17%; text-align: center; font-family: 'Silkscreen', monospace; opacity: 0; background: linear-gradient(180deg, rgba(14,13,12,0), rgba(14,13,12,0.8) 18%, rgba(14,13,12,0.8) 82%, rgba(14,13,12,0)); padding: 24px 0; }
+.xm-t .s { font-size: 24px; color: #c9b99a; text-shadow: 2px 2px 0 #0e0d0c; line-height: 1.3; } .xm-t .a { font-size: 60px; line-height: 1.15; color: #d98f3f; text-shadow: 3px 3px 0 #0e0d0c; } .xm-t .m { font-size: 36px; line-height: 1.2; color: #e3d9c3; text-shadow: 2px 2px 0 #0e0d0c; } .xm-t .m i { font-style: normal; color: #d98f3f; }
 #xm-night { position: fixed; z-index: 1; pointer-events: none; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; mix-blend-mode: multiply; }
 `;
 
@@ -69,7 +69,7 @@ export async function startChristmasReel({ cam, life, soldiers, tex, anims }) {
     // mapa se kreslí po dlaždicích: za filmovými scénami už kamera stojí na příštích místech
     if (film) { const q = t < T.climb ? chat : t < T.meet ? chat2 : match; x = q.x; y = q.y - 16; z = 5; }
     if (t > END - 1.3) br *= 1 - 0.68 * clamp01((t - END + 1.3) / 0.25);
-    night.style.opacity = film ? 0 : 1; cam.set(x, y, z);
+    night.style.opacity = film ? 0 : 1; cam.set(x, y, z / 2); // natáčí se na plátně 540×960
     if (game) game.style.filter = `sepia(0.08) hue-rotate(-10deg) brightness(${br.toFixed(2)}) contrast(1.1) saturate(0.9)`;
     sg.clearRect(0, 0, 135, 240);
     if (!film) for (const [x0, y0, sp, r] of flakes) { const s = r > 0.85 ? 2 : 1; sg.fillStyle = r > 0.6 ? '#e3e8ec' : '#aeb9c4'; sg.fillRect(Math.floor((x0 + Math.sin(t * 0.9 + r * 9) * 4 - t * 3 + 1350) % 135), Math.floor((y0 + t * sp) % 240), s, s); }
@@ -80,7 +80,7 @@ export async function startChristmasReel({ cam, life, soldiers, tex, anims }) {
     const logo = t >= END - 1.2, big = $('#rd-big'); big.style.opacity = logo ? Math.min(1, (t - END + 1.2) / 0.3) : 0;
     if (logo && !big.dataset.on) { big.dataset.on = 1; big.className = 'logo'; big.innerHTML = '<span>MUD <i>AND</i> IRON</span>'; }
     const s = sub(t), se = $('#rd-sub');
-    if (s && !logo && t >= 0.3) { se.style.opacity = 1; se.style.top = 'auto'; se.style.bottom = '21%'; if (se.dataset.text !== s) { se.dataset.text = s; se.innerHTML = `<span>${s}</span>`; } } else se.style.opacity = 0;
+    if (s && !logo && t >= 0.3) { se.style.opacity = 1; const hi = t >= T.climb && t < T.meet; se.style.top = hi ? '17%' : 'auto'; se.style.bottom = hi ? 'auto' : '21%'; // u žebříku nahoře, ať je vidět odložená puška if (se.dataset.text !== s) { se.dataset.text = s; se.innerHTML = `<span>${s}</span>`; } } else se.style.opacity = 0;
   }
   window.__reel = { seconds: END, sfx: SFX, frame, ready: true, tt, T };
 }

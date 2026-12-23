@@ -24,6 +24,9 @@ Projdi VŽDY po řadě. Pravidla jsou v CLAUDE.md (Pravidla, Reely z cloudu), to
 - Představovaný voják celý vidět (reflektor), raněný jen kartou.
 - Výzvy RAID / WIRE / hlasování: čas zveřejnění až PO novinách (13:00 UTC), jinak běží jen pár minut.
 
+- **Náhled vždy ve velikosti natáčení: viewport 540×960, deviceScaleFactor 1** (jako `tools/record-reel.mjs`), pak teprve zvětšit. 23. 12. byl náhled 1080×1920: texty a zoom mapy vyšly v hotovém videu dvakrát větší a cedulky zakryly nadpisy.
+- U náhledu posílaného uživateli ověř délku (`ffprobe`), 23. 12. odešel useknutý na 6 s.
+
 ## 3. Render
 - `marketing/reels/render.json` `{"name":"front<N>","v":n}` na `main` (postup přes `tmpmain`, viz předchozí praxe), workflow `reel`. Naplánuj kontrolu (`send_later`).
 - Po renderu stáhni z Release `media` (REST `gh api`), kontaktní list **včetně koncových snímků každé sekce**, ověř čísla proti hlasu a datům, duchy, titulek DAY N, závěr MUD AND IRON. Teprve pak `SendUserFile` uživateli.
