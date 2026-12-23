@@ -369,6 +369,7 @@ test('příspěvek s triggerem vyjde při dobytí kóty ve variantě vítěze a 
   assert.equal(fireTriggers(q, s, theme).length, 0);
 });
 
+import { calmStory } from './ranks.js';
 import { battleTick, build, hospital, medicCover, battlePublic, levelOf, share } from './battle.js';
 const enlist = (s, n, tag = 'b') => {
   for (let i = 0; i < n; i++) applyComment(s, { id: `${tag}${i}`, userId: `${tag}${i}`, username: `${tag}${i}`, text: i % 2 ? 'CONCORD' : 'HEGEMONY' }, theme, story, map);
@@ -2201,4 +2202,14 @@ test('příměří: nikdo zasažen ani nově raněn, na starší rány se umír�
   }
   assert.equal(seen.length, 4);
   assert.ok(!/christmas|church|prayer|carol|choir|\bgod\b|&/i.test(JSON.stringify([T.truce.news, T.truce.lines, T.truce.titles])));
+});
+
+test('příměří: povýšení nemluví o palbě ani o padlých, mimo příměří zůstává celá nabídka', () => {
+  const T = { ...theme, truce: { ...theme.truce, enabled: true, days: [46, 47] } };
+  const calm = calmStory(T, story, 47); // tah, který uzavírá první den příměří
+  assert.ok(calm.promotion.length >= 8 && calm.promotion.length < story.promotion.length);
+  assert.ok(!/barrage|under fire|machine gun|did not come back/i.test(JSON.stringify(calm.promotion)));
+  assert.equal(calm.promotionStripes, undefined);
+  assert.equal(calmStory(T, story, 46), story);
+  assert.equal(calmStory(T, story, 49), story);
 });

@@ -8,6 +8,9 @@ Stavy: **NASAZENO** (běží ve hře) · **SCHVÁLENO** (domluveno, zatím nepos
 
 ---
 
+## 2026-12-23 · Příměří: povýšení bez palby · NASAZENO
+Zkouška nanečisto ukázala, že během příměří vycházela povýšení „after bringing a message through a barrage“. Ve dvou tichých dnech se proto losuje jen z povýšení, která nemluví o palbě ani o padlých (`calmStory` v `engine/ranks.js`), nášivky po padlém se nepředávají. Kdo a kdy je povýšen, se nemění.
+
 ## 2026-11-11 · Vyvážení v7: víc zásahů a padlých, silné bombardování, role škálují s počtem hráčů · NASAZENO
 **Proč:** uživateli přišlo zranění a úmrtí „hrozně málo“. Dny 2–3 měly 3–4 raněné na stranu a nikoho padlého.
 Hlavní brzda byla pevná denní mez 1–3 raněných na stranu, která nerostla s počtem hráčů (85+ na stranu).

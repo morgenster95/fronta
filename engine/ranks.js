@@ -8,6 +8,15 @@
 // Nikomu se hodnost nebere (starší náhodní Lance Corporalové zůstávají, jen se nad počet míst nepovyšuje).
 import { eventEntry } from './story.js';
 import { addEntry } from './soldier.js';
+import { silentTick } from './truce.js';
+
+// Během příměří se nebojuje: povýšení nesmí mluvit o palbě ani o padlých (23. 12., zkouška nanečisto: „a message through a barrage“ hned za zápasem)
+const FIGHT = /barrage|under fire|lost theirs|did not come back|machine gun|held the line|\bfell\b|steady nerves/i;
+export const calmStory = (theme, story, day) => {
+  if (!silentTick(theme, day)) return story;
+  const calm = (story.promotion || []).filter((t) => !FIGHT.test(typeof t === 'string' ? t : t.text));
+  return calm.length ? { ...story, promotion: calm, promotionStripes: undefined } : story;
+};
 
 export const RK = (theme) => theme.battle?.ranks || null;
 const LC = 1, CPL = 2, SGT = 3, SSGT = 4, LT = 5;
@@ -56,6 +65,7 @@ export const groupLed = (group, f) => group.some((s) => s.faction === f && s.ran
 export function promoteTick(state, theme, story, day, today = null) {
   const C = RK(theme);
   if (!C) return 0;
+  story = calmStory(theme, story, day);
   assignSquads(state, theme);
   const slots = C.slots || { 1: 3, 2: 3, 3: 1 }, xpNeed = C.xp || { 1: 20, 2: 50, 3: 110, 4: 200 };
   const minDays = C.minDays ?? 3;
