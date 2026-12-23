@@ -1219,3 +1219,7 @@ Hráč dřív po odeslání viděl jen místní náhled, který po zavření kar
 - Heslo CHRISTMAS pod tím postem kdekoli v komentáři, jinde jen v komentáři do 3 slov. Nováček píše „CONCORD CHRISTMAS“: narukuje a jde ven rovnou. Raněný nemůže (bot to napíše), nezvěstný se vrátí.
 - Mapa: přihlášení nahradí bezejmenné postavy, další dostanou vlastní skupinky poblíž svého zákopu (zkoušeno s 480). Klepnutí otevře kartu, hvězda i pes jdou s nimi, jejich místo v zákopu je prázdné. Dev náhled `/?truce=1&truceout=500`.
 - Bez rizika a bez výhody: jen zápis v deníku (`theme.truce.out.lines`) a počet za strany v novinách (`theme.truce.out.news`).
+
+## 2026-12-23 večer · Příměří začíná už 23. 12. 21:00 UTC (NASAZENO, pokyn uživatele: vojáci mají vylézat hned po přihlášce)
+- `theme.truce.days` [45, 47], `from` 2026-12-23T21:00Z; konec beze změny 26. 12. 13:00 UTC. Tah 24. 12. je už bez boje (nikdo nepadne za noc 23./24. 12.).
+- Vydání: 24. 12. Wray a lucerny (eve), 25. 12. zákazy obou štábů (nová fáze mid, dřívější before), 26. 12. zápas a popření (day), 27. 12. návrat do boje (back).

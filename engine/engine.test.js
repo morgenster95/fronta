@@ -2187,7 +2187,7 @@ test('příměří: nikdo zasažen ani nově raněn, na starší rány se umír�
   for (let i = 0; i < 240; i++) applyComment(s, { id: `t${i}`, userId: `tu${i}`, username: `tr${i}`, text: i % 2 ? 'CONCORD' : 'HEGEMONY' }, T, story, map);
   for (let d = 0; d < 6; d++) dailyTick(s, T, story);
   const a = s.day + 1;
-  T.truce = { ...T.truce, enabled: true, days: [a, a + 1] };
+  T.truce = { ...T.truce, enabled: true, from: null, days: [a, a + 1] };
   const seen = [];
   for (const phase of ['before', 'eve', 'day', 'back']) {
     dailyTick(s, T, story);
@@ -2219,7 +2219,7 @@ test('příměří: CHRISTMAS pošle vojáka ven hned, nováček narukuje a jde 
   const T = JSON.parse(JSON.stringify(theme)), s = emptyState(T);
   const say = (h, text, mediaId = 'tp') => applyComment(s, { id: `${h}-${text}-${mediaId}-${s.day}`, userId: `u-${h}`, username: h, text, mediaId }, T, story, map);
   for (let i = 0; i < 60; i++) say(`q${i}`, i % 2 ? 'CONCORD' : 'HEGEMONY', 'x');
-  T.truce = { ...T.truce, enabled: true, days: [s.day + 1, s.day + 2] };
+  T.truce = { ...T.truce, enabled: true, from: null, days: [s.day + 1, s.day + 2] };
   assert.equal(say('q0', 'CHRISTMAS'), null, 'bez výzvy nic');
   dailyTick(s, T, story); // before → příměří běží
   openTruceCall(s, 'tp', s.day);
@@ -2241,4 +2241,15 @@ test('příměří: CHRISTMAS pošle vojáka ven hned, nováček narukuje a jde 
   assert.equal(truceOut(s, T).length, 0);
   assert.equal(say('q6', 'CHRISTMAS').reason, 'closed');
   assert.ok(!/christmas|church|prayer|carol|\bgod\b|&/i.test(JSON.stringify(T.truce.out)));
+});
+
+test('příměří: začátek v danou hodinu (from) prvního dne, tah toho dne je už bez boje, prostřední den má vlastní vydání', async () => {
+  const { truceOn, silentTick, truceTickPhase } = await import('./truce.js');
+  const T = { truce: { enabled: true, days: [45, 47], from: '2026-12-23T21:00:00Z' } };
+  assert.equal(truceOn(T, 45, Date.parse('2026-12-23T20:59:00Z')), false);
+  assert.equal(truceOn(T, 45, Date.parse('2026-12-23T21:00:00Z')), true);
+  assert.equal(truceOn(T, 48, Date.parse('2026-12-26T14:00:00Z')), false);
+  assert.deepEqual([45, 46, 47, 48, 49].map((d) => silentTick(T, d)), [false, true, true, true, false]);
+  assert.deepEqual([45, 46, 47, 48, 49, 50].map((d) => truceTickPhase(T, d)), ['before', 'eve', 'mid', 'day', 'back', null]);
+  assert.ok(theme.truce.news.mid && theme.truce.titles.mid && theme.truce.lines.mid && theme.truce.out.news.mid && theme.truce.out.lines.mid);
 });

@@ -2,11 +2,13 @@
 // denní tah, který příměří uzavírá, nese číslo dne o 1 vyšší, proto `silentTick(day)` = day − 1 leží v rozmezí. Nikdo není zasažen ani nově raněn (na starší rány a v nemocnici se umírá normálně, uživatel 22. 12.), nic se nestřílí, nejde raid,
 // plyn ani drát; přihlášky (raid, wiring, plyn) se nepropadnou, vyřídí se první den po příměří. Zotavení raněných a péče běží dál.
 import { addEntry } from './soldier.js';
-export const truceOn = (theme, stateDay) => { const t = theme?.truce; return !!(t && t.enabled && Array.isArray(t.days) && stateDay >= t.days[0] && stateDay <= t.days[1]); };
-export const silentTick = (theme, tickDay) => truceOn(theme, tickDay - 1);
+const inDays = (theme, d) => { const t = theme?.truce; return !!(t && t.enabled && Array.isArray(t.days) && d >= t.days[0] && d <= t.days[1]); };
+// `truce.from` (ISO): první den začíná příměří až v tuto hodinu (23. 12. 21:00 UTC s reelem); tah, který ten den uzavře, je už celý bez boje
+export const truceOn = (theme, stateDay, now = Date.now()) => inDays(theme, stateDay) && !(theme.truce.from && stateDay === theme.truce.days[0] && now < Date.parse(theme.truce.from));
+export const silentTick = (theme, tickDay) => inDays(theme, tickDay - 1);
 
-// Fáze tahu: 'before' = vydání v den, kdy příměří začne (varování štábů, boj z předešlé noci běží normálně), 'eve' = první uzavřený den (večer 24. 12.), 'day' = druhý (25. 12.), 'back' = první den po příměří (návrat do boje), jinak null.
-export const truceTickPhase = (theme, tickDay) => { const t = theme?.truce; if (!t?.enabled || !Array.isArray(t.days)) return null; const [a, b] = t.days; return tickDay === a ? 'before' : tickDay - 1 === a ? 'eve' : tickDay - 1 === b ? 'day' : tickDay - 1 === b + 1 ? 'back' : null; };
+// Fáze tahu: 'before' = vydání v den, kdy příměří začne (varování štábů, boj z předešlé noci běží normálně), 'eve' = první uzavřený den (večer 24. 12.), 'mid' = den mezi prvním a posledním (zákazy štábů), 'day' = poslední uzavřený den (zápas), 'back' = první den po příměří (návrat do boje), jinak null.
+export const truceTickPhase = (theme, tickDay) => { const t = theme?.truce; if (!t?.enabled || !Array.isArray(t.days)) return null; const [a, b] = t.days; return tickDay === a ? 'before' : tickDay - 1 === a ? 'eve' : tickDay - 1 === b ? 'day' : tickDay - 1 === b + 1 ? 'back' : tickDay - 1 > a && tickDay - 1 < b ? 'mid' : null; };
 
 // Kdo vyleze ze zákopu (23. 12. 2026, uživatel): přihláška komentářem CHRISTMAS. Výzvu otevře zveřejněný post s `truceCall: true` (ingest/publish.mjs → openTruceCall)
 // a platí po celé příměří (oba dny), projeví se hned (roster.truceOut → web/src/truce-fx.js), nečeká na denní tah. Bez rizika a bez herní výhody, jen zápis v deníku a počet v novinách.

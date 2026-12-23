@@ -35,7 +35,7 @@ export async function startChristmasReel({ cam, life, soldiers, tex, anims }) {
   document.body.classList.add('reel');
   const style = document.createElement('style'); style.textContent = CSS; document.head.appendChild(style);
   const root = document.createElement('div'); root.id = 'rd';
-  root.innerHTML = `<canvas id="xm-snow" width="135" height="240"></canvas><div class="xm-t" id="xm-1"><div class="s">COMMENT</div><div class="a">CHRISTMAS</div><div class="s">PUT THE RIFLE DOWN</div></div><div class="xm-t" id="xm-2"><div class="s">NEW HERE? COMMENT</div><div class="m">HEGEMONY <i>CHRISTMAS</i></div><div class="s">OR</div><div class="m">CONCORD <i>CHRISTMAS</i></div></div><div id="rd-big"></div><div id="rd-sub"></div>`;
+  root.innerHTML = `<canvas id="xm-snow" width="135" height="240"></canvas><div class="xm-t" id="xm-1"><div class="s">COMMENT</div><div class="a">CHRISTMAS</div><div class="s">YOUR SOLDIER CLIMBS OUT</div></div><div class="xm-t" id="xm-2"><div class="s">NEW HERE? COMMENT</div><div class="m">HEGEMONY <i>CHRISTMAS</i></div><div class="s">OR</div><div class="m">CONCORD <i>CHRISTMAS</i></div></div><div id="rd-big"></div><div id="rd-sub"></div>`;
   document.body.appendChild(root);
   S.art.id = 'xm-art'; root.prepend(S.art);
   const paint = fxLayers(root), $ = (s) => root.querySelector(s), game = document.querySelector('canvas:not(#xm-art):not(#xm-snow):not(#xm-night)'), sg = $('#xm-snow').getContext('2d');

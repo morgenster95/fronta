@@ -484,7 +484,7 @@ async function main() {
           ok: `@${res.handle}, ${res.soldier.name} put the rifle down and climbed out of the trench. Nobody is shooting. ${link}`,
           returned: `@${res.handle}, ${res.soldier.name} is back from the missing list and just climbed out of the trench. Nobody is shooting. ${link}`,
           early: `@${res.handle}, ${res.soldier.name} is on the list. When the guns go quiet, your soldier climbs out of the trench. Watch it at mudandiron.app.`,
-          notEnlisted: `@${res.handle}, you need a soldier first. Comment ${theme.factions.map((f) => f.keyword).join(' or ')} CHRISTMAS and your soldier enlists and climbs out when the guns are quiet.`,
+          notEnlisted: `@${res.handle}, you need a soldier first. Comment ${theme.factions.map((f) => f.keyword).join(' or ')} CHRISTMAS and your soldier enlists and climbs out right away.`,
           wounded: `@${res.handle}, your soldier is on the list but still with the medics. As soon as they let your soldier go, out of the trench it is, if the guns are still quiet.`,
           fallen: `@${res.handle}, your soldier has fallen. The next of the family can climb out once they arrive. Comment CHRISTMAS again then.`,
           closed: `@${res.handle}, the truce is over. Everyone is back in the trench.`,

@@ -1542,18 +1542,15 @@
   "truce": {
     "enabled": true,
     "days": [
-      46,
+      45,
       47
     ],
-    "_": "22. 12. (uživatel): příměří dva dny (24.–25. 12.), engine/truce.js, web/src/truce-fx.js. days = state.day, kdy příměří běží (13:00 UTC 24. 12. až 13:00 UTC 26. 12.). Vydání: before = 24. 12. (varování štábů), eve = 25. 12. (Wray o večeru), day = 26. 12. (zápas, rozkaz, popření), back = 27. 12. Texty podle předloh uživatele, zkrácené; bez náboženských slov, stejný jazyk obou stran.",
+    "from": "2026-12-23T21:00:00Z",
+    "_": "23. 12. (uživatel): příměří začíná už 23. 12. 21:00 UTC (from) s náborovým reelem a končí 26. 12. 13:00 UTC; engine/truce.js, web/src/truce-fx.js. days = state.day. Vydání: eve = 24. 12. (Wray o večeru), mid = 25. 12. (zákazy štábů), day = 26. 12. (zápas, rozkaz, popření), back = 27. 12. (before se nepoužije, kdyby příměří začínalo novinami). Texty podle předloh uživatele, zkrácené; bez náboženských slov, stejný jazyk obou stran.",
     "keyword": "CHRISTMAS",
     "out": {
       "returned": "{name} walked back out of the dark, off the missing list. The guns were quiet. {name} kept walking, out past the wire, to where the others stood.",
       "lines": {
-        "before": [
-          "{name} put a name on a list tonight. No officer has seen the list. When the guns go quiet, {name} will leave the rifle in the trench and climb out.",
-          "Word went along the trench today: if they stop, we stop. {name} said yes before the others did."
-        ],
         "eve": [
           "{name} climbed out of the trench with empty hands. Nobody fired. A man from the other side was already walking over.",
           "{name} left the rifle in the trench and walked out past the wire. They shook hands and did not know what to say.",
@@ -1567,13 +1564,15 @@
           "{name} went out past the wire this morning. A man from the other side was waiting with two mugs.",
           "{name} swapped a coat button with a man from the other side. Neither of them asked for a name.",
           "{name} walked back to the trench at dusk and turned around once. Someone on the other side was waving."
+        ],
+        "mid": [
+          "{name} went out past the wire again. The same man was there with the same mug.",
+          "{name} spent the day between the trenches. The orders said to come back. {name} came back for soup.",
+          "{name} learned to say thank you the way they say it in the other trench.",
+          "{name} helped carry a stretcher across no man's land. The man at the other end wore the other coat."
         ]
       },
       "news": {
-        "before": {
-          "h": "A list nobody ordered",
-          "text": "{h} Hegemony and {c} Concord soldiers have promised to leave their rifles in the trench and walk out past the wire. Both headquarters forbid it. This afternoon the guns went quiet."
-        },
         "eve": {
           "h": "Out past the wire",
           "text": "{h} Hegemony and {c} Concord soldiers left their rifles behind and walked out into no man's land. Not one shot was fired at them."
@@ -1581,6 +1580,10 @@
         "day": {
           "h": "Out past the wire",
           "text": "{h} Hegemony and {c} Concord soldiers stood between the trenches while the quiet held. All of them walked back."
+        },
+        "mid": {
+          "h": "Still out past the wire",
+          "text": "{h} Hegemony and {c} Concord soldiers are out between the trenches. The orders from both headquarters did not bring them back."
         }
       }
     },
@@ -1611,6 +1614,13 @@
         "A shell fell on the flat ground where they had played. {name} kept the button from yesterday.",
         "A clerk asked who had crossed the wire. {name} said nothing and cleaned the rifle.",
         "The guns spoke again. {name} did not hate anyone more than the day before, and not less."
+      ],
+      "mid": [
+        "The notices came up with the soup. {name} read them, folded them, and used them to light the stove.",
+        "The sergeant read the order out loud. Then he put it in his pocket and asked if anyone still had the ball.",
+        "{name} shared a pot of coffee with two men from the other trench. Nobody asked who was winning.",
+        "Second quiet night. {name} slept through it without boots on, for the first time in weeks.",
+        "An officer walked the trench and told everyone to stay down. {name} waited until he was gone and waved across the wire."
       ]
     },
     "news": {
@@ -1633,7 +1643,7 @@
           "h": "Lanterns above the parapet",
           "who": "wray",
           "by": "By Tomas Wray. Evening dispatch, Lock No. 7",
-          "text": "Both headquarters spent yesterday printing warnings against talking across the wire. By the afternoon nobody in the forward trenches was reading notices.\n\nIt began with a ball, a patched leather one, kicked out onto the frost near the broken gates of Lock No. 7. Men from both trenches ran after it, and nobody shot at them.\n\nThen the light went and the singing started. Shortly after seven, a man in an olive coat started humming an old Fenwick boatmen's tune, low at first, then clear across the black ice. No rifle answered. From the other trench came the clink of a tin mug and the slow bass of a Kaltmark pit song, sung flat by men with cold throats.\n\nAn hour later a paper lantern from Copperwick rose on the tip of a bayonet. Not to draw fire. Simply to show an empty hand. Two shadows climbed past the wire and met halfway. They traded a slab of dark rye for a piece of white Oakhaven bread and two Bramwell biscuits. Before parting, both pointed toward the bodies still lying along Dead Man's Woods.\n\n\"Morning,\" one of them said. \"Before the officers start shouting.\"\n\nBoth capitals declare that no truce exists. Neither capital heard the singing."
+          "text": "The guns fired all day yesterday, as on any other day. Both headquarters printed warnings against talking across the wire. By evening nobody in the forward trenches was reading notices.\n\nThe last shots came at dusk. Then somebody kicked a patched leather ball out onto the frost near the broken gates of Lock No. 7. Men from both trenches ran after it, and nobody shot at them.\n\nThen the singing started. Shortly after seven, a man in an olive coat started humming an old Fenwick boatmen's tune, low at first, then clear across the black ice. No rifle answered. From the other trench came the clink of a tin mug and the slow bass of a Kaltmark pit song, sung flat by men with cold throats.\n\nAn hour later a paper lantern from Copperwick rose on the tip of a bayonet. Not to draw fire. Simply to show an empty hand. Two shadows climbed past the wire and met halfway. They traded a slab of dark rye for a piece of white Oakhaven bread and two Bramwell biscuits. Before parting, both pointed toward the bodies still lying along Dead Man's Woods.\n\n\"Morning,\" one of them said. \"Before the officers start shouting.\"\n\nBoth capitals declare that no truce exists. Neither capital heard the singing."
         },
         {
           "h": "What they sang",
@@ -1671,13 +1681,28 @@
           "by": "By Tomas Wray. Lock No. 7",
           "text": "The batteries opened at first light, as promised. For a while the shells fell long and the rifles fired high. Then somebody was hit, and it was the war again.\n\nI walked back to the flat strip beside Lock No. 7. One of the grease tins is still standing. Both capitals say that nothing has ended, because nothing had begun."
         }
+      ],
+      "mid": [
+        {
+          "h": "Standing vigilance",
+          "who": "vane",
+          "by": "Dornstein. Issued by Colonel Anselm Roth, signed by Marshal Ludwig von Brandt",
+          "text": "Rumors of a quiet pause at the front have reached headquarters. They are dismissed. The war does not stop for cold weather or for sentiment, and steel does not wait because the mail wagons are late.\n\nNo officer or private may climb above the parapet without an order, leave a listening post, or exchange words across the wire. Every sergeant will set his Valkenried watch by the telegraph at six and keep his rifles clear of frost. Any man caught dealing with the enemy answers to a field court, not to his sergeant.\n\nOrder does not take a holiday."
+        },
+        {
+          "h": "No parley at the wire",
+          "who": "hale",
+          "by": "Aldermere. Office of President Elias Hale and League Field Command",
+          "text": "Quiet stretches in the basin must not mislead a single man in the line. No offer has reached us, and no pause has been approved. Remember the gas that choked the mud. Remember the ground torn open under Bone Quarry. Silence behind the enemy wire is not goodwill. It is exhaustion, or it is a screen.\n\nTalking with the enemy is strictly forbidden. Every sentry stays behind the sandbags, and no lamp is lifted above the rim. The towns of the League pay heavy sums to keep our trenches armed and fed, not so that soldiers drift into the open at dusk.\n\nTogether we hold."
+        }
       ]
     },
     "titles": {
       "before": "The Quiet Before the Wire",
       "eve": "Nobody Was Reading Notices",
       "day": "The Match in the Mud",
-      "back": "The Guns Speak Again"
+      "back": "The Guns Speak Again",
+      "mid": "Orders Nobody Followed"
     }
   }
 }
