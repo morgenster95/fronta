@@ -12,3 +12,20 @@ That is what our patrons get. None of it stops a bullet, and the game stays free
 New here? Comment HEGEMONY or CONCORD under our pinned reel to enlist.
 
 #pixelart #indiegame #ww1 #strategygame #mudandiron
+
+## Patreon
+Title: Day 44: The front remembers
+
+220 soldiers fell today, 112 Hegemony and 108 Concord. 2,866 still hold the line.
+
+Today's reel follows one soldier. The quartermaster pins a ribbon on his coat. The morning paper thanks him by name. A dog comes up with the mail cart and will not leave his side. The officers call him in from the cold and put a gold star over his head.
+
+Then one shot, and he falls. None of it stops a bullet.
+
+But the dog is still there in the morning. The next of his family takes the same post, with the same ribbon and the same star. And sometimes, the old rifle.
+
+Behind the scenes: every room in this reel was drawn new, pixel by pixel, at the same scale as the game. The trench at the start and the end is the real map, with real players standing in it.
+
+Everything you see him receive is what you already have in the game. This reel is about you. Thank you for keeping this front alive.
+
+Play free: mudandiron.app
