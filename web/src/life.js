@@ -422,7 +422,7 @@ export function createLife({ world, actorLayer, theme, anims, tex, map, dirs, fx
       }
     }
     // zdravotníci k viditelným raněným (max 3 najednou)
-    if (showSprites && actors.length < 3) {
+    if (showSprites && !quiet && actors.length < 3) { // v reelu (quiet) žádný náhodný medik, 23. 12. zakryl hlavní postavu
       const w = visibleSoldiers.find((s) => s.wounded && !s.medicOn && Math.random() < 0.02);
       if (w) sendMedic(w, now);
     }
