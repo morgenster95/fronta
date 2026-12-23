@@ -1,5 +1,5 @@
 {
- "seconds": 30.6,
+ "seconds": 35.0,
  "voice": "en-GB-RyanNeural",
  "lines": [
   [
@@ -27,31 +27,31 @@
    "climb"
   ],
   [
-   9.35,
+   10.8,
    1.23,
    "And someone came to meet him.",
    "meet"
   ],
   [
-   10.83,
+   14.6,
    3.13,
    "They kicked a ball around. Nobody gave the order.",
    "ball"
   ],
   [
-   14.21,
+   18.6,
    4.39,
    "Your soldier can go too. Comment Christmas, and he climbs out of the trench.",
    "cta"
   ],
   [
-   18.85,
+   23.24,
    5.22,
    "New here? Comment Hegemony or Concord, and Christmas. It is free.",
    "new"
   ],
   [
-   24.32,
+   28.71,
    2.8,
    "Two days. Then the guns start again.",
    "end"
