@@ -62,7 +62,7 @@ export async function startChristmasReel({ cam, life, soldiers, tex, anims }) {
     const film = !!Z; S.art.style.opacity = film ? 1 : 0;
     if (film) { const lim = (Z[0] - 1) * 50, cl = (v) => Math.max(-lim, Math.min(lim, v)); S.art.style.transform = `translate(${cl((67.5 - Z[1]) / 135 * 100 * Z[0]).toFixed(2)}%, ${cl((112 - Z[2]) / 240 * 100 * Z[0]).toFixed(2)}%) scale(${Z[0].toFixed(3)})`; }
     let x = PX, y = PY + 10, z = 5.4 + 0.6 * u(t, 0, T.raise), br = 1.12;
-    if (t >= T.ball && t < T.cta) { x = match.x; y = match.y - 6; z = 5.2 + 0.7 * ease(u(t, T.ball, T.cta)); br = 1.02; }
+    if (t >= T.ball && t < T.cta) { x = match.x + clamp01(0.5 + ((match.ball?.x ?? match.x) - match.x) / 100) * 16 - 8; y = match.y - 8; z = 7 + 0.4 * ease(u(t, T.ball, T.cta)); br = 1.02; }
     else if (t >= T.cta && t < T.nw) { x = chat.x; y = chat.y - 26; z = 6.2 - 0.6 * ease(u(t, T.cta, T.nw)); br = 1.02; }
     else if (t >= T.nw && t < T.end) { x = chat2.x; y = chat2.y - 26; z = 5.8 - 0.5 * ease(u(t, T.nw, T.end)); br = 1.02; }
     else if (t >= T.end) { z = 5.6 - 0.8 * ease(u(t, T.end, END)); }

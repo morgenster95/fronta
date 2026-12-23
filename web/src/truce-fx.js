@@ -183,9 +183,11 @@ export function initTruce({ world, anchor, map, theme, anims, openX0, openX1, so
     }
     if (n?.n != null && Math.random() < 0.06) { const c = men2.filter((s) => s.fidget?.song); const s = c[Math.floor(Math.random() * c.length)]; if (s) notes.push({ x: s.x + (Math.random() < 0.5 ? -7 : 6), y: s.y - 30, t0: t, two: Math.random() < 0.4 }); }
   }
-  let last = 0;
-  function update(now, view = null, men2 = null, sfx = null) {
-    const t = now / 1000, dt = Math.min(0.1, last ? t - last : 0.016); last = t;
+  const REEL = new URLSearchParams(location.search).has('reel');
+  let last = 0, clock = 1000; // vlastní hodiny: běží jen dopředu (natáčení reelu vrací čas na nulu, míč pak odletěl a hráči stáli)
+  function update(real, view = null, men2 = null, sfx = null) {
+    const dt = Math.min(0.1, Math.max(0.001, last ? (real - last) / 1000 : 0.016)); last = real; clock += dt * 1000;
+    const t = clock / 1000;
     for (const g of groups) {
       if (g.lamp) g.lamp.alpha = 0.94 + 0.06 * Math.sin(t * 5 + g.seed);
       const b = g.ball; if (!b) continue;
@@ -240,7 +242,7 @@ export function initTruce({ world, anchor, map, theme, anims, openX0, openX1, so
       a.sp.x = Math.round(a.x); a.sp.y = Math.round(a.y); a.sp.zIndex = a.y;
     }
     smoke.clear();
-    sing(now, t, view, men2, sfx);
+    if (!REEL) sing(real, t, view, men2, sfx); // zápisy do s.fidget jedou podle hodin life.js; v reelu má hudbu zvuková stopa
     for (let i = notes.length - 1; i >= 0; i--) { // noty nad zpěváky, po pixelech
       const p = notes[i], q = t - p.t0; if (q > 1.8) { notes.splice(i, 1); continue; }
       const x = Math.round(p.x + Math.sin(q * 4) * 1.5), y = Math.round(p.y - q * 7), c = 0xe3d9c3, k = 0x1c1a17;
