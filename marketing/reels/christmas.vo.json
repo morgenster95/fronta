@@ -1,5 +1,5 @@
 {
- "seconds": 35.0,
+ "seconds": 35.5,
  "voice": "en-GB-RyanNeural",
  "lines": [
   [
@@ -10,48 +10,48 @@
   ],
   [
    2.94,
-   1.37,
-   "Tonight, nobody does.",
+   2.16,
+   "What if, for two days, nobody did?",
    "quiet"
   ],
   [
-   4.56,
-   1.85,
-   "Someone lifted a lantern above the wire.",
+   5.35,
+   1.77,
+   "Someone lifts a lantern above the wire.",
    "lantern"
   ],
   [
-   6.66,
-   2.44,
-   "One man put his rifle down, and climbed out.",
+   7.37,
+   2.56,
+   "One man puts his rifle down, and climbs out.",
    "climb"
   ],
   [
    10.8,
    1.23,
-   "And someone came to meet him.",
+   "And someone comes to meet him.",
    "meet"
   ],
   [
    14.6,
-   3.13,
-   "They kicked a ball around. Nobody gave the order.",
+   3.06,
+   "They kick a ball around. Nobody gave the order.",
    "ball"
   ],
   [
    18.6,
-   4.39,
-   "Your soldier can go too. Comment Christmas, and he climbs out of the trench.",
+   4.95,
+   "Your soldier can go too. Comment Christmas, and he climbs out when the guns go quiet.",
    "cta"
   ],
   [
-   23.24,
+   23.8,
    5.22,
    "New here? Comment Hegemony or Concord, and Christmas. It is free.",
    "new"
   ],
   [
-   28.71,
+   29.27,
    2.8,
    "Two days. Then the guns start again.",
    "end"
