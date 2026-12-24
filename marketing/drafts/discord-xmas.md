@@ -8,7 +8,7 @@ Hi everyone. It is quiet between the trenches today, so here is a look back at t
 • Daily orders, ranks and experience for your soldier
 • Nemesis and scars on the card
 • Snow, candles, trees in the trenches, and new diary stories every day
-• The truce: 358 of you put the rifle down and walked out
+• The truce: 360 of you put the rifle down and walked out
 
 A lot of this came straight from your ideas here.
 
@@ -33,3 +33,4 @@ I wish you peace, at home and in your life.
 The guns stay quiet until December 26. Go say hello to the other side.
 
 Merry Christmas,
+David
