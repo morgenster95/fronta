@@ -8,6 +8,12 @@ const f = 'data/discord-post.json', job = JSON.parse(fs.readFileSync(f, 'utf8'))
 if (job.sent) { console.log('už odesláno'); process.exit(0); }
 const ch = (await api('GET', `/guilds/${G}/channels`)).find((c) => c.type === 0 && c.name === job.channel);
 if (!ch) { console.error('kanál nenalezen:', job.channel); process.exit(1); }
-for (const text of job.texts || [job.text]) await api('POST', `/channels/${ch.id}/messages`, { content: text, allowed_mentions: { parse: [] } });
+const texts = job.texts || [job.text];
+if (job.image) { // obrázek (cesta v repu) k první zprávě
+  const fd = new FormData(); fd.append('payload_json', JSON.stringify({ content: texts.shift(), allowed_mentions: { parse: [] } }));
+  fd.append('files[0]', new Blob([fs.readFileSync(job.image)], { type: 'image/png' }), job.image.split('/').pop());
+  const r = await fetch(`https://discord.com/api/v10/channels/${ch.id}/messages`, { method: 'POST', headers: { Authorization: `Bot ${T}` }, body: fd }); if (!r.ok) throw new Error(`${r.status} ${await r.text()}`);
+}
+for (const text of texts) await api('POST', `/channels/${ch.id}/messages`, { content: text, allowed_mentions: { parse: [] } });
 job.sent = new Date().toISOString(); fs.writeFileSync(f, JSON.stringify(job, null, 1));
 console.log('odesláno do', job.channel);
