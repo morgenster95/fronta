@@ -23,7 +23,7 @@ Thank you for your patience and for every bug you reported.
 **Thank you**
 To every one of you: you gave this front 2,884 soldiers, and your diaries hold more than 100,000 entries. I never expected that.
 
-And thank you to our patrons. Your help keeps the front alive, and I am very glad you chose to show your support with money too. Thank you so much.
+And thank you to our patrons. Your help keeps the front alive, and I am very glad you chose to support us. Thank you so much.
 
 **And the most important thing**
 We play a game about war. But peace is what matters most. Wherever in the world you are, and whatever you celebrate, I wish you calm and happy holidays with people you love. And if this time of year is hard for you, I am glad you are here with us.

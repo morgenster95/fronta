@@ -1,4 +1,4 @@
-// Zveřejní zprávu do kanálu podle data/discord-post.json = { channel, text }. Jednou: po odeslání zapíše `sent` do souboru.
+// Zveřejní zprávu do kanálu podle data/discord-post.json = { channel, text }, nebo opraví už odeslanou zprávu bota: { channel, edit: { find, replace } }. Jednou: po odeslání zapíše `sent` do souboru.
 //   DISCORD_TOKEN, GUILD_ID node tools/discord-post.mjs
 import fs from 'node:fs';
 const T = process.env.DISCORD_TOKEN, G = process.env.GUILD_ID;
@@ -8,6 +8,13 @@ const f = 'data/discord-post.json', job = JSON.parse(fs.readFileSync(f, 'utf8'))
 if (job.sent) { console.log('už odesláno'); process.exit(0); }
 const ch = (await api('GET', `/guilds/${G}/channels`)).find((c) => c.type === 0 && c.name === job.channel);
 if (!ch) { console.error('kanál nenalezen:', job.channel); process.exit(1); }
+if (job.edit) { // oprava textu: najde právě jednu zprávu bota s textem `find` (z posledních 100) a změní jen tuhle část, obrázek a reakce zůstanou
+  const me = (await api('GET', '/users/@me')).id, hit = (await api('GET', `/channels/${ch.id}/messages?limit=100`)).filter((m) => m.author.id === me && m.content.includes(job.edit.find));
+  if (hit.length !== 1) { console.error('nalezeno zpráv:', hit.length); process.exit(1); }
+  const content = hit[0].content.replace(job.edit.find, () => job.edit.replace);
+  const r = await api('PATCH', `/channels/${ch.id}/messages/${hit[0].id}`, { content, allowed_mentions: { parse: [] } });
+  console.log('opraveno:', r.content.includes(job.edit.replace) && !r.content.includes(job.edit.find), '· obrázků', r.attachments.length, '\n' + r.content.slice(-420)); process.exit(0);
+}
 const texts = job.texts || [job.text];
 if (job.image) { // obrázek (cesta v repu) k první zprávě
   const fd = new FormData(); fd.append('payload_json', JSON.stringify({ content: texts.shift(), allowed_mentions: { parse: [] } }));
