@@ -2865,6 +2865,27 @@
       "mediaDropped": [
         "reel_christmas.mp4"
       ]
+    },
+    {
+      "id": "reel-front45",
+      "type": "reel",
+      "files": [
+        "reel_front45.mp4"
+      ],
+      "publishAt": "2026-12-24T15:30:00Z",
+      "truceCall": true,
+      "caption": "Day 45. At dusk, somebody fired the last shot.\n\nThen the lanterns came up. A ball rolled out onto the frost. 365 of you left the rifle behind and walked out: 196 Hegemony, 169 Concord.\n\nEdmund and Walter are both medics, from opposite trenches. Each family has already lost four men in this war. That night they shared one hot mug.\n\nNobody was killed in the fighting. Three men died of old wounds in the hospital. We remember them too.\n\n2,885 of you hold this front: 1,389 Hegemony, 1,496 Concord. Thank you for being here. Happy holidays, from both sides of the wire.\n\nWant to walk out too? Comment HEGEMONY CHRISTMAS or CONCORD CHRISTMAS.\n\n#pixelart #indiegame #ww1 #strategygame #mudandiron",
+      "_note": "Vánoční Day reel Day 45, schválil uživatel 24. 12. (za hodinu, 16:30 CZ = 10:30 New York)"
+    },
+    {
+      "id": "story-reel-front45",
+      "type": "story",
+      "files": [
+        "reel_front45.mp4"
+      ],
+      "caption": "",
+      "publishAt": "2026-12-24T15:40:00Z",
+      "_note": "Story k položce reel-front45 (pravidlo: ke každé novince i story). "
     }
   ]
 }
