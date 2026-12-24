@@ -1235,5 +1235,8 @@
   {"id": "star-hayden.dt-20261223", "cmd": "star", "handle": "hayden.dt"},
   {"id": "dog-hayden.dt-20261223", "cmd": "dog", "handle": "hayden.dt"},
   {"id": "support-thejangerbreadman-20261223", "cmd": "support", "handle": "thejangerbreadman", "_note": "Patreon Field Post (2026-12-23)"},
-  {"id": "dog-thejangerbreadman-20261223", "cmd": "dog", "handle": "thejangerbreadman", "_note": "Patreon Field Post (2026-12-23): plemeno i jméno losuje hra"}
+  {"id": "dog-thejangerbreadman-20261223", "cmd": "dog", "handle": "thejangerbreadman", "_note": "Patreon Field Post (2026-12-23): plemeno i jméno losuje hra"},
+  {"id": "support-oliver.huttinga-20261224", "cmd": "support", "handle": "oliver.huttinga", "_note": "Patreon Officers' Mess (2026-12-24)"},
+  {"id": "star-oliver.huttinga-20261224", "cmd": "star", "handle": "oliver.huttinga"},
+  {"id": "dog-oliver.huttinga-20261224", "cmd": "dog", "handle": "oliver.huttinga"}
 ]
