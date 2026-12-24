@@ -429,7 +429,7 @@ async function boot() {
   const rearFx = rearOn ? await initRear({ world, anchor: terrainLayer, map, theme, tex, anims, openX0, openX1, snow: winter.snow, V }) : null; // týl za nemocnicemi (web/src/rear.js, náhled /?rear=1)
   const xmasOn = !!theme.xmas?.enabled || new URLSearchParams(location.search).has('xmas');
   const xmasFx = xmasOn && (!new URLSearchParams(location.search).has('reel') || new URLSearchParams(location.search).get('reel') === 'front42') ? await initXmas({ world, anchor: terrainLayer, map, theme, openX0, openX1, snow: Math.max(winter.snow, 0.9), soldiers, V }) : null; // vánoční výzdoba (web/src/xmas-fx.js)
-  const truceFx = (!new URLSearchParams(location.search).has('reel') || new URLSearchParams(location.search).get('reel') === 'christmas') && (new URLSearchParams(location.search).get('reel') === 'christmas' || truceOn(theme, roster.day) || new URLSearchParams(location.search).has('truce')) ? initTruce({ world, anchor: terrainLayer, map, theme, anims, openX0, openX1, soldiers, out: new URLSearchParams(location.search).has('truceout') ? soldiers.filter((s, i) => i % Math.max(1, Math.floor(soldiers.length / +new URLSearchParams(location.search).get('truceout'))) === 0).map((s) => s.handle) : roster.truceOut || [], avoid: wireFx?.hogs || [], stage: truceOn(theme, roster.day) ? roster.day - theme.truce.days[0] : +(new URLSearchParams(location.search).get('truce') || 1) - 1 }) : null; // vánoční příměří (web/src/truce-fx.js)
+  const truceFx = (!new URLSearchParams(location.search).has('reel') || new URLSearchParams(location.search).get('reel') === 'christmas') && (new URLSearchParams(location.search).get('reel') === 'christmas' || truceOn(theme, roster.day) || new URLSearchParams(location.search).has('truce')) ? initTruce({ world, anchor: terrainLayer, map, theme, anims, openX0, openX1, soldiers, out: new URLSearchParams(location.search).has('truceout') ? soldiers.filter((s, i) => i % Math.max(1, Math.floor(soldiers.length / +new URLSearchParams(location.search).get('truceout'))) === 0).map((s) => s.handle) : roster.truceOut || [], avoid: wireFx?.hogs || [] }) : null; // vánoční příměří (web/src/truce-fx.js)
   window.__xmasSpots = xmasFx?.spots || []; // reel Day 42 (kamera na stromky)
   const gunFx = await initGuns({ world, anchor: terrainLayer, roster, map, theme, tex, life: { debug: { shell: (...a) => life.debug.shell(...a) } }, openX0, openX1, V }); // těžké dělo (odměna Grey Mill, web/src/guns.js)
 
@@ -809,7 +809,7 @@ async function boot() {
     const z = cam.w < 600 ? 1.3 : 2.5;
     cam.set((openX0 + openX1) / 2 + (rearView === 'c' ? 260 : -260), rearView === 'c' ? worldH + 230 : -230, z);
   } else if (truceFx && params.has('truce')) {
-    // náhled příměří: kamera rovnou na scénu (?truce=1&see=match|music|chat|sing|sing2, ?truce=2&see=rites)
+    // náhled příměří: kamera rovnou na scénu (?truce=1&see=match|music|chat|rites|sing|sing2)
     const see = params.get('see') || 'match', sf = see === 'sing2' ? 1 : 0;
     const row = soldiers.filter((s) => s.faction === sf && s.slot?.line === 'front' && !s.vacant && !s.wounded && anims[s.texKey]?.sing);
     const near = (s) => row.filter((o) => Math.abs(o.x - s.x) < 110 && Math.abs(o.y - s.y) < 60).length;

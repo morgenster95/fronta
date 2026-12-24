@@ -1,7 +1,8 @@
 // Příměří na mapě (22. 12. 2026, uživatel): v zemi nikoho se napříč frontou scházejí vojáci obou stran. Postavy vycházejí ze SCHVÁLENÉHO předního pohledu
-// (kabát, opasek, postroj, bez pušky), 1:1 jako ve hře. Oba dny zápasy s míčem, řeč, kouření, hrnky; první den (stage 0) navíc
-// lucerny a harmonika, druhý den (stage 1) pohřbívání se smeknutou přilbou. V zákopech se zpívá (SONGS): strany se střídají, zpívají skuteční vojáci hráčů. Míč NENÍ ve spritech, je to rekvizita s vlastní fyzikou. Žádní duchové (plné krytí postav).
+// (kabát, opasek, postroj, bez pušky), 1:1 jako ve hře. Po celé příměří zápasy s míčem, řeč, kouření, hrnky,
+// lucerny, harmonika i společný pohřeb se smeknutou přilbou. V zákopech se zpívá (SONGS): strany se střídají, zpívají skuteční vojáci hráčů. Míč NENÍ ve spritech, je to rekvizita s vlastní fyzikou. Žádní duchové (plné krytí postav).
 // Směr east/west u animací = na kterou stranu jde gesto nebo noha, tělo je vždy zepředu. Zapíná theme.truce, dev náhled /?truce=1 a /?truce=2.
+import { SONGS } from './truce-music.js';
 import { Container, Sprite, Graphics } from 'pixi.js';
 import { T } from '../../engine/mapgen.js';
 import { loadTexture } from './assets.js';
@@ -15,14 +16,8 @@ const CLIP = { talk: [3, 6], laugh: [3, 6], point: [4, 7], smoking: [3, 0], chee
 // Hosté: další role vedle řadových vojáků (23. 12. 2026), každá má dva vlastní pohyby začínající jejím schváleným spritem zepředu
 const GUEST = { cook: ['pour', 'laugh'], medic: ['tend', 'mug'], chaplain: ['bow', 'shake'], pilot: ['fly', 'laugh'], tanker: ['wave', 'mug'], runner: ['cheer', 'kick'], officer: ['salute', 'smoking'], sniper: ['hat', 'smoking'] };
 const FPS = 7;
-// Dvě vlastní melodie (půltóny od základu, doby; null = nádech). Hegemonie: hornická z Kaltmarku, hluboká a pomalá. Concord: lodnická z Fenwicku, houpavá.
-export const SONGS = [
-  { base: 98, beat: 0.62, notes: [[0, 2], [3, 1], [5, 1], [7, 2], [5, 1], [3, 1], [5, 2], [3, 1], [2, 1], [0, 3], [null, 1], [7, 2], [7, 1], [8, 1], [7, 2], [5, 1], [3, 1], [5, 1], [3, 1], [2, 1], [-2, 1], [0, 3], [null, 1]] },
-  { base: 147, beat: 0.5, notes: [[7, 2], [4, 1], [7, 2], [4, 1], [9, 1], [7, 1], [4, 1], [2, 3], [4, 2], [5, 1], [7, 2], [9, 1], [7, 3], [null, 1], [12, 2], [9, 1], [12, 2], [9, 1], [7, 1], [9, 1], [7, 1], [4, 3], [2, 2], [4, 1], [5, 1], [4, 1], [2, 1], [0, 3], [null, 1]] },
-];
 const SINGERS = /^[a-z]+(_machinegunner|_sapper|_signaller)?$/;
 const PAUSE = 2.5; // s ticha, než odpoví druhá strana
-for (const s of SONGS) { let b = 0; s.at = s.notes.map(([n, d]) => { const o = { n, t: b * s.beat, d: d * s.beat }; b += d; return o; }); s.len = b * s.beat; }
 // Harmonika: vlastní veselá písnička A A' B A' (16 taktů), pod ní akordy C, F, G po taktech
 const HARP = { base: 523.25, beat: 0.33, notes: (() => {
   const A = [[4, 1], [5, 1], [7, 2], [7, 1], [9, 1], [7, 2], [4, 2], [5, 1], [4, 1], [2, 4]], A2 = [[4, 1], [5, 1], [7, 2], [7, 1], [9, 1], [12, 2], [9, 1], [7, 1], [4, 1], [2, 1], [0, 4]], B = [[9, 2], [9, 1], [12, 1], [11, 1], [9, 1], [7, 2], [5, 2], [5, 1], [9, 1], [7, 4]];
@@ -31,7 +26,7 @@ const CHORD = { C: [-12, -8, -5], F: [-7, -3, 0], G: [-5, -1, 2] };
 { let b = 0; HARP.at = HARP.notes.map(([n, d]) => { const o = { n, t: b * HARP.beat, d: d * HARP.beat }; b += d; return o; }); HARP.len = b * HARP.beat; for (let k = 0; k < b; k += 2) HARP.at.push({ chord: CHORD[HARP.chords[k >> 2]], t: k * HARP.beat, d: HARP.beat * (k % 4 ? 0.7 : 1.3) }); HARP.at.sort((p, q) => p.t - q.t); }
 export { HARP };
 
-export function initTruce({ world, anchor, map, theme, anims, openX0, openX1, soldiers = [], out = [], avoid = [], stage = 0 }) {
+export function initTruce({ world, anchor, map, theme, anims, openX0, openX1, soldiers = [], out = [], avoid = [] }) {
   const S = map.tile;
   const keyOf = (f) => theme.factions[f].sprite;
   const layer = new Container(); layer.sortableChildren = true;
@@ -44,7 +39,7 @@ export function initTruce({ world, anchor, map, theme, anims, openX0, openX1, so
   const groups = [], actors = [], puffs = [];
   const count = Math.max(3, Math.min(14, Math.round(Math.min(men(0), men(1)) / 70))); // víc hráčů = víc skupin
   const span = (openX1 - openX0) / count;
-  const KINDS = stage ? ['match', 'chat', 'match', 'rites'] : ['match', 'chat', 'match', 'music'];
+  const KINDS = ['match', 'music', 'match', 'rites', 'match', 'chat', 'match', 'rites']; // 24. 12. (uživatel): hroby i harmonika a lucerny po celé příměří
   for (let i = 0; i < count; i++) {
     const x = openX0 + span * (i + 0.5) + ((h32(i, 3) % 40) - 20);
     const yh = around(fh, x, Math.max), yc = around(fc, x, Math.min);
@@ -94,7 +89,7 @@ export function initTruce({ world, anchor, map, theme, anims, openX0, openX1, so
         const f = k === 4 ? g.seed % 2 : k % 2, who = k === 2 ? ['cook', 'medic', 'pilot'][g.seed % 3] : k === 3 ? ['officer', 'tanker', 'cook', 'sniper'][(g.seed >> 1) % 4] : '';
         if (who) guest(g, f, at[k][0] * 1.1, at[k][1], who); else mk(g, f, at[k][0], at[k][1], 'chat', sets[k]);
       }
-      if (!stage) { // papírová lucerna z Copperwicku na kůlu mezi nimi
+      { // papírová lucerna z Copperwicku na kůlu mezi nimi
         const p = prop(g, 6, (q) => { q.circle(0, -17, 13).fill({ color: 0xd98f3f, alpha: 0.12 }); q.circle(0, -17, 7).fill({ color: 0xd98f3f, alpha: 0.18 }); q.rect(0, -13, 1, 13).fill(0x3d2a1c); q.rect(-2, -20, 5, 7).fill(0xd98f3f); q.rect(-1, -19, 3, 5).fill(0xe3d9c3); q.rect(0, -17, 1, 1).fill(0xc9c26a); q.rect(-2, -21, 5, 1).fill(0x1c1a17); });
         g.lamp = p;
       }
@@ -151,7 +146,7 @@ export function initTruce({ world, anchor, map, theme, anims, openX0, openX1, so
     if (c.name === 'smoking' && left === c.inN && c.puff !== c.t0) { c.puff = c.t0; for (let q = 0; q < 4; q++) puffs.push({ x: a.x + (a.dir === 'east' ? 3 : -3), y: a.y - 22, vx: (a.dir === 'east' ? 1 : -1) * (2 + q), vy: -4 - q * 1.5, t0: t + q * 0.12 }); }
   }
   // zpěv v zákopech: kdo je na řadě, určuje čas; zpívají skuteční vojáci v první linii (přes s.fidget v life.js, takže se po písni vrátí ke zbrani)
-  const notes = []; let heard = null, turn = null, harp = null;
+  const notes = []; let turn = null, harp = null;
   const rowAt = (f, x) => { const a = f ? fc : fh; let m = a[0]; for (const s of a) if (Math.abs(s.x - x) < Math.abs(m.x - x)) m = s; return m?.y ?? 0; };
   function playHarp(t, view, sfx) { // harmonika hraje, jen když je její skupina v záběru; sbor pak mlčí, ať je písnička slyšet
     const g = view && view.x1 - view.x0 < 900 && groups.find((q) => q.kind === 'music' && q.x > view.x0 && q.x < view.x1 && q.y > view.y0 && q.y < view.y1);
@@ -171,13 +166,13 @@ export function initTruce({ world, anchor, map, theme, anims, openX0, openX1, so
     const f = turn.f, song = SONGS[f], q = t - turn.t0; api.singing = q >= 0 && q < song.len ? f : null;
     if (api.singing == null) return;
     api.loud = true;
-    const i = song.at.findIndex((n) => q >= n.t && q < n.t + n.d), n = song.at[i], id = `${turn.k}:${i}`;
-    if (view && !harpOn && n?.n != null && heard !== id) { heard = id; if (q - n.t < 0.25) sfx?.sing?.(f, song.base * 2 ** (n.n / 12), n.d, cx, rowAt(f, cx)); }
+    if (view) sfx?.song?.(f, turn.k, q, cx, rowAt(f, cx), harpOn); // sbor s kytarou a zvonky (truce-music.js); vedle harmoniky ztichne
+    const i = song.at.findIndex((n) => q >= n.t && q < n.t + n.d), n = song.at[i];
     if (!men2) return;
     for (const s of men2) {
       if (s.faction !== f || s.slot?.line !== 'front' || s.fidget || s.action || s.stroll || s.wounded || s.onWire || s.nest || h32(s.x, s.y) % 10 > 8) continue;
       const fr = SINGERS.test(s.texKey || '') && anims[keyOf(f)]?.sing?.south; // kulometčík, ženista a spojař mají stejnou uniformu, výstroj na píseň odloží
-      if (!fr?.length || q < (h32(s.y, s.x) % 12) / 10) continue;
+      if (!fr?.length || q < song.start - 0.3 + (h32(s.y, s.x) % 12) / 10) continue;
       const mouth = fr.slice(3), loops = Math.max(1, Math.round(((song.len - q) * 1000) / (150 * mouth.length))); // ústa podle snímků 3–8, ruka na prsou
       s.fidget = { t0: now, frames: mouth, loops, song: true };
     }

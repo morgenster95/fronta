@@ -1223,3 +1223,7 @@ Hráč dřív po odeslání viděl jen místní náhled, který po zavření kar
 ## 2026-12-23 večer · Příměří začíná už 23. 12. 21:00 UTC (NASAZENO, pokyn uživatele: vojáci mají vylézat hned po přihlášce)
 - `theme.truce.days` [45, 47], `from` 2026-12-23T21:00Z; konec beze změny 26. 12. 13:00 UTC. Tah 24. 12. je už bez boje (nikdo nepadne za noc 23./24. 12.).
 - Vydání: 24. 12. Wray a lucerny (eve), 25. 12. zákazy obou štábů (nová fáze mid, dřívější before), 26. 12. zápas a popření (day), 27. 12. návrat do boje (back).
+
+## 2026-12-24 · Příměří: nové písně a hroby po celou dobu (NASAZENO, uživatel)
+- Písně (`web/src/truce-music.js`): místo temné mollové písně Hegemonie dvě vlastní melodie v dur, valčík na slova z novin; sbor, kytara, zvonky, dozvuk. Složí se jednou v prohlížeči, nic se nestahuje. Žádná koleda.
+- Mapa: společný pohřeb, zápasy, harmonika i lucerny jsou vidět po celé příměří (dřív hroby až od 24. 12. 13:00 UTC a harmonika jen do té doby).

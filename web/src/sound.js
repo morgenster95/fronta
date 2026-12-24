@@ -2,6 +2,8 @@
 // Každý zvuk spouští animace v life.js (výstřel = záblesk z hlavně, výbuch = efekt výbuchu), hlasitost a stereo
 // podle polohy na obrazovce. Zapíná se tlačítkem (prohlížeče pustí zvuk až po kliknutí), volba se pamatuje.
 
+import { renderSong } from './truce-music.js';
+
 const KEY = 'mi-sound';
 const MAX_VOICES = 14;
 
@@ -293,17 +295,18 @@ export function createSound() {
     for (const [type, cents, a] of [['sawtooth', -5, 0.32], ['square', 5, 0.2]]) { const v = ctx.createOscillator(); v.type = type; v.frequency.value = freq; v.detune.value = cents; const vg = ctx.createGain(); vg.gain.value = a; v.connect(vg).connect(g); v.start(t); v.stop(end + 0.1); }
     l.start(t); l.stop(end + 0.1);
   }
-  // zpěv zákopu: jeden tón sboru = čtyři mírně rozladěné hlasy (pila) přes tři formanty samohlásky; Hegemonie hluboko, Concord výš a světleji
-  function sing(f, freq, dur, x, y) {
-    if (!on || !ctx || !voice(dur)) return;
-    const t = ctx.currentTime, o = out(x, y, 2 * (1 - place(x, y).far * 0.7)), end = t + dur;
-    const mix = ctx.createGain(); mix.gain.setValueAtTime(0.0001, t); mix.gain.linearRampToValueAtTime(1, t + 0.09); mix.gain.setValueAtTime(1, Math.max(t + 0.1, end - 0.12)); mix.gain.linearRampToValueAtTime(0.0001, end + 0.12);
-    for (const [hz, q, g] of f === 0 ? [[430, 5, 1], [820, 7, 0.55], [2400, 9, 0.1]] : [[620, 5, 1], [1080, 7, 0.6], [2600, 9, 0.14]]) { const b = ctx.createBiquadFilter(); b.type = 'bandpass'; b.frequency.value = hz; b.Q.value = q; const bg = ctx.createGain(); bg.gain.value = g; mix.connect(b).connect(bg).connect(o.node); }
-    for (const [mul, cents, g] of [[1, -9, 0.3], [1, 7, 0.3], [1, 15, 0.22], [f === 0 ? 0.5 : 2, 4, f === 0 ? 0.35 : 0.1]]) {
-      const v = ctx.createOscillator(); v.type = 'sawtooth'; v.frequency.setValueAtTime(freq * mul * 0.97, t); v.frequency.linearRampToValueAtTime(freq * mul, t + 0.08); v.detune.value = cents;
-      const l = ctx.createOscillator(); l.frequency.value = 4.6 + Math.random(); const lg = ctx.createGain(); lg.gain.value = freq * mul * 0.006; l.connect(lg).connect(v.frequency);
-      const vg = ctx.createGain(); vg.gain.value = g; v.connect(vg).connect(mix); v.start(t); l.start(t); v.stop(end + 0.15); l.stop(end + 0.15);
+  // píseň příměří (truce-music.js): složí se jednou, pak se přehrává od místa, kde zákop právě je; hlasitost sleduje kameru, quiet = hraje harmonika
+  const songs = []; let play = null;
+  function song(f, turn, q, x, y, quiet = false) {
+    if (!on || !ctx) return;
+    songs[f] ??= { buf: null, job: renderSong(f).then((b) => { songs[f].buf = b; }).catch((e) => console.warn('píseň', e)) };
+    songs[1 - f] ??= { buf: null, job: songs[f].job.then(() => renderSong(1 - f)).then((b) => { songs[1 - f].buf = b; }).catch(() => {}) }; // druhá strana se připraví předem
+    const buf = songs[f].buf, t = ctx.currentTime; if (!buf) return;
+    if (play?.turn !== turn) {
+      if (play) { play.g.gain.setTargetAtTime(0, t, 0.2); play.s.stop(t + 1.5); }
+      const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = buf; g.gain.value = 0; s.connect(g).connect(master); s.start(t, Math.min(q, buf.duration - 0.1)); play = { turn, s, g };
     }
+    play.g.gain.setTargetAtTime(quiet ? 0 : 0.6 * (1 - place(x, y).far * 0.6), t, 0.4);
   }
   // těžké dělo: hluboký výstřel s dlouhým duněním a ozvěnou
   function cannon(x, y) {
@@ -342,7 +345,7 @@ export function createSound() {
   try { wanted = localStorage.getItem(KEY) === '1'; } catch {}
 
   return {
-    rifle, boom, flare, plane, truck, cart, murmur, cannon, sing, harp, tickLoops,
+    rifle, boom, flare, plane, truck, cart, murmur, cannon, song, harp, tickLoops,
     setView: (v) => (view = v),
     setWeather: (w) => (weather = w),
     get on() { return on; },
