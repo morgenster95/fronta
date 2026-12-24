@@ -3,7 +3,8 @@
 import json, math, random, sys
 from PIL import Image, ImageDraw
 R = __file__.rsplit('/marketing', 1)[0]; A = R + '/web/public/assets/'
-W, H, K = 240, 135, 8
+PAT = len(sys.argv) > 3 and sys.argv[3] == 'patron'  # užší výřez pro obrázek patronů (make_xmas_patrons.py)
+W, H, K = (96 if PAT else 240), 135, 8
 at = Image.open(A + 'soldiers/atlas.png').convert('RGBA'); fr = json.load(open(A + 'soldiers/atlas.json')); fr = fr.get('frames', fr)
 def frame(k):
     f = fr[k + '.png']; f = f.get('frame', f) if isinstance(f, dict) else f
@@ -30,7 +31,7 @@ def spruce():  # smrk ~2,6 m (45 px), patra větví se sněhem a pravými svíč
                 q((x, y), P[c] + (255,))
     return im
 CAND = [(18, 0), (13, 12), (22, 13), (17, 19), (9, 23), (26, 23), (20, 28), (12, 32), (28, 33), (5, 42), (17, 40), (31, 42), (24, 43)]
-tx, tf = 120, 82; tree = spruce()
+tx, tf = (48, 72) if PAT else (120, 82); tree = spruce()
 for i, (x, y) in enumerate(CAND):
     if i: 
         for yy, c in ((y, 'c'), (y + 1, 'c'), (y - 1, 'f'), (y - 2, 'h')): tree.putpixel((x, yy), P[c] + (255,))
@@ -40,10 +41,13 @@ Z = lambda n: (lambda i: i.crop(i.getbbox()))(Image.open(A + n).convert('RGBA'))
 S = [('hegemony@mug_east_4', 70, 78), ('concord@laugh_west_4', 92, 73), ('hegemony@sing_south_5', 148, 73), ('concord@mug_west_4', 171, 78),
      ('hegemony@music_east_4', 76, 102), ('concord@talk_west_4', 100, 107), ('hegemony@laugh_west_4', 141, 107), ('concord@sing_south_5', 165, 102),
      ('concord@talk_east_4', 43, 92), ('hegemony@talk_west_4', 198, 92)]
+if PAT: S = [('hegemony@mug_east_4', 16, 78), ('concord@laugh_west_4', 80, 78), ('concord@talk_east_4', 20, 116), ('hegemony@laugh_west_4', 76, 116)]
 for k, x, f in S: put(frame(k), x, f)
-put(Z('props/dog_shepherd_sit.png'), 121, 119); put(Z('props/dog_jackrussell_sit.png'), 185, 108); put(Z('xmas/lantern_crate.png'), 54, 110); put(Z('xmas/candle_tin.png'), 153, 118); put(Z('xmas/candle_tin.png'), 88, 118)
+if PAT: [put(Z(n), x, f) for n, x, f in (('props/dog_shepherd_sit.png', 41, 121), ('props/dog_collie_sit.png', 57, 104), ('xmas/candle_tin.png', 88, 126), ('xmas/lantern_crate.png', 8, 126))]
+else: [put(Z(n), x, f) for n, x, f in (('props/dog_shepherd_sit.png', 121, 119), ('props/dog_jackrussell_sit.png', 185, 108), ('xmas/lantern_crate.png', 54, 110), ('xmas/candle_tin.png', 153, 118), ('xmas/candle_tin.png', 88, 118))]
 # noc: modrý tón, potom teplé světlo stromku a svíček po stupních s ditheringem
 L = [(tx, tf - 24, 92, 1.0), (54, 102, 34, .7), (153, 110, 20, .5), (88, 110, 20, .5)]
+if PAT: L = [(tx, tf - 24, 84, 1.0), (8, 116, 32, .7), (88, 116, 24, .6), (48, 108, 40, .45)]
 def lit(x, y): return max([0] + [a * max(0, 1 - math.hypot(x - lx, (y - ly) * 1.25) / r) for lx, ly, r, a in L])
 def tone(c, x, y, boost=0):
     v = min(1, lit(x, y) * 1.25 + boost); v = math.floor(v * 7 + bay(x, y)) / 7; n = (c[0] * .27, c[1] * .33, c[2] * .52); w = (c[0] * 1.08 + 14, c[1] * .88 + 6, c[2] * .62)
@@ -64,7 +68,7 @@ for f, im, x0, y0 in sorted(items, key=lambda i: i[0]):
             if a > 127: full.add((X, Y))
             if a > 127 and 0 <= X < W and 0 <= Y < H: o.putpixel((X, Y), (r, gg, b) if max(r, gg) > 235 and b < 190 else fig((r, gg, b), X, Y))
 rnd = random.Random(9)
-for _ in range(150):  # sníh, nikdy přes postavy
+for _ in range(60 if PAT else 150):  # sníh, nikdy přes postavy
     q = (rnd.randrange(W), rnd.randrange(H))
     if q not in full: o.putpixel(q, (206, 216, 228))
 o.resize((W * K, H * K), Image.NEAREST).save(sys.argv[2])
