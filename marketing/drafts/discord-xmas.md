@@ -6,8 +6,7 @@ Hi everyone. It is quiet between the trenches today, so here is a look back at t
 • Tanks with crews, and a list to ask for a seat
 • Pals: 93 squads, 261 soldiers in them
 • Daily orders, ranks and experience for your soldier
-• The mine under Bone Quarry and the crater it left
-• Nemesis, scars on the card, and family rifles for patrons
+• Nemesis and scars on the card
 • Snow, candles, trees in the trenches, and new diary stories every day
 • The truce: 358 of you put the rifle down and walked out
 
@@ -21,13 +20,10 @@ A lot of this came straight from your ideas here.
 
 Thank you for your patience and for every bug you reported.
 
-**To every one of you**
-Thank you. You gave this front 2,884 soldiers, and your diaries hold more than 100,000 entries. I never expected that.
+**Thank you**
+To every one of you: you gave this front 2,884 soldiers, and your diaries hold more than 100,000 entries. I never expected that.
 
-**To our patrons** 🎗️
-This game is free, has no ads and sells no advantage. It is still here because you chose to pay for something you could have had for nothing. You help pay for the servers, the art and the time behind every new day on the front. The tanks, the dogs, the snow, this truce: you are in all of it.
-
-Every single one of you means a lot to me. Thank you from the bottom of my heart. Without you the front would go silent.
+And thank you to our patrons. Your help keeps the front alive, and I am very glad you chose to show your support with money too. Thank you so much.
 
 **And the most important thing**
 We play a game about war. But peace is what matters most. Wherever in the world you are, and whatever you celebrate, I wish you calm and happy holidays with people you love. And if this time of year is hard for you, I am glad you are here with us.
