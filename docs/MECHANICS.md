@@ -1227,3 +1227,8 @@ Hráč dřív po odeslání viděl jen místní náhled, který po zavření kar
 ## 2026-12-24 · Příměří: nové písně a hroby po celou dobu (NASAZENO, uživatel)
 - Písně (`web/src/truce-music.js`): místo temné mollové písně Hegemonie dvě vlastní melodie v dur, valčík na slova z novin; sbor, kytara, zvonky, dozvuk. Složí se jednou v prohlížeči, nic se nestahuje. Žádná koleda.
 - Mapa: společný pohřeb, zápasy, harmonika i lucerny jsou vidět po celé příměří (dřív hroby až od 24. 12. 13:00 UTC a harmonika jen do té doby).
+
+## 2026-12-24 · Příměří: lepší deníky pro ty, kdo vyšli ven (NASAZENO, uživatel)
+- `truceDiary` (engine/truce.js), texty `theme.truce.out.diary` (eve/mid/day/back). Kdo napsal CHRISTMAS a je zdravý, má zápis o 3 částech: cesta ven, setkání se skutečným hráčem z druhé strany (jméno, domov, řemeslo z jeho karty), další činnost. Ostatní mají dál jednu větu.
+- Dvojice (`state.truceCall.pairs`) má v deníku tutéž scénu a drží celé příměří; poslední den loučení, 27. 12. krátká vzpomínka (jen kdo ten den nebyl v boji). Když je na jedné straně víc lidí, má přebytečný voják scénu jen ve svém deníku.
+- Noviny 24. 12.: střelba přestala večer 23. 12.; odpoledne se střílelo vedle (vydání nemá žádné zásahy); pohřbívání začalo ráno 24. 12. a pokračuje do 26. 12.

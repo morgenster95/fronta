@@ -1550,28 +1550,6 @@
     "keyword": "CHRISTMAS",
     "out": {
       "returned": "{name} walked back out of the dark, off the missing list. The guns were quiet. {name} kept walking, out past the wire, to where the others stood.",
-      "lines": {
-        "eve": [
-          "{name} climbed out of the trench with empty hands. Nobody fired. A man from the other side was already walking over.",
-          "{name} left the rifle in the trench and walked out past the wire. They shook hands and did not know what to say.",
-          "{name} traded a tin of tobacco for a piece of bread in the middle of no man's land. Both sides thought they got the better deal.",
-          "{name} ran after the ball until there was no breath left. Nobody could agree on the score.",
-          "{name} sat on an old crate between the trenches and shared a hot mug with a man in the wrong coat."
-        ],
-        "day": [
-          "{name} carried a spade out past the wire and helped bury men from both sides.",
-          "{name} stood in no man's land without a helmet for a full minute. So did the men from the other trench.",
-          "{name} went out past the wire this morning. A man from the other side was waiting with two mugs.",
-          "{name} swapped a coat button with a man from the other side. Neither of them asked for a name.",
-          "{name} walked back to the trench at dusk and turned around once. Someone on the other side was waving."
-        ],
-        "mid": [
-          "{name} went out past the wire again. The same man was there with the same mug.",
-          "{name} spent the day between the trenches. The orders said to come back. {name} came back for soup.",
-          "{name} learned to say thank you the way they say it in the other trench.",
-          "{name} helped carry a stretcher across no man's land. The man at the other end wore the other coat."
-        ]
-      },
       "news": {
         "eve": {
           "h": "Out past the wire",
@@ -1584,6 +1562,92 @@
         "mid": {
           "h": "Still out past the wire",
           "text": "{h} Hegemony and {c} Concord soldiers are out between the trenches. The orders from both headquarters did not bring them back."
+        }
+      },
+      "_diary": "24. 12. (uživatel): kdo vyšel ven, má delší zápis o několika větách a v něm skutečného hráče z druhé strany; ten má tutéž scénu. Dvojice drží celé příměří (state.truceCall.pairs). Proměnné: {name}, {foe}, {foeSide}, {foeHome}, {foeTrade} (s členem). Pořadí: open + meet/again + act. engine/truce.js truceDiary.",
+      "diary": {
+        "eve": {
+          "open": [
+            "When the shooting stopped, {name} put the rifle down, climbed the ladder and walked out past the wire.",
+            "The singing started on the other side, and {name} could not stay in the trench. Up the ladder, empty hands, out past the wire.",
+            "{name} followed a lantern out past the wire, with no rifle and no order.",
+            "Word came down the trench that others were already out there. {name} left the rifle against the wall and went after them.",
+            "{name} lifted both hands above the sandbags. Nobody fired. A minute later {name} was standing in no man's land.",
+            "{name} crossed the wire slowly, waiting for a shot. It never came."
+          ],
+          "meet": [
+            "The first hand to shake belonged to {foe} from {foeHome}. Neither of them knew what to say, so they talked about the cold.",
+            "Out there {name} met {foe}, {foeTrade} from {foeHome} before the war. They talked about work until their feet froze.",
+            "{foe} of the {foeSide} was standing by a lantern. {name} walked over, and they shared one hot mug until it was empty.",
+            "{name} and {foe} of the {foeSide} emptied their pockets and traded everything: bread, tobacco, two coat buttons.",
+            "{foe} from {foeHome} had a photograph of home. {name} had one too. They held both up to the same lantern.",
+            "{foe} of the {foeSide} asked where home was. {name} talked about {home} and heard all about {foeHome}."
+          ],
+          "act": [
+            "Later the ball came out, and {name} played in goal between two coats. Nobody could agree on the score.",
+            "Later they stood around a man with a harmonica. By the third song both sides knew the tune.",
+            "In the morning they took spades and buried men from both sides together. Everyone stood without a helmet for a minute.",
+            "A cook from the other trench filled every mug he saw and asked for nothing.",
+            "Then somebody kicked the ball, and {name} ran after it until there was no breath left.",
+            "Each side sang one of its own songs, then tried to sing the other one. It went badly and everyone laughed.",
+            "It was almost light when {name} climbed back down for an hour of sleep. Then it was out past the wire again."
+          ]
+        },
+        "mid": {
+          "open": [
+            "Orders came down to stay in the trench. {name} read them and went out past the wire.",
+            "{name} was out between the trenches again before the soup was hot.",
+            "An officer asked {name} to stay behind the sandbags. Then he looked the other way.",
+            "No shots this morning either. {name} did not even look at the rifle on the way out.",
+            "{name} climbed the ladder with two mugs this time."
+          ],
+          "again": [
+            "{foe} was waiting at the same spot. They greeted each other like old neighbors.",
+            "{foe} from {foeHome} had saved a piece of cheese. {name} had saved some tobacco. They sat on a crate and finished both.",
+            "{foe} taught {name} a card game from {foeHome}. The rules changed every time {name} was winning.",
+            "{name} and {foe} gave each other a haircut. Both looked worse afterwards, and neither would admit it.",
+            "{foe} showed {name} the letter from home and read the best part out loud. {name} did the same.",
+            "{name} and {foe} played on the same team today. It confused everyone and they won."
+          ],
+          "act": [
+            "In the afternoon {name} helped carry the dead in. The man at the other end of the stretcher wore the other coat.",
+            "Two dogs chased the ball across the snow, and the match had to stop until they gave it back.",
+            "Men from both sides fixed a broken cart together, only because it was there.",
+            "The harmonica played until the player's lips were too cold. Then they just hummed.",
+            "{name} walked along the enemy wire from the other side and saw how small the home trench looked from there.",
+            "Somebody boiled water for forty men in one helmet after another. {name} got the last cup.",
+            "On the way back {name} counted the graves and took off the helmet."
+          ]
+        },
+        "day": {
+          "open": [
+            "Everyone knew it was the last day. {name} went out past the wire early.",
+            "{name} shaved, brushed the mud off the coat and went out one more time.",
+            "The whistles would blow in the afternoon. {name} went out past the wire and did not talk about it.",
+            "{name} climbed the ladder for the last time and left the rifle behind for a few more hours."
+          ],
+          "again": [
+            "{name} and {foe} swapped a button each. {name} sewed the new one on the inside of the coat, where no officer looks.",
+            "{foe} wrote down an address in {foeHome}. {name} wrote one down too. They agreed to visit when it is over.",
+            "{name} shook hands with {foe} for a long time. \"Keep your head down,\" one of them said, and the other said it back.",
+            "{foe} gave {name} a pair of dry socks. {name} gave back the last of the tobacco. Neither of them had anything better.",
+            "{name} and {foe} promised each other to shoot high tomorrow. Both knew what the promise was worth."
+          ],
+          "act": [
+            "They played one last match. Two coats marked one goal and two grease tins marked the other.",
+            "They finished the last grave together and stood there without helmets until the wind got too cold.",
+            "The harmonica played the same song three times, because nobody wanted it to stop.",
+            "{name} walked back at the whistle and turned around once. Someone on the other side was waving.",
+            "Back in the trench {name} picked up the rifle. It felt heavier than before."
+          ]
+        },
+        "back": {
+          "again": [
+            "{name} saw a helmet move across the wire, thought of {foe}, and aimed high.",
+            "{name} still has the button from {foe}. It is on the inside of the coat.",
+            "The guns spoke again. {name} wondered which part of that trench {foe} was sitting in.",
+            "{name} listened for {foe} between the shots. There was only the wind."
+          ]
         }
       }
     },
@@ -1643,7 +1707,7 @@
           "h": "Lanterns above the parapet",
           "who": "wray",
           "by": "By Tomas Wray. Evening dispatch, Lock No. 7",
-          "text": "The guns fired all day yesterday, as on any other day. Both headquarters printed warnings against talking across the wire. By evening nobody in the forward trenches was reading notices.\n\nThe last shots came at dusk. Then somebody kicked a patched leather ball out onto the frost near the broken gates of Lock No. 7. Men from both trenches ran after it, and nobody shot at them.\n\nThen the singing started. Shortly after seven, a man in an olive coat started humming an old Fenwick boatmen's tune, low at first, then clear across the black ice. No rifle answered. From the other trench came the clink of a tin mug and the slow bass of a Kaltmark pit song, sung flat by men with cold throats.\n\nAn hour later a paper lantern from Copperwick rose on the tip of a bayonet. Not to draw fire. Simply to show an empty hand. Two shadows climbed past the wire and met halfway. They traded a slab of dark rye for a piece of white Oakhaven bread and two Bramwell biscuits. Before parting, both pointed toward the bodies still lying along Dead Man's Woods.\n\n\"Morning,\" one of them said. \"Before the officers start shouting.\"\n\nBoth capitals declare that no truce exists. Neither capital heard the singing."
+          "text": "The guns were still firing yesterday afternoon. But the shells fell wide and the rifles shot high, as if nobody wanted to aim any more. Both headquarters forbid any word across the wire. The notices hang in every trench. By evening nobody was reading them.\n\nThe last shots came at dusk. Then somebody kicked a patched leather ball out onto the frost near the broken gates of Lock No. 7. Men from both trenches ran after it, and nobody shot at them.\n\nThen the singing started. Shortly after seven, a man in an olive coat started humming an old Fenwick boatmen's tune, low at first, then clear across the black ice. No rifle answered. From the other trench came the clink of a tin mug and the slow bass of a Kaltmark pit song, sung flat by men with cold throats.\n\nAn hour later a paper lantern from Copperwick rose on the tip of a bayonet. Not to draw fire. Simply to show an empty hand. Two shadows climbed past the wire and met halfway. They traded a slab of dark rye for a piece of white Oakhaven bread and two Bramwell biscuits. Before parting, both pointed toward the bodies still lying along Dead Man's Woods.\n\n\"Morning,\" one of them said. \"Before the officers start shouting.\"\n\nAt first light they came back with spades, men from both sides, and began to bury the dead together.\n\nBoth capitals declare that no truce exists. Neither capital heard the singing."
         },
         {
           "h": "What they sang",
@@ -1655,7 +1719,7 @@
           "h": "Nobody was hit today",
           "who": "wray",
           "by": "By Tomas Wray. Special dispatch, Blackwater Basin",
-          "text": "Both capitals will deny that this day happened. I am writing it down while my fingers can still hold a pencil.\n\nThis day did not begin with the ball. It began with spades. After sunrise, unarmed men climbed out along Dead Man's Woods and below Verdel Ridge to pull the fallen out of the frozen mud. Nobody had dared to raise a head there for weeks. Squads from both sides laid them side by side and stood bareheaded for a full minute, while their officers pretended to look at the fog.\n\nAround noon the patched leather ball came out again. On a flat strip of frost beside Lock No. 7, two coats from Reedbrook marked one goal and two empty grease tins marked the other. Men slipped, collided, and laughed loud enough to scare the crows off the broken bridge. Behind the lines a grey Eisenwurm and an olive Alder stood silent under the frost. Their crews sat on the cold steel with mugs of hot chicory and watched, men who a few days earlier would have put a shell through each other's doors.\n\nNobody kept score. Toward six, an officer on each side gave one low, unwilling blast on his whistle. Men shook hands and passed over the last of the cheese and tobacco, a button sewn with yellow thread, a smooth chip of Kaltmark coal.\n\n\"Keep your heads down after first light,\" a Hegemony corporal told the striker he had just tackled. \"Our guns have orders to wake up.\"\n\nIn the hospitals men are still fighting their old wounds. But today, for once, nobody new was hit."
+          "text": "Both capitals will deny that this day happened. I am writing it down while my fingers can still hold a pencil.\n\nThis day did not begin with the ball. It began with spades, like the days before. After sunrise, unarmed men climbed out along Dead Man's Woods and below Verdel Ridge to pull the last of the fallen out of the frozen mud. Before the quiet, nobody had dared to raise a head there for weeks. Squads from both sides laid them side by side and stood bareheaded for a full minute, while their officers pretended to look at the fog.\n\nAround noon the patched leather ball came out again. On a flat strip of frost beside Lock No. 7, two coats from Reedbrook marked one goal and two empty grease tins marked the other. Men slipped, collided, and laughed loud enough to scare the crows off the broken bridge. Behind the lines a grey Eisenwurm and an olive Alder stood silent under the frost. Their crews sat on the cold steel with mugs of hot chicory and watched, men who a few days earlier would have put a shell through each other's doors.\n\nNobody kept score. Toward six, an officer on each side gave one low, unwilling blast on his whistle. Men shook hands and passed over the last of the cheese and tobacco, a button sewn with yellow thread, a smooth chip of Kaltmark coal.\n\n\"Keep your heads down after first light,\" a Hegemony corporal told the striker he had just tackled. \"Our guns have orders to wake up.\"\n\nIn the hospitals men are still fighting their old wounds. But today, for once, nobody new was hit."
         },
         {
           "h": "An end to indiscipline",

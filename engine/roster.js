@@ -1,6 +1,6 @@
 // Stav světa (soupiska) a jeho změny: komentář → narukování, kód → převzetí, denní tah, export statických dat pro web.
 
-import { silentTick, truceTickPhase, truceWord, joinTruce, truceOut, truceFit } from './truce.js';
+import { silentTick, truceTickPhase, truceWord, joinTruce, truceOut, truceFit, truceDiary } from './truce.js';
 import { weaponStories } from './weapon.js';
 import { palsFallen, leaveForSwitch, publicPals, PALS } from './pals.js';
 import { PARTS, partFromText, pickPart } from './parts.js';
@@ -696,11 +696,7 @@ export function dailyTick(state, theme, story, ctx = {}) {
   // účastníci výpravy mají dnes svůj zápis z výpravy, do společných historek je nebrat
   // vánoční příměří (engine/truce.js): každý zdravý voják má dnes jeden zápis o večeru / dni příměří / návratu do boje; zprávy v novinách po výčtu níž
   const truceLn = theme.truce?.lines?.[truceTickPhase(theme, day)];
-  const outIds = new Set(state.truceCall?.ids || []), outLn = theme.truce?.out?.lines?.[truceTickPhase(theme, day)];
-  if (outLn?.length) for (const s of state.soldiers) { // kdo se přihlásil komentářem, má vlastní zápis o cestě mezi zákopy
-    if (!outIds.has(s.id) || s.status !== 'active') continue; // zápis se spojí s případným jiným z téhož dne
-    addEntry(s, day, outLn[Math.floor(rngFor(s.id, 'truceOut', day)() * outLn.length)].replaceAll('{name}', s.name));
-  }
+  truceDiary(state, theme, day, truceTickPhase(theme, day)); // kdo vyšel ven (CHRISTMAS): delší zápis se skutečným hráčem z druhé strany
   if (truceLn?.length) for (const s of state.soldiers) {
     if (s.status !== 'active' || s.record.at(-1)?.[0] === day) continue;
     addEntry(s, day, truceLn[Math.floor(rngFor(s.id, 'truce', day)() * truceLn.length)].replaceAll('{name}', s.name));

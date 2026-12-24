@@ -2,6 +2,7 @@
 // denní tah, který příměří uzavírá, nese číslo dne o 1 vyšší, proto `silentTick(day)` = day − 1 leží v rozmezí. Nikdo není zasažen ani nově raněn (na starší rány a v nemocnici se umírá normálně, uživatel 22. 12.), nic se nestřílí, nejde raid,
 // plyn ani drát; přihlášky (raid, wiring, plyn) se nepropadnou, vyřídí se první den po příměří. Zotavení raněných a péče běží dál.
 import { addEntry } from './soldier.js';
+import { rngFor } from './rng.js';
 const inDays = (theme, d) => { const t = theme?.truce; return !!(t && t.enabled && Array.isArray(t.days) && d >= t.days[0] && d <= t.days[1]); };
 // `truce.from` (ISO): první den začíná příměří až v tuto hodinu (23. 12. 21:00 UTC s reelem); tah, který ten den uzavře, je už celý bez boje
 export const truceOn = (theme, stateDay, now = Date.now()) => inDays(theme, stateDay) && !(theme.truce.from && stateDay === theme.truce.days[0] && now < Date.parse(theme.truce.from));
@@ -40,3 +41,31 @@ export function joinTruce(state, s, theme) {
 }
 // kdo je teď venku (jen živí a zdraví); web je podle jména postaví do země nikoho
 export const truceOut = (state, theme) => { if (!state.truceCall || !truceOn(theme, state.day)) return []; const ids = new Set(state.truceCall.ids); return state.soldiers.filter((s) => ids.has(s.id) && s.status === 'active' && !s.wound); };
+
+// Deníky těch venku (24. 12. 2026, uživatel): delší zápis a v něm skutečný hráč z druhé strany, který má ve svém deníku tutéž scénu. Dvojice (state.truceCall.pairs, id ↔ id) drží celé příměří;
+// když je na jedné straně víc lidí, může mít jeden voják i několik známých (scéna se mu zapíše jen s prvním). Poslední den loučení, první den boje ('back') krátká vzpomínka.
+export function truceDiary(state, theme, day, phase) {
+  const D = theme.truce?.out?.diary?.[phase], c = state.truceCall;
+  if (!D || !c) return 0;
+  const ids = new Set(c.ids), fit = state.soldiers.filter((s) => ids.has(s.id) && truceFit(s)), byId = new Map(fit.map((s) => [s.id, s]));
+  const pairs = (c.pairs ||= {}), known = new Set(fit.filter((s) => byId.has(pairs[s.id])).map((s) => s.id));
+  if (phase !== 'back') { // noví (nebo ti, komu druhý vypadl) dostanou nejbližšího volného naproti, potom kohokoli nejbližšího
+    const x = (s) => s.pos?.[0] ?? 0, need = fit.filter((s) => !known.has(s.id)).sort((a, b) => x(a) - x(b)), nearest = (s, list) => list.reduce((m, o) => (!m || Math.abs(x(o) - x(s)) < Math.abs(x(m) - x(s)) ? o : m), null);
+    const free = new Set(need);
+    for (const s of need) { if (!free.has(s)) continue; const o = nearest(s, [...free].filter((q) => q.faction !== s.faction)); if (o) { pairs[s.id] = o.id; pairs[o.id] = s.id; free.delete(s); free.delete(o); } }
+    for (const s of free) { const o = nearest(s, fit.filter((q) => q.faction !== s.faction)); if (o) pairs[s.id] = o.id; else delete pairs[s.id]; }
+  }
+  const pick = (list, ...k) => list[Math.floor(rngFor(...k)() * list.length)], an = (t) => (t ? `${/^[aeiou]/i.test(t) ? 'an' : 'a'} ${t}` : 'a soldier');
+  let n = 0;
+  for (const s of fit) {
+    if (phase === 'back' && s.record.at(-1)?.[0] === day) continue; // kdo byl dnes v boji, má zápis o boji
+    const foe = byId.get(pairs[s.id]), text = [];
+    if (D.open) text.push(pick(D.open, s.id, 'truceOpen', day));
+    if (foe) { const list = D.again && (known.has(s.id) || phase === 'back') ? D.again : theme.truce.out.diary.eve.meet; text.push(phase === 'back' ? pick(list, s.id, 'truceBack') : pick(list, [s.id, foe.id].sort().join('|'), 'truceMeet', day)); } // stejný klíč = oba mají tutéž scénu
+    if (D.act) text.push(pick(D.act, s.id, 'truceAct', day));
+    if (!text.length || (phase === 'back' && !foe)) continue;
+    const v = { name: s.name, home: s.bg?.home || 'home', foe: foe?.name, foeSide: foe && theme.factions[foe.faction].name.replace(/^The /, ''), foeHome: foe?.bg?.home || 'home', foeTrade: an(foe?.bg?.trade) };
+    addEntry(s, day, text.join(' ').replace(/\{(\w+)\}/g, (m, q) => v[q] ?? m)); n++;
+  }
+  return n;
+}

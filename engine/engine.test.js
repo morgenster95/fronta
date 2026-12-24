@@ -2236,7 +2236,9 @@ test('příměří: CHRISTMAS pošle vojáka ven hned, nováček narukuje a jde 
   assert.deepEqual(buildPublic(s, T).roster.truceOut.sort(), ['newbie', 'q2', 'q3']);
   dailyTick(s, T, story);
   assert.ok(s.chronicle.at(-1).blocks.some((b) => b.h === T.truce.out.news.eve.h && /^1 Hegemony and 2 Concord/.test(b.text)));
-  assert.ok(T.truce.out.lines.eve.some((l) => own('q2').record.some((e) => e[1].includes(l.replace('{name} ', '')))));
+  const last = (h) => own(h).record.at(-1)[1], mate = s.soldiers.find((x) => x.id === s.truceCall.pairs[own('q2').id]);
+  assert.ok(last('q2').includes(mate.first) && last(mate.handle).includes(own('q2').first), 'dvojice má v deníku jeden druhého');
+  assert.ok(last('q2').split('. ').length >= 3 && !/\{\w+\}|undefined/.test(last('q2') + last('q3') + last('newbie')), last('q2'));
   dailyTick(s, T, story); // konec příměří
   assert.equal(truceOut(s, T).length, 0);
   assert.equal(say('q6', 'CHRISTMAS').reason, 'closed');
@@ -2251,5 +2253,5 @@ test('příměří: začátek v danou hodinu (from) prvního dne, tah toho dne j
   assert.equal(truceOn(T, 48, Date.parse('2026-12-26T14:00:00Z')), false);
   assert.deepEqual([45, 46, 47, 48, 49].map((d) => silentTick(T, d)), [false, true, true, true, false]);
   assert.deepEqual([45, 46, 47, 48, 49, 50].map((d) => truceTickPhase(T, d)), ['before', 'eve', 'mid', 'day', 'back', null]);
-  assert.ok(theme.truce.news.mid && theme.truce.titles.mid && theme.truce.lines.mid && theme.truce.out.news.mid && theme.truce.out.lines.mid);
+  assert.ok(theme.truce.news.mid && theme.truce.titles.mid && theme.truce.lines.mid && theme.truce.out.news.mid && theme.truce.out.diary.mid);
 });
