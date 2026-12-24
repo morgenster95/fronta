@@ -423,7 +423,7 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
     if (!rec) return;
     $('card-transfer').onclick = () => openTransfer(s, rec);
     $('card-move').onclick = () => openMove(s, rec);
-    $('card-tank').onclick = () => openTank(s, rec);
+    $('card-tank').onclick = () => openTankWish(s, rec);
     $('card-pals').onclick = () => { if (!$('card-pals-box').hidden) { closePals(); return; } $('card-pals').classList.add('on'); openPals({ s, roster, soldiers, box: $('card-pals-box'), onClose: closePals, esc, toast, signInAsOwner, sendPals, results: rec.palsLog || [], refresh: () => freshRecord(s.handle), drawSprite: (cv, handle) => { const so = soldiers.find((x) => x.handle === handle); if (!so) return; const t = (so.tex ?? tex[theme.factions[so.faction].sprite])?.south; const f = t?.frame, src = t?.source?.resource; if (!src || !f) return; const c = cv.getContext('2d', { willReadFrequently: true }); c.imageSmoothingEnabled = false; c.clearRect(0, 0, 32, 32); c.drawImage(src, f.x, f.y, f.width, f.height, t.trim?.x ?? 0, t.trim?.y ?? 0, f.width, f.height); const d = c.getImageData(0, 0, 32, 32).data; let x0 = 32, x1 = -1, y1 = -1; for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) if (d[(y * 32 + x) * 4 + 3] > 20) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y > y1) y1 = y; } if (y1 < 0) return; const im = c.getImageData(0, 0, 32, 32); c.clearRect(0, 0, 32, 32); c.putImageData(im, Math.round(16 - (x0 + x1) / 2), 30 - y1); } }); };
     drawPortrait(s, rec.frame); // rámeček patrona je ve shardu (načte se s kartou)
     $('card-tank').textContent = tankWished(s, rec) ? '\u2715 Cancel tank request' : 'Request a tank seat';
@@ -759,7 +759,7 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
   // čekárna tankistů (16. 12.): žádost zůstává, dokud se neuvolní místo v tanku (padlý tankista) a los ji nevybere; web vysvětlí vše hned, do deníku nic
   const tankLocal = (s) => { try { return localStorage.getItem(`tank:${s.handle}`); } catch { return null; } };
   const tankWished = (s, rec) => { const [on, , at] = (tankLocal(s) || '').split(':'); return at && Date.now() - Number(at) < 15 * 60e3 ? on === 'ON' : rec?.tankWish != null; }; // 22. 12.: místní volba platí jen 15 min, pak rozhoduje skutečný stav z fronty
-  async function openTank(s, rec) {
+  async function openTankWish(s, rec) {
     const box = $('card-transfer-box');
     const on = tankWished(s, rec);
     const owner = await signInAsOwner(s, toast).catch(() => null);

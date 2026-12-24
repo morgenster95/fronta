@@ -1232,3 +1232,6 @@ Hráč dřív po odeslání viděl jen místní náhled, který po zavření kar
 - `truceDiary` (engine/truce.js), texty `theme.truce.out.diary` (eve/mid/day/back). Kdo napsal CHRISTMAS a je zdravý, má zápis o 3 částech: cesta ven, setkání se skutečným hráčem z druhé strany (jméno, domov, řemeslo z jeho karty), další činnost. Ostatní mají dál jednu větu.
 - Dvojice (`state.truceCall.pairs`) má v deníku tutéž scénu a drží celé příměří; poslední den loučení, 27. 12. krátká vzpomínka (jen kdo ten den nebyl v boji). Když je na jedné straně víc lidí, má přebytečný voják scénu jen ve svém deníku.
 - Noviny 24. 12.: střelba přestala večer 23. 12.; odpoledne se střílelo vedle (vydání nemá žádné zásahy); pohřbívání začalo ráno 24. 12. a pokračuje do 26. 12.
+
+## 2026-12-24 · Oprava: tlačítko „Request a tank seat / Cancel tank request“ (NASAZENO)
+- Od 17. 12. nedělalo nic (žádost ani zrušení): `ui.js` měl dvě funkce `openTank` a druhá první přepsala. Nově `openTankWish`; test hlídá duplicitní jména funkcí ve `web/src`. Komentář TANK fungoval celou dobu.

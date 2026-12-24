@@ -2255,3 +2255,20 @@ test('příměří: začátek v danou hodinu (from) prvního dne, tah toho dne j
   assert.deepEqual([45, 46, 47, 48, 49, 50].map((d) => truceTickPhase(T, d)), ['before', 'eve', 'mid', 'day', 'back', null]);
   assert.ok(theme.truce.news.mid && theme.truce.titles.mid && theme.truce.lines.mid && theme.truce.out.news.mid && theme.truce.out.diary.mid);
 });
+
+test('web: žádné dvě funkce stejného jména na stejné úrovni souboru (24. 12.: druhá openTank v ui.js potichu přepsala žádost o tank)', () => {
+  const dir = new URL('../web/src/', import.meta.url), bad = [];
+  for (const f of fs.readdirSync(dir)) {
+    if (!f.endsWith('.js')) continue;
+    // stejné odsazení ve stejném obalujícím bloku: blok končí řádkem s menším odsazením
+    const stack = new Map();
+    for (const line of fs.readFileSync(new URL(f, dir), 'utf8').split('\n')) {
+      if (!line.trim()) continue;
+      const ind = line.match(/^ */)[0].length;
+      for (const k of [...stack.keys()]) if (k > ind) stack.delete(k);
+      const m = line.match(/^ *(?:export )?(?:async )?function\*? ([\w$]+)\(/);
+      if (m) { const set = stack.get(ind) || stack.set(ind, new Set()).get(ind); if (set.has(m[1])) bad.push(`${f}: ${m[1]}`); set.add(m[1]); }
+    }
+  }
+  assert.deepEqual(bad, []);
+});
