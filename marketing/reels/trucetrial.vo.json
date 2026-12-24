@@ -1,0 +1,60 @@
+{
+ "seconds": 28.2,
+ "voice": "en-GB-RyanNeural",
+ "lines": [
+  [
+   0.4,
+   2.11,
+   "Yesterday, these players shot at each other.",
+   "open"
+  ],
+  [
+   2.76,
+   1.39,
+   "Today, the war stopped.",
+   "stop"
+  ],
+  [
+   4.4,
+   2.2,
+   "They are kicking a ball around in no man's land.",
+   "ball"
+  ],
+  [
+   6.85,
+   2.04,
+   "Sharing a mug, a smoke and a song.",
+   "song"
+  ],
+  [
+   9.14,
+   1.95,
+   "And they stand together for the men they lost.",
+   "rites"
+  ],
+  [
+   11.34,
+   3.38,
+   "More than three hundred and sixty players put the rifle down and walked out.",
+   "many"
+  ],
+  [
+   14.97,
+   4.21,
+   "Go and meet them. Comment Hegemony or Concord, and the word Christmas.",
+   "cta"
+  ],
+  [
+   19.43,
+   2.69,
+   "You get your own soldier. It is free.",
+   "free"
+  ],
+  [
+   22.37,
+   2.42,
+   "Hurry. The guns will start again.",
+   "end"
+  ]
+ ]
+}
