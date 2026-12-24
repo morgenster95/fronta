@@ -27,10 +27,7 @@ Tanks with crews. Pals squads. Daily orders and ranks. Scars and a nemesis on th
 • Everything in Field Post, with the Officers' Mess medal
 • A gold star over your soldier, so you can find them from anywhere on the map
 
-🖼️ **For every tier: portrait frames**
-A frame around the portrait on your soldier card. It changes the longer you stay: iron after 1 month, iron and rust after 3, gold with stars after 6, and gold with laurel after 12.
-
-If your soldier falls, the ribbon, the dog, the star and the frame all pass to the next in the family.
+If your soldier falls, the ribbon, the dog and the star all pass to the next in the family.
 
 If something from your tier is missing, send me a message with your Instagram name and I will fix it.
 
