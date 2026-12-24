@@ -4,7 +4,7 @@ Hi everyone,
 
 it is quiet between the trenches today, and I want to use that quiet to thank you.
 
-You help keep this front alive. You did not have to, and you did it anyway. When I sit down in the evening to work on the next day, it helps a lot to know that you are here. You are also active. You play, you write to me, you send ideas and you report bugs. That means as much to me as the money does. Thank you so much for both.
+You help keep this front alive. You did not have to, and you did it anyway. When I sit down in the evening to work on the next day, it helps a lot to know that you are here. And you do so much more than support us. You play, you write to me, you send ideas and you report bugs. This front is what it is because of you. Thank you so much.
 
 **What the last month brought**
 Tanks with crews. Pals squads. Daily orders and ranks. Scars and a nemesis on the soldier card. Snow, candles and trees in the trenches. And now a truce, with more than 360 soldiers who put the rifle down and walked out to meet the other side.
