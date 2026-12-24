@@ -566,6 +566,16 @@ def build_story(name="story"):
         raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", os.path.join(ROOT, "marketing", "audio", "truce_song.mp3"), "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
         song = np.frombuffer(raw, dtype=np.float32).astype(float); song = song / np.abs(song).max() * 0.42
         music = drone(dur) * 0.12; at = max(0.0, cue["stop"] - 0.2); i0 = int(at * SR); seg = song[: max(0, len(music) - i0)]; music[i0:i0 + len(seg)] += seg
+    elif name in ("front45",):  # vánoční Day reel: písnička ze hry od lucern do setkání mediků, tichý lament u hrobů, písnička znovu u poděkování
+        raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", os.path.join(ROOT, "marketing", "audio", "truce_song.mp3"), "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
+        song = np.frombuffer(raw, dtype=np.float32).astype(float); song = song / np.abs(song).max() * 0.5
+        music = drone(dur) * 0.12
+        def _part(src, t0, t1, fi, fo):
+            n = min(int((t1 - t0) * SR), len(src), len(music) - int(t0 * SR)); seg = src[:n].copy(); a, b = min(int(fi * SR), n), min(int(fo * SR), n)
+            seg[:a] *= np.linspace(0, 1, a); seg[n - b:] *= np.linspace(1, 0, b); music[int(t0 * SR):int(t0 * SR) + n] += seg
+        _part(song, cue["ball"] - 0.4, cue["rites"] + 0.3, 0.3, 2.0)
+        _part(lament(dur) * 0.38, cue["rites"] - 0.6, cue["thanks"] + 0.4, 1.5, 1.2)
+        _part(song, cue["thanks"] - 0.2, dur, 0.4, 0.8)
     elif name in ("zaza",):  # akviziční: tíživý příběh rodu (lament), na konci bubny
         music = lament(dur) * 1.3 + drone(dur) * 0.4 + rain(dur) * 0.4
     elif name in ("wire2",):  # výzva WIRE před zimou: tichá noc, pak bubny u stavu drátu a výzvy

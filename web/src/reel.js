@@ -377,6 +377,14 @@ export function startReel({ name, app, cam, life, map, theme, soldiers, ui, tick
       window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
     });
   }
+  if (name === 'front45') {
+    // vánoční Day reel Day 45 (24. 12.): příměří, dva medici, společný pohřeb, poděkování (reel-front45.js, cinema-d45.js)
+    return import('./reel-front45.js').then(async ({ startDay45Reel }) => {
+      await startDay45Reel({ cam, life, map, theme, soldiers, tex, anims });
+      const frame = window.__reel.frame;
+      window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
+    });
+  }
   if (name === 'trucetrial') {
     // trial reel k příměří (24. 12.): válka se zastavila, skutečné setkání na mapě, výzva k narukování (reel-trucetrial.js)
     return import('./reel-trucetrial.js').then(async ({ startTruceTrialReel }) => {

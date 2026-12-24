@@ -1,0 +1,22 @@
+{
+ "seconds": 72,
+ "auto": true,
+ "drums": ["day", [], "end"],
+ "_": "NÁVRH 24. 12., vánoční Day reel Day 45; čísla z novin 24. 12. (front45.data.json)",
+ "lines": [
+  [0.5, "Day forty-five. At dusk, somebody fired the last shot.", "day"],
+  [0, "Then it was quiet. And across the wire, the lanterns came up.", "quiet"],
+  [0, "A patched leather ball rolled out onto the frost. Both sides ran after it.", "ball"],
+  [0, "They shared their bread, their tobacco, and their songs.", "song"],
+  [0, "Three hundred and sixty-five of you left the rifle behind and walked out.", "out"],
+  [0, "Edmund is a medic of the Hegemony. Walter is a medic of the Concord.", "medics"],
+  [0, "Each family has already lost four men in this war.", "lost"],
+  [0, "That night they shared one hot mug, until it was empty.", "mug"],
+  [0, "In the morning they took spades, and buried the dead of both sides together.", "rites"],
+  [0, "Everyone stood without a helmet. For one minute, there were no sides.", "minute"],
+  [0, "Six thousand, eight hundred and fifty-one soldiers have fallen here. Every one of them had a name.", "names"],
+  [0, "And two thousand, eight hundred and eighty-five of you are still here.", "here"],
+  [0, "Thank you. We drew the mud. You gave it a heart.", "thanks"],
+  [0, "Happy holidays, from both sides of the wire.", "end"]
+ ]
+}
