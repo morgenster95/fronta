@@ -360,6 +360,7 @@ async function main() {
   if (state.shells?.mediaId && !posts.some((p) => p.id === state.shells.mediaId)) posts.push({ id: state.shells.mediaId, count: undefined }); // souboj komentářů projít vždy
   if (state.pilotCall?.mediaId && !posts.some((p) => p.id === state.pilotCall.mediaId)) posts.push({ id: state.pilotCall.mediaId, count: undefined }); // nábor pilotů projít vždy
   if (state.tankCall?.mediaId && !posts.some((p) => p.id === state.tankCall.mediaId)) posts.push({ id: state.tankCall.mediaId, count: undefined }); // nábor tankistů projít vždy
+  for (const id of state.truceCall?.medias || []) if (!posts.some((p) => p.id === id)) posts.push({ id, count: undefined }); // výzva CHRISTMAS: i trial reel, který v seznamu postů chybí
   let shellsAdded = 0, pilotApps = 0, tankApps = 0;
   // hesla všech hlasování (běžící, nedávná i čekající ve frontě), ne napevno v kódu
   const voiceKws = [...new Set([...(state.vote?.options || []), ...(queue.items || []).flatMap((i) => i.vote?.options || [])].map((o) => o.kw))];

@@ -377,6 +377,14 @@ export function startReel({ name, app, cam, life, map, theme, soldiers, ui, tick
       window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
     });
   }
+  if (name === 'trucetrial') {
+    // trial reel k příměří (24. 12.): válka se zastavila, skutečné setkání na mapě, výzva k narukování (reel-trucetrial.js)
+    return import('./reel-trucetrial.js').then(async ({ startTruceTrialReel }) => {
+      await startTruceTrialReel({ cam, life, map, theme, soldiers, tex, anims });
+      const frame = window.__reel.frame;
+      window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
+    });
+  }
   if (name === 'christmas') {
     // náborový reel k příměří (23. 12.): výzva CHRISTMAS (reel-christmas.js, cinema-xmas.js, skutečné zápasy z truce-fx.js)
     return import('./reel-christmas.js').then(async ({ startChristmasReel }) => {

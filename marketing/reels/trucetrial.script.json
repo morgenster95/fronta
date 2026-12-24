@@ -1,0 +1,17 @@
+{
+ "seconds": 30,
+ "auto": true,
+ "drums": ["ball", [], "end"],
+ "_": "NÁVRH 24. 12., trial reel pro nové lidi: válka se zastavila, co se děje venku, výzva k narukování",
+ "lines": [
+  [0.4, "Yesterday, these players shot at each other.", "open"],
+  [0, "Today, the war stopped.", "stop"],
+  [0, "They are kicking a ball around in no man's land.", "ball"],
+  [0, "Sharing a mug, a smoke and a song.", "song"],
+  [0, "And they stand together for the men they lost.", "rites"],
+  [0, "More than three hundred and sixty players put the rifle down and walked out.", "many"],
+  [0, "Go and meet them. Comment Hegemony or Concord, and the word Christmas.", "cta"],
+  [0, "You get your own soldier. It is free.", "free"],
+  [0, "Hurry. The guns will start again.", "end"]
+ ]
+}

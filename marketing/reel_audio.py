@@ -562,6 +562,10 @@ def build_story(name="story"):
         music = war_score(dur, cue, hits=("hook", "count", "pause", "cta")) * 1.1 + rain(dur) * 0.15
     elif name in ("familyrifle", "front44", "christmas"):  # filmový reel o rodové pušce: tichý lament a dron, bez válečných bubnů
         music = lament(dur) * 1.15 + drone(dur) * 0.45 + rain(dur) * 0.03
+    elif name in ("trucetrial",):  # příměří: veselá písnička ze hry (truce-music.js, marketing/audio/truce_song.mp3), nastoupí, až utichnou výstřely
+        raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", os.path.join(ROOT, "marketing", "audio", "truce_song.mp3"), "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
+        song = np.frombuffer(raw, dtype=np.float32).astype(float); song = song / np.abs(song).max() * 0.42
+        music = drone(dur) * 0.12; at = max(0.0, cue["stop"] - 0.2); i0 = int(at * SR); seg = song[: max(0, len(music) - i0)]; music[i0:i0 + len(seg)] += seg
     elif name in ("zaza",):  # akviziční: tíživý příběh rodu (lament), na konci bubny
         music = lament(dur) * 1.3 + drone(dur) * 0.4 + rain(dur) * 0.4
     elif name in ("wire2",):  # výzva WIRE před zimou: tichá noc, pak bubny u stavu drátu a výzvy
