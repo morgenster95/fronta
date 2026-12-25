@@ -2902,6 +2902,27 @@
       "mediaDropped": [
         "reel_front45.mp4"
       ]
+    },
+    {
+      "id": "reel-front46",
+      "type": "reel",
+      "files": [
+        "reel_front46.mp4"
+      ],
+      "publishAt": "2026-12-25T18:49:00Z",
+      "truceCall": true,
+      "caption": "Day 46. I woke up because it was quiet.\n\nBoth headquarters sent orders: stay in the trench, do not talk to the enemy. Then the ladders went up again, on both sides.\n\nNear Lock No. 7, two cooks from two armies put their pots over one fire. An officer looked straight at forty men around it and said he saw nobody.\n\n459 of you were out there today: 259 Hegemony, 200 Concord. Nobody was shot. One soldier died in the hospital, from an old wound.\n\n2,887 of you are at the front: 1,391 Hegemony, 1,496 Concord. The guns wake up again tomorrow.\n\nWant to walk out before they do? Comment HEGEMONY CHRISTMAS or CONCORD CHRISTMAS.\n\n#pixelart #indiegame #ww1 #strategygame #mudandiron",
+      "_note": "Day reel Day 46, schválil uživatel 25. 12. (hned)"
+    },
+    {
+      "id": "story-reel-front46",
+      "type": "story",
+      "files": [
+        "reel_front46.mp4"
+      ],
+      "caption": "",
+      "publishAt": "2026-12-25T18:59:00Z",
+      "_note": "Story k položce reel-front46 (pravidlo: ke každé novince i story). "
     }
   ]
 }
