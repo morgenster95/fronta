@@ -1684,7 +1684,14 @@
         "The sergeant read the order out loud. Then he put it in his pocket and asked if anyone still had the ball.",
         "{name} shared a pot of coffee with two men from the other trench. Nobody asked who was winning.",
         "Second quiet night. {name} slept through it without boots on, for the first time in weeks.",
-        "An officer walked the trench and told everyone to stay down. {name} waited until he was gone and waved across the wire."
+        "An officer walked the trench and told everyone to stay down. {name} waited until he was gone and waved across the wire.",
+        "{name} stayed in the trench and kept the fire going. Three men came back from the wire with cold hands and a good story.",
+        "{name} washed a shirt and hung it on the wire to dry. Nobody shot at it.",
+        "{name} wrote a long letter home. For once there was nothing in it to hide.",
+        "{name} heard laughing from the enemy trench and smiled too.",
+        "{name} cut a parcel into equal parts on an ammo box. One part went over the wire.",
+        "{name} stood watch all morning. The only thing that moved was a dog with somebody's glove.",
+        "{name} walked the whole trench without ducking once. It felt strange to stand up straight."
       ]
     },
     "news": {
@@ -1758,7 +1765,7 @@
           "who": "hale",
           "by": "Aldermere. Office of President Elias Hale and League Field Command",
           "text": "Quiet stretches in the basin must not mislead a single man in the line. No offer has reached us, and no pause has been approved. Remember the gas that choked the mud. Remember the ground torn open under Bone Quarry. Silence behind the enemy wire is not goodwill. It is exhaustion, or it is a screen.\n\nTalking with the enemy is strictly forbidden. Every sentry stays behind the sandbags, and no lamp is lifted above the rim. The towns of the League pay heavy sums to keep our trenches armed and fed, not so that soldiers drift into the open at dusk.\n\nTogether we hold."
-        }
+        }, {"h": "Two cooks, one fire", "who": "wray", "by": "By Tomas Wray. Lock No. 7", "text": "I woke up because it was quiet.\n\nThe orders from both capitals came up with the soup. The sergeants read them out loud. Then the ladders went up again, on both sides.\n\nNear Lock No. 7 a cook from each army had put their pots over one fire. One brought dark rye, the other white bread from Oakhaven. By noon nobody could say which army the soup belonged to.\n\nI asked an officer if he would stop them. He looked straight at forty men around the fire and told me he saw nobody.\n\nA young private asked me what day it was. I told him. He looked around the fire for a while. \"Good,\" he said. \"I want to remember which one it was.\""}
       ]
     },
     "titles": {
