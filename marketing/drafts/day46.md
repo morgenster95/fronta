@@ -28,7 +28,7 @@ Near Lock No. 7, a cook from each army put their pots over one fire. One brought
 
 459 of you were out past the wire today: 259 from the Hegemony, 200 from the Concord. Nobody was shot. One soldier, Cyril Stalierino, died in the hospital from an old wound. Matthias, from the same family, has taken his place.
 
-Behind the scenes: three scenes were drawn new for this reel. The two cooks at the broken lock gates, the officer with the crowd, and the evening fire. There are exactly forty men in that crowd. For the last scene we slowed everything down and left silence between the lines, so you only hear the fire.
+Behind the scenes: three scenes were drawn new for this reel. The two cooks at the broken lock gates, the officer with the crowd, and the evening fire. There are exactly forty men in that crowd. For the last scene we slowed everything down and left silence between the lines, so you can hear the fire.
 
 2,887 of you are at the front tonight. The guns wake up again tomorrow. But not today.
 
