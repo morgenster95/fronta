@@ -576,6 +576,22 @@ def build_story(name="story"):
         _part(song, cue["ball"] - 0.4, cue["rites"] + 0.3, 0.3, 2.0)
         _part(lament(dur) * 0.38, cue["rites"] - 0.6, cue["thanks"] + 0.4, 1.5, 1.2)
         _part(song, cue["thanks"] - 0.2, dur, 0.4, 0.8)
+    elif name in ("front46",):  # Day reel Day 46: ranní ticho, písnička ze hry u kuchařů, praskání ohně a tichý lament při rozhovoru, písnička na konci
+        raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", os.path.join(ROOT, "marketing", "audio", "truce_song.mp3"), "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
+        song = np.frombuffer(raw, dtype=np.float32).astype(float); song = song / np.abs(song).max() * 0.46
+        music = drone(dur) * 0.1
+        def _part(src, t0, t1, fi, fo):
+            n = min(int((t1 - t0) * SR), len(src), len(music) - int(t0 * SR)); seg = src[:n].copy(); a, b = min(int(fi * SR), n), min(int(fo * SR), n)
+            seg[:a] *= np.linspace(0, 1, a); seg[n - b:] *= np.linspace(1, 0, b); music[int(t0 * SR):int(t0 * SR) + n] += seg
+        def _fire(sec):
+            r = np.random.default_rng(46); x = np.convolve(r.normal(0, 1, int(sec * SR)), np.ones(60) / 60, "same") * 0.05
+            for at in r.uniform(0, sec - 0.05, int(sec * 9)):
+                i = int(at * SR); m = int(r.uniform(0.002, 0.012) * SR); x[i:i + m] += r.normal(0, 1, m) * np.exp(-np.linspace(0, 6, m)) * r.uniform(0.04, 0.2)
+            return x
+        _part(song, cue["up"] - 0.2, cue["ask"] - 0.4, 0.6, 2.4)
+        _part(_fire(cue["army"] - cue["ask"] + 1.5), cue["ask"] - 0.9, cue["army"] + 0.1, 0.6, 0.6)
+        _part(lament(dur) * 0.3, cue["ask"] - 0.6, cue["army"] + 0.6, 1.6, 1.4)
+        _part(song, cue["army"] - 0.1, dur, 0.8, 0.8)
     elif name in ("zaza",):  # akviziční: tíživý příběh rodu (lament), na konci bubny
         music = lament(dur) * 1.3 + drone(dur) * 0.4 + rain(dur) * 0.4
     elif name in ("wire2",):  # výzva WIRE před zimou: tichá noc, pak bubny u stavu drátu a výzvy
