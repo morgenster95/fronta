@@ -69,7 +69,7 @@ export async function startDay46Reel({ cam, life, soldiers, tex, anims }) {
   function frame(t) {
     now = t; fight.update(t);
     let Z = null; // kreslené scény: přiblížení a střed
-    if (t >= T.cooks && t < T.officer) { S.cooks(t - T.cooks); const b = ease(u(t, tt.bread - 0.6, tt.bread + 0.5)) * (1 - ease(u(t, tt.soup - 0.5, tt.soup + 0.9))); Z = [mix(1.14 + 0.12 * ease(u(t, T.cooks, tt.bread)), 1.75, b), 67, mix(144, 160, b)]; }
+    if (t >= T.cooks && t < T.officer) { S.cooks(t - T.cooks); const b = ease(u(t, tt.bread - 0.6, tt.bread + 0.5)) * (1 - ease(u(t, tt.soup - 0.5, tt.soup + 0.9))); Z = [mix(1.22 + 0.08 * ease(u(t, T.cooks, tt.bread)), 1.75, b), 67, mix(148, 156, b)]; }
     else if (t >= T.officer && t < T.out) { S.officer(t - T.officer, T.out - T.officer); Z = [1.36 - 0.14 * ease(u(t, T.officer, T.out - 0.8)), 67, 150]; }
     else if (t >= T.talk && t < T.army) {
       const q = t - T.talk, L0 = tt.look - 0.1, L1 = tt.good - 0.5, k = u(t, L0, L1), pan = k <= 0 || k >= 1 ? 0 : k < 0.36 ? -72 * ease(k / 0.36) : k < 0.8 ? mix(-72, 72, ease((k - 0.36) / 0.44)) : 72 * (1 - ease((k - 0.8) / 0.2));

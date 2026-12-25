@@ -13,7 +13,7 @@ export async function makeD46Scenes() {
   const anim = (k, a, d) => Promise.all(man[k].anims[a][d].map((f) => img(`/assets/soldiers/${f}`)));
   const A = {}; await Promise.all([['h', 'hegemony'], ['c', 'concord']].flatMap(([s, k]) => [...['mug', 'laugh', 'talk'].flatMap((a) => [[a, 'east'], [a, 'west']]), ...['warmhands', 'eat', 'idle'].map((a) => [a, s === 'h' ? 'south' : 'north'])].map(async ([a, d]) => { A[`${s}_${a}_${d[0]}`] = await anim(k, a, d); })));
   const offN = await anim('concord_officer', 'walk', 'north'), offW = await anim('concord_officer', 'walk', 'west');
-  const cookH = await img('/assets/soldiers/hegemony_cook_east.png'), cookC = await img('/assets/soldiers/concord_cook_west.png');
+  const cookH = await img('/assets/soldiers/hegemony_cook_south-east.png'), cookC = await img('/assets/soldiers/concord_cook_south-west.png');
   const wray = {}; for (const d of ['north-west', 'south-west', 'south', 'west']) wray[d] = await img(civ[`../../art/cine/civ_wray_${d}.png`]);
   const [collie, shepLie] = await Promise.all([img('/assets/props/dog_collie_sit.png'), img('/assets/props/dog_shepherd_lie.png')]);
   const feet = new Map();
@@ -58,18 +58,15 @@ export async function makeD46Scenes() {
     const f = Math.floor(t * 6);
     for (const [x, y, k, s] of [[13, 121, 'c_mug_e', 0], [33, 117, 'h_laugh_e', 3], [102, 117, 'c_laugh_w', 5], [122, 121, 'h_mug_w', 6]]) { const F = A[k]; shadow(x, y, 8); put(F[(f + s) % F.length], x, y); }
     glow(67, G + 2, 42, 13, 0.55);
-    // trojnožky a příčka, na ní dva hrnce, pod nimi jeden oheň
-    shadow(67, G + 2, 22); fire(67, G, t, 13, 14);
-    for (const x of [44, 90]) for (let k = 0; k < 36; k++) { px('#3a2a1e', x - 6 + k * 0.17, G + 2 - k, 2, 1); px(P.ink, x + 6 - k * 0.17, G + 2 - k, 2, 1); }
-    px(P.ink, 40, G - 34, 55, 3); px('#6b4a30', 41, G - 33, 53, 1);
-    const pot = (x, c, hi, s) => { const sw = Math.round(Math.sin(t * 1.3 + s) * 0.6); px(P.ink, x + sw, G - 31, 1, 5); px(P.ink, x - 7 + sw, G - 27, 15, 2); px(P.ink, x - 8 + sw, G - 25, 17, 9); px(P.ink, x - 6 + sw, G - 16, 13, 2); px(c, x - 7 + sw, G - 24, 15, 7); px(hi, x - 6 + sw, G - 24, 3, 6); px('#c98a4a', x - 6 + sw, G - 26, 13, 1); steam(x + sw, G - 29, t, s / 9); };
-    pot(57, '#3a4650', '#6d7f8c', 0); pot(78, '#4a4a2c', '#7d7a4a', 3);
-    // kuchaři: sprite ze hry, ruka s naběračkou míchá svůj hrnek
-    const ladle = (sx, tx, col, s) => { const st = Math.sin(t * 2.6 + s) * 2, sg = Math.sign(tx - sx), hx = sx + sg * 9 + st * 0.5, hy = G - 22, sy = G - 13; for (const o of [1, 0]) for (let k = 0; k <= 9; k++) { const x = sx + (hx - sx) * k / 9, y = sy + (hy - sy) * k / 9; o ? px(P.ink, x - 1, y - 1, 3, 4) : px(k > 7 ? P.skin : col, x, y, 1, 2); } for (let k = 0; k <= 8; k++) px('#b9c6d0', hx + (tx + st - hx) * k / 8, hy - 3 - Math.sin(k / 8 * Math.PI) * 2 + (k > 6 ? 1 : 0)); };
-    shadow(34, G + 5, 9); put(cookH, 34, G + 5 - bob(t, 0)); shadow(101, G + 5, 9); put(cookC, 101, G + 5 - bob(t, 1.4));
-    ladle(37, 55, '#7d8a94', 0); ladle(98, 80, '#7d7a4a', 2);
+    // kuchaři stojí ZA hrnci (jen sprity ze hry, žádné dokreslené ruce); hrnce na železném roštu, pod ním jeden oheň
+    shadow(53, G - 9, 9); put(cookH, 53, G - 9 - bob(t, 0)); shadow(82, G - 9, 9); put(cookC, 82, G - 9 - bob(t, 1.4));
+    shadow(67, G + 3, 26); fire(67, G + 1, t, 14, 10);
+    for (const x of [41, 88]) { px(P.ink, x - 1, G - 9, 8, 13); for (let y = 0; y < 11; y++) for (let k = 0; k < 6; k++) px(y % 4 === 3 ? STONE[1] : tone(STONE, 0.62 - y / 40 + (hash(k >> 1, y >> 2, 402) - 0.5) * 0.4, x + k, G - 8 + y), x + k, G - 8 + y); }
+    px(P.ink, 40, G - 11, 56, 3); px('#6d7276', 41, G - 10, 54, 1);
+    const pot = (x, c, hi, s, sg) => { for (let k = 0; k < 7; k++) px(k > 5 ? P.ink : '#8a6a44', x + sg * (2 + k * 0.45), G - 20 - k, 1, 1); px(P.ink, x - 7, G - 20, 15, 3); px('#c98a4a', x - 5, G - 19, 11, 1); px(P.ink, x - 7, G - 18, 15, 7); px(c, x - 6, G - 17, 13, 6); px(hi, x - 5, G - 17, 2, 5); px(P.ink, x - 9, G - 16, 2, 2); px(P.ink, x + 8, G - 16, 2, 2); steam(x, G - 22, t, s / 9); };
+    pot(54, '#3a4650', '#6d7f8c', 0, 1); pot(81, '#4a4a2c', '#7d7a4a', 3, -1);
     // bedna s chleby: tmavé žito vlevo, bílý chléb vpravo, uprostřed nakrájené krajíce obojího
-    const B = G + 26; shadow(67, B + 1, 25); px(P.ink, 44, B - 13, 47, 14); for (let y = 0; y < 12; y++) for (let x = 0; x < 45; x++) px(y % 6 === 5 ? P.ink : tone(WOOD, 0.75 - y / 40 + (vn((x + 45) / 9, y / 1.5, 401) - 0.5) * 0.25, x, y), 45 + x, B - 12 + y); px(P.ink, 43, B - 14, 49, 1); px('#8a6a44', 44, B - 13, 47, 1);
+    const B = G + 29; shadow(67, B + 1, 25); px(P.ink, 44, B - 13, 47, 14); for (let y = 0; y < 12; y++) for (let x = 0; x < 45; x++) px(y % 6 === 5 ? P.ink : tone(WOOD, 0.75 - y / 40 + (vn((x + 45) / 9, y / 1.5, 401) - 0.5) * 0.25, x, y), 45 + x, B - 12 + y); px(P.ink, 43, B - 14, 49, 1); px('#8a6a44', 44, B - 13, 47, 1);
     const loaf = (x, c, d, l) => { px(P.ink, x + 1, B - 21, 12, 1); px(P.ink, x, B - 20, 14, 6); px(c, x + 1, B - 20, 12, 5); px(l, x + 2, B - 20, 9, 1); px(d, x + 1, B - 16, 12, 1); for (const k of [3, 6, 9]) px(d, x + k, B - 19, 1, 2); };
     loaf(45, '#5a3326', '#2c1a14', '#7a4a2a'); loaf(76, '#e3c79a', '#b0875a', '#f6e8cb');
     for (const [x, a, b] of [[61, '#4a2c20', '#7a4a2a'], [65, '#b0875a', '#f6e8cb'], [69, '#4a2c20', '#7a4a2a'], [72, '#b0875a', '#f6e8cb']]) { px(P.ink, x - 1, B - 18, 4, 5); px(a, x, B - 18, 2, 4); px(b, x, B - 17, 2, 3); }
