@@ -377,6 +377,14 @@ export function startReel({ name, app, cam, life, map, theme, soldiers, ui, tick
       window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
     });
   }
+  if (name === 'front47') {
+    // Day reel Day 47 (26. 12.): poslední zápas, adresy dvou mediků, návrat do zákopů (reel-front47.js, cinema-d47.js)
+    return import('./reel-front47.js').then(async ({ startDay47Reel }) => {
+      await startDay47Reel({ cam, life, map, theme, soldiers, tex, anims });
+      const frame = window.__reel.frame;
+      window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
+    });
+  }
   if (name === 'front46') {
     // Day reel Day 46 (25. 12.): dva kuchaři, důstojník, rozhovor u ohně (reel-front46.js, cinema-d46.js)
     return import('./reel-front46.js').then(async ({ startDay46Reel }) => {

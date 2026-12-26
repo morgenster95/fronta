@@ -1,0 +1,22 @@
+{
+ "seconds": 72,
+ "auto": true,
+ "drums": ["day", [], "end"],
+ "_": "NÁVRH 26. 12., Day reel Day 47: poslední den klidu (noviny „The Match in the Mud“, deníky Edmunda a Waltera); čísla front47.data.json",
+ "lines": [
+  [0.5, "Day forty-seven. The last quiet day.", "day"],
+  [0, "Around noon, the ball came out again. Two coats marked one goal. Two grease tins marked the other.", "match"],
+  [0, "Behind the lines, the tank crews watched from the cold steel, with hot mugs. Nobody kept score.", "tanks"],
+  [0, "Four hundred and seventy of you were out there. Nobody was hit. Nobody fell.", "out"],
+  [0, "Remember Edmund and Walter, the two medics?", "pair"],
+  [0, "They wrote down each other's address. They agreed to visit, when it is over.", "address"],
+  [0, "~0.5"],
+  [0, "Toward six, an officer on each side blew his whistle.", "whistle"],
+  [0, "Keep your heads down after first light, a corporal said. Our guns have orders to wake up.", "corporal"],
+  [0, "Edmund walked back, and turned around once.", "back"],
+  [0, "Someone on the other side was waving.", "wave"],
+  [0, "~1.2"],
+  [0, "Two thousand, eight hundred and ninety-two of you hold this front. At first light, the guns speak again.", "army"],
+  [0, "But now, they know each other's names.", "end"]
+ ]
+}

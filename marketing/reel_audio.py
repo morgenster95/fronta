@@ -592,6 +592,20 @@ def build_story(name="story"):
         _part(_fire(cue["army"] - cue["ask"] + 1.5), cue["ask"] - 0.9, cue["army"] + 0.1, 0.6, 0.6)
         _part(lament(dur) * 0.3, cue["ask"] - 0.6, cue["army"] + 0.6, 1.6, 1.4)
         _part(song, cue["army"] - 0.1, dur, 0.8, 0.8)
+    elif name in ("front47",):  # Day reel Day 47: písnička ze hry u posledního zápasu, od Edmunda a Waltera tichý lament, dvě vzdálené píšťalky
+        raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", os.path.join(ROOT, "marketing", "audio", "truce_song.mp3"), "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
+        song = np.frombuffer(raw, dtype=np.float32).astype(float); song = song / np.abs(song).max() * 0.46
+        music = drone(dur) * 0.1
+        def _part(src, t0, t1, fi, fo):
+            n = min(int((t1 - t0) * SR), len(src), len(music) - int(t0 * SR)); seg = src[:n].copy(); a, b = min(int(fi * SR), n), min(int(fo * SR), n)
+            seg[:a] *= np.linspace(0, 1, a); seg[n - b:] *= np.linspace(1, 0, b); music[int(t0 * SR):int(t0 * SR) + n] += seg
+        def _whistle(sec=0.75):
+            t = np.arange(int(sec * SR)) / SR; f = 2350 + 45 * np.sign(np.sin(2 * np.pi * 27 * t)); x = np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.25 * np.random.default_rng(47).normal(0, 1, len(t)) * 0.4
+            return x * np.minimum(1, t / 0.04) * np.minimum(1, (sec - t) / 0.2) * 0.07
+        _part(song, cue["match"] - 0.5, cue["pair"] + 0.2, 0.5, 2.0)
+        _part(lament(dur) * 0.34, cue["pair"] - 0.8, dur, 1.6, 1.0)
+        for at in (cue["whistle"] + 0.1, cue["whistle"] + 0.45):
+            i = int(at * SR); w = _whistle() * (1.0 if at < cue["whistle"] + 0.2 else 0.6); music[i:i + len(w)] += w
     elif name in ("zaza",):  # akviziční: tíživý příběh rodu (lament), na konci bubny
         music = lament(dur) * 1.3 + drone(dur) * 0.4 + rain(dur) * 0.4
     elif name in ("wire2",):  # výzva WIRE před zimou: tichá noc, pak bubny u stavu drátu a výzvy
