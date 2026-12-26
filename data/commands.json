@@ -1244,5 +1244,7 @@
   {"id": "dog-fotatoecheep-20261224", "cmd": "dog", "handle": "fotatoecheep"},
   {"id": "support-cloggedlog6969-20261226", "cmd": "support", "handle": "cloggedlog6969", "_note": "Patreon Officers' Mess (2026-12-26)"},
   {"id": "star-cloggedlog6969-20261226", "cmd": "star", "handle": "cloggedlog6969"},
-  {"id": "dog-cloggedlog6969-20261226", "cmd": "dog", "handle": "cloggedlog6969"}
+  {"id": "dog-cloggedlog6969-20261226", "cmd": "dog", "handle": "cloggedlog6969"},
+  {"id": "support-liam_mariner_-20261226", "cmd": "support", "handle": "liam_mariner_", "_note": "Patreon Field Post (2026-12-26)"},
+  {"id": "dog-liam_mariner_-20261226", "cmd": "dog", "handle": "liam_mariner_", "breed": "jackrussell", "name": "Charlie", "_note": "plemeno i jméno na přání hráče, schválil uživatel"}
 ]
