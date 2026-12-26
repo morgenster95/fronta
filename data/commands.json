@@ -1241,5 +1241,8 @@
   {"id": "dog-oliver.huttinga-20261224", "cmd": "dog", "handle": "oliver.huttinga"},
   {"id": "support-fotatoecheep-20261224", "cmd": "support", "handle": "fotatoecheep", "_note": "Patreon Officers' Mess (2026-12-24)"},
   {"id": "star-fotatoecheep-20261224", "cmd": "star", "handle": "fotatoecheep"},
-  {"id": "dog-fotatoecheep-20261224", "cmd": "dog", "handle": "fotatoecheep"}
+  {"id": "dog-fotatoecheep-20261224", "cmd": "dog", "handle": "fotatoecheep"},
+  {"id": "support-cloggedlog6969-20261226", "cmd": "support", "handle": "cloggedlog6969", "_note": "Patreon Officers' Mess (2026-12-26)"},
+  {"id": "star-cloggedlog6969-20261226", "cmd": "star", "handle": "cloggedlog6969"},
+  {"id": "dog-cloggedlog6969-20261226", "cmd": "dog", "handle": "cloggedlog6969"}
 ]

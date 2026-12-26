@@ -22,3 +22,4 @@ Přesunuto z CLAUDE.md 9. 12. 2026. Úrovně Patreon: War Bonds 4 $ = stužka (`
 **Doplněno 23. 12.:** thejangerbreadman (Severin Thejangerbre, Hegemonie, kulometčík) Field Post 2026-12-23 (stužka + pes, `support` + `dog`). Ptal se, jestli jde z příjmení rodu odebrat „The“.
 **Doplněno 24. 12.:** oliver.huttinga (Leopold Huttinga, Hegemonie, odstřelovač) Officers' Mess 2026-12-24 (stužka + hvězda + pes, `support` + `star` + `dog`).
 **Doplněno 24. 12.:** fotatoecheep (Teodor „Saint“ Fotatoecheep, Concord, kulometčík) Officers' Mess 2026-12-24 (stužka + hvězda + pes, `support` + `star` + `dog`).
+**Doplněno 26. 12.:** cloggedlog6969 (Quentin Cloggedlog, Concord, odstřelovač) Officers' Mess 2026-12-26 (stužka + hvězda + pes, `support` + `star` + `dog`).
