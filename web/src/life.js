@@ -47,7 +47,7 @@ function setTex(sp, t) {
   sp.anchor.set(0.5, (30 + off) / t.height);
 }
 
-export function createLife({ world, actorLayer, theme, anims, tex, map, dirs, fx = {}, aims = {}, breath = {}, sfx = null, winter = false, truce = false }) {
+export function createLife({ world, actorLayer, theme, anims, tex, map, dirs, fx = {}, aims = {}, breath = {}, sfx = null, winter = false, truce = false, onFlare = null }) {
   const layer = new Container(); // efekty nad terénem i vojáky
   world.addChild(layer);
   const particles = [];
@@ -283,6 +283,7 @@ export function createLife({ world, actorLayer, theme, anims, tex, map, dirs, fx
     const mid = ((map.front[0] + map.front[1]) / 2) * T + 16;
     const p = { kind: 'flare', x: rnd(view.x0, view.x1), y: mid + rnd(-60, 60), vy: -0.05, life: 7000, max: 7000 };
     particles.push(p);
+    onFlare?.(p);
     sfx?.flare(p.x, p.y);
   }
 

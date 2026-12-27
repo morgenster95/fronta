@@ -2272,3 +2272,20 @@ test('web: žádné dvě funkce stejného jména na stejné úrovni souboru (24.
   }
   assert.deepEqual(bad, []);
 });
+
+test('noční raid na mapě: přihlášení jsou hned v roster.raidOut, ranění ne, po vyhodnocení nikdo', async () => {
+  const R = await import('./nightraid.js');
+  const { buildPublic: pub } = await import('./roster.js');
+  const s = emptyState(theme);
+  for (const h of ['ra', 'rb', 'rc']) applyComment(s, { id: `e-${h}`, userId: `u-${h}`, username: h, text: h === 'rb' ? 'CONCORD' : 'HEGEMONY' }, theme, story, map);
+  const own = (h) => s.soldiers.find((x) => x.handle === h);
+  assert.equal(pub(s, theme).roster.raidOut, undefined);
+  R.openRaid(s, 'mR', s.day);
+  assert.equal(pub(s, theme).roster.raidOut, undefined);
+  for (const h of ['rc', 'ra', 'rb']) R.joinRaid(s, own(h));
+  assert.deepEqual(pub(s, theme).roster.raidOut, ['rc', 'ra', 'rb'], 'v pořadí přihlášek');
+  own('ra').wound = { sev: 'light' };
+  assert.deepEqual(pub(s, theme).roster.raidOut, ['rc', 'rb']);
+  s.raid.open = null;
+  assert.equal(pub(s, theme).roster.raidOut, undefined);
+});

@@ -21,7 +21,7 @@ import { findCard } from './cards.js';
 import { ensureTanks, fillCrews, tanksPublic } from './tank.js';
 import { resolvePilotCall, autoPilot, pilotFire, pilotShoots, pilotSortie, pilotsPublic } from './pilots.js';
 import { wiringKeyword, joinWiring } from './wiring.js';
-import { raidCall, joinRaid, defendCall, joinDefend } from './nightraid.js';
+import { raidCall, joinRaid, defendCall, joinDefend, raidOut } from './nightraid.js';
 import { stanceMult } from './stance.js';
 import { digCall, joinDig, craters, inCrater } from './mine.js';
 import { gasCall, gasWord, joinGas, gasPublic } from './gas.js';
@@ -935,6 +935,7 @@ export function buildPublic(state, theme) {
     signed: theme.signupButtons ? signedPublic(state) : {}, // kdo je už přihlášen na otevřenou výzvu (jen vojáci s účtem): tlačítko na jiném zařízení ukáže správný stav
     gas: gasPublic(state), // plynový poplach (30. 11.): oblak na mapě a výstraha na webu, dokud se nevyhodnotí v novinách
     shells: state.shells ? { counts: state.shells.counts, target: state.shells.target, openedAt: state.shells.openedAt } : null, // souboj komentářů: živé počty granátů
+    ...(state.raid?.open?.ids?.length ? { raidOut: raidOut(state).map((s) => s.handle) } : {}), // noční raid: kdo leží v zemi nikoho (web/src/raid-fx.js)
     ...(state.truceCall ? { truceOut: truceOut(state, theme).map((s) => s.handle) } : {}), // příměří: kdo je venku mezi zákopy
     updated: new Date().toISOString(),
     nextEdition: nextEdition(state, theme),

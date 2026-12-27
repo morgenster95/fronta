@@ -45,6 +45,9 @@ export function joinRaid(state, s) {
   return 'ok';
 }
 
+// kdo je dnes v noci venku (na mapě se plazí zemí nikoho, web/src/raid-fx.js), v pořadí přihlášek
+export const raidOut = (state) => { const m = new Map(state.soldiers.map((s) => [s.id, s])); return (state.raid?.open?.ids || []).map((id) => m.get(id)).filter((s) => s && s.status === 'active' && !s.wound); };
+
 // obrana (12. 12., jen u jednostranného útoku): heslo DEFEND (cfg.defend.keyword) od strany, která se brání
 export function defendCall(state, theme, comment) {
   const cfg = RD(theme)?.defend, o = state.raid?.open;

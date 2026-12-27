@@ -1235,3 +1235,9 @@ Hráč dřív po odeslání viděl jen místní náhled, který po zavření kar
 
 ## 2026-12-24 · Oprava: tlačítko „Request a tank seat / Cancel tank request“ (NASAZENO)
 - Od 17. 12. nedělalo nic (žádost ani zrušení): `ui.js` měl dvě funkce `openTank` a druhá první přepsala. Nově `openTankWish`; test hlídá duplicitní jména funkcí ve `web/src`. Komentář TANK fungoval celou dobu.
+
+## 2026-12-27 · Noční raid je vidět na mapě (NASAZENO, projeví se s příštím postem `raid: true`)
+- **Podnět uživatele:** „chtěl bych, aby bylo vizuálně vidět, že jsou venku“ (jako wiring party a příměří).
+- Kdo se přihlásí (komentář RAID nebo tlačítko na kartě), do ~5 minut zmizí ze zákopu a leží v zemi nikoho před vlastním drátem, až do vyhodnocení v novinách. Skutečný voják hráče: hledání, klepnutí i karta ho najdou venku, stav na kartě „Out in no man's land tonight (night raid)“. Pes čeká na stanovišti.
+- Plazí se kousek k nepříteli a zpět, vždy hlavou napřed; pod světlicí všichni v okolí 7 s leží bez hnutí. Vyhýbají se překážkám, vodě, vrakům. Místo je dané pořadím přihlášek, takže další přihlášky nikoho neposunou.
+- Jen vzhled: pravidla raidu, šance ani ztráty se nemění. `engine/nightraid.js` `raidOut`, `roster.raidOut`, `web/src/raid-fx.js`, dev náhled `/?raidout=0:250,1:250`.
