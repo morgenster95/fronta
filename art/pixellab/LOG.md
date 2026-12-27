@@ -227,4 +227,4 @@ Bez animace, jen ukazka velikosti. Omylem s --bg (pozadi zakopu v obraze), posta
 
 ## 2026-12-27: plazení Concordu zezadu (`creep_north`), 1 generace
 - `crawl_prone_v6` north (pixminimax, 1 gen.): NEPOUŽITO, ve hře působí jako malý stojící panáček s velkými botami.
-- Použitá verze vznikla bez generace: snímky `hegemony@crawl_south` převedené do barev Concordu, místo obličeje záda, helma ze spritu `concord@fire_north_0`. Výsledek `concord@creep_north_0…7`. Čeká na schválení (`CREEP` v `web/src/raid-fx.js`).
+- Použitá verze vznikla bez generace: snímky `hegemony@crawl_south` převedené do barev Concordu, místo obličeje záda, helma ze spritu `concord@fire_north_0`. Výsledek `concord@creep_north_0…7`. ZAMÍTNUTO uživatelem 27. 12., sprity odstraněny, Concord v raidu klečí (`kneel_north`).

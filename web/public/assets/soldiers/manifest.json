@@ -858,18 +858,6 @@
      "concord@sing_south_7.png",
      "concord@sing_south_8.png"
     ]
-   },
-   "creep": {
-    "north": [
-     "concord@creep_north_0.png",
-     "concord@creep_north_1.png",
-     "concord@creep_north_2.png",
-     "concord@creep_north_3.png",
-     "concord@creep_north_4.png",
-     "concord@creep_north_5.png",
-     "concord@creep_north_6.png",
-     "concord@creep_north_7.png"
-    ]
    }
   }
  },
