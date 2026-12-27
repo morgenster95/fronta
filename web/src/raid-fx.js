@@ -47,7 +47,7 @@ export function placeRaiders({ soldiers, out = [], map, openX0, openX1, avoid = 
 
 // jedno kolo: seznam kroků podle vojáka a čísla kola, začíná i končí na jeho místě
 const round = (w, n) => {
-  const h = h32(w.seed, n), side = h & 1 ? 1 : -1, fwd = w.step * (0.6 + ((h >> 1) % 5) / 10), lat = 12 + ((h >> 5) % 8), A = [w.x, w.y + w.sg * fwd], B = [w.x + side * lat, w.y + w.sg * fwd * 0.5], C = [w.x + side * 8, w.y];
+  const h = h32(w.seed, n), side = h & 1 ? 1 : -1, fwd = w.step * (0.6 + ((h >> 1) % 5) / 10), lat = 12 + ((h >> 5) % 8), A = [w.x, w.y + w.sg * fwd], B = [w.x + side * lat, w.y + w.sg * fwd * 0.5], C = [w.x, w.y - w.sg * w.step * 0.6]; // zpátky za své místo, odtud se připlíží dopředu
   const shots = { k: 'fire', n: 2 + ((h >> 9) & 1) }, nade = (h >> 10) % 8 === 0;
   return [{ k: 'run', to: A }, shots, { k: 'run', to: B }, nade ? { k: 'grenade' } : { k: 'fire', n: 1 + ((h >> 13) & 1) }, { k: 'run', to: C }, { k: 'lie', d: 1.5 + ((h >> 15) % 30) / 10 }, { k: 'crawl', to: [w.x, w.y] }, { k: 'lie', d: 0.6 }];
 };
@@ -65,17 +65,18 @@ export function initRaid({ raiders, soldiers = [], theme, anims, aims = () => ({
       while (flares.length && flares[0].until < clock) flares.shift();
       for (const s of raiders) {
         const sp = s.sprite, w = s.onWire; if (!sp?.parent?.visible) continue;
-        const key = theme.factions[s.faction].sprite, A = anims[key]; if (!A?.crawl?.east) continue;
-        const foe = s.faction ? 'north' : 'south', lie = A.crawl[w.dir > 0 ? 'east' : 'west'];
+        const key = theme.factions[s.faction].sprite, A = anims[key]; if (!A?.crawl?.south) continue;
+        // u země vždy čelem k nepříteli (uživatel: plazení do strany je divné): Hegemonie se plazí zepředu, Concord zezadu klečí (jeho plazení na sever je pohled shora)
+        const foe = s.faction ? 'north' : 'south', lie = s.faction ? A.kneel?.north : A.crawl.south, low = s.faction ? 7 : 0;
         if (!w.steps) { sp.parent.sortableChildren = true; w.n = 0; w.steps = round(w, 0); w.i = w.seed % 8; w.t = 0; w.from = null; w.px = w.x; w.py = w.y; }
-        if (flares.some((q) => Math.abs(q.x - w.x) < 320)) { show(sp, lie, 3); continue; } // světlice: k zemi a ani hnout
+        if (flares.some((q) => Math.abs(q.x - w.x) < 320)) { show(sp, lie, low); continue; } // světlice: k zemi a ani hnout
         w.t += dt;
         const st = w.steps[w.i]; let done = false;
         if (st.k === 'run' || st.k === 'crawl') {
           w.from ??= [w.px, w.py];
           const dx = st.to[0] - w.from[0], dy = st.to[1] - w.from[1], d = Math.hypot(dx, dy), p = d < 1 ? 1 : Math.min(1, (w.t * (st.k === 'run' ? RUN : CRAWL)) / d);
           w.px = w.from[0] + dx * p; w.py = w.from[1] + dy * p; done = p >= 1;
-          if (st.k === 'crawl') { if (Math.abs(dx) > 1) w.dir = dx > 0 ? 1 : -1; show(sp, A.crawl[w.dir > 0 ? 'east' : 'west'], Math.floor(w.t * 8) % 9); }
+          if (st.k === 'crawl') { const fr = s.faction ? A.walk?.north : lie; show(sp, fr, Math.floor(w.t * 8) % (fr?.length || 1)); }
           else { const dir = Math.abs(dx) > Math.abs(dy) * 1.2 ? (dx > 0 ? 'east' : 'west') : dy > 0 ? 'south' : 'north', fr = A.run?.[dir]; show(sp, fr, Math.floor(w.t * 11) % (fr?.length || 1)); }
         } else if (st.k === 'fire') {
           // pozvednout zbraň (0–4), každá rána 1,3 s (výstřel, kouř, nabít), sklonit
@@ -91,7 +92,7 @@ export function initRaid({ raiders, soldiers = [], theme, anims, aims = () => ({
           const fr = A.grenade?.[foe]; show(sp, fr, Math.floor(w.t * 7));
           if (w.t > 0.55 && w.shot !== 0) { w.shot = 0; bombs.push({ x0: w.px + 4, y0: w.py - 24, x1: w.px + (w.dir * (w.seed % 14)), y1: foeY(s.faction) - w.sg * 36, t: 0 }); }
           done = w.t > 1.15;
-        } else { show(sp, lie, 3); done = w.t > st.d; }
+        } else { show(sp, lie, s.faction ? Math.floor(w.t * 10) : low); done = w.t > st.d; }
         if (done) { w.i++; w.t = 0; w.from = null; w.shot = null; if (w.i >= w.steps.length) { w.i = 0; w.steps = round(w, ++w.n); } }
         s.x = sp.x = Math.round(w.px); s.y = sp.y = Math.round(w.py); sp.zIndex = w.py;
       }
