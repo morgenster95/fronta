@@ -8,8 +8,8 @@ Day 48. The guns speak again.
 Now both armies want names for a raid.
 
 🔦 Comment RAID and your soldier goes over tonight. Both sides can go.
-If your comment does not show up, tap the RAID button on your soldier card at mudandiron.app.
-Wounded soldiers stay with the medics.
+If your comment does not show up, open your claimed soldier's card at mudandiron.app and tap "Sign up for tonight's raid".
+The wounded, pilots and tank crews stay behind.
 
 Results in tomorrow's Trench Gazette.
 
