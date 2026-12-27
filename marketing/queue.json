@@ -2975,6 +2975,27 @@
       "mediaDropped": [
         "reel_front47.mp4"
       ]
+    },
+    {
+      "id": "reel-front48",
+      "type": "reel",
+      "files": [
+        "reel_front48.mp4"
+      ],
+      "publishAt": "2026-12-27T14:13:00Z",
+      "caption": "Day 48. The guns speak again.\n\n177 of you fell today: 84 Hegemony, 93 Concord. 2,895 soldiers hold this front: 1,396 Hegemony, 1,499 Concord.\n\nNow both armies want names for a raid.\n\n🔦 Comment RAID and your soldier goes over tonight. Both sides can go.\nNew: once you sign up, look for your soldier on the map. He is out there, crawling through no man's land.\nIf your comment does not show up, open your claimed soldier's card at mudandiron.app and tap \"Sign up for tonight's raid\".\nThe wounded, pilots and tank crews stay behind.\n\nResults in tomorrow's Trench Gazette.\n\nNot on the front yet? Comment HEGEMONY or CONCORD and you get your own soldier.\n\n#mudandiron #pixelart #indiegame #ww1 #browsergame",
+      "raid": true,
+      "_note": "Day reel Day 48 + noční raid obou stran, schválil uživatel 27. 12. („Nasaď video“)"
+    },
+    {
+      "id": "story-reel-front48",
+      "type": "story",
+      "files": [
+        "reel_front48.mp4"
+      ],
+      "caption": "",
+      "publishAt": "2026-12-27T14:23:00Z",
+      "_note": "Story k položce reel-front48 (pravidlo: ke každé novince i story). "
     }
   ]
 }
