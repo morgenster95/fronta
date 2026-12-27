@@ -34,7 +34,7 @@ export async function startDrySocksReel({ cam, life }) {
   window.__reelPost = () => { for (const o of hidden) o.visible = true; hidden = []; const hide = (o) => { if (o && o.visible) { o.visible = false; hidden.push(o); } }, fr = window.__front; hide(fr?.orderFx?.flash); for (const pl of fr?.planeFx?.planes || []) { hide(pl.body); hide(pl.shadow); } };
   // výzva: přejezd od první linie Hegemonie k první linii Concordu v nejplnějším místě
   const sold = window.__front.soldiers.filter((q) => q.sprite && q.slot?.line === 'front').map((q) => ({ x: q.sprite.x, y: q.sprite.y, f: q.faction })), n = (q) => sold.filter((o) => o.f === q.f && Math.abs(o.x - q.x) < 130 && Math.abs(o.y - q.y) < 40).length, best = (f, x0) => sold.filter((q) => q.f === f && (x0 == null || Math.abs(q.x - x0) < 160)).map((q) => [n(q), q]).sort((a, b) => b[0] - a[0])[0]?.[1];
-  const hA = best(0) || { x: 0, y: 0 }, cA = best(1, hA.x) || hA; cam.set(hA.x, hA.y, 2);
+  const hA = best(0) || { x: 0, y: 0 }, cA = best(1, hA.x) || hA; const yOf = (f, pick) => pick(...sold.filter((q) => q.f === f && Math.abs(q.x - hA.x) < 110).map((q) => q.y)), y0 = yOf(0, Math.max) + 10, y1 = yOf(1, Math.min) + 20; cam.set(hA.x, y0, 2);
   const u = (t, a, b) => clamp01((t - a) / (b - a)), e = (t, a, b) => ease(u(t, a, b));
   function frame(t) {
     let Z = null, film = true;
@@ -55,7 +55,7 @@ export async function startDrySocksReel({ cam, life }) {
     const kick = t >= SHOT && t < SHOT + 0.25 ? Math.sin((t - SHOT) * 50) * 1.4 : 0;
     if (film) { const lim = (Z[0] - 1) * 50, cl = (v) => Math.max(-lim, Math.min(lim, v)); S.art.style.transform = `translate(${cl((67.5 - Z[1] + kick) / 135 * 100 * Z[0]).toFixed(3)}%, ${cl((120 - Z[2]) / 240 * 100 * Z[0]).toFixed(3)}%) scale(${Z[0].toFixed(4)})`; }
     const k = e(t, T.cta, END - 1.2), dim = t > END - 1.3 ? 1 - 0.6 * clamp01((t - END + 1.3) / 0.25) : 1;
-    cam.set(hA.x + (cA.x - hA.x) * k, hA.y + 290 + (cA.y - 300 - hA.y) * k, 2.0); if (game) game.style.filter = `brightness(${(1.0 * dim).toFixed(2)}) contrast(1.06)`;
+    cam.set(hA.x + (cA.x - hA.x) * k, y0 + (y1 - y0) * k, 2.0); if (game) game.style.filter = `brightness(${(1.0 * dim).toFixed(2)}) contrast(1.06)`;
     sg.clearRect(0, 0, 135, 240); if (!film) for (const [x0, y0, sp, r] of flakes) { const s = r > 0.85 ? 2 : 1; sg.fillStyle = r > 0.6 ? '#e3e8ec' : '#aeb9c4'; sg.fillRect(Math.floor((x0 + Math.sin(t * 0.9 + r * 9) * 4 - t * 3 + 1350) % 135), Math.floor((y0 + t * sp) % 240), s, s); }
     const f = fx(t); paint({ ...f, black: Math.max(f.black, t > SHOT + 0.16 && t < POST + 0.5 ? Math.min(1, (t - SHOT - 0.16) / 0.05) * (t < POST ? 1 : clamp01((POST + 0.5 - t) / 0.5)) : 0, t > END - 0.4 ? clamp01((t - END + 0.4) / 0.35) : 0) }, 0);
     const show = (id, a, b) => { $(id).style.opacity = Math.min(ease(u(t, a, a + 0.4)), clamp01((b - t) / 0.25)); };
