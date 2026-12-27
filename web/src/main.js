@@ -434,7 +434,7 @@ async function boot() {
   // noční raid: přihlášení leží v zemi nikoho před svým drátem (web/src/raid-fx.js); reely mají vlastní scény
   const devOut = import.meta.env.DEV && new URLSearchParams(location.search).get('raidout');
   if (devOut) roster.raidOut = devOut.split(',').flatMap((q) => { const [f, n] = q.split(':').map(Number); const p = soldiers.filter((s) => s.faction === f && s.slot && !s.vacant && s.status === 0); return p.filter((s, i) => Math.floor((i * n) / p.length) !== Math.floor(((i - 1) * n) / p.length)).map((s) => s.handle); });
-  const raidFx = !truceFx && roster.raidOut?.length && !new URLSearchParams(location.search).has('reel') ? initRaid({ raiders: placeRaiders({ soldiers, out: roster.raidOut, map, openX0, openX1, avoid: [...(wireFx?.hogs || []), ...(roster.third ? [{ x: openX0 + (openX1 - openX0) * 0.58, y: ((map.front[0] + map.front[1]) / 2) * map.tile, r: 90 }] : []), ...[...(roster.tanks?.wrecks || []), ...(roster.tanks?.tanks || []).filter((t) => t.st === 'wreck')].filter((w) => (w.lane ?? w.x) != null).map((w) => ({ x: w.lane ?? w.x, r: 90 }))] }), theme, anims }) : null;
+  const raidFx = !truceFx && roster.raidOut?.length && !new URLSearchParams(location.search).has('reel') ? initRaid({ raiders: placeRaiders({ soldiers, out: roster.raidOut, map, openX0, openX1, avoid: [...(wireFx?.hogs || []), ...(roster.third ? [{ x: openX0 + (openX1 - openX0) * 0.58, y: ((map.front[0] + map.front[1]) / 2) * map.tile, r: 90 }] : []), ...[...(roster.tanks?.wrecks || []), ...(roster.tanks?.tanks || []).filter((t) => t.st === 'wreck')].filter((w) => (w.lane ?? w.x) != null).map((w) => ({ x: w.lane ?? w.x, r: 90 }))] }), soldiers, theme, anims, aims: () => aims, map, layer: actorLayer }) : null;
   window.__xmasSpots = xmasFx?.spots || []; // reel Day 42 (kamera na stromky)
   const gunFx = await initGuns({ world, anchor: terrainLayer, roster, map, theme, tex, life: { debug: { shell: (...a) => life.debug.shell(...a) } }, openX0, openX1, V }); // těžké dělo (odměna Grey Mill, web/src/guns.js)
 
@@ -920,7 +920,7 @@ async function boot() {
     wrecksFx?.update(now, app.ticker.deltaMS);
     gravesFx?.update(now, app.ticker.deltaMS);
     wireFx?.update(now);
-    raidFx?.update(now);
+    raidFx?.update(now, life);
     const sh = life.update(now, reelTime != null ? app.ticker.deltaMS : app.ticker.deltaMS / slow, view, visibleSoldiers, showSprites);
     if (sh) world.position.set(world.position.x + Math.round(sh.x), world.position.y + Math.round(sh.y));
 

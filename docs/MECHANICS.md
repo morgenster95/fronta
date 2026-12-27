@@ -1238,6 +1238,7 @@ Hráč dřív po odeslání viděl jen místní náhled, který po zavření kar
 
 ## 2026-12-27 · Noční raid je vidět na mapě (NASAZENO, projeví se s příštím postem `raid: true`)
 - **Podnět uživatele:** „chtěl bych, aby bylo vizuálně vidět, že jsou venku“ (jako wiring party a příměří).
-- Kdo se přihlásí (komentář RAID nebo tlačítko na kartě), do ~5 minut zmizí ze zákopu a leží v zemi nikoho před vlastním drátem, až do vyhodnocení v novinách. Skutečný voják hráče: hledání, klepnutí i karta ho najdou venku, stav na kartě „Out in no man's land tonight (night raid)“. Pes čeká na stanovišti.
-- Plazí se kousek k nepříteli a zpět, vždy hlavou napřed; pod světlicí všichni v okolí 7 s leží bez hnutí. Vyhýbají se překážkám, vodě, vrakům. Místo je dané pořadím přihlášek, takže další přihlášky nikoho neposunou.
+- Kdo se přihlásí (komentář RAID nebo tlačítko na kartě), do ~5 minut zmizí ze zákopu a je venku přímo před NEPŘÁTELSKÝM zákopem (první řada už za jeho drátem), až do vyhodnocení v novinách. Skutečný voják hráče: hledání, klepnutí i karta ho najdou venku, stav na kartě „Out at the enemy trench tonight (night raid)“. Pes čeká na stanovišti.
+- **Úprava téhož dne odpoledne (uživatel: „jak se plazí, je nudné“): přestřelka.** Přískok k nepříteli, 2–3 výstřely vstoje (záblesk, stopovka, zvuk), přeběh, další výstřely nebo asi v každém osmém kole granát před nepřátelský násep, zpátky a zalehnout; obránci zákopu střílejí zpátky, nikdo tam neumírá.
+- Mezi tím se kousek doplazí, vždy hlavou napřed; pod světlicí všichni v okolí 4 s leží bez hnutí. Vyhýbají se překážkám, vodě, vrakům. Místo je dané pořadím přihlášek, takže další přihlášky nikoho neposunou.
 - Jen vzhled: pravidla raidu, šance ani ztráty se nemění. `engine/nightraid.js` `raidOut`, `roster.raidOut`, `web/src/raid-fx.js`, dev náhled `/?raidout=0:250,1:250`.

@@ -492,6 +492,12 @@ export function createLife({ world, actorLayer, theme, anims, tex, map, dirs, fx
     shell,
     flareAt: (x, y) => particles.push({ kind: 'flare', x, y, vy: -0.05, life: 7000, max: 7000 }),
     // ladění v konzoli (jen dev)
+    // přestřelka raiderů v zemi nikoho (web/src/raid-fx.js): záblesk, stopovka a zvuk; granát bez otřesu kamery
+    combat: {
+      defend: (s) => shoot([s], lastNow),
+      shot: (x, y, dir, loud) => { flash(x, y); if (loud) sfx?.rifle(x, y, { gain: 0.7 }); playFx('smoke-small', x, y - 3, 0.6, 0.4); if (Math.random() < 0.6) tracer(x, y, dir); },
+      blast: (x, y) => { if (!playFx('shell-small', x, y)) particles.push({ kind: 'boom', x, y, life: 220, max: 220, r: 10 }); sfx?.boom(x, y, false); },
+    },
     debug: { quiet: (v) => { quiet = v; if (v) for (const q of [...strollers]) endStroll(q); }, flare: () => lastView && flare(lastView), shoot: (list) => list.forEach((s) => shoot([s], lastNow)), shell: (x, y, big) => shell(x, y, big), sendMedic: (s) => sendMedic(s, lastNow), stroll: (s) => startStroll(s, lastNow, []), burst: () => burst(lastView, lastNow), actors },
   };
 }
