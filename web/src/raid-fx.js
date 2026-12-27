@@ -10,7 +10,7 @@ const h32 = (a, b = 0) => { let h = (Math.imul(a | 0, 374761393) + Math.imul(b |
 const seedOf = (str) => { let h = 7; for (let i = 0; i < str.length; i++) h = Math.imul(h ^ str.charCodeAt(i), 16777619); return h >>> 0; };
 // řady podle vzdálenosti od nepřátelské první linie (px): první je už za jeho drátem, další před ním; [Hegemonie u Concordu, Concord u Hegemonie]
 const ROWS = [[84, 148, 182, 216, 250], [64, 126, 160, 194, 228]], STEP = [[16, 10, 16, 18, 18], [6, 10, 16, 18, 18]]; // o kolik nejvýš přiskočí
-const CREEP = import.meta.env.DEV; // plazení Concordu zezadu, 3. verze: zatím jen v náhledu, na web až po schválení uživatelem (pak true)
+const CREEP = true; // plazení Concordu zezadu (creep_north, 3. verze), schválil uživatel 27. 12.
 const COL = 60, RUN = 34, CRAWL = 8; // rozestup raiderů v řadě (aby se při běhu nekryli), rychlosti v px/s
 
 // Přesun na místa PŘED vytvořením spritů (stejně jako wire.js): s.x/s.y, s.post = původní stanoviště, s.onWire = { raid }
