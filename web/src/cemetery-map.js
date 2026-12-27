@@ -238,5 +238,5 @@ export function initCemeteryMap({ theme, openHouse, esc, toast, getSoldier }) {
     return out;
   }
   bindUi();
-  return { open, search, ensure, light: lightCandle };
+  return { open, search, ensure, light: lightCandle, isLit: async (h) => { await ensure(); return litLocal(h); } };
 }

@@ -1242,3 +1242,6 @@ Hráč dřív po odeslání viděl jen místní náhled, který po zavření kar
 - **Úprava téhož dne odpoledne (uživatel: „jak se plazí, je nudné“): přestřelka.** Přískok k nepříteli, 2–3 výstřely vstoje (záblesk, stopovka, zvuk), přeběh, další výstřely nebo asi v každém osmém kole granát před nepřátelský násep, zpátky a zalehnout; obránci zákopu střílejí zpátky, nikdo tam neumírá.
 - Mezi tím u země čelem k nepříteli (ne z boku, uživatel): Hegemonie se plazí `crawl_south`, Concord klečí `kneel_north` (jeho `crawl_north` je pohled shora, plazení zezadu uživatel zamítl); pod světlicí všichni v okolí 4 s leží bez hnutí. Vyhýbají se překážkám, vodě, vrakům. Místo je dané pořadím přihlášek, takže další přihlášky nikoho neposunou.
 - Jen vzhled: pravidla raidu, šance ani ztráty se nemění. `engine/nightraid.js` `raidOut`, `roster.raidOut`, `web/src/raid-fx.js`, dev náhled `/?raidout=0:250,1:250`.
+
+## 2026-12-27 · Oprava: svíčka v rodu šla „zapálit“ znovu (NASAZENO)
+- Hráč na Discordu (#bugs): po zavření a novém otevření rodu tlačítko znovu nabízelo zapálení svíčky. Účinek (5 %) se nikdy nesčítal, šlo jen o zobrazení. Tlačítko teď do dalších novin ukazuje „Candle burning“ a je neaktivní (`web/src/house.js`, `isLit` v `cemetery-map.js`).

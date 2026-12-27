@@ -184,7 +184,12 @@ export function initHouse({ theme, roster, soldiers, show, loadRecord, loadOlder
       };
     }
     if (dgen) { const card = document.querySelector(`#house-body .gen-card[data-gen="${gen}"]`); if (card) { card.classList.add('focus'); card.scrollIntoView({ block: 'start' }); card.querySelector('.diary-toggle')?.click(); } }
-    for (const btn of document.querySelectorAll('#house-body .respect')) btn.onclick = async () => { btn.disabled = true; const ok = await window.__mudGraves.light(handle); btn.disabled = false; if (ok) btn.textContent = '🕯 Candle burning'; };
+    for (const btn of document.querySelectorAll('#house-body .respect')) {
+      // zapálená svíčka se nedá zapálit znovu ani po novém otevření rodu (Discord #bugs 27. 12.: tlačítko znovu nabízelo zapálení)
+      const burning = () => { btn.disabled = true; btn.textContent = '🕯 Candle burning (5% safer until the next edition)'; };
+      window.__mudGraves.isLit(handle).then((on) => { if (on) burning(); });
+      btn.onclick = async () => { btn.disabled = true; const ok = await window.__mudGraves.light(handle); btn.disabled = false; if (ok) burning(); };
+    }
     for (const btn of document.querySelectorAll('#house-body .memorial')) {
       const g = gens.find((x) => String(x.gen) === btn.closest('.gen-card').dataset.gen);
       btn.onclick = () => memorial(F, g);

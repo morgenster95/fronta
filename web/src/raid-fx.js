@@ -10,6 +10,7 @@ const h32 = (a, b = 0) => { let h = (Math.imul(a | 0, 374761393) + Math.imul(b |
 const seedOf = (str) => { let h = 7; for (let i = 0; i < str.length; i++) h = Math.imul(h ^ str.charCodeAt(i), 16777619); return h >>> 0; };
 // řady podle vzdálenosti od nepřátelské první linie (px): první je už za jeho drátem, další před ním; [Hegemonie u Concordu, Concord u Hegemonie]
 const ROWS = [[84, 148, 182, 216, 250], [64, 126, 160, 194, 228]], STEP = [[16, 10, 16, 18, 18], [6, 10, 16, 18, 18]]; // o kolik nejvýš přiskočí
+const CREEP = import.meta.env.DEV; // plazení Concordu zezadu, 3. verze: zatím jen v náhledu, na web až po schválení uživatelem (pak true)
 const COL = 60, RUN = 34, CRAWL = 8; // rozestup raiderů v řadě (aby se při běhu nekryli), rychlosti v px/s
 
 // Přesun na místa PŘED vytvořením spritů (stejně jako wire.js): s.x/s.y, s.post = původní stanoviště, s.onWire = { raid }
@@ -66,8 +67,8 @@ export function initRaid({ raiders, soldiers = [], theme, anims, aims = () => ({
       for (const s of raiders) {
         const sp = s.sprite, w = s.onWire; if (!sp?.parent?.visible) continue;
         const key = theme.factions[s.faction].sprite, A = anims[key]; if (!A?.crawl) continue;
-        // u země vždy čelem k nepříteli (uživatel: plazení do strany je divné): Hegemonie se plazí zepředu, Concord zezadu klečí (plazení zezadu se nepovedlo, uživatel ho 27. 12. zamítl)
-        const foe = s.faction ? 'north' : 'south', lie = s.faction ? A.kneel?.north : A.crawl.south, low = s.faction ? 7 : 0;
+        // u země vždy čelem k nepříteli (uživatel: plazení do strany je divné): Hegemonie se plazí zepředu, Concord zezadu klečí nebo se plazí `creep_north` (CREEP)
+        const foe = s.faction ? 'north' : 'south', lie = !s.faction ? A.crawl.south : CREEP ? A.creep?.north : A.kneel?.north, low = s.faction && !CREEP ? 7 : 0;
         if (!w.steps) { sp.parent.sortableChildren = true; w.n = 0; w.steps = round(w, 0); w.i = w.seed % 8; w.t = 0; w.from = null; w.px = w.x; w.py = w.y; }
         if (flares.some((q) => Math.abs(q.x - w.x) < 320)) { show(sp, lie, low); continue; } // světlice: k zemi a ani hnout
         w.t += dt;
@@ -76,7 +77,7 @@ export function initRaid({ raiders, soldiers = [], theme, anims, aims = () => ({
           w.from ??= [w.px, w.py];
           const dx = st.to[0] - w.from[0], dy = st.to[1] - w.from[1], d = Math.hypot(dx, dy), p = d < 1 ? 1 : Math.min(1, (w.t * (st.k === 'run' ? RUN : CRAWL)) / d);
           w.px = w.from[0] + dx * p; w.py = w.from[1] + dy * p; done = p >= 1;
-          if (st.k === 'crawl') { const fr = s.faction ? A.walk?.north : lie; show(sp, fr, Math.floor(w.t * 8) % (fr?.length || 1)); }
+          if (st.k === 'crawl') { const fr = s.faction && !CREEP ? A.walk?.north : lie; show(sp, fr, Math.floor(w.t * 8) % (fr?.length || 1)); }
           else { const dir = Math.abs(dx) > Math.abs(dy) * 1.2 ? (dx > 0 ? 'east' : 'west') : dy > 0 ? 'south' : 'north', fr = A.run?.[dir]; show(sp, fr, Math.floor(w.t * 11) % (fr?.length || 1)); }
         } else if (st.k === 'fire') {
           // pozvednout zbraň (0–4), každá rána 1,3 s (výstřel, kouř, nabít), sklonit
@@ -92,7 +93,7 @@ export function initRaid({ raiders, soldiers = [], theme, anims, aims = () => ({
           const fr = A.grenade?.[foe]; show(sp, fr, Math.floor(w.t * 7));
           if (w.t > 0.55 && w.shot !== 0) { w.shot = 0; bombs.push({ x0: w.px + 4, y0: w.py - 24, x1: w.px + (w.dir * (w.seed % 14)), y1: foeY(s.faction) - w.sg * 36, t: 0 }); }
           done = w.t > 1.15;
-        } else { show(sp, lie, s.faction ? Math.floor(w.t * 10) : low); done = w.t > st.d; }
+        } else { show(sp, lie, s.faction && !CREEP ? Math.floor(w.t * 10) : low); done = w.t > st.d; }
         if (done) { w.i++; w.t = 0; w.from = null; w.shot = null; if (w.i >= w.steps.length) { w.i = 0; w.steps = round(w, ++w.n); } }
         s.x = sp.x = Math.round(w.px); s.y = sp.y = Math.round(w.py); sp.zIndex = w.py;
       }
