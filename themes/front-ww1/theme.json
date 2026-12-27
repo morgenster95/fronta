@@ -1677,7 +1677,9 @@
         "The guns woke up. {name} fired the first shot of the day high, and so did the other side.",
         "A shell fell on the flat ground where they had played. {name} kept the button from yesterday.",
         "A clerk asked who had crossed the wire. {name} said nothing and cleaned the rifle.",
-        "The guns spoke again. {name} did not hate anyone more than the day before, and not less."
+        "The guns spoke again. {name} did not hate anyone more than the day before, and not less.",
+        "The sergeant came by with a pencil and asked who would go over tonight. {name} looked at the list for a long time.",
+        "{name} knew one face in the other trench now. That made the wire look different."
       ],
       "mid": [
         "The notices came up with the soup. {name} read them, folded them, and used them to light the stove.",
@@ -1750,7 +1752,23 @@
           "h": "The guns speak again",
           "who": "wray",
           "by": "By Tomas Wray. Lock No. 7",
-          "text": "The batteries opened at first light, as promised. For a while the shells fell long and the rifles fired high. Then somebody was hit, and it was the war again.\n\nI walked back to the flat strip beside Lock No. 7. One of the grease tins is still standing. Both capitals say that nothing has ended, because nothing had begun."
+          "text": "The batteries opened at first light, as promised. For a while the shells fell long and the rifles fired high. Then somebody was hit, and it was the war again.\n\nI walked back to the flat strip beside Lock No. 7. One of the grease tins is still standing. The Marshal says it should never have happened. The League says it never did.\n\nBy noon the sergeants on both sides were asking the same question: who goes over tonight?\n\n\"He gave me his tobacco yesterday,\" a private told me, looking at the wire. \"I hope he is not on watch.\""
+        },
+        {
+          "h": "Raiding parties tonight",
+          "who": "vane",
+          "by": "Dornstein. Marshal Ludwig von Brandt",
+          "text": "For three days men of this army forgot which side of the wire they stand on. The clerks have their list. Tonight I want a different one.\n\nThe enemy stood in the open and counted our posts. We will go and count his. Every company will ask for volunteers and send them over after dark. No lamps, no talking, no footballs.\n\nOrder holds the line."
+        },
+        {
+          "h": "The League does not wait",
+          "who": "hale",
+          "by": "Aldermere. Office of President Elias Hale",
+          "text": "There was no truce, and so there is nothing to end. But the enemy has had quiet nights to mend his wire and stack his shells. We will not sit and wait for him to use them.\n\nRaiding parties go out after dark. No man is ordered to go. We ask, and we know who will answer.\n\nTogether we hold."
+        },
+        {
+          "h": "How to join the raid",
+          "text": "Comment RAID under today's raid post on Instagram, or tap the RAID button on your soldier card. Both sides can go. Wounded men stay with the medics. Results in tomorrow's paper."
         }
       ],
       "mid": [
