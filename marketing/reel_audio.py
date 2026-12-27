@@ -560,7 +560,7 @@ def build_story(name="story"):
         music = war_score(dur, cue, hits=("hook", "him", "team", "result", "moral", "cta")) * 1.2 + rain(dur) * 0.15
     elif name in ("roll",):  # akviziční: dlouhý seznam jmen, rytmická válečná hudba
         music = war_score(dur, cue, hits=("hook", "count", "pause", "cta")) * 1.1 + rain(dur) * 0.15
-    elif name in ("familyrifle", "front44", "christmas"):  # filmový reel o rodové pušce: tichý lament a dron, bez válečných bubnů
+    elif name in ("familyrifle", "front44", "christmas", "drysocks"):  # filmový reel o rodové pušce: tichý lament a dron, bez válečných bubnů
         music = lament(dur) * 1.15 + drone(dur) * 0.45 + rain(dur) * 0.03
     elif name in ("trucetrial",):  # příměří: veselá písnička ze hry (truce-music.js, marketing/audio/truce_song.mp3), nastoupí, až utichnou výstřely
         raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", os.path.join(ROOT, "marketing", "audio", "truce_song.mp3"), "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True).stdout

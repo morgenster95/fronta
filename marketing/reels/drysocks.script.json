@@ -1,0 +1,25 @@
+{
+ "seconds": 58,
+ "auto": true,
+ "drums": ["helmet", [], "end"],
+ "_": "NÁVRH 27. 12., akviziční filmový reel „Dry socks“: skutečný příběh z deníků Karel Tom (Concord) a Teodor Kibtenkibby (Hegemonie), Day 45–48; čeká na schválení náhledu",
+ "lines": [
+  [0.5, "This soldier is about to shoot his friend.", "hook"],
+  [0, "All he sees is a helmet.", "sees"],
+  [0, "Three nights ago, the guns went quiet.", "back"],
+  [0, "Karel left his rifle behind, and walked out into the snow.", "walk"],
+  [0, "Teodor was standing by a lantern. They shared one hot mug, until it was empty.", "mug"],
+  [0, "The next day, they played cards. The rules changed every time Karel was winning.", "cards"],
+  [0, "On the last day, Teodor gave him dry socks. Karel gave him the last of his tobacco.", "gift"],
+  [0, "They finished the last grave together.", "grave"],
+  [0, "Teodor walked back, and turned around once. Someone was waving.", "wave"],
+  [0, "~0.5"],
+  [0, "The next day, a helmet rose behind the enemy sandbags.", "helmet"],
+  [0, "Karel fired once.", "fire"],
+  [0, "~1.1"],
+  [0, "It was Teodor.", "name"],
+  [0, "The next of his family took his place.", "heir"],
+  [0, "Both are real players. Nobody planned this.", "real"],
+  [0, "Comment Hegemony or Concord, and your soldier joins them.", "cta"]
+ ]
+}

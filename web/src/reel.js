@@ -377,6 +377,14 @@ export function startReel({ name, app, cam, life, map, theme, soldiers, ui, tick
       window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
     });
   }
+  if (name === 'drysocks') {
+    // akviziční filmový reel „Dry socks“ (27. 12.): skutečný příběh dvou hráčů z příměří (reel-drysocks.js, cinema-socks.js)
+    return import('./reel-drysocks.js').then(async ({ startDrySocksReel }) => {
+      await startDrySocksReel({ cam, life, map, theme, soldiers, tex, anims });
+      const frame = window.__reel.frame;
+      window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
+    });
+  }
   if (name === 'front48') {
     // Day reel Day 48 (27. 12.): děla zase mluví, oba štáby chtějí raid, výzva RAID
     return import('./reel-front48.js').then(async ({ startDay48Reel }) => {
