@@ -377,6 +377,14 @@ export function startReel({ name, app, cam, life, map, theme, soldiers, ui, tick
       window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
     });
   }
+  if (name === 'front48') {
+    // Day reel Day 48 (27. 12.): děla zase mluví, oba štáby chtějí raid, výzva RAID
+    return import('./reel-front48.js').then(async ({ startDay48Reel }) => {
+      await startDay48Reel({ cam, life, map, theme, soldiers, tex, anims });
+      const frame = window.__reel.frame;
+      window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
+    });
+  }
   if (name === 'front47') {
     // Day reel Day 47 (26. 12.): poslední zápas, adresy dvou mediků, návrat do zákopů (reel-front47.js, cinema-d47.js)
     return import('./reel-front47.js').then(async ({ startDay47Reel }) => {
