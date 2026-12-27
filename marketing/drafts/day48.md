@@ -29,7 +29,7 @@ Marshal von Brandt says the quiet should never have happened. The League says it
 
 There is something new on the map. Until now, signing up for a raid was only a line in a list. From tonight you can see it. Once you sign up, your soldier leaves the trench and crawls out into no man's land. He stays out there until the next Trench Gazette. When a flare goes up, everyone near it freezes. Tap him and his card tells you where he is. If you have a Trench Dog, it waits at his post.
 
-Behind the scenes: six scenes were drawn new for this reel, and the grease tin from the last shot of Day 47 is in the first one and the last one. Watch the raiders crawl past it. The man on watch has no idea.
+Behind the scenes: six scenes were drawn new for this reel, and the grease tin from the last shot of Day 47 is in the first one and the last one. Watch the raiders crawl toward it. The man on watch has no idea.
 
 2,895 of you hold this front. I hope most of you come back tomorrow.
 
