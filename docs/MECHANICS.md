@@ -1245,3 +1245,6 @@ Hráč dřív po odeslání viděl jen místní náhled, který po zavření kar
 
 ## 2026-12-27 · Oprava: svíčka v rodu šla „zapálit“ znovu (NASAZENO)
 - Hráč na Discordu (#bugs): po zavření a novém otevření rodu tlačítko znovu nabízelo zapálení svíčky. Účinek (5 %) se nikdy nesčítal, šlo jen o zobrazení. Tlačítko teď do dalších novin ukazuje „Candle burning“ a je neaktivní (`web/src/house.js`, `isLit` v `cemetery-map.js`).
+
+## 2026-12-27 · Přesun ke kamarádovi: pravdivý zápis, když je vedle plno (NASAZENO)
+- Kontrola 50 přesunů od Day 42: 24 stojí do 40 px od kamaráda; u dalších bylo okolí plné hráčů s účtem (ty hra bez ptaní nepřesouvá), a tak dostali nejbližší místo dál. Deník přesto psal „beside“. Nad 70 px teď píše, že místa vedle byla plná a voják dostal nejbližší možné. Pravidla přesunu se nemění.

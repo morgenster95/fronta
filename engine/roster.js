@@ -859,7 +859,10 @@ function moveToFriendRaw(state, theme, map, s, friend, day = state.day, opts = {
   place(s, best);
   if (opts.pals) { addEntry(s, day, `You joined your squad. The sergeant moved you to ${best.label}, beside ${f.name}. Squad mates hold the line together.`); return { ok: true, reason: 'ok', to: best.label }; }
   s.moveDay = day;
-  addEntry(s, day, `You asked the sergeant to put you beside ${f.name}, and the sergeant made room. You moved to ${best.label}. Friends hold the line better together.`);
+  // 27. 12.: když je kolem kamaráda plno hráčů s účtem, deník netvrdí „vedle“, ale „nejblíž, jak to šlo“
+  const close = Math.hypot(best.x - f.pos[0], best.y - f.pos[1]) <= 70;
+  addEntry(s, day, close ? `You asked the sergeant to put you beside ${f.name}, and the sergeant made room. You moved to ${best.label}. Friends hold the line better together.`
+    : `You asked the sergeant to put you beside ${f.name}. Every place next to ${f.name} was taken, so the sergeant gave you the closest one he could, at ${best.label}.`);
   return { ok: true, reason: 'ok', to: best.label };
 }
 export function requestTransfer(state, s, role, theme) {
