@@ -11,7 +11,7 @@ export async function makeD48Scenes() {
   const px = (c, x, y, w = 1, h = 1) => { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), w, h); };
   const img = async (s) => toC(await loadImage(s)), man = await (await fetch('/assets/soldiers/manifest.json')).json();
   const anim = (k, a, d) => Promise.all(man[k].anims[a][d].map((f) => img(`/assets/soldiers/${f}`)));
-  const A = {}; await Promise.all([['h_point', 'hegemony', 'point', 'east'], ['h_sal', 'hegemony', 'salute', 'west'], ['h_rest', 'hegemony', 'rest', 'west'], ['h_talk', 'hegemony', 'talk', 'west'], ['c_smoke', 'concord', 'smoking', 'west'], ['c_crawl', 'concord', 'crawl', 'north'], ['h_watch', 'hegemony', 'smoke', 'south']].map(async ([n, k, a, d]) => { A[n] = await anim(k, a, d); }));
+  const A = {}; await Promise.all([['h_point', 'hegemony', 'point', 'east'], ['h_sal', 'hegemony', 'salute', 'west'], ['h_rest', 'hegemony', 'rest', 'west'], ['h_talk', 'hegemony', 'talk', 'west'], ['c_smoke', 'concord', 'smoking', 'west'], ['c_crawl', 'concord', 'crawl', 'east'], ['h_watch', 'hegemony', 'smoke', 'south']].map(async ([n, k, a, d]) => { A[n] = await anim(k, a, d); }));
   const [vane, hale] = await Promise.all(['vane', 'hale'].map((k) => img(`/assets/soldiers/leader_${k}_south.png`)));
   const R = Object.fromEntries(await Promise.all(Object.entries(PROP).map(async ([k, u]) => [k.match(/prop_(.+)\.png/)[1], await img(u)])));
   const feet = new Map();
@@ -117,8 +117,8 @@ export async function makeD48Scenes() {
     glow(108, 101, 16, 12, 0.6, P.gold, P.rust); shadow(92, 113, 9); put(at(A.h_watch, q > 0.4 ? 0 : t * 4), 92, 113); px(P.ink, 107, 98, 4, 7); px(P.gold, 108, 99, 2, 5); px('#fff6dc', 108, 100, 2, 2);
     for (let r = 0; r < 2; r++) for (let i = -1; i < 12; i++) { const X = i * 13 + (r ? 6 : 0), Y = 106 + r * 5; for (let y = 0; y < 6; y++) for (let x = 0; x < 13; x++) { if ((x === 0 || x === 12) && (y === 0 || y === 5)) continue; px(y === 5 || x === 0 || x === 12 ? P.ink : tone([P.dark, P.mud1, P.mud3, P.bone], 0.55 + lit * 0.3 - y / 10 - Math.abs(X - 98) / 170 * (1 - lit), X + x, Y + y), X + x, Y + y); } if (!r) for (let x = 2; x < 11; x++) px(lit ? SNOW[3] : SNOW[0], X + x, Y); }
     wire(130, 1, lit ? '#2b2722' : '#0b0d16'); for (let y = 121; y < 135; y++) for (let x = 34; x < 58; x++) px(tone(lit > 0.5 ? ['#8a94a8', '#c3cad0', '#eef0ee'] : [NIGHT[1], NIGHT[2], NIGHT[3]], 0.5 + (vn(x / 9, y / 3, 574) - 0.5) * 0.8, x, y), x, y); // mezera v drátu
-    const k = Math.min(t, flare + 0.45), M = [[46, 148, 1.15, 0], [70, 156, 1.1, 2], [24, 158, 1.2, 5]];
-    const L = [[148, () => tin(98, 148)], ...M.map(([x, y0, v, s]) => { const y = y0 - k * v; return [y, () => { const c = at(A.c_crawl, k * 4.5 + s); shadow(x, y + 3, 7); const X = Math.round(x - c.width / 2), Y = Math.round(y - c.height / 2); g.save(); g.translate(X, Y + c.height); g.scale(1, -1); g.drawImage(c, 0, 0); g.restore(); }]; })];
+    const k = Math.min(t, flare + 0.45), M = [[27, 137, 1.9, 0], [58, 144, 1.8, 3], [25, 152, 1.8, 6]]; // z boku jako na mapě (uživatel 27. 12.: sprity crawl north jsou z ptačí perspektivy a k hlídce nesedí)
+    const L = [[150, () => tin(110, 150)], ...M.map(([x0, y0, v, s]) => { const x = x0 + k * v, y = y0 - k * 0.3; return [y, () => { shadow(x, y + 1, 15); put(at(A.c_crawl, k * 4.5 + s), x, y); }]; })];
     for (const [, f] of L.sort((a, b) => a[0] - b[0])) f();
     // světlice
     if (q > 0) { const fy = q < 0.5 ? 100 - q * 150 : 26 + (q - 0.5) * 5, fx = 70 + q * 3; if (q > 0.5) glow(fx, fy, 34, 26, 0.9, '#fff6dc', SNOW[3]); for (let i = 0; i < 12; i++) if (by(i, i * 3) < 0.7) px(SNOW[2], fx - i * 0.3, fy + i * 3); px('#fff6dc', fx - 1, fy - 1, 3, 3); }
