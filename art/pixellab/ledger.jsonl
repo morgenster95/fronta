@@ -582,3 +582,4 @@
 {"time": "2026-12-23T14:26:46Z", "character": "950a1f6d-d64b-488b-a833-e5571cc9bb26", "name": "w2_tanker", "direction": "north", "group": "16f976ec-2c92-4be9-a4e1-48988fc26cd2", "cost": 1, "error": null}
 {"time": "2026-12-23T14:26:49Z", "character": "950a1f6d-d64b-488b-a833-e5571cc9bb26", "name": "w2_tanker", "direction": "east", "group": "8b6b5ef4-c080-4ce5-b598-1942ab3280ad", "cost": 1, "error": null}
 {"time": "2026-12-23T14:26:51Z", "character": "950a1f6d-d64b-488b-a833-e5571cc9bb26", "name": "w2_tanker", "direction": "west", "group": "5be03e9b-72fe-4433-97c3-edc37b5fdc6b", "cost": 1, "error": null}
+{"time": "2026-12-27T15:52:47Z", "character": "950a1f6d-d64b-488b-a833-e5571cc9bb26", "name": "crawl_prone_v6", "direction": "north", "group": "ece312d0-1ff1-45ca-bb29-006fcfae5694", "cost": 1, "error": null}

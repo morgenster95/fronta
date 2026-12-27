@@ -224,3 +224,7 @@ Bez animace, jen ukazka velikosti. Omylem s --bg (pozadi zakopu v obraze), posta
 
 ## 2026-12-23 · Revize chůze a příměří pro další role (101 generací, `pm`, 9 snímků)
 - `t2_<role>_a|b` (32) a `w2_<role>` (69) v postavách řadových vojáků 2ee9db43… (Hegemonie) a 950a1f6d… (Concord); import `python tools/import-roles.py <h/ c/> <starší postavy>`. Zahozené snímky: kouř a uhlík u důstojníka a odstřelovače, konec chůze zdravotníka Hegemonie vpravo a kuchaře Concordu (blikající hrnec).
+
+## 2026-12-27: plazení Concordu zezadu (`creep_north`), 1 generace
+- `crawl_prone_v6` north (pixminimax, 1 gen.): NEPOUŽITO, ve hře působí jako malý stojící panáček s velkými botami.
+- Použitá verze vznikla bez generace: snímky `hegemony@crawl_south` převedené do barev Concordu, místo obličeje záda, helma ze spritu `concord@fire_north_0`. Výsledek `concord@creep_north_0…7`. Čeká na schválení (`CREEP` v `web/src/raid-fx.js`).
