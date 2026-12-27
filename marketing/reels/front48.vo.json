@@ -1,0 +1,77 @@
+{
+ "seconds": 36.8,
+ "voice": "en-GB-RyanNeural",
+ "lines": [
+  [
+   0.9,
+   2.71,
+   "Day forty-eight. The guns speak again.",
+   "day"
+  ],
+  [
+   3.86,
+   2.22,
+   "The first shells fell where they had played the match.",
+   "shell"
+  ],
+  [
+   6.33,
+   1.92,
+   "One of the grease tins is still standing.",
+   "tin"
+  ],
+  [
+   8.5,
+   2.14,
+   "One hundred and seventy-seven of you fell today.",
+   "fallen"
+  ],
+  [
+   10.89,
+   2.18,
+   "The Marshal says the quiet should never have happened.",
+   "marshal"
+  ],
+  [
+   13.32,
+   1.19,
+   "The League says it never did.",
+   "league"
+  ],
+  [
+   14.76,
+   4.39,
+   "Then both asked for the same thing. Names, for a raid, tonight.",
+   "names"
+  ],
+  [
+   19.4,
+   4.95,
+   "He gave me his tobacco yesterday, a private said. I hope he is not on watch.",
+   "tobacco"
+  ],
+  [
+   24.6,
+   0.6,
+   "~0.6"
+  ],
+  [
+   25.45,
+   3.1,
+   "Two thousand, eight hundred and ninety-five of you hold this front.",
+   "army"
+  ],
+  [
+   28.8,
+   2.39,
+   "Comment raid, and your soldier goes over tonight.",
+   "cta"
+  ],
+  [
+   31.44,
+   1.89,
+   "And hope you do not know the man on watch.",
+   "end"
+  ]
+ ]
+}
