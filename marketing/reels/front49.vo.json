@@ -1,0 +1,66 @@
+{
+ "seconds": 38.2,
+ "voice": "en-GB-RyanNeural",
+ "lines": [
+  [
+   0.9,
+   4.27,
+   "Day forty-nine. Last night, two hundred and ninety-one of you went over.",
+   "day"
+  ],
+  [
+   5.42,
+   5.07,
+   "One hundred and eight men died in their own trench. Twenty-nine raiders did not come back.",
+   "raid"
+  ],
+  [
+   10.74,
+   3.66,
+   "Remember the tobacco? The man who gave it away was on watch.",
+   "tobacco"
+  ],
+  [
+   14.65,
+   1.39,
+   "The private has not opened it.",
+   "private"
+  ],
+  [
+   16.29,
+   1.74,
+   "Three hundred and seven of you fell today.",
+   "fallen"
+  ],
+  [
+   18.28,
+   4.75,
+   "But every family sends another. Now you can see them all, on your own family tree.",
+   "tree"
+  ],
+  [
+   23.28,
+   2.53,
+   "Open your soldier, open his house, and share it.",
+   "share"
+  ],
+  [
+   26.06,
+   2.22,
+   "And on the next raid, the tanks go too.",
+   "tank"
+  ],
+  [
+   28.53,
+   2.73,
+   "Two thousand, nine hundred and one of you hold this front.",
+   "army"
+  ],
+  [
+   31.51,
+   3.22,
+   "Not one of them yet? Comment Hegemony or Concord.",
+   "cta"
+  ]
+ ]
+}
