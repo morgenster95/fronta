@@ -3012,6 +3012,26 @@
       "mediaDropped": [
         "reel_front48.mp4"
       ]
+    },
+    {
+      "id": "reel-front49",
+      "type": "reel",
+      "files": [
+        "reel_front49.mp4"
+      ],
+      "publishAt": "2026-12-28T15:59:00Z",
+      "caption": "Day 49. The raiders are back.\n\n291 of you went over last night. 108 men died in their own trench. 29 raiders did not come back.\n\n307 of you fell today: 149 Hegemony, 158 Concord. But every family sends another.\n\nNew: your family tree. Open your soldier at mudandiron.app, tap House, and see everyone who served before him. You can share it too.\n\n2,901 of you hold this front: 1,399 Hegemony, 1,502 Concord.\n\nNot one of them yet? Comment HEGEMONY or CONCORD and get your own soldier.\n\n#pixelart #indiegame #ww1 #strategygame #mudandiron",
+      "_note": "Day reel Day 49, schválil uživatel 28. 12. (hned); bez výzvy na raid"
+    },
+    {
+      "id": "story-reel-front49",
+      "type": "story",
+      "files": [
+        "reel_front49.mp4"
+      ],
+      "caption": "",
+      "publishAt": "2026-12-28T16:09:00Z",
+      "_note": "Story k položce reel-front49 (pravidlo: ke každé novince i story). "
     }
   ]
 }
