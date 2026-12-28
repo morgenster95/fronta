@@ -1246,5 +1246,9 @@
   {"id": "star-cloggedlog6969-20261226", "cmd": "star", "handle": "cloggedlog6969"},
   {"id": "dog-cloggedlog6969-20261226", "cmd": "dog", "handle": "cloggedlog6969"},
   {"id": "support-liam_mariner_-20261226", "cmd": "support", "handle": "liam_mariner_", "_note": "Patreon Field Post (2026-12-26)"},
-  {"id": "dog-liam_mariner_-20261226", "cmd": "dog", "handle": "liam_mariner_", "breed": "jackrussell", "name": "Charlie", "_note": "plemeno i jméno na přání hráče, schválil uživatel"}
+  {"id": "dog-liam_mariner_-20261226", "cmd": "dog", "handle": "liam_mariner_", "breed": "jackrussell", "name": "Charlie", "_note": "plemeno i jméno na přání hráče, schválil uživatel"},
+  {"id": "support-benhed00-20261228", "cmd": "support", "handle": "benhed00", "_note": "Patreon Officers' Mess (2026-12-28)"},
+  {"id": "star-benhed00-20261228", "cmd": "star", "handle": "benhed00"},
+  {"id": "dog-benhed00-20261228", "cmd": "dog", "handle": "benhed00"},
+  {"id": "rename-hayden.dt-20261228", "cmd": "rename", "handle": "hayden.dt", "to": "tomcatt.wav", "_note": "hráč si změnil jméno na Instagramu (engine/rename.js)"}
 ]

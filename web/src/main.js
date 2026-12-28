@@ -116,6 +116,10 @@ async function boot() {
     fetch('/data/roster.json').then((r) => r.json()),
     getJson('/assets/soldiers/manifest.json', { cache: 'no-cache' }),
   ]);
+  { // hráč si změnil IG jméno: starý odkaz ?s=staré_jméno vede na jeho vojáka (engine/rename.js)
+    const u = new URL(location.href), old = u.searchParams.get('s')?.toLowerCase().replace(/^@/, ''), now = roster.renamed?.[old];
+    if (now) { u.searchParams.set('s', now); history.replaceState(history.state, '', u); }
+  }
   setDayShift(theme); // zobrazené číslo dne (theme.dayShift, web/src/day.js)
   // Front News (zpětné zpravodajství, /?reel=news…): mapa bez pozdějších staveb a událostí (bunkry, letadla, pozorovatelna, nemocnice, ruiny)
   if (import.meta.env.DEV && /^news/.test(new URLSearchParams(location.search).get('reel') || '')) {

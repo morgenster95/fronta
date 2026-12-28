@@ -17,6 +17,7 @@ import { addShell } from '../engine/shells.js';
 import { addPilotApp, undoPilots, restorePilot } from '../engine/pilots.js';
 import { addTankApp, wishTank } from '../engine/tank.js';
 import { addEntry } from '../engine/soldier.js';
+import { renameHandle, cleanHandle } from '../engine/rename.js';
 import { grantDog, revokeDog, renameDog } from '../engine/dog.js';
 import { awardCombatMedals } from '../engine/house.js';
 import { runCmd as palsRun } from '../engine/pals.js';
@@ -156,6 +157,7 @@ async function main() {
     state.commandsDone ??= [];
     for (const c of cmds) {
       if (state.commandsDone.includes(c.id)) continue;
+      if (c.cmd === 'rename') continue; // změna IG jména potřebuje Firestore, provede se níž
       if (c.cmd === 'claim') continue; // ruční převzetí potřebuje Firestore, provede se níž
       try { // chyba jednoho příkazu nesmí potichu zastavit ostatní (22. 11.)
       if (c.cmd === 'switchFaction') {
@@ -337,6 +339,20 @@ async function main() {
       state.commandsDone.push(c.id);
     }
   } catch (e) { if (e.code !== 'ENOENT') console.warn(`⚠ ruční claim: ${e.message}`); }
+
+  // změna IG jména (28. 12.): { id, cmd: 'rename', handle: staré, to: nové }; nejdřív účet na webu (claims/{uid}), pak stav; bez Firestore se zkusí příště
+  if (db && !process.env.DRY_RUN) try {
+    const cmds = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'commands.json'), 'utf8'));
+    for (const c of cmds.filter((c) => c.cmd === 'rename' && !state.commandsDone.includes(c.id))) {
+      try {
+        const from = cleanHandle(c.handle), to = cleanHandle(c.to), s = state.soldiers.find((x) => x.handle === from), free = !state.soldiers.some((x) => x.handle === to);
+        if (s?.ownerUid && free) { const ref = db.collection('claims').doc(s.ownerUid), doc = await ref.get(); if (doc.exists && doc.get('handle') === from) await ref.update({ handle: to }); }
+        const r = renameHandle(state, from, to);
+        console.log(r.ok ? `✎ @${from} → @${to} (${r.soldier.name}, ${r.places} míst)` : `✎ příkaz ${c.id}: ${r.reason}`);
+      } catch (e) { console.warn(`⚠ rename ${c.id} selhal: ${e.message}`); continue; }
+      state.commandsDone.push(c.id);
+    }
+  } catch (e) { if (e.code !== 'ENOENT') console.warn(`⚠ rename: ${e.message}`); }
 
   try {
     const prof = await ig(USER, { fields: 'followers_count,username' });

@@ -9,6 +9,9 @@ Stavy: **NASAZENO** (běží ve hře) · **SCHVÁLENO** (domluveno, zatím nepos
 ---
 
 
+## 2026-12-28 · Změna jména na Instagramu (NASAZENO)
+- Příkaz `{ id, cmd: 'rename', handle: staré, to: nové }` v `data/commands.json` (`engine/rename.js`): voják, deník, stužka, hvězda, pes, družstvo, jizvy i zabití zůstanou, změní se handle všude ve stavu a v účtu na webu (Firestore `claims`). Komentáře se párují podle čísla účtu. Starý odkaz `?s=staré` vede na nové jméno. Psané texty v denících a novinách se nepřepisují.
+
 ## 2026-12-28 (večer) · REVIZE VŠECH DENÍKŮ: oba lidé píší totéž (NASAZENO, zadal uživatel)
 - **Proč se to vracelo:** testy četly každý deník zvlášť (nevyplněné proměnné, slova). Nikdo neporovnal deník útočníka, oběti a medika mezi sebou a s tím, co se opravdu stalo. Hlášení se opravovala po jednom.
 - **Kontrola:** engine při `ctx.facts` zapisuje skutečnost (zranění, smrt, ošetření, zničený tank) a `engine/diary-audit.js` s ní porovná deníky všech. `node tools/audit-diaries.mjs [první] [dní] [ukázek] [sample]` = kopie živého stavu, raid / plyn / drát / klid; `STRESS=1` = sestřelení piloti a zničené tanky každý den. Je i v `npm test` („deníky sedí“).

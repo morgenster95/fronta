@@ -2,7 +2,7 @@
 
 import { silentTick, truceTickPhase, truceWord, joinTruce, truceOut, truceFit, truceDiary } from './truce.js';
 import { weaponStories } from './weapon.js';
-import { palsFallen, leaveForSwitch, publicPals, PALS } from './pals.js';
+import { palsFallen, palsHeir, leaveForSwitch, publicPals, PALS } from './pals.js';
 import { PARTS, partFromText, pickPart } from './parts.js';
 import { promoteTick, leadText, menOf } from './ranks.js';
 import { showDay } from './day.js';
@@ -721,8 +721,9 @@ export function dailyTick(state, theme, story, ctx = {}) {
     if (s.status === 'fallen') {
       // nástupce z rodu: hned ve stejném vydání, kdy se hráč o smrti dozví (theme.heirDelay dní, výchozí 0)
       if (day - s.fallenDay >= (theme.heirDelay ?? 0)) {
-        palsFallen(state, s, day); // zeď padlých družstva (engine/pals.js); nástupce zdědí `pals` v heir()
+        const wall = palsFallen(state, s, day); // zeď padlých družstva (engine/pals.js); nástupce zdědí `pals` v heir()
         state.soldiers[i] = s = heir(s, day, theme, story, today);
+        if (wall) palsHeir(state, s); // 28. 12.: deník družstva ví, kdo místo padlého převzal
         noticeDeath(state, s);
         events.push({ type: 'heir', handle: s.handle, faction: s.faction, text: s.record.at(-1)[1] });
       }
@@ -941,6 +942,7 @@ export function buildPublic(state, theme) {
     ...(state.pals?.list?.length ? { pals: state.pals.list.map((q) => publicPals(q, state.day)) } : {}), // 19. 12.: družstva hráčů bez kódu a hashe (engine/pals.js)
     ...(theme.tanks?.enabled && theme.tanks.wishButton ? { tankWishOn: true } : {}), // 16. 12.: tlačítko „Request a tank seat“ na kartě (zapnout až po nasazení pravidel Firestore)
     ...(theme.tanks?.enabled ? { tanks: tanksPublic(state, theme) } : {}), // 16. 12.: tanky na mapě (dnešní nájezdový uzel, vraky); bez tanků se nic nepřidá
+    ...(state.renamed ? { renamed: state.renamed } : {}), // 28. 12.: staré IG jméno → nové (odkazy ?s=)
     third: state.third || null, // vrak třetí mocnosti (3. 12.): kouřící letadlo v zemi nikoho na mapě
     signups: theme.signupButtons ? { ...(state.raid?.open ? { RAID: state.raid.open.day } : {}), ...(state.wiring?.open ? { WIRE: state.wiring.open.day } : {}), ...(state.gas?.open ? { MASK: state.gas.open.day } : {}), ...(state.pilotCall ? { PILOT: state.day } : {}) } : {}, // vypnuto, dokud nejsou nasazená pravidla Firestore (theme.signupButtons); otevřené přihlášky (tlačítko na kartě, 4. 12.): druh → den otevření
     stances: !!(theme.stanceButtons && theme.battle?.stance), // záložka Orders na kartě (9. 12.): vypnuto, dokud nejsou nasazená pravidla Firestore s polem stance

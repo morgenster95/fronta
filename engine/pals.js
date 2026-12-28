@@ -169,6 +169,12 @@ export function palsFallen(state, dead, day) {
   return true;
 }
 
+// Nástupce převzal místo padlého: dopíše se k řádku o jeho smrti.
+export function palsHeir(state, s) {
+  const p = s?.pals ? findPals(state, s.pals) : null, last = p?.log.at(-1);
+  if (last) last[1] += ` ${s.name} took the place in the squad.`;
+}
+
 // Veřejný výpis pro web a sdílecí kartu (včetně platných pozvánek podle jmen: jména na frontě jsou veřejná).
 export const publicPals = (p, day = 0) => ({ id: p.id, name: p.name, faction: p.faction, open: p.open, leader: p.leader, emblem: p.emblem || defaultEmblem(p.id), members: [...p.members], invites: activeInvites(p, day), created: p.created, renamed: p.renamed, log: p.log.slice(-20), fallen: (p.fallen || []).slice(-40) });
 

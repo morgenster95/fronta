@@ -2435,3 +2435,15 @@ test('deníky sedí: útočník, oběť, medik, tank i pilot píší totéž (ra
   }
   assert.ok(wounds > 100 && treated > 20, `kontrola má co kontrolovat (${wounds} zranění, ${treated} ošetření)`);
 });
+
+test('změna IG jména: voják, družstvo, zásluhy i komentáře fungují dál pod novým jménem', async () => {
+  const { renameHandle } = await import('./rename.js'); const P = await import('./pals.js');
+  const s = emptyState(theme); enlist(s, 20, 'rn');
+  const [a, b] = s.soldiers.filter((x) => x.faction === 0); P.createPals(s, a.handle, 'Old Boys'); P.joinPals(s, b.handle, { id: a.pals });
+  const old = a.handle, rec = a.record; b.fallen = [{ name: 'X', day: 2, cause: { kind: 'shot', by: old } }]; b.marks = [{ p: 'arm', d: 2, by: old }]; b.record.push([2, `Shot by (@${old})`]); s.race = { ...(s.race || {}), killsFrom: { [old]: 3 } };
+  assert.equal(renameHandle(s, old, b.handle).reason, 'taken'); assert.equal(renameHandle(s, 'nobody', 'x').reason, 'nosoldier');
+  assert.equal(renameHandle(s, `@${old}`, 'Tomcatt.wav').ok, true);
+  assert.equal(a.handle, 'tomcatt.wav'); assert.equal(a.record, rec); assert.equal(P.findPals(s, a.pals).leader, 'tomcatt.wav'); assert.equal(b.fallen[0].cause.by, 'tomcatt.wav'); assert.equal(b.marks[0].by, 'tomcatt.wav'); assert.equal(s.race.killsFrom['tomcatt.wav'], 3);
+  assert.match(b.record.at(-1)[1], new RegExp(old)); assert.equal(buildPublic(s, theme).roster.renamed[old], 'tomcatt.wav');
+  const r = applyComment(s, { id: 'rn1', userId: a.id, username: 'tomcatt.wav', text: theme.factions[0].keyword, mediaId: 'm' }, theme, story, map); assert.notEqual(r?.type, 'enlisted'); assert.equal(s.soldiers.length, 20);
+});
