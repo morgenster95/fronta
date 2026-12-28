@@ -47,3 +47,32 @@ export function familyTree(lives) {
   }
   return out.reverse();
 }
+
+// Rozvržení (bez kreslení, testuje se v engine.test.js pro všechny tvary rodů): karty mají vždy stejnou velikost, nejvýš 3 vedle sebe,
+// v poslední řádce nikdy nezbude jedna osamocená karta (4 = 2+2, 7 = 3+2+2), každá řádka je vystředěná.
+export const TREE_W = 216;
+export function splitRow(n) {
+  const out = []; while (n > 0) { const k = n === 4 ? 2 : Math.min(3, n); out.push(k); n -= k; }
+  return out;
+}
+export function treeLayout(gens) {
+  const nodes = familyTree(gens).map((n) => ({ ...n, up: Math.min(3, n.up) })), me = gens.length - 1, rows = [], placed = [];
+  // tři a víc generací výš = jedna společná skupina „The Elders“
+  const CW = 58, STEP = 63, CH = 73, GAP = 9, HD = 14; // karta, rozteč, výška karty, mezera, nadpis generace
+  let y = 48;
+  for (const up of [...new Set(nodes.map((n) => n.up))].sort((a, b) => b - a)) {
+    const list = nodes.filter((n) => n.up === up && n.i !== me);
+    if (!list.length) continue;
+    rows.push({ up, y }); y += HD;
+    let k = 0;
+    for (const c of splitRow(list.length)) {
+      const x0 = Math.round(TREE_W / 2 - ((c - 1) * STEP + CW) / 2);
+      for (let q = 0; q < c; q++) placed.push({ ...list[k++], x: x0 + q * STEP, y, w: CW, h: CH });
+      y += CH + GAP;
+    }
+    y += 4;
+  }
+  const meBox = { i: me, x: 63, y: y + 6, w: 90, h: 104, me: true }, need = meBox.y + meBox.h + 44, GH = Math.max(270, need), shift = Math.floor((GH - need) / 2);
+  for (const p of placed) p.y += shift; for (const r of rows) r.y += shift; meBox.y += shift;
+  return { rows, placed, meBox, GH, me };
+}

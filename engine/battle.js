@@ -352,10 +352,12 @@ export function battleTick(state, theme, story, day, ctx = {}) {
     const cardsFound = [];
     const wk = RC.weather?.[state.weather] ?? 1;
     const TR = theme.tanks?.enabled ? theme.tanks.raid : null; // 28. 12.: tank s raidery (engine/tank.js tankRaid)
-    const nightTanks = TR && ro.tanks?.length ? tankRaid(state, theme, {
+    const nightRun = TR && ro.tanks?.length ? tankRaid(state, theme, {
       day, stats, X, short: (f) => short(theme, f), wound, ev, pool: (f) => state.soldiers.filter((s) => s.faction === f && able(s) && onGround(s) && !away.has(s.id)),
-      entry: (kind, s, vars = {}) => eventEntry(kind, s, day, theme, story, vars, today),
-    }, raiders) : [];
+      story, say: (tpl, s, vars = {}) => fill(tpl, soldierVars(s, theme, story, vars), rngFor(s.id, 'tanksay', day)), defIds: ro.defIds || [],
+      entry: (kind, s, vars = {}) => (story[kind]?.length ? eventEntry(kind, s, day, theme, story, vars, today) : null),
+    }, raiders) : { tanks: [], news: [] };
+    const nightTanks = nightRun.tanks;
     for (const s of raiders) {
       const cover = nightTanks.find((t) => t.f === s.faction && Math.abs(X(s) - t.x) <= TR.radius);
       const f = s.faction, e = 1 - f, r = res[f];
@@ -418,7 +420,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
       } else if (round === 0) r.empty++;
       }
       // cesta zpátky: světlice, kulomet, drát
-      const pHurt = Math.min(RC.maxHurt ?? 0.6, ((RC.hurt ?? 0.25) + (RC.hurtPerMG || 0) * mgs) * (RR.hurt ?? 1) * (raidLed[f] ? 1 - (cfg.ranks?.raidLead || 0) : 1) * (cover ? TR.hurt : 1));
+      const pHurt = Math.min(RC.maxHurt ?? 0.6, ((RC.hurt ?? 0.25) + (RC.hurtPerMG || 0) * mgs) * (RR.hurt ?? 1) * (raidLed[f] ? 1 - (cfg.ranks?.raidLead || 0) : 1) * (cover && !cover.dead ? TR.hurt : 1)); // zničený tank už cestu zpět nekryje
       const rr = rngFor(theme.id, s.id, 'raidBack', day);
       if (!repelled && rr() < pHurt) {
         if (!won) ev(s, 'raid', eventEntry('nightRaidInside', s, day, theme, story, { side: short(theme, e) }, today)); // co se stalo v zákopu, když raider nikoho nezasáhl (5. 12., hráč)
@@ -435,7 +437,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
         patched[f]++;
         ev(s, 'raid', eventEntry('stormPatch', s, day, theme, story, {}, today));
       }
-      if (cover && !s.wound) ev(s, 'raid', eventEntry('tankRaidCover', s, day, theme, story, { target: cover.name }, today));
+      if (cover && !cover.dead && !s.wound) ev(s, 'raid', eventEntry('tankRaidCover', s, day, theme, story, { target: cover.name }, today));
       const card = findCard(state, theme, s, 'raid', day);
       if (card) cardsFound.push(card);
     }
@@ -460,9 +462,10 @@ export function battleTick(state, theme, story, day, ctx = {}) {
       const home = theme.factions.map((_, f) => f).filter((f) => !res[f].n);
       out.news.push({
         day, kind: 'raid', h: RC.newsHead || 'Night raid',
-        text: parts.join(' ') + (ro.attacker != null ? ` ${ro.defIds?.length || 0} ${nm(1 - ro.attacker)} ${(ro.defIds?.length || 0) === 1 ? 'man' : 'men'} had signed up to hold the trench, and ${res[1 - ro.attacker].repelled} ${res[1 - ro.attacker].repelled === 1 ? 'raider was' : 'raiders were'} thrown back at the parapet.` : '') + (home.length === 1 && ro.attacker == null ? ` The ${nm(home[0])} sent nobody over and waited behind the parapet.` : '') + nightTanks.map((t) => ` ${t.name} rolled out with the ${nm(t.f)} raiders${t.kills ? ` and killed ${t.kills}` : ''}${t.hit ? '. A bundle of grenades hit it on the way' : ''}.`).join('') + cardsNewsLine(theme, cardsFound),
+        text: parts.join(' ') + (ro.attacker != null ? ` ${ro.defIds?.length || 0} ${nm(1 - ro.attacker)} ${(ro.defIds?.length || 0) === 1 ? 'man' : 'men'} had signed up to hold the trench, and ${res[1 - ro.attacker].repelled} ${res[1 - ro.attacker].repelled === 1 ? 'raider was' : 'raiders were'} thrown back at the parapet.` : '') + (home.length === 1 && ro.attacker == null ? ` The ${nm(home[0])} sent nobody over and waited behind the parapet.` : '') + nightTanks.map((t) => ` ${t.name} rolled out with the ${nm(t.f)} raiders${t.kills ? ` and killed ${t.kills}` : ''}${t.dead ? '. It did not come back' : ''}.`).join('') + cardsNewsLine(theme, cardsFound),
         raid: res.map(({ best, ...x }) => x),
       });
+      out.news.push(...nightRun.news);
     }
     state.raid.nights = [...(state.raid.nights || []), { day, media: ro.media, ids: ro.ids.length, sides: res.map(({ best, ...x }) => x) }].slice(-60);
     state.raid.open = null;

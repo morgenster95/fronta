@@ -1,10 +1,10 @@
 // Rodokmen rodu (28. 12.): jeden obrázek pro stránku „House of …“ i ke sdílení. Pixelová vrstva 216 px široká ×5, text ostrý v plném rozlišení.
 // Nahoře nejstarší generace, dole dnešní voják; u každého je napsáno, kým byl dnešnímu vojákovi (engine/family.js familyTree). Nikdo se nevymýšlí.
-import { familyTree } from '../../engine/family.js';
+import { treeLayout, TREE_W as GW } from '../../engine/family.js';
 import { loadImage } from './assets.js';
 import { dayNo } from './day.js';
 
-const GW = 216, K = 5, W = GW * K;
+const K = 5, W = GW * K;
 const C = { ink: '#0e0d0c', dark: '#1c1a17', paper: '#c4b08a', paper2: '#b39d76', paper3: '#9a845f', card: '#e3d9c3', photo: '#8f8468', photoD: '#6d6552', bark: '#4a3524', barkL: '#6b4a2a', barkD: '#2e2118', leaf: '#545639', leafL: '#7a7c45', leafD: '#3a3d28', gold: '#d98f3f', rust: '#7e3b2a', bone: '#a39782', white: '#e3d9c3' };
 const B4 = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
 const bay = (x, y) => (B4[(y & 3) * 4 + (x & 3)] + 0.5) / 16;
@@ -15,29 +15,7 @@ const HEAD = (up, first) => (up >= 3 ? 'THE ELDERS' : up === 2 ? "GRANDFATHER'S 
 // Vrací { canvas, spots: [{ i, x, y, w, h }] v podílech obrázku (klikací místa) }
 export async function drawFamilyTree({ gens, family, factionName, faction, site, sprite }) {
   await Promise.all([document.fonts.load("40px 'Silkscreen'"), document.fonts.load("40px 'VT323'")]).catch(() => {});
-  const nodes = familyTree(gens), me = gens.length - 1, mine = gens[me];
-  const rows = [];
-  for (const up of [...new Set(nodes.map((n) => n.up))].sort((a, b) => b - a)) {
-    const list = nodes.filter((n) => n.up === up && n.i !== me);
-    if (!list.length) continue;
-    const per = list.length > 6 || list.length === 4 ? 4 : 3;
-    const lines = []; for (let k = 0; k < list.length; k += per) lines.push(list.slice(k, k + per));
-    rows.push({ up, per, lines });
-  }
-  const CH = 66, GAP = 10, HD = 14; // výška karty, mezera, nadpis řady
-  let y = 48; const placed = [];
-  for (const r of rows) {
-    r.y = y; y += HD;
-    for (const l of r.lines) {
-      const cw = r.per === 4 ? 45 : 58, step = r.per === 4 ? 47 : 63, x0 = Math.round(GW / 2 - ((l.length - 1) * step + cw) / 2);
-      l.forEach((n, k) => placed.push({ ...n, x: x0 + k * step, y, w: cw, h: CH }));
-      y += CH + GAP;
-    }
-    y += 4;
-  }
-  const meBox = { i: me, x: 63, y: y + 6, w: 90, h: 104, me: true };
-  const need = meBox.y + meBox.h + 44, GH = Math.max(270, need), shift = Math.floor((GH - need) / 2);
-  for (const p of placed) p.y += shift; for (const r of rows) r.y += shift; meBox.y += shift;
+  const { rows, placed, meBox, GH, me } = treeLayout(gens), mine = gens[me];
 
   const px = Object.assign(document.createElement('canvas'), { width: GW, height: GH }), p = px.getContext('2d');
   p.imageSmoothingEnabled = false;
@@ -100,11 +78,12 @@ export async function drawFamilyTree({ gens, family, factionName, faction, site,
   }
   for (const n of placed) {
     const g = gens[n.i], cx = (n.x + n.w / 2) * K, mw = n.w * K - 16;
-    T(g.first, cx, (n.y + 39) * K, 48, C.dark, 'VT323', mw);
-    T((n.kin || 'kin').toUpperCase(), cx, (n.y + 48.4) * K, 30, C.rust, 'Silkscreen', mw);
-    T(`DAY ${Math.max(1, dayNo(g.enlisted))}–${dayNo(g.day)}`, cx, (n.y + 55) * K, 36, '#4a4f3a', 'VT323', mw);
+    T(g.first, cx, (n.y + 38.5) * K, 54, C.dark, 'VT323', mw);
+    const kin = (n.kin || 'kin').toUpperCase(), two = kin.includes("'S ") ? kin.split(' ') : [kin]; // dlouhý popisek na dva řádky, ať je čitelný i na malém mobilu
+    two.forEach((q, i) => T(q, cx, (n.y + (two.length > 1 ? 49 + i * 5.8 : 51.5)) * K, 30, C.rust, 'Silkscreen', mw));
+    T(`DAY ${Math.max(1, dayNo(g.enlisted))}–${dayNo(g.day)}`, cx, (n.y + 61.5) * K, 42, '#4a4f3a', 'VT323', mw);
   }
-  { const cx = W / 2, mw = meBox.w * K - 20; T(mine.name || mine.first, cx, (meBox.y + 71) * K, 58, C.dark, 'VT323', mw); T(mine.alive ? 'SERVING TODAY' : 'FELL AT THE FRONT', cx, (meBox.y + 83) * K, 34, C.rust, 'Silkscreen', mw); T(`AT THE FRONT SINCE DAY ${Math.max(1, dayNo(mine.enlisted))}`, cx, (meBox.y + 92) * K, 38, '#4a4f3a', 'VT323', mw); }
+  { const cx = W / 2, mw = meBox.w * K - 20; const full = mine.name || mine.first; T(full.length > 24 ? full.replace(/ ".*?"/, '') : full, cx, (meBox.y + 71) * K, 58, C.dark, 'VT323', mw); T(mine.alive ? 'SERVING TODAY' : 'FELL AT THE FRONT', cx, (meBox.y + 83) * K, 34, C.rust, 'Silkscreen', mw); T(`AT THE FRONT SINCE DAY ${Math.max(1, dayNo(mine.enlisted))}`, cx, (meBox.y + 92) * K, 38, '#4a4f3a', 'VT323', mw); }
   T(site.toUpperCase(), W / 2, (GH - 29) * K, 40, C.dark, 'Silkscreen');
   return { canvas, spots: all.map((n) => ({ i: n.i, x: n.x / GW, y: n.y / GH, w: n.w / GW, h: n.h / GH })) };
 }

@@ -1,19 +1,40 @@
-// Tank na nočním raidu (28. 12.): stejný raid nanečisto s tankem a bez něj, na kopii skutečného stavu. Nic neukládá.   node tools/sim-raid-tank.mjs [běhů=12] [raiderů na stranu=150] [první běh=0]
+// Tank na nočním raidu (28. 12.): přihlášky skutečnými komentáři (RAID, TANK, DEFEND) na kopii stavu, pak denní tah; stejný raid s tankem a bez něj + kontroly pravidel. Nic neukládá.
+//   node tools/sim-raid-tank.mjs [běhů=4] [raiderů=150] [první běh=0] [oba|0|1 = kdo útočí]
 import { loadTheme, stateFromGit } from './lib.mjs';
-import { dailyTick } from '../engine/roster.js';
-const { theme, story } = loadTheme(), base = stateFromGit('origin/main'), RUNS = Number(process.argv[2] || 12), N = Number(process.argv[3] || 150), R0 = Number(process.argv[4] || 0);
-const A = { bez: [], s: [] }; let bad = 0; const ex = new Map();
+import { dailyTick, applyComment } from '../engine/roster.js';
+import { openRaid } from '../engine/nightraid.js';
+const { theme, story } = loadTheme(), base = stateFromGit('origin/main'), [RUNS, NR, R0] = [2, 3, 4].map((i, k) => Number(process.argv[i] || [4, 150, 0][k])), WHO = process.argv[5] || 'oba';
+const sums = { bez: [], s: [] }, bad = [], ex = new Map(), T = { out: 0, dead: 0, kills: 0, crewDead: 0, crewHurt: 0, cov: 0, throwers: 0 };
+const sides = WHO === 'oba' ? [0, 1] : [Number(WHO)];
 for (let r = R0; r < R0 + RUNS; r++) for (const mode of ['bez', 's']) {
-  const s = structuredClone(base); for (const x of s.soldiers) x.id = `${x.id}#${r}`; for (const t of s.tanks) for (const c of t.crew || []) if (c?.id) c.id = `${c.id}#${r}`;
-  const fit = (f) => s.soldiers.filter((x) => x.faction === f && x.status === 'active' && !x.wound && !['tanker', 'pilot', 'officer'].includes(x.archetype)).sort((a, b) => (a.id < b.id ? -1 : 1)).filter((_, i) => i % 5 === r % 5).slice(0, N);
-  const pick = (f) => s.tanks.filter((t) => t.f === f && t.st === 'active')[r % Math.max(1, s.tanks.filter((t) => t.f === f && t.st === 'active').length)];
-  s.raid = { ...s.raid, open: { day: s.day, media: 'sim', ids: [0, 1].flatMap((f) => fit(f).map((x) => x.id)), ...(mode === 's' ? { tanks: [0, 1].map((f) => ({ f, id: pick(f)?.id })) } : {}) } };
-  const len = new Map(s.soldiers.map((x) => [x.id, x.record.length])), rec = new Set(s.soldiers.map((x) => x.id));
+  const s = structuredClone(base); s.tanks = structuredClone(base.tanks);
+  openRaid(s, 'sim', s.day, WHO === 'oba' ? null : { attacker: Number(WHO) }); s.day; const say = (x, text) => applyComment(s, { id: `sim-${r}-${x.id}-${text}`, userId: x.id, username: x.handle, text, mediaId: 'sim' }, theme, story, null)?.reason;
+  const fit = (f) => s.soldiers.filter((x) => x.faction === f && x.status === 'active' && !x.wound && !['tanker', 'pilot'].includes(x.archetype)).filter((_, i) => i % 7 === r % 7).slice(0, NR);
+  for (const f of sides) for (const x of fit(f)) { const q = say(x, 'RAID'); if (q !== 'ok') bad.push(`RAID → ${q}`); }
+  if (WHO !== 'oba') for (const x of fit(1 - WHO).slice(0, 80)) say(x, 'DEFEND');
+  if (mode === 's') for (const f of [0, 1]) {
+    const cmds = s.soldiers.filter((x) => x.archetype === 'tanker' && x.faction === f && x.tank?.pos === 'commander' && x.status === 'active' && !x.wound), oth = s.soldiers.find((x) => x.archetype === 'tanker' && x.faction === f && x.tank?.pos !== 'commander' && x.status === 'active' && !x.wound);
+    const got = cmds.map((_, i) => cmds[(i + r) % cmds.length]).map((x) => say(x, r % 2 ? 'TANK' : 'raid')), o = oth && say(oth, 'TANK');
+    if (sides.includes(f)) { if (cmds.length && got.filter((x) => x === 'tankOk').length !== 1) bad.push(`tankOk ${got}`); if (oth && o !== 'tankCrew') bad.push(`osádka ${o}`); } else if (got.some((x) => x !== 'defendSide')) bad.push(`obránce ${got}`);
+    ex.set(`odpovědi ${f}`, `${got} | osádka: ${o}`);
+  }
+  const reg = new Set((s.raid.open.tanks || []).map((o) => o.id)), was = new Map(s.tanks.map((t) => [t.id, { ...t, crew: (t.crew || []).map((c) => c?.id).filter(Boolean) }])), day = s.day, ids = new Set(s.raid.open.ids);
+  const pre = new Map(s.soldiers.map((x) => [x.id, { len: x.record.length, fallen: (x.fallen || []).length, wounds: x.woundsTaken || 0 }]));
   dailyTick(s, { ...theme, id: `${theme.id}#${r}` }, story);
-  const n = s.raid.nights.at(-1).sides, st = s.battle.stats.at(-1).sides;
-  A[mode].push([0, 1].flatMap((f) => [n[f].n, n[f].kills, n[f].fell, n[f].hurt, (Object.values(st[f].deaths).filter(Number.isFinite).reduce((a, b) => a + b, 0))]).concat(s.tanks.filter((t) => t.nightDay === s.day - 1 || t.nightDay === s.day).length));
-  if (mode === 's') { for (const x of s.soldiers) if (rec.has(x.id)) for (const e of x.record.slice(len.get(x.id))) { if (/[{}]|undefined|NaN/.test(e[1])) { bad++; console.log('BAD', e[1]); } if (x.tank && !ex.has(x.tank.pos) && /raid|night|dark/i.test(e[1])) ex.set(x.tank.pos, `${x.name}: ${e[1]}`); } if (!r) console.log(JSON.stringify((s.chronicle.at(-1).blocks || s.chronicle.at(-1).news || []).filter((b) => /raid/i.test(b.h || '')).map((b) => b.text))); }
+  const n = s.raid.nights.at(-1).sides, st = s.battle.stats.at(-1).sides, D = s.chronicle.at(-1).day;
+  sums[mode].push([0, 1].flatMap((f) => [n[f].n, n[f].kills, n[f].fell, n[f].hurt, Object.values(st[f].deaths).filter(Number.isFinite).reduce((a, b) => a + b, 0)]));
+  if (mode === 'bez') continue;
+  for (const t of s.tanks) { const w = was.get(t.id); if (!w || !reg.has(t.id)) continue;
+    if (t.nightDay !== D) { bad.push(`${t.name} přihlášen, nejel`); continue; }
+    if (t.outDay === D) bad.push(`${t.name} jel v noci i ve dne`);
+    T.out++; T.kills += (t.kills || 0) - (w.kills || 0); if (t.st !== 'active') T.dead++;
+    const near = (x) => x && ids.has(x.id) && x.record.slice(pre.get(x.id).len).some((e) => e[1].includes(t.name));
+    T.cov += s.soldiers.filter(near).length;
+    for (const id of w.crew) { const x = s.soldiers.find((q) => q.id === id), p = pre.get(id); if ((x.fallen || []).length > p.fallen) T.crewDead++; else if ((x.woundsTaken || 0) > p.wounds) T.crewHurt++; const e = x.record.slice(p.len).map((q) => q[1]).join(' '); if (!e.includes(t.name)) bad.push(`${x.handle}: bez zápisu o tanku`); if (/is waiting|new tank|park/.test(e) && t.st !== 'active' && !/raid/.test(e)) ex.set('čekání', e); ex.set(`${t.kind} ${t.st} ${ex.size % 5}`, e.slice(0, 330)); }
+  }
+  for (const x of s.soldiers) { const p = pre.get(x.id); if (p) for (const e of x.record.slice(p.len)) { if (/[{}]|undefined|NaN|null/.test(e[1])) bad.push(e[1]); if (/bundle of grenades|threw|grenade/i.test(e[1]) && x.archetype !== 'tanker' && [...reg].some((id) => e[1].includes(was.get(id).name))) T.throwers++; } }
+  const N = (s.chronicle.at(-1).blocks || []).filter((b) => b.kind === 'raid' || b.kind === 'tank').map((b) => `${b.h}: ${b.text}`); ex.set(`noviny ${T.dead ? 'zničen' : 'ok'}`, N.join('\n     '));
 }
 const m = (a, i) => (a.reduce((x, y) => x + y[i], 0) / a.length).toFixed(1);
-for (const k of ['bez', 's']) console.log(k.padEnd(4), ['Heg', 'Con'].map((nm, f) => `${nm}: raiderů ${m(A[k], f * 5)}, zabili ${m(A[k], f * 5 + 1)}, nevrátilo se ${m(A[k], f * 5 + 2)}, raněno ${m(A[k], f * 5 + 3)}, padlých celkem za den ${m(A[k], f * 5 + 4)}`).join(' | '), 'tanků venku', m(A[k], 10));
-console.log('chybných textů', bad); for (const v of [...ex.values()].slice(0, 5)) console.log(' -', v);
+console.log(JSON.stringify({ WHO, RUNS, bez: sums.bez[0].map((_, i) => +m(sums.bez, i)), s: sums.s[0].map((_, i) => +m(sums.s, i)), T, bad: [...new Set(bad)].slice(0, 6) }));
+if (R0 === 0) for (const [k, v] of ex) console.log(` [${k}]`, v);

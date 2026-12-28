@@ -2381,3 +2381,14 @@ test('tank na nočním raidu (28. 12.): bere ho jen velitel, nejvýš jeden za s
   assert.equal(R.leaveRaid(st, S[0]), 'left');
   assert.equal(R.joinRaid(st, S[2]), 'tankOk');
 });
+
+test('rodokmen (28. 12.): rozvržení se vejde a karty se nepřekrývají pro každý tvar rodu, nikdy víc než 3 vedle sebe ani osamocená karta na konci', async () => {
+  const { treeLayout, splitRow, TREE_W } = await import('./family.js');
+  for (let n = 1; n < 40; n++) { const l = splitRow(n); assert.equal(l.reduce((a, b) => a + b, 0), n); assert.ok(l.every((k) => k <= 3 && (k > 1 || n === 1))); }
+  const R = ['brother', 'father', 'uncle', 'cousin'];
+  for (let len = 1; len < 22; len++) for (let k = 0; k < 60; k++) {
+    const { placed, meBox, GH } = treeLayout(Array.from({ length: len }, (_, i) => ({ relation: R[(k * 7 + i * (k % 5 + 1)) % 4] }))), B = [...placed, meBox];
+    assert.equal(placed.length, len - 1);
+    B.forEach((a, i) => { assert.ok(a.x >= 10 && a.x + a.w <= TREE_W - 10 && a.y >= 48 && a.y + a.h < GH - 34); for (const b of B.slice(i + 1)) assert.ok(a.x + a.w <= b.x || b.x + b.w <= a.x || a.y + a.h <= b.y || b.y + b.h <= a.y); });
+  }
+});
