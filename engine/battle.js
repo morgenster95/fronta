@@ -22,7 +22,7 @@ import { assignSquads, leadMap, groupLed } from './ranks.js';
 import { helpWork, mendRepair, drillXp, signalWeight } from './stance.js';
 const sigW = (theme, list) => list.reduce((a, x) => a + signalWeight(theme, x), 0); // počet spojařů vážený postojem MEND
 import { rngFor } from './rng.js';
-import { eventEntry } from './story.js';
+import { eventEntry, fill, soldierVars } from './story.js';
 import { activeBarrage, activeObservation } from './race.js';
 import { orderStretchers, orderMedics, orderGuns, orderBarrage, orderTank } from './orders.js';
 import { silentTick } from './truce.js';
@@ -634,6 +634,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
     const tk = tankDay(state, theme, {
       day, stats, X, short: (f) => short(theme, f), wound, ev,
       pool: (f) => state.soldiers.filter((s) => s.faction === f && able(s) && onGround(s)),
+      story, say: (tpl, s, vars = {}) => fill(tpl, soldierVars(s, theme, story, vars), rngFor(s.id, 'tanksay', day)), // příhody dvojic z osádky
       entry: (kind, s, vars = {}) => (story[kind]?.length ? eventEntry(kind, s, day, theme, story, vars, today) : null),
     });
     out.news.push(...tk.news);

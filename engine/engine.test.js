@@ -1919,7 +1919,7 @@ test('tanky: posádky – 8 míst v Eisenwurmu, 2 v Alderu; los TANK má předno
     for (const [id, h] of before) { const x = s.soldiers.find((y) => y.id === id); if (x?.archetype === 'tanker' && (x.hits || 0) > h) shotAsTanker++; }
   }
   const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const tankTpl = Object.keys(story).filter((k) => /^tank(Crew|er)/.test(k)).flatMap((k) => story[k].map((tpl) => new RegExp(esc(tpl).replace(/\\\{[a-zA-Z]+\\\}/g, '.+?'))));
+  const tankTpl = Object.keys(story).filter((k) => /^tank(Crew|er)/.test(k)).concat('tankTogetherH', 'tankTogetherL').flatMap((k) => story[k].flatMap((x) => (typeof x === 'string' ? [x] : [x.a, x.b])).map((tpl) => new RegExp(esc(tpl).replace(/\\\{[a-zA-Z]+\\\}/g, '.+?'))));
   const crew = s.soldiers.filter((x) => x.archetype === 'tanker' && x.status !== 'fallen');
   assert.ok(crew.length > 0);
   for (const x of crew) {
@@ -2308,4 +2308,47 @@ test('muži velitele na kartě (28. 12.): corporal své družstvo, sergeant veli
   assert.deepEqual(menOf(l[0], by), ['a']);
   assert.deepEqual(menOf(l[4], by), ['c', 'lc']);
   assert.deepEqual(menOf(l[1], by), []);
+});
+
+test('tanky (28. 12.): příhodu osádky mají oba ve stejný den, skutečné zásahy se dostanou do deníku, přeživší znají padlé z osádky', async () => {
+  const T = await import('./tank.js');
+  const { fill, soldierVars, eventEntry } = await import('./story.js');
+  const th = structuredClone(theme);
+  th.tanks.enabled = true; Object.assign(th.tanks.sides[0], { n: 1 }); Object.assign(th.tanks.sides[1], { n: 1 });
+  const s = emptyState(th);
+  for (let i = 0; i < 80; i++) applyComment(s, { id: `ct${i}`, userId: `ct${i}`, username: `ct${i}`, text: i % 2 ? 'CONCORD' : 'HEGEMONY' }, th, story, map);
+  T.ensureTanks(s, th, 1); await applyAllTanks(s, th); T.fillCrews(s, th, 1, null, story);
+  const run = (day, kinds) => {
+    Object.assign(th.tanks.kinds.heavy, kinds); const log = new Map();
+    T.tankDay(s, th, { day, story, stats: [{}, {}], X: () => 1600, short: (f) => (f ? 'Concord' : 'Hegemony'), pool: (f) => s.soldiers.filter((x) => x.faction === f && x.archetype !== 'tanker').map((x) => Object.assign(x, { line: 'front' })),
+      wound: (x, sev, extra) => { if (extra.crew && extra.outright) (log.dead ??= []).push(x); }, ev: (x, _, t) => log.set(x.handle, t),
+      say: (tpl, x, v) => fill(tpl, soldierVars(x, th, story, v), () => 0), entry: (k, x, v = {}) => (story[k]?.length ? eventEntry(k, x, day, th, story, v) : null) });
+    return log;
+  };
+  const crew = () => s.tanks.find((t) => t.kind === 'heavy').crew.map((c) => c.handle);
+  const a = run(1, { pShell: 1, shellMin: 1, shellMax: 1, pClose: 0, pStuck: 0, pTank: 0 });
+  const mine = crew(), linked = mine.filter((h) => mine.some((o) => o !== h && a.get(h)?.includes(`(@${o})`)));
+  assert.equal(linked.length, 2, 'jedna příhoda = dva zápisy');
+  assert.ok(linked.every((h) => a.get(h).includes(`(@${linked.find((o) => o !== h)})`)), 'odkazují na sebe navzájem');
+  assert.ok(mine.every((h) => a.get(h)), 'zápis má celá osádka');
+  assert.ok(![...a.values()].some((t) => /[{}]|undefined/.test(t)));
+  th.tanks.crewFate.heavy = { killed: 0.3, wounded: 0.3 };
+  let b; for (let d = 5; d < 40 && !(b?.dead?.length && b.dead.length <= 3); d++) { const t = s.tanks.find((x) => x.kind === 'heavy'); Object.assign(t, { st: 'active', I: 50, age: 9 }); b = run(d, { pShell: 1, shellMin: 900, shellMax: 900 }); }
+  assert.ok(b.dead?.length);
+  const out = crew().filter((h) => !b.dead.some((x) => x.handle === h));
+  assert.ok(out.length && out.every((h) => b.dead.every((x) => b.get(h).includes(`@${x.handle}`))), 'přeživší mají v zápisu jména padlých');
+});
+
+test('rodokmen (28. 12.): příbuzní na sebe navazují (nejvýš 1 generace dolů, 6 bratrů v řadě)', async () => {
+  const F = await import('./family.js');
+  let seed = 7; const rand = () => ((seed = (seed * 48271) % 2147483647) / 2147483647);
+  let bro = 0, all = 0;
+  for (let h = 0; h < 400; h++) {
+    const rel = [];
+    for (let i = 0; i < 16; i++) rel.push(F.pickRelation(rand, rel));
+    assert.ok(rel.filter((r) => r === 'father' || r === 'uncle').length <= 1);
+    assert.ok(!/B{6}/.test(rel.map((r) => (/brother/.test(r) ? 'B' : 'x')).join('')));
+    bro += rel.filter((r) => /brother/.test(r)).length; all += rel.length;
+  }
+  assert.ok(bro / all > 0.5, 'hlavně bratři');
 });

@@ -1,3 +1,4 @@
+import { INVERSE } from './family.js';
 // Rod hráče: odznaky rodu (zůstávají v rodu napříč generacemi) a oznámení o smrti pro bota.
 // Odznaky se udělují jednou a nikdy se neberou (s.houseBadges). Definice v theme.house.badges:
 //   { id, name, desc, gens?: n (rod má aspoň n generací), days?: n (některý člen přežil n dní v kuse),
@@ -77,7 +78,7 @@ export function noticeDeath(state, heir) {
 }
 
 // vztah: předchůdce byl pro nástupce „relation“ (his uncle X never came home) → nástupce je pro předchůdce:
-export const INVERSE = { brother: 'brother', 'older brother': 'younger brother', father: 'son', uncle: 'nephew', cousin: 'cousin' };
+export { INVERSE };
 
 export function deathReply(n, theme, site) {
   const dayNo = n.day + (theme?.dayShift ?? 0);

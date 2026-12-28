@@ -462,6 +462,15 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
       const cur = L[i]?.xp ?? 0, frac = nx ? Math.max(0, Math.min(1, ((rec.xp || 0) - cur) / (nx.xp - cur))) : 1;
       fam.push(`\u2605 Experience: <b>${esc(rec.level)}</b> \u00b7 ${rec.xp || 0} XP${nx ? ` (next: ${esc(nx.name)} at ${nx.xp})` : ' (top rank)'}<canvas class="xpbar" width="92" height="9" data-f="${frac}"></canvas>`);
     }
+    { // 28. 12.: tankista vidí na kartě svůj tank, spolubojovníky z osádky (odkazy na jejich karty) a zabití z tanku
+      const t = (roster.tanks?.tanks || []).find((x) => (x.crew || []).some((c) => c?.h === s.handle));
+      if (t && s.status !== 4) {
+        const me = t.crew.find((c) => c?.h === s.handle);
+        const mates = t.crew.filter((c) => c?.h && c.h !== s.handle).map((c) => { const m = byHandle.get(c.h); return m ? `${SEAT[c.pos] || c.pos}: <a href="?s=${esc(c.h)}" data-h="${esc(c.h)}">${esc(m.name || '@' + c.h)}</a>` : ''; }).filter(Boolean);
+        fam.push(`<span class="medal">${SEAT[me.pos] || me.pos} of ${esc(t.name)}</span> ${esc(tankLine(t))}${mates.length ? `<br><span class="muted">Crew</span> ${mates.join(' \u00b7 ')}` : ''}`);
+      }
+    }
+    if (rec.tankKills > 0) fam.push(`\u2316 Tank kills: <b>${rec.tankKills}</b> (enemy soldiers killed from inside a tank, same count as the ARMOUR board)`);
     if (rec.kills > 0) fam.push(`\u2316 Kills: <b>${rec.kills}</b> (enemy soldiers shot in this life, same count as the KILLS board)`);
     if (rec.shots) fam.push(`Shots fired: <b>${rec.shots[0]}</b> \u00b7 on target: <b>${rec.shots[1]}</b> (counted from ${dayLabel(Math.max(rec.shots[2], rec.enlisted))})`);
     for (const m of s.medals || []) {
@@ -487,6 +496,7 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
     $('card-scars').innerHTML = scarsHtml(rec.marks, { esc, dayLabel, nameOf: (h) => byHandle.get(h)?.name, has: (h) => byHandle.has(h), nemesis: rec.nemesis, revenges: rec.revenges });
     for (const a of $('card-scars').querySelectorAll('a[data-h]')) a.onclick = (e) => { e.preventDefault(); const sd = byHandle.get(a.dataset.h); if (sd) openSoldier(sd); };
     $('card-family').innerHTML = fam.join('<br>');
+    for (const a of $('card-family').querySelectorAll('a[data-h]')) a.onclick = (e) => { e.preventDefault(); const sd = byHandle.get(a.dataset.h); if (sd) openSoldier(sd); };
     for (const c of $('card-family').querySelectorAll('canvas.xpbar')) drawXpBar(c, Number(c.dataset.f));
     for (const c of $('card-family').querySelectorAll('canvas.weapon-cv')) if (rec.weapon) drawWeapon(c, s.faction, rec.weapon.variant, rec.weapon.kills).catch(() => {});
     $('card-kit').innerHTML = cardRows(theme, rec, s.handle, s.faction); // medaile podpory a kartičky (web/src/keepsakes.js)
@@ -926,6 +936,10 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
   }
   // 17. 12.: klepnutí na tank ukáže jeho posádku (místa podle theme.tanks.crew, voják = odkaz na jeho kartu)
   const SEAT = { commander: 'Commander', driver: 'Driver', frontGunner: 'Front gunner', leftGunner: 'Left gunner', rightGunner: 'Right gunner', loader: 'Loader', loader2: 'Loader', mechanic: 'Mechanic' };
+  function tankLine(t) { // stav tanku jednou větou: výjezdy, zabití celé osádky, stav pancíře
+    const st = t.st === 'wreck' ? 'knocked out, a new tank is on the way' : t.st === 'wait' ? 'waiting in the tank park' : `steel at ${t.hp}%`;
+    return [t.trips ? `${t.trips} ${t.trips === 1 ? 'trip' : 'trips'} to the front` : '', t.kills ? `${t.kills} killed by the whole crew` : '', st].filter(Boolean).join(' \u00b7 ');
+  }
   function openTank(t) {
     const f = theme.factions[t.f];
     const rows = (t.crew || []).map((c, i) => {
@@ -934,8 +948,7 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
       const who = sd ? `<a href="#" data-h="${esc(sd.handle)}">${esc(sd.name || '@' + sd.handle)}</a> <span class="muted">@${esc(sd.handle)}</span>` : c?.h ? `<span class="muted">@${esc(c.h)}</span>` : c ? '<span class="muted">a soldier without a name</span>' : '<span class="muted">empty seat</span>';
       return `<li><b>${SEAT[pos] || pos}</b> ${who}</li>`;
     }).join('');
-    const state = t.st === 'wreck' ? 'Wrecked, waiting for a replacement' : t.st === 'wait' ? 'Waiting in the tank park' : `Integrity ${t.hp}%`;
-    $('tank-body').innerHTML = `<h3 style="margin:0 0 4px">${esc(t.name)}</h3><div class="muted" style="margin-bottom:8px">${esc(f.name)} · ${esc(state)}</div><ul class="tank-crew" style="list-style:none;padding:0;margin:0;display:grid;gap:6px">${rows}</ul><p class="muted" style="margin-top:10px">Tank seats open when a crewman falls. Ask for one on your soldier card.</p>`;
+    $('tank-body').innerHTML = `<h3 style="margin:0 0 4px">${esc(t.name)}</h3><div class="muted" style="margin-bottom:8px">${esc(f.name)} · ${esc(tankLine(t))}</div><ul class="tank-crew" style="list-style:none;padding:0;margin:0;display:grid;gap:6px">${rows}</ul><p class="muted" style="margin-top:10px">Tank seats open when a crewman falls. Ask for one on your soldier card.</p>`;
     for (const a of $('tank-body').querySelectorAll('a[data-h]')) a.onclick = (e) => { e.preventDefault(); const sd = byHandle.get(a.dataset.h); if (sd) openSoldier(sd); };
     show('tankcard');
   }

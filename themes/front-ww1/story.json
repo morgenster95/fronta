@@ -2322,9 +2322,9 @@
   "heir": [
     "{name} came to the front because {his} {relation} {prevName} never came home. {He} carries {item}.",
     "The papers say {name}. The sergeant says {he} has {his} {relation}'s eyes. {prevName}'s eyes. Nobody in {sector} argues.",
-    "A letter came with {name}: \"I am {prevName}'s {relation}. I have come to finish what {he} started.\" Nobody had the heart to tell {him} it never finishes.",
+    "A letter came with {name}: \"I am {prevName}'s {kin}. I have come to finish what {he} started.\" Nobody had the heart to tell {him} it never finishes.",
     "{name} took the same post at {sector} where {prevName} stood. {He} found {his} {relation}'s initials carved in the wall and put {his} own beneath them.",
-    "The House of {family} sent another. {name}, {relation} of {prevName}, arrived with the same eyes and the same stubborn silence.",
+    "The House of {family} sent another. {name}, {kin} of {prevName}, arrived with the same eyes and the same stubborn silence.",
     "{name} arrived carrying the family name of {prevName}. The corporal asked how to pronounce {his} first name, and waited for the answer.",
     "The House of {family} sent {name} after {prevName}. This time the family packed two pairs of spare socks.",
     "{name} asked about {prevName} on arriving at {sector}. The first story concerned a stolen breakfast. {He} asked for another.",
@@ -2336,7 +2336,7 @@
     "{name} stepped off the supply truck with {item} and a note from the family. The note said only: look after {prevName}'s post.",
     "The men at {sector} went quiet when {name} came in. {He} had the walk of {prevName}, and nobody said so.",
     "{name} was given {prevName}'s old spot in the dugout. {He} slept badly the first night and well the second.",
-    "The cook looked at {name} and said, \"You are {prevName}'s {relation}. Same ears.\" Then the cook gave {name} a double ration.",
+    "The cook looked at {name} and said, \"You are {prevName}'s {kin}. Same ears.\" Then the cook gave {name} a double ration.",
     "{name} came up the line with {item} wrapped in a scarf. The House of {family} had sent it to the front once before.",
     "A sergeant who remembered {prevName} shook {name}'s hand and held it a little too long.",
     "{name} wrote home on the first night: \"I am at {sector}. I have seen where {prevName} slept. It is a dry corner, at least.\"",
@@ -3248,165 +3248,193 @@
   "background": {
     "tradesByCity": {
       "Brenhold": [
-            "sailor",
-            "dockhand",
-            "rope maker",
-            "shipwright"
+        "sailor",
+        "dockhand",
+        "rope maker",
+        "shipwright"
       ],
       "Cinderfell": [
-            "steelworker",
-            "furnace man",
-            "foundry hand",
-            "crane driver"
+        "steelworker",
+        "furnace man",
+        "foundry hand",
+        "crane driver"
       ],
       "Hollenwerk": [
-            "machinist",
-            "railway signalman",
-            "factory hand",
-            "riveter"
+        "machinist",
+        "railway signalman",
+        "factory hand",
+        "riveter"
       ],
       "Kaltmark": [
-            "coal miner",
-            "pit pony driver",
-            "miner's boy",
-            "coke burner"
+        "coal miner",
+        "pit pony driver",
+        "miner's boy",
+        "coke burner"
       ],
       "Stahlberg": [
-            "gun founder",
-            "shell turner",
-            "gunsmith",
-            "range hand"
+        "gun founder",
+        "shell turner",
+        "gunsmith",
+        "range hand"
       ],
       "Eisenbruck": [
-            "shunter",
-            "railway porter",
-            "bridge keeper",
-            "signalman"
+        "shunter",
+        "railway porter",
+        "bridge keeper",
+        "signalman"
       ],
       "Kohlfeld": [
-            "chemist's assistant",
-            "powder mixer",
-            "boiler hand",
-            "surface miner"
+        "chemist's assistant",
+        "powder mixer",
+        "boiler hand",
+        "surface miner"
       ],
       "Valkenried": [
-            "watchmaker",
-            "clockmaker",
-            "lens grinder",
-            "dial maker"
+        "watchmaker",
+        "clockmaker",
+        "lens grinder",
+        "dial maker"
       ],
       "Rosthaven": [
-            "welder",
-            "shipwright",
-            "dock welder",
-            "boat caulker"
+        "welder",
+        "shipwright",
+        "dock welder",
+        "boat caulker"
       ],
       "Dornstein": [
-            "clerk",
-            "schoolteacher",
-            "map clerk",
-            "bugler"
+        "clerk",
+        "schoolteacher",
+        "map clerk",
+        "bugler"
       ],
       "Grimwald": [
-            "sawyer",
-            "lumberjack",
-            "paper mill hand",
-            "carpenter"
+        "sawyer",
+        "lumberjack",
+        "paper mill hand",
+        "carpenter"
       ],
       "Ostwall": [
-            "grain porter",
-            "railway guard",
-            "mill hand",
-            "cart driver"
+        "grain porter",
+        "railway guard",
+        "mill hand",
+        "cart driver"
       ],
       "Hardenberg": [
-            "drill clerk",
-            "bootmaker",
-            "stable hand",
-            "quartermaster's boy"
+        "drill clerk",
+        "bootmaker",
+        "stable hand",
+        "quartermaster's boy"
       ],
       "Aldermere": [
-            "dock clerk",
-            "tram conductor",
-            "printer's apprentice",
-            "harbour clerk"
+        "dock clerk",
+        "tram conductor",
+        "printer's apprentice",
+        "harbour clerk"
       ],
       "Fenwick": [
-            "sailor",
-            "ferryman",
-            "ship's cook",
-            "boatman"
+        "sailor",
+        "ferryman",
+        "ship's cook",
+        "boatman"
       ],
       "Saltmarsh": [
-            "dockhand",
-            "gun fitter",
-            "salt raker",
-            "harbour guard"
+        "dockhand",
+        "gun fitter",
+        "salt raker",
+        "harbour guard"
       ],
       "Oakhaven": [
-            "farmhand",
-            "grain dealer",
-            "postman",
-            "baker"
+        "farmhand",
+        "grain dealer",
+        "postman",
+        "baker"
       ],
       "Whitstead": [
-            "bank clerk",
-            "bookkeeper",
-            "customs clerk",
-            "ledger boy"
+        "bank clerk",
+        "bookkeeper",
+        "customs clerk",
+        "ledger boy"
       ],
       "Weybridge": [
-            "medical student",
-            "hospital orderly",
-            "wagon driver",
-            "dispensary boy"
+        "medical student",
+        "hospital orderly",
+        "wagon driver",
+        "dispensary boy"
       ],
       "Barrowport": [
-            "stevedore",
-            "crane hand",
-            "cargo hand",
-            "dock clerk"
+        "stevedore",
+        "crane hand",
+        "cargo hand",
+        "dock clerk"
       ],
       "Copperwick": [
-            "brass founder",
-            "telephone mechanic",
-            "lantern maker",
-            "tinsmith"
+        "brass founder",
+        "telephone mechanic",
+        "lantern maker",
+        "tinsmith"
       ],
       "Mirefield": [
-            "ditch digger",
-            "drainage man",
-            "peat cutter",
-            "farmhand"
+        "ditch digger",
+        "drainage man",
+        "peat cutter",
+        "farmhand"
       ],
       "Reedbrook": [
-            "weaver",
-            "tanner",
-            "tailor",
-            "dyer"
+        "weaver",
+        "tanner",
+        "tailor",
+        "dyer"
       ],
       "Bramwell": [
-            "miller",
-            "baker",
-            "cannery hand",
-            "biscuit baker"
+        "miller",
+        "baker",
+        "cannery hand",
+        "biscuit baker"
       ],
       "Gullreach": [
-            "fisherman",
-            "fish salter",
-            "net mender",
-            "lighthouse keeper"
+        "fisherman",
+        "fish salter",
+        "net mender",
+        "lighthouse keeper"
       ],
       "Larkspur": [
-            "fruit picker",
-            "vine grower",
-            "pear grower",
-            "cider maker"
+        "fruit picker",
+        "vine grower",
+        "pear grower",
+        "cider maker"
       ]
     },
     "homesByFaction": [
-      ["Brenhold", "Cinderfell", "Hollenwerk", "Kaltmark", "Stahlberg", "Eisenbruck", "Kohlfeld", "Valkenried", "Rosthaven", "Dornstein", "Grimwald", "Ostwall", "Hardenberg"],
-      ["Aldermere", "Fenwick", "Saltmarsh", "Oakhaven", "Whitstead", "Weybridge", "Barrowport", "Copperwick", "Mirefield", "Reedbrook", "Bramwell", "Gullreach", "Larkspur"]
+      [
+        "Brenhold",
+        "Cinderfell",
+        "Hollenwerk",
+        "Kaltmark",
+        "Stahlberg",
+        "Eisenbruck",
+        "Kohlfeld",
+        "Valkenried",
+        "Rosthaven",
+        "Dornstein",
+        "Grimwald",
+        "Ostwall",
+        "Hardenberg"
+      ],
+      [
+        "Aldermere",
+        "Fenwick",
+        "Saltmarsh",
+        "Oakhaven",
+        "Whitstead",
+        "Weybridge",
+        "Barrowport",
+        "Copperwick",
+        "Mirefield",
+        "Reedbrook",
+        "Bramwell",
+        "Gullreach",
+        "Larkspur"
+      ]
     ],
     "trades": [
       "baker",
@@ -4175,17 +4203,23 @@
     "Inside {target} the air was thick with smoke and fumes. {name} wrapped a wet rag around {his} face and kept loading.",
     "{name} worked the gears of {target} when the driver shouted for them, and loaded the guns when the driver did not.",
     "{name} burned {his} arm on the hot engine cover of {target} and kept working. There was no other way past it.",
-    "By evening the shell racks inside {target} were empty. {name} had carried every one of them to the guns."
+    "By evening the shell racks inside {target} were empty. {name} had carried every one of them to the guns.",
+    "{name} counted the shells in {target} by touch, because the lamp had gone out. {He} was off by one.",
+    "{name} learned to load the guns of {target} with {his} eyes shut. The smoke made sure of that.",
+    "A shell slipped out of {name}'s hands inside {target} and rolled to the engine. {He} got to it before anyone else noticed.",
+    "{name} put {his} shoulder to the big gear of {target} every time it had to turn. By evening the shoulder was purple."
   ],
   "tankCrewH_loader2": [
-    "{name} loaded shells into the guns of {target} all day. In the heat {his} hands blistered on the hot brass.",
-    "{name} worked the gears and passed shells inside {target}. Nobody could stand up straight, and nobody could hear a word.",
-    "{name} kept the guns of {target} fed. Each shell was heavy, and there were a lot of them.",
-    "{name} passed shells to the gunners of {target} on {his} knees, because there was no room to stand.",
-    "Inside {target} the air was thick with smoke and fumes. {name} wrapped a wet rag around {his} face and kept loading.",
-    "{name} worked the gears of {target} when the driver shouted for them, and loaded the guns when the driver did not.",
-    "{name} burned {his} arm on the hot engine cover of {target} and kept working. There was no other way past it.",
-    "By evening the shell racks inside {target} were empty. {name} had carried every one of them to the guns."
+    "{name} spent the day in the back of {target}, handing shells forward one after another. {He} saw nothing of the battle, only felt it.",
+    "{name} moved the gears of {target} by hand signal: one finger for slow, two for fast, a fist for stop.",
+    "Inside {target}, {name} stuffed cotton in {his} ears. It did not help. {His} head rang until midnight.",
+    "{name} threw the empty cases out of {target} through the little hatch, one by one, so nobody would slip on them.",
+    "{name} drank from the same water can as the machine gun in {target}. It tasted of oil. {He} drank it anyway.",
+    "It was so dark inside {target} that {name} found the shell racks by the burns on {his} own fingers.",
+    "{name} carried shells in {target} until {his} shirt was soaked, then took the shirt off and carried more.",
+    "A bullet came through a gap in the steel of {target} and stopped in a shell crate. {name} dug it out and put it in {his} pocket.",
+    "{name} sat on an empty crate in {target} on the way back and fell asleep, right next to the engine.",
+    "The gears of {target} screamed all day. {name} poured oil on them until the can was empty, then asked for another can."
   ],
   "tankCrewH_mechanic": [
     "{name} spent the day next to the engine in the middle of {target}. It was hotter than any summer. {name} drank all {his} water by noon.",
@@ -4195,7 +4229,11 @@
     "A fuel line in {target} started to leak. {name} wrapped it with a rag and wire and held it there for an hour.",
     "{name} poured water on the engine of {target} and steam filled the cabin. Nobody complained. Hot steam was better than a dead engine.",
     "Both chimneys of {target} smoked black all day. {name} said that was good. The engine was breathing.",
-    "{name} came out of {target} at dusk covered in oil from head to boots, and went straight back in to check the tracks."
+    "{name} came out of {target} at dusk covered in oil from head to boots, and went straight back in to check the tracks.",
+    "The needle on the engine of {target} went into the red before noon. {name} shut one chimney, then the other, and it came down slowly.",
+    "{name} fixed the engine of {target} with a piece of wire and a boot lace. It held all the way home.",
+    "{name} could tell every sound of {target} apart. Today there was a new one. {He} found the loose bolt just in time.",
+    "The oil in {target} was so hot it burned through {name}'s gloves. {He} changed gloves and went on."
   ],
   "tankCrewL_driver": [
     "{name} drove {target} from the bottom of the hull. A kick on the left shoulder meant left, a kick on the right meant right, and a kick in the back meant stop.",
@@ -4206,7 +4244,10 @@
     "{name} turned {target} so fast in the mud that the tail dragged a long furrow behind it. The commander kicked twice: good.",
     "The engine of {target} came from across the sea, and {name} talked to it like an old horse. It kept running all day.",
     "{name} drove {target} between two shell holes with a hand's width to spare on each side. {He} did not breathe until it was over.",
-    "{name} came back from the front with bruises on both shoulders from the commander's boots. {He} said it was a quiet day."
+    "{name} came back from the front with bruises on both shoulders from the commander's boots. {He} said it was a quiet day.",
+    "{name} drove {target} with a wet cloth over {his} mouth. The fumes collect on the floor, and the floor is where the driver sits.",
+    "Mud covered the slit in front of {name}. {He} drove {target} by the kicks alone until someone could wipe it clean.",
+    "{name} got {target} out of a soft spot by backing up onto the planks again. It took four tries."
   ],
   "tankCrewL_commander": [
     "{name} stood in the turret of {target}, turning it by hand, firing at the enemy trench and kicking the driver to steer.",
@@ -4217,7 +4258,10 @@
     "{name} turned the turret of {target} all the way round twice to watch the flanks. The side plates are thin, and {he} knew it.",
     "{name} fought {target} alone in the turret: aim, fire, reload, kick the driver, look again. All day.",
     "{name} took {target} up to the enemy wire, fired, and pulled back before the enemy guns found the range.",
-    "The yellow star on the front of {target} took three bullets today. {name} counted the dents when they got back."
+    "The yellow star on the front of {target} took three bullets today. {name} counted the dents when they got back.",
+    "The turret of {target} stuck halfway round. {name} put {his} back against it and pushed until it moved.",
+    "{name} watched the sides more than the front today. The thin plates of {target} are on the sides, and everyone over there knows it.",
+    "{name} found the way back for {target} by the plank road and a broken tree. The map showed neither."
   ],
   "tankCrewKills": [
     "The count for {name}'s gun today: {n}.",
@@ -4252,11 +4296,11 @@
   ],
   "tankCrewWounded": [
     "{target} was knocked out. {name} got out through a hatch, burned and bleeding, and was carried back.",
-    "A blast tore through {target}. {name} was pulled out by the others, badly hurt, and carried to the aid post.",
+    "A blast tore through {target}. {name} was pulled out badly hurt and carried to the aid post.",
     "{target} was hit and the engine burst into flames. {name} got out with burned hands and was carried back.",
-    "{name} was thrown against the steel when {target} was knocked out. The others pulled {him} out through the hatch, bleeding.",
+    "{name} was thrown against the steel when {target} was knocked out. {He} got out through the hatch, bleeding, and could not walk.",
     "{target} stopped in no man's land, smoking. {name} crawled out hurt and lay in a shell hole until the bearers came at dusk.",
-    "The blast inside {target} broke {name}'s arm. {He} still helped the driver out before {he} let anyone carry {him}."
+    "The blast inside {target} broke {name}'s arm. {He} crawled clear of the fire on one elbow before the bearers found {him}."
   ],
   "tankCrewBailed": [
     "{target} was knocked out. {name} climbed out through the smoke, crawled back across the mud, and reached the trench alive.",
@@ -4264,7 +4308,7 @@
     "{target} was knocked out. {name} opened the hatch, rolled into the mud and crawled all the way home.",
     "When {target} stopped burning, {name} was already back in the trench, black with smoke but without a scratch.",
     "{name} jumped out of {target} as it caught fire and ran for the wire. The bullets missed. Nobody knows how.",
-    "{name} was the last man out of {target}. {He} carried the commander's map out under {his} coat."
+    "{name} got out of the burning {target} with the crew's log under {his} coat. The edges were black, but every page was there."
   ],
   "tankerBack": [
     "{name} left the hospital today and walked back to the tank park. The crew made room.",
@@ -4455,7 +4499,7 @@
     "A stretcher was all {name} ever had. {He} recovered on it anyway, mostly out of stubbornness.",
     "{name} spent the day on a stretcher outside the aid post, counting the beds that never came free. {He} is on {his} feet again."
   ],
-    "nemesisSworn": [
+  "nemesisSworn": [
     "{name} learned the name of the man who shot {him}: {target} of the {side}. {He} wrote it inside {his} cap.",
     "{name} will not forget who did it. {target}, {side}. {He} says the name quietly, like a prayer.",
     "At the aid post {name} asked for one thing: the name of the shooter. It was {target} of the {side}. {He} nodded and said nothing more.",
@@ -6111,7 +6155,7 @@
         "dateline": "Blackwater Basin · Parcel Desk",
         "vane": {
           "t": [
-            "From Dornstein, Marshal von Brandt sent out his order: \u201cSnow still blocks the grain cars east of Ostwall, and frost bites deeper into every trench seam. To every friend and household from Cinderfell to Kaltmark: send your parcels now. Dark rye, wool, boot grease, and tobacco load in the rear depots and clear Eisenbruck before the rails lock hard. Our men and steel hulls hold the mud for you. Show them who stands behind them. Order holds the line.\u201d"
+            "From Dornstein, Marshal von Brandt sent out his order: “Snow still blocks the grain cars east of Ostwall, and frost bites deeper into every trench seam. To every friend and household from Cinderfell to Kaltmark: send your parcels now. Dark rye, wool, boot grease, and tobacco load in the rear depots and clear Eisenbruck before the rails lock hard. Our men and steel hulls hold the mud for you. Show them who stands behind them. Order holds the line.”"
           ],
           "h": [
             "Order from Marshal von Brandt: send your parcels now"
@@ -6119,7 +6163,7 @@
         },
         "hale": {
           "t": [
-            "From Aldermere, President Hale and the field command called on the League: \u201cWinter gales and submarines still pin supply steamers behind Port Ember, and the cold grows sharper by the hour. Towns and friends of the League, pack your parcel sacks today. White bread and hard cheese from Oakhaven, olive wool coats from Reedbrook, dried fruit from Larkspur, and hard biscuits are moving up from the rail yards at Aldermere and the wharves at Bramwell toward the line tonight. Bring every crate you can spare to the cart. The men holding the basin count on you. Together we hold.\u201d"
+            "From Aldermere, President Hale and the field command called on the League: “Winter gales and submarines still pin supply steamers behind Port Ember, and the cold grows sharper by the hour. Towns and friends of the League, pack your parcel sacks today. White bread and hard cheese from Oakhaven, olive wool coats from Reedbrook, dried fruit from Larkspur, and hard biscuits are moving up from the rail yards at Aldermere and the wharves at Bramwell toward the line tonight. Bring every crate you can spare to the cart. The men holding the basin count on you. Together we hold.”"
           ],
           "h": [
             "President Hale calls the League to pack its parcel sacks"
@@ -6138,8 +6182,14 @@
         "multi": true,
         "only": "wray",
         "dateline": "Port Ember · Special Shipping Desk",
-        "vane": { "t": [], "h": [] },
-        "hale": { "t": [], "h": [] },
+        "vane": {
+          "t": [],
+          "h": []
+        },
+        "hale": {
+          "t": [],
+          "h": []
+        },
         "wray": {
           "t": [
             "Harbor pilots in Port Ember raised the storm lanterns before dawn today as freezing sleet swept in off Nordhaven Sound. Two cargo steamers carrying Valen rifle parts and motor spares for the League put back to port rather than risk the narrow channel after dusk; a third vessel out of Copperwick reported spotting a periscope wake twice inside the fog line. Insurance brokers raised the rate on steel plate before noon without leaving their desks. The lights of Port Ember stay lit for anyone who pays in coin. Far inland, telegraph lines out of Ostwall carry a different complaint: drifting snow has closed the eastern steppe tracks from Korsk for a second straight morning. Grain cars bound for the flour mills at Ostwall and the depots at Hollenwerk sit banked behind signal posts while engineers shovel ice from the switches. Neither capital changed its tone in print today. Dornstein quietly stopped publishing freight rail timetables, and Aldermere held back merchant sailing schedules."
@@ -6591,5 +6641,243 @@
     "{name} signed up for the tanks today. The list goes to the staff, and the answer comes with tomorrow's roll call.",
     "{name} put a name down for the tank crews. Hundreds did the same. The staff will read the list tomorrow.",
     "Today {name} asked for a place in a tank. Nobody knows yet who gets one. {name} went back to the trench and waited."
+  ],
+  "tankTogetherH": [
+    {
+      "pa": "commander",
+      "pb": "driver",
+      "a": "{name} saw the shell hole late and slapped {mate} on the helmet with the map. {target} turned at the last moment. Nobody inside said a word for a while.",
+      "b": "A rolled-up map hit {name} on the helmet. It was {mate}, pointing at a shell hole. {name} turned {target} at the last moment."
+    },
+    {
+      "pa": "driver",
+      "pb": "mechanic",
+      "a": "The engine of {target} died in the middle of no man's land. {name} sat at the levers and listened to {mate} working in the dark. After ten minutes it started again.",
+      "b": "The engine of {target} died in the middle of no man's land. {name} got it going again by touch, with bullets ringing on the steel. {mate} shouted so loud that {he} heard it over the engine."
+    },
+    {
+      "pa": "loader",
+      "pb": "leftGunner",
+      "a": "{name} and {mate} found a rhythm at the left gun of {target} today: load, tap on the shoulder, fire. After an hour they did not need the tap.",
+      "b": "{mate} kept the left gun of {target} loaded so fast that {name} only had to aim. One tap on the shoulder meant ready."
+    },
+    {
+      "pa": "loader2",
+      "pb": "rightGunner",
+      "a": "{name} slipped on the hot empty cases inside {target} and went down hard. {mate} pulled {him} up with one hand and kept the other on the right gun.",
+      "b": "{mate} slipped on the empty cases behind the right gun of {target}. {name} pulled the loader up by the collar and went on firing."
+    },
+    {
+      "pa": "mechanic",
+      "pb": "loader",
+      "a": "{mate} passed out from the fumes inside {target}. {name} dragged the loader under the roof hatch, opened it a crack and waited for some color to come back.",
+      "b": "The fumes got {name} inside {target} today. {He} woke up under the roof hatch with cold air on {his} face and {mate} slapping {his} cheeks."
+    },
+    {
+      "pa": "frontGunner",
+      "pb": "commander",
+      "a": "The front gun of {target} ran dry at the worst moment. {mate} crawled forward with the last belt and fed it in by hand while {name} fired.",
+      "b": "The front gun of {target} ran dry at the worst moment. {name} left the map on the floor, crawled forward with the last belt and fed it in while {mate} fired."
+    },
+    {
+      "pa": "leftGunner",
+      "pb": "rightGunner",
+      "a": "{name} and {mate} counted the bullet marks on both sides of {target}. The left side had more, so {name} won the bet, and the jam.",
+      "b": "{name} and {mate} counted the bullet marks on both sides of {target}. The left side had more. {name} lost the bet and handed over the jam."
+    },
+    {
+      "pa": "driver",
+      "pb": "frontGunner",
+      "a": "{name} could not see the wire through the smoke. {mate} waved left, then right, from the front gun, and {name} drove {target} through by that.",
+      "b": "{mate} was driving {target} blind in the smoke. {name} let go of the front gun and waved left and right until they were through the wire."
+    },
+    {
+      "pa": "mechanic",
+      "pb": "commander",
+      "a": "After dark {name} and {mate} walked around {target} with a lamp and put a finger on every new dent. {name} stopped counting at thirty.",
+      "b": "After dark {name} and {mate} walked around {target} with a lamp and looked at every new dent. Tomorrow the two of them will do it again, with luck."
+    },
+    {
+      "pa": "loader",
+      "pb": "loader2",
+      "a": "{name} and {mate} carried the shells into {target} before dawn and raced the last ten. {mate} won and talked about it all day.",
+      "b": "{name} and {mate} carried the shells into {target} before dawn and raced the last ten. {name} won. It was the best part of the day."
+    },
+    {
+      "pa": "rightGunner",
+      "pb": "loader",
+      "a": "By evening {name} could not hear a word. {mate} wrote 'soup' with a finger in the soot on {target}. That, {he} understood.",
+      "b": "{mate} came out of {target} deaf from the right gun. {name} wrote 'soup' with a finger in the soot on the steel and got a nod."
+    },
+    {
+      "pa": "driver",
+      "pb": "loader2",
+      "a": "The gears of {target} jammed on a slope. {name} and {mate} pulled the lever together, boots against the steel, until it gave way.",
+      "b": "The gears of {target} jammed on a slope. {name} climbed over to {mate}, and the two of them pulled the lever until it gave way."
+    },
+    {
+      "pa": "leftGunner",
+      "pb": "mechanic",
+      "a": "{name} burned {his} palm on the left gun of {target}. {mate} put grease on it and tied a rag around. After that it hurt less.",
+      "b": "{mate} burned a hand on the left gun of {target}. {name} put grease on it and tied {his} last clean rag around."
+    },
+    {
+      "pa": "commander",
+      "pb": "frontGunner",
+      "a": "{name} saw muzzle flashes in the enemy trench and pointed {mate} at them. The front gun of {target} answered before {name} could shout.",
+      "b": "{mate} pointed at muzzle flashes in the enemy trench. {name} had already seen them and swung the front gun of {target} over."
+    },
+    {
+      "pa": "rightGunner",
+      "pb": "mechanic",
+      "a": "The bolt of the right gun of {target} cracked. {name} held the lamp while {mate} filed a new pin out of a nail. It worked.",
+      "b": "The bolt of the right gun of {target} cracked. {name} filed a new pin out of a nail while {mate} held the lamp. It worked, and {he} kept the nail head."
+    },
+    {
+      "pa": "loader2",
+      "pb": "commander",
+      "a": "{name} saw blood on the map in {target}. {mate} had cut a hand on the slit and had not noticed. {name} wrapped it up between two shells.",
+      "b": "{name} cut {his} hand on the slit of {target} and did not feel it. {mate} saw the blood on the map and wrapped it up between two shells."
+    }
+  ],
+  "tankTogetherL": [
+    {
+      "pa": "driver",
+      "pb": "commander",
+      "a": "The kicks from {mate} came so fast that {name} lost count. That evening they agreed on a new signal: two kicks in the back mean 'go fast'.",
+      "b": "{name} and {mate} agreed on a new signal tonight: two kicks in the back mean 'go fast'. They needed it today and did not have it."
+    },
+    {
+      "pa": "driver",
+      "pb": "commander",
+      "a": "{target} would not start at dawn. {name} swung the crank until {his} arms gave out, then {mate} took over. It caught on the ninth try.",
+      "b": "{target} would not start at dawn. When {mate}'s arms gave out, {name} took the crank. It caught on the ninth try, and both of them pretended it had been easy."
+    },
+    {
+      "pa": "driver",
+      "pb": "commander",
+      "a": "{target} almost tipped over backward on the edge of a trench. The steel tail held. {name} and {mate} sat very still, and then both started to laugh.",
+      "b": "{target} stood on its tail on the edge of a trench, with nothing but sky in front of {name}. The tail held. {name} and {mate} laughed about it only later."
+    },
+    {
+      "pa": "driver",
+      "pb": "commander",
+      "a": "{target} hit a shell hole and {mate} went quiet in the turret. {name} drove on without a single kick. It was the longest minute of the day. Then a boot tapped {his} shoulder.",
+      "b": "{target} hit a shell hole. {name} struck {his} head on the turret and saw stars. {mate} drove on alone and kept them out of the next one."
+    },
+    {
+      "pa": "driver",
+      "pb": "commander",
+      "a": "{mate} painted a fresh yellow star on {target} tonight. {name} held the lamp and said it was crooked. It stayed crooked.",
+      "b": "{name} painted a fresh yellow star on {target} tonight. {mate} held the lamp and said it was crooked. {name} left it that way."
+    },
+    {
+      "pa": "driver",
+      "pb": "commander",
+      "a": "{name} and {mate} ate cold beans out of one can inside {target}, waiting for the fog to lift. There is room for two in there, and only just.",
+      "b": "The fog kept {target} waiting on the plank road. {name} and {mate} shared one can of cold beans with the hatch shut. {mate} got the last spoon."
+    },
+    {
+      "pa": "driver",
+      "pb": "commander",
+      "a": "The planks ended sooner than the map said. {mate} climbed out and tested the mud with a stick, and {name} followed with {target} at a crawl.",
+      "b": "The planks ended sooner than the map said. {name} climbed out and tested the mud with a stick. {mate} followed with {target} so close that {he} could feel the heat of the engine."
+    },
+    {
+      "pa": "driver",
+      "pb": "commander",
+      "a": "{name} drove {target} backward for two hundred yards and saw nothing at all. {mate} called every turn through the hatch. They did not touch a thing.",
+      "b": "{name} looked back from the turret of {target} and called every turn to {mate}, who was driving blind. Two hundred yards backward, and they did not touch a thing."
+    },
+    {
+      "pa": "driver",
+      "pb": "commander",
+      "a": "The turret of {target} filled with smoke. {name} reached up, grabbed {mate} by the coat and pulled the commander down to the clean air by the floor.",
+      "b": "The turret of {target} filled with smoke and {name} could not breathe. {mate} pulled {him} down by the coat to the clean air by the floor."
+    },
+    {
+      "pa": "driver",
+      "pb": "commander",
+      "a": "{mate} caught {name} talking to the engine of {target} again. Tonight {mate} said good night to it too.",
+      "b": "{name} heard {mate} talking to the engine of {target} again. Tonight {name} said good night to it too. It cannot hurt."
+    },
+    {
+      "pa": "driver",
+      "pb": "commander",
+      "a": "{name} and {mate} swapped seats for an hour in the tank park, just in case. {name} is a bad shot. {mate} drove {target} into a fence.",
+      "b": "{name} and {mate} swapped seats for an hour in the tank park, just in case. {name} drove {target} into a fence. {mate} did not hit much either."
+    },
+    {
+      "pa": "driver",
+      "pb": "commander",
+      "a": "A bullet went between {name} and {mate} and out the other side of {target}. They looked at the two small holes and at each other.",
+      "b": "A bullet went through the thin side of {target}, between {name} and {mate}. Tonight they plugged both holes with wood and paint."
+    }
+  ],
+  "tankCrewGrenade": [
+    "A bundle of grenades from {foe} went off under {target}. The whole tank jumped, and then it kept going.",
+    "{foe} got close enough to throw a bundle of grenades at {target}. The steel held. Everyone inside was deaf for an hour.",
+    "A bundle of grenades hit the side of {target} and the lamps went out. Later the crew heard who threw it: {foe}.",
+    "{foe} hit {target} with a bundle of grenades and ran. The crew talked about that throw all evening.",
+    "Grenades from {foe} bent a plate on {target}. The repair crew hammered on it half the night."
+  ],
+  "tankCrewShell": [
+    "A shell hit the ground right next to {target} and tore a plate loose. Nobody inside was hurt.",
+    "One shell found {target} today. It took a piece of the track cover and nothing more.",
+    "The enemy guns found the range and hit {target} once. The noise inside was like being in a bell.",
+    "A shell burst on the front of {target}. When the smoke cleared, the crew called out one by one. Everybody answered."
+  ],
+  "tankCrewMud": [
+    "For a while {target} sat stuck in the mud with the engine smoking, and the enemy shooting at it. Then the tracks took hold.",
+    "{target} got stuck in the mud today. The crew threw planks and coats under the tracks until they gripped.",
+    "The mud held {target} for an hour. It cost them a bent track and a lot of nerves."
+  ],
+  "tankCrewDuel": [
+    "A {side} tank came out of the smoke and fired at {target}. It hit, but not hard enough.",
+    "{target} met a {side} tank in no man's land today and took a hit in the front plate. The plate held.",
+    "A shell from a {side} tank rang on the steel of {target}. Tank against tank: the crew had never seen that so close."
+  ],
+  "tankCrewTotal": [
+    "The log of {target} got one more line tonight: {n} killed.",
+    "The crew added it up for {target}: {n} killed today. Nobody cheered.",
+    "All guns together, {target} killed {n} today.",
+    "In the evening the number went around the crew of {target}: {n} killed.",
+    "{n} killed, says the log of {target} for today. The crew ate supper and did not talk about it.",
+    "The count for the whole tank today: {n} killed."
+  ],
+  "tankCrewAge": [
+    "{target} has now been out {n} times and come back every time. People in the tank park touch the steel for luck.",
+    "Trip number {n} for {target}. Not many tanks get that old.",
+    "{n} trips, and {target} is still running. The crew scratched one more line into the steel by the hatch.",
+    "The new crews ask how {target} has lasted {n} trips. Nobody has a good answer."
+  ],
+  "tankCrewWorn": [
+    "{target} is all dents and patches now. Nobody says how long it will last.",
+    "The repair crew shook their heads over {target} tonight. Then they patched it again.",
+    "The tank park has run out of good plates. {target} got an old one, and it does not quite fit.",
+    "You can see daylight through the side of {target} in three places. The crew stuffed rags in the holes."
+  ],
+  "tankCrewLost": [
+    "{mates} did not get out.",
+    "Later came the count of the crew. {mates} did not get out.",
+    "{mates} stayed inside. {name} will write home about it, but not today.",
+    "{name} kept looking back at the smoke for {mates}."
+  ],
+  "tankCrewAllOut": [
+    "The whole crew got out.",
+    "Everybody got out of the tank. The steel can be replaced.",
+    "The crew counted heads in the shell hole. Nobody was missing."
+  ],
+  "tankCrewBy": [
+    "The last bundle of grenades came from {foe}.",
+    "The one who stopped the tank was {foe}, with a bundle of grenades.",
+    "It was {foe} who threw the last bundle."
+  ],
+  "tankerMeet": [
+    "{mate} showed {him} the seat and what not to touch.",
+    "{mate} shook {his} hand and said, 'Hold on to something.'",
+    "The first one to say hello was {mate}.",
+    "{mate} moved over and made room.",
+    "{mate} gave {him} a pair of old goggles. There was no other welcome."
   ]
 }

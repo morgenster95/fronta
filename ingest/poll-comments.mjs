@@ -143,6 +143,7 @@ async function main() {
   const { theme, story } = loadTheme();
   const map = loadMap(theme);
   const state = loadState(theme);
+  const inTank = (h) => state.soldiers.find((s) => s.handle === h)?.archetype === 'tanker'; // 28. 12.: tankista dostával na RAID / DEFEND odpověď pro pilota
   const seen = new Set(state.seenComments);
   // ruční zrušení běžícího hlasování (např. smazaný post): data/cancel-vote.json { "mediaId": "…" } (jednou, pak se soubor ignoruje)
   try {
@@ -463,7 +464,7 @@ async function main() {
           wounded: `@${res.handle}, your soldier is wounded and stays with the medics tonight. Only fit men go over.`,
           left: `@${res.handle}, understood. Your soldier is off the raid list and stays in the trench tonight.`,
           notIn: null,
-          pilot: `@${res.handle}, pilots fly, they don't crawl. Your plane needs you tomorrow.`,
+          pilot: inTank(res.handle) ? `@${res.handle}, tank crews stay with their tank. No raids on foot for you.` : `@${res.handle}, pilots fly, they don't crawl. Your plane needs you tomorrow.`,
           fallen: null, already: null, closed: null, captured: null,
         }[res.reason];
         if (text && process.env.IG_REPLY === '1' && !process.env.DRY_RUN) await replyOnce(c, text).catch((e) => console.warn(e.message));
@@ -475,7 +476,7 @@ async function main() {
           notEnlisted: `@${res.handle}, you need a soldier first. Comment ${theme.factions.map((f) => f.keyword).join(' or ')} to enlist, then DEFEND again.`,
           attackerSide: `@${res.handle}, your side is the one going over tonight. Comment RAID to join the raiders.`,
           wounded: `@${res.handle}, your soldier is wounded and stays with the medics tonight. Only fit men hold the trench.`,
-          pilot: `@${res.handle}, pilots fly, they don't hold trenches. Your plane needs you tomorrow.`,
+          pilot: inTank(res.handle) ? `@${res.handle}, tank crews stay with their tank. The men in the trench will hold it tonight.` : `@${res.handle}, pilots fly, they don't hold trenches. Your plane needs you tomorrow.`,
           fallen: null, already: null, closed: null, captured: null,
         }[res.reason];
         if (text && process.env.IG_REPLY === '1' && !process.env.DRY_RUN) await replyOnce(c, text).catch((e) => console.warn(e.message));

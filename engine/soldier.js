@@ -1,5 +1,6 @@
 // Voják: vznik z komentáře, vzhled z hashe IG ID, denní tah (zápisy, povýšení, zranění, smrt a nástupce z rodu).
 
+import { INVERSE, pickRelation } from './family.js';
 import { rngFor, pick, weighted } from './rng.js';
 import { exchangeDue } from './valley.js';
 import { inheritWeapon, dueWeapon } from './weapon.js';
@@ -16,6 +17,8 @@ export function fallSoldier(s, day, cause, extra = {}) {
   s.cause = { kind: cause, ...(s.wound?.shell ? { shell: true } : {}), ...(s.sector ? { sector: s.sector } : {}), ...extra };
   s.wound = null;
 }
+
+const freshNames = (all, s) => { const used = new Set([s.first, ...(s.fallen || []).map((p) => p.first)]); const free = all.filter((f) => !used.has(f)); return free.length ? free : all.filter((f) => f !== s.first); };
 
 // Záznam o jedné generaci rodu (zůstává navždy v s.fallen; name/day/rank kvůli starším datům a webu)
 export function lifeRecord(s) {
@@ -277,7 +280,7 @@ export function heir(s, day, theme, story, today = null) {
     id: s.id, handle: s.handle, faction: s.faction, order: s.order, family: s.family, pronoun: s.pronoun,
     claimed: s.claimed, ownerUid: s.ownerUid, bio: s.bio, reply: s.reply, houseBadges: s.houseBadges, slot: s.slot, pos: s.pos, sector: s.sector, line: s.line, unit: s.unit, seen: s.seen,
     generation: gen,
-    first: pick(rand, story.firstNames.filter((f) => f !== s.first)),
+    first: pick(rand, freshNames(story.firstNames, s)), // 28. 12.: jméno, které v rodu ještě nebylo
     nick: rand() < 0.35 ? pick(rand, story.nicknames) : null,
     archetype: chosen || weighted(rand, roles),
     ...(s.roleWish ? { roleWish: s.roleWish } : {}),
@@ -298,8 +301,8 @@ export function heir(s, day, theme, story, today = null) {
     ...(s.cards?.length ? { cards: [...s.cards] } : {}), // sběratelské kartičky patří rodu (engine/cards.js)
   };
   n.name = displayName(n);
-  n.relation = pick(rand, story.relations);
-  n.record.push([day, eventEntry('heir', n, day, theme, story, { relation: n.relation, prevName: prev.name }, today)]);
+  n.relation = pickRelation(rand, [...(s.fallen || []).map((p) => p.relation), s.relation].filter(Boolean), s); // 28. 12.: podle rodokmenu, ne náhodně (engine/family.js)
+  n.record.push([day, eventEntry('heir', n, day, theme, story, { relation: n.relation, kin: INVERSE[n.relation], prevName: prev.name }, today)]);
   if (s.frame) n.frame = { ...s.frame }; // rámeček patrona patří hráči, přechází na nástupce
   for (const k of ['palsSeen', 'palsN', 'palsLog', 'moveSeen', 'roleSeen', 'tankWishSeen']) if (s[k] != null) n[k] = s[k]; // 22. 12.: vyřízené žádosti z webu patří hráči; bez toho by je smyčka u nástupce provedla znovu
   if (s.pals) n.pals = s.pals; // 19. 12.: družstvo hráčů (Pals, engine/pals.js) patří hráči, ne vojákovi: nástupce zůstává ve stejném družstvu

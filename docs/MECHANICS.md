@@ -1249,6 +1249,18 @@ Hráč dřív po odeslání viděl jen místní náhled, který po zavření kar
 ## 2026-12-27 · Přesun ke kamarádovi: pravdivý zápis, když je vedle plno (NASAZENO)
 - Kontrola 50 přesunů od Day 42: 24 stojí do 40 px od kamaráda; u dalších bylo okolí plné hráčů s účtem (ty hra bez ptaní nepřesouvá), a tak dostali nejbližší místo dál. Deník přesto psal „beside“. Nad 70 px teď píše, že místa vedle byla plná a voják dostal nejbližší možné. Pravidla přesunu se nemění.
 
+## 2026-12-28 – Rodiny: příbuzní na sebe navazují (pro nové nástupce)
+- **Bylo:** vztah nástupce se losoval náhodně z 5 slov (každé 20 %), bez ohledu na předchozí. Z 2 455 rodů s nástupcem mělo 68 tři a víc otců v řetězu, 101 rodů dvakrát stejné křestní jméno. Tři texty nástupce měly vztah obráceně („I am Felix's father“ místo „son“).
+- **Teď** (`engine/family.js`): bratr 30, starší bratr 30, bratranec 26, strýc 9, otec 5 (váhy); nejvýš 6 bratrů v řadě, o generaci dolů (otec → syn nebo strýc → synovec) nejvýš 1× za rod; chlapecké povolání (…boy, apprentice, student) nemůže být otec. Křestní jméno se v rodu neopakuje. Texty používají `{kin}` = kým je nástupce pro padlého.
+- **Kreslený rodokmen ZAMÍTNUT** (uživatel 28. 12.: mátl): u 767 z 2 455 starých rodů (31 %) vychází na frontě 3–4 generace během 49 dní a 90 % stromů potřebuje vymyšlené příbuzné doma. Stránka rodu dál ukazuje jen řadu, kdo po kom přišel. Deníky se nemění.
+
+## 2026-12-28 – Tanky: příběhy osádky a karta (NASAZENO, první zápisy v novinách 29. 12.)
+Hráči (Discord 23. a 28. 12.) i uživatel: v tanku je nuda, zápisy se opakují a nikdo neví, s kým jede. **Boj, ztráty ani zásluhy se nemění** (texty mají vlastní generátor náhody).
+- **Příhody dvojic** (`tankTogetherH` 16, `tankTogetherL` 12): dva z jedné osádky mají ve stejný den tutéž příhodu, každý ze svého pohledu, s odkazem na druhého. Eisenwurm 1 dvojice denně, Alder 50 % dnů. V jednom tanku se neopakují, dokud nedojdou (`t.told`).
+- **Co se opravdu stalo:** granát (a kdo ho hodil), dělo, bahno, souboj tanků, součet zabitých za celý tank (`tankCrewTotal`, i pro nabíječe a mechanika), každý 5. výjezd, opotřebený pancíř (< 35 %). Nejvýš jedna taková věta za zápisem.
+- **Zničení:** přeživší mají v deníku jména těch, kdo zůstali uvnitř, a kdo hodil poslední svazek. Nováčka v osádce někdo jménem přivítá (`tankerMeet`).
+- **Karta tankisty:** místo a tank, výjezdy, zabití celé osádky, stav pancíře, odkazy na spolubojovníky, „Tank kills“. Totéž shrnutí v okně tanku. Zabití tanku se počítá od nuly s každým novým tankem (dřív se přenášelo; u tanků z doby před 28. 12., které už jsou náhradní, se neukazuje).
+
 ## 2026-12-28 · Nápady z Discordu: karta vojáka (NASAZENO, bez vlivu na boj)
 - **Družstvo hráčů (Pals) na kartě:** každý vidí znak, název a jestli je voják velitel nebo člen (#ideas-board „squad leaders show they lead squads“).
 - **Muži velitele:** Lance Corporal a Corporal mají na kartě rozbalovací seznam svého družstva, Sergeant velitele družstev čety (`menOf` v `engine/ranks.js`, pole `men` ve shardu).

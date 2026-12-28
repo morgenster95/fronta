@@ -990,6 +990,7 @@ export function buildPublic(state, theme) {
       raids: s.raids || 0,
       xp: Math.round(s.xp || 0), level: theme.battle ? levelOf(theme, s).name : null, // zkušenosti a úroveň (karta vojáka, 5. 12.)
       kills: s.kills || 0, // zabití v tomto životě (karta vojáka a House; dřív chybělo ve shardu, proto 0)
+      ...(s.tankKills ? { tankKills: s.tankKills } : {}), // 28. 12.: zabití z tanku (karta tankisty; žebříček ARMOUR)
       wiring: s.wiring || 0,
       tankWish: s.tankWish != null ? s.tankWish : null, // 16. 12.: čeká na místo v tanku (karta ukáže stav žádosti)
       stance: s.stance || null, // denní postoj (9. 12.): záložka Orders na kartě majitele
