@@ -1,5 +1,5 @@
 {
- "seconds": 51.5,
+ "seconds": 53.9,
  "voice": "en-GB-RyanNeural",
  "lines": [
   [
@@ -98,8 +98,8 @@
   ],
   [
    45.25,
-   2.75,
-   "Comment Hegemony or Concord, and your soldier joins them.",
+   5.17,
+   "Which side are you on? Comment Hegemony or Concord, and your own soldier joins the front.",
    "cta"
   ]
  ]
