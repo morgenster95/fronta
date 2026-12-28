@@ -4762,17 +4762,17 @@
     "No rifles, only shovels and knives. {name} dropped into the {side} trench by a dugout door and met {target} coming out. It was over in seconds.",
     "The flare went up just as {name} reached the {side} parapet. {name} jumped down first. {target} was the man waiting there, and {target} fell.",
     "{name} crawled through a gap in the {side} wire and slid into their trench. {target} reached for a rifle. {name} was faster with the sharpened shovel.",
-    "Twenty yards of mud, one gap in the wire, one jump. {name} landed next to {target} in the {side} trench. Only {name} climbed back out.",
+    "Twenty yards of mud, one gap in the wire, one jump. {name} landed next to {target} in the {side} trench. It was over before anyone could shout.",
     "{name} counted the steps of the {side} sentry, waited for the turn, and went in. {target} never saw the shovel coming.",
-    "The raid hit the {side} line at the darkest hour. {name} fought {target} in a trench no wider than a door. {name} came home with {target}'s cap badge.",
+    "The raid hit the {side} line at the darkest hour. {name} fought {target} in a trench no wider than a door. {name} kept {target}'s cap badge.",
     "{name} went in with a pistol and a trench club. In the {side} trench {target} put up a fight, but not for long."
   ],
   "nightRaidWound": [
-    "{name} went over with the raiders and dropped into the {side} trench. {target} was hit hard before the whistle called everyone back.",
+    "{name} went over with the raiders and dropped into the {side} trench. {target} was hit hard and went down.",
     "{name} jumped into the {side} trench and swung the shovel at the first shape that moved. It was {target}. The {side} medics will be busy.",
-    "In the dark of the {side} trench {name} hit {target} with a trench club, then ran for the wire before the flares went up.",
-    "The {side} sentry, {target}, shouted once. {name} silenced the shout with the flat of a shovel and was back over the parapet a minute later.",
-    "{name} threw a bomb into a {side} dugout and dived for cover. When the smoke cleared, {target} was down and screaming for a medic."
+    "In the dark of the {side} trench {name} hit {target} with a trench club and left {target} groaning on the boards.",
+    "The {side} sentry, {target}, shouted once. {name} silenced the shout with the flat of a shovel.",
+    "{name} ran along the {side} trench in the dark and bumped into {target}. One swing of the shovel, one scream, and {target} was on the ground, hurt."
   ],
   "nightRaidGrenadeKill": [
     "{name} lay under the {side} parapet, pulled the pin and counted to two. The grenade went off inside the trench. {target} did not get up.",
@@ -4818,8 +4818,8 @@
   ],
   "nightRaidNextWound": [
     "A few steps further down the trench, {name} hit {target} with the shovel and ran on.",
-    "Then {target} came around the corner. {name} struck first, left {target} on the ground hurt, and ran for the wire.",
-    "On the way out {name} fought with {target} in the dark. {target} went down hurt, and {name} climbed back over the parapet.",
+    "Then {target} came around the corner. {name} struck first, and left {target} on the ground, hurt.",
+    "On the way out {name} fought with {target} in the dark. {target} went down hurt, and {name} pushed past.",
     "{target} tried to block the way back. {name} knocked {target} down and got through."
   ],
   "nightRaidStabbed": [
@@ -4857,12 +4857,18 @@
     "{name} dropped into the enemy trench, found a dugout full of snoring men and no clear way in, and backed out quietly. The raid came home with nothing but a story.",
     "The raid went in fast. {name} saw lamps, heard shouting, swung at nothing, and was pulled back over the parapet by a friend. Nobody from the squad was hit."
   ],
+  "nightRaidFellRepelled": [
+    "The {side} were awake and waiting. {name} got over the sandbags and no further.",
+    "{name} went over with the night raiders. A {side} man was standing in the dark behind the parapet and struck first. {name} did not come home.",
+    "The raid broke on the {side} parapet. When the others turned back, {name} was lying in the enemy trench.",
+    "{name} was first over the {side} sandbags, and the {side} were ready. The others heard a short fight, then nothing."
+  ],
   "nightRaidFell": [
-    "{name} went over with the night raiders and never came back. The flare caught {name} on the wire, halfway home.",
-    "The raid was over in minutes. On the way back a machine gun swept no man's land, and {name} did not reach the parapet.",
-    "{name} made it into the enemy trench and out again. Twenty yards from home, a single shot ended it.",
+    "{name} never came back from the night raid. The flare caught {name} on the wire, halfway home.",
+    "The raid was over in minutes, but the way back was long. Rifles were firing into the dark, and {name} did not reach the parapet.",
+    "{name} was almost home. Twenty yards from the trench, a single shot ended it.",
     "The squad counted heads when the raiders came back. {name} was missing. At dawn they saw {name} lying by the wire.",
-    "{name} was the last raider out of the enemy trench, covering the others. The others made it home. {name} did not."
+    "{name} was the last raider on the way back, covering the others. The others made it home. {name} did not."
   ],
   "firstThousand": [
     "The clerk counted the names twice. {name} is number {n} of the first thousand to answer the call, and wears the ribbon of the First Thousand.",

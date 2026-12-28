@@ -38,6 +38,15 @@ const X = (s) => s.pos?.[0] ?? s.slot?.x ?? 0;
 
 // Vzdálenost výstřelu ve zprávách (yardy): střelec 250 až 800 yardů (historické maximum účelné ostřelovací palby s puškou s mířidly ~800), ostatní jen do 400 (puškař na zákop).
 export const shotRange = (archetype, rand) => (archetype === 'sniper' ? 250 + 10 * Math.floor(rand() * 56) : 100 + 10 * Math.floor(rand() * 31));
+// Zbraň z textu raidera (lopatka, obušek): oběť dostane větu se stejnou zbraní nebo bez ní, aby se oba deníky shodly (28. 12.).
+const WEAPONS = [/\bshovel\b/i, /\bclub\b/i];
+export function sameWeapon(story, key, told) {
+  const w = WEAPONS.findIndex((q) => q.test(told));
+  if (w < 0) return story;
+  const list = (story[key] || []).filter((t) => WEAPONS.every((q, i) => i === w || !q.test(t)));
+  return list.length ? { ...story, [key]: list } : story;
+}
+
 export function ensureBattle(state, theme) {
   if (!B(theme)) return null;
   state.battle ??= { sides: theme.factions.map(() => ({ built: {}, beds: [], wire: {} })) };
@@ -387,7 +396,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
           if (dr() < DF.hit) {
             const sevD = severity(s, RC.severity, rngFor(theme.id, s.id, 'defendSev', day), false);
             wound(s, sevD, { raid: true, back: true, by });
-            if ((sevD === 'crit' && dr() < (DF.kill ?? 0.6)) || (sevD === 'heavy' && dr() < (DF.killHeavy ?? 0.35))) { s.wound.outright = 'raid'; r.fell++; res[e].kills++; } else r.hurt++;
+            if ((sevD === 'crit' && dr() < (DF.kill ?? 0.6)) || (sevD === 'heavy' && dr() < (DF.killHeavy ?? 0.35))) { s.wound.outright = 'raid'; s.wound.repelled = true; r.fell++; res[e].kills++; } else r.hurt++;
             v.hits = (v.hits || 0) + 1;
             ev(v, 'raid', eventEntry(s.wound.outright ? 'raidRepelledKill' : 'raidRepelled', v, day, theme, story, { target: s.name, side: short(theme, f) }, today) + ` (@${s.handle})`);
             if (!s.wound.outright) ev(s, sevD === 'light' ? 'hit' : 'wounded', eventEntry('nightRaidRepelledHit', s, day, theme, story, { target: v.name, side: short(theme, e) }, today));
@@ -434,8 +443,12 @@ export function battleTick(state, theme, story, day, ctx = {}) {
         else r.wounded++;
         stats[f].hits.fire.raider = (stats[f].hits.fire.raider || 0) + 1;
         s.hits = (s.hits || 0) + 1;
-        ev(s, 'raid', eventEntry((round > 0 || bombed) && story.nightRaidNextKill?.length ? (dies ? 'nightRaidNextKill' : 'nightRaidNextWound') : dies ? 'nightRaidKill' : 'nightRaidWound', s, day, theme, story, { target: t.name, targetHandle: t.handle, side: short(theme, e) }, today) + ` (@${t.handle})`);
-        if (!dies) ev(t, 'wounded', eventEntry('nightRaidStabbed', t, day, theme, story, { target: s.name, side: short(theme, f) }, today) + ` Raider: ${s.name} of the ${short(theme, f)} (@${s.handle}).`);
+        const told = eventEntry((round > 0 || bombed) && story.nightRaidNextKill?.length ? (dies ? 'nightRaidNextKill' : 'nightRaidNextWound') : dies ? 'nightRaidKill' : 'nightRaidWound', s, day, theme, story, { target: t.name, targetHandle: t.handle, side: short(theme, e) }, today);
+        ev(s, 'raid', told + ` (@${t.handle})`);
+        if (!dies) { // 28. 12. (hráč na Discordu): deník raněného mluví o stejné zbrani jako deník raidera
+          const hurt = eventEntry('nightRaidStabbed', t, day, theme, sameWeapon(story, 'nightRaidStabbed', told), { target: s.name, side: short(theme, f) }, today);
+          ev(t, 'wounded', hurt + (hurt.includes(s.name) ? ` (@${s.handle})` : ` Raider: ${s.name} of the ${short(theme, f)} (@${s.handle}).`));
+        }
       } else if (round === 0) r.empty++;
       }
       // cesta zpátky: světlice, kulomet, drát
@@ -444,7 +457,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
       if (!repelled && rr() < pHurt) {
         if (!won && !bombed) ev(s, 'raid', eventEntry(nade ? 'nightRaidGrenadeMiss' : 'nightRaidInside', s, day, theme, story, { side: short(theme, e) }, today)); // co se stalo v zákopu, když raider nikoho nezasáhl (5. 12., hráč)
         const sev = severity(s, RC.severity, rngFor(theme.id, s.id, 'raidBackSev', day), false);
-        const shooter = defenders.filter((x) => x.archetype === 'machinegunner' || x.archetype === 'rifleman' || x.archetype === 'sniper')[Math.floor(rr() * Math.max(1, defenders.length))] || null;
+        const shooter = defenders.filter((x) => (x.archetype === 'machinegunner' || x.archetype === 'rifleman' || x.archetype === 'sniper') && !hitByRaid.has(x.id))[Math.floor(rr() * Math.max(1, defenders.length))] || null;
         wound(s, sev, { raid: true, back: true, ...(shooter ? { by: { handle: shooter.handle, name: shooter.name, role: shooter.archetype, faction: e } } : {}) });
         if ((sev === 'crit' && rr() < (RC.raiderKill ?? 0.6)) || (sev === 'heavy' && rr() < (RC.raiderKillHeavy ?? 0.3))) { s.wound.outright = 'raid'; r.fell++; }
         else r.hurt++;
@@ -765,7 +778,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
     for (const s of state.soldiers.filter((x) => x.faction === f && x.wound?.outright)) {
       const how = s.wound.outright, by = s.wound.by;
       delete s.wound.outright;
-      const key = how === 'tank' ? (s.wound.crew ? 'tankCrewKilled' : s.wound.own ? 'killedOwnTank' : s.wound.crush ? 'killedCrush' : 'killedTank') : how === 'raid' ? (s.wound.back ? 'nightRaidFell' : s.wound.nade ? 'nightRaidGrenadeKilled' : 'nightRaidKilled') : how === 'shot' ? 'killedShot' : how === 'gas' ? 'killedGas' : s.wound.mine && story.killedMine ? 'killedMine' : 'killedShell'; // raider padlý na cestě zpět má vlastní texty (19. 11.: dřív dostal text obránce)
+      const key = how === 'tank' ? (s.wound.crew ? 'tankCrewKilled' : s.wound.own ? 'killedOwnTank' : s.wound.crush ? 'killedCrush' : 'killedTank') : how === 'raid' ? (s.wound.repelled && story.nightRaidFellRepelled ? 'nightRaidFellRepelled' : s.wound.back ? 'nightRaidFell' : s.wound.nade ? 'nightRaidGrenadeKilled' : 'nightRaidKilled') : how === 'shot' ? 'killedShot' : how === 'gas' ? 'killedGas' : s.wound.mine && story.killedMine ? 'killedMine' : 'killedShell'; // raider padlý na cestě zpět má vlastní texty (19. 11.: dřív dostal text obránce)
       const fell = die(s, story[key] ? key : 'diedNoBed', how === 'raid' ? 'shot' : how, by ? { target: by.name ?? by.tank, targetHandle: by.handle, side: short(theme, by.faction) } : {}, how === 'raid');
       if (!fell && how === 'tank' && story.tankHitCrit) ev(s, 'wounded', eventEntry(s.wound.own ? 'tankOwnHurt' : 'tankHitCrit', s, day, theme, story, { target: by?.tank, side: short(theme, by?.faction ?? 0) }, today)); // denní strop smrtí: přežil, ale zápis o zásahu tankem mít musí
     }

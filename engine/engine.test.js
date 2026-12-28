@@ -2404,3 +2404,14 @@ test('raid s granáty (28. 12.): část raiderů hází, zápis má raider i zas
   assert.match(all, /grenade/i); assert.ok(!/[{}]|undefined/.test(all));
   assert.match(s.chronicle.at(-1).blocks.find((b) => b.kind === 'raid').text, /raiders? threw grenades/);
 });
+
+test('raid: deník raněného a raidera mluví o stejné zbrani, jizva nese jméno tehdejšího střelce', async () => {
+  const { sameWeapon } = await import('./battle.js'), { scarName } = await import('./roster.js');
+  const V = (told) => sameWeapon(story, 'nightRaidStabbed', told).nightRaidStabbed;
+  assert.ok(V('swung the shovel at').length && V('swung the shovel at').every((t) => !/\bclub\b/i.test(t)));
+  assert.ok(V('with a trench club').length && V('with a trench club').every((t) => !/shovel/i.test(t)));
+  assert.equal(V('ran on').length, story.nightRaidStabbed.length);
+  assert.ok([...story.nightRaidWound, ...story.nightRaidKill].every((t) => !/\b(bomb|grenade)/i.test(t)), 'granáty mají vlastní texty');
+  const q = { name: 'Ivo', fallen: [{ name: 'Hugo', day: 44 }, { name: 'Rafael', day: 50 }] };
+  assert.deepEqual([scarName(q, 40), scarName(q, 50), scarName(q, 51), scarName(undefined, 3)], ['Hugo', 'Rafael', null, null]);
+});

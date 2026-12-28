@@ -36,6 +36,8 @@ export const SHARDS = 64; // nejmenší počet dávek se zápisy pro web
 // Dávek přibývá s vojáky (~25 vojáků na dávku), ať otevření karty stahuje pár KB i při tisících hráčů; počet je v roster.json (`shards`)
 export const shardCount = (n) => Math.min(400, Math.max(SHARDS, Math.ceil(n / 25)));
 
+// Jméno vojáka rodu, který sloužil v den `day`; null = stejný jako dnes (web použije dnešní jméno).
+export const scarName = (q, day) => (q?.fallen || []).find((x) => x.day >= day)?.name || null;
 export function emptyState(theme) {
   return {
     theme: theme.id,
@@ -965,6 +967,7 @@ export function buildPublic(state, theme) {
       s.dog?.breed || '', // plemeno psa (Trench Dog), prázdné = bez psa
     ]),
   };
+  const byH = new Map(state.soldiers.map((q) => [q.handle, q])), nameThen = (h, d) => scarName(byH.get(h), d); // jizva nese jméno toho, kdo tehdy střílel, ne jeho nástupce (28. 12., hráč na Discordu)
   const byUnit = new Map(); for (const s of state.soldiers) if (s.squadOf) (byUnit.get(s.squadOf) || byUnit.set(s.squadOf, []).get(s.squadOf)).push(s);
   const NS = shardCount(state.soldiers.length);
   roster.shards = NS;
@@ -1006,7 +1009,7 @@ export function buildPublic(state, theme) {
       scars: s.scars || 0,
       wounds: s.woundsTaken || 0,
       ...(s.nemesis ? { nemesis: [s.nemesis.handle, s.nemesis.name, s.nemesis.day] } : {}), ...(s.revenges ? { revenges: s.revenges } : {}),
-      ...(s.marks?.length ? { marks: s.marks.map((m) => [m.p, m.d, m.k, m.v, m.by || '']) } : {}), // jizvy: silueta na kartě (17. 12.): [místo, den, druh, závažnost, kdo]
+      ...(s.marks?.length ? { marks: s.marks.map((m) => { const n = nameThen(m.by, m.d); return [m.p, m.d, m.k, m.v, m.by || '', ...(n ? [n] : [])]; }) } : {}), // jizvy: silueta na kartě (17. 12.): [místo, den, druh, závažnost, kdo]
       treated: s.treated || 0,
       medals: s.medals || [],
       ...(s.palsLog?.length ? { palsLog: s.palsLog } : {}), ...(s.moveRes ? { moveRes: s.moveRes } : {}), ...(s.signupRes ? { signupRes: s.signupRes } : {}), ...(s.pendingRole ? { pendingRole: s.pendingRole } : {}), // 22. 12.: výsledky žádostí z webu

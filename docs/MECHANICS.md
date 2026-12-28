@@ -9,6 +9,12 @@ Stavy: **NASAZENO** (běží ve hře) · **SCHVÁLENO** (domluveno, zatím nepos
 ---
 
 
+## 2026-12-28 · Raid: oba deníky a jizvy se shodují (NASAZENO, hlášení hráče na Discordu)
+- **Jizva nese jméno tehdejšího vojáka.** Karta brala dnešní jméno z rodu střelce, takže po jeho smrti ukazovala nástupce (41 % jizev). `scarName` v `engine/roster.js` posílá jméno sloužícího v ten den, opraví to i staré jizvy; deníky se nemění.
+- **Stejná zbraň v obou denících** (`sameWeapon`, `engine/battle.js`): raider s lopatkou = oběť píše o lopatce, ne o obušku. „Bomba do krytu“ z textů bez granátu zmizela, granáty mají vlastní texty.
+- **Koho raid té noci zasáhl, už nestřílí po raiderech** (dřív raněný „křičel o medika“ a pak raidera zastřelil).
+- **Raider zabitý v cizím zákopu** má vlastní text (`nightRaidFellRepelled`), ne „padl cestou domů“; první souboj už nekončí odchodem, když následuje další. Počty ztrát beze změny pravidel.
+
 ## 2026-12-28 GRANÁTY V RAIDU (NASAZENO)
 - **Proč:** uživatel: „ověř, že vojáci na raidu vědí, že občas házejí granáty“. Na mapě je raideři házeli, ale výsledek ani deníky s nimi nepočítaly (jen jedna věta).
 - **Jak (upraveno týž den, schválil uživatel: „nemělo by být víc mrtvých?“):** 30 % raiderů (ženista 2×) hodí granát, než vpadne (`theme.battle.raid.grenade`). Je to útok NAVÍC, souboje zblízka zůstávají: 40 % trefí obránce (35 % lehce, 35 % těžce, 30 % kriticky; smrt jako v raidu), s šancí 35 % střepiny zasáhnou i dalšího do 120 px a můžou ho zabít. Odražený raider nehází.
