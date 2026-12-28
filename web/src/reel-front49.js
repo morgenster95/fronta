@@ -1,4 +1,4 @@
-// Day reel Day 49 (28. 12. 2026) + výzva RAID / TANK: raid na mapě (obě strany) → tabák u ohně → padlí (mapa) → rodokmen skutečného rodu → tank mezi raidery a výzva → počty.
+// Day reel Day 49 (28. 12. 2026): raid na mapě (obě strany) → tabák u ohně → padlí (mapa) → rodokmen skutečného rodu → tank mezi raidery (novinka pro příští raid) → počty → výzva k narukování.
 import { CSS as BASE } from './reel-day1.js';
 import { FX_CSS, cues, subtitles, transitions, fxLayers, dayTitle, clamp01, ease } from './reel-kit.js';
 import { makeD49Scene } from './cinema-d49.js';
@@ -35,7 +35,7 @@ export async function startDay49Reel({ cam }) {
   root.innerHTML = `<canvas id="d8-snow" width="135" height="240"></canvas><div id="d9-back"></div>
 <div class="d8-t" id="d9-raid"><div class="s">KILLED IN THE RAID</div><div class="a">${N(sum(data.raidKills))}</div><div class="s" style="margin-top:8px">RAIDERS WHO DID NOT COME BACK</div><div class="a">${N(sum(data.raidFell))}</div></div>
 <div class="d8-t" id="d8-fell"><div class="a">${N(sum(data.fallen))}</div><div class="s">FELL TODAY</div>${two(data.fallen)}</div>
-<div class="d8-t" id="d8-cta"><div class="s">TANK COMMANDERS: COMMENT</div><div class="a" style="font-size:70px;line-height:1.05">TANK</div><div class="s" style="margin-top:8px">EVERYONE ELSE: COMMENT</div><div class="a" style="font-size:70px;line-height:1.05">RAID</div></div>
+<div class="d8-t" id="d8-cta"><div class="s">GET YOUR OWN SOLDIER. COMMENT</div><div class="a">HEGEMONY</div><div class="s">OR</div><div class="a">CONCORD</div></div>
 <div class="d8-t" id="d8-army"><div class="a">${N(sum(data.army))}</div><div class="s">AT THE FRONT</div>${two(data.army)}</div>
 <div id="rd-big"></div><div id="rd-sub"></div>`;
   document.body.appendChild(root);
@@ -78,7 +78,7 @@ export async function startDay49Reel({ cam }) {
     const f = fx(t); paint({ ...f, black: Math.max(f.black, t > END - 0.4 ? clamp01((t - END + 0.4) / 0.35) : 0) }, 0);
     day(t, { n: data.label, sub: `${sum(data.raid)} went over the top`, from: 0.05, to: T.raid - 0.1 });
     const show = (id, a, b) => { $(id).style.opacity = Math.min(ease(u(t, a, a + 0.5)), clamp01((b - t) / 0.3)); };
-    show('#d9-raid', tt.raid + 0.1, T.tobacco - 0.1); show('#d8-fell', tt.fallen + 0.1, T.tree - 0.1); show('#d8-cta', tt.cta - 0.1, tt.army - 0.1); show('#d8-army', tt.army + 0.1, END - 1.3);
+    show('#d9-raid', tt.raid + 0.1, T.tobacco - 0.1); show('#d8-fell', tt.fallen + 0.1, T.tree - 0.1); show('#d8-army', tt.army + 0.1, tt.cta - 0.15); show('#d8-cta', tt.cta, END - 1.3);
     const logo = t >= END - 1.2, big = $('#rd-big'); big.style.opacity = logo ? Math.min(1, (t - END + 1.2) / 0.3) : 0;
     if (logo && !big.dataset.on) { big.dataset.on = 1; big.className = 'logo'; big.innerHTML = '<span>MUD <i>AND</i> IRON</span>'; }
     const s = sub(t), se = $('#rd-sub');

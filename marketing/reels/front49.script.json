@@ -11,8 +11,8 @@
   [0, "Three hundred and seven of you fell today.", "fallen"],
   [0, "But every family sends another. Now you can see them all, on your own family tree.", "tree"],
   [0, "Open your soldier, open his house, and share it.", "share"],
-  [0, "And tonight, the tanks go too.", "tank"],
-  [0, "Tank commanders, comment tank. Everyone else, comment raid.", "cta"],
-  [0, "Two thousand, nine hundred and one of you hold this front.", "army"]
+  [0, "And on the next raid, the tanks go too.", "tank"],
+  [0, "Two thousand, nine hundred and one of you hold this front.", "army"],
+  [0, "Not one of them yet? Comment Hegemony or Concord.", "cta"]
  ]
 }
