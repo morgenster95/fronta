@@ -29,3 +29,7 @@ Přesunuto z CLAUDE.md 9. 12. 2026. Úrovně Patreon: War Bonds 4 $ = stužka (`
 **Konec podpory 29. 12.:** dale.coop (Isidor Coop, Hegemonie, dřív Officers' Mess): příkaz `lapse`. Zůstala stužka a deník, hvězda pryč, pes Crumb utekl a čeká v archivu (rodovou pušku neměl).
 
 **Když patron skončí:** `lapse`. **Když se vrátí:** jako nový patron (`support` / `star` / `dog`); příkaz `dog` mu sám vrátí stejného psa a rodovou pušku, pokud ji už měl. `undog` a `unstar` jen pro opravy (nic neukládají).
+
+**Rámečky za 1. měsíc (28. 12., 2. platba):** Officers' Mess: catatfire, daytripper__47, mszertao, winters_ist_hier, dominicanknght, hay_ant_hud, iamthreatnotyou, hunter_dorf0629, hawkenram, eversonae, lewis_edwardss, gunny1717, w0lfer2210. Field Post: a_k_biwott, dan1hand, ewalters120, undead_gonzo66, rmr7015. Další jen podle seznamu od uživatele.
+
+**Pravidlo uživatele 28. 12.:** `lapse` (konec předplatného) ani rámeček (`frame`) NIKDY z vlastního úsudku, jen pro jména, která uživatel výslovně napíše. Chybějící platba ani jméno mimo seznam není důvod.

@@ -858,7 +858,7 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
   function drawPortrait(s, frame = null) {
     const cv = $('card-portrait');
     const dev = new URLSearchParams(location.search).get('frame'); // náhled: ?frame=field:3 / mess:4
-    if (dev && import.meta.env.DEV) frame = { t: Number(dev) || 1 };
+    if (dev && import.meta.env.DEV) { const [k, t] = dev.split(':'); frame = { k, t: Number(t) || 1 }; }
     const fr = frame && frame.t >= 1 ? frame : null;
     const S = fr ? 32 + 2 * FRAME_M : 32, o = fr ? FRAME_M : 0;
     if (cv.width !== S) { cv.width = S; cv.height = S; }
@@ -866,7 +866,7 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
     cv.title = fr ? `Patron of the front: ${FRAME_MONTHS[Math.min(4, fr.t) - 1]}+ month${fr.t > 1 ? 's' : ''} of support` : '';
     const c = cv.getContext('2d');
     c.clearRect(0, 0, S, S);
-    if (fr) { drawTierFrame(c, fr.t, S, S); c.fillStyle = '#2b2722'; c.fillRect(o, o, 32, 32); }
+    if (fr) { drawTierFrame(c, fr, S, S); c.fillStyle = '#2b2722'; c.fillRect(o, o, 32, 32); }
     const t = (s.tex ?? tex[theme.factions[s.faction].sprite]).south;
     const src = t.source.resource;
     if (src) c.drawImage(src, o, o);
