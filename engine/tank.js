@@ -55,6 +55,7 @@ export function tankDay(state, theme, ctx) {
       for (const { s } of crew) { const text = ctx.entry('tankCrewWait', s, { target: t.name }); if (text) ctx.ev(s, 'tank', text); }
       continue;
     }
+    if (t.nightDay === day) continue; // v noci byl s raidery, přes den stojí a posádka spí (zápis už má)
     // tank bez posádky stojí v tankovém parku (vyjede, až ho někdo obsadí; vylosovaný ráno jede týž den)
     if (!crew.length) continue;
     t.age++;
@@ -305,6 +306,42 @@ function pickLane(C, t, front, X, used, rand) {
   let k = rand() * pool.reduce((a, [, n]) => a + n, 0);
   for (const [x, n] of pool) if ((k -= n) <= 0) return x;
   return pool.at(-1)[0];
+}
+
+// NOČNÍ RAID (28. 12.): tank jede s raidery své strany místo denního výjezdu. Vybere uzel, kolem kterého jde nejvíc raiderů, potrhá drát,
+// střílí do zákopu a může dostat granát (zničit ho v noci nejde). Vrací [{ f, t, x, kills }]; krytí raiderů řeší battle.js (C.raid.radius/win/hurt).
+export const aliveInTank = (state, t) => (t.crew || []).map((c) => crewSoldier(state, c)).filter((s) => s && s.status === 'active' && !s.wound);
+export function tankRaid(state, theme, ctx, raiders) {
+  const C = ensureTanks(state, theme, ctx.day), R = C?.raid, out = [];
+  if (!R) return out;
+  for (const o of state.raid?.open?.tanks || []) {
+    const t = state.tanks.find((x) => x.id === o.id), mine = raiders.filter((s) => s.faction === o.f);
+    if (!t || t.st !== 'active' || !mine.length) continue;
+    const crew = seatsOf(C, t).map((pos, i) => ({ pos, s: crewSoldier(state, t.crew[i]) })).filter((c) => c.s && !c.s.wound && c.s.status === 'active');
+    if (!crew.some((c) => c.pos === 'commander')) continue; // velitel mezitím padl nebo je raněný: tank zůstane stát
+    const K = C.kinds[t.kind], rand = rngFor(theme.id, 'tankraid', ctx.day, t.id), e = 1 - t.f;
+    const foes = ctx.pool(e).filter((s) => s.line === 'front'); if (!foes.length) continue;
+    const xs = foes.map(ctx.X), at0 = (x, l, r) => l.filter((s) => Math.abs(ctx.X(s) - x) <= r);
+    const x = laneXs(C, Math.min(...xs), Math.max(...xs)).filter((q) => at0(q, foes, C.radius).length).sort((a, b) => at0(b, mine, R.radius).length - at0(a, mine, R.radius).length || a - b)[0];
+    if (x == null) continue;
+    Object.assign(t, { nightDay: ctx.day, lane: x, trail: [...(t.trail || []), { day: ctx.day, x }].slice(-20) }); t.age++;
+    const victims = shuffle(at0(x, foes, C.radius).filter((s) => !s.wound), rand), n = Math.min(victims.length, poisson(R.kills[t.kind], rand));
+    for (const s of victims.slice(0, n)) ctx.wound(s, 'crit', { by: { tank: t.name, tankKind: t.kind, faction: t.f }, outright: 'tank' });
+    t.kills = (t.kills || 0) + n;
+    const credit = creditCrew(C, t, n, 0, rand);
+    for (const { pos, s } of crew) if (credit.get(pos)) s.tankKills = (s.tankKills || 0) + credit.get(pos);
+    const W = state.battle?.sides?.[e]?.wire, sec = [...foes].sort((a, b) => Math.abs(ctx.X(a) - x) - Math.abs(ctx.X(b) - x))[0]?.sector;
+    if (W && sec && W[sec] != null) { W[sec] = Math.max(0, W[sec] - K.wireCut); t.wireCut = (t.wireCut || 0) + 1; }
+    let hit = null; // hluk tanku budí obránce: jeden z nich hodí svazek granátů
+    const left = victims.slice(n).filter((s) => (C.throwRoles[s.archetype] || 0) > 0), thrower = left[Math.floor(rand() * left.length)];
+    if (thrower && rand() < R.hit) { hit = thrower; t.I = Math.max(Math.min(t.I, K.integrity * 0.08), t.I - between(rand, K.dmgMin, K.dmgMax)); ctx.ev(thrower, 'tank', ctx.entry('tankRaidThrow', thrower, { target: t.name })); }
+    for (const { pos, s } of crew) {
+      const text = [ctx.entry(pos === 'commander' ? 'tankRaidCommander' : t.kind === 'heavy' ? 'tankRaidCrewH' : 'tankRaidCrewL', s, { target: t.name, side: ctx.short(e) }), pos === 'commander' && hit ? ctx.entry('tankCrewGrenade', s, { target: t.name, foe: hit.name }) + at([hit]) : n && pos === 'commander' ? ctx.entry('tankCrewTotal', s, { target: t.name, n: String(n) }) : null].filter(Boolean).join(' ');
+      ctx.ev(s, 'tank', text);
+    }
+    out.push({ f: t.f, name: t.name, x, kills: n, hit: !!hit });
+  }
+  return out;
 }
 
 // noc: oprava, opotřebení, vrak, náhrada po `replaceDays` dnech výpadku

@@ -323,18 +323,10 @@ body.reel #card { bottom: 18%; width: 86%; }
 .hs-stats div { background: #211f1b; border: 1px solid var(--line); padding: 6px 4px; text-align: center; }
 .hs-stats b { display: block; font-family: 'Silkscreen', monospace; font-weight: 400; font-size: 20px; }
 .hs-stats span { font-size: 15px; color: var(--muted); }
-.hs-tree { display: flex; align-items: flex-start; justify-content: safe center; overflow-x: auto; padding: 18px 0 4px; }
-.hs-node { width: 96px; flex: none; text-align: center; }
-.hs-node .frame { width: 64px; height: 64px; margin: 0 auto; border: 2px solid var(--line); background: #2b2722; position: relative; display: flex; align-items: flex-end; justify-content: center; }
-.hs-node .frame img { width: 56px; height: 56px; }
-.hs-node.alive .frame { border-color: var(--accent); box-shadow: 0 0 0 2px #0e0d0c, 0 0 16px rgba(217, 143, 63, .35); }
-.hs-node .cross { position: absolute; top: 2px; right: 4px; font-family: 'Silkscreen', monospace; font-size: 13px; text-shadow: 1px 1px #000; }
-.hs-node .gen { font-family: 'Silkscreen', monospace; font-size: 9px; color: var(--muted); margin-top: 6px; }
-.hs-node .nm { font-size: 18px; line-height: 1; margin-top: 2px; }
-.hs-node .yrs { font-size: 15px; color: var(--muted); }
-.hs-node.alive .yrs { color: var(--accent); }
-.hs-link { flex: none; width: 28px; margin-top: 32px; position: relative; height: 2px; background: repeating-linear-gradient(90deg, var(--line) 0 6px, transparent 6px 10px); }
-.hs-link span { position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%); width: 64px; font-size: 13px; line-height: .9; color: var(--muted); text-align: center; }
+.hs-tree { position: relative; max-width: 560px; margin: 12px auto 6px; }
+.hs-tree canvas { display: block; width: 100%; height: auto; }
+.hs-tree .spot { position: absolute; padding: 0; margin: 0; min-width: 0; min-height: 0; background: none; border: 0; box-shadow: none; cursor: pointer; }
+.hs-tree .spot:hover, .hs-tree .spot:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; background: none; }
 .gen-card { border: 2px solid var(--line); background: #211f1b; margin-top: 10px; }
 .gen-card.alive { border-color: #6b4a2a; }
 .gc-head { display: flex; gap: 12px; padding: 10px; align-items: center; }

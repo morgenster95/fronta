@@ -667,7 +667,9 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
     SU.innerHTML = '';
     if (mine && open.length) {
       const LBL = { RAID: ['\u{1F5E1} Sign up for tonight\u2019s raid', 'raid'], WIRE: ['\u26d3 Join tonight\u2019s wiring party', 'wiring party'], MASK: ['\u{1F637} Put on your gas mask', 'gas mask'], PILOT: ['\u2708 Apply to be your side\u2019s pilot', 'pilot draw'] };
+      if (s.archetype?.id === 'tanker') LBL.RAID = ['\u{1F5E1} Take your tank on tonight\u2019s raid', 'raid'];
       for (const [kind, day] of open) {
+        if (s.archetype?.id === 'tanker' && (kind !== 'RAID' || s.tank?.pos !== 'commander')) continue; // tankista nejde na drát ani pěšky; tank vede jen velitel
         const key = `signup:${kind}:${day}:${s.handle}`;
         let done = false;
         try { done = localStorage.getItem(key) === '1'; } catch { /* bez úložiště */ }
@@ -696,7 +698,7 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
           if (rec?.signupRes?.k !== `${kind}:${day}` || (roster.signed?.[kind] || []).includes(s.handle)) return;
           done = false; label(); try { localStorage.removeItem(key); } catch { /* bez úložiště */ }
           const p = document.createElement('p'); p.className = 'muted';
-          p.textContent = `Your sign-up was refused. ${{ wounded: 'Wounded soldiers stay with the medics.', captured: 'Your soldier is a prisoner.', pilot: 'Pilots and tank crews do not go.', defendSide: 'The other side attacks tonight.' }[rec.signupRes.r] || 'This call is not for your side.'}`;
+          p.textContent = `Your sign-up was refused. ${{ wounded: 'Wounded soldiers stay with the medics.', captured: 'Your soldier is a prisoner.', pilot: 'Pilots and tank crews do not go.', tankTaken: 'Another tank of your side is already going tonight.', tankCrew: 'Only the commander can take the tank on a raid.', tankDown: 'Your tank is not ready to roll tonight.', defendSide: 'The other side attacks tonight.' }[rec.signupRes.r] || 'This call is not for your side.'}`;
           b.after(p);
         }).catch(() => {});
       }

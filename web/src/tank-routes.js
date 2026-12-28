@@ -78,10 +78,15 @@ export async function initTankRoutes({ truce = false, world, map, soldiers, anim
       const hd = (p, q) => headingOf(q[0] - p[0], q[1] - p[1]);
       const drive = (p, q) => { if (dist(p, q) > 1) raw.push({ kind: 'drive', a: p, b: q, ms: dist(p, q) / SPEED, h: hd(p, q) }); };
       const out0 = hd(P.park, P.gate), toEnemy = hd(P.laneTop, P.fire), home = (toEnemy + 4) % 8;
+      if (sp.rec?.onRaid) { // noční raid: u nepřátelského drátu popojíždí a střílí, do parku se vrátí až po novinách
+        const fy = map.slots[1 - f].filter((s) => s.line === 'front').map((s) => s.y), ey = f === 0 ? Math.min(...fy) : Math.max(...fy), A = [lane, ey - dir * 175], B = [lane, ey - dir * 235];
+        raw.push({ kind: 'fire', a: B, b: B, ms: 9000, h: toEnemy }); drive(B, A); raw.push({ kind: 'fire', a: A, b: A, ms: 15000, h: toEnemy }); raw.push({ kind: 'drive', a: A, b: B, ms: dist(A, B) / SPEED, h: toEnemy }); // couvá, čelem k nepříteli
+      } else {
       raw.push({ kind: 'repair', a: P.park, b: P.park, ms: 15000, h: out0 });
       drive(P.park, P.gate); drive(P.gate, P.laneTop); drive(P.laneTop, P.fire);
       raw.push({ kind: 'fire', a: P.fire, b: P.fire, ms: 24000, h: toEnemy });
       drive(P.fire, P.laneTop); drive(P.laneTop, P.gate); drive(P.gate, P.park);
+      }
       // mezi dvěma úseky s jiným směrem se tank na místě otočí přes mezilehlé směry (od 16. 12. obě strany po 8 směrech)
       const stepOf = (f2) => (KIT[f2].dir[1] ? 1 : 2);
       const legs = [];

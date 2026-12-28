@@ -22,3 +22,28 @@ export function pickRelation(rand, rel, prev = null) {
   for (const [r, x] of w) if ((k -= x) < 0) return r;
   return 'cousin';
 }
+
+// ====== RODOKMEN (28. 12., web/src/family-tree.js) ==========================================================================
+// Kým byl každý padlý DNEŠNÍMU vojákovi. Jde se po uložených vztazích od dneška zpět; poloha = [a, b]: a kroků ode mě ke společnému předkovi, b od něj dolů.
+// `a` nikdy neklesá a otec / děd (b = 0) vyjde pro každou úroveň nejvýš jednou, takže nikdo nemůže mít dva otce. Nic se nedomýšlí a nic se neukládá.
+//   lives = [{ relation }] od zakladatele po dnešního; relation[i] = kým byl (i−1) pro i.  Vrací [{ i, up (o kolik generací výš), kin }]
+const up1 = ([a, b]) => (b ? [a, b - 1] : [a + 1, 0]);
+const bro1 = ([a, b]) => (b ? [a, b] : [a + 1, 1]);
+const kinName = ([a, b]) => {
+  const up = a - b;
+  if (up >= 3) return 'elder kin'; // jen staré rody z doby, kdy se vztah losoval bez pravidel
+  return [[null, 'brother', 'cousin'], ['father', 'uncle', "father's cousin"], ['grandfather', 'great-uncle', "grandfather's cousin"]][up][b];
+};
+export function familyTree(lives) {
+  let p = [0, 0];
+  const out = [{ i: lives.length - 1, up: 0, kin: null }];
+  for (let i = lives.length - 1; i > 0; i--) {
+    const r = lives[i].relation;
+    if (BRO.has(r)) p = bro1(p);
+    else if (r === 'father') p = up1(p);
+    else if (r === 'uncle') p = bro1(up1(p));
+    else { const q = bro1(up1(p)); p = [q[0], q[1] + 1]; } // bratranec (i starší zápisy bez vztahu)
+    out.push({ i: i - 1, up: p[0] - p[1], kin: kinName(p) });
+  }
+  return out.reverse();
+}

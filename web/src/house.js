@@ -3,6 +3,7 @@ import { houseShelf, wireKeepsakes } from './keepsakes.js';
 // Data: karta vojáka ze shardu (records/N.json: fallen = záznamy generací, generation, recFrom, medals, houseBadges…),
 // /data/honour.json a /data/boards.json se načtou až po otevření záložky.
 import { shareMemorial } from './share.js';
+import { drawFamilyTree } from './family-tree.js';
 import { dayLabel, dayNo } from './day.js';
 
 const $ = (id) => document.getElementById(id);
@@ -91,13 +92,6 @@ export function initHouse({ theme, roster, soldiers, show, loadRecord, loadOlder
     const crest = f === 0
       ? '<path d="M14 9h4v5h5v4h-5v8h-4v-8H9v-4h5z" fill="#0e0d0c"/><path d="M15 10h2v5h5v2h-5v8h-2v-8h-5v-2h5z" fill="#c4b8a0"/>'
       : '<circle cx="16" cy="17" r="7" fill="none" stroke="#0e0d0c" stroke-width="3"/><circle cx="16" cy="17" r="7" fill="none" stroke="#c9c26a" stroke-width="1.5"/><rect x="15" y="16" width="2" height="2" fill="#c9c26a"/>';
-    const tree = gens.map((g, i) => `${i ? `<div class="hs-link"><span>${esc(INV[g.relation] || 'kin')}</span></div>` : ''}
-      <div class="hs-node ${g.alive ? 'alive' : ''}">
-        <div class="frame"><img class="spr ${g.alive ? '' : 'dead'}" src="${sprite(f, g.archetype)}" alt="">${g.alive ? '' : '<span class="cross">✝</span>'}</div>
-        <div class="gen">${ORD(g.gen).toUpperCase()} GENERATION</div>
-        <div class="nm">${esc(g.first)}</div>
-        <div class="yrs">${g.alive ? `${dayL(g.enlisted)} → now` : `${dayL(g.enlisted)}–${dayNo(g.day)}`}</div>
-      </div>`).join('');
     // rodinné album: medaile a tituly všech generací + odznaky rodu (získané i ty, které ještě čekají)
     const got = new Map((rec.houseBadges || []).map((b) => [b.id, b]));
     const album = [
@@ -143,14 +137,16 @@ export function initHouse({ theme, roster, soldiers, show, loadRecord, loadOlder
         </div>
       </div>
       <div class="hs-stats">
-        <div><b>${gens.length}</b><span>generations</span></div>
+        <div><b>${gens.length}</b><span>served</span></div>
         <div><b>${total}</b><span>days at the front</span></div>
         <div><b>${gens.length - 1}</b><span>fallen</span></div>
         <div><b>${honours}</b><span>honours</span></div>
       </div>
       <h3>Family tree</h3>
-      <div class="hs-tree" id="hs-tree">${tree}</div>
-      <h3>The generations</h3>
+      <div class="hs-tree" id="hs-tree"><p class="muted">Drawing the family tree…</p></div>
+      <p class="muted sub">${gens.length > 1 ? `The words under each name say who he was to ${esc(gens.at(-1).first)}. Tap a picture for his story.` : `${esc(gens[0].first)} is the first of the house. If he falls, a brother or a cousin takes his place and joins the tree.`}</p>
+      <button type="button" class="primary" id="hs-tree-share" disabled>Share the family tree</button>
+      <h3>Those who served</h3>
       ${cards}
       <div id="hs-keep">${houseShelf(theme, rec, F.handle)}</div>
       <h3>Family album</h3>
@@ -165,7 +161,18 @@ export function initHouse({ theme, roster, soldiers, show, loadRecord, loadOlder
         <button type="button" id="hs-boards">Leaderboards</button>
       </div>`;
     wireKeepsakes($('hs-keep'), theme, rec, toast);
-    $('hs-tree').scrollLeft = 9999; // na telefonu je vidět současná generace
+    drawFamilyTree({ gens, family: rec.family, faction: f, factionName: fac(f).name.replace(/^The /, ''), site: 'mudandiron.app', sprite: (a) => sprite(f, a) }).then(({ canvas, spots }) => {
+      const box = $('hs-tree'); if (!box) return;
+      canvas.setAttribute('role', 'img'); canvas.setAttribute('aria-label', `Family tree of the House of ${rec.family}`);
+      box.replaceChildren(canvas, ...spots.map((q) => {
+        const b = document.createElement('button'), g = gens[q.i]; b.type = 'button'; b.className = 'spot'; b.title = g.name; b.setAttribute('aria-label', g.name);
+        b.style.cssText = `left:${q.x * 100}%;top:${q.y * 100}%;width:${q.w * 100}%;height:${q.h * 100}%`;
+        b.onclick = () => { const card = document.querySelector(`#house-body .gen-card[data-gen="${g.gen}"]`); document.querySelectorAll('#house-body .gen-card.focus').forEach((x) => x.classList.remove('focus')); card?.classList.add('focus'); card?.scrollIntoView({ block: 'start', behavior: 'smooth' }); };
+        return b;
+      }));
+      const sh = $('hs-tree-share'); sh.disabled = false;
+      sh.onclick = () => canvas.toBlob((blob) => savePicture(blob, `family-tree-${F.handle}.png`, 'Family tree saved.'), 'image/png');
+    }).catch(() => { if ($('hs-tree')) $('hs-tree').innerHTML = '<p class="muted">The family tree could not be drawn. Reload the page to try again.</p>'; });
     $('hs-share').onclick = () => shareLink(`${location.origin}/?s=${encodeURIComponent(F.handle)}&house=1`, `The House of ${rec.family} at the front in ${theme.title}.`);
     $('hs-honour').onclick = () => openHonour();
     if ($('hs-cem')) $('hs-cem').onclick = () => { document.querySelectorAll('[data-close]')[0]?.click(); window.__mudGraves.open(F.handle); };
@@ -196,6 +203,17 @@ export function initHouse({ theme, roster, soldiers, show, loadRecord, loadOlder
     }
   }
 
+  async function savePicture(blob, name, done) { // telefon: nabídka sdílení, jinak stažení
+    const file = new File([blob], name, { type: 'image/png' });
+    try { if (navigator.canShare?.({ files: [file] })) { await navigator.share({ files: [file], title: theme.title }); return; } } catch (e) { if (e?.name === 'AbortError') return; }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    toast(done);
+  }
+
   async function memorial(F, g) {
     const next = F.gens[F.gens.indexOf(g) + 1];
     try {
@@ -203,14 +221,7 @@ export function initHouse({ theme, roster, soldiers, show, loadRecord, loadOlder
         life: g, handle: F.handle, family: F.rec.family, faction: F.faction, theme, spriteUrl: sprite(F.faction, g.archetype), cause: causeText(g.cause),
         heir: next ? { name: next.name, kin: INV[next.relation] || 'kin' } : null,
       });
-      const file = new File([blob], `in-memory-${F.handle}-${g.gen}.png`, { type: 'image/png' });
-      if (navigator.canShare?.({ files: [file] })) return void (await navigator.share({ files: [file], title: theme.title }));
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = file.name;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-      toast('Story card saved.');
+      await savePicture(blob, `in-memory-${F.handle}-${g.gen}.png`, 'Story card saved.');
     } catch (e) {
       if (e?.name !== 'AbortError') toast('Could not make the card.');
     }

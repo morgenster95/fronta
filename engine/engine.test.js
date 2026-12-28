@@ -2352,3 +2352,32 @@ test('rodokmen (28. 12.): příbuzní na sebe navazují (nejvýš 1 generace dol
   }
   assert.ok(bro / all > 0.5, 'hlavně bratři');
 });
+
+test('rodokmen (28. 12.): nikdo nemá dva otce ani dva dědy a každý je popsaný vůči dnešnímu vojákovi', async () => {
+  const { familyTree } = await import('./family.js');
+  const L = (...r) => [{}, ...r.map((relation) => ({ relation }))];
+  assert.deepEqual(familyTree(L('father', 'brother')).map((n) => n.kin), ['father', 'brother', null]);
+  assert.deepEqual(familyTree(L('brother', 'uncle')).map((n) => n.kin), ['uncle', 'uncle', null]);
+  assert.deepEqual(familyTree(L('father', 'uncle')).map((n) => n.kin), ['grandfather', 'uncle', null]);
+  const R = ['brother', 'older brother', 'father', 'uncle', 'cousin', undefined];
+  for (let k = 0; k < 6 ** 5; k++) {
+    const t = familyTree(L(...[0, 1, 2, 3, 4].map((i) => R[Math.floor(k / 6 ** i) % 6])));
+    for (const w of ['father', 'grandfather']) assert.ok(t.filter((n) => n.kin === w).length <= 1);
+    assert.ok(t.every((n, i) => n.i === i && (n.kin || i === 5)));
+  }
+});
+
+test('tank na nočním raidu (28. 12.): bere ho jen velitel, nejvýš jeden za stranu', async () => {
+  const R = await import('./nightraid.js');
+  const mk = (id, f, slot, pos) => ({ id, handle: id, faction: f, archetype: 'tanker', status: 'active', tank: { f, slot, pos } });
+  const S = [mk('a', 0, 1, 'commander'), mk('b', 0, 1, 'driver'), mk('c', 0, 2, 'commander'), mk('d', 1, 1, 'commander')];
+  const tank = (f, slot, c, st = 'active') => ({ id: `t${f}${slot}`, f, slot, st, crew: c.map((s) => ({ pos: s.tank.pos, id: s.id, gen: 1, handle: s.handle })) });
+  const st = { soldiers: S, day: 5, raid: { open: { day: 5, media: 'm', ids: [] } }, tanks: [tank(0, 1, [S[0], S[1]]), tank(0, 2, [S[2]]), tank(1, 1, [S[3]], 'wreck')] };
+  assert.equal(R.joinRaid(st, S[1]), 'tankCrew');
+  assert.equal(R.joinRaid(st, S[0]), 'tankOk');
+  assert.equal(R.joinRaid(st, S[0]), 'tankAlready');
+  assert.equal(R.joinRaid(st, S[2]), 'tankTaken');
+  assert.equal(R.joinRaid(st, S[3]), 'tankDown');
+  assert.equal(R.leaveRaid(st, S[0]), 'left');
+  assert.equal(R.joinRaid(st, S[2]), 'tankOk');
+});

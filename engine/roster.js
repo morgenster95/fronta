@@ -21,7 +21,7 @@ import { findCard } from './cards.js';
 import { ensureTanks, fillCrews, tanksPublic } from './tank.js';
 import { resolvePilotCall, autoPilot, pilotFire, pilotShoots, pilotSortie, pilotsPublic } from './pilots.js';
 import { wiringKeyword, joinWiring } from './wiring.js';
-import { raidCall, raidRefuse, leaveRaid, joinRaid, defendCall, joinDefend, raidOut } from './nightraid.js';
+import { raidCall, raidTankCall, raidRefuse, leaveRaid, joinRaid, defendCall, joinDefend, raidOut } from './nightraid.js';
 import { stanceMult } from './stance.js';
 import { digCall, joinDig, craters, inCrater } from './mine.js';
 import { gasCall, gasWord, joinGas, gasPublic } from './gas.js';
@@ -191,7 +191,7 @@ export function applyComment(state, comment, theme, story, map) {
     return { type: 'defend', handle, soldier: existing, reason: joinDefend(state, existing) };
   }
   if (existing && raidRefuse(state, theme, comment)) return { type: 'nightRaid', handle, soldier: existing, reason: leaveRaid(state, existing) }; // 28. 12.: „I don't want to raid“ = zůstane v zákopu
-  if (raidCall(state, theme, comment) && (existing || parsed?.type !== 'enlist')) { // nováček s heslem strany nejdřív narukuje
+  if ((raidCall(state, theme, comment) || raidTankCall(state, theme, comment, existing)) && (existing || parsed?.type !== 'enlist')) { // nováček s heslem strany nejdřív narukuje
     if (!existing) return { type: 'nightRaid', handle, soldier: { handle }, reason: 'notEnlisted' };
     return { type: 'nightRaid', handle, soldier: existing, reason: joinRaid(state, existing) };
   }
@@ -897,6 +897,7 @@ function signedPublic(state) {
   const by = new Map(state.soldiers.filter((x) => x.ownerUid).map((x) => [x.id, x.handle]));
   const out = {};
   for (const [k, o] of [['RAID', state.raid?.open], ['WIRE', state.wiring?.open], ['MASK', state.gas?.open]]) if (o?.ids) out[k] = o.ids.map((i) => by.get(i)).filter(Boolean);
+  if (out.RAID) out.RAID.push(...(state.raid.open.tanks || []).map((t) => by.get(t.by)).filter(Boolean)); // velitel, jehož tank jede s raidery
   return out;
 }
 
@@ -939,7 +940,7 @@ export function buildPublic(state, theme) {
     signed: theme.signupButtons ? signedPublic(state) : {}, // kdo je už přihlášen na otevřenou výzvu (jen vojáci s účtem): tlačítko na jiném zařízení ukáže správný stav
     gas: gasPublic(state), // plynový poplach (30. 11.): oblak na mapě a výstraha na webu, dokud se nevyhodnotí v novinách
     shells: state.shells ? { counts: state.shells.counts, target: state.shells.target, openedAt: state.shells.openedAt } : null, // souboj komentářů: živé počty granátů
-    ...(state.raid?.open?.ids?.length ? { raidOut: raidOut(state).map((s) => s.handle) } : {}), // noční raid: kdo leží v zemi nikoho (web/src/raid-fx.js)
+    ...(state.raid?.open?.ids?.length ? { raidOut: raidOut(state).map((s) => s.handle), ...(state.raid.open.tanks?.length ? { raidTanks: state.raid.open.tanks.map((o) => state.tanks?.find((t) => t.id === o.id)).filter((t) => t?.st === 'active').map((t) => ({ f: t.f, slot: t.slot })) } : {}) } : {}), // noční raid: kdo leží v zemi nikoho (web/src/raid-fx.js)
     ...(state.truceCall ? { truceOut: truceOut(state, theme).map((s) => s.handle) } : {}), // příměří: kdo je venku mezi zákopy
     updated: new Date().toISOString(),
     nextEdition: nextEdition(state, theme),

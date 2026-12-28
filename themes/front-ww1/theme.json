@@ -1362,6 +1362,7 @@
     "_": "Souboj komentářů (engine/shells.js, 16. 11.): pod postem s `shells` je každý komentář granát pro stranu komentujícího (strop cap na účet); ranní noviny: vítěz rozbije podíl base + (1 − base) × (víc − míň) / víc bunkrů (rozkaz target) poraženého."
   },
   "tanks": {
+    "raid": {"_": "28. 12.: tank na nočním raidu (velitel napíše RAID nebo TANK, nejvýš jeden za stranu). radius = raideři kolem uzlu v krytí, win/hurt = násobek šance vyhrát souboj / být zasažen na cestě zpět, kills = průměr zabitých palbou, hit = šance, že dostane svazek granátů. Tank ten den už nevyjede.", "radius": 1600, "win": 1.2, "hurt": 0.6, "kills": {"heavy": 3, "light": 1.5}, "hit": 0.6},
     "_note": "Tanky (docs/MECHANICS.md 2026-12-15, NASAZENO 16. 12.). Čísla naladěná v tools/sim-tank.mjs: Eisenwurm životnost ~8 dní, Alder ~4 dny. sides[f] = frakce (0 Hegemonie, 1 Concord), on:false = zatím nefunguje (Concord: nejdřív sprity). replaceDays = dny výpadku, než přijede náhrada; wreckDays = jak dlouho zůstane vrak na mapě.",
     "enabled": true,
     "wishButton": true,

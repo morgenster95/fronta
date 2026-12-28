@@ -464,7 +464,12 @@ async function main() {
           wounded: `@${res.handle}, your soldier is wounded and stays with the medics tonight. Only fit men go over.`,
           left: `@${res.handle}, understood. Your soldier is off the raid list and stays in the trench tonight.`,
           notIn: null,
-          pilot: inTank(res.handle) ? `@${res.handle}, tank crews stay with their tank. No raids on foot for you.` : `@${res.handle}, pilots fly, they don't crawl. Your plane needs you tomorrow.`,
+          pilot: `@${res.handle}, pilots fly, they don't crawl. Your plane needs you tomorrow.`,
+          tankOk: `@${res.handle}, your tank goes out with the raiders tonight. It stays in the park tomorrow while the crew sleeps. Results in the Trench Gazette at 13:00 UTC.`,
+          tankTaken: `@${res.handle}, another tank of your side is already going tonight. Only one can go with a raid.`,
+          tankCrew: `@${res.handle}, only the commander can take the tank on a raid. Tell your commander to comment TANK here.`,
+          tankDown: `@${res.handle}, your tank is not ready to roll tonight. Wait for the mechanics.`,
+          tankAlready: null,
           fallen: null, already: null, closed: null, captured: null,
         }[res.reason];
         if (text && process.env.IG_REPLY === '1' && !process.env.DRY_RUN) await replyOnce(c, text).catch((e) => console.warn(e.message));
@@ -696,7 +701,7 @@ async function main() {
           console.log(`🔘 přihláška (web) PILOT @${s.handle}: ${ok ? 'ok' : 'already'}`);
         } else if (open && open.day === day) {
           const r = kind === 'RAID' ? joinRaid(state, s) : kind === 'WIRE' ? joinWiring(state, s, theme) : joinGas(state, s);
-          if (['wounded', 'captured', 'pilot', 'defendSide', 'wrongSide', 'upwind'].includes(r)) s.signupRes = { k: p.signup, r }; else delete s.signupRes; // odmítnutí ukáže karta
+          if (['wounded', 'captured', 'pilot', 'defendSide', 'wrongSide', 'upwind', 'tankTaken', 'tankCrew', 'tankDown'].includes(r)) s.signupRes = { k: p.signup, r }; else delete s.signupRes; // odmítnutí ukáže karta
           console.log(`🔘 přihláška (web) ${kind} @${s.handle}: ${r}`);
         }
       }

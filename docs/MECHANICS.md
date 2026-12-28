@@ -1252,7 +1252,13 @@ Hráč dřív po odeslání viděl jen místní náhled, který po zavření kar
 ## 2026-12-28 – Rodiny: příbuzní na sebe navazují (pro nové nástupce)
 - **Bylo:** vztah nástupce se losoval náhodně z 5 slov (každé 20 %), bez ohledu na předchozí. Z 2 455 rodů s nástupcem mělo 68 tři a víc otců v řetězu, 101 rodů dvakrát stejné křestní jméno. Tři texty nástupce měly vztah obráceně („I am Felix's father“ místo „son“).
 - **Teď** (`engine/family.js`): bratr 30, starší bratr 30, bratranec 26, strýc 9, otec 5 (váhy); nejvýš 6 bratrů v řadě, o generaci dolů (otec → syn nebo strýc → synovec) nejvýš 1× za rod; chlapecké povolání (…boy, apprentice, student) nemůže být otec. Křestní jméno se v rodu neopakuje. Texty používají `{kin}` = kým je nástupce pro padlého.
-- **Kreslený rodokmen ZAMÍTNUT** (uživatel 28. 12.: mátl): u 767 z 2 455 starých rodů (31 %) vychází na frontě 3–4 generace během 49 dní a 90 % stromů potřebuje vymyšlené příbuzné doma. Stránka rodu dál ukazuje jen řadu, kdo po kom přišel. Deníky se nemění.
+- **Kreslený rodokmen NASAZEN podruhé (28. 12. odpoledne):** první verze (s domyšlenými příbuznými) mátla („dva otcové“) a byla zahozena. Nová (`web/src/family-tree.js`, výpočet `familyTree` v `engine/family.js`) nikoho nevymýšlí: řady podle generací vůči DNEŠNÍMU vojákovi, u každého kým mu byl (otec, strýc, bratranec, prastrýc…). Otec i děd vyjdou nejvýš jednou (test projde všech 7 776 kombinací). Tři a víc generací výš (jen staré rody) = „elder kin“. Obrázek je klikací a dá se sdílet.
+
+## 2026-12-28 – Tank na nočním raidu (NASAZENO, pokyn uživatele)
+- **Kdo:** velitel tanku napíše pod raid TANK nebo RAID, nebo stiskne tlačítko na kartě. Jeden tank za stranu (kdo dřív). Ostatním z osádky bot odpoví, ať to napíše velitel. U jednostranného raidu jen útočící strana.
+- **Co dělá:** jede k uzlu, kde jde nejvíc raiderů. Raideři do 1 600 px: šance vyhrát ×1,2, zásah na cestě zpět ×0,6. Potrhá drát, palba zabije v průměru 3 (Eisenwurm) / 1,5 (Alder). S pravděpodobností 0,6 dostane svazek granátů (v noci ho nelze zničit). Druhý den nevyjede.
+- **Simulace** (`node tools/sim-raid-tank.mjs`, 16 běhů, 150 raiderů na stranu, tank na obou): zabití raiderů Hegemonie 67 → 72, Concord 57 → 61; nevrátilo se 17,7 → 15,4 a 19,7 → 17,3; padlí celkem za den 168 → 166 a 167 → 167.
+- **Kde je vidět:** na mapě u nepřátelského drátu mezi raidery (`roster.raidTanks`, dev `/?raidout=0:160,1:140&raidtanks=1`), deník osádky a krytých raiderů, noviny. Čísla `theme.tanks.raid`.
 
 ## 2026-12-28 – Tanky: příběhy osádky a karta (NASAZENO, první zápisy v novinách 29. 12.)
 Hráči (Discord 23. a 28. 12.) i uživatel: v tanku je nuda, zápisy se opakují a nikdo neví, s kým jede. **Boj, ztráty ani zásluhy se nemění** (texty mají vlastní generátor náhody).

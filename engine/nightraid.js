@@ -1,4 +1,5 @@
 import { refusal } from './refuse.js';
+import { aliveInTank } from './tank.js';
 // Noční raid (theme.battle.raid, 18. 11. 2026, uživatel): dobrovolníci obou stran v noci přeběhnou zemi nikoho a vpadnou do nepřátelského zákopu.
 // Otevře ho zveřejněný post s `raid: true` (ingest/publish.mjs → openRaid); přihláška = komentář s heslem (RAID) pod tím postem;
 // vyhodnocení v příštím denním tahu (battleTick, krok 0b): každý raider zkusí zasáhnout jednoho obránce poblíž svého úseku,
@@ -36,6 +37,7 @@ export function raidCall(state, theme, comment) {
 export const raidRefuse = (state, theme, comment) => !!RD(theme) && !!state.raid?.open && raidMedia(state, comment.mediaId) && refusal(comment.text, RD(theme).keyword || 'RAID') === 'refuse';
 export function leaveRaid(state, s) {
   const o = state.raid?.open; if (!o) return 'closed';
+  if (s.archetype === 'tanker') return leaveRaidTank(state, s);
   const i = o.ids.indexOf(s.id); if (i < 0) return 'notIn';
   o.ids.splice(i, 1); return 'left';
 }
@@ -48,11 +50,34 @@ export function joinRaid(state, s) {
   if (s.status === 'fallen') return 'fallen';
   if (s.status === 'captured') return 'captured';
   if (s.archetype === 'pilot') return 'pilot';
-  if (s.archetype === 'tanker') return 'pilot'; // tankista je v tanku, na raid nejde (stejná odpověď jako pilot)
+  if (s.archetype === 'tanker') return joinRaidTank(state, s); // 28. 12.: velitel vezme na raid celý tank
   if (s.wound) return 'wounded'; // na raid jen zdraví
   if (o.ids.includes(s.id)) return 'already';
   o.ids.push(s.id);
   return 'ok';
+}
+
+// TANK NA RAIDU (28. 12., uživatel: „at tank jezdí na raidy“, píše velitel): velitel tanku napíše pod raid RAID nebo TANK, jeho tank jede s raidery
+// své strany (nejvýš jeden za stranu). tankOk | tankAlready | tankTaken | tankCrew (není velitel) | tankDown (vrak, bez posádky) | defendSide | wounded
+export function joinRaidTank(state, s) {
+  const o = state.raid?.open;
+  if (!o) return 'closed';
+  if (o.attacker != null && s.faction !== o.attacker) return 'defendSide';
+  if (s.wound || s.status !== 'active') return 'wounded';
+  if (s.tank?.pos !== 'commander') return 'tankCrew';
+  const t = (state.tanks || []).find((x) => x.f === s.faction && x.slot === s.tank.slot);
+  if (!t || t.st !== 'active' || !aliveInTank(state, t).length) return 'tankDown';
+  o.tanks ??= [];
+  const mine = o.tanks.find((x) => x.f === s.faction);
+  if (mine) return mine.id === t.id ? 'tankAlready' : 'tankTaken';
+  o.tanks.push({ f: s.faction, id: t.id, by: s.id });
+  return 'tankOk';
+}
+// tankista pod raidem smí napsat i TANK
+export const raidTankCall = (state, theme, comment, s) => !!RD(theme) && !!state.raid?.open && s?.archetype === 'tanker' && raidMedia(state, comment.mediaId) && !refusal(comment.text, 'TANK') && /\btanks?\b/i.test(comment.text || '');
+export function leaveRaidTank(state, s) {
+  const o = state.raid?.open, n = o?.tanks?.length || 0; if (!n) return 'notIn';
+  o.tanks = o.tanks.filter((x) => x.by !== s.id); return o.tanks.length < n ? 'left' : 'notIn';
 }
 
 // kdo je dnes v noci venku (na mapě se plazí zemí nikoho, web/src/raid-fx.js), v pořadí přihlášek
