@@ -543,6 +543,66 @@ def winter_score(dur, cue, hits=()):
     return lowpass_fast(out + lowpass_fast(wet, 5000, 1), 9000, 1) * 1.15
 
 
+def drama_score(dur, cue, shot):
+    """Dramatická filmová hudba (Dry Socks, 28. 12.): napětí → teplé smyčce příměří → tep a stoupající tremolo → výstřel a TICHO → žal → plný nástup k výzvě. d moll."""
+    n = int(dur * SR)
+    out = np.zeros(n)
+    hz = lambda m: 440.0 * 2 ** ((m - 69) / 12)
+    chord = lambda ms, t0, d, pk, cut=1100, at=0.6: add(out, swell([hz(m) for m in ms], d, pk, cutoff=cut, attack=at), t0)
+    def heart(t0, t1, b0, b1, v):  # tep srdce, zrychluje
+        t = t0
+        while t < t1:
+            k = (t - t0) / max(0.1, t1 - t0); add(out, drum(v * (0.6 + 0.6 * k)), t); add(out, drum(v * 0.45 * (0.6 + 0.6 * k)), t + 0.2); t += b0 + (b1 - b0) * k
+    def trem(ms, t0, t1, v0, v1):  # smyčcové tremolo, zesiluje
+        m = int((t1 - t0) * SR); tt = np.arange(m) / SR
+        s = lowpass_fast(sum(saw(hz(q), m) for q in ms) / len(ms), 2600, 1) * (0.6 + 0.4 * np.sin(2 * np.pi * 11 * tt)) * np.linspace(v0, v1, m) * np.minimum(1, (t1 - t0 - tt) / 0.03)
+        add(out, s, t0)
+    def riser(t0, t1, v):
+        m = int((t1 - t0) * SR); r = rng.standard_normal(m); add(out, (r - lowpass_fast(r, 900, 1)) * np.linspace(0, 1, m) ** 3 * v, t0)
+    back, mug, grave, wave_, helm, name_, heir, real, cta = (cue[k] for k in ("back", "mug", "grave", "wave", "helmet", "name", "heir", "real", "cta"))
+    # 1) háček: hluboký úder, tep, napjaté smyčce
+    add(out, boom(True) * 0.7, 0.05); chord([38, 45, 50, 53], 0.05, back + 0.4, 0.5, 900, 0.05); heart(0.7, back - 0.4, 0.95, 0.7, 0.8); trem([62, 65, 69], 0.3, back - 0.15, 0.05, 0.22)
+    # 2) příměří: housle nad pomalými akordy, sílí až k hrobu
+    prog = [[50, 57, 62, 65], [46, 53, 58, 62], [41, 53, 57, 60], [48, 55, 60, 64], [43, 55, 58, 62], [46, 53, 58, 62], [45, 52, 57, 61]]
+    bars = max(7, round((helm - 0.4 - back) / 3.2)); bar = (helm - 0.4 - back) / bars
+    mel = [[69, 65], [70, 69], [72, 69], [67, 64], [70, 67], [74, 70], [73, 69]]
+    for b in range(bars):
+        t0 = back + b * bar; k = b / bars; ch = prog[b % 7] if b < bars - 1 else prog[6]; g = 0.85 + 0.4 * k
+        chord([ch[0] - 12] + ch, t0 - 0.2, bar + 1.3, 0.62 * g, 1000 + 900 * k, 0.7)
+        for q, m in enumerate(mel[b % 7]):
+            add(out, violin(hz(m), bar * 0.5 + 0.55, 0.17 * g), t0 + q * bar * 0.5)
+            if k > 0.45: add(out, violin(hz(m + 12), bar * 0.5 + 0.5, 0.07 * g), t0 + q * bar * 0.5)
+        if k > 0.6: add(out, drum(0.7), t0)
+    # 3) helma v zaměřovači: tep, tremolo a šum stoupají přímo do výstřelu
+    end = shot - 0.02
+    add(out, boom(True) * 0.6, helm); chord([26, 38, 45, 51], helm - 0.1, end - helm + 0.1, 0.75, 1300, 1.2); heart(helm + 0.2, end - 0.1, 0.8, 0.36, 1.2)
+    trem([62, 63, 69], helm, end, 0.06, 0.42); trem([74, 75], helm + (end - helm) * 0.5, end, 0.03, 0.28); riser(helm, end, 0.5)
+    i = int(shot * SR); out[i:] = 0  # výstřel: hudba utne
+    # 4) po výstřelu ticho, pak jen housle a hluboký akord; s nástupcem se vrací síla
+    add(out, boom(True) * 0.5, name_); chord([38, 45, 50], name_, heir - name_ + 1.2, 0.5, 800, 0.3)
+    add(out, violin(hz(74), heir - name_ + 0.5, 0.24), name_ + 0.15)
+    step = (cta - heir) / 3
+    for q, (ch, m) in enumerate((([34, 46, 53, 58, 62], 70), ([31, 43, 55, 58, 62], 67), ([33, 45, 52, 57, 61], 73))):
+        chord(ch, heir + q * step - 0.1, step + 0.9, 0.6 + 0.2 * q, 1200 + 500 * q, 0.5); add(out, violin(hz(m), step + 0.4, 0.2 + 0.04 * q), heir + q * step)
+    heart(real, cta - 0.2, 0.7, 0.42, 1.0); riser(cta - 2.0, cta - 0.02, 0.45)
+    # 5) výzva: plné žestě, tympány a bubínek
+    beat = 60 / 100; b = 0
+    add(out, boom(True) * 0.9, cta); add(out, drum(1.6), cta)
+    while cta + b * beat < dur - 0.5:
+        t0 = cta + b * beat; root = [38, 34, 41, 36][(b // 4) % 4]
+        if b % 4 == 0: chord([root, root + 12, root + 19, root + 24, root + (27 if root in (38,) else 28)], t0, beat * 4 + 0.7, 0.95, 2000, 0.05); add(out, violin(hz([74, 77, 81, 79][(b // 4) % 4]), beat * 4 + 0.3, 0.2), t0)
+        add(out, drum(1.25 if b % 2 == 0 else 0.7), t0)
+        for k in range(4): add(out, snare(0.5 if k == 0 and b % 2 else 0.22), t0 + k * beat / 4)
+        for k in range(2):
+            m = int(beat / 2 * 0.9 * SR); add(out, lowpass_fast(saw(hz(root + 12 + (7 if k else 0)), m), 1700, 1) * env(m, 0.004, 0.12) * 0.24, t0 + k * beat / 2)
+        b += 1
+    wet = np.zeros(n)
+    for d, g in ((0.09, 0.28), (0.19, 0.22), (0.33, 0.17), (0.55, 0.11), (0.8, 0.07)):
+        k = int(d * SR); wet[k:] += out[:-k] * g
+    wet[i:i + int(0.6 * SR)] *= 0.35
+    return lowpass_fast(out, 6500, 1) + lowpass_fast(wet, 2600, 1)
+
+
 def build_story(name="story"):
     meta = json.load(open(os.path.join(REELS, f"{name}.sfx.json")))
     start, quiet_parts, double = drums_of(name)
@@ -560,8 +620,10 @@ def build_story(name="story"):
         music = war_score(dur, cue, hits=("hook", "him", "team", "result", "moral", "cta")) * 1.2 + rain(dur) * 0.15
     elif name in ("roll",):  # akviziční: dlouhý seznam jmen, rytmická válečná hudba
         music = war_score(dur, cue, hits=("hook", "count", "pause", "cta")) * 1.1 + rain(dur) * 0.15
-    elif name in ("familyrifle", "front44", "christmas", "drysocks"):  # filmový reel o rodové pušce: tichý lament a dron, bez válečných bubnů
+    elif name in ("familyrifle", "front44", "christmas"):  # filmový reel o rodové pušce: tichý lament a dron, bez válečných bubnů
         music = lament(dur) * 1.15 + drone(dur) * 0.45 + rain(dur) * 0.03
+    elif name in ("drysocks",):  # uživatel 28. 12.: „nějakou dramatickou hudbu“
+        music = drama_score(dur, cue, next(a for a, k, _ in meta["sfx"] if k == "shoot")) * 1.15
     elif name in ("trucetrial",):  # příměří: veselá písnička ze hry (truce-music.js, marketing/audio/truce_song.mp3), nastoupí, až utichnou výstřely
         raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", os.path.join(ROOT, "marketing", "audio", "truce_song.mp3"), "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
         song = np.frombuffer(raw, dtype=np.float32).astype(float); song = song / np.abs(song).max() * 0.42
@@ -700,7 +762,7 @@ def build_story(name="story"):
     beat = 60 / 70
     # bubny: od Hegemonie, ztichnou před půlnocí a po dědicovi se rozjedou ke konci
     t = start
-    while t < dur - 3 and name not in ("ridge", "hill304", "recruit", "raiddef", "front33", "front9", "front10", "front11", "roll", "lone", "growth", "dogs", "trialC", "trialD", "share1", "front12", "front13", "front14", "front15", "cards", "front16", "front17", "front18", "front19", "front20", "war20", "front21", "gas", "doom", "front22", "front23", "front24", "front25", "front26", "front27", "storm", "storm2", "house", "leaders", "wire2") and not name.startswith("news"):  # ridge má bubny přímo v hudbě (epic_score)
+    while t < dur - 3 and name not in ("drysocks", "ridge", "hill304", "recruit", "raiddef", "front33", "front9", "front10", "front11", "roll", "lone", "growth", "dogs", "trialC", "trialD", "share1", "front12", "front13", "front14", "front15", "cards", "front16", "front17", "front18", "front19", "front20", "war20", "front21", "gas", "doom", "front22", "front23", "front24", "front25", "front26", "front27", "storm", "storm2", "house", "leaders", "wire2") and not name.startswith("news"):  # ridge má bubny přímo v hudbě (epic_score)
         quiet = any(a < t < b for a, b in quiet_parts)
         if not quiet:
             strength = 0.3 + 0.7 * min(1, (t - start) / (dur - start - 10))
@@ -741,7 +803,7 @@ def build_story(name="story"):
         elif kind == "end":
             add(fx, drum(1.8), at)
             add(fx, boom(True) * 0.7, at)
-    for at in rng.uniform(4, dur - 2, int(dur * (0.25 if name in ("barrage", "ridge") else 0.7))):
+    for at in [] if name == "drysocks" else rng.uniform(4, dur - 2, int(dur * (0.25 if name in ("barrage", "ridge") else 0.7))):
         add(fx, rifle(rng.uniform(3, 6)), at)
     # hlas: lehké teplo + krátká ozvěna zákopu
     vp = os.path.join(REELS, f"_{name}_vo.wav")

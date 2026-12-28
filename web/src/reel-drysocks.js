@@ -10,6 +10,10 @@ const CSS = `${BASE}${FX_CSS}
 #rd-sub span { display: inline-block; text-wrap: balance; }
 .ds-t { position: absolute; left: 0; right: 0; top: 14.5%; text-align: center; font-family: 'Silkscreen', monospace; opacity: 0; text-shadow: 3px 3px 0 #0e0d0c; background: linear-gradient(180deg, rgba(14,13,12,0), rgba(14,13,12,0.8) 18%, rgba(14,13,12,0.8) 82%, rgba(14,13,12,0)); padding: 24px 0; }
 .ds-t .a { font-size: 50px; line-height: 1.12; color: #d98f3f; } .ds-t .s { font-size: 24px; line-height: 1.35; color: #e3d9c3; }
+#ds-cta { position: absolute; left: 0; right: 0; top: 15%; text-align: center; font-family: 'Silkscreen', monospace; opacity: 0; text-shadow: 3px 3px 0 #0e0d0c; }
+#ds-cta .q { font-size: 46px; line-height: 1.14; color: #e3d9c3; } #ds-cta .c { font-size: 27px; margin-top: 16px; color: #f0b45a; } #ds-duo { display: block; width: 540px; height: 240px; image-rendering: pixelated; margin-top: 8px; }
+#ds-cta .n { display: flex; justify-content: center; gap: 18px; margin-top: 10px; } #ds-cta b { font-weight: 400; font-size: 32px; width: 236px; padding: 10px 0 13px; background: #454d53; border: 4px solid #0e0d0c; box-shadow: inset 0 0 0 3px #8a9295; color: #fff6dc; } #ds-cta b.con { background: #5d5a2c; box-shadow: inset 0 0 0 3px #c9c26a; }
+#ds-cta .j { font-size: 22px; margin-top: 20px; color: #e3d9c3; } #ds-cta .l { font-size: 40px; margin-top: 26px; color: #f0b45a; opacity: 0; }
 #ds-who { display: flex; background: none; top: 15%; padding: 0; } #ds-who div { flex: 1; font-size: 28px; line-height: 1.3; color: #e3d9c3; } #ds-who i { display: block; font-style: normal; font-size: 21px; color: #d98f3f; }
 `;
 export async function startDrySocksReel({ cam, life }) {
@@ -19,14 +23,14 @@ export async function startDrySocksReel({ cam, life }) {
   const T = Object.fromEntries(['sees', 'back', 'mug', 'cards', 'gift', 'grave', 'wave', 'helmet', 'fire', 'name', 'heir', 'real', 'cta'].map((k) => [k, tt[k] - 0.25]));
   const SHOT = tt.fire + C.len('fire') + 0.25, POST = SHOT + 0.75, IN = tt.gift + C.len('gift') * 0.42;
   const fx = transitions([[T.sees, 'black', 0.12], [T.back, 'black', 0.7], [T.mug, 'black', 0.3], [T.cards, 'black', 0.4], [T.gift, 'black', 0.4], [T.grave, 'black', 0.4], [T.wave, 'black', 0.4], [T.helmet - 0.2, 'black', 0.8], [T.fire, 'black', 0.1], [T.real, 'black', 0.4], [T.cta, 'black', 0.4]]);
-  const SFX = [[T.back, 'bell', 0], [SHOT, 'shoot', 0], [END - 1.3, 'end', 0]];
+  const SFX = [[T.back, 'bell', 0], [SHOT, 'shoot', 0], [END - 2.2, 'end', 0]];
   const S = await makeSocksScenes();
   life?.debug?.quiet?.(true); document.body.classList.add('reel');
   const style = document.createElement('style'); style.textContent = CSS; document.head.appendChild(style);
   const root = document.createElement('div'); root.id = 'rd';
   root.innerHTML = `<canvas id="ds-snow" width="135" height="240"></canvas><div class="ds-t" id="ds-who"><div>TEODOR<i>HEGEMONY</i></div><div>KAREL<i>CONCORD</i></div></div>
 <div class="ds-t" id="ds-real"><div class="s">A TRUE STORY FROM</div><div class="a" style="font-size:42px">TWO PLAYERS'<br>DIARIES</div></div>
-<div class="ds-t" id="ds-cta"><div class="s">COMMENT</div><div class="a">HEGEMONY</div><div class="s">OR</div><div class="a">CONCORD</div></div><div id="rd-big"></div><div id="rd-sub"></div>`;
+<div id="ds-cta"><div class="q">WHICH SIDE<br>ARE YOU ON?</div><div class="c">COMMENT ONE WORD</div><canvas id="ds-duo" width="90" height="40"></canvas><div class="n"><b>HEGEMONY</b><b class="con">CONCORD</b></div><div class="j" id="ds-join">YOUR SOLDIER JOINS THE FRONT</div><div class="l" id="ds-logo">MUD AND IRON</div></div><div id="rd-big"></div><div id="rd-sub"></div>`;
   document.body.appendChild(root); S.art.id = 'ds-art'; root.prepend(S.art);
   const paint = fxLayers(root), $ = (s) => root.querySelector(s), game = document.querySelector('canvas:not(#ds-art):not(#ds-snow)'), sg = $('#ds-snow').getContext('2d');
   const rnd = (n) => { const v = Math.sin(n * 127.1) * 43758.5453; return v - Math.floor(v); }, flakes = [...Array(70).keys()].map((n) => [rnd(n) * 135, rnd(n + 99) * 240, 10 + rnd(n + 7) * 15, rnd(n + 55)]);
@@ -54,16 +58,14 @@ export async function startDrySocksReel({ cam, life }) {
     S.art.style.opacity = film ? 1 : 0;
     const kick = t >= SHOT && t < SHOT + 0.25 ? Math.sin((t - SHOT) * 50) * 1.4 : 0;
     if (film) { const lim = (Z[0] - 1) * 50, cl = (v) => Math.max(-lim, Math.min(lim, v)); S.art.style.transform = `translate(${cl((67.5 - Z[1] + kick) / 135 * 100 * Z[0]).toFixed(3)}%, ${cl((120 - Z[2]) / 240 * 100 * Z[0]).toFixed(3)}%) scale(${Z[0].toFixed(4)})`; }
-    const k = e(t, T.cta, END - 1.2), dim = t > END - 1.3 ? 1 - 0.6 * clamp01((t - END + 1.3) / 0.25) : 1;
+    const k = e(t, T.cta, END - 1.2), dim = 0.34;
     cam.set(hA.x + (cA.x - hA.x) * k, y0 + (y1 - y0) * k, 2.0); if (game) game.style.filter = `brightness(${(1.0 * dim).toFixed(2)}) contrast(1.06)`;
     sg.clearRect(0, 0, 135, 240); if (!film) for (const [x0, y0, sp, r] of flakes) { const s = r > 0.85 ? 2 : 1; sg.fillStyle = r > 0.6 ? '#e3e8ec' : '#aeb9c4'; sg.fillRect(Math.floor((x0 + Math.sin(t * 0.9 + r * 9) * 4 - t * 3 + 1350) % 135), Math.floor((y0 + t * sp) % 240), s, s); }
     const f = fx(t); paint({ ...f, black: Math.max(f.black, t > SHOT + 0.16 && t < POST + 0.5 ? Math.min(1, (t - SHOT - 0.16) / 0.05) * (t < POST ? 1 : clamp01((POST + 0.5 - t) / 0.5)) : 0, t > END - 0.4 ? clamp01((t - END + 0.4) / 0.35) : 0) }, 0);
     const show = (id, a, b) => { $(id).style.opacity = Math.min(ease(u(t, a, a + 0.4)), clamp01((b - t) / 0.25)); };
-    show('#ds-who', T.mug + 0.3, T.cards - 0.1); show('#ds-real', T.real + 0.3, T.cta - 0.1); show('#ds-cta', T.cta + 0.2, END - 1.3);
-    const logo = t >= END - 1.2, big = $('#rd-big'); big.style.opacity = logo ? Math.min(1, (t - END + 1.2) / 0.3) : 0;
-    if (logo && !big.dataset.on) { big.dataset.on = 1; big.className = 'logo'; big.innerHTML = '<span>MUD <i>AND</i> IRON</span>'; }
+    show('#ds-who', T.mug + 0.3, T.cards - 0.1); show('#ds-real', T.real + 0.3, T.cta - 0.1); $('#ds-cta').style.opacity = t >= T.cta ? 1 : 0; if (t >= T.cta) S.duo($('#ds-duo').getContext('2d'), t); $('#ds-logo').style.opacity = ease(u(t, END - 2.2, END - 1.9));
     const s = sub(t), se = $('#rd-sub');
-    if (s && !logo && t >= 0.3) { se.style.opacity = 1; se.style.top = 'auto'; se.style.bottom = '21%'; if (se.dataset.text !== s) { se.dataset.text = s; se.innerHTML = `<span>${s}</span>`; } } else se.style.opacity = 0;
+    if (s && t >= 0.3 && t < T.cta) { se.style.opacity = 1; se.style.top = 'auto'; se.style.bottom = '21%'; if (se.dataset.text !== s) { se.dataset.text = s; se.innerHTML = `<span>${s}</span>`; } } else se.style.opacity = 0;
   }
   window.__reel = { seconds: END, sfx: SFX, frame, ready: true, tt, T, info: { T, tt, END, SHOT, POST } };
 }

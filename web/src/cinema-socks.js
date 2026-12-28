@@ -6,18 +6,17 @@ import { loadImage } from './assets.js';
 import { P, SNOW, NIGHT, WOOD, by, hash, vn, c01, toC, footOf } from './cinema-d44.js';
 
 const PROP = import.meta.glob('../../art/cine/prop_{crates_s,ammo_crates,stove,stool,oillamp,bunk}.png', { eager: true, import: 'default' });
+const WALK = import.meta.glob('../../art/cine/socks_*.png', { eager: true, import: 'default' });
 const W = 135, H = 240, DEEP = ['#0b0d16', ...NIGHT], TIN = [P.ink, P.rust2, P.rust, P.fire, P.gold, P.yellow], WOOL = ['#23262e', '#3d434b', '#5c646c', '#838b91', '#aab0b2', '#d0d3cf'];
 export async function makeSocksScenes() {
   const art = off(W, H), g = art.getContext('2d', { willReadFrequently: true }); g.imageSmoothingEnabled = false;
   const px = (c, x, y, w = 1, h = 1) => { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), w, h); };
   const img = async (s) => toC(await loadImage(s)), man = await (await fetch('/assets/soldiers/manifest.json')).json();
   const anim = (k, a, d) => Promise.all(man[k].anims[a][d].map((f) => img(`/assets/soldiers/${f}`)));
-  const A = {}; await Promise.all([['cIdle', 'concord', 'idle', 'north'], ['cFire', 'concord', 'fire', 'north'], ['cRun', 'concord', 'run', 'north'], ['cMug', 'concord', 'mug', 'west'], ['cRest', 'concord', 'rest', 'west'], ['cTalk', 'concord', 'talk', 'west'], ['cHat', 'concord', 'hat', 'west'], ['cWave', 'concord', 'wave', 'north'],
-    ['hRest', 'hegemony', 'rest', 'east'], ['hMug', 'hegemony', 'mug', 'east'], ['hTalk', 'hegemony', 'talk', 'east'], ['hLaugh', 'hegemony', 'laugh', 'east'], ['hHat', 'hegemony', 'hat', 'east'], ['hRun', 'hegemony', 'run', 'north'], ['hWalk', 'hegemony', 'walk', 'east'], ['hIdle', 'hegemony', 'idle', 'south']].map(async ([n, k, a, d]) => { A[n] = await anim(k, a, d); }));
-  // za příměří chodí bez pušky: z běhu zezadu zmizí sloupec pušky vpravo od těla
-  for (const c of [...A.cRun, ...A.hRun]) { const q = c.getContext('2d'), im = q.getImageData(0, 0, c.width, c.height), D = im.data, cols = [];
-    for (let x = c.width / 2 + 2 | 0; x < c.width; x++) { let n = 0; for (let y = 0; y < c.height; y++) { const i = (y * c.width + x) * 4; if (D[i + 3] && D[i] > D[i + 1] * 1.5 && D[i] > 75) n++; } if (n >= 3) cols.push(x); }
-    if (!cols.length) continue; const a = Math.min(...cols), b = c.width - 1; for (let y = 0; y < c.height; y++) for (let x = a; x <= b; x++) D[(y * c.width + x) * 4 + 3] = 0; q.putImageData(im, 0, 0); }
+  const A = {}; await Promise.all([['cIdle', 'concord', 'idle', 'north'], ['cFire', 'concord', 'fire', 'north'], ['cSouth', 'concord', 'idle', 'south'], ['cMug', 'concord', 'mug', 'west'], ['cRest', 'concord', 'rest', 'west'], ['cTalk', 'concord', 'talk', 'west'], ['cHat', 'concord', 'hat', 'west'], ['cWave', 'concord', 'wave', 'north'],
+    ['hRest', 'hegemony', 'rest', 'east'], ['hMug', 'hegemony', 'mug', 'east'], ['hTalk', 'hegemony', 'talk', 'east'], ['hLaugh', 'hegemony', 'laugh', 'east'], ['hHat', 'hegemony', 'hat', 'east'], ['hIdle', 'hegemony', 'idle', 'south']].map(async ([n, k, a, d]) => { A[n] = await anim(k, a, d); }));
+  // za příměří chodí bez pušky a s oběma rukama; nástupce přichází s puškou na zádech (marketing/make_socks_walk.py)
+  for (const [n, k] of [['cwalk', 'cRun'], ['hwalk', 'hRun'], ['heir', 'hWalk']]) { const st = await img(WALK[`../../art/cine/socks_${n}.png`]), w = { cwalk: 32, hwalk: 64, heir: 48 }[n]; A[k] = [...Array(st.width / w).keys()].map((q) => { const c = off(w, st.height); c.getContext('2d').drawImage(st, -q * w, 0); return c; }); }
   const R = Object.fromEntries(await Promise.all(Object.entries(PROP).map(async ([k, u]) => [k.match(/prop_(.+)\.png/)[1], await img(u)])));
   const feet = new Map();
   const put = (c, cx, foot) => { if (!feet.has(c)) feet.set(c, footOf(c)); g.drawImage(c, Math.round(cx - c.width / 2), Math.round(foot - feet.get(c))); };
@@ -169,5 +168,6 @@ export async function makeSocksScenes() {
     shadow(88, F + 7, 15); put(R.crates_s, 88, F + 7); const ty = F + 7 - R.crates_s.height + 1; px(P.ink, 90, ty - 7, 5, 8); px(P.white, 91, ty - 6, 3, 7); const f = Math.floor(t * 9) % 3; glow(92, ty - 9, 15, 13, 0.6); px(P.gold, 91, ty - 11 - (f === 1), 3, 4); px('#fff6dc', 92, ty - 10, 1, 3); px(P.ink, 79, ty - 2, 10, 4); px(P.white, 80, ty - 1, 8, 2);
     shadow(56, F + 11, 10); put(at(A.cRest, t * 1.5), 56, F + 10 - bob(t * 0.7, 0)); vig(72, 138, 74, 88, 1.7, 0.82);
   };
-  return { art, aim, scope, walk, mug, cards, gift, grave, wave, post, dugout };
+  const duo = (c2, t) => { c2.clearRect(0, 0, 90, 40); c2.imageSmoothingEnabled = false; for (const [F, x] of [[A.hIdle, 23], [A.cSouth, 67]]) { const c = at(F, t * 4); if (!feet.has(c)) feet.set(c, footOf(c)); c2.drawImage(c, Math.round(x - c.width / 2), 37 - feet.get(c)); } }; // závěrečná výzva: oba vojáci zepředu
+  return { art, duo, aim, scope, walk, mug, cards, gift, grave, wave, post, dugout };
 }
