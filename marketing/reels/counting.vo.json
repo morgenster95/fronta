@@ -1,0 +1,60 @@
+{
+ "seconds": 20.4,
+ "voice": "en-GB-RyanNeural",
+ "lines": [
+  [
+   0.15,
+   1.63,
+   "Comment Hegemony, or Concord.",
+   "join"
+  ],
+  [
+   2.1,
+   2.23,
+   "One comment. One soldier.",
+   "one"
+  ],
+  [
+   4.58,
+   1.29,
+   "With a name, and a diary.",
+   "name"
+  ],
+  [
+   6.12,
+   0.85,
+   "Twenty soldiers.",
+   "squad"
+  ],
+  [
+   7.3,
+   0.37,
+   "Sixty.",
+   "platoon"
+  ],
+  [
+   8.6,
+   0.99,
+   "Two hundred forty.",
+   "company"
+  ],
+  [
+   10.8,
+   1.45,
+   "Two thousand nine hundred one.",
+   "total"
+  ],
+  [
+   13.6,
+   2.15,
+   "Two armies. One front.",
+   "sides"
+  ],
+  [
+   16.0,
+   0.93,
+   "Which side are you on?",
+   "cta"
+  ]
+ ]
+}
