@@ -432,10 +432,11 @@ async function boot() {
   const xmasFx = xmasOn && (!new URLSearchParams(location.search).has('reel') || new URLSearchParams(location.search).get('reel') === 'front42') ? await initXmas({ world, anchor: terrainLayer, map, theme, openX0, openX1, snow: Math.max(winter.snow, 0.9), soldiers, V }) : null; // vánoční výzdoba (web/src/xmas-fx.js)
   const truceFx = (!new URLSearchParams(location.search).has('reel') || ['christmas', 'trucetrial', 'front45', 'front46', 'front47'].includes(new URLSearchParams(location.search).get('reel'))) && (['christmas', 'trucetrial', 'front45', 'front46', 'front47'].includes(new URLSearchParams(location.search).get('reel')) || truceOn(theme, roster.day) || new URLSearchParams(location.search).has('truce')) ? initTruce({ world, anchor: terrainLayer, map, theme, anims, openX0, openX1, soldiers, out: new URLSearchParams(location.search).has('truceout') ? soldiers.filter((s, i) => i % Math.max(1, Math.floor(soldiers.length / +new URLSearchParams(location.search).get('truceout'))) === 0).map((s) => s.handle) : new URLSearchParams(location.search).get('reel') === 'front47' ? (await import('../../marketing/reels/front47.data.json')).default.outHandles : roster.truceOut || [], avoid: wireFx?.hogs || [] }) : null; // vánoční příměří (web/src/truce-fx.js)
   // noční raid: přihlášení leží v zemi nikoho před svým drátem (web/src/raid-fx.js); reely mají vlastní scény
-  const devOut = import.meta.env.DEV && new URLSearchParams(location.search).get('raidout');
+  const reel49 = new URLSearchParams(location.search).get('reel') === 'front49'; // Day reel Day 49: počty raiderů z novin a tanky u nepřátelského drátu
+  const devOut = reel49 ? '0:158,1:133' : import.meta.env.DEV && new URLSearchParams(location.search).get('raidout');
   if (devOut) roster.raidOut = devOut.split(',').flatMap((q) => { const [f, n] = q.split(':').map(Number); const p = soldiers.filter((s) => s.faction === f && s.slot && !s.vacant && s.status === 0); return p.filter((s, i) => Math.floor((i * n) / p.length) !== Math.floor(((i - 1) * n) / p.length)).map((s) => s.handle); });
   // tank na raidu (28. 12.): velitel ho přihlásil, stojí u nepřátelského drátu mezi raidery (uzel, kde jich jde nejvíc) a střílí; po novinách se vrátí do parku
-  if (import.meta.env.DEV && new URLSearchParams(location.search).has('raidtanks')) roster.raidTanks = [0, 1].map((f) => roster.tanks?.tanks?.find((t) => t.f === f && t.st === 'active')).filter(Boolean).map(({ f, slot }) => ({ f, slot }));
+  if (reel49 || (import.meta.env.DEV && new URLSearchParams(location.search).has('raidtanks'))) roster.raidTanks = [0, 1].map((f) => roster.tanks?.tanks?.find((t) => t.f === f && t.st === 'active')).filter(Boolean).map(({ f, slot }) => ({ f, slot }));
   const raidTankAt = [];
   for (const o of roster.raidTanks || []) {
     const t = roster.tanks?.tanks?.find((x) => x.f === o.f && x.slot === o.slot); if (!t || t.st !== 'active' || !roster.raidOut?.length) continue;
@@ -444,7 +445,7 @@ async function boot() {
     const lane = [...n].sort((a, b) => b[1] - a[1] || a[0] - b[0])[0]?.[0]; if (lane == null) continue;
     Object.assign(t, { lane, day: roster.day, onRaid: true }); raidTankAt.push({ x: lane, r: 95 });
   }
-  const raidFx = !truceFx && roster.raidOut?.length && !new URLSearchParams(location.search).has('reel') ? initRaid({ raiders: placeRaiders({ soldiers, out: roster.raidOut, map, openX0, openX1, avoid: [...raidTankAt, ...(wireFx?.hogs || []), ...(roster.third ? [{ x: openX0 + (openX1 - openX0) * 0.58, y: ((map.front[0] + map.front[1]) / 2) * map.tile, r: 90 }] : []), ...[...(roster.tanks?.wrecks || []), ...(roster.tanks?.tanks || []).filter((t) => t.st === 'wreck')].filter((w) => (w.lane ?? w.x) != null).map((w) => ({ x: w.lane ?? w.x, r: 90 }))] }), soldiers, theme, anims, aims: () => aims, map, layer: actorLayer }) : null;
+  const raidFx = !truceFx && roster.raidOut?.length && (reel49 || !new URLSearchParams(location.search).has('reel')) ? initRaid({ raiders: placeRaiders({ soldiers, out: roster.raidOut, map, openX0, openX1, avoid: [...raidTankAt, ...(wireFx?.hogs || []), ...(roster.third ? [{ x: openX0 + (openX1 - openX0) * 0.58, y: ((map.front[0] + map.front[1]) / 2) * map.tile, r: 90 }] : []), ...[...(roster.tanks?.wrecks || []), ...(roster.tanks?.tanks || []).filter((t) => t.st === 'wreck')].filter((w) => (w.lane ?? w.x) != null).map((w) => ({ x: w.lane ?? w.x, r: 90 }))] }), soldiers, theme, anims, aims: () => aims, map, layer: actorLayer }) : null;
   window.__xmasSpots = xmasFx?.spots || []; // reel Day 42 (kamera na stromky)
   const gunFx = await initGuns({ world, anchor: terrainLayer, roster, map, theme, tex, life: { debug: { shell: (...a) => life.debug.shell(...a) } }, openX0, openX1, V }); // těžké dělo (odměna Grey Mill, web/src/guns.js)
 
@@ -587,7 +588,7 @@ async function boot() {
   if (truceFx) { theme.__quiet = true; planeFx.quiet = true; tankFx.quiet = true; if (gunFx) gunFx.quiet = true; } // příměří: děla a tanky mlčí
   // trasy tanků park → fronta → park (15. 12., NÁVRH, jen vývojový náhled /?rear=1&tankroutes=1; na živém webu se nespustí)
   // 16. 12.: skutečné tanky z enginu (roster.tanks, jen když theme.tanks.enabled): každý jede svým dnešním nájezdovým uzlem, vraky stojí u uzlu
-  const tankLive = roster.tanks?.tanks?.length && rearFx && !new URLSearchParams(location.search).has('reel') ? roster.tanks : null;
+  const tankLive = roster.tanks?.tanks?.length && rearFx && (reel49 || !new URLSearchParams(location.search).has('reel')) ? roster.tanks : null;
   const tankRoutes = tankLive || (import.meta.env.DEV && rearFx && new URLSearchParams(location.search).has('tankroutes'))
     ? await initTankRoutes({ truce: !!truceFx, world, map, soldiers, anims, rearInfo: rearFx.info, life: () => life, sfx, hospitals, convoy, ...(tankLive ? { live: tankLive.tanks, wrecks: tankLive.wrecks, laneStep: theme.tanks?.laneStep || 3200, openX0, openX1, wreckDays: theme.tanks?.wreckDays, day: roster.day } : {}) })
     : null;

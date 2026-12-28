@@ -104,7 +104,7 @@ export async function drawFamilyTree({ gens, family, factionName, faction, site,
     T((n.kin || 'kin').toUpperCase(), cx, (n.y + 48.4) * K, 30, C.rust, 'Silkscreen', mw);
     T(`DAY ${Math.max(1, dayNo(g.enlisted))}–${dayNo(g.day)}`, cx, (n.y + 55) * K, 36, '#4a4f3a', 'VT323', mw);
   }
-  { const cx = W / 2, mw = meBox.w * K - 20; T(mine.name || mine.first, cx, (meBox.y + 71) * K, 58, C.dark, 'VT323', mw); T(mine.alive ? 'FIGHTS TODAY' : 'FELL AT THE FRONT', cx, (meBox.y + 83) * K, 34, C.rust, 'Silkscreen', mw); T(`AT THE FRONT SINCE DAY ${Math.max(1, dayNo(mine.enlisted))}`, cx, (meBox.y + 92) * K, 38, '#4a4f3a', 'VT323', mw); }
+  { const cx = W / 2, mw = meBox.w * K - 20; T(mine.name || mine.first, cx, (meBox.y + 71) * K, 58, C.dark, 'VT323', mw); T(mine.alive ? 'SERVING TODAY' : 'FELL AT THE FRONT', cx, (meBox.y + 83) * K, 34, C.rust, 'Silkscreen', mw); T(`AT THE FRONT SINCE DAY ${Math.max(1, dayNo(mine.enlisted))}`, cx, (meBox.y + 92) * K, 38, '#4a4f3a', 'VT323', mw); }
   T(site.toUpperCase(), W / 2, (GH - 29) * K, 40, C.dark, 'Silkscreen');
   return { canvas, spots: all.map((n) => ({ i: n.i, x: n.x / GW, y: n.y / GH, w: n.w / GW, h: n.h / GH })) };
 }

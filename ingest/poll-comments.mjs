@@ -470,6 +470,7 @@ async function main() {
           tankCrew: `@${res.handle}, only the commander can take the tank on a raid. Tell your commander to comment TANK here.`,
           tankDown: `@${res.handle}, your tank is not ready to roll tonight. Wait for the mechanics.`,
           tankAlready: null,
+          tankNone: `@${res.handle}, only tank commanders can bring a tank. Comment RAID and your soldier goes on foot.`,
           fallen: null, already: null, closed: null, captured: null,
         }[res.reason];
         if (text && process.env.IG_REPLY === '1' && !process.env.DRY_RUN) await replyOnce(c, text).catch((e) => console.warn(e.message));

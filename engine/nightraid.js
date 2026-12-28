@@ -75,6 +75,7 @@ export function joinRaidTank(state, s) {
 }
 // tankista pod raidem smí napsat i TANK
 export const raidTankCall = (state, theme, comment, s) => !!RD(theme) && !!state.raid?.open && s?.archetype === 'tanker' && raidMedia(state, comment.mediaId) && !refusal(comment.text, 'TANK') && /\btanks?\b/i.test(comment.text || '');
+export const raidWordTank = (state, theme, comment) => !!RD(theme) && !!state.raid?.open && !comment.parentId && raidMedia(state, comment.mediaId) && /^\W*tanks?\W*$/i.test(comment.text || '');
 export function leaveRaidTank(state, s) {
   const o = state.raid?.open, n = o?.tanks?.length || 0; if (!n) return 'notIn';
   o.tanks = o.tanks.filter((x) => x.by !== s.id); return o.tanks.length < n ? 'left' : 'notIn';

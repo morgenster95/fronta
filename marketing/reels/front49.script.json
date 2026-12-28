@@ -1,0 +1,18 @@
+{
+ "seconds": 50,
+ "auto": true,
+ "drums": ["day", [], "tank"],
+ "_": "NÁVRH 28. 12., Day reel Day 49: výsledek raidu, muž s tabákem (navazuje na front48), rodokmen, tank na raidu; čísla front49.data.json",
+ "lines": [
+  [0.9, "Day forty-nine. Last night, two hundred and ninety-one of you went over.", "day"],
+  [0, "One hundred and eight men died in their own trench. Twenty-nine raiders did not come back.", "raid"],
+  [0, "Remember the tobacco? The man who gave it away was on watch.", "tobacco"],
+  [0, "The private has not opened it.", "private"],
+  [0, "Three hundred and seven of you fell today.", "fallen"],
+  [0, "But every family sends another. Now you can see them all, on your own family tree.", "tree"],
+  [0, "Open your soldier, open his house, and share it.", "share"],
+  [0, "And tonight, the tanks go too.", "tank"],
+  [0, "Tank commanders, comment tank. Everyone else, comment raid.", "cta"],
+  [0, "Two thousand, nine hundred and one of you hold this front.", "army"]
+ ]
+}

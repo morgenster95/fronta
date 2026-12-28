@@ -674,6 +674,8 @@ def build_story(name="story"):
         music = lament(dur) * 1.3 + drone(dur) * 0.4 + rain(dur) * 0.4
     elif name in ("wire2",):  # výzva WIRE před zimou: tichá noc, pak bubny u stavu drátu a výzvy
         music = war_score(dur, cue, hits=("state", "cta")) * 0.9 + rain(dur) * 0.3
+    elif name in ("front49",):  # Day reel Day 49: bubny u raidu a tanku, dron pod tabákem
+        music = war_score(dur, cue, hits=("day", "raid", "fallen", "tank", "cta")) * 0.85 + drone(dur) * 0.45
     elif name in ("front48",):  # Day reel Day 48 + výzva RAID: dron, bubny u padlých, jmen, výzvy a světlice
         music = war_score(dur, cue, hits=("shell", "fallen", "names", "cta", "end")) * 0.85 + drone(dur) * 0.45
     elif name in ("storm", "storm2"):  # výzva RAID + Storm Platoon: tichá noc, bubny při výpadu a při jménu čety

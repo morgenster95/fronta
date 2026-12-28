@@ -388,6 +388,14 @@ export function startReel({ name, app, cam, life, map, theme, soldiers, ui, tick
       window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
     });
   }
+  if (name === 'front49') {
+    // Day reel Day 49 (28. 12.): výsledek raidu, tabák, rodokmen, tank na raidu
+    return import('./reel-front49.js').then(async ({ startDay49Reel }) => {
+      await startDay49Reel({ cam, life, map, theme, soldiers, tex, anims });
+      const frame = window.__reel.frame;
+      window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
+    });
+  }
   if (name === 'front48') {
     // Day reel Day 48 (27. 12.): děla zase mluví, oba štáby chtějí raid, výzva RAID
     return import('./reel-front48.js').then(async ({ startDay48Reel }) => {

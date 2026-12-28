@@ -21,7 +21,7 @@ import { findCard } from './cards.js';
 import { ensureTanks, fillCrews, tanksPublic } from './tank.js';
 import { resolvePilotCall, autoPilot, pilotFire, pilotShoots, pilotSortie, pilotsPublic } from './pilots.js';
 import { wiringKeyword, joinWiring } from './wiring.js';
-import { raidCall, raidTankCall, raidRefuse, leaveRaid, joinRaid, defendCall, joinDefend, raidOut } from './nightraid.js';
+import { raidCall, raidTankCall, raidWordTank, raidRefuse, leaveRaid, joinRaid, defendCall, joinDefend, raidOut } from './nightraid.js';
 import { stanceMult } from './stance.js';
 import { digCall, joinDig, craters, inCrater } from './mine.js';
 import { gasCall, gasWord, joinGas, gasPublic } from './gas.js';
@@ -195,6 +195,8 @@ export function applyComment(state, comment, theme, story, map) {
     if (!existing) return { type: 'nightRaid', handle, soldier: { handle }, reason: 'notEnlisted' };
     return { type: 'nightRaid', handle, soldier: existing, reason: joinRaid(state, existing) };
   }
+  // TANK pod raidem od někoho, kdo v tanku není: bot odpoví, že pěšky se jde heslem RAID (žádné tiché selhání)
+  if (existing && raidWordTank(state, theme, comment)) return { type: 'nightRaid', handle, soldier: existing, reason: 'tankNone' };
   // heslo otevřené výpravy (např. CHURCH): přihláška dobrovolníka
   const raid = raidKeyword(state, theme, comment.text);
   // dopis domů (post s voices): zmínka role v textu („the medic carried me…“) není přání role
