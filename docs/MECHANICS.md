@@ -12,6 +12,17 @@ Stavy: **NASAZENO** (běží ve hře) · **SCHVÁLENO** (domluveno, zatím nepos
 ## 2026-12-28 · Změna jména na Instagramu (NASAZENO)
 - Příkaz `{ id, cmd: 'rename', handle: staré, to: nové }` v `data/commands.json` (`engine/rename.js`): voják, deník, stužka, hvězda, pes, družstvo, jizvy i zabití zůstanou, změní se handle všude ve stavu a v účtu na webu (Firestore `claims`). Komentáře se párují podle čísla účtu. Starý odkaz `?s=staré` vede na nové jméno. Psané texty v denících a novinách se nepřepisují.
 
+## 2026-12-28 (noc) · VŠECHNY VAZBY MEZI ZÁPISY (NASAZENO, zadal uživatel)
+Registr `engine/diary-relations.js`: každý druh textu má kontrolu proti skutečnosti, nový text bez kontroly shodí test. Skill `vazby-deniku`. Ztráty beze změny (103,4 / 97,4 padlých, 210,6 / 220,1 raněných před i po).
+Opraveno ve hře:
+- Kamarád nebo velitel družstva má v deníku, kdo se postavil vedle něj (dřív to měl jen ten, kdo přišel).
+- Drátař zraněný na drátu už nedostává text ze zákopu.
+- Kdo ležel na lůžku, nečte „nikdy neměl lůžko“; tankista, který v nemocnici nebyl, se z ní „nevrací“ (4 nové texty).
+- Padlý od tanku má vždy jméno tanku. Osádka tanku má jeden součet za celý den i s nočním raidem.
+- Rána se nestěhuje na bok (text o obvazu). Odveta soupeři nejdřív den po přísaze; „soupeř padl“ jen u soupeře z dřívějška.
+- Denní strop smrtí (v praxi se jen výjimečně použije): zachráněný má zápis se jménem toho, kdo ho zasáhl.
+Poznámka: smrti plynem se počítají do denního stropu 25 % strany, takže při velmi silném plynu může strop zachránit ostatní raněné. Mechanika neměněna.
+
 ## 2026-12-28 (večer) · REVIZE VŠECH DENÍKŮ: oba lidé píší totéž (NASAZENO, zadal uživatel)
 - **Proč se to vracelo:** testy četly každý deník zvlášť (nevyplněné proměnné, slova). Nikdo neporovnal deník útočníka, oběti a medika mezi sebou a s tím, co se opravdu stalo. Hlášení se opravovala po jednom.
 - **Kontrola:** engine při `ctx.facts` zapisuje skutečnost (zranění, smrt, ošetření, zničený tank) a `engine/diary-audit.js` s ní porovná deníky všech. `node tools/audit-diaries.mjs [první] [dní] [ukázek] [sample]` = kopie živého stavu, raid / plyn / drát / klid; `STRESS=1` = sestřelení piloti a zničené tanky každý den. Je i v `npm test` („deníky sedí“).

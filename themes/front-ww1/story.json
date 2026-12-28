@@ -3954,7 +3954,7 @@
     "{name} lies on a stretcher in the communication trench. All day, men step past carrying food and ammunition the other way.",
     "{name} was carried to the aid post and straight back out. Full. {He} waits on a stretcher by the door, holding {item}.",
     "The bearers set {name}'s stretcher down under a tarp and promised to come back. They came back with another man.",
-    "{name} lay on a stretcher beside the aid post with a bandage on {his} side. A medic stopped by every hour and said the same thing: soon.",
+    "{name} lay on a stretcher beside the aid post in a bandage that had gone stiff. A medic stopped by every hour and said the same thing: soon.",
     "The beds were full, so {name} waited on a stretcher in the cold. A stranger put a coat over {him}.",
     "{name} was put on a stretcher in the trench behind {sector}. {He} stared up at the sky and counted the stars that came through the smoke.",
     "No bed for {name}. {He} lay on a stretcher and listened to the others breathe.",
@@ -4320,7 +4320,11 @@
     "Back from the hospital, {name} climbed into a tank again. The smell of oil and hot steel was the same as before.",
     "The doctors let {name} go. {He} walked straight to the tank park and asked which tank needed a man.",
     "{name} climbed back into the tank with the bandage still on. The crew had kept {his} place free.",
-    "After the hospital, the heat inside the tank hit {name} like a wall. {He} breathed it in and took {his} seat."
+    "After the hospital, the heat inside the tank hit {name} like a wall. {He} breathed it in and took {his} seat.",
+    "{name}'s wound closed, and the crew sent word that {his} seat was still empty. {He} climbed in the same day.",
+    "The medic signed the paper. {name} went straight back to the tank park and checked every bolt within reach.",
+    "{name} is fit for the tanks again. The first thing {he} did was bump {his} head on the hatch.",
+    "{name} came back to the crew with a stiff {part} and an oily rag. Nobody made a speech. Somebody handed {him} a wrench."
   ],
   "killedShot": [
     "{name} was killed outright at {sector}, a single bullet from across the wire.",

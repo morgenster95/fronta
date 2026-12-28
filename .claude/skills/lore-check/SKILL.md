@@ -41,6 +41,9 @@ Dokud není hotová tahle brána, **nesmí se text zapsat do souboru, commitnout
 - **Nesplněné sliby**: otevřená vlákna v CANON musí dostat pokračování nebo uzavření; nezačínej nové vlákno, dokud nejsou staré uzavřené nebo vědomě odložené.
 - **Opakování**: stejná zápletka dvakrát stejnými slovy ne; použij jiný úhel (viz `pickVaried`).
 
+## Texty deníku
+Nový nebo změněný text deníku, novin nebo karty: načti i skill `vazby-deniku` (kontrola proti druhým lidem a skutečnosti).
+
 ## Co NEDĚLAT
 - Neměň platná rozhodnutí z CANON bez výslovného pokynu uživatele; dej mu návrh a počkej.
 - Nehádej ze starých návrhů (`docs/THIRD_POWER.md` obsahuje i věci, které se nenasadily: závod o vrak, vyslanec, zvláštní noviny jen pro vítěze).

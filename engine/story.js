@@ -96,7 +96,7 @@ export function enlistEntry(soldier, theme, story, today = null, day = soldier.e
   // od 3. dne války přicházejí „náhradníci“: úvody, které vědí, že válka už běží
   const late = day >= 3 && story.enlistLate ? story.enlistLate.map((x) => [x, 3]) : [];
   const tpl = pickVaried(rand, [...even(story.enlist), ...late], soldier, today);
-  return fill(tpl, soldierVars(soldier, theme, story, { day: String(showDay(theme, day)), daysIn: String(Math.max(1, day - 1)) }), rand);
+  return traced('enlist', soldier, fill(tpl, soldierVars(soldier, theme, story, { day: String(showDay(theme, day)), daysIn: String(Math.max(1, day - 1)) }), rand), {}, day);
 }
 
 // Počasí dne: stejné pro celou frontu, deterministické podle tématu a dne.
@@ -105,6 +105,10 @@ export function weatherFor(theme, story, day) {
   if (!list.length) return null;
   return weighted(rngFor(theme.id, 'weather', day), list.map((w) => [w, w.w]));
 }
+
+// Stopa zápisů pro kontrolu vazeb (engine/diary-relations.js): v ostrém provozu je vypnutá (on = null) a nic nemění.
+export const tracer = { on: null };
+export const traced = (kind, s, text, vars = {}, day = null) => { tracer.on?.({ kind, s, text, vars, day }); return text; };
 
 export function dailyEntry(soldier, day, theme, story, weather = null, today = null) {
   const rand = rngFor(soldier.id, 'day', day);
@@ -117,13 +121,13 @@ export function dailyEntry(soldier, day, theme, story, weather = null, today = n
   // povolání a počasí mají přednost před obecnými zápisy
   const tpl = pickVaried(rand, pool.map((e) => [e.text, e.w * (e.archetype ? 2 : 1) * (e.weather ? 1.5 : 1)]), soldier, today);
   const vars = soldierVars(soldier, theme, story, { place: pick(rand, story.places) });
-  return fill(tpl, vars, rand);
+  return traced('daily', soldier, fill(tpl, vars, rand), { tpl }, day);
 }
 
 export function eventEntry(kind, soldier, day, theme, story, extra = {}, today = null) {
   const rand = rngFor(soldier.id, kind, day);
   const vars = soldierVars(soldier, theme, story, { place: pick(rand, story.places), ...extra });
-  return fill(pickVaried(rand, even(story[kind]), soldier, today), vars, rand);
+  return traced(kind, soldier, fill(pickVaried(rand, even(story[kind]), soldier, today), vars, rand), extra, day);
 }
 
 // Dokud děla mlčí (téma: battle.gunsAfterVictory), vypustí ze šablon texty se slovy z battle.gunsWords (granáty z děl, ostřelování…).

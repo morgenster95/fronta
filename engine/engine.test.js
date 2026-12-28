@@ -2418,7 +2418,9 @@ test('raid: deník raněného a raidera mluví o stejné zbrani, jizva nese jmé
 
 // 28. 12. (hráč: „these reports don't line up“): deníky VŠECH zúčastněných se porovnají se skutečností i mezi sebou (engine/diary-audit.js). Velká kontrola na živém stavu: tools/audit-diaries.mjs
 test('deníky sedí: útočník, oběť, medik, tank i pilot píší totéž (raid, plyn, drát, běžný den)', async () => {
-  const { auditDiaries } = await import('./diary-audit.js');
+  const { auditDiaries, auditPairs } = await import('./diary-audit.js'), { startTrace, auditRelations, auditPublic, linesToRe, uncovered } = await import('./diary-relations.js');
+  assert.deepEqual(uncovered(story), [], 'nový druh textu nemá kontrolu: přidej ho do RELATIONS v engine/diary-relations.js (skill vazby-deniku)');
+  const themeLines = linesToRe([theme.letters?.lines, Object.values(theme.cards?.entry || {}), theme.battle.wiring?.keptBack]), seen = {}; let gas = 0;
   const N = await import('./nightraid.js'), G = await import('./gas.js');
   const s = emptyState(theme);
   enlist(s, 700, 'aud');
@@ -2427,12 +2429,17 @@ test('deníky sedí: útočník, oběť, medik, tank i pilot píší totéž (ra
   for (let d = 0; d < 4; d++) {
     const fit = s.soldiers.filter((x) => x.status === 'active' && !x.wound && !['tanker', 'pilot'].includes(x.archetype));
     if (d < 3) { N.openRaid(s, `m${d}`, s.day, d ? { attacker: d - 1 } : null); fit.forEach((x, i) => { if (i % 4 === 0) (d === 0 || x.faction === d - 1 ? N.joinRaid : N.joinDefend)(s, x); }); }
-    if (d === 1) { G.openGas(s, 'g', s.day); fit.forEach((x, i) => { if (i % 2) applyComment(s, { id: `g${x.id}`, userId: x.id, username: x.handle, text: 'MASK', mediaId: 'g' }, theme, story, map); }); }
-    const before = new Map(s.soldiers.map((x) => [x.handle, { name: x.name, first: x.first, family: x.family, role: x.archetype, len: x.record.length }])), facts = [];
-    dailyTick(s, theme, story, { facts });
+    if (d === 1) { G.openGas(s, 'g', s.day, '2026-01-01T00:00:00Z'); fit.forEach((x, i) => { if (i % 2) applyComment(s, { id: `g${x.id}`, userId: x.id, username: x.handle, text: 'MASK', mediaId: 'g' }, theme, story, map); }); }
+    const before = new Map(s.soldiers.map((x) => [x.handle, { name: x.name, first: x.first, nick: x.nick, f: x.faction, status: x.status, nemesis: x.nemesis ? { ...x.nemesis } : null, gen: x.generation || 1, family: x.family, role: x.archetype, len: x.record.length, kills: x.kills || 0, pals: x.pals, wound: x.wound && x.status !== 'fallen' ? { ...x.wound } : null, tank: x.archetype === 'tanker' && s.tanks?.find((k) => k.crew?.some((c) => c?.handle === x.handle))?.name }])), facts = [];
+    const set = (o, k = 'ids') => new Set(o?.[k] || []), signed = { raid: set(s.raid?.open), def: set(s.raid?.open, 'defIds'), wire: set(s.wiring?.open), gas: set(s.gas?.open) };
+    const tr = startTrace(s); let trace; try { dailyTick(s, theme, story, { facts }); } finally { trace = tr.stop(); }
+    gas += facts.filter((f) => f.k === 'wound' && f.w.gas).length;
+    const rc = { facts, before, day: s.day, theme, story, signed, trace, themeLines };
+    assert.deepEqual([...auditPairs(s, facts, before, s.day, story, seen), ...auditRelations(s, trace, rc, seen), ...auditPublic(s, buildPublic(s, theme), rc, seen)].map((b) => `${b.rule}: ${b.text}`), []);
     wounds += facts.filter((f) => f.k === 'wound').length; treated += facts.filter((f) => f.k === 'text' && f.type === 'treated').length;
     assert.deepEqual(auditDiaries(s, facts, before, s.day, story).map((b) => `${b.rule}: ${b.text}`), []);
   }
+  assert.ok(gas > 20, `plyn opravdu přešel (${gas})`);
   assert.ok(wounds > 100 && treated > 20, `kontrola má co kontrolovat (${wounds} zranění, ${treated} ošetření)`);
 });
 

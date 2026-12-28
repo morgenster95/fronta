@@ -11,7 +11,8 @@ Tenhle soubor čte Claude Code i v cloudu (aplikace v mobilu, claude.ai/code), k
 | jakékoli video, reel, Day reel, story, post, popisek IG, Patreon post, zařazení do fronty | **`reel-checklist`** | kontrola čísel, textů, story + Patreon, fronta |
 | jakoukoli grafiku: obrázek, post, scénu, sprite, PixelLab, mapu | **`mud-iron-art`** | styl, měřítko, strany a valy, PixelLab |
 | jakýkoli text o světě, stranách, vůdcích, místech, příběh, noviny, hlas videa, popisek | **`lore-check`** | světová bible věta po větě, konzistence |
-U videa se obvykle načítají všechny tři. Skill se načte na začátku úkolu, ne až při kontrole. Když se objeví nová chyba: pravidlo do `docs/PROCESSES.md` a bod do příslušného skillu.
+| jakoukoli změnu boje, rolí, tanků, pilotů, mediků, Pals, nástupců, textů deníku, novin nebo karty vojáka | **`vazby-deniku`** | všechny vazby mezi zápisy musí sedět, i u nových věcí |
+U videa se obvykle načítají první tři. Skill se načte na začátku úkolu, ne až při kontrole. Když se objeví nová chyba: pravidlo do `docs/PROCESSES.md` a bod do příslušného skillu.
 
 ## AKTUÁLNÍ STAV HRY (9. 12. 2026; podrobnosti `docs/MECHANICS.md`, historie `docs/HISTORY_CLAUDE.md`)
 - **Provoz:** web https://mudandiron.app (Firebase Hosting na Blaze od 23. 11.), média https://assets.mudandiron.app (GitHub Pages přes Cloudflare), IG @mudandiron. Smyčka `.github/workflows/front-loop.yml` (`tools/loop.sh`) každých ~5 min: komentáře, odpovědi, fronta `marketing/queue.json`, denní tah (noviny) 13:00 UTC, nasazení. Videa v Release `media`. Hlídání `watchdog.yml`.

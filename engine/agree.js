@@ -15,7 +15,7 @@ export const FACETS = {
     look: /\b(field glasses|scope|periscope|peeking|looking? over|looked over|lift\w* a pair)\b/i, stretch: /\bstood up to stretch\b/i, talk: /\b(passing a message|middle of a sentence)\b/i, run: /\b(ran between|patrol|supply (sled|party)|last man to run)\b/i,
   },
 };
-export const facetOf = (k, text) => { const hit = Object.entries(FACETS[k]).filter(([, re]) => re.test(text)); return hit.length === 1 ? hit[0][0] : null; };
+export const facetOf = (k, text) => { const hit = Object.entries(FACETS[k]).filter(([, re]) => re.test(text.replace(/\(@[^()]*\)/g, ''))); return hit.length === 1 ? hit[0][0] : null; };
 export function clash(a, b) { for (const k of Object.keys(FACETS)) { const p = facetOf(k, a), q = facetOf(k, b); if (p && q && p !== q) return k; } return null; }
 const keep = (story, key, ok) => {
   if (!Array.isArray(story[key]) || !story[key].length) return story;
@@ -27,6 +27,8 @@ export const agree = (story, key, told) => (told ? keep(story, key, (t) => !clas
 const LIMB = ['arm', 'hand', 'leg', 'foot'], AUTO = ['machinegunner', 'pilot'];
 // [co text tvrdí, kdy to neplatí]; okolnost, která není známá (undefined), nic nezakazuje
 export const RULES = [
+  [/parapet|loophole|sandbag|fire step|periscope|\bwall\b|in the trench|along the trench|into the trench|trench floor|on watch|\bmug\b|\btea\b|mess tin|letter|\bshav|dugout|latrine|out for a cup|sentry|sergeant|duckboards|cigarette|carrying water|the trench|the post\b|pass ammunition/i, (c) => c.wire], // drátař byl v zemi nikoho
+  [/hospital|doctors? let/i, (c) => c.bed === false],
   [/\b(sniper|sharpshooter)\b/i, (c) => c.role && c.role !== 'sniper'],
   [/machine[- ]gun fire|\ba burst of\b/i, (c) => c.role && !AUTO.includes(c.role)],
   [/\bsingle (shot|bullet|round)|\bone (shot|bullet)\b|\brifle (shot|cracked|answered)|and a rifle answered|\bthe second (killed|shot)\b|first shot missed/i, (c) => AUTO.includes(c.role)],

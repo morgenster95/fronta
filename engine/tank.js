@@ -5,7 +5,7 @@
 // Poslední zásah dělá hráč → `s.tankFelled` (skrytý achievement, medaile Wormbreaker / Alder Felled se zveřejní až s bojovými medailemi).
 import { rngFor } from './rng.js';
 import { addEntry } from './soldier.js';
-import { eventEntry } from './story.js';
+import { eventEntry, traced } from './story.js';
 
 export const tankCfg = (theme) => (theme.tanks?.enabled ? theme.tanks : null);
 
@@ -73,7 +73,7 @@ export function tankDay(state, theme, ctx, night = null) { // night = Map(id tan
     if (c == null) continue;
     usedLanes[t.f].add(c);
     const cs = front.filter((s) => Math.abs(ctx.X(s) - c) <= C.radius).sort((a, b) => Math.abs(ctx.X(a) - c) - Math.abs(ctx.X(b) - c))[0] || front[0]; // nejbližší voják k uzlu (úsek pro drát a zápisy)
-    if (N) t.nightDay = day; else t.outDay = day; // vyjel (noviny počítají jen tanky, které dnes opravdu vyjely)
+    if (N) { t.nightDay = day; t.nightKills = 0; } else t.outDay = day; // vyjel (noviny počítají jen tanky, které dnes opravdu vyjely)
     t.lane = c; // web: dnešní nájezdový uzel
     t.trail = [...(t.trail || []), { day, x: c }].slice(-20);
     const near = (list, r = C.radius) => list.filter((s) => Math.abs(ctx.X(s) - c) <= r);
@@ -127,6 +127,7 @@ export function tankDay(state, theme, ctx, night = null) { // night = Map(id tan
       if (m) for (const d of [-1, 1]) { const k = m[1] + (Number(m[2]) + d); if (W[k] != null) W[k] = Math.max(0, W[k] - K.wireSide); }
     }
     // zásluhy posádky podle místa v tanku (zvláštní počítadlo tankKills, ne kills: hlavní žebříčky zůstávají pěchotě)
+    if (N) t.nightKills = nKill; // součet osádky ve dne počítá i noc
     const credit = creditCrew(C, t, nKill, crushedN, rand);
     const killsOf = new Map();
     for (const { pos, s } of crew) { const n = credit.get(pos) || 0; if (n) { s.tankKills = (s.tankKills || 0) + n; killsOf.set(s.id, n); } }
@@ -206,7 +207,7 @@ export function tankDay(state, theme, ctx, night = null) { // night = Map(id tan
       survivors = out2.length;
       ctx.facts?.push({ k: 'tank', name: t.name, cause: dead.src, by: dead.s?.handle, night: !!N, crew: crew.map((x) => x.s.handle), lost: lost.map((x) => x.handle), hurt: out2.filter((x) => x.hurt).map((x) => x.s.handle) });
     } else {
-      const pair = N ? new Map() : tell.pair(), facts = tell.facts({ order, nKill, day });
+      const pair = N ? new Map() : tell.pair(), facts = tell.facts({ order, nKill: N ? 0 : nKill + (t.nightDay === day ? (t.nightKills || 0) : 0), day });
       for (const { pos, s } of crew) {
         const n = killsOf.get(s.id);
         const text = pair.get(s.id) || ctx.entry(N ? (pos === 'commander' ? 'tankRaidCommander' : t.kind === 'heavy' ? 'tankRaidCrewH' : 'tankRaidCrewL') : crewKey(pos), s, { target: t.name, side: ctx.short(e) });
@@ -270,8 +271,8 @@ function crewTeller(state, theme, ctx, t, crew) {
       if (!pool.length) return out;
       const x = pool[Math.floor(rand() * pool.length)], A = who(x.pa), B = who(x.pb);
       t.told = [...(t.told || []), x.i];
-      out.set(A.id, ctx.say(x.a, A, { ...v, mate: B.name }) + at([B]));
-      out.set(B.id, ctx.say(x.b, B, { ...v, mate: A.name }) + at([A]));
+      out.set(A.id, traced(key, A, ctx.say(x.a, A, { ...v, mate: B.name }), { ...v, mate: B.name }, ctx.day) + at([B]));
+      out.set(B.id, traced(key, B, ctx.say(x.b, B, { ...v, mate: A.name }), { ...v, mate: A.name }, ctx.day) + at([A]));
       return out;
     },
     facts({ order, nKill }) {

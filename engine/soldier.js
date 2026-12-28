@@ -4,7 +4,7 @@ import { INVERSE, pickRelation } from './family.js';
 import { rngFor, pick, weighted } from './rng.js';
 import { exchangeDue } from './valley.js';
 import { inheritWeapon, dueWeapon } from './weapon.js';
-import { dailyEntry, eventEntry, soldierVars, fill, pickVaried, tplKey, makeBackground } from './story.js';
+import { traced, dailyEntry, eventEntry, soldierVars, fill, pickVaried, tplKey, makeBackground } from './story.js';
 
 export const STATUS = ['active', 'wounded', 'missing', 'captured', 'fallen'];
 
@@ -232,7 +232,7 @@ function arcStep(s, day, theme, story, rand, ev, today = null) {
     return dailyEntry(s, day, theme, story, null, today);
   }
   const vars = soldierVars(s, theme, story, { place: pick(rngFor(s.id, 'arcplace', a.id), story.places), ...s.arc.v });
-  const text = fill(a.steps[s.arc.step], vars, rand);
+  const text = traced('arcs', s, fill(a.steps[s.arc.step], vars, rand), { arc: a.id, archetype: a.archetype, step: s.arc.step }, day);
   const last = s.arc.step >= a.steps.length - 1;
   ev(last ? 'arc-end' : s.arc.step === 0 ? 'arc-start' : 'arc', text, { arc: a.id, tpl: `${a.id}${s.arc.step}` });
   if (last) {
@@ -257,7 +257,7 @@ function pairEntry(kind, s, o, day, theme, story, rand, ev, today = null) {
   const raw = pickVaried(rand, story[kind].map((x) => [x, seenO.has(tplKey(x)) ? 0.02 : 1]), s, today);
   o.seen = [...(o.seen || []), tplKey(raw)].slice(-200);
   const tpl = story[kind].indexOf(raw);
-  const text = fill(raw, vars, rand);
+  const text = traced(kind, s, fill(raw, vars, rand), { other: o.handle }, day);
   // druhý z dvojice dostane stejný text jen když dnes ještě nemá zápis (jinak by měl dva příběhy za den)
   if (o.record.at(-1)?.[0] !== day) o.record.push([day, text]);
   ev(kind, text, { other: o.handle, tpl: `${kind}${tpl}` });

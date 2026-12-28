@@ -868,6 +868,7 @@ function moveToFriendRaw(state, theme, map, s, friend, day = state.day, opts = {
   if (!best) return { ok: false, reason: 'full' };
   place(s, best);
   const close = Math.hypot(best.x - f.pos[0], best.y - f.pos[1]) <= 70; // 27. 12.: kde je plno, deník netvrdí „vedle“, ale „nejblíž, jak to šlo“; 28. 12. i u družstev (27 ze 79 zápisů tvrdilo „beside“, i když velitel stál dál)
+  if (close) addEntry(f, day, opts.pals ? `${s.name} (@${s.handle}) joined the squad and took the post next to yours at ${best.label}.` : `${s.name} (@${s.handle}) asked to serve near you and took the post next to yours at ${best.label}.`); // 28. 12.: i kamarád nebo velitel ví, kdo vedle něj stojí
   if (opts.pals) { addEntry(s, day, close ? `You joined your squad. The sergeant moved you to ${best.label}, beside ${f.name}. Squad mates hold the line together.` : `You joined your squad. Every place next to ${f.name} was taken, so the sergeant gave you the closest one he could, at ${best.label}.`); return { ok: true, reason: 'ok', to: best.label }; }
   s.moveDay = day;
   addEntry(s, day, close ? `You asked the sergeant to put you beside ${f.name}, and the sergeant made room. You moved to ${best.label}. Friends hold the line better together.`
