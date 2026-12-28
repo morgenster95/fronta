@@ -2392,3 +2392,15 @@ test('rodokmen (28. 12.): rozvržení se vejde a karty se nepřekrývají pro ka
     B.forEach((a, i) => { assert.ok(a.x >= 10 && a.x + a.w <= TREE_W - 10 && a.y >= 48 && a.y + a.h < GH - 34); for (const b of B.slice(i + 1)) assert.ok(a.x + a.w <= b.x || b.x + b.w <= a.x || a.y + a.h <= b.y || b.y + b.h <= a.y); });
   }
 });
+
+test('raid s granáty (28. 12.): část raiderů hází, zápis má raider i zasažený, druhý souboj nezačíná raid znovu', async () => {
+  const T = structuredClone(theme); T.battle.raid.grenade.share = 1; T.battle.raid.roles = {}; T.battle.raid.base = 5; T.battle.raid.maxWin = 1;
+  const R = await import('./nightraid.js'), s = emptyState(T);
+  enlist(s, 240, 'ng'); s.day = 5; R.openRaid(s, 'mG', 5);
+  for (const x of s.soldiers.filter((q) => q.faction === 0).slice(0, 25)) R.joinRaid(s, x);
+  dailyTick(s, T, story);
+  const n = s.raid.nights.at(-1).sides[0], all = s.soldiers.flatMap((x) => x.record.map((e) => e[1])).join('\n');
+  assert.ok(n.nades > 0 && n.nades <= n.n, JSON.stringify(n));
+  assert.match(all, /grenade/i); assert.ok(!/[{}]|undefined/.test(all));
+  assert.match(s.chronicle.at(-1).blocks.find((b) => b.kind === 'raid').text, /raiders? threw grenades/);
+});

@@ -4774,6 +4774,50 @@
     "The {side} sentry, {target}, shouted once. {name} silenced the shout with the flat of a shovel and was back over the parapet a minute later.",
     "{name} threw a bomb into a {side} dugout and dived for cover. When the smoke cleared, {target} was down and screaming for a medic."
   ],
+  "nightRaidGrenadeKill": [
+    "{name} lay under the {side} parapet, pulled the pin and counted to two. The grenade went off inside the trench. {target} did not get up.",
+    "Before the raiders jumped in, {name} threw a grenade over the {side} sandbags. When the smoke thinned, {target} lay dead by the dugout door.",
+    "{name} threw a grenade into the {side} trench and went in right behind the blast. {target} had been standing closest.",
+    "{name} threw one grenade low over the {side} wire and heard it land on the boards. Then came the bang. {target} was killed on the spot."
+  ],
+  "nightRaidGrenadeWound": [
+    "{name} threw a grenade over the {side} parapet and kept low in the mud. Somebody screamed. It was {target}, hit by the splinters.",
+    "{name} rolled a grenade into the {side} trench and waited for the bang. {target} was down when the raiders jumped in, hurt but alive.",
+    "{name}'s grenade burst against the {side} trench wall. {target} was hit by splinters and dirt, and the raiders jumped in through the smoke.",
+    "One throw from the edge of the {side} wire. {name} saw the flash and heard {target} call for a medic."
+  ],
+  "nightRaidGrenadeSecond": [
+    "The same grenade also hurt {target}, a few steps away.",
+    "{target} was too close to the blast and was hit too."
+  ],
+  "nightRaidGrenadeHit": [
+    "A grenade came over the parapet at {sector} in the dark. {name} saw it roll across the boards and jumped too late. The raider who threw it was {target} of the {side}.",
+    "Something small and heavy landed in the mud at {sector}. {name} had time for one step. The grenade was from {target}, a {side} raider.",
+    "The {side} raiders threw grenades first. One burst near {name} at {sector}, and the splinters went through the coat. {target} had thrown it."
+  ],
+  "nightRaidGrenadeKilled": [
+    "The {side} raiders threw grenades before they came in. One of them landed next to {name} at {sector}. There was no time to run.",
+    "A grenade came over the sandbags at {sector} in the middle of the night. {name} was standing closest.",
+    "{name} heard something drop on the boards at {sector} and turned around to look. The grenade had come from the {side} raiders."
+  ],
+  "nightRaidGrenadeMiss": [
+    "{name} threw a grenade at the {side} trench, but it hit the sandbags and burst outside. The whole trench was awake after that, and the raiders pulled back.",
+    "{name}'s grenade went over the {side} trench and burst in the mud behind it. Flares went up, and there was no second throw.",
+    "{name} threw a grenade into the {side} trench. It went off in an empty corner. All it did was wake everybody up.",
+    "The pin was frozen stiff. When {name} finally threw the grenade, the {side} sentries had already taken cover, and nobody was hit."
+  ],
+  "nightRaidNextKill": [
+    "A few steps further down the trench, {name} ran into {target}. It was over in seconds.",
+    "Then {target} came out of the next dugout with a rifle. {name} was faster with the shovel.",
+    "{name} turned the corner of the trench and met {target}. Only {name} walked on.",
+    "On the way out {target} blocked the trench. {name} did not stop, and {target} did not get up again."
+  ],
+  "nightRaidNextWound": [
+    "A few steps further down the trench, {name} hit {target} with the shovel and ran on.",
+    "Then {target} came around the corner. {name} struck first, left {target} on the ground hurt, and ran for the wire.",
+    "On the way out {name} fought with {target} in the dark. {target} went down hurt, and {name} climbed back over the parapet.",
+    "{target} tried to block the way back. {name} knocked {target} down and got through."
+  ],
   "nightRaidStabbed": [
     "The raiders came over the parapet in the dark. {name} was hit hard in the fight at {sector} before anyone could fire. The raider was {target} of the {side}.",
     "At {sector} a shape dropped into the trench out of the night. {name} turned around and took a shovel blow. {target} of the {side} was already gone.",

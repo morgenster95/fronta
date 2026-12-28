@@ -4,7 +4,7 @@ import { loadTheme, stateFromGit } from './lib.mjs';
 import { dailyTick, applyComment } from '../engine/roster.js';
 import { openRaid } from '../engine/nightraid.js';
 const { theme, story } = loadTheme(), base = stateFromGit('origin/main'), [RUNS, NR, R0] = [2, 3, 4].map((i, k) => Number(process.argv[i] || [4, 150, 0][k])), WHO = process.argv[5] || 'oba';
-const sums = { bez: [], s: [] }, bad = [], ex = new Map(), T = { out: 0, dead: 0, kills: 0, crewDead: 0, crewHurt: 0, cov: 0, throwers: 0 };
+const sums = { bez: [], s: [] }, bad = [], ex = new Map(), T = { out: 0, dead: 0, kills: 0, crewDead: 0, crewHurt: 0, cov: 0, throwers: 0, nades: 0, nadeHit: 0 };
 const sides = WHO === 'oba' ? [0, 1] : [Number(WHO)];
 for (let r = R0; r < R0 + RUNS; r++) for (const mode of ['bez', 's']) {
   const s = structuredClone(base); s.tanks = structuredClone(base.tanks);
@@ -32,7 +32,7 @@ for (let r = R0; r < R0 + RUNS; r++) for (const mode of ['bez', 's']) {
     T.cov += s.soldiers.filter(near).length;
     for (const id of w.crew) { const x = s.soldiers.find((q) => q.id === id), p = pre.get(id); if ((x.fallen || []).length > p.fallen) T.crewDead++; else if ((x.woundsTaken || 0) > p.wounds) T.crewHurt++; const e = x.record.slice(p.len).map((q) => q[1]).join(' '); if (!e.includes(t.name)) bad.push(`${x.handle}: bez zápisu o tanku`); if (/is waiting|new tank|park/.test(e) && t.st !== 'active' && !/raid/.test(e)) ex.set('čekání', e); ex.set(`${t.kind} ${t.st} ${ex.size % 5}`, e.slice(0, 330)); }
   }
-  for (const x of s.soldiers) { const p = pre.get(x.id); if (p) for (const e of x.record.slice(p.len)) { if (/[{}]|undefined|NaN|null/.test(e[1])) bad.push(e[1]); if (/bundle of grenades|threw|grenade/i.test(e[1]) && x.archetype !== 'tanker' && [...reg].some((id) => e[1].includes(was.get(id).name))) T.throwers++; } }
+  for (const x of s.soldiers) { const p = pre.get(x.id); if (p) for (const e of x.record.slice(p.len)) { if (/grenade/i.test(e[1]) && ids.has(x.id)) { T.nades++; ex.set(`raider ${T.nades % 6}`, e[1].slice(0, 300)); } if (/grenade/i.test(e[1]) && !ids.has(x.id) && /raider/.test(e[1])) { T.nadeHit++; ex.set(`obránce ${T.nadeHit % 4}`, e[1].slice(0, 300)); } if (/[{}]|undefined|NaN|null/.test(e[1])) bad.push(e[1]); if (/bundle of grenades|threw|grenade/i.test(e[1]) && x.archetype !== 'tanker' && [...reg].some((id) => e[1].includes(was.get(id).name))) T.throwers++; } }
   const N = (s.chronicle.at(-1).blocks || []).filter((b) => b.kind === 'raid' || b.kind === 'tank').map((b) => `${b.h}: ${b.text}`); ex.set(`noviny ${T.dead ? 'zničen' : 'ok'}`, N.join('\n     '));
 }
 const m = (a, i) => (a.reduce((x, y) => x + y[i], 0) / a.length).toFixed(1);

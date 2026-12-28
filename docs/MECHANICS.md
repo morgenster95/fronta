@@ -8,6 +8,14 @@ Stavy: **NASAZENO** (běží ve hře) · **SCHVÁLENO** (domluveno, zatím nepos
 
 ---
 
+
+## 2026-12-28 GRANÁTY V RAIDU (NASAZENO)
+- **Proč:** uživatel: „ověř, že vojáci na raidu vědí, že občas házejí granáty“. Na mapě je raideři házeli, ale výsledek ani deníky s nimi nepočítaly (jen jedna věta).
+- **Jak:** 30 % raiderů (ženista 2×) hodí granát, než vpadne (`theme.battle.raid.grenade`). Šance vyhrát souboj se nemění; vyhraný první souboj je pak zásah granátem a s šancí 35 % střepiny zraní i dalšího obránce do 120 px (nezabijí). Odražený raider nehází.
+- **Texty:** `nightRaidGrenade*` pro raidera, zasaženého i padlého; noviny „N raiders threw grenades.“ Druhý souboj téže noci má vlastní věty (`nightRaidNext*`), aby zápis nezačínal raid znovu.
+- **Obránci** házejí svazky granátů na tank, který jede s raidery (DEFEND 4× častěji).
+- **Simulace** (150 raiderů na stranu): hodí jich 32–53, raněných obránců přibude zhruba 10 za stranu a noc, zabití raiderů se nemění.
+
 ## 2026-12-23 (večer) · Revize spritů a další role v příměří · SCHVÁLENO generování, NASAZENÍ ČEKÁ na náhled uživatele
 - Vzor je sprite zepředu. Nová chůze (PixelLab `w2_*`, 69 animací) pro 10 rolí, starší chůze důstojníka, odstřelovače a kaplana převedena do barev herního spritu (`tools/import-roles.py`). Odstřelovač a spojka Concordu bez červeného kříže (`tools/fix-red-cross.py`).
 - Příměří: 8 dalších rolí, 32 pohybů (`t2_*`), ve skupinách, u zápasů a u hrobů (kaplani); pes u zápasu.
