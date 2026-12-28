@@ -347,6 +347,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
     const res = theme.factions.map(() => ({ n: 0, kills: 0, wounded: 0, fell: 0, hurt: 0, empty: 0, repelled: 0, best: {} }));
     const engaged = new Set(); // přihlášení obránci (DEFEND), kteří už odrazili/čekali na útočníka
     const raidLed = theme.factions.map((_, f) => groupLed(raiders, f)); // 11. 12.: sergeant v raidu = o kousek lepší šance celé skupiny
+    const away = new Set(raiders.map((x) => x.id)); // 28. 12.: kdo je sám na výpadu, není doma ve svém zákopu (dřív raideři „padli na hlídce“ a pak se ještě vraceli z cizího zákopu)
     const hitByRaid = new Set();
     const cardsFound = [];
     const wk = RC.weather?.[state.weather] ?? 1;
@@ -356,7 +357,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
       s.raids = (s.raids || 0) + 1;
       gainXp(theme, s, RC.xp || 0);
       const rand = rngFor(theme.id, s.id, 'raid', day);
-      const defenders = near(lineup(state, e, (x) => able(x) && onGround(x) && x.line === 'front'), X(s), range * (RC.reach || 2));
+      const defenders = near(lineup(state, e, (x) => able(x) && onGround(x) && x.line === 'front' && !away.has(x.id)), X(s), range * (RC.reach || 2));
       const mgs = defenders.filter((x) => x.archetype === 'machinegunner').length;
       const wire = wireAvg(e) ?? cfg.wire.start;
       const RR = RC.roles?.[s.archetype] || {}; // výhoda role na raidu (24. 11. NÁVRH: puškař): win = násobek šance vyhrát souboj, hurt = násobek rizika na cestě zpět

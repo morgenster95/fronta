@@ -1254,3 +1254,6 @@ Hráč dřív po odeslání viděl jen místní náhled, který po zavření kar
 - **Muži velitele:** Lance Corporal a Corporal mají na kartě rozbalovací seznam svého družstva, Sergeant velitele družstev čety (`menOf` v `engine/ranks.js`, pole `men` ve shardu).
 - **Výstřely a zásahy:** `s.shots`, `s.shotHits`, `s.shotsFrom` se počítají od novin Day 49; nástupce začíná od nuly. Starší výstřely se nedopočítávají, karta proto píše, od kterého dne se počítá.
 - **Pamětní karta padlého** (sdílení z House): medaile, zabití, zranění, ošetření / raidy té generace.
+
+## 2026-12-28 · Raid: kdo je venku, není zároveň doma (NASAZENO, oprava chyby)
+Když vyrazí obě strany, engine počítal raidery i jako obránce vlastního zákopu: voják padl „na hlídce“ a zároveň v cizím zákopu (16–20 deníků za noc při 283 raiderech). Nově `away` v `engine/battle.js` raidery z obránců vynechá. Ztráty se nemění (3 běhy: před 161/152, 135/170, 145/152; po 156/152, 143/179, 149/147).
