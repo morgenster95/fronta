@@ -303,6 +303,7 @@ export function heir(s, day, theme, story, today = null) {
   n.name = displayName(n);
   n.relation = pickRelation(rand, [...(s.fallen || []).map((p) => p.relation), s.relation].filter(Boolean), s); // 28. 12.: podle rodokmenu, ne náhodně (engine/family.js)
   n.record.push([day, eventEntry('heir', n, day, theme, story, { relation: n.relation, kin: INVERSE[n.relation], prevName: prev.name }, today)]);
+  if (s.kept) n.kept = { ...s.kept }; // pes a puška bývalého patrona čekají na návrat hráče, ne vojáka (engine/patron-leave.js)
   if (s.frame) n.frame = { ...s.frame }; // rámeček patrona patří hráči, přechází na nástupce
   for (const k of ['palsSeen', 'palsN', 'palsLog', 'moveSeen', 'roleSeen', 'tankWishSeen']) if (s[k] != null) n[k] = s[k]; // 22. 12.: vyřízené žádosti z webu patří hráči; bez toho by je smyčka u nástupce provedla znovu
   if (s.pals) n.pals = s.pals; // 19. 12.: družstvo hráčů (Pals, engine/pals.js) patří hráči, ne vojákovi: nástupce zůstává ve stejném družstvu

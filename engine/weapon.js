@@ -35,7 +35,7 @@ export function weaponStories(state, theme, story, day, today = null) {
     if (!s.weapon || !['active', 'wounded'].includes(s.status) || s.weapon.since === day || s.enlisted === day || (s.wound && s.wound.sev === 'light')) continue; // lehce raněný chodí: ani lůžko, ani hlídka
     const rand = rngFor(s.id, 'weaponday', day);
     if (rand() >= (theme.weapon.memoryChance ?? 0.15)) continue;
-    const had = (s.fallen || []).slice(s.weapon.from ?? -1);
+    const had = (s.fallen || []).filter((p, i, a) => i >= (s.weapon.from ?? a.length - 1) && !(s.weapon.gaps || []).some(([x, y]) => i >= x && i < y));
     if (!had.length) continue;
     const p = pick(rand, had), other = had.filter((x) => x !== p);
     const kinds = s.status === 'wounded' || s.wound ? ['weaponMemoryWard']

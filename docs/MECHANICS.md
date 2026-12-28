@@ -12,6 +12,10 @@ Stavy: **NASAZENO** (běží ve hře) · **SCHVÁLENO** (domluveno, zatím nepos
 ## 2026-12-28 · Změna jména na Instagramu (NASAZENO)
 - Příkaz `{ id, cmd: 'rename', handle: staré, to: nové }` v `data/commands.json` (`engine/rename.js`): voják, deník, stužka, hvězda, pes, družstvo, jizvy i zabití zůstanou, změní se handle všude ve stavu a v účtu na webu (Firestore `claims`). Komentáře se párují podle čísla účtu. Starý odkaz `?s=staré` vede na nové jméno. Psané texty v denících a novinách se nepřepisují.
 
+## 2026-12-29 · Konec a návrat podpory (NASAZENO, zadal uživatel)
+Příkaz `lapse` (`engine/patron-leave.js`): hvězda a rámeček zmizí, stužka War Bonds a deník zůstanou, pes uteče (zápis), rodová puška jde do zbrojnice (zápis). Vše čeká v `s.kept`, dědí se na nástupce, není veřejné. Bez psa se nová puška nelosuje.
+Návrat: příkaz `dog` vrátí stejného psa a pušku jen tomu, kdo ji už měl. Zářezy z doby bez pušky se nepočítají a vzpomínky vynechají předky, kteří padli, když byla ve zbrojnici. Bez vlivu na boj.
+
 ## 2026-12-28 (noc) · VŠECHNY VAZBY MEZI ZÁPISY (NASAZENO, zadal uživatel)
 Registr `engine/diary-relations.js`: každý druh textu má kontrolu proti skutečnosti, nový text bez kontroly shodí test. Skill `vazby-deniku`. Ztráty beze změny (103,4 / 97,4 padlých, 210,6 / 220,1 raněných před i po).
 Opraveno ve hře:

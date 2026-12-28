@@ -1250,5 +1250,6 @@
   {"id": "support-benhed00-20261228", "cmd": "support", "handle": "benhed00", "_note": "Patreon Officers' Mess (2026-12-28)"},
   {"id": "star-benhed00-20261228", "cmd": "star", "handle": "benhed00"},
   {"id": "dog-benhed00-20261228", "cmd": "dog", "handle": "benhed00"},
-  {"id": "rename-hayden.dt-20261228", "cmd": "rename", "handle": "hayden.dt", "to": "tomcatt.wav", "_note": "hráč si změnil jméno na Instagramu (engine/rename.js)"}
+  {"id": "rename-hayden.dt-20261228", "cmd": "rename", "handle": "hayden.dt", "to": "tomcatt.wav", "_note": "hráč si změnil jméno na Instagramu (engine/rename.js)"},
+  {"id": "lapse-dale.coop-20261229", "cmd": "lapse", "handle": "dale.coop", "_note": "Patreon skončil (engine/patron-leave.js)"}
 ]

@@ -1617,6 +1617,25 @@ test('Trench Dog: pes se jménem a plemenem, příběhy jen u vojáka se psem, n
   assert.ok(revokeDog(s, 'dogman3') && !s.soldiers.find((x) => x.handle === 'dogman3').dog);
 });
 
+test('konec podpory: hvězda pryč, stužka a deník zůstanou, pes uteče, puška do zbrojnice; po návratu i u nástupce stejný pes a jen dřív získaná puška', async () => {
+  const { endSupport } = await import('./dog.js'), { weaponKills } = await import('./weapon.js'), R = await import('./roster.js');
+  const s = emptyState(theme); enlist(s, 6, 'lp'); s.day = 5;
+  const [a, b] = s.soldiers, at = (h) => s.soldiers.find((x) => x.handle === h);
+  for (const x of [a, b]) { R.grantStar(s, theme, x.handle); grantDog(s, theme, story, x.handle); }
+  a.fallen = [{ name: 'Old One', first: 'Old', day: 3, kills: 4, gen: 1 }]; a.generation = 2; a.weapon = { variant: 2, since: 3, base: 4, from: 0 }; a.kills = 1;
+  const dogA = a.dog.name, dogB = b.dog.name, rec = a.record.map((e) => [...e]);
+  assert.ok(endSupport(s, theme, story, `@${a.handle}`)); endSupport(s, theme, story, b.handle);
+  assert.ok(!a.dog && !a.weapon && !a.medals.includes(theme.support.star.medal) && a.medals.includes(theme.support.medal), 'zůstala jen stužka');
+  assert.ok(rec.every((e, i) => a.record[i][1].startsWith(e[1])), 'staré zápisy beze změny'); assert.match(a.record.at(-1)[1], new RegExp(dogA));
+  assert.equal(endSupport(s, theme, story, a.handle), null, 'podruhé už nic');
+  const pub = JSON.stringify(buildPublic(s, theme)); assert.ok(!pub.includes('"kept"'), 'archiv není veřejný');
+  a.kills = 3; a.status = 'fallen'; a.fallenDay = s.day; dailyTick(s, theme, story); // padl bez rodové pušky
+  const h = at(a.handle); assert.equal(h.generation, 3); assert.ok(!h.dog && !h.weapon && h.kept.weapon, 'nástupce drží jen archiv');
+  assert.equal(grantDog(s, theme, story, a.handle).back, true); grantDog(s, theme, story, b.handle);
+  assert.equal(h.dog.name, dogA); assert.equal(weaponKills(h), 5, 'zářezy z doby bez pušky se nepočítají'); assert.deepEqual(h.weapon.gaps, [[1, 2]]); assert.ok(!h.kept);
+  assert.equal(at(b.handle).dog.name, dogB); assert.ok(!at(b.handle).weapon, 'kdo pušku neměl, nedostane ji');
+});
+
 test('převzetí: odkaz ?claim=1 místo kódu se pozná (bot poradí), kód ENLIST má přednost', () => {
   const theme = JSON.parse(fs.readFileSync(new URL('../themes/front-ww1/theme.json', import.meta.url)));
   assert.deepEqual(parseComment('https://mudandiron.app/?s=abc&claim=1', theme), { type: 'claimLink' });

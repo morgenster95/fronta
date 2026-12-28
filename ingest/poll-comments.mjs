@@ -18,7 +18,7 @@ import { addPilotApp, undoPilots, restorePilot } from '../engine/pilots.js';
 import { addTankApp, wishTank } from '../engine/tank.js';
 import { addEntry } from '../engine/soldier.js';
 import { renameHandle, cleanHandle } from '../engine/rename.js';
-import { grantDog, revokeDog, renameDog } from '../engine/dog.js';
+import { endSupport, grantDog, revokeDog, renameDog } from '../engine/dog.js';
 import { awardCombatMedals } from '../engine/house.js';
 import { runCmd as palsRun } from '../engine/pals.js';
 import { winterStart } from '../engine/winter.js';
@@ -299,6 +299,10 @@ async function main() {
       if (c.cmd === 'renameDog') { // patron si vybral jméno psa
         const r = renameDog(state, theme, story, c.handle, c.name);
         console.log(r ? `🐕 pes @${r.handle}: ${r.old} → ${r.name}` : `🐕 příkaz ${c.id}: voják bez psa nebo stejné jméno`);
+      }
+      if (c.cmd === 'lapse') { // konec podpory: hvězda pryč, stužka a deník zůstanou, pes uteče, puška do zbrojnice (vrátí je příkaz dog)
+        const r = endSupport(state, theme, story, c.handle);
+        console.log(r ? `👋 konec podpory @${r.handle}: ${Object.entries(r.had).filter(([, v]) => v).map(([k]) => k).join(', ')}` : `👋 příkaz ${c.id}: nic k odebrání`);
       }
       if (c.cmd === 'undog') {
         const r = revokeDog(state, c.handle);

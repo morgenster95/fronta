@@ -7,7 +7,7 @@ import { openRaid } from '../engine/nightraid.js';
 import { openTankCall, addTankApp } from '../engine/tank.js';
 import { grantGun } from '../engine/gun.js';
 import { grantMine } from '../engine/mine.js';
-import { grantDog, renameDog } from '../engine/dog.js';
+import { endSupport, grantDog, renameDog } from '../engine/dog.js';
 import { openGas } from '../engine/gas.js';
 import { openWiring } from '../engine/wiring.js';
 import { auditDiaries, auditPairs } from '../engine/diary-audit.js';
@@ -46,6 +46,8 @@ for (let d = 0; d < DAYS; d++) {
   for (let i = 0; i < 24; i++) applyComment(s, { id: `new-${d}-${i}`, userId: `new-${R0}-${d}-${i}`, username: `sim.newman${'abcdefghijklmnopqrstuvwx'[i]}${d}`, text: T.factions[i % 2].keyword, mediaId: 'sim0' }, T, story, MAP);
   s.soldiers.filter((x) => x.status === 'active' && !x.wound && !['tanker', 'pilot', 'officer'].includes(x.archetype)).filter((_, i) => i % 90 === d).forEach((x, i) => { if (i % 3 === 0) { x.claimed = true; x.transferDay = null; requestTransfer(s, x, x.archetype === 'cook' ? 'rifleman' : 'cook', T); } else if (i % 3 === 1 && !x.dog) grantDog(s, T, story, x.handle); else if (x.dog) renameDog(s, T, story, x.handle, 'Simka'); });
   applyTransfers(s, T, story);
+  if (d % 2 === 0) for (const x of s.soldiers.filter((q) => q.dog).filter((_, i) => i % 3 === 0)) { if (!x.weapon && x.fallen?.length) x.weapon = { variant: 1, since: 1, base: 2, from: x.fallen.length - 1 }; endSupport(s, T, story, x.handle); } // patroni odcházejí
+  else for (const x of s.soldiers.filter((q) => q.kept)) grantDog(s, T, story, x.handle); // a vracejí se
   if (d === 0) { openTankCall(s, { mediaId: 'simtank', openedAt: '2026-01-01T00:00:00Z' }); s.soldiers.filter((x) => x.status === 'active' && !x.wound && x.tankWish == null).filter((_, i) => i % 200 === 7).forEach((x) => addTankApp(s, { commentId: `ta-${x.id}`, userId: x.id, handle: x.handle, faction: x.faction, text: 'TANK', theme: T, story })); }
   // Pals a kamarádi: nová družstva, příchody, odchody, předání velení a přesuny vedle kamaráda (jako z karty na webu)
   const moved = [], free = s.soldiers.filter((x) => x.status === 'active' && !x.wound && !x.pals && !['tanker', 'pilot'].includes(x.archetype)), dist = (a, b) => Math.hypot(a.pos[0] - b.pos[0], a.pos[1] - b.pos[1]);

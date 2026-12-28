@@ -7045,5 +7045,34 @@
     "{name} dressed the wounds of {mates}.",
     "Between everything else, {name} took care of {mates}.",
     "{name} was called to help {mates}."
+  ],
+  "dogLeave": [
+    "{dog} went off after the ration cart at dusk and did not come back. {name} left a tin of meat by the dugout door, just in case.",
+    "{name} whistled for {dog} in the evening and nothing came. The cooks say they saw {aBreed} trotting down the road to the rear with its tail up. It looked like it knew where it was going.",
+    "After dark {dog} chased a rat past the last dugout and kept running. {name} called until the sergeant told {him} to stop. A driver says someone at the rear camp is feeding the dog well.",
+    "{dog} ran off in the evening. {name} did not fold up the old blanket. Dogs find their way back more often than people think."
+  ],
+  "dogLeaveWard": [
+    "A man from the squad brought {name} the news: {dog} had gone off after the ration cart and had not come back. The cooks at the rear camp promised to keep an eye out.",
+    "The squad sent word to {name} that {dog} had run off. A driver saw {aBreed} at the rear camp, fat and happy. {name} smiled at that part."
+  ],
+  "dogReturn": [
+    "Something scratched at the dugout door. {name} opened it and {dog} walked in, muddy to the ears, and lay down on the old blanket as if it had never left.",
+    "{dog} is back. The {breed} came up the road behind the ration cart, went past every man in the squad and sat down at {name}'s feet.",
+    "{name} heard a bark {he} knew. {dog} came running along the trench and nearly knocked {him} over. The cooks sent a note: it eats more than a mule."
+  ],
+  "dogReturnWard": [
+    "The squad sent word to {name}: {dog} is back. The {breed} walked in behind the ration cart and is asleep on {name}'s blanket.",
+    "Good news for {name} today. {dog} came back on its own, muddy and hungry. The squad is feeding the dog until {name} is on {his} feet."
+  ],
+  "weaponStored": [
+    "The armorer took in the family rifle today. He oiled it, tied a tag with the family name to it and hung it on the wall. It will wait there.",
+    "{name} handed the family rifle to the armorer. \"I will keep it dry,\" he said. \"Nobody else gets this one.\"",
+    "The family rifle went to the armory today. {name} wiped the stock clean before letting go of it."
+  ],
+  "weaponReturn": [
+    "The armorer took the family rifle down from the wall and gave it to {name}. The tag with the family name was still on it.",
+    "The family rifle is back with {name}. The armorer had kept it oiled the whole time. \"Told you I would,\" he said.",
+    "{name} signed for the family rifle at the armory. The bolt moves as smoothly as ever."
   ]
 }
