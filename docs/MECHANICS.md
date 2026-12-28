@@ -1257,3 +1257,7 @@ Hráč dřív po odeslání viděl jen místní náhled, který po zavření kar
 
 ## 2026-12-28 · Raid: kdo je venku, není zároveň doma (NASAZENO, oprava chyby)
 Když vyrazí obě strany, engine počítal raidery i jako obránce vlastního zákopu: voják padl „na hlídce“ a zároveň v cizím zákopu (16–20 deníků za noc při 283 raiderech). Nově `away` v `engine/battle.js` raidery z obránců vynechá. Ztráty se nemění (3 běhy: před 161/152, 135/170, 145/152; po 156/152, 143/179, 149/147).
+
+## 2026-12-28 · „I don't want to raid“ není přihláška (NASAZENO, pokyn uživatele, Discord)
+- Dřív stačilo v komentáři slovo RAID, takže se přihlásil i ten, kdo psal, že nechce, nebo se jen ptal na příští raid. Nově `engine/refuse.js` (`refusal`): odmítnutí („don't want to“, „no raid for me“, „not going“, „raid? no thanks“) ani otázka („when is the next raid?“) voják nepřihlásí. „Can't wait to raid“, „don't want to miss the raid“ a „RAID, I don't care if I die“ přihláška jsou.
+- Kdo už na seznamu je a napíše, že nechce, je z něj odebrán (`leaveRaid`) a bot mu to potvrdí. Stejné rozpoznání platí i pro WIRE a DEFEND (tam jen nepřihlásí).

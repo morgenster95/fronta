@@ -1,3 +1,4 @@
+import { refusal } from './refuse.js';
 import { addEntry } from './soldier.js';
 // Wiring party (theme.battle.wiring): noční oprava drátu dobrovolníky obou stran.
 // Otevře ji zveřejněný post s `wiring: true` (ingest/publish.mjs → openWiring); přihláška = komentář s heslem (WIRE) pod tím postem;
@@ -25,7 +26,7 @@ export function wiringMedia(state, mediaId) {
 export function wiringKeyword(state, theme, comment) {
   const cfg = W(theme), o = state.wiring?.open;
   if (!cfg || !o || !wiringMedia(state, comment.mediaId)) return false;
-  return new RegExp(`\\b${cfg.keyword || 'WIRE'}\\b`, 'i').test(comment.text || '');
+  return !refusal(comment.text, cfg.keyword || 'WIRE') && new RegExp(`\\b${cfg.keyword || 'WIRE'}\\b`, 'i').test(comment.text || '');
 }
 
 // Nezvěstný, který se přihlásí na wiring party, se vrátí do zákopu (hráč je zjevně „tady“; jinak by na mapě chyběl,

@@ -461,6 +461,8 @@ async function main() {
           notEnlisted: `@${res.handle}, you need a soldier first. Comment ${theme.factions.map((f) => f.keyword).join(' or ')} to enlist, then RAID again.`,
           defendSide: `@${res.handle}, tonight your side holds the trench. Comment DEFEND to take a post on the parapet.`,
           wounded: `@${res.handle}, your soldier is wounded and stays with the medics tonight. Only fit men go over.`,
+          left: `@${res.handle}, understood. Your soldier is off the raid list and stays in the trench tonight.`,
+          notIn: null,
           pilot: `@${res.handle}, pilots fly, they don't crawl. Your plane needs you tomorrow.`,
           fallen: null, already: null, closed: null, captured: null,
         }[res.reason];

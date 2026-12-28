@@ -21,7 +21,7 @@ import { findCard } from './cards.js';
 import { ensureTanks, fillCrews, tanksPublic } from './tank.js';
 import { resolvePilotCall, autoPilot, pilotFire, pilotShoots, pilotSortie, pilotsPublic } from './pilots.js';
 import { wiringKeyword, joinWiring } from './wiring.js';
-import { raidCall, joinRaid, defendCall, joinDefend, raidOut } from './nightraid.js';
+import { raidCall, raidRefuse, leaveRaid, joinRaid, defendCall, joinDefend, raidOut } from './nightraid.js';
 import { stanceMult } from './stance.js';
 import { digCall, joinDig, craters, inCrater } from './mine.js';
 import { gasCall, gasWord, joinGas, gasPublic } from './gas.js';
@@ -190,6 +190,7 @@ export function applyComment(state, comment, theme, story, map) {
     if (!existing) return { type: 'defend', handle, soldier: { handle }, reason: 'notEnlisted' };
     return { type: 'defend', handle, soldier: existing, reason: joinDefend(state, existing) };
   }
+  if (existing && raidRefuse(state, theme, comment)) return { type: 'nightRaid', handle, soldier: existing, reason: leaveRaid(state, existing) }; // 28. 12.: „I don't want to raid“ = zůstane v zákopu
   if (raidCall(state, theme, comment) && (existing || parsed?.type !== 'enlist')) { // nováček s heslem strany nejdřív narukuje
     if (!existing) return { type: 'nightRaid', handle, soldier: { handle }, reason: 'notEnlisted' };
     return { type: 'nightRaid', handle, soldier: existing, reason: joinRaid(state, existing) };

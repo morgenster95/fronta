@@ -1465,6 +1465,17 @@ test('noční raid: RAID pod postem přihlásí vojáka, příští boj raideři
   for (const x of s.soldiers) for (const [, t] of x.record) assert.doesNotMatch(t, /\{\w+\}|undefined/);
 });
 
+test('raid: „I don\'t want to raid“ ani otázka není přihláška, odmítnutí přihlášeného odhlásí (28. 12.)', async () => {
+  const { refusal } = await import('./refuse.js'); const R = await import('./nightraid.js');
+  for (const t of ["I don't want to go on the raid", 'i dont want to raid', 'I don’t wanna raid tonight', "No raid for me, I'm a medic", 'not going on the raid', 'raid? no thanks', "I'm not raiding", 'Raid is not for me', "can't raid tonight", 'I will not raid']) assert.equal(refusal(t, 'RAID'), 'refuse', t);
+  for (const t of ['When is the next raid?', 'that raid yesterday was brutal', 'how does the raid work']) assert.equal(refusal(t, 'RAID'), 'talk', t);
+  for (const t of ['RAID', 'RAAAID 🔪', "I'm in, raid!", "Raid, I don't care if I die", "can't wait to raid", "I don't want to miss the raid", 'why not, raid', 'Raid again, last one was great', 'No fear, RAID', "Let's raid them", 'raid no matter what', 'Hegemony raid']) assert.equal(refusal(t, 'RAID'), null, t);
+  const s = emptyState(theme); enlist(s, 20, 'rf'); s.day = 5; R.openRaid(s, 'mF', 5);
+  const x = s.soldiers[3], c = (id, text) => applyComment(s, { id, userId: x.id, username: x.handle, text, mediaId: 'mF' }, theme, story, map);
+  assert.equal(c('f1', "I don't want to raid").reason, 'notIn'); assert.equal(s.raid.open.ids.length, 0);
+  assert.equal(c('f2', 'RAID').reason, 'ok'); assert.equal(c('f3', 'sorry, I dont want to raid').reason, 'left'); assert.equal(s.raid.open.ids.length, 0);
+});
+
 test('noční raid jednostranný: útočí jen Hegemonie, Concord brání (DEFEND), obránci jsou zasaženi i odražení, deník bez šablon', async () => {
   const R = await import('./nightraid.js');
   const s = emptyState(theme);

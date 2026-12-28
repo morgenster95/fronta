@@ -1,3 +1,4 @@
+import { refusal } from './refuse.js';
 // Noční raid (theme.battle.raid, 18. 11. 2026, uživatel): dobrovolníci obou stran v noci přeběhnou zemi nikoho a vpadnou do nepřátelského zákopu.
 // Otevře ho zveřejněný post s `raid: true` (ingest/publish.mjs → openRaid); přihláška = komentář s heslem (RAID) pod tím postem;
 // vyhodnocení v příštím denním tahu (battleTick, krok 0b): každý raider zkusí zasáhnout jednoho obránce poblíž svého úseku,
@@ -27,7 +28,16 @@ export function raidCall(state, theme, comment) {
   const cfg = RD(theme), o = state.raid?.open;
   if (!cfg || !o || !raidMedia(state, comment.mediaId)) return false;
   const kw = (cfg.keyword || 'RAID').toUpperCase();
+  if (refusal(comment.text, kw)) return false; // „I don't want to raid“ ani „when is the next raid?“ není přihláška (28. 12.)
   return (String(comment.text || '').toUpperCase().match(/[A-Z]+/g) || []).some((w) => w.replace(/(.)\1+/g, '$1') === kw.replace(/(.)\1+/g, '$1'));
+}
+
+// „I don't want to raid“ pod otevřeným postem: kdo už na seznamu je, vrátí se do zákopu
+export const raidRefuse = (state, theme, comment) => !!RD(theme) && !!state.raid?.open && raidMedia(state, comment.mediaId) && refusal(comment.text, RD(theme).keyword || 'RAID') === 'refuse';
+export function leaveRaid(state, s) {
+  const o = state.raid?.open; if (!o) return 'closed';
+  const i = o.ids.indexOf(s.id); if (i < 0) return 'notIn';
+  o.ids.splice(i, 1); return 'left';
 }
 
 // přihláška: ok | already | wounded | fallen | captured | pilot | closed | defendSide (jednostranný útok: tuhle noc útočí druhá strana)
@@ -53,6 +63,7 @@ export function defendCall(state, theme, comment) {
   const cfg = RD(theme)?.defend, o = state.raid?.open;
   if (!cfg || !o || o.attacker == null || !raidMedia(state, comment.mediaId)) return false;
   const kw = (cfg.keyword || 'DEFEND').toUpperCase();
+  if (refusal(comment.text, kw)) return false;
   return (String(comment.text || '').toUpperCase().match(/[A-Z]+/g) || []).some((w) => w.replace(/(.)\1+/g, '$1') === kw.replace(/(.)\1+/g, '$1'));
 }
 
