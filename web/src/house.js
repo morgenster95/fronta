@@ -200,7 +200,7 @@ export function initHouse({ theme, roster, soldiers, show, loadRecord, loadOlder
     const next = F.gens[F.gens.indexOf(g) + 1];
     try {
       const blob = await shareMemorial({
-        life: g, family: F.rec.family, faction: F.faction, theme, spriteUrl: sprite(F.faction, g.archetype), cause: causeText(g.cause),
+        life: g, handle: F.handle, family: F.rec.family, faction: F.faction, theme, spriteUrl: sprite(F.faction, g.archetype), cause: causeText(g.cause),
         heir: next ? { name: next.name, kin: INV[next.relation] || 'kin' } : null,
       });
       const file = new File([blob], `in-memory-${F.handle}-${g.gen}.png`, { type: 'image/png' });

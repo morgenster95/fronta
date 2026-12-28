@@ -4,7 +4,7 @@ import { silentTick, truceTickPhase, truceWord, joinTruce, truceOut, truceFit, t
 import { weaponStories } from './weapon.js';
 import { palsFallen, leaveForSwitch, publicPals, PALS } from './pals.js';
 import { PARTS, partFromText, pickPart } from './parts.js';
-import { promoteTick, leadText } from './ranks.js';
+import { promoteTick, leadText, menOf } from './ranks.js';
 import { showDay } from './day.js';
 import { createSoldier, tickSoldier, heir, selectForStory, addEntry, fallSoldier } from './soldier.js';
 import { dogStories } from './dog.js';
@@ -961,6 +961,7 @@ export function buildPublic(state, theme) {
       s.dog?.breed || '', // plemeno psa (Trench Dog), prázdné = bez psa
     ]),
   };
+  const byUnit = new Map(); for (const s of state.soldiers) if (s.squadOf) (byUnit.get(s.squadOf) || byUnit.set(s.squadOf, []).get(s.squadOf)).push(s);
   const NS = shardCount(state.soldiers.length);
   roster.shards = NS;
   const shards = Array.from({ length: NS }, () => ({}));
@@ -971,6 +972,7 @@ export function buildPublic(state, theme) {
     shards[shardOf(s.handle, NS)][s.handle] = {
       name: s.name,
       unit: s.unit,
+      ...(menOf(s, byUnit).length ? { men: menOf(s, byUnit) } : {}), ...(s.shots ? { shots: [s.shots, s.shotHits || 0, s.shotsFrom] } : {}), // 28. 12.: muži velitele; výstřely a zásahy
       lead: leadText(s), // 11. 12.: „leads the 2nd Squad“ apod.
       sector: s.sector,
       line: s.line,

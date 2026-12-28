@@ -568,6 +568,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
     const cf = R.signaller?.counterFire ? R.signaller.counterFire * share(sigW(theme, near(sigFire[e], X(s), range)), R.signaller.covers, near(targetsOf[e], X(s), range).length) : 0;
     const p = fire * (SL[s.line] ?? 1) * mult(theme, s) * (1 + lead) * (ctx.unsuppressed?.(s) ? 1 : 1 - suppress) * sat * (crowd[f][s.archetype] ?? 1) * (ctx.fireOf?.(s) ?? 1) * tankNear(s, 'fire') * (1 - cf) * (1 + ncoLead(s));
     stats[f].shots++;
+    s.shots = (s.shots || 0) + 1; s.shotsFrom ??= day; // 28. 12. (Discord: „more stats“): výstřely a zásahy na kartě vojáka, bez vlivu na boj
     const rand = round ? rngFor(s.id, `fire${round}`, day) : rngFor(s.id, 'fire', day);
     if (rand() >= p) continue;
     let pool = near(targetsOf[e], X(s), range).filter((t) => !taken.has(t.id));
@@ -608,7 +609,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
     const km = ctx.killOf?.(s) ?? 1; // pozorovatelna: přesnější a smrtelnější zásahy
     if ((sev === 'crit' && kill && rand() < Math.min(1, kill * km)) || (sev === 'heavy' && R.killHeavy && rand() < Math.min(1, R.killHeavy * km))) t.wound.outright = 'shot'; // i těžký zásah může zabít (roles.killHeavy)
     stats[f].hits.fire[s.archetype] = (stats[f].hits.fire[s.archetype] || 0) + 1;
-    s.hits = (s.hits || 0) + 1;
+    s.hits = (s.hits || 0) + 1; s.shotHits = (s.shotHits || 0) + 1;
     s.hitsBy = { ...(s.hitsBy || {}), [sev]: ((s.hitsBy || {})[sev] || 0) + 1 };
     gainXp(theme, s, cfg.xp.gain.hit[sev] * (mates.some((m) => m.archetype === 'officer') ? 1 + R.officer.xp : 1));
     const by = ` Shot by ${s.name} of the ${short(theme, f)} (@${s.handle}).`;

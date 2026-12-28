@@ -229,7 +229,7 @@ export async function shareCard({ s, rec, theme, tex }) {
 
 // Pamětní karta padlého do Instagram story (1080×1920): šedý portrét, dny na frontě, příčina smrti, kdo z rodu bojuje dál.
 // life = záznam generace (engine/soldier.js lifeRecord), heir = { name, kin } nebo null, spriteUrl = PNG spritu (south)
-export async function shareMemorial({ life, family, faction, heir, theme, spriteUrl, cause }) {
+export async function shareMemorial({ life, handle = '', family, faction, heir, theme, spriteUrl, cause }) {
   await document.fonts.load("40px 'Silkscreen'");
   await document.fonts.load("40px 'VT323'");
   const fcol = faction === 0 ? PAL.grey : PAL.khaki;
@@ -283,6 +283,16 @@ export async function shareMemorial({ life, family, faction, heir, theme, sprite
   const ctx = c.getContext('2d');
   ctx.imageSmoothingEnabled = false;
   ctx.drawImage(px, 0, 0, W, H);
+
+  // medaile a čísla padlého (28. 12., Discord: „deceased share cards include previous medals“)
+  const meds = [];
+  for (const m of medalList(theme, life.medals || [], faction, null, handle).slice(0, 4)) { try { meds.push({ m, im: await loadImg(`/assets/medals/${m.img}.png`) }); } catch {} }
+  if (meds.length) {
+    const M = meds.length > 3 ? 6 : meds.length > 2 ? 8 : 9, mw = 15 * M, mh = 23 * M, x0 = 64, y0 = 330;
+    text(ctx, 'MEDALS', x0 + mw / 2, y0 - 40, 26, PAL.bone);
+    meds.forEach(({ m, im }, i) => { const cy = y0 + i * (mh + 50); ctx.drawImage(im, x0, cy, mw, mh); text(ctx, m.label.toUpperCase(), x0 + mw / 2, cy + mh + 8, 20, PAL.bone); });
+  }
+  [['KILLS', life.kills || 0], ['WOUNDS', life.wounds || 0], ...(life.treated ? [['TREATED', life.treated]] : life.raids ? [['RAIDS', life.raids]] : [])].forEach(([lab, v], i) => { const x = W - 140, cy = 330 + i * 150; text(ctx, lab, x, cy, 26, PAL.bone); text(ctx, String(v), x, cy + 36, 60, PAL.gold); });
 
   text(ctx, 'IN MEMORY', W / 2, 60, 52, PAL.bone);
   text(ctx, `HOUSE OF ${family.toUpperCase()}`, W / 2, 130, 34, fcol);

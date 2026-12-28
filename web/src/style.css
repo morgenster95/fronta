@@ -661,3 +661,7 @@ body.cem-open #bar{z-index:22}
 
 .pals-backbtn { margin: 0 0 6px; }
 #card-pals.on { border-color: #d98f3f; }
+
+/* 28. 12.: družstvo na kartě */
+.squad-pals { display: flex; align-items: center; gap: 8px; } .squad-pals b { font-weight: 400; }
+.squad-men summary { cursor: pointer; } .squad-men a { line-height: 1.6; }

@@ -1248,3 +1248,9 @@ Hráč dřív po odeslání viděl jen místní náhled, který po zavření kar
 
 ## 2026-12-27 · Přesun ke kamarádovi: pravdivý zápis, když je vedle plno (NASAZENO)
 - Kontrola 50 přesunů od Day 42: 24 stojí do 40 px od kamaráda; u dalších bylo okolí plné hráčů s účtem (ty hra bez ptaní nepřesouvá), a tak dostali nejbližší místo dál. Deník přesto psal „beside“. Nad 70 px teď píše, že místa vedle byla plná a voják dostal nejbližší možné. Pravidla přesunu se nemění.
+
+## 2026-12-28 · Nápady z Discordu: karta vojáka (NASAZENO, bez vlivu na boj)
+- **Družstvo hráčů (Pals) na kartě:** každý vidí znak, název a jestli je voják velitel nebo člen (#ideas-board „squad leaders show they lead squads“).
+- **Muži velitele:** Lance Corporal a Corporal mají na kartě rozbalovací seznam svého družstva, Sergeant velitele družstev čety (`menOf` v `engine/ranks.js`, pole `men` ve shardu).
+- **Výstřely a zásahy:** `s.shots`, `s.shotHits`, `s.shotsFrom` se počítají od novin Day 49; nástupce začíná od nuly. Starší výstřely se nedopočítávají, karta proto píše, od kterého dne se počítá.
+- **Pamětní karta padlého** (sdílení z House): medaile, zabití, zranění, ošetření / raidy té generace.

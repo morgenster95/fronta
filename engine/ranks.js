@@ -127,6 +127,14 @@ export function promoteTick(state, theme, story, day, today = null) {
   return n;
 }
 
+// muži velitele pro jeho kartu (28. 12., Discord: „no idea who is under me“): Lance Corporal a Corporal své družstvo, Sergeant velitele družstev čety.
+// byUnit = Map klíč squadOf → vojáci (předpočítaná v buildRoster); vrací handle
+export function menOf(s, byUnit) {
+  if (!s.squadOf || !s.rank || s.rank > SGT || s.status === 'fallen') return [];
+  const list = (byUnit.get(s.squadOf) || []).filter((o) => o !== s && o.status !== 'fallen');
+  return list.filter((o) => (s.rank === SGT ? o.rank === LC || o.rank === CPL : o.squad === s.squad)).sort((a, b) => (b.rank || 0) - (a.rank || 0)).map((o) => o.handle);
+}
+
 // popis pro kartu vojáka
 export function leadText(s) {
   if (!s.squadOf || !s.rank || s.rank >= LT) return null;

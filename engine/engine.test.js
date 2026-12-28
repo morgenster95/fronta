@@ -2289,3 +2289,12 @@ test('noční raid na mapě: přihlášení jsou hned v roster.raidOut, ranění
   s.raid.open = null;
   assert.equal(pub(s, theme).roster.raidOut, undefined);
 });
+
+test('muži velitele na kartě (28. 12.): corporal své družstvo, sergeant velitele družstev, vojín nic', async () => {
+  const { menOf } = await import('./ranks.js');
+  const mk = (handle, rank, squad, status = 'active') => ({ handle, rank, squad, status, squadOf: '0|A' });
+  const l = [mk('c', 2, 0), mk('a', 0, 0), mk('b', 0, 1), mk('lc', 1, 1), mk('s', 3, 2), mk('dead', 0, 0, 'fallen')], by = new Map([['0|A', l]]);
+  assert.deepEqual(menOf(l[0], by), ['a']);
+  assert.deepEqual(menOf(l[4], by), ['c', 'lc']);
+  assert.deepEqual(menOf(l[1], by), []);
+});

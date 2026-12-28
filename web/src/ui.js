@@ -2,7 +2,7 @@
 import { drawWeapon } from './weapon-art.js';
 import { drawTierFrame, FRAME_M, FRAME_MONTHS } from './patron-frame.js';
 import { shardOf } from '../../engine/roster.js';
-import { palsMode, setPalsLive, openPals } from './pals-ui.js';
+import { palsMode, setPalsLive, openPals, badgeHtml } from './pals-ui.js';
 import { startClaim, sendPals, sendTransfer, sendMove, sendTankWish, sendLetter, sendSignup, sendStance, signInAsOwner, myAccount, signOutHere, signInHere, warmAuth } from './claim.js';
 import { shareCard } from './share.js';
 import { paperTexture, tornClip } from './paper.js';
@@ -410,6 +410,7 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
     $('card-move').hidden = true;
     $('card-tank').hidden = true;
     $('card-pals').hidden = true;
+    $('card-squad').hidden = $('card-squad-t').hidden = true; $('card-squad').innerHTML = '';
     $('card-pals-box').hidden = true; $('card-pals-box').innerHTML = '';
     $('card-transfer-box').hidden = true;
     $('card-transfer-box').innerHTML = '';
@@ -428,6 +429,14 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
     drawPortrait(s, rec.frame); // rámeček patrona je ve shardu (načte se s kartou)
     $('card-tank').textContent = tankWished(s, rec) ? '\u2715 Cancel tank request' : 'Request a tank seat';
     $('card-unit').textContent = rec.lead ? `${rec.unit} · ${rec.lead}` : rec.unit; // 11. 12.: „leads the 2nd Squad“
+    { // 28. 12. (Discord): družstvo hráčů se znakem a rolí na kartě každého, u velitelů seznam jejich mužů
+      const pq = theme.pals?.enabled && s.status !== 4 ? (roster.pals || []).find((z) => (z.members || []).includes(s.handle)) : null, D = $('card-squad'), men = (rec.men || []).map((h) => byHandle.get(h)).filter(Boolean);
+      const ST = ['', 'wounded', 'missing', 'captured'];
+      D.innerHTML = (pq ? `<span class="squad-pals">${badgeHtml(pq.emblem, 28)}<span><b>${esc(pq.name)}</b> \u00b7 ${pq.leader === s.handle ? 'Pals leader' : 'Pals member'}</span></span>` : '') +
+        (men.length ? `<details class="squad-men"><summary>${s.rank === 3 ? 'Squad leaders under this sergeant' : s.rank === 2 ? 'Soldiers under this corporal' : 'Soldiers in the same platoon squad'} (${men.length})</summary>${men.map((o) => `<a href="?s=${encodeURIComponent(o.handle)}" data-h="${esc(o.handle)}">${esc(o.name)}</a>${o.status ? ` <span class="muted">${ST[o.status] || ''}</span>` : ''}`).join('<br>')}</details>` : '');
+      D.hidden = $('card-squad-t').hidden = !D.innerHTML;
+      for (const a of D.querySelectorAll('a[data-h]')) a.onclick = (e) => { e.preventDefault(); const o = byHandle.get(a.dataset.h); if (o) openSoldier(o); };
+    }
     $('card-sector').textContent = `${rec.sector} · ${theme.lines[rec.line] ?? rec.line}`;
     $('card-enlisted').textContent = dayLabel(rec.enlisted);
     const fam = [];
@@ -454,6 +463,7 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
       fam.push(`\u2605 Experience: <b>${esc(rec.level)}</b> \u00b7 ${rec.xp || 0} XP${nx ? ` (next: ${esc(nx.name)} at ${nx.xp})` : ' (top rank)'}<canvas class="xpbar" width="92" height="9" data-f="${frac}"></canvas>`);
     }
     if (rec.kills > 0) fam.push(`\u2316 Kills: <b>${rec.kills}</b> (enemy soldiers shot in this life, same count as the KILLS board)`);
+    if (rec.shots) fam.push(`Shots fired: <b>${rec.shots[0]}</b> \u00b7 on target: <b>${rec.shots[1]}</b> (counted from ${dayLabel(Math.max(rec.shots[2], rec.enlisted))})`);
     for (const m of s.medals || []) {
       if (m.startsWith('hero:')) {
         const v = (roster.victories || []).find((x) => x.id === m.slice(5));
