@@ -1,0 +1,13 @@
+{
+ "seconds": 26,
+ "auto": true,
+ "drums": ["cta", [], "cta"],
+ "lines": [
+  [0.4, "Patrons keep this front alive.", "hook"],
+  [0.3, "War Bonds. A ribbon on your soldier, and your name in the Gazette.", "bonds"],
+  [0.3, "Field Post. A trench dog with its own name. It stays with your family.", "post"],
+  [0.3, "Officers' Mess. A gold star over your soldier. You can find it from far away.", "mess"],
+  [0.3, "No advantage. Only honour.", "fair"],
+  [0.3, "Join the patrons.", "cta"]
+ ]
+}

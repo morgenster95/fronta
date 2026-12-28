@@ -948,7 +948,7 @@ async function boot() {
 
     starLayer.clear();
     if (starred.length) {
-      const k = 1 / z, r = 7 * k;
+      const k = 1 / z, r = (window.__starR ?? 7) * k; // __starR: jen reel (větší hvězda ve videu)
       for (const q of starred) {
         if (q.status === 2 || (q.sprite && q.sprite.visible === false) || q.x < view.x0 - 20 || q.x > view.x1 + 20 || q.y < view.y0 - 60 || q.y > view.y1 + 20) continue;
         const bob = Math.sin(now / 400 + q.x) * 1.5 * k;

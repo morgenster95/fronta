@@ -724,6 +724,14 @@ export function startReel({ name, app, cam, life, map, theme, soldiers, ui, tick
       window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
     });
   }
+  if (name === 'patrons') {
+    // konec výběru PATRONS (28. 12.): stužka, pes, hvězda na skutečné frontě (reel-patrons.js)
+    return import('./reel-patrons.js').then(async ({ startPatronsReel }) => {
+      await startPatronsReel({ cam, map, soldiers });
+      const frame = window.__reel.frame;
+      window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
+    });
+  }
   if (name === 'dogs') {
     // novinka Trench Dogs (21. 11.): příchod psa, plemena, psi patronů ve hře, deník, rod, Patreon od Field Post (reel-dogs.js, cine-dogs.js)
     return import('./reel-dogs.js').then(async ({ startDogsReel }) => {

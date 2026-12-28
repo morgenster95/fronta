@@ -36,7 +36,7 @@ export const SETS = {
     ['map_hawkenram', 'HONOUR ONLY', `<div class="med"><img src="${as('medals/war-bonds.png')}"><img src="${as('medals/field-post.png')}"><img src="${as('medals/officers-mess.png')}"></div>`, `A ribbon never makes a soldier shoot straighter or live longer.<br><br>Everyone plays the same game.`],
     ['map_f1', 'WAR BONDS', `<div class="med one"><img src="${as('medals/war-bonds.png')}"></div><div class="price">$4 A MONTH</div>`, `A ribbon on your soldier's card.<br><br>Your name in the next Gazette and a line in the diary.<br><br>The ribbon stays, even if you stop.`],
     ['map_f1', 'FIELD POST', `${shot('pat_dominicanknght', 275, 500, 185, 1.35)}<div class="price">$6 A MONTH</div>`, `A trench dog with its own name, and dog stories in the diary.<br><br>Behind the scenes posts.<br><br>Everything in War Bonds.`],
-    ['map_f0', "OFFICERS' MESS", `${shot('pat_mszertao', 245, 418, 225, 1.35)}<div class="price">$10 A MONTH</div>`, `A gold star over your soldier. You can find it even from far away.<br><br>Everything in Field Post and War Bonds: dog, ribbon, thanks.`],
+    ['map_f0', "OFFICERS' MESS", `${shot('pat_star', 270, 488, 215, 1.1)}<div class="price">$10 A MONTH</div>`, `A gold star over your soldier. You can find it even from far away.<br><br>Everything in Field Post and War Bonds: dog, ribbon, thanks.`],
     ['map_dominicanknght', 'HOW TO JOIN', `<div class="med"><img src="${as('medals/war-bonds.png')}"><img src="${as('medals/field-post.png')}"><img src="${as('medals/officers-mess.png')}"></div>`, steps(`Open ${g('patreon.com/cw/MudandIron')}`, 'Pick your tier', `Send us your ${g('Instagram handle')} in a Patreon message`) + `<br>Your soldier gets it within a day.`],
   ]],
   discord: ['DISCORD', [
@@ -57,7 +57,7 @@ const CSS = `*{box-sizing:border-box;margin:0}body{width:540px;height:960px;over
 h1{background:#1c1a17cc;padding:6px 16px 10px;font:400 39px/1.12 Silkscreen;color:#f0e6cf;letter-spacing:.02em;text-shadow:3px 3px 0 #1c1a17,-1px -1px 0 #1c1a17,3px 0 0 #1c1a17,0 3px 0 #1c1a17}
 .t{text-wrap:balance;width:480px;background:#1c1a17ee;border:2px solid #524a3f;border-left:0;border-right:0;padding:16px 18px;text-align:center}.t b,li b{font-weight:400;color:#f0a24a}
 .ui{position:relative;width:460px;overflow:hidden;border:3px solid #c9a35a;background:#1c1a17;flex:none}.ui img{position:absolute;left:0;image-rendering:pixelated}.ui i{position:absolute;border:4px solid #ffcf5a;box-shadow:0 0 0 3px #1c1a17}
-.ui.tree{width:340px;height:300px}.ui.tree img{width:334px;top:auto;bottom:-42px}.solo{background:#1c1a17dd;border:3px solid #c9a35a;padding:6px 30px 12px}
+.ui.tree{width:276px;height:308px}.ui.tree img{width:270px;top:auto;bottom:-36px}.solo{background:#1c1a17dd;border:3px solid #c9a35a;padding:6px 30px 12px}
 ol{text-align:left;padding-left:34px}li{margin:7px 0}li::marker{color:#f0a24a}
 .duo{display:flex;gap:40px}.duo div{background:#1c1a17dd;border:3px solid #c9a35a;padding:6px 16px 10px;width:200px}.spr{image-rendering:pixelated;display:block;margin:auto}.duo u{text-decoration:none;font:22px Silkscreen;color:#f0a24a}
 .med{display:flex;gap:18px;align-items:center;background:#1c1a17dd;border:3px solid #c9a35a;padding:16px 26px}.med img{height:112px;image-rendering:pixelated}.med.one img{height:140px}
