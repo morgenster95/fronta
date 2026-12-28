@@ -1,0 +1,106 @@
+{
+ "seconds": 51.5,
+ "voice": "en-GB-RyanNeural",
+ "lines": [
+  [
+   0.5,
+   1.87,
+   "This soldier is about to shoot his friend.",
+   "hook"
+  ],
+  [
+   2.62,
+   1.27,
+   "All he sees is a helmet.",
+   "sees"
+  ],
+  [
+   4.14,
+   2.09,
+   "Three nights ago, the guns went quiet.",
+   "back"
+  ],
+  [
+   6.48,
+   3.05,
+   "Karel left his rifle behind, and walked out into the snow.",
+   "walk"
+  ],
+  [
+   9.78,
+   4.88,
+   "Teodor was standing by a lantern. They shared one hot mug, until it was empty.",
+   "mug"
+  ],
+  [
+   14.91,
+   5.02,
+   "The next day, they played cards. The rules changed every time Karel was winning.",
+   "cards"
+  ],
+  [
+   20.18,
+   5.37,
+   "On the last day, Teodor gave him dry socks. Karel gave him the last of his tobacco.",
+   "gift"
+  ],
+  [
+   25.8,
+   1.63,
+   "They finished the last grave together.",
+   "grave"
+  ],
+  [
+   27.68,
+   4.25,
+   "Teodor walked back, and turned around once. Someone was waving.",
+   "wave"
+  ],
+  [
+   32.18,
+   0.5,
+   "~0.5"
+  ],
+  [
+   32.93,
+   2.99,
+   "The next day, a helmet rose behind the enemy sandbags.",
+   "helmet"
+  ],
+  [
+   36.17,
+   1.16,
+   "Karel fired once.",
+   "fire"
+  ],
+  [
+   37.58,
+   1.1,
+   "~1.1"
+  ],
+  [
+   38.93,
+   0.72,
+   "It was Teodor.",
+   "name"
+  ],
+  [
+   39.9,
+   1.76,
+   "The next of his family took his place.",
+   "heir"
+  ],
+  [
+   41.91,
+   3.09,
+   "Both are real players. Nobody planned this.",
+   "real"
+  ],
+  [
+   45.25,
+   2.75,
+   "Comment Hegemony or Concord, and your soldier joins them.",
+   "cta"
+  ]
+ ]
+}
