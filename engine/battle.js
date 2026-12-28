@@ -403,46 +403,53 @@ export function battleTick(state, theme, story, day, ctx = {}) {
       // granát (28. 12., uživatel): část raiderů ho hodí do zákopu, než vpadne; vlastní losy, šance na výhru souboje se nemění
       const GR = RC.grenade, gr = rngFor(theme.id, s.id, 'raidNade', day), nade = !!GR && !repelled && !!story.nightRaidGrenadeKill?.length && gr() < GR.share * (GR.roles?.[s.archetype] ?? 1);
       if (nade) r.nades = (r.nades || 0) + 1;
+      let bombed = 0;
+      if (nade && gr() < GR.hit) { // útok navíc před vpádem: nejdřív ten, vedle koho dopadl, pak s šancí splash další poblíž
+        const free = defenders.filter((x) => !hitByRaid.has(x.id)), t0 = free[Math.floor(gr() * free.length)];
+        const near2 = t0 && gr() < GR.splash ? free.filter((x) => x !== t0 && Math.abs(X(x) - X(t0)) <= GR.radius).sort((a, b) => Math.abs(X(a) - X(t0)) - Math.abs(X(b) - X(t0)) || (a.id < b.id ? -1 : 1))[0] : null;
+        for (const t of [t0, near2]) {
+          if (!t) continue;
+          const q = gr(), SV = t === t0 ? GR.severity : GR.splashSeverity, sev = t.wound ? 'crit' : q < SV.light ? 'light' : q < SV.light + SV.heavy ? 'heavy' : 'crit';
+          hitByRaid.add(t.id); raidHits[e]++; bombed++;
+          wound(t, sev, { by: { handle: s.handle, name: s.name, role: s.archetype, faction: f }, raid: true, nade: true });
+          const dies = (sev === 'crit' && gr() < (RC.kill ?? 0.8)) || (sev === 'heavy' && gr() < (RC.killHeavy ?? 0.5));
+          if (dies) { t.wound.outright = 'raid'; r.kills++; r.best[s.handle] = (r.best[s.handle] || 0) + 1; } else r.wounded++;
+          stats[f].hits.fire.raider = (stats[f].hits.fire.raider || 0) + 1; s.hits = (s.hits || 0) + 1;
+          ev(s, 'raid', eventEntry(t !== t0 ? (dies ? 'nightRaidGrenadeSecondKill' : 'nightRaidGrenadeSecond') : dies ? 'nightRaidGrenadeKill' : 'nightRaidGrenadeWound', s, day, theme, story, { target: t.name, side: short(theme, e) }, today) + ` (@${t.handle})`);
+          if (!dies) ev(t, 'wounded', eventEntry('nightRaidGrenadeHit', t, day, theme, story, { target: s.name, side: short(theme, f) }, today) + ` (@${s.handle})`);
+        }
+      }
       for (let round = 0; !repelled && round < (RC.rounds || 1) && (round === 0 || won === round); round++) {
       const pool = defenders.filter((x) => !hitByRaid.has(x.id));
       if (pool.length && rand() < pWin) {
         won++;
-        const thrown = nade && round === 0; // první zásah je granátem, další už zblízka
         raidHits[e]++;
         const t = pool[Math.floor(rand() * pool.length)];
         hitByRaid.add(t.id);
         const sev = severity(t, RC.severity, rngFor(theme.id, t.id, 'raidSev', day), false);
         const prev = t.wound;
-        wound(t, prev ? 'crit' : sev, { by: { handle: s.handle, name: s.name, role: s.archetype, faction: f }, raid: true, ...(thrown ? { nade: true } : {}) });
+        wound(t, prev ? 'crit' : sev, { by: { handle: s.handle, name: s.name, role: s.archetype, faction: f }, raid: true });
         const dies = (t.wound.sev === 'crit' && rand() < (RC.kill ?? 0.8)) || (t.wound.sev === 'heavy' && rand() < (RC.killHeavy ?? 0.5));
         if (dies) { t.wound.outright = 'raid'; r.kills++; r.best[s.handle] = (r.best[s.handle] || 0) + 1; if (r.best[s.handle] === 2) nickCands.push({ s, kind: 'raid' }); }
         else r.wounded++;
         stats[f].hits.fire.raider = (stats[f].hits.fire.raider || 0) + 1;
         s.hits = (s.hits || 0) + 1;
-        ev(s, 'raid', eventEntry(thrown ? (dies ? 'nightRaidGrenadeKill' : 'nightRaidGrenadeWound') : round > 0 && story.nightRaidNextKill?.length ? (dies ? 'nightRaidNextKill' : 'nightRaidNextWound') : dies ? 'nightRaidKill' : 'nightRaidWound', s, day, theme, story, { target: t.name, targetHandle: t.handle, side: short(theme, e) }, today) + ` (@${t.handle})`);
-        if (!dies) ev(t, 'wounded', eventEntry(thrown ? 'nightRaidGrenadeHit' : 'nightRaidStabbed', t, day, theme, story, { target: s.name, side: short(theme, f) }, today) + (thrown ? ` (@${s.handle})` : ` Raider: ${s.name} of the ${short(theme, f)} (@${s.handle}).`));
-        const second = thrown && gr() < GR.splash ? defenders.filter((x) => !hitByRaid.has(x.id) && !x.wound && Math.abs(X(x) - X(t)) <= GR.radius).sort((a, b) => Math.abs(X(a) - X(t)) - Math.abs(X(b) - X(t)) || (a.id < b.id ? -1 : 1))[0] : null;
-        if (second) { // střepiny zraní i dalšího obránce poblíž (nezabijí)
-          hitByRaid.add(second.id); raidHits[e]++;
-          wound(second, gr() < GR.severity.light ? 'light' : 'heavy', { by: { handle: s.handle, name: s.name, role: s.archetype, faction: f }, raid: true, nade: true });
-          r.wounded++; s.hits = (s.hits || 0) + 1; stats[f].hits.fire.raider++;
-          ev(s, 'raid', eventEntry('nightRaidGrenadeSecond', s, day, theme, story, { target: second.name, side: short(theme, e) }, today) + ` (@${second.handle})`);
-          ev(second, 'wounded', eventEntry('nightRaidGrenadeHit', second, day, theme, story, { target: s.name, side: short(theme, f) }, today) + ` (@${s.handle})`);
-        }
+        ev(s, 'raid', eventEntry((round > 0 || bombed) && story.nightRaidNextKill?.length ? (dies ? 'nightRaidNextKill' : 'nightRaidNextWound') : dies ? 'nightRaidKill' : 'nightRaidWound', s, day, theme, story, { target: t.name, targetHandle: t.handle, side: short(theme, e) }, today) + ` (@${t.handle})`);
+        if (!dies) ev(t, 'wounded', eventEntry('nightRaidStabbed', t, day, theme, story, { target: s.name, side: short(theme, f) }, today) + ` Raider: ${s.name} of the ${short(theme, f)} (@${s.handle}).`);
       } else if (round === 0) r.empty++;
       }
       // cesta zpátky: světlice, kulomet, drát
       const pHurt = Math.min(RC.maxHurt ?? 0.6, ((RC.hurt ?? 0.25) + (RC.hurtPerMG || 0) * mgs) * (RR.hurt ?? 1) * (raidLed[f] ? 1 - (cfg.ranks?.raidLead || 0) : 1) * (cover && !cover.dead ? TR.hurt : 1)); // zničený tank už cestu zpět nekryje
       const rr = rngFor(theme.id, s.id, 'raidBack', day);
       if (!repelled && rr() < pHurt) {
-        if (!won) ev(s, 'raid', eventEntry(nade ? 'nightRaidGrenadeMiss' : 'nightRaidInside', s, day, theme, story, { side: short(theme, e) }, today)); // co se stalo v zákopu, když raider nikoho nezasáhl (5. 12., hráč)
+        if (!won && !bombed) ev(s, 'raid', eventEntry(nade ? 'nightRaidGrenadeMiss' : 'nightRaidInside', s, day, theme, story, { side: short(theme, e) }, today)); // co se stalo v zákopu, když raider nikoho nezasáhl (5. 12., hráč)
         const sev = severity(s, RC.severity, rngFor(theme.id, s.id, 'raidBackSev', day), false);
         const shooter = defenders.filter((x) => x.archetype === 'machinegunner' || x.archetype === 'rifleman' || x.archetype === 'sniper')[Math.floor(rr() * Math.max(1, defenders.length))] || null;
         wound(s, sev, { raid: true, back: true, ...(shooter ? { by: { handle: shooter.handle, name: shooter.name, role: shooter.archetype, faction: e } } : {}) });
         if ((sev === 'crit' && rr() < (RC.raiderKill ?? 0.6)) || (sev === 'heavy' && rr() < (RC.raiderKillHeavy ?? 0.3))) { s.wound.outright = 'raid'; r.fell++; }
         else r.hurt++;
         if (!s.wound.outright) ev(s, sev === 'light' ? 'hit' : 'wounded', eventEntry('nightRaidHurt', s, day, theme, story, {}, today));
-      } else if (!won && !repelled) ev(s, 'raid', eventEntry(nade ? 'nightRaidGrenadeMiss' : 'nightRaidBack', s, day, theme, story, { side: short(theme, e) }, today)); // vrátil se bez zranění a nikoho nezasáhl: zápis vždy (9. 12., hráč na Discordu: raid v deníku chyběl, dřív jen 50 %)
+      } else if (!won && !bombed && !repelled) ev(s, 'raid', eventEntry(nade ? 'nightRaidGrenadeMiss' : 'nightRaidBack', s, day, theme, story, { side: short(theme, e) }, today)); // vrátil se bez zranění a nikoho nezasáhl: zápis vždy (9. 12., hráč na Discordu: raid v deníku chyběl, dřív jen 50 %)
       // nášivka útočné čety (Storm patch, uživatel 10. 12.): kdo PŘEŽIJE třetí raid; osobní, nástupce si ji musí zasloužit sám
       if (RC.badgeAt && s.raids >= RC.badgeAt && !s.wound?.outright && !(s.medals || []).includes('raider')) {
         s.medals = [...(s.medals || []), 'raider'];

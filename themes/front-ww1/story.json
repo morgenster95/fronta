@@ -4790,6 +4790,10 @@
     "The same grenade also hurt {target}, a few steps away.",
     "{target} was too close to the blast and was hit too."
   ],
+  "nightRaidGrenadeSecondKill": [
+    "The same grenade killed {target}, a few steps away.",
+    "{target} was too close to the blast and died there too."
+  ],
   "nightRaidGrenadeHit": [
     "A grenade came over the parapet at {sector} in the dark. {name} saw it roll across the boards and jumped too late. The raider who threw it was {target} of the {side}.",
     "Something small and heavy landed in the mud at {sector}. {name} had time for one step. The grenade was from {target}, a {side} raider.",

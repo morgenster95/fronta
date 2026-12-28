@@ -11,10 +11,11 @@ Stavy: **NASAZENO** (běží ve hře) · **SCHVÁLENO** (domluveno, zatím nepos
 
 ## 2026-12-28 GRANÁTY V RAIDU (NASAZENO)
 - **Proč:** uživatel: „ověř, že vojáci na raidu vědí, že občas házejí granáty“. Na mapě je raideři házeli, ale výsledek ani deníky s nimi nepočítaly (jen jedna věta).
-- **Jak:** 30 % raiderů (ženista 2×) hodí granát, než vpadne (`theme.battle.raid.grenade`). Šance vyhrát souboj se nemění; vyhraný první souboj je pak zásah granátem a s šancí 35 % střepiny zraní i dalšího obránce do 120 px (nezabijí). Odražený raider nehází.
+- **Jak (upraveno týž den, schválil uživatel: „nemělo by být víc mrtvých?“):** 30 % raiderů (ženista 2×) hodí granát, než vpadne (`theme.battle.raid.grenade`). Je to útok NAVÍC, souboje zblízka zůstávají: 40 % trefí obránce (35 % lehce, 35 % těžce, 30 % kriticky; smrt jako v raidu), s šancí 35 % střepiny zasáhnou i dalšího do 120 px a můžou ho zabít. Odražený raider nehází.
+- První verze (28. 12. odpoledne, žádný raid s ní neproběhl): granát jen nahradil první zásah zblízka, mrtvých nepřibylo.
 - **Texty:** `nightRaidGrenade*` pro raidera, zasaženého i padlého; noviny „N raiders threw grenades.“ Druhý souboj téže noci má vlastní věty (`nightRaidNext*`), aby zápis nezačínal raid znovu.
 - **Obránci** házejí svazky granátů na tank, který jede s raidery (DEFEND 4× častěji).
-- **Simulace** (150 raiderů na stranu): hodí jich 32–53, raněných obránců přibude zhruba 10 za stranu a noc, zabití raiderů se nemění.
+- **Simulace** (150 raiderů na stranu, 4 běhy, bez tanků): hodí jich kolem 50 za stranu; zabití v raidu 113 → 139 za noc, padlí za den 338 → 364.
 
 ## 2026-12-23 (večer) · Revize spritů a další role v příměří · SCHVÁLENO generování, NASAZENÍ ČEKÁ na náhled uživatele
 - Vzor je sprite zepředu. Nová chůze (PixelLab `w2_*`, 69 animací) pro 10 rolí, starší chůze důstojníka, odstřelovače a kaplana převedena do barev herního spritu (`tools/import-roles.py`). Odstřelovač a spojka Concordu bez červeného kříže (`tools/fix-red-cross.py`).

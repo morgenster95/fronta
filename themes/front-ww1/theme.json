@@ -918,7 +918,7 @@
       "raiderKillHeavy": 0.5,
       "xp": 4,
       "badgeAt": 3,
-      "grenade": {"_": "28. 12. (uživatel): raider občas hodí do zákopu granát, než vpadne. share = podíl raiderů s granátem (roles = násobek podle role); vyhraný první souboj je pak zásah granátem a s šancí splash zraní i dalšího obránce do radius px (nezabije). Šance vyhrát se nemění.", "share": 0.3, "roles": {"sapper": 2}, "splash": 0.35, "radius": 120, "severity": {"light": 0.7, "heavy": 0.3}}, "newsHead": "Night raid",
+      "grenade": {"_": "28. 12. (uživatel): raider občas hodí do zákopu granát, než vpadne. share = podíl raiderů s granátem (roles = násobek podle role); je to útok navíc před soubojem (uživatel: s granáty má být víc mrtvých): hit = šance zásahu, severity = následky, splash = šance, že střepiny zasáhnou i dalšího obránce do radius px (splashSeverity); smrt podle kill/killHeavy. Souboje zblízka se nemění.", "share": 0.3, "roles": {"sapper": 2}, "hit": 0.4, "splash": 0.35, "radius": 120, "severity": {"light": 0.35, "heavy": 0.35}, "splashSeverity": {"light": 0.7, "heavy": 0.25}}, "newsHead": "Night raid",
       "defend": {
         "keyword": "DEFEND",
         "_": "12. 12. (uživatel): jednostranný útok `raid: {attacker: N}`; strana, která se brání, komentuje DEFEND. Přihlášený obránce u úseku raidera ho s šancí `repel` odrazí (domácí zákop = výhoda), odražený raider může být zasažen (`hit`, smrt `kill`/`killHeavy`). Útočník při zásahu zabíjí víc (kill 0,95). Obrana bez komentáře: šance `base` 0,2. Útočník v jednostranném raidu má `attack` +25 % k šanci vyhrát souboj (aby nešel jen na smrt).",
