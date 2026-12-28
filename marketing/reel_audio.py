@@ -620,6 +620,8 @@ def build_story(name="story"):
         music = war_score(dur, cue, hits=("hook", "him", "team", "result", "moral", "cta")) * 1.2 + rain(dur) * 0.15
     elif name in ("roll",):  # akviziční: dlouhý seznam jmen, rytmická válečná hudba
         music = war_score(dur, cue, hits=("hook", "count", "pause", "cta")) * 1.1 + rain(dur) * 0.15
+    elif name == "counting":  # Counting Reel (uživatel 28. 12.: vítr s kroky byl hrozný): naše válečná hudba, která roste s armádou, úder s každým počtem
+        music = war_score(dur, cue, hits=("squad", "platoon", "company", "total", "cta")) * 0.95
     elif name in ("familyrifle", "front44", "christmas"):  # filmový reel o rodové pušce: tichý lament a dron, bez válečných bubnů
         music = lament(dur) * 1.15 + drone(dur) * 0.45 + rain(dur) * 0.03
     elif name in ("drysocks",):  # uživatel 28. 12.: „nějakou dramatickou hudbu“
@@ -762,7 +764,7 @@ def build_story(name="story"):
     beat = 60 / 70
     # bubny: od Hegemonie, ztichnou před půlnocí a po dědicovi se rozjedou ke konci
     t = start
-    while t < dur - 3 and name not in ("drysocks", "ridge", "hill304", "recruit", "raiddef", "front33", "front9", "front10", "front11", "roll", "lone", "growth", "dogs", "trialC", "trialD", "share1", "front12", "front13", "front14", "front15", "cards", "front16", "front17", "front18", "front19", "front20", "war20", "front21", "gas", "doom", "front22", "front23", "front24", "front25", "front26", "front27", "storm", "storm2", "house", "leaders", "wire2") and not name.startswith("news"):  # ridge má bubny přímo v hudbě (epic_score)
+    while t < dur - 3 and name not in ("counting", "drysocks", "ridge", "hill304", "recruit", "raiddef", "front33", "front9", "front10", "front11", "roll", "lone", "growth", "dogs", "trialC", "trialD", "share1", "front12", "front13", "front14", "front15", "cards", "front16", "front17", "front18", "front19", "front20", "war20", "front21", "gas", "doom", "front22", "front23", "front24", "front25", "front26", "front27", "storm", "storm2", "house", "leaders", "wire2") and not name.startswith("news"):  # ridge má bubny přímo v hudbě (epic_score)
         quiet = any(a < t < b for a, b in quiet_parts)
         if not quiet:
             strength = 0.3 + 0.7 * min(1, (t - start) / (dur - start - 10))
@@ -803,7 +805,7 @@ def build_story(name="story"):
         elif kind == "end":
             add(fx, drum(1.8), at)
             add(fx, boom(True) * 0.7, at)
-    for at in [] if name == "drysocks" else rng.uniform(4, dur - 2, int(dur * (0.25 if name in ("barrage", "ridge") else 0.7))):
+    for at in [] if name in ("drysocks", "counting") else rng.uniform(4, dur - 2, int(dur * (0.25 if name in ("barrage", "ridge") else 0.7))):
         add(fx, rifle(rng.uniform(3, 6)), at)
     # hlas: lehké teplo + krátká ozvěna zákopu
     vp = os.path.join(REELS, f"_{name}_vo.wav")

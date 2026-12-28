@@ -377,6 +377,9 @@ export function startReel({ name, app, cam, life, map, theme, soldiers, ui, tick
       window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
     });
   }
+  if (name === 'counting') { // Counting Reel (28. 12.): jeden záběr, 1 komentář → celá fronta (reel-counting.js)
+    return import('./reel-counting.js').then(({ startCountingReel }) => startCountingReel({ life }));
+  }
   if (name === 'drysocks') {
     // akviziční filmový reel „Dry socks“ (27. 12.): skutečný příběh dvou hráčů z příměří (reel-drysocks.js, cinema-socks.js)
     return import('./reel-drysocks.js').then(async ({ startDrySocksReel }) => {

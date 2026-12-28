@@ -15,6 +15,7 @@ PY="${PYTHON:-python3}"; command -v "$PY" >/dev/null || PY=python
 T0=$SECONDS; lap() { echo "⏱ $1: $((SECONDS - T0)) s"; T0=$SECONDS; }
 npm run -s data:build
 [ "$NAME" = "ridge" ] && node tools/ridge-reel.mjs   # podklady z aktuálního stavu (vítěz, hrdina, hlas hráče, počty)
+[ "$NAME" = "counting" ] && node tools/counting-data.mjs   # počty stran a věty hlasu z aktuálního stavu
 [ "$NAME" = "rip" ] && node tools/rip-data.mjs   # padlí posledního tahu
 if [[ "$NAME" =~ ^day[0-9]+$ ]] && [ "$NAME" != "day1" ]; then node tools/day-reel.mjs; [ -f "marketing/reels/$NAME.script.json" ] || { echo "stav hry je v jiném dni než $NAME"; exit 1; }; fi   # denní reel z aktuálního stavu
 if grep -q "\"$NAME\": (" marketing/story_vo.py || [ -f "marketing/reels/$NAME.script.json" ]; then "$PY" marketing/story_vo.py "$NAME"; fi

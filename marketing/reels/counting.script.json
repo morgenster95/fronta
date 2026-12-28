@@ -1,0 +1,68 @@
+{
+ "seconds": 19,
+ "auto": true,
+ "drums": [
+  "one",
+  [],
+  "end"
+ ],
+ "_": "Counting Reel (uživatel 28. 12.: kratší, výzva hned, dvě strany, naše titulky a hlas); čísla doplňuje tools/counting-data.mjs",
+ "text": {
+  "join": "*COMMENT*|HEGEMONY OR CONCORD",
+  "one": "*1* COMMENT|*1* SOLDIER",
+  "name": "A *NAME*|AND A *DIARY*",
+  "squad": "*20*|SOLDIERS",
+  "platoon": "*60*|SOLDIERS",
+  "company": "*240*|SOLDIERS",
+  "total": "*2,901*|SOLDIERS",
+  "sides": "*2* ARMIES|*1* FRONT",
+  "cta": "*COMMENT*|HEGEMONY OR CONCORD"
+ },
+ "lines": [
+  [
+   0.15,
+   "Comment Hegemony, or Concord.",
+   "join"
+  ],
+  [
+   2.1,
+   "One comment. One soldier.",
+   "one"
+  ],
+  [
+   4,
+   "With a name, and a diary.",
+   "name"
+  ],
+  [
+   5.8,
+   "Twenty soldiers.",
+   "squad"
+  ],
+  [
+   7.3,
+   "Sixty.",
+   "platoon"
+  ],
+  [
+   8.6,
+   "Two hundred forty.",
+   "company"
+  ],
+  [
+   10.8,
+   "Two thousand nine hundred one.",
+   "total"
+  ],
+  [
+   13.6,
+   "Two armies. One front.",
+   "sides"
+  ],
+  [
+   15.6,
+   "Which side are you on?",
+   "cta"
+  ]
+ ]
+}
