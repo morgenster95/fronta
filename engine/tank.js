@@ -42,6 +42,7 @@ export function tankDay(state, theme, ctx, night = null) { // night = Map(id tan
   const C = ensureTanks(state, theme, ctx.day);
   const out = { news: [], felled: [] };
   if (!C) return out;
+  const base = ctx.entry; ctx = { ...ctx, entry: (k, s, v, c) => base(k, s, v, { night: !!night, ...c }) }; // 28. 12.: v noci žádné „do večera“ ani „za soumraku“ (engine/agree.js)
   const { day } = ctx;
   const usedLanes = theme.factions.map(() => new Set()); // nájezdové uzly obsazené dnes (každá strana zvlášť)
   const touched = new Set(); // kdo už dnes s některým tankem něco měl (hodič, oběť, svědek): druhý tank ho nebere
@@ -103,7 +104,7 @@ export function tankDay(state, theme, ctx, night = null) { // night = Map(id tan
       touched.add(s.id);
       const crush = close && rand() < C.crushShare;
       if (crush) crushedN++;
-      ctx.wound(s, 'crit', { by: { tank: t.name, tankKind: t.kind, faction: t.f }, outright: 'tank', crush });
+      ctx.wound(s, 'crit', { by: { tank: t.name, tankKind: t.kind, faction: t.f }, outright: 'tank', crush, tankC: { night: !!N } });
       S.kills++; if (crush) S.crush++;
       t.kills = (t.kills || 0) + 1;
     }
@@ -146,7 +147,7 @@ export function tankDay(state, theme, ctx, night = null) { // night = Map(id tan
     }
     if (rand() < K.pShell * (N?.shell ?? 1)) hits.push({ src: 'shell', dmg: between(rand, K.shellMin, K.shellMax) });
     if (rand() < K.pStuck) hits.push({ src: 'mud', dmg: K.stuckDmg });
-    const duel = state.tanks.some((o) => o.f === e && o.st === 'active');
+    const rival = state.tanks.find((o) => o.f === e && o.st === 'active' && aliveInTank(state, o).length), duel = !!rival; // tank bez osádky stojí v parku a střílet nemůže
     if (duel && !N && rand() < K.pTank) hits.push({ src: 'tank', dmg: between(rand, K.tankMin, K.tankMax) });
     // zásahy dne v náhodném pořadí; poslední, který srazí integritu na 0, tank zničí
     const order = shuffle(hits, rand);
@@ -157,6 +158,10 @@ export function tankDay(state, theme, ctx, night = null) { // night = Map(id tan
       if (t.age <= K.immuneDays && t.I < 10) t.I = 10;
       if (h.s && t.I > 0) { const text = ctx.entry('tankThrowHit', h.s, { target: t.name }); if (text) ctx.ev(h.s, 'tank', text); }
       if (t.I <= 0) { dead = h; break; }
+    }
+    if (order.slice(0, dead ? order.indexOf(dead) + 1 : undefined).some((h) => h.src === 'tank')) { // souboj mají v deníku obě osádky
+      const m = aliveInTank(state, rival)[0], text = m && ctx.entry('tankCrewDuelBy', m, { target: rival.name, foe: t.name, side: ctx.short(t.f) });
+      if (text) ctx.ev(m, 'tank', text);
     }
     if (dead) { // kdo hodil a trefil, ale tank už hořel dřív (zásahy po zničení se nepočítají)
       for (const h of order.slice(order.indexOf(dead) + 1).filter((x) => x.s)) {
@@ -187,20 +192,19 @@ export function tankDay(state, theme, ctx, night = null) { // night = Map(id tan
     if (!N) seen(friends, 'tankWitnessOwn', C.witnessMax);
     if (!N) seen(foes, 'tankWitnessEnemy', C.witnessMax);
     // posádka: zápis dne (podle místa v tanku); když tank zničili, osud každého z posádky
-    const fate = C.crewFate[t.kind];
+    const fate = C.crewFate[t.kind]; let survivors = null;
     if (dead) {
-      const out2 = [], lost = [];
-      for (const { s } of crew) {
-        const r = rand();
-        if (r < fate.killed) { ctx.wound(s, 'crit', { by: { tank: t.name, tankKind: t.kind, faction: e }, outright: 'tank', crew: true }); lost.push(s); continue; } // zápis dá smrt (battle.js: tankCrewKilled)
-        const hurt = r < fate.killed + fate.wounded;
-        if (hurt) ctx.wound(s, 'heavy', { by: { tank: t.name, tankKind: t.kind, faction: e }, crew: true });
-        out2.push({ s, hurt });
-      }
+      const lost = [], out2 = [];
+      for (const { s } of crew) { const r = rand(); if (r < fate.killed) lost.push(s); else out2.push({ s, hurt: r < fate.killed + fate.wounded }); }
+      const c = { cause: dead.src, out: out2.length }; // čím byl zničen a jestli se někdo dostal ven: všechny deníky osádky říkají totéž
+      for (const s of lost) ctx.wound(s, 'crit', { by: { tank: t.name, tankKind: t.kind, faction: e }, outright: 'tank', crew: true, tankC: { ...c, night: !!N } }); // zápis dá smrt (battle.js: tankCrewKilled)
+      for (const { s, hurt } of out2) if (hurt) ctx.wound(s, 'heavy', { by: { tank: t.name, tankKind: t.kind, faction: e }, crew: true });
       for (const { s, hurt } of out2) { // kdo přežil, ví, kdo zůstal uvnitř a kdo tank zastavil
-        const text = ctx.entry(hurt ? 'tankCrewWounded' : 'tankCrewBailed', s, { target: t.name });
+        const text = ctx.entry(hurt ? 'tankCrewWounded' : 'tankCrewBailed', s, { target: t.name }, c);
         if (text) ctx.ev(s, hurt ? 'wounded' : 'tank', [text, tell.fate(s, lost, out2.length, dead)].filter(Boolean).join(' '));
       }
+      survivors = out2.length;
+      ctx.facts?.push({ k: 'tank', name: t.name, cause: dead.src, by: dead.s?.handle, night: !!N, crew: crew.map((x) => x.s.handle), lost: lost.map((x) => x.handle), hurt: out2.filter((x) => x.hurt).map((x) => x.s.handle) });
     } else {
       const pair = N ? new Map() : tell.pair(), facts = tell.facts({ order, nKill, day });
       for (const { pos, s } of crew) {
@@ -222,7 +226,7 @@ export function tankDay(state, theme, ctx, night = null) { // night = Map(id tan
       }
       if (credit) {
         credit.tankFelled = [...(credit.tankFelled || []), { day, tank: t.name, kind: t.kind }];
-        const text = ctx.entry(dead.s ? 'tankFelled' : 'tankFelledShare', credit, { target: t.name });
+        const text = ctx.entry(dead.s ? 'tankFelled' : 'tankFelledShare', credit, { target: t.name }, { out: survivors });
         if (text) ctx.ev(credit, 'tank', text);
       }
       const how = { grenade: 'a bundle of grenades', shell: 'a shell', mud: 'the mud and a burning engine', tank: 'an enemy tank' }[dead.src];
@@ -444,6 +448,7 @@ export function fillCrews(state, theme, day, now = null, story = null) {
         const host = seat.t.crew.filter((c, i) => c && i !== seat.i).map((c) => crewSoldier(state, c)).filter((x) => x && !x.wound && x.tankerDay !== day)[0]; // kdo už v osádce je (velitel dřív), nováčka přivítá
         const hello = host && story.tankerMeet ? ` ${eventEntry('tankerMeet', s, day, theme, story, { target: seat.t.name, mate: host.name })} (@${host.handle})` : '';
         addEntry(s, day, eventEntry('tankerChosen', s, day, theme, story, { target: seat.t.name }) + hello);
+        if (hello && story.tankerHost) addEntry(host, day, eventEntry('tankerHost', host, day, theme, story, { target: seat.t.name, mate: s.name }) + ` (@${s.handle})`); // přivítání mají v deníku oba
       }
       named.push({ f, s, t: seat.t, pos: seat.pos });
     }

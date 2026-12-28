@@ -71,6 +71,8 @@ Uživatel pošle jméno/handle. Najít vojáka (`tools/find-supporter.mjs` při 
 - Velké soubory do `web/public/` počítají do limitu přenosu Firebase (měsíční, hosting na Blaze od 23. 11.; „jen zdarma“ platí pro nové služby, ne pro stávající Blaze).
 - Sprity vojáků: `python tools/make-atlas.py`, `npm test`.
 
+- **Texty boje (28. 12.):** po každé změně boje, raidu, tanků, mediků, pilotů nebo jejich textů spustit `node tools/audit-diaries.mjs 0 3` a `STRESS=1 node tools/audit-diaries.mjs 1 3` (musí být `rozporu: 0`) a přečíst pár dvojic (`… 0 2 2 sample`). Nový typ události = nové pravidlo v `engine/diary-audit.js`. Číst jeden deník nestačí, vždy oba.
+
 ## 9. Úklid CLAUDE.md (hotovo 9. 12.)
 - Historie sezení (sekce s datem v nadpisu, starý „Stav a plán“, boj v12, škálování) přesunuta do `docs/HISTORY_CLAUDE.md`, seznam patronů do `docs/PATRONS.md`.
 - Opraveny rozpory: Patreon thumbnail **1920×1080**; „jen zdarma“ = nové placené služby jen se souhlasem (hosting už je na Blaze); práce na dev větvi, na `main` jen zadané věci (kap. 1).

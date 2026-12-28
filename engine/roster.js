@@ -682,7 +682,7 @@ export function dailyTick(state, theme, story, ctx = {}) {
   const exposedOf = (s) => orderExposed(state, s.faction, day) * letterOf(s) * digOf(s);
   const dieOf = (s) => orderDie(state, s.faction, day) * winterDie(state, theme, s, day);
   const sorties = silentTick(theme, day) ? [] : pilotSortie(state, theme, day, weather?.id, fallSoldier, (s, sev) => { s.wound = { sev, day }; s.status = 'wounded'; s.woundsTaken = (s.woundsTaken || 0) + 1; }, story); // denní vzlet: bouře/mlha drží na zemi, jinak malá šance sestřelení
-  const fight = theme.battle ? battleTick(state, theme, story, day, { busy: raid.ids, dangerOf, careOf, shellOf, fireOf, killOf, unsuppressed, healOf, exposedOf, dieOf, shotsOf }) : { events: [], news: [], ids: new Set() };
+  const fight = theme.battle ? battleTick(state, theme, story, day, { busy: raid.ids, dangerOf, careOf, shellOf, fireOf, killOf, unsuppressed, healOf, exposedOf, dieOf, shotsOf, facts: ctx.facts }) : { events: [], news: [], ids: new Set() };
   for (const x of sorties) fight.ids.add(x.id); // sestřelený pilot už má zápis z letu
   for (const g of (state.guns || []).filter((x) => x.until != null && x.until <= day)) { // děla s koncem platnosti (příkaz endGun) po poslední palbě odjedou
     fight.news.push({ day, h: 'The gun is withdrawn', text: `${g.name.replace(/^the/, 'The')} fired its last shells. The ${sideName(theme, g.faction)} limbered it up and sent it to another front. The gun pit stands empty.`, kind: 'gun' });
@@ -706,7 +706,7 @@ export function dailyTick(state, theme, story, ctx = {}) {
     if (s.status !== 'active' || s.record.at(-1)?.[0] === day) continue;
     addEntry(s, day, truceLn[Math.floor(rngFor(s.id, 'truce', day)() * truceLn.length)].replaceAll('{name}', s.name));
   }
-  const onLine = theme.factions.map((_, f) => state.soldiers.filter((s) => s.faction === f && s.status === 'active' && !raid.ids.has(s.id)));
+  const onLine = theme.factions.map((_, f) => state.soldiers.filter((s) => s.faction === f && s.status === 'active' && !raid.ids.has(s.id) && s.archetype !== 'pilot' && s.archetype !== 'tanker')); // 28. 12.: pilot je na letišti a tankista v tanku, v zákopu je nikdo nepotká
   const comrade = (s, rand) => {
     // 22. 12. (Discord #bugs): společná příhoda jen se sousedem z okolních zákopů (dřív ve 30 % s kýmkoli z celé fronty), který dnes ještě nemá zápis: příhodu pak mají v deníku oba
     const near = s.pos ? onLine[s.faction].filter((o) => o !== s && o.status === 'active' && o.pos && Math.hypot(o.pos[0] - s.pos[0], o.pos[1] - s.pos[1]) <= MATE_RANGE && o.record.at(-1)?.[0] !== day) : [];
@@ -735,6 +735,10 @@ export function dailyTick(state, theme, story, ctx = {}) {
     const recover = orderRecover(state, s.faction, day, valleyRecover(state, theme, s));
     const sctx = { active: active.has(s.id), danger, weather, events, comrade, foe, today, recover, battle: !!theme.battle };
     for (const text of tickSoldier(s, day, theme, story, sctx)) addEntry(s, day, text);
+  }
+  for (const [m, mates] of fight.medicNotes || []) { // 28. 12.: koho medik ošetřil, toho má ve svém deníku (raněný jeho jméno už má)
+    const text = eventEntry(m.record.at(-1)?.[0] === day ? 'medicAlso' : 'medicFirst', m, day, theme, story, { mates }, today);
+    addEntry(m, day, text); ctx.facts?.push({ k: 'text', h: m.handle, name: m.name, type: 'treats', text, tpl: m.seen?.at(-1) });
   }
   for (const [s, text] of weaponStories(state, theme, story, day, today)) addEntry(s, day, text); // rodová puška: vzpomínka na předka, který ji nosil
   dogStories(state, theme, story, day, today); // příběhy psů (Trench Dog): jen vojáci se psem
@@ -857,15 +861,14 @@ function moveToFriendRaw(state, theme, map, s, friend, day = state.day, opts = {
       const mine = { id: s.slot, x: s.pos[0], y: s.pos[1], d: s.pos[2], label: s.sector, line: s.line };
       best = { id: sw.slot, x: sw.pos[0], y: sw.pos[1], d: sw.pos[2], label: sw.sector, line: sw.line };
       place(sw, mine);
-      addEntry(sw, day, 'The sergeant swapped your post with a soldier who wanted to serve beside a friend. Same trench, new neighbors.');
+      addEntry(sw, day, `The sergeant swapped your post with a soldier who wanted to serve beside a friend. Your new post is ${mine.label}, with new neighbors.`);
     }
   }
   if (!best) return { ok: false, reason: 'full' };
   place(s, best);
-  if (opts.pals) { addEntry(s, day, `You joined your squad. The sergeant moved you to ${best.label}, beside ${f.name}. Squad mates hold the line together.`); return { ok: true, reason: 'ok', to: best.label }; }
+  const close = Math.hypot(best.x - f.pos[0], best.y - f.pos[1]) <= 70; // 27. 12.: kde je plno, deník netvrdí „vedle“, ale „nejblíž, jak to šlo“; 28. 12. i u družstev (27 ze 79 zápisů tvrdilo „beside“, i když velitel stál dál)
+  if (opts.pals) { addEntry(s, day, close ? `You joined your squad. The sergeant moved you to ${best.label}, beside ${f.name}. Squad mates hold the line together.` : `You joined your squad. Every place next to ${f.name} was taken, so the sergeant gave you the closest one he could, at ${best.label}.`); return { ok: true, reason: 'ok', to: best.label }; }
   s.moveDay = day;
-  // 27. 12.: když je kolem kamaráda plno hráčů s účtem, deník netvrdí „vedle“, ale „nejblíž, jak to šlo“
-  const close = Math.hypot(best.x - f.pos[0], best.y - f.pos[1]) <= 70;
   addEntry(s, day, close ? `You asked the sergeant to put you beside ${f.name}, and the sergeant made room. You moved to ${best.label}. Friends hold the line better together.`
     : `You asked the sergeant to put you beside ${f.name}. Every place next to ${f.name} was taken, so the sergeant gave you the closest one he could, at ${best.label}.`);
   return { ok: true, reason: 'ok', to: best.label };

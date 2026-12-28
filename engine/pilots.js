@@ -163,7 +163,7 @@ export function pilotSortie(state, theme, day, weatherId, fall, wound, story = n
       s.pilotDown = day;
     }
     const text = dies
-      ? `The ${short(theme, f)} plane was hit from the ground and went down in flames behind the lines. ${name} (@${handle}) did not get out. The aviation post is open again.`
+      ? `The ${short(theme, f)} plane was hit from the ground and went down burning. ${name} (@${handle}) did not get out. The aviation post is open again.`
       : `The ${short(theme, f)} plane was hit from the ground and crash-landed behind the lines. ${name} (@${handle}) was pulled out alive, badly hurt, and taken to the hospital. The plane is lost, but the pilot will fly again when the doctors allow it.`;
     state.news = [...(state.news || []), { day, kind: 'pilotDown', h: cfg.downHead || 'Plane down', text }];
     state.crashes = [...(state.crashes || []).filter((c) => day - c.day < 3), { f, day }]; // vrak na mapě pár dní

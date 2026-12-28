@@ -9,6 +9,19 @@ Stavy: **NASAZENO** (běží ve hře) · **SCHVÁLENO** (domluveno, zatím nepos
 ---
 
 
+## 2026-12-28 (večer) · REVIZE VŠECH DENÍKŮ: oba lidé píší totéž (NASAZENO, zadal uživatel)
+- **Proč se to vracelo:** testy četly každý deník zvlášť (nevyplněné proměnné, slova). Nikdo neporovnal deník útočníka, oběti a medika mezi sebou a s tím, co se opravdu stalo. Hlášení se opravovala po jednom.
+- **Kontrola:** engine při `ctx.facts` zapisuje skutečnost (zranění, smrt, ošetření, zničený tank) a `engine/diary-audit.js` s ní porovná deníky všech. `node tools/audit-diaries.mjs [první] [dní] [ukázek] [sample]` = kopie živého stavu, raid / plyn / drát / klid; `STRESS=1` = sestřelení piloti a zničené tanky každý den. Je i v `npm test` („deníky sedí“).
+- **Před opravou** ~260 rozporů na 4 dny (~3 000 zranění), **po opravě 0**. Ztráty se nezměnily (8 dní × obě strany: 105,0 / 95,6 → 105,0 / 95,5 padlých denně).
+- **Pravidla textů** (`engine/agree.js`): `agree` = text neodporuje deníku druhého (zbraň, denní doba, místo, činnost), `suit` = text sedí na okolnosti (role střelce, závažnost, kde a jak dlouho raněný leží, místo rány, plyn, příčina zničení tanku, noc).
+- **Raid:** obránce ví, že trefil raidera na cestě zpět, a raider ví kdo; i odražený raider ví, kdo ho odrazil; lehce raněný nejde na nosítka; kdo padl na místě, nemá zároveň zápis o zranění.
+- **Medici:** ošetření se počítá tomu, koho má raněný v deníku (dřív náhodný medik z celé fronty), medik neošetřuje sám sebe, má v deníku všechny, komu dnes poprvé pomohl; o pacientovi píše až po rozhodnutí dne (`medicPatientLost`); plyn má vlastní texty.
+- **Tanky:** celá osádka i hodič se shodnou, čím byl tank zničen a kdo se dostal ven; v nočním raidu žádné „do večera“; souboj tanků mají obě osádky a tank bez osádky nestřílí; nováčka přivítají oba.
+- **Piloti:** text o pádu se shoduje s novinami, zákopové příhody s piloty a tankisty se nelosují. **Nemesis:** „padl ne mou rukou“ nedostane ten, kdo ho zabil.
+- **Pals a přesun:** „beside X“ jen do 70 px (27 ze 79 zápisů tvrdilo vedle, i když velitel stál dál); vyměněný soused má v deníku nové stanoviště.
+- Filtr slov pro vypnuté výpravy (`\braid`) mazal i texty nočního raidu a obrany (`raidRepelled` 6 → 1), opraveno v `engine/story.js`.
+- Starší zápisy v denících se nepřepisují.
+
 ## 2026-12-28 · Raid: oba deníky a jizvy se shodují (NASAZENO, hlášení hráče na Discordu)
 - **Jizva nese jméno tehdejšího vojáka.** Karta brala dnešní jméno z rodu střelce, takže po jeho smrti ukazovala nástupce (41 % jizev). `scarName` v `engine/roster.js` posílá jméno sloužícího v ten den, opraví to i staré jizvy; deníky se nemění.
 - **Stejná zbraň v obou denících** (`sameWeapon`, `engine/battle.js`): raider s lopatkou = oběť píše o lopatce, ne o obušku. „Bomba do krytu“ z textů bez granátu zmizela, granáty mají vlastní texty.

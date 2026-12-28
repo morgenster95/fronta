@@ -2406,12 +2406,32 @@ test('raid s granáty (28. 12.): část raiderů hází, zápis má raider i zas
 });
 
 test('raid: deník raněného a raidera mluví o stejné zbrani, jizva nese jméno tehdejšího střelce', async () => {
-  const { sameWeapon } = await import('./battle.js'), { scarName } = await import('./roster.js');
-  const V = (told) => sameWeapon(story, 'nightRaidStabbed', told).nightRaidStabbed;
+  const { agree } = await import('./agree.js'), { scarName } = await import('./roster.js');
+  const V = (told) => agree(story, 'nightRaidStabbed', told).nightRaidStabbed;
   assert.ok(V('swung the shovel at').length && V('swung the shovel at').every((t) => !/\bclub\b/i.test(t)));
   assert.ok(V('with a trench club').length && V('with a trench club').every((t) => !/shovel/i.test(t)));
   assert.equal(V('ran on').length, story.nightRaidStabbed.length);
   assert.ok([...story.nightRaidWound, ...story.nightRaidKill].every((t) => !/\b(bomb|grenade)/i.test(t)), 'granáty mají vlastní texty');
   const q = { name: 'Ivo', fallen: [{ name: 'Hugo', day: 44 }, { name: 'Rafael', day: 50 }] };
   assert.deepEqual([scarName(q, 40), scarName(q, 50), scarName(q, 51), scarName(undefined, 3)], ['Hugo', 'Rafael', null, null]);
+});
+
+// 28. 12. (hráč: „these reports don't line up“): deníky VŠECH zúčastněných se porovnají se skutečností i mezi sebou (engine/diary-audit.js). Velká kontrola na živém stavu: tools/audit-diaries.mjs
+test('deníky sedí: útočník, oběť, medik, tank i pilot píší totéž (raid, plyn, drát, běžný den)', async () => {
+  const { auditDiaries } = await import('./diary-audit.js');
+  const N = await import('./nightraid.js'), G = await import('./gas.js');
+  const s = emptyState(theme);
+  enlist(s, 700, 'aud');
+  s.day = 12; s.soldiers.forEach((x, i) => { const f = `Aud${String(i).padStart(3, '0')}`; x.name = x.name.replace(x.family, f); x.family = f; x.enlisted = 1; }); // ve hře má každý rod jiné příjmení
+  let wounds = 0, treated = 0;
+  for (let d = 0; d < 4; d++) {
+    const fit = s.soldiers.filter((x) => x.status === 'active' && !x.wound && !['tanker', 'pilot'].includes(x.archetype));
+    if (d < 3) { N.openRaid(s, `m${d}`, s.day, d ? { attacker: d - 1 } : null); fit.forEach((x, i) => { if (i % 4 === 0) (d === 0 || x.faction === d - 1 ? N.joinRaid : N.joinDefend)(s, x); }); }
+    if (d === 1) { G.openGas(s, 'g', s.day); fit.forEach((x, i) => { if (i % 2) applyComment(s, { id: `g${x.id}`, userId: x.id, username: x.handle, text: 'MASK', mediaId: 'g' }, theme, story, map); }); }
+    const before = new Map(s.soldiers.map((x) => [x.handle, { name: x.name, first: x.first, family: x.family, role: x.archetype, len: x.record.length }])), facts = [];
+    dailyTick(s, theme, story, { facts });
+    wounds += facts.filter((f) => f.k === 'wound').length; treated += facts.filter((f) => f.k === 'text' && f.type === 'treated').length;
+    assert.deepEqual(auditDiaries(s, facts, before, s.day, story).map((b) => `${b.rule}: ${b.text}`), []);
+  }
+  assert.ok(wounds > 100 && treated > 20, `kontrola má co kontrolovat (${wounds} zranění, ${treated} ošetření)`);
 });

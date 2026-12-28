@@ -2444,14 +2444,14 @@
     "{a} and {b} found a puddle of dry ground and fought over it for an hour. They ended up sharing it.",
     "{a} caught {b} writing a love letter and read it over {bs} shoulder. {b} threw a boot. {a} told nobody.",
     "{a} saved {b}'s last cigarette from a falling sandbag. {b} did not say thanks, but kept the stub.",
-    "{b} taught {a} how to tie a perfect knot. {a} used it to tie {as} boots together by mistake.",
+    "{b} taught {a} how to tie a perfect knot. {a} used it to tie two boots together by mistake.",
     "{a} and {b} sat back to back all night to keep warm, and agreed not to mention it in the morning.",
     "{a} carried {b}'s pack for half a mile and never said a word. {b} noticed.",
     "{a} and {b} swapped hats for a day to see if anyone would notice. Nobody did, and both were a little insulted.",
     "{a} read a page of {b}'s diary by accident. {a} did not tell, but was kinder for a week.",
     "{b} woke {a} from a nightmare by calling {as} name. {a} did not say thank you, but poured the tea.",
     "{a} and {b} made a pact: whoever got leave first would visit the other's mother. They shook on it.",
-    "{a} found a blister on {b}'s heel and bound it with a strip of {as} own shirt. {b} did not argue.",
+    "{a} found a blister on {b}'s heel and bound it with a strip of old shirt. {b} did not argue.",
     "{a} and {b} tried to teach the squad a song in two languages. The squad learned the wrong half of each.",
     "{a} and {b} disagreed about the best way to make tea. The tea was ruined, and so was the afternoon.",
     "{a} gave {b} the dry end of the bunk and took the wet one. {b} noticed and said, quietly, that they would swap tomorrow.",
@@ -2495,7 +2495,7 @@
     "{a} ({af}) shouted a joke across the wire at {place}. {b} ({bf}) shouted one back. Neither understood the other, and both laughed.",
     "{b} of the {bf} left a loaf of bread on a post at {place}, with a note: 'for whoever is hungry'. {a} took the bread and left a tin of beef.",
     "{a} and {b} spotted each other across a ruined orchard at {place}. Both raised a hand. Both lowered it quickly.",
-    "{a} ({af}) heard a mouth organ from the {bf} trench at {place}. {a} knew the tune. {a} sang along under {as} breath.",
+    "{a} ({af}) heard a mouth organ from the {bf} trench at {place}. The player was {b}. {a} knew the tune and sang along quietly.",
     "{b} of the {bf} waved a white rag at {place} to pick up a wounded man. {a} held fire until the man was in.",
     "{a} and {b} sat on opposite sides of a crater at {place} for a long moment. Then {b} nodded and slid out the other way.",
     "A white dog ran between the lines at {place}. {a} ({af}) and {b} ({bf}) both whistled for it. It chose neither.",
@@ -4030,7 +4030,12 @@
     "{name} was told to wait for a bed. {He} waited bravely, and joked with the bearers until {he} stopped.",
     "{name} did not complain once while waiting. {He} died in the cold outside the aid post, and the medics have not forgotten it.",
     "There were not enough beds, or medics, or hours. {name} died on the line of stretchers. The sergeant read a prayer and went back to work.",
-    "A bed was freed at dawn. {name} had died an hour earlier. The bed went to the next man."
+    "A bed was freed at dawn. {name} had died an hour earlier. The bed went to the next man.",
+    "{name} died in the trench at {sector}. The bearers had not come back for {him} yet.",
+    "There were no bearers left for {sector}. The squad sat with {name} until it was over.",
+    "{name} did not last the night in the dugout at {sector}. The men beside {him} kept {his} place warm until morning.",
+    "{name} waited in the trench at {sector} for someone to take {him} back. Nobody had free hands. {He} died before morning.",
+    "The squad did what they could for {name} at {sector}, with one bandage and a blanket. It was not enough."
   ],
   "killedTank": [
     "{name} was killed at {sector} when the {side} tank {target} came up and opened fire on the trench. It was over before {his} squad could answer.",
@@ -4358,7 +4363,11 @@
     "A shot from the far side hit {name} at {sector}. {He} said one word and it was {his} sister's name.",
     "{name} was killed at {sector} while whistling. The whistle stopped. The squad noticed the silence before the shot.",
     "{name} was shot dead at {sector} just as the relief came up. The relief took {his} place on the fire step.",
-    "At {sector} a bullet found a gap in the sandbags and found {name}. The sergeant filled the gap himself afterwards."
+    "At {sector} a bullet found a gap in the sandbags and found {name}. The sergeant filled the gap himself afterwards.",
+    "{name} was already hurt and lying in the trench at {sector}. A bullet found {him} there.",
+    "The wounded at {sector} had no cover but a blanket. The shot hit {name} where {he} lay.",
+    "{name} had been lying hurt at {sector}, waiting for the bearers. The bullet came first.",
+    "{name} lay wounded at {sector} behind a low row of sandbags. It was one row too low."
   ],
   "killedShell": [
     "A shell landed square in the trench at {sector}. {name} was killed outright. The bearers found nothing to carry.",
@@ -4489,7 +4498,7 @@
     "{name} healed on a stretcher under a canvas sheet, with the bearers stepping over {him} day and night. {He} thanked each one by name before leaving.",
     "{name} returned to {sector} thinner and paler, with a wound that closed without a single night in a bed. The medics count it as one of theirs.",
     "For days {name} was too weak to sit up on the stretcher. This morning {he} sat up, then stood, then asked for {his} rifle.",
-    "The stretcher {name} lay on for so long has a dent the shape of a body. {name} is back at {sector}, and someone else is lying in that dent now.",
+    "The stretcher {name} lay on has a dent the shape of a body. {name} is back at {sector}, and someone else is lying in that dent now.",
     "{name} survived the wound and the waiting. {He} is back at {sector}, and still will not talk about the nights outside the aid post.",
     "A medic stopped by {name}'s stretcher every few hours for a week. Today the medic found it empty. {name} had gone back to {sector}.",
     "{name} lay a night and a day on a stretcher in the open trench. Then {he} stood up, shook out the blanket and went back to {sector}.",
@@ -4652,7 +4661,8 @@
     "At {sector} a round went through {name}'s lung. Every breath had a sound in it that the men will not forget.",
     "{name} was shot in the back at {sector}. The stretcher bearers ran the whole way. Nobody spoke.",
     "A sniper found {name} at {sector} between two sandbags. The squad dragged {him} out by the collar and the medic took over.",
-    "{name} went down at {sector} with a wound that would not stop bleeding. The medic used a belt, a scarf and a shoelace."
+    "{name} went down at {sector} with a wound that would not stop bleeding. The medic used a belt, a scarf and a shoelace.",
+    "{name} was already hurt and lying in the trench at {sector} when another bullet hit {him}. {He} is still breathing."
   ],
   "wardBed": [
     "{name} spent the day in bed with {his} {part} propped up. The orderly changed the dressing and said it was healing the way it should.",
@@ -4772,7 +4782,10 @@
     "{name} jumped into the {side} trench and swung the shovel at the first shape that moved. It was {target}. The {side} medics will be busy.",
     "In the dark of the {side} trench {name} hit {target} with a trench club and left {target} groaning on the boards.",
     "The {side} sentry, {target}, shouted once. {name} silenced the shout with the flat of a shovel.",
-    "{name} ran along the {side} trench in the dark and bumped into {target}. One swing of the shovel, one scream, and {target} was on the ground, hurt."
+    "{name} ran along the {side} trench in the dark and bumped into {target}. One swing of the shovel, one scream, and {target} was on the ground, hurt.",
+    "{name} jumped into the {side} trench and swung at {target}. The blow only grazed, and {target} got away along the trench.",
+    "{name} and {target} met in the dark of the {side} trench and pushed each other against the wall. {target} came out of it with a cut, nothing worse.",
+    "{name} caught {target} by the {side} dugout. It was over in a second, and {target} was left with a bruise and a fright."
   ],
   "nightRaidGrenadeKill": [
     "{name} lay under the {side} parapet, pulled the pin and counted to two. The grenade went off inside the trench. {target} did not get up.",
@@ -4784,7 +4797,8 @@
     "{name} threw a grenade over the {side} parapet and kept low in the mud. Somebody screamed. It was {target}, hit by the splinters.",
     "{name} rolled a grenade into the {side} trench and waited for the bang. {target} was down when the raiders jumped in, hurt but alive.",
     "{name}'s grenade burst against the {side} trench wall. {target} was hit by splinters and dirt, and the raiders jumped in through the smoke.",
-    "One throw from the edge of the {side} wire. {name} saw the flash and heard {target} call for a medic."
+    "One throw from the edge of the {side} wire. {name} saw the flash and heard {target} call for a medic.",
+    "{name} threw a grenade into the {side} trench. Most of it went into the mud. {target} got away with a few cuts."
   ],
   "nightRaidGrenadeSecond": [
     "The same grenade also hurt {target}, a few steps away.",
@@ -4820,13 +4834,18 @@
     "A few steps further down the trench, {name} hit {target} with the shovel and ran on.",
     "Then {target} came around the corner. {name} struck first, and left {target} on the ground, hurt.",
     "On the way out {name} fought with {target} in the dark. {target} went down hurt, and {name} pushed past.",
-    "{target} tried to block the way back. {name} knocked {target} down and got through."
+    "{target} tried to block the way back. {name} knocked {target} down and got through.",
+    "Around the next corner {name} ran into {target}. One blow, not a clean one, and {name} was past.",
+    "{name} pushed {target} aside on the way out. {target} was cut, but still on both feet."
   ],
   "nightRaidStabbed": [
     "The raiders came over the parapet in the dark. {name} was hit hard in the fight at {sector} before anyone could fire. The raider was {target} of the {side}.",
     "At {sector} a shape dropped into the trench out of the night. {name} turned around and took a shovel blow. {target} of the {side} was already gone.",
     "{name} was on the dawn watch at {sector} when the {side} raiders came. A club, a shout, and {name} was on the trench floor waiting for the medic.",
-    "Nobody heard the {side} raiders cut the wire. {name} only heard boots on the duckboards at {sector}, then nothing but pain."
+    "Nobody heard the {side} raiders cut the wire. {name} only heard boots on the duckboards at {sector}, then nothing but pain.",
+    "{name} woke to shouting at {sector} and ran into a {side} raider, {target}. The blow only grazed. {name} was more angry than hurt.",
+    "It went fast in the dark at {sector}. {target} of the {side} struck once and was gone. {name} had a cut and stayed at the post.",
+    "A {side} raider, {target}, bumped into {name} at {sector}. {name} came out of it bruised, with a torn coat."
   ],
   "nightRaidKilled": [
     "The {side} raiders came over at {sector} in the middle of the night. {name} met them first and did not survive the fight.",
@@ -4843,9 +4862,12 @@
   ],
   "nightRaidHurt": [
     "On the way back from the night raid a flare went up. {name} was caught in the open and hit before reaching the wire.",
-    "{name} made it into the enemy trench and out again, but a machine gun swept no man's land on the way home. {name} crawled the last yards.",
+    "{name} was out of the enemy trench and running when the bullets came. {name} crawled the last yards.",
     "The raid was quick, the way back was not. {name} snagged on the wire and took a bullet before the others pulled {name} free.",
-    "{name} came back from the night raid on two stretcher poles. Nobody is sure which side fired the shot."
+    "{name} came back from the night raid on a stretcher. The others had dragged {him} the last yards.",
+    "On the way back from the night raid a bullet grazed {name}. {name} did not notice until somebody pointed at the blood.",
+    "{name} made it back from the raid on foot, with a hole in the coat and a cut under it.",
+    "A bullet nicked {name} on the way home from the night raid. The medic said it would be closed in a day or two."
   ],
   "nightRaidBack": [
     "{name} went over with the night raiders, found the enemy trench empty at that spot, and came back with a bag of their biscuits.",
@@ -4862,6 +4884,26 @@
     "{name} went over with the night raiders. A {side} man was standing in the dark behind the parapet and struck first. {name} did not come home.",
     "The raid broke on the {side} parapet. When the others turned back, {name} was lying in the enemy trench.",
     "{name} was first over the {side} sandbags, and the {side} were ready. The others heard a short fight, then nothing."
+  ],
+  "nightRaidShotWound": [
+    "The {side} raiders were running back to their own wire. {name} fired from the parapet at {sector} and hit {target}. The others dragged the raider away.",
+    "A flare went up over the wire at {sector}. {name} saw the {side} raiders on their way home and fired. {target} went down, then crawled on.",
+    "{name} fired after the {side} raiders until the dark swallowed them. One shot found {target}. The raider still got away.",
+    "{name} heard the {side} raiders leave and shot at the sound. Somebody cried out. It was {target}, hurt but still moving.",
+    "{name} fired after the {side} raiders from {sector}. The bullet only grazed {target}, who kept running.",
+    "The {side} raiders were almost home when {name} fired. {target} was nicked and ran faster."
+  ],
+  "nightRaidShotKill": [
+    "The {side} raiders were running back to their own wire. {name} fired from the parapet at {sector}. {target} fell and did not get up.",
+    "A flare went up over the wire at {sector}. {name} saw the {side} raiders on their way home and fired. {target} never reached the other side.",
+    "{name} fired after the {side} raiders until the dark swallowed them. {target} was the one who stayed behind.",
+    "{name} heard the {side} raiders leave and shot at the sound. When it was quiet again, {target} lay dead by the wire."
+  ],
+  "notDead": [
+    "Later word came across the wire that {target} was still alive. {name} did not know what to think about that.",
+    "{name} was wrong about {target}. The bearers on the other side carried a living man away.",
+    "{name} heard later that {target} had lived through it.",
+    "The report came back at night: {target} was hurt, not dead. {name} read it twice."
   ],
   "nightRaidFell": [
     "{name} never came back from the night raid. The flare caught {name} on the wire, halfway home.",
@@ -6482,8 +6524,8 @@
   "treatedByCrit": [
     "{name} remembers little of it. Someone held the wound shut and kept talking. Later {name} learned the name: {target}, a stretcher bearer.",
     "The world went dim for {name}. {target} stayed, pressed down on the wound and did not let go until the stretcher came.",
-    "{name} was close to the end. {target}, a stretcher bearer, would not give up on {name}, and is the reason the diary goes on.",
-    "{target} dragged {name} out of the line of fire and worked on the wound for a long time. {name} lives because of it."
+    "{name} was close to the end. {target}, a stretcher bearer, would not give up on {name}.",
+    "{target} dragged {name} out of the line of fire and worked on the wound for a long time. {name} knows it."
   ],
   "medicPatientLight": [
     "{name} cleaned the wound on the {part} of {target}. 'Will I get a ribbon for this?' 'You'll get a clean bandage. Same thing out here.'",
@@ -6576,7 +6618,7 @@
     "The nurse told {name} to rest. {name} asked when {he} could fly again. The nurse did not answer.",
     "{name} spent the day in a hospital bed drawing planes in the margins of a newspaper.",
     "A mechanic from the airfield came to the hospital with a piece of the old plane's propeller. {name} kept it on the blanket all day.",
-    "{name} asked the doctor every hour how long it would take. The doctor said two days. {name} counted them out loud.",
+    "{name} asked the doctor every hour how long it would take. The doctor said soon. {name} asked how many hours that was.",
     "{name} slept most of the day in the hospital. In {his} sleep {his} hands moved like they were holding the stick.",
     "{name} asked the nurse to open the window so {he} could hear the engines from the airfield.",
     "{name} spent the day in bed writing a letter to the mechanics. It was mostly about the plane.",
@@ -6593,12 +6635,12 @@
   ],
   "pilotKilled": [
     "{name}'s plane was hit from the ground and went down in flames. The men in the trench watched it fall and took off their helmets.",
-    "Fire from the enemy trench caught {name}'s plane low over no man's land. It did not come back. The mechanics waited at the airfield until dark.",
-    "{name} flew the morning patrol and never landed. The plane went down behind the enemy wire, burning.",
+    "Fire from the enemy trench caught {name}'s plane low over no man's land. It went down burning. The mechanics waited at the airfield until dark.",
+    "{name} flew the morning patrol and never landed. The plane was hit from the ground and went down burning.",
     "The plane came down in a spin over the front. {name} did not get out. At the airfield someone took the photo down from the hangar wall.",
-    "{name}'s plane was hit over the enemy trench and caught fire. It went down behind the wire. The airfield waited all night.",
+    "{name}'s plane was hit over the enemy trench and caught fire. The airfield waited all night.",
     "The men in the trench saw a plane fall out of the clouds, burning. That evening the airfield took {name}'s name off the board.",
-    "{name} flew out in the morning. The plane came down near the front in pieces. The mechanics did not speak at dinner."
+    "{name} flew out in the morning. The plane was hit from the ground and came down burning. The mechanics did not speak at dinner."
   ],
   "pilotBack": [
     "{name} came back from the hospital to a new plane. {He} walked around it twice, patted the engine and took it up before lunch.",
@@ -6682,7 +6724,9 @@
     "{name} went over with the night raiders, but the {side} were ready. {target} met {name} at the parapet and struck first. {name} crawled back across no man's land, hurt.",
     "A {side} defender was waiting at the dugout door. {target} hit {name} hard, and the raid broke up in the dark. The stretcher bearers found {name} near the wire.",
     "{name} was half over the {side} parapet when {target} hit {him} with a rifle butt. The others dragged {name} back across the mud.",
-    "In the {side} trench {target} was ready. {name} took a blow to the head and only remembers the crawl home."
+    "In the {side} trench {target} was ready. {name} took a blow to the head and only remembers the crawl home.",
+    "{target} was waiting behind the {side} parapet and struck first. It was only a graze. {name} turned around and ran back with the others.",
+    "{name} reached the {side} trench and got a cut from {target} for it. The raid broke up, and {name} walked home."
   ],
   "raidHeldQuiet": [
     "{name} stood the watch on the parapet all night, ready for the raiders. They never came to this part of the trench. At dawn the lamp was still burning and {name} had not blinked once.",
@@ -6927,15 +6971,75 @@
     "The one who stopped the tank was {foe}, with a bundle of grenades.",
     "It was {foe} who threw the last bundle."
   ],
-  "tankRaidCommander": ["{name} took {target} out at night with the raiders. No lamps, only one man walking ahead with a white rag on his back. The {side} heard the engine long before they saw it.", "{name} kept {target} at walking pace so the raiders could stay behind the steel. When the first flare went up, every gun on the {side} side turned to the tank and not to the men.", "{name} gave the order an hour before dawn, and {target} rolled into the dark with the raiders. {name} steered by the flares and by luck.", "{name} brought {target} up to the {side} trench in the dark, fired until the raiders were in, and then backed out slowly so they had cover on the way home."],
-  "tankRaidCrewH": ["{target} went out at night with the raiders. Inside it was black and hot as a boiler room, and {name} worked by touch.", "{target} crushed the {side} wire in the dark and the raiders ran through the gap. {name} heard their boots go past the steel.", "Night raid in {target}. {name} could not see the man on the next seat. Everybody counted the shots and waited for the order to turn around.", "{name} spent the raid inside {target} with the lamps off. When they were back in the park, the whole crew fell asleep next to the tracks."],
-  "tankRaidCrewL": ["{target} went out at night with the raiders. {name} drove along the planks in the dark and felt every turn as a kick in the shoulder.", "{name} drove {target} without lamps. Two kicks in the back meant the raiders were clear and it was time to go home.", "Night raid in {target}. {name} saw nothing but sparks from the muzzle above, and drove where the boots told {him}."],
-  "tankRaidCover": ["{name} crossed no man's land behind {target}. The bullets rang on the steel and not on {name}.", "{target} rolled ahead of the raiders. {name} kept one hand on the warm steel all the way to the wire.", "On the way home {target} stood between {name} and the machine guns until the last raider was through."],
+  "tankRaidCommander": [
+    "{name} took {target} out at night with the raiders. No lamps, only one man walking ahead with a white rag on his back. The {side} heard the engine long before they saw it.",
+    "{name} kept {target} at walking pace so the raiders could stay behind the steel. When the first flare went up, every gun on the {side} side turned to the tank and not to the men.",
+    "{name} gave the order an hour before dawn, and {target} rolled into the dark with the raiders. {name} steered by the flares and by luck.",
+    "{name} brought {target} up to the {side} trench in the dark, fired until the raiders were in, and then backed out slowly so they had cover on the way home."
+  ],
+  "tankRaidCrewH": [
+    "{target} went out at night with the raiders. Inside it was black and hot as a boiler room, and {name} worked by touch.",
+    "{target} crushed the {side} wire in the dark and the raiders ran through the gap. {name} heard their boots go past the steel.",
+    "Night raid in {target}. {name} could not see the man on the next seat. Everybody counted the shots and waited for the order to turn around.",
+    "{name} spent the raid inside {target} with the lamps off. When they were back in the park, the whole crew fell asleep next to the tracks."
+  ],
+  "tankRaidCrewL": [
+    "{target} went out at night with the raiders. {name} drove along the planks in the dark and felt every turn as a kick in the shoulder.",
+    "{name} drove {target} without lamps. Two kicks in the back meant the raiders were clear and it was time to go home.",
+    "Night raid in {target}. {name} saw nothing but sparks from the muzzle above, and drove where the boots told {him}."
+  ],
+  "tankRaidCover": [
+    "{name} crossed no man's land behind {target}. The bullets rang on the steel and not on {name}.",
+    "{target} rolled ahead of the raiders. {name} kept one hand on the warm steel all the way to the wire.",
+    "On the way home {target} stood between {name} and the machine guns until the last raider was through."
+  ],
+  "tankerHost": [
+    "A new face in the tank park today: {mate}. {name} was there to say hello.",
+    "{mate} joined the crew of {target} today. {name} was there to say hello.",
+    "The crew of {target} got one more: {mate}. {name} made room."
+  ],
   "tankerMeet": [
     "{mate} showed {him} the seat and what not to touch.",
     "{mate} shook {his} hand and said, 'Hold on to something.'",
     "The first one to say hello was {mate}.",
     "{mate} moved over and made room.",
     "{mate} gave {him} a pair of old goggles. There was no other welcome."
+  ],
+  "treatedByGas": [
+    "{target}, a stretcher bearer, washed the gas out of {name}'s eyes and sat {him} up so {he} could breathe. {name} asked for the name twice.",
+    "{name} could not see who was helping, only hear a voice counting breaths. Later {he} learned it was {target}.",
+    "{target} pulled {name} into clean air and held a wet cloth to {his} face. {name} remembers the cloth, and the name.",
+    "Every breath burned. {target}, a stretcher bearer, stayed with {name} and told {him} to breathe slowly, one more, one more."
+  ],
+  "medicPatientGas": [
+    "{name} washed the eyes of {target} with clean water. 'Can you see me?' 'Two of you.' 'Good. I could use the help.'",
+    "{name} sat {target} up against the wall. 'Slow breaths.' 'It burns.' 'I know. Slow ones anyway.'",
+    "{target} could not speak after the gas. {name} asked questions and {target} answered with fingers: one for yes, two for no.",
+    "{name} opened the coat of {target} and fanned clean air with a map board. 'Better?' A nod. It was enough for now.",
+    "{name} rinsed the gas from the face of {target} until the water ran out, and then used the tea."
+  ],
+  "medicPatientLost": [
+    "{name} worked on {target} for a long time today. It was not enough. {name} washed both hands and went to the next man.",
+    "{name} stayed with {target} until the end. Nobody should be alone for that.",
+    "{name} did everything there was to do for {target}. Afterward {he} wrote the name down, so somebody would.",
+    "{target} did not make it. {name} closed the kit, sat down for one minute, and got up again.",
+    "{name} still had a hand on the bandage when {target} stopped breathing. {He} did not talk for the rest of the shift.",
+    "{name} could not save {target}. {He} pulled the blanket up and took the letters out of the coat to send them home."
+  ],
+  "tankCrewDuelBy": [
+    "{target} traded shots with the {side} tank {foe} and hit it once.",
+    "{target} met the {side} tank {foe} and landed one shot on its plates.",
+    "One shot from {target} hit the {side} tank {foe}. The crew heard it ring from across the mud."
+  ],
+  "medicAlso": [
+    "{name} also dressed the wounds of {mates}.",
+    "{mates} went through the hands of {name} today too.",
+    "The kit was nearly empty by evening. {name} had also treated {mates}.",
+    "{name} took care of {mates} as well."
+  ],
+  "medicFirst": [
+    "{name} dressed the wounds of {mates}.",
+    "Between everything else, {name} took care of {mates}.",
+    "{name} was called to help {mates}."
   ]
 }

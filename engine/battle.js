@@ -16,6 +16,7 @@
 // state.battle = { sides: [{ built, beds: [id], wire: { sector: 0..1 } }], stats: [{ day, … }] }
 // voják: s.wound = { sev, day, place: 'bed'|'stretcher'|'trench', by?, shell? }, s.xp, s.hits, s.tough, s.scars, s.treated
 
+import { agree, suit } from './agree.js';
 import { PARTS, partFromText, pickPart } from './parts.js';
 import { GS, gasCover } from './gas.js';
 import { assignSquads, leadMap, groupLed } from './ranks.js';
@@ -38,15 +39,6 @@ const X = (s) => s.pos?.[0] ?? s.slot?.x ?? 0;
 
 // Vzdálenost výstřelu ve zprávách (yardy): střelec 250 až 800 yardů (historické maximum účelné ostřelovací palby s puškou s mířidly ~800), ostatní jen do 400 (puškař na zákop).
 export const shotRange = (archetype, rand) => (archetype === 'sniper' ? 250 + 10 * Math.floor(rand() * 56) : 100 + 10 * Math.floor(rand() * 31));
-// Zbraň z textu raidera (lopatka, obušek): oběť dostane větu se stejnou zbraní nebo bez ní, aby se oba deníky shodly (28. 12.).
-const WEAPONS = [/\bshovel\b/i, /\bclub\b/i];
-export function sameWeapon(story, key, told) {
-  const w = WEAPONS.findIndex((q) => q.test(told));
-  if (w < 0) return story;
-  const list = (story[key] || []).filter((t) => WEAPONS.every((q, i) => i === w || !q.test(t)));
-  return list.length ? { ...story, [key]: list } : story;
-}
-
 export function ensureBattle(state, theme) {
   if (!B(theme)) return null;
   state.battle ??= { sides: theme.factions.map(() => ({ built: {}, beds: [], wire: {} })) };
@@ -177,15 +169,26 @@ export function battleTick(state, theme, story, day, ctx = {}) {
   const nickCands = []; // kandidáti na zasloužené přezdívky (theme.battle.nick), vyhodnotí se na konci tahu
   // tpl = klíč šablony, kterou eventEntry právě vybral (poslední v s.seen): kronika podle něj nedá stejnou historku dvakrát do jednoho vydání
   const ev = (s, type, text) => {
-    out.events.push({ type, handle: s.handle, faction: s.faction, text, tpl: s.seen?.at(-1) });
+    const tpl = s.seen?.at(-1);
+    out.events.push({ type, handle: s.handle, faction: s.faction, text, tpl });
     out.ids.add(s.id);
     if ((type === 'hit' || type === 'wounded') && s.wound?.day === day && !s.wound.partSet) { // text zásahu jmenuje místo → platí i pro mapu a navazující zápisy
       const p = partFromText(text);
       if (p) { s.wound.part = p; s.wound.partSet = true; const m = s.marks?.at(-1); if (m && m.d === day) m.p = p; }
     }
+    const th = thanks.get(s.id); // vděčnost medikovi se zapíše před tím, co následovalo; kdo ten den zemřel, ji nemá („žije díky němu“)
+    if (th) { thanks.delete(s.id); if (type !== 'fallen') th(); }
     addEntry(s, day, text);
+    ctx.facts?.push({ k: 'text', h: s.handle, name: s.name, type, text, tpl });
     return text;
   };
+  const thanks = new Map(), thanked = new Map(); // thanked: id medika → komu dnes ošetřil ránu poprvé (raněný ho má v deníku, tak i medik jeho)
+  const note = (s, type, text) => { addEntry(s, day, text); ctx.facts?.push({ k: 'text', h: s.handle, name: s.name, type, text, tpl: s.seen?.at(-1) }); }; // zápis mimo kroniku dne
+  // 28. 12. (hráč: „these reports don't line up“): deníky obou lidí o téže události musí sedět.
+  const told = new Map(); // id zasaženého → text útočníka; zasažený dostane větu, která mu neodporuje (engine/agree.js)
+  const pair = (s, kind, c = {}) => agree(suit(story, kind, { role: s.wound?.raid ? undefined : s.wound?.by?.role, lying: !!s.wound?.lying, part: s.wound?.part, sev: s.wound?.sev, raid: !!s.wound?.raid, ...c }), kind, told.get(s.id) || '');
+  const held = new Map(); // zápis o zásahu počká: kdo padl na místě, má jen zápis o smrti (ne dvě verze); když ho pojistka nechá žít, zápis se doplní
+  const hitText = (s, type, make) => { if (s.wound?.outright) held.set(s.id, [type, make]); else ev(s, type, make()); };
   const barrage = truce ? null : activeBarrage(state, day);
   const stats = theme.factions.map(() => ({
     hits: { bg: 0, shell: 0, fire: {} }, sev: { light: 0, heavy: 0, crit: 0 }, deaths: { nobed: 0, nocare: 0, wounds: 0, shell: 0, shot: 0, gas: 0, tank: 0 },
@@ -265,6 +268,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
     s.marks = [...(s.marks || []), { p: part, d: day, k: kind, v: sev, ...(by?.handle ? { by: by.handle } : by?.tank ? { by: by.tank } : {}) }].slice(-14); // jizvy na kartě (silueta)
     s.status = 'wounded';
     s.woundsTaken = (s.woundsTaken || 0) + 1;
+    ctx.facts?.push({ k: 'wound', h: s.handle, name: s.name, sev, w: s.wound }); // jen pro kontrolu deníků (engine/diary-audit.js)
     stats[s.faction].sev[sev]++;
   };
   // místo zranění (engine/parts.js). Zranění z doby před zavedením míst (nebo bez jmenovaného místa v textu zásahu) má `part` jen z losu:
@@ -364,7 +368,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
     const nightRun = TR && ro.tanks?.length ? tankRaid(state, theme, {
       day, stats, X, short: (f) => short(theme, f), wound, ev, pool: (f) => state.soldiers.filter((s) => s.faction === f && able(s) && onGround(s) && !away.has(s.id)),
       story, say: (tpl, s, vars = {}) => fill(tpl, soldierVars(s, theme, story, vars), rngFor(s.id, 'tanksay', day)), defIds: ro.defIds || [],
-      entry: (kind, s, vars = {}) => (story[kind]?.length ? eventEntry(kind, s, day, theme, story, vars, today) : null),
+      entry: (kind, s, vars = {}, c = null) => (story[kind]?.length ? eventEntry(kind, s, day, theme, c ? suit(story, kind, c) : story, vars, today) : null),
     }, raiders) : { tanks: [], news: [] };
     const nightTanks = nightRun.tanks;
     for (const s of raiders) {
@@ -388,6 +392,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
       if (pool.length) {
         const v = pool[Math.floor(rand() * pool.length)];
         engaged.add(v.id);
+        const homeStory = volunteers.length ? story : { ...story, raidRepelled: story.raidRepelled.filter((t) => !/signed up/.test(t)) }; // kdo se nepřihlásil, nepíše, že se přihlásil
         const dr = rngFor(theme.id, v.id, 'defend', day);
         if (dr() < (volunteers.length ? DF.repel : (DF.base ?? DF.repel))) {
           repelled = true; res[e].repelled++;
@@ -398,11 +403,11 @@ export function battleTick(state, theme, story, day, ctx = {}) {
             wound(s, sevD, { raid: true, back: true, by });
             if ((sevD === 'crit' && dr() < (DF.kill ?? 0.6)) || (sevD === 'heavy' && dr() < (DF.killHeavy ?? 0.35))) { s.wound.outright = 'raid'; s.wound.repelled = true; r.fell++; res[e].kills++; } else r.hurt++;
             v.hits = (v.hits || 0) + 1;
-            ev(v, 'raid', eventEntry(s.wound.outright ? 'raidRepelledKill' : 'raidRepelled', v, day, theme, story, { target: s.name, side: short(theme, f) }, today) + ` (@${s.handle})`);
-            if (!s.wound.outright) ev(s, sevD === 'light' ? 'hit' : 'wounded', eventEntry('nightRaidRepelledHit', s, day, theme, story, { target: v.name, side: short(theme, e) }, today));
+            told.set(s.id, ev(v, 'raid', eventEntry(s.wound.outright ? 'raidRepelledKill' : 'raidRepelled', v, day, theme, homeStory, { target: s.name, side: short(theme, f) }, today) + ` (@${s.handle})`));
+            if (!s.wound.outright) ev(s, sevD === 'light' ? 'hit' : 'wounded', eventEntry('nightRaidRepelledHit', s, day, theme, pair(s, 'nightRaidRepelledHit'), { target: v.name, side: short(theme, e) }, today) + ` (@${v.handle})`);
           } else {
-            ev(v, 'raid', eventEntry('raidRepelled', v, day, theme, story, { target: s.name, side: short(theme, f) }, today));
-            ev(s, 'raid', eventEntry('nightRaidRepelled', s, day, theme, story, { side: short(theme, e) }, today));
+            told.set(s.id, ev(v, 'raid', eventEntry('raidRepelled', v, day, theme, homeStory, { target: s.name, side: short(theme, f) }, today)));
+            ev(s, 'raid', eventEntry('nightRaidRepelled', s, day, theme, pair(s, 'nightRaidRepelled'), { side: short(theme, e) }, today) + ` Driven off by ${v.name} of the ${short(theme, e)} (@${v.handle}).`); // 28. 12.: i kdo jen utekl, ví, kdo ho odrazil
           }
         }
       }
@@ -424,8 +429,9 @@ export function battleTick(state, theme, story, day, ctx = {}) {
           const dies = (sev === 'crit' && gr() < (RC.kill ?? 0.8)) || (sev === 'heavy' && gr() < (RC.killHeavy ?? 0.5));
           if (dies) { t.wound.outright = 'raid'; r.kills++; r.best[s.handle] = (r.best[s.handle] || 0) + 1; } else r.wounded++;
           stats[f].hits.fire.raider = (stats[f].hits.fire.raider || 0) + 1; s.hits = (s.hits || 0) + 1;
-          ev(s, 'raid', eventEntry(t !== t0 ? (dies ? 'nightRaidGrenadeSecondKill' : 'nightRaidGrenadeSecond') : dies ? 'nightRaidGrenadeKill' : 'nightRaidGrenadeWound', s, day, theme, story, { target: t.name, side: short(theme, e) }, today) + ` (@${t.handle})`);
-          if (!dies) ev(t, 'wounded', eventEntry('nightRaidGrenadeHit', t, day, theme, story, { target: s.name, side: short(theme, f) }, today) + ` (@${s.handle})`);
+          const nadeSaid = ev(s, 'raid', eventEntry(t !== t0 ? (dies ? 'nightRaidGrenadeSecondKill' : 'nightRaidGrenadeSecond') : dies ? 'nightRaidGrenadeKill' : 'nightRaidGrenadeWound', s, day, theme, suit(story, 'nightRaidGrenadeWound', { sev, raid: true }), { target: t.name, side: short(theme, e) }, today) + ` (@${t.handle})`);
+          told.set(t.id, nadeSaid);
+          if (!dies) ev(t, 'wounded', eventEntry('nightRaidGrenadeHit', t, day, theme, pair(t, 'nightRaidGrenadeHit'), { target: s.name, side: short(theme, f) }, today) + ` (@${s.handle})`);
         }
       }
       for (let round = 0; !repelled && round < (RC.rounds || 1) && (round === 0 || won === round); round++) {
@@ -443,10 +449,12 @@ export function battleTick(state, theme, story, day, ctx = {}) {
         else r.wounded++;
         stats[f].hits.fire.raider = (stats[f].hits.fire.raider || 0) + 1;
         s.hits = (s.hits || 0) + 1;
-        const told = eventEntry((round > 0 || bombed) && story.nightRaidNextKill?.length ? (dies ? 'nightRaidNextKill' : 'nightRaidNextWound') : dies ? 'nightRaidKill' : 'nightRaidWound', s, day, theme, story, { target: t.name, targetHandle: t.handle, side: short(theme, e) }, today);
-        ev(s, 'raid', told + ` (@${t.handle})`);
+        const mild = (k) => suit(story, k, { sev: t.wound.sev, raid: true }), next = (round > 0 || bombed) && story.nightRaidNextKill?.length;
+        const said = eventEntry((round > 0 || bombed) && story.nightRaidNextKill?.length ? (dies ? 'nightRaidNextKill' : 'nightRaidNextWound') : dies ? 'nightRaidKill' : 'nightRaidWound', s, day, theme, mild(next ? 'nightRaidNextWound' : 'nightRaidWound'), { target: t.name, targetHandle: t.handle, side: short(theme, e) }, today);
+        ev(s, 'raid', said + ` (@${t.handle})`);
+        told.set(t.id, said);
         if (!dies) { // 28. 12. (hráč na Discordu): deník raněného mluví o stejné zbrani jako deník raidera
-          const hurt = eventEntry('nightRaidStabbed', t, day, theme, sameWeapon(story, 'nightRaidStabbed', told), { target: s.name, side: short(theme, f) }, today);
+          const hurt = eventEntry('nightRaidStabbed', t, day, theme, pair(t, 'nightRaidStabbed'), { target: s.name, side: short(theme, f) }, today);
           ev(t, 'wounded', hurt + (hurt.includes(s.name) ? ` (@${s.handle})` : ` Raider: ${s.name} of the ${short(theme, f)} (@${s.handle}).`));
         }
       } else if (round === 0) r.empty++;
@@ -461,7 +469,9 @@ export function battleTick(state, theme, story, day, ctx = {}) {
         wound(s, sev, { raid: true, back: true, ...(shooter ? { by: { handle: shooter.handle, name: shooter.name, role: shooter.archetype, faction: e } } : {}) });
         if ((sev === 'crit' && rr() < (RC.raiderKill ?? 0.6)) || (sev === 'heavy' && rr() < (RC.raiderKillHeavy ?? 0.3))) { s.wound.outright = 'raid'; r.fell++; }
         else r.hurt++;
-        if (!s.wound.outright) ev(s, sev === 'light' ? 'hit' : 'wounded', eventEntry('nightRaidHurt', s, day, theme, story, {}, today));
+        const key = s.wound.outright ? 'nightRaidShotKill' : 'nightRaidShotWound';
+        if (shooter && story[key]?.length) told.set(s.id, ev(shooter, 'raid', eventEntry(key, shooter, day, theme, suit(story, key, { sev: s.wound.outright ? undefined : sev, raid: true }), { target: s.name, side: short(theme, f) }, today) + ` (@${s.handle})`)); // kdo raidera trefil, to má v deníku taky
+        if (!s.wound.outright) ev(s, sev === 'light' ? 'hit' : 'wounded', eventEntry('nightRaidHurt', s, day, theme, pair(s, 'nightRaidHurt'), {}, today) + (shooter ? ` Shot by ${shooter.name} of the ${short(theme, e)} (@${shooter.handle}).` : ''));
       } else if (!won && !bombed && !repelled) ev(s, 'raid', eventEntry(nade ? 'nightRaidGrenadeMiss' : 'nightRaidBack', s, day, theme, story, { side: short(theme, e) }, today)); // vrátil se bez zranění a nikoho nezasáhl: zápis vždy (9. 12., hráč na Discordu: raid v deníku chyběl, dřív jen 50 %)
       // nášivka útočné čety (Storm patch, uživatel 10. 12.): kdo PŘEŽIJE třetí raid; osobní, nástupce si ji musí zasloužit sám
       if (RC.badgeAt && s.raids >= RC.badgeAt && !s.wound?.outright && !(s.medals || []).includes('raider')) {
@@ -590,7 +600,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
   const byHandle = NEM ? new Map(state.soldiers.map((x) => [x.handle, x])) : null;
   if (cfg.ranks) assignSquads(state, theme);
   const ncoLead = leadMap(state, theme); // 11. 12.: velitel družstva a sergeant čety: malý bonus k palbě
-  for (let round = 0; round < rounds; round++) for (const s of (round ? shooters.filter(able) : shooters).filter((x) => shotsOf(x) > round)) { // v dalším kole střílí jen ti, kdo zůstali zdraví po předchozím (obě strany naráz)
+  for (let round = 0; round < rounds; round++) { const late = []; for (const s of (round ? shooters.filter(able) : shooters).filter((x) => shotsOf(x) > round)) { // v dalším kole střílí jen ti, kdo zůstali zdraví po předchozím (obě strany naráz)
     const f = s.faction, e = 1 - f;
     const fire = role(cfg, s, 'fire');
     if (!fire) continue;
@@ -636,7 +646,9 @@ export function battleTick(state, theme, story, day, ctx = {}) {
     if (prev) sev = prev.sev === 'light' ? (sev === 'light' ? 'heavy' : sev) : 'crit';
     taken.add(t.id);
     wound(t, sev, { by: { handle: s.handle, name: s.name, role: s.archetype, faction: f } });
+    if (prev && prev.sev !== 'light') t.wound.lying = true; // ležel už od včerejška: zápis netvrdí, že stál na hlídce
     if (prev && prev.sev !== 'light') t.wound.outright = 'shot';
+    let sworn = null;
     if (NEM) {
       if (nemOk && t === nem && s.nemesis) { // odveta: voják zasáhl svého soupeře
         const rv = story.nemesisRevenge?.length ? eventEntry('nemesisRevenge', s, day, theme, story, { target: t.name, targetHandle: t.handle, side: short(theme, e) }, today) : null;
@@ -644,7 +656,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
         s.revenges = (s.revenges || 0) + 1; s.nemesis = null;
       } else if ((sev === 'heavy' || sev === 'crit') && !t.nemesis && t.status !== 'fallen' && rngFor(t.id, 'nemesis', day)() < NEM.assign) { // nový soupeř (ne každý a vždy jen jeden)
         t.nemesis = { handle: s.handle, name: s.name, day, f };
-        if (story.nemesisSworn?.length) ev(t, 'nemesis', eventEntry('nemesisSworn', t, day, theme, story, { target: s.name, side: short(theme, f) }, today));
+        if (story.nemesisSworn?.length) sworn = () => ev(t, 'nemesis', eventEntry('nemesisSworn', t, day, theme, story, { target: s.name, side: short(theme, f) }, today));
       }
     }
     // smrtelný zásah kulkou (roles.<role>.kill nebo roles.kill): kritický zásah může zabít na místě
@@ -657,27 +669,29 @@ export function battleTick(state, theme, story, day, ctx = {}) {
     gainXp(theme, s, cfg.xp.gain.hit[sev] * (mates.some((m) => m.archetype === 'officer') ? 1 + R.officer.xp : 1));
     const by = ` Shot by ${s.name} of the ${short(theme, f)} (@${s.handle}).`;
     const bk = { light: 'bulletLight', heavy: 'bulletHeavy', crit: 'bulletCrit' }[sev];
-    ev(t, sev === 'light' ? 'hit' : 'wounded', eventEntry(story[bk] ? bk : hitKind(sev), t, day, theme, story, {}, today) + by);
+    // obě strany střílí naráz: zápis zasaženého až po celém kole, jinak by v deníku „ležel“ a hned potom střílel
+    late.push(() => { const kind = story[bk] ? bk : hitKind(sev); hitText(t, sev === 'light' ? 'hit' : 'wounded', () => eventEntry(kind, t, day, theme, pair(t, kind), {}, today) + by); if (sworn && !t.wound?.outright) sworn(); });
     fireLog.push({ by: s.handle, byF: f, role: s.archetype, at: t.handle, sev });
     // texty role (story.shotHit_<role>) se přimíchají k obecným: jeden společný balík, takže se nic neopakuje, dokud se nevyčerpá celý
     const own = story[`shotHit_${s.archetype}`];
     // zabil na místě → v deníku střelce „killed“ (10. 12., hráč na Discordu: střelec, který ho zabil, o tom v deníku nic neměl)
     const how = t.wound?.outright ? 'killed' : { light: 'grazed', heavy: 'badly wounded', crit: 'gravely wounded' }[sev];
-    ev(s, 'shot', eventEntry('shotHit', s, day, theme, own?.length ? { ...story, shotHit: s.archetype === 'pilot' ? own : [...story.shotHit, ...own] } : story, { target: t.name, targetHandle: t.handle, how, range: shotRange(s.archetype, rand) }, today).replace(/, now killed\b/, ', now dead'));
+    told.set(t.id, ev(s, 'shot', eventEntry('shotHit', s, day, theme, suit(own?.length ? { ...story, shotHit: s.archetype === 'pilot' ? own : [...story.shotHit, ...own] } : story, 'shotHit', { shooter: s.archetype }), { target: t.name, targetHandle: t.handle, how, range: shotRange(s.archetype, rand) }, today).replace(/, now killed\b/, ', now dead')));
     if (s.archetype === 'sniper' && t.wound?.outright) nickCands.push({ s, kind: 'sniper' });
     if (s.archetype === 'machinegunner') {
       if (sev === 'crit') nickCands.push({ s, kind: 'mg' });
       if (cfg.nick?.overheat && rngFor(s.id, 'overheat', day)() < cfg.nick.overheat) ev(s, 'shot', eventEntry('overheat_machinegunner', s, day, theme, story, {}, today)); // jen příběh, boj se nemění
     }
   }
+  for (const fn of late) fn(); }
 
   // tanky (engine/tank.js, theme.tanks.enabled): palba a přejetí, hody svazkem granátů, zničení; zásahy jako běžná zranění (lůžka, ošetření)
   if (theme.tanks?.enabled && !truce) {
     const tk = tankDay(state, theme, {
-      day, stats, X, short: (f) => short(theme, f), wound, ev,
+      day, stats, X, short: (f) => short(theme, f), wound, ev, facts: ctx.facts,
       pool: (f) => state.soldiers.filter((s) => s.faction === f && able(s) && onGround(s)),
       story, say: (tpl, s, vars = {}) => fill(tpl, soldierVars(s, theme, story, vars), rngFor(s.id, 'tanksay', day)), // příhody dvojic z osádky
-      entry: (kind, s, vars = {}) => (story[kind]?.length ? eventEntry(kind, s, day, theme, story, vars, today) : null),
+      entry: (kind, s, vars = {}, c = null) => (story[kind]?.length ? eventEntry(kind, s, day, theme, c ? suit(story, kind, c) : story, vars, today) : null),
     });
     out.news.push(...tk.news);
   }
@@ -694,6 +708,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
   const scale = (f) => (D?.per ? Math.max(1, size[f] / D.per) : 1);
   const maxOf = (f) => (!D ? Infinity : Math.round((barrage?.target === f && shelled.size ? D.shellMax ?? Infinity : D.max ?? Infinity) * scale(f)));
   const minOf = (f) => Math.round((D?.min || 0) * scale(f));
+  const bgLate = [];
   const bgHit = (s, sev, underShells, mine = false) => {
     wound(s, sev, underShells ? { shell: true } : {});
     if (underShells) { shellHits.push(s); stats[s.faction].hits.shell++; } else stats[s.faction].hits.bg++;
@@ -702,7 +717,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
     const k2 = mine && story[`mine${kind.slice(3)}`] ? `mine${kind.slice(3)}`
       : underShells && story[`shell${kind.slice(3)}`] ? `shell${kind.slice(3)}`
       : silent && story[bullet] && rngFor(s.id, 'quiet', day)() < 0.5 ? bullet : kind;
-    if (mine !== 'quiet') ev(s, sev === 'light' ? 'hit' : 'wounded', eventEntry(k2, s, day, theme, story, {}, today)); // mine === 'quiet': zabit na místě, zápis o zranění by si protiřečil
+    bgLate.push(() => hitText(s, sev === 'light' ? 'hit' : 'wounded', () => eventEntry(k2, s, day, theme, suit(story, k2, { lying: false }), {}, today))); // až se ví, jestli nepadl na místě: zápis o zranění by si protiřečil
   };
   const order = state.soldiers.map((s) => [rngFor(s.id, 'order', day)(), s]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
   for (const s of order) {
@@ -753,18 +768,21 @@ export function battleTick(state, theme, story, day, ctx = {}) {
     }
   });
 
+  for (const fn of bgLate) fn();
+
   // 3–4) místo pro raněné a péče mediků, po stranách
   const deathsToday = theme.factions.map(() => 0);
   const alive = theme.factions.map((_, f) => state.soldiers.filter((s) => s.faction === f && s.status !== 'fallen').length);
   const cap = theme.factions.map((_, f) => Math.max(cfg.maxDeaths.min, Math.floor(alive[f] * cfg.maxDeaths.share)));
   const die = (s, kind, cause, vars = {}, raid = false) => {
     const f = s.faction;
-    if (cause !== 'gas' && deathsToday[f] >= cap[f]) { stats[f].capped++; return false; } // pojistka: přežije do zítřka (plyn se nestropuje: bez masky v oblaku je smrt blízko)
+    if (cause !== 'gas' && deathsToday[f] >= cap[f]) { stats[f].capped++; ctx.facts?.push({ k: 'capped', h: s.handle, name: s.name, by: s.wound?.by }); return false; } // pojistka: přežije do zítřka (plyn se nestropuje: bez masky v oblaku je smrt blízko)
     deathsToday[f]++;
     stats[f].deaths[cause] = (stats[f].deaths[cause] || 0) + 1;
     const by = s.wound?.by;
-    if (NEM) for (const x of state.soldiers) if (x.nemesis?.handle === s.handle && x.status !== 'fallen') { x.nemesis = null; if (story.nemesisGone?.length) addEntry(x, day, eventEntry('nemesisGone', x, day, theme, story, { target: s.name }, today)); } // soupeř padl (jinou rukou): vlákno končí
-    ev(s, 'fallen', eventEntry(kind, s, day, theme, story, vars, today) + (cause === 'shot' && by ? ` ${raid ? 'Killed in the night raid by' : 'Shot by'} ${by.name} of the ${short(theme, by.faction)} (@${by.handle}).` : ''));
+    ctx.facts?.push({ k: 'death', h: s.handle, name: s.name, cause, by, raid, place: s.wound?.place, lying: !!s.wound?.lying, days: day - (s.wound?.day ?? day), bedDays: day - (s.wound?.bedDay ?? day), tankC: s.wound?.tankC });
+    if (NEM) for (const x of state.soldiers) if (x.nemesis?.handle === s.handle && x.status !== 'fallen') { x.nemesis = null; if (by?.handle !== x.handle && story.nemesisGone?.length) addEntry(x, day, eventEntry('nemesisGone', x, day, theme, story, { target: s.name }, today)); } // soupeř padl (jinou rukou): vlákno končí
+    ev(s, 'fallen', eventEntry(kind, s, day, theme, pair(s, kind, /^died/.test(kind) ? { place: s.wound?.place, days: day - (kind === 'diedInBed' ? s.wound?.bedDay ?? day : s.wound?.day ?? day), role: undefined, lying: undefined } : s.wound?.tankC || {}), vars, today) + (cause === 'shot' && by ? ` ${raid ? 'Killed in the night raid by' : 'Shot by'} ${by.name} of the ${short(theme, by.faction)} (@${by.handle}).` : ''));
     fallSoldier(s, day, ['wounds', 'shell', 'shot', 'gas', 'tank'].includes(cause) ? cause : 'nobed', cause === 'shot' && by ? { by: by.handle } : cause === 'tank' && by?.tank ? { tank: by.tank, ...(s.wound?.crush ? { crush: true } : {}), ...(s.wound?.own ? { own: true } : {}), ...(s.wound?.crew ? { crew: true } : {}) } : {});
     if (cause === 'shot' && by) { const k = state.soldiers.find((x) => x.handle === by.handle); if (k) { k.kills = (k.kills || 0) + 1; if (k.weapon && k.status !== 'fallen' && story.weaponMark?.length) addEntry(k, day, eventEntry('weaponMark', k, day, theme, story, { target: s.name }, today)); } } // rodová puška: nový zářez do deníku
     return true;
@@ -777,10 +795,16 @@ export function battleTick(state, theme, story, day, ctx = {}) {
     const pri = (s) => ({ crit: 0, heavy: 1, light: 2 })[s.wound.sev];
     for (const s of state.soldiers.filter((x) => x.faction === f && x.wound?.outright)) {
       const how = s.wound.outright, by = s.wound.by;
+      ctx.facts?.push({ k: 'outright', h: s.handle, how });
       delete s.wound.outright;
       const key = how === 'tank' ? (s.wound.crew ? 'tankCrewKilled' : s.wound.own ? 'killedOwnTank' : s.wound.crush ? 'killedCrush' : 'killedTank') : how === 'raid' ? (s.wound.repelled && story.nightRaidFellRepelled ? 'nightRaidFellRepelled' : s.wound.back ? 'nightRaidFell' : s.wound.nade ? 'nightRaidGrenadeKilled' : 'nightRaidKilled') : how === 'shot' ? 'killedShot' : how === 'gas' ? 'killedGas' : s.wound.mine && story.killedMine ? 'killedMine' : 'killedShell'; // raider padlý na cestě zpět má vlastní texty (19. 11.: dřív dostal text obránce)
       const fell = die(s, story[key] ? key : 'diedNoBed', how === 'raid' ? 'shot' : how, by ? { target: by.name ?? by.tank, targetHandle: by.handle, side: short(theme, by.faction) } : {}, how === 'raid');
-      if (!fell && how === 'tank' && story.tankHitCrit) ev(s, 'wounded', eventEntry(s.wound.own ? 'tankOwnHurt' : 'tankHitCrit', s, day, theme, story, { target: by?.tank, side: short(theme, by?.faction ?? 0) }, today)); // denní strop smrtí: přežil, ale zápis o zásahu tankem mít musí
+      if (!fell) { // pojistka ho nechala žít: doplní se zápis o zásahu a útočník se dozví, že přežil
+        const h = held.get(s.id), k = by?.handle && state.soldiers.find((x) => x.handle === by.handle);
+        if (h) ev(s, h[0], h[1]()); else if (how === 'raid') ev(s, 'wounded', eventEntry('hitCrit', s, day, theme, story, {}, today));
+        if (k && k.status !== 'fallen' && story.notDead?.length) ev(k, 'raid', eventEntry('notDead', k, day, theme, story, { target: s.name }, today));
+      }
+      if (!fell && how === 'tank' && story.tankHitCrit) ev(s, 'wounded', eventEntry(s.wound.own ? 'hitCrit' : 'tankHitCrit', s, day, theme, story, { target: by?.tank, side: short(theme, by?.faction ?? 0) }, today)); // denní strop smrtí: přežil, ale zápis o zásahu tankem mít musí
     }
     const place = () => {
       side.beds = side.beds.filter((id) => state.soldiers.some((s) => s.id === id && isWounded(s) && s.wound.place === 'bed'));
@@ -843,24 +867,22 @@ export function battleTick(state, theme, story, day, ctx = {}) {
       supply = Math.max(0, supply - n);
       s.wound.care = g;
       if (g > 0 && medics.length) {
-        const m = medics[Math.floor(rngFor(s.id, 'medic', day)() * medics.length)];
+        // 20. 12. (Discord #bugs: „Tobias z W-F3, který je strašně daleko, mi obvazuje ruku“): osobní zápis jen od medika, který je poblíž raněného.
+        // 28. 12.: kdo je v deníku raněného, tomu se ošetření i počítá (dřív počítadlo dostal náhodný medik z celé fronty); další dny péče se dělí mezi všechny.
+        const mc = (() => { const c = near(medics, X(s), range * 2).filter((x) => x.id !== s.id); return c.length ? c[Math.floor(rngFor(s.id, 'medicNear', day)() * c.length)] : null; })();
+        const sev = s.wound.sev, first = mc && !s.wound.savedBy;
+        const m = first ? mc : medics[Math.floor(rngFor(s.id, 'medic', day)() * medics.length)];
         m.treated = (m.treated || 0) + 1;
-        // 20. 12. (Discord #bugs: „Tobias z W-F3, který je strašně daleko, mi obvazuje ruku“, zápis o vojákovi 13 rohů zákopu daleko): osobní zápis o ošetření jen od medika, který je poblíž raněného
-        const mc = (() => { const c = near(medics, X(s), range * 2); return c.length ? c[Math.floor(rngFor(s.id, 'medicNear', day)() * c.length)] : null; })();
+        const by = s.wound.by, gas = !!s.wound.gas, c = { place: s.wound.place, part: s.wound.part, role: by?.role, gas };
         // 13. 12. (Discord): kdo raněného ošetřil, je jednou za zranění v deníku RANĚNÉHO (osobní vděčnost)
-        if (mc && !s.wound.savedBy && story['treatedBy' + {light:'Light',heavy:'Heavy',crit:'Crit'}[s.wound.sev]]) { s.wound.savedBy = mc.handle; addEntry(s, day, eventEntry('treatedBy' + { light: 'Light', heavy: 'Heavy', crit: 'Crit' }[s.wound.sev], s, day, theme, story, { target: m.name, part: partOf(s) }, today)); }
-        if (mc && !patientOf.has(mc.id)) patientOf.set(mc.id, s); // 9. 12. (Discord): nosič má v deníku rozhovor s jedním konkrétním pacientem dne
+        const tk = gas && story.treatedByGas ? 'treatedByGas' : 'treatedBy' + { light: 'Light', heavy: 'Heavy', crit: 'Crit' }[sev];
+        ctx.facts?.push({ k: 'care', h: s.handle, name: s.name, medic: m.handle, first: !!first, sev, gas, place: s.wound.place, part: s.wound.part });
+        if (first && story[tk]) { const w = s.wound, part = partOf(s); thanks.set(s.id, () => { w.savedBy = mc.handle; (thanked.get(mc.id) || thanked.set(mc.id, []).get(mc.id)).push(s); note(s, 'treated', eventEntry(tk, s, day, theme, suit(story, tk, c), { target: mc.name, part }, today)); }); }
+        const pm = first ? mc : s.wound.savedBy && medics.find((x) => x.handle === s.wound.savedBy); // rozhovor má medik s tím, komu opravdu pomáhá on, ne jiný
+        if (pm && !patientOf.has(pm.id)) patientOf.set(pm.id, { p: s, name: s.name, first, sev, gas, c, part: partOf(s) }); // 9. 12. (Discord): nosič má v deníku rozhovor s jedním konkrétním pacientem dne
         if (cfg.nick?.medicAt && m.treated === cfg.nick.medicAt) nickCands.push({ s: m, kind: 'medic' });
         gainXp(theme, m, cfg.xp.gain.treat * g);
       }
-    }
-
-    const PS = cfg.care.patientStory ?? 0.7; // šance na zápis rozhovoru s pacientem (jen nosič bez jiné události dne)
-    for (const [mid, p] of patientOf) {
-      const m = medics.find((x) => x.id === mid);
-      const key = { light: 'medicPatientLight', heavy: 'medicPatientHeavy', crit: 'medicPatientCrit' }[p.wound.sev];
-      if (!m || out.ids.has(m.id) || !story[key] || rngFor(m.id, 'patient', day)() >= PS) continue;
-      ev(m, 'patient', eventEntry(key, m, day, theme, story, { target: p.name, targetHandle: p.handle, part: partOf(p) }, today) + ` (@${p.handle})`);
     }
 
     for (const s of mine()) {
@@ -880,11 +902,12 @@ export function battleTick(state, theme, story, day, ctx = {}) {
         if (!(day - (s.enlisted ?? day) < cfg.newbieDays) && rand() < worsen) {
           w.sev = 'heavy';
           w.place = null;
-          ev(s, 'wounded', eventEntry('worsened', s, day, theme, story, { part: partOf(s) }, today));
+          ev(s, 'wounded', eventEntry('worsened', s, day, theme, suit(story, 'worsened', { was: 'light', days: day - w.day }), { part: partOf(s) }, today));
         } else if (rand() < Math.min(1, C.heal * g * (ctx.healOf?.(s) ?? 1) + cookHeal + C.baseHeal)) {
+          const since = w.day, part = partOf(s); // místo rány dřív, než zranění zmizí („the wound on his wound healed“)
           s.wound = null;
           s.status = 'active';
-          ev(s, 'patched', eventEntry(s.archetype === 'tanker' && story.tankerBack ? 'tankerBack' : 'patched', s, day, theme, story, { part: partOf(s) }, today));
+          ev(s, 'patched', eventEntry(s.archetype === 'tanker' && story.tankerBack ? 'tankerBack' : 'patched', s, day, theme, suit(story, 'patched', { days: day - since }), { part }, today));
         }
       } else if (w.place === 'bed') {
         // na lůžku v nemocnici se operuje (domluveno s uživatelem 13. 11.): první noc na lůžku rozhoduje. Kritický ji přežije s rizikem
@@ -893,7 +916,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
         if (!w.operated) {
           if (w.sev === 'crit' && rand() < C.dieBase * H.critRisk * (ctx.dieOf?.(s) ?? 1)) { if (die(s, 'diedInBed', 'wounds')) continue; }
           w.operated = true;
-          if (w.sev === 'crit') { w.wasCrit = true; w.sev = 'heavy'; ev(s, 'stabilized', eventEntry('stabilized', s, day, theme, story, {}, today)); }
+          if (w.sev === 'crit') { w.wasCrit = true; w.sev = 'heavy'; ev(s, 'stabilized', eventEntry('stabilized', s, day, theme, suit(story, 'stabilized', { place: s.wound.place }), {}, today)); }
         }
         // 2 dny od uložení: zpět na frontu (i kdo ležel déle podle starých pravidel, odchází hned)
         if (day - (w.bedDay ?? day) >= (cfg.care.bedDays ? (w.wasCrit ? cfg.care.bedDays.crit : cfg.care.bedDays.heavy) : 2)) recover(s, 'recovered'); // bedDays (26. 11.): těžký 1 den, kritický 2
@@ -909,7 +932,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
           if (rand() < ph + (R.chaplain.heavy ? faith * (1 - ph) : 0)) recover(s, 'patchedStretcher');
           else if (C.resolveWorsen != null && rand() < C.resolveWorsen + (C.resolveWorsenCare || 0) * g + (R.chaplain.heavy ? faith * 0.5 : 0)) { // podíl zhoršení (místo smrti) roste s péčí mediků a vírou kaplana // rozhodnutí v jednom dni (26. 11., uživatel): zahojí se, zhorší se na kritického, nebo zemře
             w.sev = 'crit'; w.critDays = 0; s.lastCrit = day;
-            ev(s, 'wounded', eventEntry('worsened', s, day, theme, story, { part: partOf(s) }, today));
+            ev(s, 'wounded', eventEntry('worsened', s, day, theme, suit(story, 'worsened', { was: 'heavy', days: day - w.day }), { part: partOf(s) }, today));
           } else if (die(s, 'diedNoBed', 'nocare')) continue;
           continue;
         }
@@ -921,7 +944,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
         if (!fresh && !newbie && rand() < C.worsen * (1 - g) * (trench ? C.trench : 1)) {
           w.sev = 'crit';
           s.lastCrit = day;
-          ev(s, 'wounded', eventEntry('worsened', s, day, theme, story, { part: partOf(s) }, today));
+          ev(s, 'wounded', eventEntry('worsened', s, day, theme, suit(story, 'worsened', { was: 'heavy', days: day - w.day }), { part: partOf(s) }, today));
         } else if (!fresh && day - w.day >= C.minDays && rand() < C.heal * Math.pow(g, C.healPow ?? 1) * (trench ? 0.5 : 1) * (ctx.healOf?.(s) ?? 1)) { // healPow: bez péče se těžký skoro nezahojí
           recover(s, 'patchedStretcher');
         }
@@ -933,9 +956,20 @@ export function battleTick(state, theme, story, day, ctx = {}) {
           const pDie = (C.dieBase + C.dieNoCare * (1 - g)) * (1 - faith) * (ctx.dieOf?.(s) ?? 1);
           if (rand() < pDie) { if (die(s, 'diedNoBed', 'nocare')) continue; }
           w.critDays = (w.critDays || 0) + 1;
-          if (w.critDays >= C.stabilize && g >= 1) { w.sev = 'heavy'; ev(s, 'stabilized', eventEntry('stabilized', s, day, theme, story, {}, today)); }
+          if (w.critDays >= C.stabilize && g >= 1) { w.sev = 'heavy'; ev(s, 'stabilized', eventEntry('stabilized', s, day, theme, suit(story, 'stabilized', { place: s.wound.place }), {}, today)); }
         }
       }
+    }
+    for (const [id, th] of [...thanks]) { thanks.delete(id); th(); } // komu se dál nic nestalo
+    // zápisy mediků až po rozhodnutí dne: o tom, kdo ošetření nepřežil, medik nepíše „budeš v pořádku“
+    const PS = cfg.care.patientStory ?? 0.7; // šance na zápis rozhovoru s pacientem (jen nosič bez jiné události dne)
+    for (const [mid, q] of patientOf) {
+      const m = medics.find((x) => x.id === mid), p = q.p, lost = p.status === 'fallen';
+      const key = lost && story.medicPatientLost ? 'medicPatientLost' : q.gas && story.medicPatientGas ? 'medicPatientGas' : { light: 'medicPatientLight', heavy: 'medicPatientHeavy', crit: 'medicPatientCrit' }[q.sev];
+      if (!lost && (p.status === 'active' || (q.sev === 'light' && !q.first))) continue; // kdo dnes odešel na linii, toho medik „nenašel krvácet“
+      if (!m || m.status === 'fallen' || out.ids.has(m.id) || !story[key] || rngFor(m.id, 'patient', day)() >= PS) continue;
+      ev(m, 'patient', eventEntry(key, m, day, theme, suit(story, key, q.c), { target: q.name, targetHandle: p.handle, part: q.part }, today) + ` (@${p.handle})`);
+      thanked.set(m.id, (thanked.get(m.id) || []).filter((x) => x !== p)); // o tom už píše rozhovor
     }
     place(); // uvolněná lůžka a nosítka obsadí čekající (kritičtí první)
 
@@ -996,7 +1030,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
   });
 
   function recover(s, kind) {
-    const part = partOf(s);
+    const part = partOf(s), where = { place: s.wound?.place, days: day - (s.wound?.day ?? day) };
     if (s.wound?.wasCrit || (s.lastCrit != null && day - s.lastCrit <= 6)) nickCands.push({ s, kind: 'survivor' }); // 9. 12. (Discord): přežil kritické zranění
     s.wound = null;
     s.status = 'active';
@@ -1005,8 +1039,14 @@ export function battleTick(state, theme, story, day, ctx = {}) {
     gainXp(theme, s, cfg.xp.gain.scar);
     const pk = s.archetype === 'pilot' && story.pilotBack ? 'pilotBack' : s.archetype === 'tanker' && story.tankerBack ? 'tankerBack' : kind; // 9. 12.: pilot se vrací k letadlu, ne do zákopu
     if (pk === 'pilotBack') s.pilotDown = null;
-    ev(s, 'recovered', eventEntry(pk, s, day, theme, story, { part }, today));
+    ev(s, 'recovered', eventEntry(pk, s, day, theme, pk === 'patchedStretcher' ? suit(story, pk, where) : story, { part }, today));
   }
+
+  // ostatní, které medik dnes ošetřil: jedna věta za jeho zápis dne (roster.js), aby seděl s deníky raněných
+  out.medicNotes = [...thanked].filter(([, l]) => l.length && story.medicAlso).map(([id, l]) => {
+    const m = state.soldiers.find((x) => x.id === id), some = l.slice(0, 6), n = l.length - some.length, who = [...some.map((x) => `${x.name} (@${x.handle})`), ...(n ? [`${n} more`] : [])];
+    return [m, who.length < 2 ? who[0] : `${who.slice(0, -1).join(', ')} and ${who.at(-1)}`];
+  }).filter(([m]) => m && m.status !== 'fallen');
 
   // XP za přežitý den
   for (const s of state.soldiers) {
