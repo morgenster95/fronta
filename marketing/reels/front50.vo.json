@@ -1,0 +1,90 @@
+{
+ "seconds": 56.8,
+ "voice": "en-GB-RyanNeural",
+ "lines": [
+  [
+   0.9,
+   3.37,
+   "Day fifty. Today, somebody shot the President.",
+   "day"
+  ],
+  [
+   4.52,
+   3.03,
+   "At noon, Elias Hale came out to read the names of the fallen.",
+   "hale"
+  ],
+  [
+   7.8,
+   4.5,
+   "Beside him stood Martin Hollis. He once voted no to closing the canal.",
+   "hollis"
+  ],
+  [
+   12.55,
+   3.7,
+   "Hale was on the second page when a man in an olive coat stepped out of the crowd.",
+   "man"
+  ],
+  [
+   16.5,
+   4.4,
+   "~4.4",
+   "shot"
+  ],
+  [
+   21.15,
+   4.51,
+   "Hollis was killed on the spot. The President is alive, but badly wounded.",
+   "hit"
+  ],
+  [
+   25.91,
+   4.27,
+   "The gunman ran for the harbor. League guards shot him dead at the piers.",
+   "run"
+  ],
+  [
+   30.43,
+   5.97,
+   "No papers. No name. Only a coat, with one button sewn on in yellow thread.",
+   "coat"
+  ],
+  [
+   36.65,
+   4.45,
+   "At the front, a voice called over from the Hegemony side. Is he alive?",
+   "alive"
+  ],
+  [
+   41.35,
+   0.9,
+   "~0.9",
+   "wait"
+  ],
+  [
+   42.5,
+   3.05,
+   "For a while nobody answered. Then somebody did.",
+   "answer"
+  ],
+  [
+   45.8,
+   2.17,
+   "A few minutes later, the guns started again.",
+   "again"
+  ],
+  [
+   48.22,
+   1.73,
+   "Nobody has given the gunman a name.",
+   "who"
+  ],
+  [
+   50.2,
+   3.13,
+   "Pick your side. Comment Hegemony or Concord.",
+   "cta"
+  ]
+ ]
+}
