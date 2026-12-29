@@ -1,0 +1,276 @@
+{
+ "seconds": 167.8,
+ "voice": "en-GB-RyanNeural",
+ "lines": [
+  [
+   0.8,
+   3.21,
+   "Fifty days ago, the war for the Blackwater Canal began.",
+   "open"
+  ],
+  [
+   4.26,
+   3.65,
+   "Since then, more than seven thousand five hundred soldiers have fallen.",
+   "toll"
+  ],
+  [
+   8.16,
+   0.7,
+   "~0.7",
+   "p1"
+  ],
+  [
+   9.11,
+   6.27,
+   "On Day 45, the guns went quiet. Somebody started to sing, and nobody shot at him.",
+   "sing"
+  ],
+  [
+   15.63,
+   6.74,
+   "On Day 46, both headquarters ordered their men back. Two cooks put their pots over one fire.",
+   "cooks"
+  ],
+  [
+   22.62,
+   5.68,
+   "On Day 47, they played ball beside Lock Number Seven. Nobody was hit that day.",
+   "ball"
+  ],
+  [
+   28.55,
+   4.49,
+   "The League said it never happened. The Marshal had every name written down.",
+   "list"
+  ],
+  [
+   33.29,
+   0.5,
+   "~0.5",
+   "p2"
+  ],
+  [
+   34.04,
+   2.33,
+   "On Day 48, the guns spoke again.",
+   "guns"
+  ],
+  [
+   36.62,
+   5.81,
+   "That night, two hundred and ninety-one raiders went over the wire. Twenty-nine did not come back.",
+   "raid"
+  ],
+  [
+   42.68,
+   2.6,
+   "~2.6",
+   "title"
+  ],
+  [
+   45.53,
+   2.23,
+   "This is Aldermere, the capital of the Concord.",
+   "city"
+  ],
+  [
+   48.01,
+   8.39,
+   "The war is far away here. Bread is baked. Ships are unloaded. But every family is waiting for a letter.",
+   "street"
+  ],
+  [
+   56.65,
+   6.44,
+   "At noon, people stop working and walk to the League hall. Today the President will read the names of the fallen.",
+   "walk"
+  ],
+  [
+   63.34,
+   0.6,
+   "~0.6",
+   "p3"
+  ],
+  [
+   64.19,
+   2.66,
+   "President Elias Hale comes out onto the steps.",
+   "hale"
+  ],
+  [
+   67.1,
+   7.09,
+   "Beside him stands Martin Hollis, councillor of Oakhaven. When the League voted to close the canal, Hollis voted no.",
+   "hollis"
+  ],
+  [
+   74.44,
+   3.3,
+   "The President reads. The square is silent.",
+   "read"
+  ],
+  [
+   77.99,
+   1.2,
+   "~1.2",
+   "p4"
+  ],
+  [
+   79.44,
+   4.01,
+   "He is on the second page when a man in an olive army coat steps out of the crowd.",
+   "man"
+  ],
+  [
+   83.7,
+   5.2,
+   "~5.2",
+   "shot"
+  ],
+  [
+   89.15,
+   5.57,
+   "Martin Hollis was killed on the spot. The President is alive, but he is badly wounded.",
+   "hit"
+  ],
+  [
+   94.97,
+   1.51,
+   "The gunman ran for the harbor.",
+   "run"
+  ],
+  [
+   96.73,
+   2.4,
+   "~2.4",
+   "chase"
+  ],
+  [
+   99.38,
+   2.03,
+   "League guards shot him dead at the piers.",
+   "pier"
+  ],
+  [
+   101.66,
+   2.33,
+   "No papers. No name.",
+   "noname"
+  ],
+  [
+   104.24,
+   4.1,
+   "Only an olive coat from Reedbrook, with one button sewn on in yellow thread.",
+   "coat"
+  ],
+  [
+   108.59,
+   5.17,
+   "In the streets, people say a League soldier did this. But a coat is only a coat.",
+   "rumor"
+  ],
+  [
+   114.01,
+   0.6,
+   "~0.6",
+   "p5"
+  ],
+  [
+   114.86,
+   2.75,
+   "The pages with the names were left lying on the steps.",
+   "pages"
+  ],
+  [
+   117.86,
+   2.22,
+   "A clerk picked them up, and read them to the end.",
+   "clerk"
+  ],
+  [
+   120.33,
+   1.6,
+   "~1.6",
+   "p6"
+  ],
+  [
+   122.18,
+   6.09,
+   "In Dornstein, Marshal von Brandt answered the same day. Let the League look for its answer at home.",
+   "marshal"
+  ],
+  [
+   128.52,
+   0.5,
+   "~0.5",
+   "p7"
+  ],
+  [
+   129.27,
+   2.32,
+   "The front heard the news by field telephone.",
+   "phone"
+  ],
+  [
+   131.84,
+   3.23,
+   "In the Concord trench, men took off their helmets and said nothing.",
+   "helmets"
+  ],
+  [
+   135.32,
+   4.15,
+   "Then a voice called over from the Hegemony side. Is he alive?",
+   "alive"
+  ],
+  [
+   139.72,
+   1.8,
+   "~1.8",
+   "p8"
+  ],
+  [
+   141.77,
+   3.29,
+   "For a while nobody answered. Then somebody did.",
+   "answer"
+  ],
+  [
+   145.31,
+   0.8,
+   "~0.8",
+   "p9"
+  ],
+  [
+   146.36,
+   2.33,
+   "A few minutes later, the guns started again.",
+   "again"
+  ],
+  [
+   148.94,
+   8.17,
+   "Two hundred and fifteen soldiers fell on Day 50. One hundred and six for the Hegemony. One hundred and nine for the Concord.",
+   "fallen"
+  ],
+  [
+   157.36,
+   0.6,
+   "~0.6",
+   "p10"
+  ],
+  [
+   158.21,
+   1.87,
+   "Nobody has given the gunman a name.",
+   "who"
+  ],
+  [
+   160.33,
+   4.02,
+   "The war goes on. Pick your side at mudandiron dot app.",
+   "cta"
+  ]
+ ]
+}
