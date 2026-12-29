@@ -388,6 +388,14 @@ export function startReel({ name, app, cam, life, map, theme, soldiers, ui, tick
       window.__reel.frame = (t) => { frame(t); tick(t * 1000); };
     });
   }
+  if (name === 'film50') {
+    // filmové video „Day 50“ na šířku (29. 12.): shrnutí a atentát v Aldermere (reel-film50.js, cinema-d50.js); mapa se v kreslených scénách nepočítá
+    return import('./reel-film50.js').then(async ({ startFilm50Reel }) => {
+      await startFilm50Reel({ cam, life });
+      const frame = window.__reel.frame;
+      window.__reel.frame = (t) => { frame(t); if (!window.__reel.film || window.__reel.tickAll) tick(t * 1000); };
+    });
+  }
   if (name === 'front49') {
     // Day reel Day 49 (28. 12.): výsledek raidu, tabák, rodokmen, tank na raidu
     return import('./reel-front49.js').then(async ({ startDay49Reel }) => {

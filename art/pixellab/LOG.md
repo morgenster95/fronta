@@ -229,3 +229,8 @@ Bez animace, jen ukazka velikosti. Omylem s --bg (pozadi zakopu v obraze), posta
 - `crawl_prone_v6` north (pixminimax, 1 gen.): NEPOUŽITO, ve hře působí jako malý stojící panáček s velkými botami.
 - Použitá verze vznikla bez generace: snímky `hegemony@crawl_south` převedené do barev Concordu, místo obličeje záda, helma ze spritu `concord@fire_north_0`. Výsledek `concord@creep_north_0…7`. ZAMÍTNUTO uživatelem 27. 12.
 - 3. verze (uživatel: „udělat znovu a lépe vygenerovat“, pozor na měřítko): arch póz `art/cine/concord_prone_back_sheet.png` (6 gen.), `crawl_back_v7` (1 gen., příliš velký, nepoužito), `crawl_back_v8` (1 gen.) z předlohy složené z helmy a zad `concord@fire_north_0` rovnou v cílové velikosti (tělo 21 px, stojící voják 29 px) = `concord@creep_north_0…7`. SCHVÁLENO a nasazeno 27. 12.
+
+## 2026-12-29: filmové video „Day 50“ na šířku (`film50`)
+- Archy `art/cine/n50_*.png`: sněm, domy a obchody Aldermere, loď a přístav, civilisté (zezadu, zepředu, z boku), střelec, Hale, stráže, rekvizity, 7 detailů (zbraň, listy, kabát, město, Dornstein, Hale, telefon). Styl podle předloh ze hry.
+- Animace `art/anim/n50_*` (32, pixminimax, po 1 generaci). Střih `tools/n50-cut.py`, pásy pro video `tools/n50-pack.py` → `art/cine/film50/`.
+- Ceny a zadání v `ledger.jsonl`. Animace přidávaly nad hlavy světlé obláčky, čistí je `n50-pack.py`.
