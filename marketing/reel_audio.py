@@ -150,6 +150,16 @@ def rifle(distance=1.0):
     return lowpass_fast(s, 9000 / max(1, distance), 1) * (0.5 / distance)
 
 
+def pistol():
+    """Revolver zblízka (film50, 29. 12.): dlouhý ostrý třesk, tlaková vlna a ozvěna mezi domy; rifle() byl vedle tepu srdce skoro neslyšný."""
+    n = int(1.8 * SR); w = rng.standard_normal(n)
+    s = w * env(n, 0.0003, 0.035) * 1.1 + lowpass_fast(w, 1800, 1) * env(n, 0.0005, 0.11) * 1.6 + lowpass_fast(w, 220, 2) * env(n, 0.001, 0.12) * 4
+    dry = s.copy()
+    for d, g in ((0.11, 0.3), (0.23, 0.22), (0.41, 0.14), (0.66, 0.08)):
+        k = int(d * SR); s[k:] += lowpass_fast(dry, 2600, 1)[:-k] * g
+    return np.tanh(s * 1.5) * 0.95
+
+
 def master(x):
     x = np.tanh(x * 1.4) / np.tanh(1.4)  # měkké omezení
     x = x / (np.max(np.abs(x)) + 1e-9) * 0.8
@@ -645,7 +655,7 @@ def film_score(dur, cue, shot):
     heart(c["read"], c["man"], 1.3, 1.1, 0.5); chord([26, 38, 45], c["read"], c["man"] - c["read"] + 0.8, 0.4, 500)
     e = shot - 0.02
     heart(c["man"], e, 0.95, 0.4, 1.05); chord([26, 38, 45, 51], c["man"], e - c["man"], 0.7, 1200, 1.5); trem([62, 63, 69], c["man"] + 1, e, 0.04, 0.42); trem([74, 75], c["shot"], e, 0.05, 0.3); riser(c["shot"], e, 0.5)
-    i = int(shot * SR); out[i:] = 0
+    q = int((shot - 0.32) * SR); i = int(shot * SR); out[q:i] *= np.linspace(1, 0.05, i - q) ** 1.5; out[i:] = 0  # nádech ticha, pak rána
     # po výstřelu jen hluboký tón, pak žal
     add(out, boom(True) * 0.6, shot + 0.62); chord([26, 33, 38], shot + 0.8, c["hit"] - shot + 0.6, 0.45, 420, 0.8)
     theme(c["hit"], c["run"] - 0.2, [[38, 50, 53, 57], [34, 46, 53, 58]], [[74, 0], [70, 69]], 0.85, 3.2)
@@ -851,7 +861,7 @@ def build_story(name="story"):
         elif kind == "shoot":
             add(fx, rifle(1.0), at)
         elif kind == "shot":  # výstřel zblízka
-            add(fx, rifle(1.0) * 1.7, at); add(fx, boom(False) * 0.35, at)
+            add(fx, pistol() * 1.5, at)
         elif kind == "type":
             add(fx, typewriter(arg), at)
         elif kind == "bell":
