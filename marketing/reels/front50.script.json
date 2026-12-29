@@ -1,0 +1,82 @@
+{
+ "seconds": 58,
+ "auto": true,
+ "drums": [
+  "day",
+  [],
+  "cta"
+ ],
+ "_": "NÁVRH 29. 12., Day reel Day 50 na výšku (zkrácený film50): atentát v Aldermere; bez čísel fronty (pokyn uživatele 29. 12.)",
+ "lines": [
+  [
+   0.9,
+   "Day fifty. Today, somebody shot the President.",
+   "day"
+  ],
+  [
+   0,
+   "At noon, Elias Hale came out to read the names of the fallen.",
+   "hale"
+  ],
+  [
+   0,
+   "Beside him stood Martin Hollis. He once voted no to closing the canal.",
+   "hollis"
+  ],
+  [
+   0,
+   "Hale was on the second page when a man in an olive coat stepped out of the crowd.",
+   "man"
+  ],
+  [
+   0,
+   "~4.4",
+   "shot"
+  ],
+  [
+   0,
+   "Hollis was killed on the spot. The President is alive, but badly wounded.",
+   "hit"
+  ],
+  [
+   0,
+   "The gunman ran for the harbor. League guards shot him dead at the piers.",
+   "run"
+  ],
+  [
+   0,
+   "No papers. No name. Only a coat, with one button sewn on in yellow thread.",
+   "coat"
+  ],
+  [
+   0,
+   "At the front, a voice called over from the Hegemony side. Is he alive?",
+   "alive"
+  ],
+  [
+   0,
+   "~0.9",
+   "wait"
+  ],
+  [
+   0,
+   "For a while nobody answered. Then somebody did.",
+   "answer"
+  ],
+  [
+   0,
+   "A few minutes later, the guns started again.",
+   "again"
+  ],
+  [
+   0,
+   "Nobody has given the gunman a name.",
+   "who"
+  ],
+  [
+   0,
+   "Pick your side. Comment Hegemony or Concord.",
+   "cta"
+  ]
+ ]
+}

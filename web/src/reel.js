@@ -396,6 +396,14 @@ export function startReel({ name, app, cam, life, map, theme, soldiers, ui, tick
       window.__reel.frame = (t) => { frame(t); if (!window.__reel.film || window.__reel.tickAll) tick(t * 1000); };
     });
   }
+  if (name === 'front50') {
+    // Day reel Day 50 na výšku (29. 12.): atentát v Aldermere, zkrácený film50 (reel-front50.js, cinema-d50.js)
+    return import('./reel-front50.js').then(async ({ startDay50Reel }) => {
+      await startDay50Reel({ cam, life });
+      const frame = window.__reel.frame;
+      window.__reel.frame = (t) => { frame(t); if (!window.__reel.film) tick(t * 1000); };
+    });
+  }
   if (name === 'front49') {
     // Day reel Day 49 (28. 12.): výsledek raidu, tabák, rodokmen, tank na raidu
     return import('./reel-front49.js').then(async ({ startDay49Reel }) => {

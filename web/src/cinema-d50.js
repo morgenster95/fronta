@@ -6,11 +6,12 @@ import { P, SNOW, WOOD, NIGHT, by, hash, vn, c01, toC, footOf } from './cinema-d
 
 const SRC = import.meta.glob('../../art/cine/film50/*.png', { eager: true, import: 'default' });
 const OLD = import.meta.glob('../../art/cine/prop_{lantern_post,ammo_crates,soup_pot,phone_table}.png', { eager: true, import: 'default' });
-const RW = 1920, RH = 1080;
 const DEEP = ['#0b0d16', ...NIGHT], STONE = ['#1c1a20', '#2f3338', '#4a4f54', '#6d7276', '#8f9494'], DAY = ['#7f8a9b', '#9aa5b0', '#b9bfc0', '#dcd6c4'], SEA = ['#1d2636', '#2c3a4c', '#465a6b', '#7f94a0', '#c4d0d4'];
 const PAVE = ['#5c6068', '#7f8a9b', '#a3aebb', '#c4cdd6', '#dfe4e6'];
 
-export async function makeFilm50() {
+// tall = na výšku 1080×1920 (Day reel front50), jinak na šířku 1920×1080 (film50)
+export async function makeFilm50({ tall = false } = {}) {
+  const RW = tall ? 1080 : 1920, RH = tall ? 1920 : 1080, ASP = RW / RH, GW = RW / 6, GH = RH / 6;
   const art = off(RW, RH), out = art.getContext('2d'); out.imageSmoothingEnabled = false;
   const R = {}; await Promise.all(Object.entries(SRC).map(async ([k, u]) => { R[k.match(/([^/]+)\.png$/)[1]] = toC(await loadImage(u)); }));
   await Promise.all(Object.entries(OLD).map(async ([k, u]) => { R[k.match(/([^/]+)\.png$/)[1]] = toC(await loadImage(u)); }));
@@ -34,13 +35,13 @@ export async function makeFilm50() {
   // dlažba pod sněhem: spáry se do hloubky zhušťují
   const paving = (y0, s) => { ground(y0, PAVE, s); let y = y0 + 2, r = 0; while (y < S.h) { const st = 3 + Math.floor((y - y0) / 9), w = 8 + Math.floor((y - y0) / 6); for (let x = -(r % 2) * (w >> 1); x < S.w; x += w) if (hash(x, r, s) > 0.42) { px(PAVE[1], x, y, Math.round(w * 0.7), 1); if (hash(r, x, s) > 0.6) px(PAVE[1], x, y - st + 1, 1, st - 1); } y += st; r++; } };
   // kamera: střed výřezu a jeho šířka ve světě; vždy uvnitř světa
-  const shoot = (w, cx, cy, vw, sh = 0, t = 0) => { vw = Math.min(vw, w.w, w.h * 16 / 9); const vh = vw * 9 / 16, x = Math.max(0, Math.min(w.w - vw, cx - vw / 2 + Math.sin(t * 61) * sh)), y = Math.max(0, Math.min(w.h - vh, cy - vh / 2 + Math.cos(t * 53) * sh)); out.drawImage(w.c, x, y, vw, vh, 0, 0, RW, RH); };
-  const FL = [...Array(190).keys()].map((n) => [hash(n, 3, 901) * 320, hash(n, 5, 902) * 180, 9 + hash(n, 7, 903) * 15, hash(n, 9, 904)]);
-  const flakes = (t, k = 1, wind = 4) => { for (const [x0, y0, sp, r] of FL.slice(0, 190 * k)) { const z = r > 0.88 ? 2 : 1; out.fillStyle = r > 0.55 ? '#eef2f4' : '#b4bfca'; out.fillRect(Math.floor((x0 + Math.sin(t * 0.8 + r * 9) * 5 - t * wind + 6400) % 320) * 6, Math.floor((y0 + t * sp) % 180) * 6, z * 6, z * 6); } };
-  const vignette = (() => { const v = off(320, 180), x = v.getContext('2d'); for (let j = 0; j < 180; j++) for (let i = 0; i < 320; i++) { const d = Math.hypot((i - 160) / 205, (j - 90) / 124); if (d > 0.82 && by(i, j) < (d - 0.82) * 1.7) { x.fillStyle = '#0b0d16'; x.fillRect(i, j, 1, 1); } } return () => out.drawImage(v, 0, 0, RW, RH); })();
+  const shoot = (w, cx, cy, vw, sh = 0, t = 0) => { vw = Math.min(vw, w.w, w.h * ASP); const vh = vw / ASP, x = Math.max(0, Math.min(w.w - vw, cx - vw / 2 + Math.sin(t * 61) * sh)), y = Math.max(0, Math.min(w.h - vh, cy - vh / 2 + Math.cos(t * 53) * sh)); out.drawImage(w.c, x, y, vw, vh, 0, 0, RW, RH); };
+  const FL = [...Array(190).keys()].map((n) => [hash(n, 3, 901) * GW, hash(n, 5, 902) * GH, 9 + hash(n, 7, 903) * 15, hash(n, 9, 904)]);
+  const flakes = (t, k = 1, wind = 4) => { for (const [x0, y0, sp, r] of FL.slice(0, 190 * k)) { const z = r > 0.88 ? 2 : 1; out.fillStyle = r > 0.55 ? '#eef2f4' : '#b4bfca'; out.fillRect(Math.floor((x0 + Math.sin(t * 0.8 + r * 9) * 5 - t * wind + GW * 40) % GW) * 6, Math.floor((y0 + t * sp) % GH) * 6, z * 6, z * 6); } };
+  const vignette = (() => { const v = off(GW, GH), x = v.getContext('2d'); for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) { const d = Math.hypot((i - GW / 2) / (GW * 0.64), (j - GH / 2) / (GH * 0.689)); if (d > 0.82 && by(i, j) < (d - 0.82) * 1.7) { x.fillStyle = '#0b0d16'; x.fillRect(i, j, 1, 1); } } return () => out.drawImage(v, 0, 0, RW, RH); })();
 
   // ---- detail přes celou obrazovku (jeden obraz, pomalý pohyb kamery)
-  const still = (n, u, [x0, y0, z0], [x1, y1, z1], t = 0, snow = 0) => { const s = R[`c_${n}`], z = z0 + (z1 - z0) * u, vw = Math.min(s.width, s.height * 16 / 9) / z, vh = vw * 9 / 16, cx = (x0 + (x1 - x0) * u) * s.width, cy = (y0 + (y1 - y0) * u) * s.height; out.drawImage(s, Math.max(0, Math.min(s.width - vw, cx - vw / 2)), Math.max(0, Math.min(s.height - vh, cy - vh / 2)), vw, vh, 0, 0, RW, RH); if (snow) flakes(t, snow); };
+  const still = (n, u, [x0, y0, z0], [x1, y1, z1], t = 0, snow = 0) => { const s = R[`c_${n}`], z = z0 + (z1 - z0) * u, vw = Math.min(s.width, s.height * ASP) / z, vh = vw / ASP, cx = (x0 + (x1 - x0) * u) * s.width, cy = (y0 + (y1 - y0) * u) * s.height; out.drawImage(s, Math.max(0, Math.min(s.width - vw, cx - vw / 2)), Math.max(0, Math.min(s.height - vh, cy - vh / 2)), vw, vh, 0, 0, RW, RH); if (snow) flakes(t, snow); };
 
   // ---- ulice v Aldermere
   const stB = mk(760, 210), st = mk(760, 210); S = stB; sky(120, DAY, 911);
@@ -128,11 +129,11 @@ export async function makeFilm50() {
     for (let x = 236; x < 440; x++) if (hash(x, Math.floor(t * 3), 952) > 0.5) px(SEA[3], x, 145 + bob - 4);
     const it = [], add = (y, f) => it.push([y, f]); add(141, () => { px(P.ink, 0, pierTop, 620, 1); });
     for (const [n, x, y] of [[4, 196, 152], [3, 262, 150], [3, 404, 150], [2, 452, 158], [0, 150, 152], [1, 74, 164], [2, 560, 160], [0, 520, 152]]) add(y, () => { shade(x, y, 16); put(R[`s_props_${n}`], x, y); if (n === 0) glow(x, y - 53, 14, 11, 0.45, '#f6e0b0', P.gold); });
-    const F = t - e.fire, gx = Math.min(e.x1, e.x0 + 74 * t), fell = F >= 0.12; // e.x1 = kde ho rána zastihne
+    const nr = e.near || 0, F = t - e.fire, gx = Math.min(e.x1, e.x0 + 74 * t), fell = F >= 0.12; // e.x1 = kde ho rána zastihne
     add(184, () => { if (!fell) { shade(gx, 184, 10); strip('gunrun', t * 13, gx, 184); } else { const X = e.x1 + 14 * c01((F - 0.12) / 0.7); shade(X, 184, 15); strip('gunfall', (F - 0.12) * 10, X, 184, false, false); } });
-    [[e.x1 - 150, 180, 1.0, 0], [e.x1 - 176, 194, 1.35, 0.16]].forEach(([sx, y, lag, dl]) => {
-      const X = Math.min(sx, e.x0 - 40 + 74 * (t - lag) + (y > 190 ? -26 : 0)), run = X < sx, after = F - dl;
-      if (after > 1.6) { const L = dl ? 118 : 136, w = Math.min(sx + L, sx + (after - 1.6) * 72); add(y + (dl ? 0 : 3), () => { shade(w, y, 10); if (w < sx + L) strip('guardrun', t * 12, w, y); else put(dl ? R.s_guard_4 : R.s_guard_6, w, y + (dl ? 0 : 3)); }); return; }
+    [[e.x1 - 150 + nr, 180, 1.0, 0], [e.x1 - 176 + nr, 194, 1.35, 0.16]].forEach(([sx, y, lag, dl]) => {
+      const X = Math.min(sx, e.x0 - 40 + nr * 0.7 + 74 * (t - lag) + (y > 190 ? -26 : 0)), run = X < sx, after = F - dl;
+      if (after > 1.6) { const L = (dl ? 118 : 136) - nr, w = Math.min(sx + L, sx + (after - 1.6) * 72); add(y + (dl ? 0 : 3), () => { shade(w, y, 10); if (w < sx + L) strip('guardrun', t * 12, w, y); else put(dl ? R.s_guard_4 : R.s_guard_6, w, y + (dl ? 0 : 3)); }); return; }
       add(y, () => { shade(X, y, 10); if (run) strip('guardrun', t * 13, X, y); else { const fl = after >= 0 && after < 0.12; put(fl ? R.s_guard_3 : R.s_guard_2, X + (fl ? 6 : 0), y); if (fl) glow(X + 28, y - 14, 13, 9, 0.9, '#fff6dc', P.gold); } });
     });
     for (const [k, x, y, v] of [[0, 380, 172, 66], [3, 430, 200, 60], [5, 330, 204, 64]]) { const X = x - Math.max(0, t - 0.4) * -v; if (X < 660) add(y, () => { shade(X, y, 9); strip(`run_${k}`, t * 12, X, y); }); }
@@ -187,7 +188,7 @@ export async function makeFilm50() {
   const helmets = (t, u, reply = false) => { S = rec; rec.g.drawImage(tcB.c, 0, 0); glow(150, 118, 46, 24, 0.35, '#e0a868', '#7e5a48');
     shade(150, 131, 16); put(R.prop_ammo_crates, 150, 132); 
     const M = [[58, 134, 'e', 0.3], [88, 128, 'e', 0.9], [116, 136, 'e', 0.1], [186, 136, 'w', 0.55], [214, 128, 'w', 1.2], [244, 134, 'w', 0.75]];
-    for (const [x, y, d, dl] of M) { const F = A[`c_hat_${d}`], k = reply ? 99 : (t - dl) * 7; shade(x, y, 8); if (reply && x === 186) { const G = A.c_talk_w; put(t < 1.6 ? F[Math.min(8, F.length - 1)] : G[3 + Math.floor((t - 1.6) * 6) % Math.max(1, G.length - 3)], x, y); } else put(F[Math.max(0, Math.min(Math.min(8, F.length - 1), Math.floor(k)))], x, y - (k > 9 && Math.floor(t * 0.75 + x * 0.37) % 2)); }
+    for (const [x, y, d, dl] of M) { const F = A[`c_hat_${d}`], k = reply ? 99 : (t - dl) * 7; shade(x, y, 8); if (reply && x === 186) { const G = A.c_talk_w; put(t < 1.6 ? F[Math.max(0, Math.min(8, F.length - 1) - Math.max(0, Math.floor((t - 0.7) * 10)))] : G[3 + Math.floor((t - 1.6) * 6) % Math.max(1, G.length - 3)], x, y); } else put(F[Math.max(0, Math.min(Math.min(8, F.length - 1), Math.floor(k)))], x, y - (k > 9 && Math.floor(t * 0.75 + x * 0.37) % 2)); }
     lamp(150, 128 - 14, t, 0);
     shoot(rec, 150, 106 + 4 * u, 236 - 62 * u, 0, t); flakes(t, 0.7, 2); vignette(); };
   // zákop Hegemonie: val je před muži (k nám = k nepříteli), hledí na nás; jeden volá
