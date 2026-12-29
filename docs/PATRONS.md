@@ -27,6 +27,7 @@ Přesunuto z CLAUDE.md 9. 12. 2026. Úrovně Patreon: War Bonds 4 $ = stužka (`
 **Doplněno 28. 12.:** benhed00 (Jakub Benhed, Concord, kulometčík) Officers' Mess 2026-12-28 (stužka + hvězda + pes, `support` + `star` + `dog`).
 **Změna jména 28. 12.:** hayden.dt má na Instagramu nové jméno **tomcatt.wav** (příkaz `rename`, `engine/rename.js`); je to stejný voják i patron (Marek Hayden, Officers' Mess).
 **Konec podpory 29. 12.:** dale.coop (Isidor Coop, Hegemonie, dřív Officers' Mess): příkaz `lapse`. Zůstala stužka a deník, hvězda pryč, pes Crumb utekl a čeká v archivu (rodovou pušku neměl).
+**Doplněno 29. 12.:** seanlyons632 (Zeno Seanlyons, Concord) Field Post 2026-12-29 (stužka + pes, `support` + `dog`).
 
 **Když patron skončí:** `lapse`. **Když se vrátí:** jako nový patron (`support` / `star` / `dog`); příkaz `dog` mu sám vrátí stejného psa a rodovou pušku, pokud ji už měl. `undog` a `unstar` jen pro opravy (nic neukládají).
 

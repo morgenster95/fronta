@@ -1270,5 +1270,7 @@
   {"id": "frame-ewalters120-20261228", "cmd": "frame", "handle": "ewalters120", "kind": "field", "tier": 1},
   {"id": "frame-undead_gonzo66-20261228", "cmd": "frame", "handle": "undead_gonzo66", "kind": "field", "tier": 1},
   {"id": "frame-rmr7015-20261228", "cmd": "frame", "handle": "rmr7015", "kind": "field", "tier": 1},
-  {"id": "frame-matt.thatoneguy-20261229", "cmd": "frame", "handle": "matt.thatoneguy", "kind": "bonds", "tier": 1}
+  {"id": "frame-matt.thatoneguy-20261229", "cmd": "frame", "handle": "matt.thatoneguy", "kind": "bonds", "tier": 1},
+  {"id": "support-seanlyons632-20261229", "cmd": "support", "handle": "seanlyons632", "_note": "Patreon Field Post (2026-12-29)"},
+  {"id": "dog-seanlyons632-20261229", "cmd": "dog", "handle": "seanlyons632"}
 ]
