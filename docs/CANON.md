@@ -36,6 +36,7 @@ Po každé nové věci (zpráva ze světa, příběh, video, nová postava, nov�
 - Bojové medaile (`docs/MEDALS.md`) se nezveřejňují.
 
 ## Otevřená vlákna (co se musí později splnit nebo uzavřít)
+- **Atentát v Aldermere (Den 50):** kdo byl střelec, proč si policie nechala kabát a boty, kdy se Hale vrátí (`theme.silent.hale.until`). Pokračování určí uživatel.
 1. **Kharsun odpoví**: Sand Corps míří na sever? Dorazí zbraně a lodě Hegemonie do přístavu? Kdy se maršál oficiálně smluví (už jedná od 4. 12.).
 2. **Concord a Zahran**: loď / půjčka dorazí? Zahran napadne Kharsun?
 3. Možná **druhá fronta na jihu** (písek místo bláta), pouštní mapa, převelení na Kharsun / Zahran (`docs/THIRD_POWER.md`, jen návrh).
@@ -46,6 +47,7 @@ Po každé nové věci (zpráva ze světa, příběh, video, nová postava, nov�
 ## Deník rozhodnutí (nové nahoru)
 | Datum | Rozhodnutí | Zdroj |
 |---|---|---|
+| 29. 12. | Noviny Den 50 (mimořádné vydání): při poledním čtení jmen padlých v Aldermere postřelen President Hale (žije, těžce raněný), radní Martin Hollis z Oakhavenu zabit (hlasoval proti uzavření kanálu), střelec zastřelen u mol, beze jména, v olivovém kabátu z Reedbrooku. Dornstein účast odmítá a střídá úseky podle seznamu jmen ze Dne 47. Za Ligu mluví League Press Office, Hale mlčí. | uživatel, `theme.extra` |
 | 19. 12. | Noviny Den 40: zpráva Wraye z Port Ember (jen Wray, bez vůdců): plískanice v Nordhaven Sound, dva parníky s díly pušek z Valenu pro Ligu se vrátily do přístavu, periskop u Copperwicku, brokeři zdražili ocelový plech; sníh druhý den zavřel stepní trať z Korsku, obilné vozy stojí u Ostwallu a Hollenwerku; Dornstein přestal zveřejňovat jízdní řády, Aldermere plavební. Navazuje na bibli: Korsk = obilnice Hegemonie, ponorky v Nordhaven Sound (háček 2), zima na železnici (háček 3). Nic nerozhodnuto o tom, čí ponorka. | uživatel 19. 12., `story.world.topics.frostRails` (`worldTopic`) |
 | 13. 12. | Noviny Den 34: Hegemonie dopravila první stroje (tanky) na frontu, další jsou na cestě; maršál: Concord pocítí sílu železa, továrny chrlí další stroje. Concord dostal na frontu děla (konvoje z Valenu, ocel z Port Ember), Zahran dál pomáhá s dodávkami (přístav, lodě). Wray neutrální. Sedí s hrou: týl má tankové parky Hegemonie a dělové baterie obou stran. Navazuje na Hale z Dne 28 („těžká technika na frontu“). | uživatel 13. 12., `story.world.topics.machinesArrive` (ve frontě přes `worldTopic`) |
 | 11. 12. | Jednostranný plyn: vítr se otočil na sever, plyn uniká z rozbité země u drátu Concordu (válce z varování Day 22, mina Hegemonie u Bone Quarry Day 28). Von Brandt: útok Concordu. Hale: zákaz platí, ženisté šli válce zavřít, maršálova mina je rozbila. Wray: řetěz válce → mina → vítr jako možné vysvětlení, ale ženisté Concordu byli u válců a nikdo neví, kam točili ventily. Hráči: Hegemonie MASK, Concord VALVE. | `story.world.topics.gasWarningReturned`, `gasReturned`, `docs/MECHANICS.md` 2026-12-11 |

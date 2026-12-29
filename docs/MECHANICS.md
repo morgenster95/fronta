@@ -9,6 +9,11 @@ Stavy: **NASAZENO** (běží ve hře) · **SCHVÁLENO** (domluveno, zatím nepos
 ---
 
 
+## 2026-12-29 · Mimořádné vydání novin a mlčící vůdce (NASAZENO, zadal uživatel)
+- `theme.extra` (`engine/extra.js`): vydání s vlastní titulní stranou, vyjde jednou v prvních novinách po čase `at`, vždy první; ten den se nelosuje zpráva ze světa. Blok může mít `lead`, `deck`, `pic` (soubor v `web/public/assets/`), `cap`, `by`, `who`.
+- `theme.silent.hale`: zraněný prezident nemluví v losovaných zprávách ani citátech k dobytým kótám. Skončí, až uživatel určí čas `until`; chybějící citáty se pak doplní samy.
+- Fotka Den 50: `marketing/make_hale_ward.py`. Bez vlivu na boj a ztráty.
+
 ## 2026-12-28 · Změna jména na Instagramu (NASAZENO)
 - Příkaz `{ id, cmd: 'rename', handle: staré, to: nové }` v `data/commands.json` (`engine/rename.js`): voják, deník, stužka, hvězda, pes, družstvo, jizvy i zabití zůstanou, změní se handle všude ve stavu a v účtu na webu (Firestore `claims`). Komentáře se párují podle čísla účtu. Starý odkaz `?s=staré` vede na nové jméno. Psané texty v denících a novinách se nepřepisují.
 

@@ -1690,7 +1690,7 @@ test('tank z hlasování: místní účinek (orderTank, issueOrders nese tank), 
 test('News from the world: citáty vůdců a zprávy ze světa bez nevyplněných proměnných', async () => {
   const { victoryQuote } = await import('./world.js');
   for (const f of [0, 1]) for (const name of ['Hill 304', 'Grey Mill']) {
-    const q = victoryQuote(theme, story, { id: 'x' + name, name, faction: f });
+    const q = victoryQuote(theme, story, { id: 'x' + name, name, faction: f }, 0); // čas 0 = před atentátem, Hale ještě mluví
     assert.ok(q.quote.includes(name) || q.quote.length > 20, q.quote);
     assert.ok(!/[{}]/.test(q.quote), q.quote);
     assert.equal(q.quoteBy, f === 0 ? 'Marshal von Brandt' : 'President Hale');
@@ -2472,4 +2472,16 @@ test('změna IG jména: voják, družstvo, zásluhy i komentáře fungují dál 
   assert.equal(a.handle, 'tomcatt.wav'); assert.equal(a.record, rec); assert.equal(P.findPals(s, a.pals).leader, 'tomcatt.wav'); assert.equal(b.fallen[0].cause.by, 'tomcatt.wav'); assert.equal(b.marks[0].by, 'tomcatt.wav'); assert.equal(s.race.killsFrom['tomcatt.wav'], 3);
   assert.match(b.record.at(-1)[1], new RegExp(old)); assert.equal(buildPublic(s, theme).roster.renamed[old], 'tomcatt.wav');
   const r = applyComment(s, { id: 'rn1', userId: a.id, username: 'tomcatt.wav', text: theme.factions[0].keyword, mediaId: 'm' }, theme, story, map); assert.notEqual(r?.type, 'enlisted'); assert.equal(s.soldiers.length, 20);
+});
+
+test('mimořádné vydání (theme.extra): vyjde jednou, na začátku a bez losované zprávy ze světa; zraněný Hale pak nemluví', async () => {
+  const { worldNews, victoryQuote } = await import('./world.js'); const { extraNews } = await import('./extra.js');
+  const x = theme.extra[0], now = Date.parse(x.at) + 3600e3, s = emptyState(theme); enlist(s, 20, 'ex');
+  assert.equal(extraNews(structuredClone(s), theme, 5, Date.parse(x.at) - 1), null);
+  dailyTick(s, theme, story, { now }); const a = s.chronicle.at(-1);
+  assert.equal(a.title, x.title); assert.deepEqual(a.blocks.slice(0, x.blocks.length).map((b) => b.h), x.blocks.map((b) => b.h));
+  assert.ok(a.blocks[0].lead && a.blocks[0].pic && !a.blocks.some((b) => b.kind === 'world'));
+  dailyTick(s, theme, story, { now: now + 864e5 }); assert.ok(!s.chronicle.at(-1).blocks.some((b) => b.kind === 'extra'));
+  for (let d = 1; d < 400; d++) { const w = worldNews({ chronicle: [], day: d }, theme, story, d, { news: [{ kind: d % 2 ? 'raid' : 'gas' }], now }); assert.ok(w?.who !== 'hale' && !/^President Hale/.test(w?.by || ''), `den ${d}: ${w?.by}`); }
+  assert.equal(victoryQuote(theme, story, { id: 'q', name: 'Hill 304', faction: 1 }, now), null); assert.ok(victoryQuote(theme, story, { id: 'q', name: 'Hill 304', faction: 0 }, now));
 });

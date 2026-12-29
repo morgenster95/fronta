@@ -3,6 +3,7 @@
 // Šablony: story.world (datelines, kickers, topics). Střídání: použité šablony se nevybírají (state.worldSeen, pickVaried), zpráva má 3 díly.
 import { rngFor, pick, weighted } from './rng.js';
 import { fill, pickVaried } from './story.js';
+import { isSilent } from './extra.js';
 
 const LEADER = ['vane', 'hale']; // frakce 0 Hegemonie = maršál, 1 Concord = president
 const WHO_NAME = { vane: 'Marshal von Brandt', hale: 'President Hale', wray: 'Tomas Wray' };
@@ -29,7 +30,7 @@ function fallenBaseline(state) {
   return nums.length ? nums.reduce((a, b) => a + b, 0) / nums.length : 0;
 }
 
-export function worldNews(state, theme, story, day, { weather, events = [], news = [], decided = null } = {}) {
+export function worldNews(state, theme, story, day, { weather, events = [], news = [], decided = null, now = Date.now() } = {}) {
   const W = story.world;
   if (!W) return null;
   const rand = rngFor(theme.id, 'world', day);
@@ -83,6 +84,11 @@ export function worldNews(state, theme, story, day, { weather, events = [], news
     topic = 'quiet'; who = pick(rand, ['vane', 'hale', 'wray']);
   }
   if (!topic) return null;
+  if (isSilent(theme, 'hale', now)) { // 29. 12.: po atentátu Hale nemluví; místo něj Wray, společné zprávy s jeho dílem se vynechají
+    if (W.topics[topic]?.multi && W.topics[topic].only !== 'wray' && W.topics[topic].only !== 'vane') return null;
+    if (who === 'hale') who = (topic === 'weather' ? W.topics.weather[weather.id] : W.topics[topic])?.wray ? 'wray' : null;
+    if (!who) return null;
+  }
   // ne víc než jedna zpráva ze světa denně; stejné téma dva dny po sobě jen u kóty
   const last = (state.chronicle || []).at(-1)?.blocks?.find((b) => b.kind === 'world');
   if (last && last.topic === topic && topic !== 'hillWin' && topic !== 'hillLose' && rand() < 0.8) return null;
@@ -117,7 +123,8 @@ export function worldNews(state, theme, story, day, { weather, events = [], news
 }
 
 // Citát vůdce k dobyté kótě (29. 11., uživatel): Hegemonie tvrdá a fanatická, Concord demokratický a pro občany. Deterministický podle kóty.
-export function victoryQuote(theme, story, v) {
+export function victoryQuote(theme, story, v, now = Date.now()) {
+  if (v.faction === 1 && isSilent(theme, 'hale', now)) return null; // doplní se, až zase promluví (backfillQuotes)
   const pool = story.world?.quotes?.[String(v.faction)];
   if (!pool?.length) return null;
   const rand = rngFor(theme.id, 'quote', v.id);

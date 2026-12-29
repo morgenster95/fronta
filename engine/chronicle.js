@@ -57,7 +57,7 @@ export function writeChronicle(state, day, { theme, story, weather, events = [],
   if (weather) blocks.push({ text: pick(rand, weather.diary) });
 
   // velké zprávy (dobytí kóty) jdou na začátek
-  blocks.unshift(...[...news.filter((n) => !n.routine), ...news.filter((n) => n.routine)].map((n) => ({ h: n.h, text: n.text, kind: n.kind, ...(n.kind === 'world' ? { who: n.who, by: n.by, topic: n.topic } : n.kind === 'truce' ? { who: n.who, by: n.by } : {}) })));
+  blocks.unshift(...[...news.filter((n) => !n.routine), ...news.filter((n) => n.routine)].map((n) => ({ h: n.h, text: n.text, kind: n.kind, ...(n.kind === 'world' ? { who: n.who, by: n.by, topic: n.topic } : n.kind === 'extra' ? { who: n.who, by: n.by, lead: n.lead, deck: n.deck, pic: n.pic, cap: n.cap } : n.kind === 'truce' ? { who: n.who, by: n.by } : {}) })));
 
   // noví vojáci: narukovali během včerejška (state.day byl day-1)
   const fresh = state.soldiers.filter((s) => s.enlisted === day - 1 && s.generation === 1);

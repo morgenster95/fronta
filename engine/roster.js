@@ -27,6 +27,7 @@ import { digCall, joinDig, craters, inCrater } from './mine.js';
 import { gasCall, gasWord, joinGas, gasPublic } from './gas.js';
 import { thirdNews } from './third.js';
 import { winterTick, winterStatus, winterDie } from './winter.js';
+import { extraNews } from './extra.js';
 import { announceNews } from './announce.js';
 import { battleTick, battlePublic, fillBeds, build as buildStructure, ensureBattle, levelOf, gunsSilent } from './battle.js';
 import { awardHouseBadges, awardServiceMedals, awardCombatMedals, noticeDeath } from './house.js';
@@ -765,9 +766,11 @@ export function dailyTick(state, theme, story, ctx = {}) {
   news.unshift(...truceNews.map((n) => ({ day, kind: 'truce', h: n.h, by: n.by, who: n.who, text: n.text }))); // příměří: rozkazy štábů a Wray, vždy na začátku vydání
   const outNews = theme.truce?.out?.news?.[trucePhase], outN = [0, 1].map((f) => state.soldiers.filter((s) => s.faction === f && truceFit(s) && state.truceCall?.ids.includes(s.id)).length);
   if (outNews && outN[0] + outN[1] > 0) news.splice(truceNews.length, 0, { day, kind: 'truce', h: outNews.h, text: outNews.text.replace('{h}', outN[0].toLocaleString('en-US')).replace('{c}', outN[1].toLocaleString('en-US')) });
-  const world = third || truceNews.length ? null : worldNews(state, theme, story, day, { weather, events, news, decided }); // 29. 11.: News from the world (vůdci reagují na dění)
+  const extra = extraNews(state, theme, day, ctx.now); // 29. 12.: mimořádné vydání (engine/extra.js), vždy první
+  if (extra) news.unshift(...extra.blocks);
+  const world = third || truceNews.length || extra ? null : worldNews(state, theme, story, day, { weather, events, news, decided, now: ctx.now }); // 29. 11.: News from the world (vůdci reagují na dění)
   if (world) news.push(world);
-  state.chronicle = [...(state.chronicle || []), writeChronicle(state, day, { theme, story, weather, events, decided, news, title: truceNews.length ? theme.truce.titles?.[trucePhase] : null })]; // celá historie, nic se nemaže
+  state.chronicle = [...(state.chronicle || []), writeChronicle(state, day, { theme, story, weather, events, decided, news, title: extra?.title || (truceNews.length ? theme.truce.titles?.[trucePhase] : null) })]; // celá historie, nic se nemaže
   return state;
 }
 
