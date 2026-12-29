@@ -91,12 +91,12 @@ export async function makeFilm50() {
     }
     // střelec: v davu → vystoupí → ruka v kabátu → míří doleva nahoru na schody → utíká doprava
     if (e.man != null) {
-      const m = t - e.man, wx = 330 - 14 * c01(m / 1.6), wy = 212 - 14 * c01(m / 1.6);
+      const m = t - e.man, wx = 330 - 26 * c01(m / 1.6), wy = 212 - 14 * c01(m / 1.6);
       if (T > 1.35) { const r = T - 1.35, X = wx + r * 84, Y = Math.min(206, wy + r * 12); add(Y, () => { shade(X, Y, 10); strip('gunrun', r * 13, X, Y); }); }
-      else add(wy, () => { shade(wx, wy, 8); if (m < 1.7) put(R.s_gunman_5, wx, wy - (m > 0 && Math.floor(m * 6) % 2)); else if (t < (e.aim ?? 1e9)) put(R.s_gunman_0, wx, wy, true); else { const fl = (T >= 0 && T < 0.12) || (T >= 0.62 && T < 0.74); put(R.s_gunman_1, wx - 5 + (fl ? 2 : 0), wy, true); if (fl) { const fx = wx - 21, fy = wy - 27; glow(fx - 3, fy, 14, 10, 0.9, '#fff6dc', P.gold); px('#fff6dc', fx - 7, fy - 1, 8, 3); px(P.gold, fx - 10, fy, 4, 1); } } });
+      else add(wy, () => { shade(wx, wy, 8); if (m < 1.7) put(R.s_gunman_5, wx, wy - (m > 0 && Math.floor(m * 6) % 2)); else if (t < (e.aim ?? 1e9)) put(R.s_gunman_0, wx, wy, true); else { const fl = (T >= 0 && T < 0.12) || (T >= 0.62 && T < 0.74); strip('gunaim', (t - (e.aim ?? 0)) * 18, wx + (fl ? 2 : 0), wy, true, false); if (fl) { const fx = wx - 18, fy = wy - 20; glow(fx - 3, fy, 14, 10, 0.9, '#fff6dc', P.gold); px('#fff6dc', fx - 7, fy - 1, 8, 3); px(P.gold, fx - 10, fy, 4, 1); } } });
     } else add(212, () => { shade(330, 212, 8); put(R.s_gunman_5, 330, 212); });
     // listy se jmény se rozletí a zůstanou ležet
-    if (hit2) SHEETS.slice(0, 7).forEach(([a, b, c], i) => { const q = c01((T - 0.62) / (1.3 + c)), X = HX + (a - 0.5) * 96 * q, Y0 = 154, Y = Y0 + (172 + b * 26 - Y0) * q * q - Math.sin(q * Math.PI) * (1 + 14 * Math.abs(a - 0.5)) + (1 - q) * (i % 3) * 3; add(q < 1 ? 206 : 171, () => sheet(X + Math.sin(q * 9 + i) * 4 * (1 - q), Y, c)); });
+    if (hit2) SHEETS.slice(0, 7).forEach(([a, b, c], i) => { const q = c01((T - 0.62) / (1.3 + c)), X = HX + (a - 0.5) * 96 * q, Y0 = 162, Y = Y0 + (172 + b * 26 - Y0) * q * q - Math.sin(q * Math.PI) * (1 + 14 * Math.abs(a - 0.5)) + (1 - q) * (i % 3) * 3; add(q < 1 ? 206 : 171, () => sheet(X + Math.sin(q * 9 + i) * 4 * (1 - q), Y, c)); });
     for (const c of CROWD) {
       const r = T - c.late;
       if (r < 0) add(c.y, () => { shade(c.x, c.y, 8); const duck = hit ? 1 : 0; if (ANIMB.has(c.k)) strip(`back_${c.k}`, t * 1.3 + c.p, c.x, c.y + duck); else put(R[`s_back_${c.k}`], c.x, c.y + duck - (Math.floor(t * 0.8 + c.p) % 2)); });
@@ -133,7 +133,7 @@ export async function makeFilm50() {
     [[e.x1 - 150, 180, 1.0, 0], [e.x1 - 176, 194, 1.35, 0.16]].forEach(([sx, y, lag, dl]) => {
       const X = Math.min(sx, e.x0 - 40 + 74 * (t - lag) + (y > 190 ? -26 : 0)), run = X < sx, after = F - dl;
       if (after > 1.6) { const L = dl ? 118 : 136, w = Math.min(sx + L, sx + (after - 1.6) * 72); add(y + (dl ? 0 : 3), () => { shade(w, y, 10); if (w < sx + L) strip('guardrun', t * 12, w, y); else put(dl ? R.s_guard_4 : R.s_guard_6, w, y + (dl ? 0 : 3)); }); return; }
-      add(y, () => { shade(X, y, 10); if (run) strip('guardrun', t * 13, X, y); else { const fl = after >= 0 && after < 0.12; put(fl ? R.s_guard_3 : R.s_guard_2, X + (fl ? 6 : 0), y); if (fl) glow(X + 26, y - 27, 13, 9, 0.9, '#fff6dc', P.gold); } });
+      add(y, () => { shade(X, y, 10); if (run) strip('guardrun', t * 13, X, y); else { const fl = after >= 0 && after < 0.12; put(fl ? R.s_guard_3 : R.s_guard_2, X + (fl ? 6 : 0), y); if (fl) glow(X + 28, y - 14, 13, 9, 0.9, '#fff6dc', P.gold); } });
     });
     for (const [k, x, y, v] of [[0, 380, 172, 66], [3, 430, 200, 60], [5, 330, 204, 64]]) { const X = x - Math.max(0, t - 0.4) * -v; if (X < 660) add(y, () => { shade(X, y, 9); strip(`run_${k}`, t * 12, X, y); }); }
     it.sort((a, b) => a[0] - b[0]).forEach((q) => q[1]());

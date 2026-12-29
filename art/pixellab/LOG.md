@@ -234,3 +234,4 @@ Bez animace, jen ukazka velikosti. Omylem s --bg (pozadi zakopu v obraze), posta
 - Archy `art/cine/n50_*.png`: sněm, domy a obchody Aldermere, loď a přístav, civilisté (zezadu, zepředu, z boku), střelec, Hale, stráže, rekvizity, 7 detailů (zbraň, listy, kabát, město, Dornstein, Hale, telefon). Styl podle předloh ze hry.
 - Animace `art/anim/n50_*` (32, pixminimax, po 1 generaci). Střih `tools/n50-cut.py`, pásy pro video `tools/n50-pack.py` → `art/cine/film50/`.
 - Ceny a zadání v `ledger.jsonl`. Animace přidávaly nad hlavy světlé obláčky, čistí je `n50-pack.py`.
+- Uživatel 29. 12.: lidé z archů `n50_*` jsou větší a detailnější než hra (38–43 px) → NEPOUŽITO. Nahrazeno herními sprity přebarvenými na civil (`art/cine/n50g/`) a 21 animacemi `art/anim/g50_*` (po 1 generaci). `g50_guardaim` nepoužito (míří do nebe), míření stráže je z herního odstřelovače.
