@@ -1022,7 +1022,7 @@ export function buildPublic(state, theme) {
       ...(s.palsRes ? { palsRes: s.palsRes } : {}), // 21. 12.: výsledek posledního příkazu družstva (ok / důvod odmítnutí), web ho ukáže hráči (žádné tiché selhání)
       ...(s.pals ? { pals: s.pals } : {}), // 19. 12.: id družstva hráčů (engine/pals.js)
       ...(!s.pals && state.pals?.cool?.[s.handle] != null && state.day - state.pals.cool[s.handle] < PALS.cooldownDays ? { palsCool: state.pals.cool[s.handle] } : {}), // 21. 12.: čerstvý odchod z družstva (lhůta 3 dny), web ji zná předem a nesliby založení, které by smyčka odmítla
-      frame: s.frame || null, // 16. 12.: rámeček patrona { k: 'field'|'mess', t: 1–4 } (příkaz frame)
+      frame: s.frame || null, // 16. 12.: rámeček patrona { k: 'bonds'|'field'|'mess', t: 1–4 } (příkaz frame)
       houseBadges: s.houseBadges || [],
       xp: Math.round(s.xp || 0),
       level: theme.battle ? levelOf(theme, s).name : null,

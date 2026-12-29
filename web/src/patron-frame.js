@@ -5,7 +5,22 @@ export const FRAME_M = 6;
 const C = { ink: '#0e0d0c', iron: '#4a4f52', iron2: '#666d70', silver: '#8a9295', cream: '#e3d9c3', rust2: '#a85a36', olive: '#545639', olive2: '#6f7148', gold: '#d98f3f', yellow: '#c9c26a', red: '#a85a36' };
 export const FRAME_NAMES = { field: ['Dispatch Runner', 'Signal Sergeant', 'Staff Courier', 'Keeper of the Wire'], mess: ['Lieutenant', 'Captain', 'Major', 'Colonel'] };
 // 28. 12. (uživatel): dvě řady podle úrovně Patreonu (k: 'field' železo, 'mess' olivová a zlatá), stupeň t = 1 / 3 / 6 / 12 měsíců
-export function drawTierFrame(g, fr, FW = 44, FH = 44) { drawPatronFrame(g, fr.k === 'mess' ? 'mess' : 'field', Math.max(1, Math.min(4, fr.t)), FW, FH); }
+// 29. 12. (uživatel): War Bonds má dřevěný rámeček (k: 'bonds'), zatím jen stupeň 1
+export function drawTierFrame(g, fr, FW = 44, FH = 44) {
+  if (fr.k === 'bonds') { drawWoodFrame(g, FW, FH); return; }
+  drawPatronFrame(g, fr.k === 'mess' ? 'mess' : 'field', Math.max(1, Math.min(4, fr.t)), FW, FH);
+}
+function drawWoodFrame(g, FW, FH) {
+  const px = (x, y, c) => { g.fillStyle = c; g.fillRect(x, y, 1, 1); };
+  for (let y = 0; y < FH; y++) for (let x = 0; x < FW; x++) {
+    const e = Math.min(x, y, FW - 1 - x, FH - 1 - y);
+    if (e >= FRAME_M) continue;
+    if (e === 0 || e === FRAME_M - 1) { px(x, y, C.ink); continue; }
+    const l = Math.min(y, FH - 1 - y) <= Math.min(x, FW - 1 - x) ? x : y; // léta podél prkna
+    px(x, y, e === 1 ? '#6e573d' : e === 4 ? '#43331f' : (l * 7 + e * 13) % 11 < 2 ? '#43331f' : '#5a4632');
+  }
+  for (const x of [3, FW - 4]) for (const y of [3, FH - 4]) px(x, y, C.silver); // hřebíky
+}
 export const FRAME_MONTHS = [1, 3, 6, 12];
 
 export function drawPatronFrame(g, kind, tier, FW = 44, FH = 44) {

@@ -1269,5 +1269,6 @@
   {"id": "frame-dan1hand-20261228", "cmd": "frame", "handle": "dan1hand", "kind": "field", "tier": 1},
   {"id": "frame-ewalters120-20261228", "cmd": "frame", "handle": "ewalters120", "kind": "field", "tier": 1},
   {"id": "frame-undead_gonzo66-20261228", "cmd": "frame", "handle": "undead_gonzo66", "kind": "field", "tier": 1},
-  {"id": "frame-rmr7015-20261228", "cmd": "frame", "handle": "rmr7015", "kind": "field", "tier": 1}
+  {"id": "frame-rmr7015-20261228", "cmd": "frame", "handle": "rmr7015", "kind": "field", "tier": 1},
+  {"id": "frame-matt.thatoneguy-20261229", "cmd": "frame", "handle": "matt.thatoneguy", "kind": "bonds", "tier": 1}
 ]

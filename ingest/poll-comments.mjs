@@ -265,11 +265,11 @@ async function main() {
         const r = grantStar(state, theme, c.handle);
         console.log(r ? `★ Officers' Mess: @${r.handle} (${r.name})` : `★ příkaz ${c.id}: voják nenalezen nebo hvězdu už má`);
       }
-      if (c.cmd === 'frame') { // 16. 12.: rámeček patrona podle délky podpory; kind field|mess, tier 1–4 (1/3/6/12 měsíců), tier 0 = sundat
+      if (c.cmd === 'frame') { // 16. 12.: rámeček patrona podle délky podpory; kind bonds|field|mess, tier 1–4 (1/3/6/12 měsíců; bonds jen 1), tier 0 = sundat
         const x = state.soldiers.find((o) => o.handle === String(c.handle || '').toLowerCase().replace(/^@/, ''));
-        const ok = c.tier === 0 || (c.tier >= 1 && c.tier <= 4 && ['field', 'mess'].includes(c.kind));
+        const ok = c.tier === 0 || (c.tier >= 1 && c.tier <= 4 && ['field', 'mess'].includes(c.kind)) || (c.tier === 1 && c.kind === 'bonds');
         if (x && ok && c.tier) x.frame = { k: c.kind, t: c.tier }; else if (x && ok) delete x.frame; // 28. 12.: dvě řady podle úrovně
-        console.log(x && ok ? `🖼 rámeček @${x.handle}: ${c.kind || ''} ${c.tier}` : `🖼 příkaz ${c.id}: ${x ? 'chybí kind (field|mess) nebo platný tier' : 'voják nenalezen'}`);
+        console.log(x && ok ? `🖼 rámeček @${x.handle}: ${c.kind || ''} ${c.tier}` : `🖼 příkaz ${c.id}: ${x ? 'chybí kind (bonds|field|mess) nebo platný tier' : 'voják nenalezen'}`);
       }
       if (c.cmd === 'dog') { // Trench Dog (nejvyšší úroveň Patreonu): pes u vojáka, jméno se vylosuje, plemeno náhodně nebo c.breed
         const r = grantDog(state, theme, story, c.handle, { breed: c.breed, name: c.name });
