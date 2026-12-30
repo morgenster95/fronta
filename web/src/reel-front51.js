@@ -20,7 +20,7 @@ export async function startDay51Reel({ cam, life }) {
   if (!vo) { let c = 0; vo = { lines: script.lines.map(([at, text, id]) => { const s = Math.max(at, c), d = text[0] === '~' ? +text.slice(1) : text.length / 15 + 0.2; c = s + d + 0.25; return [s, d, text, id]; }) }; vo.seconds = c + 1.9; }
   const C = cues(vo), END = vo.seconds, tt = Object.fromEntries(script.lines.map((l) => [l[2], C.at(l[2])])), sub = subtitles({ ...vo, lines: vo.lines.filter((l) => l[2][0] !== '~') });
   const S = await makeD51(), u = (t, a, b) => clamp01((t - a) / (b - a)), mix = (a, b, k) => a + (b - a) * k;
-  const B = 0.18, typ = tt.name + 0.35, clang = tt.booms + (tt.ship - tt.booms) * 0.72, hem = mix(tt.button, tt.boots, 0.42);
+  const B = 0.18, typ = tt.name + 0.35, clang = tt.booms + (tt.ship - tt.booms) * 0.72, hem = mix(tt.button, tt.boots, 0.24);
   const CUT = [[0, 'open'], [tt.coat - B, 'coat'], [tt.button - B, 'button'], [tt.boots - B, 'boots'], [tt.knot - B, 'knot'], [tt.door - B, 'door'], [tt.name - B, 'name'], [tt.boat - B, 'boat'], [tt.booms - B, 'booms'], [tt.ship - B, 'ship'], [tt.who - B, 'who'], [tt.cta - B, 'cta'], [END + 1, 'end']];
   const fx = transitions([[tt.coat - B, 'black', 0.3], [tt.door - B, 'black', 0.4], [tt.boat - B, 'black', 0.6], [tt.booms - B, 'black', 0.4], [tt.ship - B, 'black', 0.6], [tt.who - B, 'black', 0.6]]);
   const SFX = [[tt.day + 0.1, 'drum', 0], [tt.door + 0.2, 'stamp', 0], ...[...Array(11).keys()].map((k) => [typ + k / 14, 'type', 0]), ...[...Array(20).keys()].map((k) => [typ + 1 + k / 24, 'type', 0]), [clang, 'stamp', 0], [clang + 0.02, 'drum', 0], [tt.cta, 'drum', 0], [END - 1.3, 'end', 0]];

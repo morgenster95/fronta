@@ -5,8 +5,8 @@
  "_": "Day reel Day 51 na výšku (30. 12.): vyšetřování v Aldermere podle novin Den 51; jen příběh, bez čísel fronty (uživatel 30. 12.)",
  "lines": [
   [0.9, "Day fifty-one. Yesterday the killer had no name. Today he does.", "day"],
-  [0, "It started with his coat. The tag led to a depot lot three weeks old. It never saw the front.", "coat"],
-  [0, "No mud in the hem. And the yellow thread was harbor twine.", "button"],
+  [0, "His coat came from a depot. It never saw the front.", "coat"],
+  [0, "No mud in the hem. Concord soldiers sew their top button with yellow thread. His was harbor twine.", "button"],
   [0, "The boots were dock boots, with Port Ember brass tacks.", "boots"],
   [0, "Under the left one, a knot of red cord. Dockers in Dhar Kesh wear it.", "knot"],
   [0, "At ten o'clock, an old customs clerk walked in and knew the dead man.", "door"],
