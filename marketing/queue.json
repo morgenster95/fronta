@@ -3084,6 +3084,26 @@
       "mediaDropped": [
         "reel_front50.mp4"
       ]
+    },
+    {
+      "id": "reel-front51",
+      "type": "reel",
+      "files": [
+        "reel_front51.mp4"
+      ],
+      "publishAt": "2026-12-30T17:24:00Z",
+      "caption": "Day 51. The killer has a name.\n\nHis coat never saw the front. Concord soldiers sew their top button with yellow thread. His was harbor twine. And under his left boot, a knot of red cord.\n\nKamil Daran once kept Concord's shipping books. So who gave him that coat?\n\nTell us what you think.\n\nNot on the front yet? Comment HEGEMONY or CONCORD and get your own soldier.\n\n#pixelart #indiegame #ww1 #strategygame #mudandiron",
+      "_note": "Day reel Day 51, schválil uživatel 30. 12. (hned); bez čísel fronty"
+    },
+    {
+      "id": "story-reel-front51",
+      "type": "story",
+      "files": [
+        "reel_front51.mp4"
+      ],
+      "caption": "",
+      "publishAt": "2026-12-30T17:34:00Z",
+      "_note": "Story k položce reel-front51 (pravidlo: ke každé novince i story). "
     }
   ]
 }
