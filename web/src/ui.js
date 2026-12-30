@@ -237,7 +237,7 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
           <div class="mast-name">The Trench Gazette</div>
           <div class="mast-sub">${e.kind === 'note' ? `Dispatch from ${esc(e.by || 'Field HQ')}` : 'Printed in a dugout behind Verdel Ridge · by field telegraph'}</div>
         </header>`;
-      const headline = e.blocks?.some((b) => b.kind === 'extra') ? '<div class="xband">Extra edition</div>' : `<h4 class="headline">${esc(e.title || '')}</h4>`;
+      const front = e.blocks?.filter((b) => b.kind === 'extra') || []; const headline = front.length ? (front.some((b) => b.band === false) ? '' : '<div class="xband">Extra edition</div>') : `<h4 class="headline">${esc(e.title || '')}</h4>`;
       // jeden článek; dlouhý (feature) dostane vlastní dvousloupcovou sazbu přes celou šířku, ať se čte z levého sloupce do pravého (uživatel 22. 12.)
       const paras = (t) => String(t || '').split('\n\n').map((x) => `<p${/^\d/.test(x) ? ' class="num"' : ''}>${linkify(esc(x)).replace(/\n/g, '<br>')}</p>`).join(''); // číslo na začátku bez iniciály („80“ se jinak trhalo na „8 0“)
       const art = (b) => {

@@ -218,7 +218,7 @@ test('90 dní války s výpravami: žádný text nemá nedoplněnou proměnnou a
 });
 
 test('výpravy: vyhlášení, přihlášky komentářem, vyhodnocení, převzatí nepadnou', async () => {
-  const theme = raidsOn;
+  const theme = { ...raidsOn, extra: [] }; // bez mimořádných vydání (ta by byla na prvním místě)
   const { resolveExpedition } = await import('./valley.js');
   const s = emptyState(theme);
   for (let i = 0; i < 40; i++) applyComment(s, { id: `c${i}`, userId: `u${i}`, username: `user${i}`, text: i % 2 ? 'CONCORD' : 'HEGEMONY' }, theme, story, map);
@@ -2475,6 +2475,7 @@ test('změna IG jména: voják, družstvo, zásluhy i komentáře fungují dál 
 });
 
 test('mimořádné vydání (theme.extra): vyjde jednou, na začátku a bez losované zprávy ze světa; zraněný Hale pak nemluví', async () => {
+  const full = theme.extra; theme.extra = full.slice(0, 1); try { // jen první; vydání po sobě kontroluje test níž
   const { worldNews, victoryQuote } = await import('./world.js'); const { extraNews } = await import('./extra.js');
   const x = theme.extra[0], now = Date.parse(x.at) + 3600e3, s = emptyState(theme); enlist(s, 20, 'ex');
   assert.equal(extraNews(structuredClone(s), theme, 5, Date.parse(x.at) - 1), null);
@@ -2484,4 +2485,10 @@ test('mimořádné vydání (theme.extra): vyjde jednou, na začátku a bez loso
   dailyTick(s, theme, story, { now: now + 864e5 }); assert.ok(!s.chronicle.at(-1).blocks.some((b) => b.kind === 'extra'));
   for (let d = 1; d < 400; d++) { const w = worldNews({ chronicle: [], day: d }, theme, story, d, { news: [{ kind: d % 2 ? 'raid' : 'gas' }], now }); assert.ok(w?.who !== 'hale' && !/^President Hale/.test(w?.by || ''), `den ${d}: ${w?.by}`); }
   assert.equal(victoryQuote(theme, story, { id: 'q', name: 'Hill 304', faction: 1 }, now), null); assert.ok(victoryQuote(theme, story, { id: 'q', name: 'Hill 304', faction: 0 }, now));
+  } finally { theme.extra = full; }
+});
+
+test('mimořádná vydání po sobě: každý den právě jedno, v pořadí podle času', () => {
+  const s = emptyState(theme); enlist(s, 20, 'ey');
+  for (const x of theme.extra) { dailyTick(s, theme, story, { now: Date.parse(x.at) + 3600e3 }); assert.equal(s.chronicle.at(-1).title, x.title); assert.equal(s.chronicle.at(-1).blocks.filter((b) => b.kind === 'extra').length, x.blocks.length); assert.equal(s.chronicle.at(-1).blocks[0].band, x.blocks[0].band); }
 });

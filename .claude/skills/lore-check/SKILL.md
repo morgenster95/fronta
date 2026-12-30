@@ -41,6 +41,9 @@ Dokud není hotová tahle brána, **nesmí se text zapsat do souboru, commitnout
 - **Nesplněné sliby**: otevřená vlákna v CANON musí dostat pokračování nebo uzavření; nezačínej nové vlákno, dokud nejsou staré uzavřené nebo vědomě odložené.
 - **Opakování**: stejná zápletka dvakrát stejnými slovy ne; použij jiný úhel (viz `pickVaried`).
 
+## Kdo píše noviny (uživatel 30. 12.)
+Noviny píšou různé redakce a mají zpravodaje všude. Wray je jen jeden z nich. Neřeš, kdo je zrovna v kterém městě.
+
 ## Texty deníku
 Nový nebo změněný text deníku, novin nebo karty: načti i skill `vazby-deniku` (kontrola proti druhým lidem a skutečnosti).
 

@@ -9,6 +9,10 @@ Stavy: **NASAZENO** (běží ve hře) · **SCHVÁLENO** (domluveno, zatím nepos
 ---
 
 
+## 2026-12-30: vydání s vlastní titulní stranou bez pruhu „Extra edition“ (NASAZENO)
+- `theme.extra[].blocks[0].band: false` = hlavní článek vyjde nahoře jako mimořádné vydání, ale bez pruhu „Extra edition“ (uživatel: pruh má zůstat výjimkou pro Den 50). `engine/extra.js`, `engine/chronicle.js`, `web/src/ui.js`. Mimořádná vydání můžou jít den po dni, každý den právě jedno (test).
+- Texty dalších dnů se do veřejného repa dávají až v den vydání těsně před 13:00 UTC.
+
 ## 2026-12-29 · Mimořádné vydání novin a mlčící vůdce (NASAZENO, zadal uživatel)
 - `theme.extra` (`engine/extra.js`): vydání s vlastní titulní stranou, vyjde jednou v prvních novinách po čase `at`, vždy první; ten den se nelosuje zpráva ze světa. Blok může mít `lead`, `deck`, `pic` (soubor v `web/public/assets/`), `cap`, `by`, `who`.
 - `theme.silent.hale`: zraněný prezident nemluví v losovaných zprávách ani citátech k dobytým kótám. Skončí, až uživatel určí čas `until`; chybějící citáty se pak doplní samy.
