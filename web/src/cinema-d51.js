@@ -108,16 +108,13 @@ export async function makeD51() {
   // ---- červený uzel na plátně v plechové misce
   const knotW = mk(180, 320); S = knotW; wood(0, 0, 180, 320, 1161, 0.3, 46);
   for (let y = 58; y < 262; y++) for (let x = 8; x < 172; x++) { const e = Math.min(x - 8, 171 - x, y - 58, 261 - y), cr = (x < 18 || x > 161) && (y < 68 || y > 251) && Math.hypot(Math.max(18 - x, x - 161, 0), Math.max(68 - y, y - 251, 0)) > 10; if (cr) continue; px(e < 2 ? '#14181a' : e < 9 ? tone(TILE, (x + y < 220 ? 0.95 : 0.35) + (vn(x / 5, y / 5, 1162) - 0.5) * 0.2, x, y) : e < 11 ? '#1d2428' : tone(LINEN, 0.62 + Math.sin(x / 17 + y / 31 + Math.sin(y / 23) * 1.6) * 0.17 + (vn(x / 30, y / 22, 1163) - 0.5) * 0.55 + ((x + y) % 3 ? 0 : -0.05), x, y), x, y); }
-  const LAY = []; const rope = (pts, r) => LAY.push([pts, r]); const ropeDraw = (pts, r, pass) => { // kroucené lanko podél křivky, světlo zleva shora
-    const P2 = []; for (let i = 1; i < pts.length - 2; i++) for (let k = 0; k < 90; k++) { const s = k / 90, [a, b, c, d] = [pts[i - 1], pts[i], pts[i + 1], pts[i + 2]], f = (n) => 0.5 * (2 * b[n] + (c[n] - a[n]) * s + (2 * a[n] - 5 * b[n] + 4 * c[n] - d[n]) * s * s + (3 * b[n] - a[n] - 3 * c[n] + d[n]) * s ** 3); P2.push([f(0), f(1)]); }
-    if (!pass) for (const [x, y] of P2) for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) if (Math.hypot(i, j) <= r && by((x + i + 64) & 1023, (y + j + 64) & 1023) < 0.7) px('#5c6266', x + i + 4, y + j + 5);
-    if (pass) for (let L = 0, k = 1; k < P2.length; k++) { const [x, y] = P2[k], dx = x - P2[k - 1][0], dy = y - P2[k - 1][1], l = Math.hypot(dx, dy) || 1; L += l; const nx = -dy / l, ny = dx / l; for (let o = -r; o <= r; o += 0.5) { const X = x + nx * o, Y = y + ny * o, a = Math.abs(o) / r, tw = ((L * 0.55 + o * 0.9) % 6 + 6) % 6; px(a > 0.88 ? '#2a0807' : tone(RED, 0.62 - (nx * o + ny * o) / r * 0.3 - (tw < 1.3 ? 0.42 : 0) + (tw > 3 && tw < 4.2 ? 0.16 : 0), Math.round(X), Math.round(Y)), X, Y); } } };
-  // smyčka kolem kotníku a dva propletené oblouky uzlu
-  rope([[60, 176], [70, 168], [36, 140], [42, 98], [90, 80], [138, 98], [144, 140], [110, 168], [120, 176]], 6);
-  rope([[40, 236], [44, 226], [64, 196], [84, 176], [104, 162], [118, 170], [112, 184], [96, 186], [84, 178]], 6);
-  rope([[140, 240], [136, 230], [116, 200], [96, 180], [78, 162], [62, 170], [68, 184], [84, 187], [94, 180]], 6);
-  rope([[92, 188], [84, 176], [94, 166], [106, 160], [114, 154]], 6);
-  LAY.forEach(([a, b]) => ropeDraw(a, b, 0)); LAY.forEach(([a, b]) => ropeDraw(a, b, 1));
+  // jeden provaz: levý konec, uzel (ploché spojení), smyčka kolem kotníku, uzel, pravý konec. Křížení řeší hloubka z, ne pořadí kreslení.
+  { const r = 6, half = [[138, 98], [146, 128], [134, 152], [116, 164], [92, 157], [72, 147], [60, 158], [58, 172], [60, 186], [72, 197], [92, 187], [114, 181], [126, 202], [136, 230], [140, 240]]; // pravá půlka od smyčky dolů
+    const pts = [...half.map(([x, y]) => [180 - x, y]).reverse(), [90, 80], ...half], P2 = [], zb = new Float32Array(180 * 320).fill(-9);
+    for (let i = 1; i < pts.length - 2; i++) for (let k = 0; k < 90; k++) { const s = k / 90, [a, b, c, d] = [pts[i - 1], pts[i], pts[i + 1], pts[i + 2]], f = (n) => 0.5 * (2 * b[n] + (c[n] - a[n]) * s + (2 * a[n] - 5 * b[n] + 4 * c[n] - d[n]) * s * s + (3 * b[n] - a[n] - 3 * c[n] + d[n]) * s ** 3); P2.push([f(0), f(1)]); }
+    for (const [x, y] of P2) for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) if (Math.hypot(i, j) <= r) { const X = Math.round(x + i + 4), Y = Math.round(y + j + 5); if (by(X & 1023, Y & 1023) < 0.7) px('#5c6266', X, Y); }
+    const mid = P2.length / 2; for (let L = 0, k = 1; k < P2.length; k++) { const [x, y] = P2[k], dx = x - P2[k - 1][0], dy = y - P2[k - 1][1], l = Math.hypot(dx, dy) || 1; L += l; const nx = -dy / l, ny = dx / l, z = k > mid ? 0 : Math.abs(x - 90) < 13 && y > 120 ? -1 : 1;
+      for (let o = -r; o <= r; o += 0.5) { const X = Math.round(x + nx * o), Y = Math.round(y + ny * o), a = Math.abs(o) / r, q = Y * 180 + X; if (z < zb[q]) continue; zb[q] = z; const tw = ((L * 0.55 + o * 0.9) % 6 + 6) % 6; px(a > 0.88 ? '#2a0807' : tone(RED, 0.62 - (nx * o + ny * o) / r * 0.3 - (tw < 1.3 ? 0.42 : 0) + (tw > 3 && tw < 4.2 ? 0.16 : 0), X, Y), X, Y); } } }
   for (const [x, y, s] of [[44, 226, -1], [136, 230, 1]]) for (let k = -4; k <= 4; k++) for (let j = 0; j < 9 + (hash(k + 9, 1, 1164) * 6 | 0); j++) px(RED[(k + j + 20) % 3 + 1], x + s * j * 0.55 + k * (1 + j * 0.07), y + j);
   const knot = (t, u) => { shoot(knotW, 90, 160 - 8 * u, 176 - 62 * u); dust(t); vig(); };
 
