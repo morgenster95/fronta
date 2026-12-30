@@ -613,7 +613,7 @@ def drama_score(dur, cue, shot):
     return lowpass_fast(out, 6500, 1) + lowpass_fast(wet, 2600, 1)
 
 
-def film_score(dur, cue, shot, short=False, pier=0):
+def film_score(dur, cue, shot, short=False, pier=0, inquiry=False):
     """Filmová hudba videa „Day 50“ na šířku (29. 12.): válka → vzpomínka na příměří (housle) → děla → klidné město → tep a tremolo do výstřelu → utne se → honička → žal → zákop → závěr. d moll."""
     n = int(dur * SR); out = np.zeros(n); hz = lambda m: 440.0 * 2 ** ((m - 69) / 12)
     chord = lambda ms, t0, d, pk, cut=1100, at=0.6: add(out, swell([hz(m) for m in ms], d, pk, cutoff=cut, attack=min(at, d * 0.4)), t0)
@@ -643,7 +643,17 @@ def film_score(dur, cue, shot, short=False, pier=0):
                 m = int(beat / 2 * 0.9 * SR); add(out, lowpass_fast(saw(hz(r + 12 + (7 if k else 0)), m), 1600, 1) * env(m, 0.004, 0.12) * 0.22 * v, t + k * beat / 2)
             b += 1
     c = cue
-    if short:  # Day reel Day 50 na výšku (front50)
+    if inquiry:  # Day reel Day 51 (30. 12.): vyšetřování – tep, tiché tremolo, housle u jména, studená loď, otázka
+        i = j = n  # žádné místo, kde se hudba utne
+        add(out, boom(True) * 0.6, 0.15); chord([26, 38, 45, 50, 53], 0.1, c["coat"] + 0.4, 0.65, 1000, 0.3)
+        heart(c["coat"], c["door"] - 0.3, 1.5, 1.05, 0.5); theme(c["coat"], c["boots"], [[38, 50, 53, 57], [34, 46, 53, 58], [31, 43, 50, 58]], [[0, 69], [70, 0], [67, 69]], 0.6, 3.6, 800)
+        chord([38, 45, 51, 56], c["boots"], c["knot"] - c["boots"] + 0.5, 0.5, 800); trem([62, 63], c["boots"], c["door"], 0.03, 0.2); chord([34, 46, 53, 57], c["knot"], c["door"] - c["knot"] + 0.4, 0.55, 900); add(out, violin(hz(74), 3.4, 0.13), c["knot"] + 0.6)
+        chord([31, 43, 50, 55], c["door"], c["name"] - c["door"] + 0.2, 0.5, 800); trem([62, 67, 69], c["door"] + 1.5, c["name"], 0.03, 0.34); riser(c["door"] + 2, c["name"], 0.35)
+        add(out, boom(True) * 0.55, c["name"]); chord([26, 38, 45, 50, 53, 57], c["name"], c["boat"] - c["name"] + 0.6, 0.8, 1300, 0.1); add(out, violin(hz(77), 2.8, 0.17), c["name"] + 0.4)
+        theme(c["boat"], c["booms"], [[41, 53, 57, 60], [38, 50, 53, 57]], [[72, 69], [70, 69]], 0.7, 3.2); march(c["booms"], c["ship"] - 0.2, 0.7, 84)
+        chord([26, 33, 38, 45], c["ship"], c["who"] - c["ship"] + 0.4, 0.7, 520, 1.0); trem([62, 63, 69], c["ship"] + 1, c["who"], 0.02, 0.26); heart(c["ship"] + 0.4, c["cta"] - 0.4, 1.4, 0.9, 0.6)
+        chord([33, 45, 51, 57], c["who"], c["cta"] - c["who"], 0.6, 900); riser(c["who"], c["cta"], 0.45); march(c["cta"], dur - 0.9, 1.1, 104)
+    elif short:  # Day reel Day 50 na výšku (front50)
         e = shot - 0.02
         add(out, boom(True) * 0.7, 0.15); chord([26, 38, 45, 50, 53], 0.1, c["hale"] + 0.4, 0.7, 1200, 0.2)
         theme(c["hale"] - 0.2, c["man"], [[46, 53, 58, 62], [41, 53, 57, 60], [43, 55, 58, 62], [45, 52, 57, 61]], [[70, 69], [72, 69], [70, 67], [73, 0]], 0.8, 2.5)
@@ -705,6 +715,8 @@ def build_story(name="story"):
         music = film_score(dur, cue, next(a for a, k, _ in meta["sfx"] if k == "shot")) * 1.1
     elif name == "front50":  # Day reel Day 50 na výšku: zkrácená hudba film50 (4. výstřel značky = rány v přístavu)
         sh = [a for a, k, _ in meta["sfx"] if k == "shot"]; music = film_score(dur, cue, sh[0], True, sh[2]) * 1.1
+    elif name == "front51":  # Day reel Day 51: vyšetřování
+        music = film_score(dur, cue, 0, inquiry=True) * 1.1
     elif name.startswith("news"):  # Front News (YouTube): úvodní znělka + tlumená pochodová hudba pod hlasem hlasatele
         music = war_score(dur, cue, hits=("cold", "ident", "shots", "storm", "race", "out")) * 0.55 + drone(dur) * 0.5 + rain(dur) * 0.15
     elif name in ("growth",):  # akviziční: timelapse fronty Day 1 → Day 11 (stoupající válečná hudba)
@@ -859,7 +871,7 @@ def build_story(name="story"):
     beat = 60 / 70
     # bubny: od Hegemonie, ztichnou před půlnocí a po dědicovi se rozjedou ke konci
     t = start
-    while t < dur - 3 and name not in ("film50", "front50", "counting", "drysocks", "ridge", "hill304", "recruit", "raiddef", "front33", "front9", "front10", "front11", "roll", "lone", "growth", "dogs", "patrons", "trialC", "trialD", "share1", "front12", "front13", "front14", "front15", "cards", "front16", "front17", "front18", "front19", "front20", "war20", "front21", "gas", "doom", "front22", "front23", "front24", "front25", "front26", "front27", "storm", "storm2", "house", "leaders", "wire2") and not name.startswith("news"):  # ridge má bubny přímo v hudbě (epic_score)
+    while t < dur - 3 and name not in ("film50", "front50", "front51", "counting", "drysocks", "ridge", "hill304", "recruit", "raiddef", "front33", "front9", "front10", "front11", "roll", "lone", "growth", "dogs", "patrons", "trialC", "trialD", "share1", "front12", "front13", "front14", "front15", "cards", "front16", "front17", "front18", "front19", "front20", "war20", "front21", "gas", "doom", "front22", "front23", "front24", "front25", "front26", "front27", "storm", "storm2", "house", "leaders", "wire2") and not name.startswith("news"):  # ridge má bubny přímo v hudbě (epic_score)
         quiet = any(a < t < b for a, b in quiet_parts)
         if not quiet:
             strength = 0.3 + 0.7 * min(1, (t - start) / (dur - start - 10))
@@ -902,7 +914,7 @@ def build_story(name="story"):
         elif kind == "end":
             add(fx, drum(1.8), at)
             add(fx, boom(True) * 0.7, at)
-    for at in [] if name in ("drysocks", "counting", "film50", "front50") else rng.uniform(4, dur - 2, int(dur * (0.25 if name in ("barrage", "ridge") else 0.7))):
+    for at in [] if name in ("drysocks", "counting", "film50", "front50", "front51") else rng.uniform(4, dur - 2, int(dur * (0.25 if name in ("barrage", "ridge") else 0.7))):
         add(fx, rifle(rng.uniform(3, 6)), at)
     # hlas: lehké teplo + krátká ozvěna zákopu
     vp = os.path.join(REELS, f"_{name}_vo.wav")

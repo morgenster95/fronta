@@ -1,0 +1,20 @@
+{
+ "seconds": 57,
+ "auto": true,
+ "drums": ["day", [], "cta"],
+ "_": "Day reel Day 51 na výšku (30. 12.): vyšetřování v Aldermere podle novin Den 51; jen příběh, bez čísel fronty (uživatel 30. 12.)",
+ "lines": [
+  [0.9, "Day fifty-one. Yesterday the killer had no name. Today he does.", "day"],
+  [0, "It started with his coat. The tag led to a depot lot three weeks old. It never saw the front.", "coat"],
+  [0, "No mud in the hem. And the yellow thread was harbor twine.", "button"],
+  [0, "The boots were dock boots, with Port Ember brass tacks.", "boots"],
+  [0, "Under the left one, a knot of red cord. Dockers in Dhar Kesh wear it.", "knot"],
+  [0, "At ten o'clock, an old customs clerk walked in and knew the dead man.", "door"],
+  [0, "Kamil Daran. He once kept Concord's shipping books.", "name"],
+  [0, "A watchman remembered something else. After the shots, a boat rowed off into the fog.", "boat"],
+  [0, "President Hale is alive, but he has not woken. His harbors are chained shut.", "booms"],
+  [0, "And before dawn, a grey ship slipped away from Port Ember. Nobody knows its cargo.", "ship"],
+  [0, "So who gave him that coat?", "who"],
+  [0, "Pick your side. Comment Hegemony or Concord.", "cta"]
+ ]
+}
