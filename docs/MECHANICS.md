@@ -9,6 +9,9 @@ Stavy: **NASAZENO** (běží ve hře) · **SCHVÁLENO** (domluveno, zatím nepos
 ---
 
 
+## 2026-12-30: čitelnější papír novin (NASAZENO)
+Skvrny a kolečka na papíru jsou zhruba o polovinu slabší (`web/src/paper.js`), dřív rušily text hlavně na telefonu. Jen vzhled.
+
 ## 2026-12-30: vydání s vlastní titulní stranou bez pruhu „Extra edition“ (NASAZENO)
 - `theme.extra[].blocks[0].band: false` = hlavní článek vyjde nahoře jako mimořádné vydání, ale bez pruhu „Extra edition“ (uživatel: pruh má zůstat výjimkou pro Den 50). `engine/extra.js`, `engine/chronicle.js`, `web/src/ui.js`. Mimořádná vydání můžou jít den po dni, každý den právě jedno (test).
 - Texty dalších dnů se do veřejného repa dávají až v den vydání těsně před 13:00 UTC.

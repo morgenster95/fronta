@@ -43,13 +43,13 @@ export function paperTexture(seed = 1) {
     }
     g.globalAlpha = 1;
   };
-  for (let s = 0; s < 4; s++) blot(r() * W, r() * H, 3 + r() * 7, '#4e3820', 0.5);
+  for (let s = 0; s < 4; s++) blot(r() * W, r() * H, 3 + r() * 7, '#4e3820', 0.24);
   if (r() < 0.6) {
     const cx = r() * W, cy = r() * H, R = 8 + r() * 4;
     g.fillStyle = '#7a5a34';
     for (let a = 0; a < Math.PI * 2; a += 0.08) {
       if (r() < 0.25) continue;
-      g.globalAlpha = 0.25 + r() * 0.15;
+      g.globalAlpha = 0.12 + r() * 0.08;
       g.fillRect(Math.round(cx + Math.cos(a) * R), Math.round(cy + Math.sin(a) * R), 1, 1);
     }
     g.globalAlpha = 1;
