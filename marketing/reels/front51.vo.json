@@ -1,5 +1,5 @@
 {
- "seconds": 55.3,
+ "seconds": 55.2,
  "voice": "en-GB-RyanNeural",
  "lines": [
   [
@@ -64,12 +64,12 @@
   ],
   [
    47.18,
-   1.24,
+   1.23,
    "So who gave him that coat?",
    "who"
   ],
   [
-   48.67,
+   48.66,
    3.13,
    "Pick your side. Comment Hegemony or Concord.",
    "cta"
