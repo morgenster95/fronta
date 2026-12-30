@@ -1,0 +1,78 @@
+{
+ "seconds": 55.3,
+ "voice": "en-GB-RyanNeural",
+ "lines": [
+  [
+   0.9,
+   5.26,
+   "Day fifty-one. Yesterday the killer had no name. Today he does.",
+   "day"
+  ],
+  [
+   6.41,
+   3.31,
+   "His coat came from a depot. It never saw the front.",
+   "coat"
+  ],
+  [
+   9.97,
+   6.49,
+   "No mud in the hem. Concord soldiers sew their top button with yellow thread. His was harbor twine.",
+   "button"
+  ],
+  [
+   16.71,
+   2.65,
+   "The boots were dock boots, with Port Ember brass tacks.",
+   "boots"
+  ],
+  [
+   19.61,
+   4.25,
+   "Under the left one, a knot of red cord. Dockers in Dhar Kesh wear it.",
+   "knot"
+  ],
+  [
+   24.11,
+   3.38,
+   "At ten o'clock, an old customs clerk walked in and knew the dead man.",
+   "door"
+  ],
+  [
+   27.74,
+   3.54,
+   "Kamil Daran. He once kept Concord's shipping books.",
+   "name"
+  ],
+  [
+   31.53,
+   5.05,
+   "A watchman remembered something else. After the shots, a boat rowed off into the fog.",
+   "boat"
+  ],
+  [
+   36.83,
+   4.73,
+   "President Hale is alive, but he has not woken. His harbors are chained shut.",
+   "booms"
+  ],
+  [
+   41.81,
+   5.12,
+   "And before dawn, a grey ship slipped away from Port Ember. Nobody knows its cargo.",
+   "ship"
+  ],
+  [
+   47.18,
+   1.24,
+   "So who gave him that coat?",
+   "who"
+  ],
+  [
+   48.67,
+   3.13,
+   "Pick your side. Comment Hegemony or Concord.",
+   "cta"
+  ]
+ ]
+}
