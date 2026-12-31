@@ -7,10 +7,11 @@ if (!T || !G) { console.error('Chybí DISCORD_TOKEN nebo GUILD_ID'); process.exi
 const api = async (m, p, b) => { const r = await fetch(`https://discord.com/api/v10${p}`, { method: m, headers: { Authorization: `Bot ${T}`, 'Content-Type': 'application/json' }, body: b ? JSON.stringify(b) : undefined }); if (!r.ok) throw new Error(`${m} ${p} ${r.status} ${await r.text()}`); return r.status === 204 ? null : r.json(); };
 const me = await api('GET', '/users/@me');
 const chs = await api('GET', `/guilds/${G}/channels`);
+const threads = (await api('GET', `/guilds/${G}/threads/active`)).threads || [];
 const list = JSON.parse(fs.readFileSync('data/discord-replies.json', 'utf8'));
 for (const it of list) {
-  const ch = chs.find((c) => c.type === 0 && c.name === it.channel);
-  if (!ch) { console.log('kanál nenalezen:', it.channel); continue; }
+  const ch = it.thread ? threads.find((c) => c.name === it.thread) : chs.find((c) => c.type === 0 && c.name === it.channel); // 31. 12.: i vlákna (fóra)
+  if (!ch) { console.log('kanál nenalezen:', it.thread || it.channel); continue; }
   const ms = await api('GET', `/channels/${ch.id}/messages?limit=100`);
   const m = ms.find((x) => !x.author?.bot && x.content.includes(it.match));
   if (!m) { console.log('zpráva nenalezena:', it.match); continue; }

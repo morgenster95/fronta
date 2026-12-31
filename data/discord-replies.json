@@ -38,5 +38,10 @@
     "channel": "concord-trench",
     "match": "what the purple wound is",
     "text": "Purple means the wound came from a night raid. The other colors on the Scars picture: red is a shot, orange is a shell, grey is a tank, yellow is a mine."
+  },
+  {
+    "thread": "who you have shot",
+    "match": "since i main sniper",
+    "text": "It's in. Open your soldier card and look under Scars: \"Enemies hit by…\" shows who you shot, where you hit them, on which day, and what happened to them. Older hits are filled in from the diaries. Great idea, thank you!"
   }
 ]

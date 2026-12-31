@@ -646,6 +646,9 @@ body.cem-open #bar{z-index:22}
 .scars ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 15px; }
 .struck { border: 2px solid var(--enemy); border-left-width: 6px; padding: 8px 10px 2px; margin: 10px 0 12px; }
 .struck h3 { margin: 0 0 2px; } .struck p { margin: 0 0 6px; } .struck .scars svg { background: #6f6a5c; }
+
+.scars li { display: flex; gap: 6px; align-items: flex-start; } .hit-key { flex: none; background: none !important; margin-top: 1px; } .hit-body text, .hit-key text { font-family: 'VT323', monospace; font-weight: 700; }
+.struck-sum > span { display: inline-flex; gap: 5px; align-items: center; }
 .struck-sum { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 15px; }
 .struck summary { cursor: pointer; margin: 6px 0 4px; }
 .scar-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; border: 1px solid #1b1712; }
