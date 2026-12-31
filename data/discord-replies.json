@@ -33,5 +33,10 @@
     "channel": "bugs",
     "match": "Looks to be a similar issue here",
     "text": "Update: fixed in the old diary entries too, not only from now on."
+  },
+  {
+    "channel": "concord-trench",
+    "match": "what the purple wound is",
+    "text": "Purple means the wound came from a night raid. The other colors on the Scars picture: red is a shot, orange is a shell, grey is a tank, yellow is a mine."
   }
 ]
