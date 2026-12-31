@@ -3120,6 +3120,26 @@
       "mediaDropped": [
         "reel_front51.mp4"
       ]
+    },
+    {
+      "id": "reel-front52",
+      "type": "reel",
+      "files": [
+        "reel_front52.mp4"
+      ],
+      "publishAt": "2026-12-31T14:34:00Z",
+      "caption": "Day 52. How did this war start?\n\nTwo countries lived off one canal. Then came a new toll, heavy guns on the ridge, and a table where nobody sat down.\n\nThe League voted to close the locks for thirty days. It was meant to be pressure. It became Day One.\n\nToday 181 more soldiers fell. 2,914 are on the front now: 1,406 for the Hegemony, 1,508 for Concord.\n\nSo who built the trap? Tell us what you think.\n\nNot on the front yet? Comment HEGEMONY or CONCORD and get your own soldier.\n\n#pixelart #indiegame #ww1 #strategygame #mudandiron",
+      "_note": "Day reel Day 52, schválil uživatel 31. 12. (hned)"
+    },
+    {
+      "id": "story-reel-front52",
+      "type": "story",
+      "files": [
+        "reel_front52.mp4"
+      ],
+      "caption": "",
+      "publishAt": "2026-12-31T14:44:00Z",
+      "_note": "Story k položce reel-front52 (pravidlo: ke každé novince i story). "
     }
   ]
 }
