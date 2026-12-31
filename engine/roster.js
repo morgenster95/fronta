@@ -27,6 +27,7 @@ import { digCall, joinDig, craters, inCrater } from './mine.js';
 import { gasCall, gasWord, joinGas, gasPublic } from './gas.js';
 import { thirdNews } from './third.js';
 import { winterTick, winterStatus, winterDie } from './winter.js';
+import { struckPublic } from './struck.js';
 import { extraNews } from './extra.js';
 import { announceNews } from './announce.js';
 import { battleTick, battlePublic, fillBeds, build as buildStructure, ensureBattle, levelOf, gunsSilent } from './battle.js';
@@ -1019,6 +1020,7 @@ export function buildPublic(state, theme) {
       wounds: s.woundsTaken || 0,
       ...(s.nemesis ? { nemesis: [s.nemesis.handle, s.nemesis.name, s.nemesis.day] } : {}), ...(s.revenges ? { revenges: s.revenges } : {}),
       ...(s.marks?.length ? { marks: s.marks.map((m) => { const n = nameThen(m.by, m.d); return [m.p, m.d, m.k, m.v, m.by || '', ...(n ? [n] : [])]; }) } : {}), // jizvy: silueta na kartě (17. 12.): [místo, den, druh, závažnost, kdo]
+      ...(s.struck?.length ? { struck: struckPublic(s, byH) } : {}), // 31. 12.: koho tenhle voják zasáhl a co se s ním stalo (engine/struck.js)
       treated: s.treated || 0,
       medals: s.medals || [],
       ...(s.palsLog?.length ? { palsLog: s.palsLog } : {}), ...(s.moveRes ? { moveRes: s.moveRes } : {}), ...(s.signupRes ? { signupRes: s.signupRes } : {}), ...(s.pendingRole ? { pendingRole: s.pendingRole } : {}), // 22. 12.: výsledky žádostí z webu

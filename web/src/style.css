@@ -644,6 +644,10 @@ body.cem-open #bar{z-index:22}
 .scars { display: flex; gap: 12px; align-items: flex-start; margin: 4px 0 10px; }
 .scars svg { flex: none; background: #8d8570; border-radius: 4px; image-rendering: pixelated; }
 .scars ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 15px; }
+.struck { border: 2px solid var(--enemy); border-left-width: 6px; padding: 8px 10px 2px; margin: 10px 0 12px; }
+.struck h3 { margin: 0 0 2px; } .struck p { margin: 0 0 6px; } .struck .scars svg { background: #6f6a5c; }
+.struck-sum { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 15px; }
+.struck summary { cursor: pointer; margin: 6px 0 4px; }
 .scar-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; border: 1px solid #1b1712; }
 
 .pals-dot{display:inline-block;width:9px;height:9px;margin-left:8px;background:#e0a040;border:2px solid #0e0d0c;vertical-align:middle;animation:palsdot 1.6s steps(2) infinite}@keyframes palsdot{50%{background:#f2c46a}}

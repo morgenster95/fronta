@@ -12,7 +12,7 @@ import { initCemeteryMap } from './cemetery-map.js';
 import { dayLabel, dayNo } from './day.js';
 import { renderCampaign } from './campaign.js';
 import { BASE } from './assets.js';
-import { scarsHtml } from './scars.js';
+import { scarsHtml, struckHtml } from './scars.js';
 import { cardRows, wireKeepsakes } from './keepsakes.js';
 
 const $ = (id) => document.getElementById(id);
@@ -495,7 +495,8 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season 
     if (theme.weapon?.enabled && rec.weapon) {
       fam.unshift(`<span class="dog-line weapon-line"><canvas class="weapon-cv" width="246" height="42"></canvas><span><span class="medal">Family rifle</span> handed down in the House of ${esc(rec.family)}. ${rec.weapon.kills ? `<b>${rec.weapon.kills}</b> ${rec.weapon.kills === 1 ? 'mark' : 'marks'} on the stock.` : 'No marks on the stock yet.'}</span></span>`);
     }
-    $('card-scars').innerHTML = scarsHtml(rec.marks, { esc, dayLabel, nameOf: (h) => byHandle.get(h)?.name, has: (h) => byHandle.has(h), nemesis: rec.nemesis, revenges: rec.revenges });
+    $('card-scars').innerHTML = scarsHtml(rec.marks, { esc, dayLabel, nameOf: (h) => byHandle.get(h)?.name, has: (h) => byHandle.has(h), nemesis: rec.nemesis, revenges: rec.revenges, first: rec.struck?.length ? s.name.split(' ')[0] : '' })
+      + struckHtml(rec.struck, { esc, dayLabel, has: (h) => byHandle.has(h), first: s.name.split(' ')[0], side: 1 - s.faction, sideName: theme.factions[1 - s.faction].name.replace(/^The /, ''), color: theme.factions[1 - s.faction].color }); // 31. 12.: koho zasáhl
     for (const a of $('card-scars').querySelectorAll('a[data-h]')) a.onclick = (e) => { e.preventDefault(); const sd = byHandle.get(a.dataset.h); if (sd) openSoldier(sd); };
     $('card-family').innerHTML = fam.join('<br>');
     for (const a of $('card-family').querySelectorAll('a[data-h]')) a.onclick = (e) => { e.preventDefault(); const sd = byHandle.get(a.dataset.h); if (sd) openSoldier(sd); };

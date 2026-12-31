@@ -2492,3 +2492,20 @@ test('mimořádná vydání po sobě: každý den právě jedno, v pořadí podl
   const s = emptyState(theme); enlist(s, 20, 'ey');
   for (const x of theme.extra) { dailyTick(s, theme, story, { now: Date.parse(x.at) + 3600e3 }); assert.equal(s.chronicle.at(-1).title, x.title); assert.equal(s.chronicle.at(-1).blocks.filter((b) => b.kind === 'extra').length, x.blocks.length); assert.equal(s.chronicle.at(-1).blocks[0].band, x.blocks[0].band); }
 });
+
+import { backfillStruck, struckPublic, partOfDeath, noteStruck } from './struck.js';
+test('zásahy na kartě střelce: jen tento život, místo podle zasaženého, osud ze skutečného stavu', () => {
+  const st = { soldiers: [
+    { handle: 'a', faction: 0, first: 'Ada', name: 'Ada A', status: 'active', enlisted: 5, fallen: [{ first: 'Old', name: 'Old A', day: 4 }], record: [], marks: [] },
+    { handle: 'b', faction: 1, first: 'Bo', name: 'Bo B', status: 'wounded', enlisted: 8, wound: { day: 9 }, marks: [{ p: 'leg', d: 9, k: 'raid', by: 'a' }], fallen: [{ first: 'Al', name: 'Al B', day: 7, cause: { kind: 'shot', by: 'a' } }],
+      record: [[3, 'Hit in the arm. Shot by Old A of the Hegemony (@a).'], [6, 'A bullet hit Al in the hand. He swore. Shot by Ada A of the Hegemony (@a).'], [7, 'Al fell. The men on either side ran. Shot by Ada A of the Hegemony (@a).']] },
+  ] };
+  assert.deepEqual(backfillStruck(st), { soldiers: 1, hits: 3 });
+  const by = new Map(st.soldiers.map((s) => [s.handle, s]));
+  assert.deepEqual(struckPublic(st.soldiers[0], by), [['hand', 6, 'shot', 'b', 'Al B', 'f', 7], [null, 7, 'shot', 'b', 'Al B', 'k', 7], ['leg', 9, 'raid', 'b', 'Bo B', 'w']]);
+  assert.equal(backfillStruck(st).soldiers, 0, 'podruhé nic');
+  st.soldiers[1].wound = null; assert.equal(struckPublic(st.soldiers[0], by)[2][5], 'b');
+  assert.equal(partOfDeath('He fell with a bullet in the head.'), 'head'); assert.equal(partOfDeath('The men on either side ran.'), null);
+  noteStruck(st, 10, [{ by: { handle: 'a' }, s: st.soldiers[1], first: 'Bo', part: 'neck' }]);
+  assert.deepEqual(st.soldiers[0].struck.at(-1), ['b', 'Bo', 10, 'shot', 'neck']);
+});

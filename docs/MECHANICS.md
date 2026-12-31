@@ -9,6 +9,12 @@ Stavy: **NASAZENO** (běží ve hře) · **SCHVÁLENO** (domluveno, zatím nepos
 ---
 
 
+## 2026-12-31: „Enemies hit by …“ na kartě vojáka (NASAZENO, nápad hráče z Discordu, pokyn uživatele)
+- Karta ukazuje, koho voják v tomto životě zasáhl, kam, kdy a jak to s ním dopadlo: killed (zabil ho), still wounded, recovered, fell later (padl jindy nebo jinou rukou). Nejnovějších 6 řádků a tečky na siluetě, zbytek pod „Show all“.
+- Ať se to neplete s vlastními ranami: jizvy mají nadpis „Scars: where X was hit“, zásahy vlastní rámeček v barvě nepřítele, siluetu nepřítele a větu „not X's own wounds“.
+- `engine/struck.js`: `s.struck` se zapisuje na konci bojového tahu (palba, raid, obrana, cesta zpět), místo = stejné jako jizva zasaženého. Smrtelná rána ze staršího deníku má místo, jen když ho zápis jmenuje. Osud se počítá při exportu ze skutečného stavu. Nástupce začíná od nuly. Zásahy z tanku tu nejsou.
+- Zpětně (příkaz `backfillStruck`): 7 739 zásahů u 1 616 vojáků z jizev a deníků (počítadla hits dávají 7 917). Boj a ztráty se nemění. Kontrola vazeb „zásahy na kartě střelce × zasažený“ v `engine/diary-relations.js`.
+
 ## 2026-12-30: čitelnější papír novin (NASAZENO)
 Skvrny a kolečka na papíru jsou zhruba o polovinu slabší (`web/src/paper.js`), dřív rušily text hlavně na telefonu. Jen vzhled.
 

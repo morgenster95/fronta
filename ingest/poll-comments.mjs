@@ -17,6 +17,7 @@ import { addShell } from '../engine/shells.js';
 import { addPilotApp, undoPilots, restorePilot } from '../engine/pilots.js';
 import { addTankApp, wishTank } from '../engine/tank.js';
 import { addEntry } from '../engine/soldier.js';
+import { backfillStruck } from '../engine/struck.js';
 import { renameHandle, cleanHandle } from '../engine/rename.js';
 import { endSupport, grantDog, revokeDog, renameDog } from '../engine/dog.js';
 import { awardCombatMedals } from '../engine/house.js';
@@ -253,6 +254,7 @@ async function main() {
       if (c.cmd === 'fixWoundParts') { const r = fixWoundParts(state, story); console.log(`⌖ místa zranění ve starých zápisech opravena: ${r.entries} zápisů, ${r.soldiers} vojáků, ${r.marks} jizev`); } // 18. 12. (uživatel): zápisy uzdravení nesouhlasily s místem zásahu
       if (c.cmd === 'fixHead') { let n = 0; for (const e of state.chronicle || []) if (e.day === c.day) for (const b of e.blocks || []) if (b.h === c.old) { b.h = c.h; n++; } console.log(`📰 nadpis „${c.old}“ → „${c.h}“: ${n}×`); } // jednorázová oprava nadpisu už vydané zprávy (na pokyn uživatele)
       if (c.cmd === 'backfillMarks') console.log(`⌖ jizvy doplněny ze zápisů: ${backfillMarks(state)} vojákům`);
+      if (c.cmd === 'backfillStruck') { const r = backfillStruck(state); console.log(`⌖ zásahy nepřátel doplněny: ${r.hits} u ${r.soldiers} vojáků`); }
       if (c.cmd === 'backfillKills') console.log(`⌖ zabití dřívějších generací dopočítána: ${backfillKills(state)} životů`);
       if (c.cmd === 'rewriteSupport') console.log(`🎗 přepis War Bonds @${c.handle}: ${rewriteSupport(state, theme, c.handle, c.old)} zápis(ů)`);
       if (c.cmd === 'fixEntry' && c.from != null) { const x = state.soldiers.find((o) => o.handle === c.handle); let n = 0; for (const r of x?.record || []) if (r[0] === c.day && typeof r[1] === 'string' && r[1].includes(c.from)) { r[1] = r[1].replace(c.from, c.to ?? '').trim(); n++; } console.log(`✎ oprava zápisu @${c.handle} den ${c.day}: ${n}`); } // jednorázově na pokyn uživatele (staré hlášky o odmítnutí v deníku)

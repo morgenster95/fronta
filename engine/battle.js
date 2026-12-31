@@ -16,6 +16,7 @@
 // state.battle = { sides: [{ built, beds: [id], wire: { sector: 0..1 } }], stats: [{ day, … }] }
 // voják: s.wound = { sev, day, place: 'bed'|'stretcher'|'trench', by?, shell? }, s.xp, s.hits, s.tough, s.scars, s.treated
 
+import { noteStruck } from './struck.js';
 import { agree, suit } from './agree.js';
 import { PARTS, partFromText, pickPart } from './parts.js';
 import { GS, gasCover } from './gas.js';
@@ -260,12 +261,14 @@ export function battleTick(state, theme, story, day, ctx = {}) {
     if (sev === 'crit' && ((service < cfg.newbieDays && !shell) || (s.lastCrit != null && day - s.lastCrit < cfg.critCooldown))) sev = 'heavy';
     return sev;
   };
+  const struckLog = [];
   const wound = (s, sev, extra = {}) => {
     if (sev === 'crit') s.lastCrit = day;
     const part = pickPart(rngFor(s.id, 'part', day, s.woundsTaken || 0));
     s.wound = { sev, day, part, ...extra };
     const by = extra.by, kind = by?.tank ? 'tank' : extra.raid ? 'raid' : by ? 'shot' : extra.shell ? 'shell' : extra.mine ? 'mine' : 'other';
     s.marks = [...(s.marks || []), { p: part, d: day, k: kind, v: sev, ...(by?.handle ? { by: by.handle } : by?.tank ? { by: by.tank } : {}) }].slice(-14); // jizvy na kartě (silueta)
+    if (by?.handle) struckLog.push({ by, s, first: s.first, part }); // koho kdo zasáhl (engine/struck.js)
     s.status = 'wounded';
     s.woundsTaken = (s.woundsTaken || 0) + 1;
     ctx.facts?.push({ k: 'wound', h: s.handle, name: s.name, sev, w: s.wound }); // jen pro kontrolu deníků (engine/diary-audit.js)
@@ -1140,6 +1143,7 @@ export function battleTick(state, theme, story, day, ctx = {}) {
   // denní metriky (ladění, upozornění v ostrém provozu)
   out.stats = { day, balance: cfg.balance ?? 1, sides: stats };
   state.battle.stats = [...(state.battle.stats || []), out.stats].slice(-60);
+  noteStruck(state, day, struckLog);
   return out;
 }
 

@@ -174,6 +174,15 @@ export function auditPublic(state, pub, ctx, seen = {}) {
     if (!s.wound && s.status === 'wounded') add('stav „raněný“ bez zranění', `@${s.handle}`); if (s.wound && !['wounded', 'fallen'].includes(s.status)) add('zranění u zdravého', `@${s.handle} ${s.status}`);
   }
   for (const f of W) if (f.w.by?.handle) { const c = live.get(f.h), s = by.get(f.h), m = (s.name === f.name || s.first === before.get(f.h)?.first) && c?.marks?.find((q) => q[1] === day && q[4] === f.w.by.handle); if (!m) continue; ok('jizva na kartě × střelec'); const shown = m[5] || by.get(f.w.by.handle)?.name; if (shown?.replace(/ ".*?"/, '') !== f.w.by.name.replace(/ ".*?"/, '')) add('jizva má jiné jméno než střelec', `@${f.h}: ${shown} × ${f.w.by.name}`); }
+  for (const f of W) if (f.w.by?.handle) { // 31. 12.: seznam zásahů na kartě střelce × zasažený (engine/struck.js)
+    const a = by.get(f.w.by.handle), v = by.get(f.h), c = live.get(f.w.by.handle); if (!a || a.first !== f.w.by.name.split(' ')[0]) continue; // střelec už má nástupce
+    ok('zásahy na kartě střelce × zasažený'); const z = c?.struck?.find((q) => q[1] === day && q[3] === f.h);
+    if (!z) { add('střelec nemá zásah na kartě', `@${f.w.by.handle} → @${f.h}`); continue; }
+    if (z[4].replace(/ ".*?"/, '') !== f.name.replace(/ ".*?"/, '')) add('zásah na kartě má jiné jméno', `${z[4]} × ${f.name}`);
+    const d = D.find((q) => q.h === f.h), m = live.get(f.h)?.marks?.find((q) => q[1] === day && q[4] === f.w.by.handle);
+    if ((z[5] === 'k') !== !!(d && d.cause === 'shot' && d.by?.handle === f.w.by.handle)) add('zásah na kartě × osud zasaženého', `@${f.w.by.handle} → @${f.h}: ${z[5]}, příčina ${d?.cause}, ${JSON.stringify(d?.by || null)}`);
+    if (m && !d && z[0] !== m[0]) add('místo zásahu × jizva', `@${f.w.by.handle} → @${f.h}: ${z[0]} × ${m[0]}`);
+  }
   for (const d of D) { ok('Roll of Honour × padlý'); const r = pub.honour.find((x) => x.handle === d.h && x.day === day); if (!r) { if (pub.honour.length < 1000) add('v Roll of Honour chybí padlý', `@${d.h}`); } else if (r.name !== d.name) add('Roll of Honour má jiné jméno', `${r.name} × ${d.name}`); }
   for (const p of pub.roster.pals || []) { ok('veřejné družstvo × členové'); for (const h of [p.leader, ...p.members]) if (by.get(h)?.pals !== p.id) add('veřejné družstvo má cizího člena', `${p.name}: @${h}`); }
   for (const t of state.tanks || []) for (const c of t.crew || []) if (c) { ok('tank × osádka na kartě'); const s = by.get(c.handle); if (!s || (s.archetype !== 'tanker' && s.generation === c.gen)) add('v tanku sedí někdo, kdo není tankista', `${t.name}: @${c.handle}`); }
