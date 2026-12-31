@@ -34,7 +34,7 @@ const ARGS = process.platform === 'win32' ? ['--enable-gpu', '--ignore-gpu-block
 if (process.env.REEL_CHROME_ARGS) ARGS.push(...process.env.REEL_CHROME_ARGS.split(/\s+/).filter(Boolean)); // přídavné přepínače Chrome
 const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, protocolTimeout: 600000, args: ARGS });
 const page = await browser.newPage();
-const vp = { width: WIDE ? 960 : 540, height: WIDE ? 540 : 960, deviceScaleFactor: ['newshist', 'counting', 'film50', 'front50', 'front51'].includes(name) ? 2 : 1 }; // newshist: hi-res plátno 1920×1080 natvrdo
+const vp = { width: WIDE ? 960 : 540, height: WIDE ? 540 : 960, deviceScaleFactor: ['newshist', 'counting', 'film50', 'front50', 'front51', 'front52'].includes(name) ? 2 : 1 }; // newshist: hi-res plátno 1920×1080 natvrdo
 await page.setViewport(vp);
 let extraQ = ''; try { extraQ = JSON.parse(fs.readFileSync(path.join(ROOT, `marketing/reels/${name}.cfg.json`), 'utf8')).q || ''; } catch {} // 6. 12.: přídavné dev parametry (pozorovatelna, bunkry, drát…) podle dílu
 await page.goto(`${base}/?reel=${name}&vacant=700${extraQ ? '&' + extraQ : ''}`, { waitUntil: 'networkidle0', timeout: 120000 });

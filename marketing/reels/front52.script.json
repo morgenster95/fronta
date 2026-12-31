@@ -1,0 +1,20 @@
+{
+ "seconds": 55,
+ "auto": true,
+ "drums": ["day", ["funeral"], "cta"],
+ "_": "Day reel Day 52 na výšku (31. 12.): jak se zavřel kanál, podle novin Den 52; dnešní padlí 106 + 75 = 181",
+ "lines": [
+  [0.9, "Day fifty-two. How did this war start?", "day"],
+  [0, "Today, Oakhaven buries Martin Hollis. Before the war, he voted no.", "funeral"],
+  [0, "Two countries lived off one canal. Coal and steel went one way. Grain went the other.", "canal"],
+  [0, "Then Concord fell deep into debt, and raised the toll.", "toll"],
+  [0, "The Hegemony would not pay it. It put heavy guns on the ridge.", "guns"],
+  [0, "Port Ember offered a table to talk. Nobody came.", "table"],
+  [0, "So the League voted to close the locks. It passed by a handful of votes.", "vote"],
+  [0, "Only for thirty days. That was the plan.", "gates"],
+  [0, "The Hegemony marched. Concord blew the bridges.", "bridge"],
+  [0, "That was Day One. Today, one hundred and eighty-one more soldiers fell.", "today"],
+  [0, "So who built the trap?", "who"],
+  [0, "Pick your side. Comment Hegemony or Concord.", "cta"]
+ ]
+}
