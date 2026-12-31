@@ -24,7 +24,7 @@ export async function startDay52Reel({ cam, life }) {
   const CUT = [[0, 'funeral'], [tt.canal - B, 'canal'], [tt.toll - B, 'toll'], [tt.guns - B, 'guns'], [tt.table - B, 'table'], [tt.vote - B, 'vote'], [tt.gates - B, 'gates'], [tt.bridge - B, 'bridge'], [tt.today - B, 'today'], [tt.who - B, 'who'], [tt.cta - B, 'cta'], [END, 'end']];
   const fx = transitions([[tt.canal - B, 'black', 0.6], [tt.toll - B, 'black', 0.3], [tt.guns - B, 'black', 0.4], [tt.table - B, 'black', 0.4], [tt.vote - B, 'black', 0.3], [tt.gates - B, 'black', 0.4], [tt.bridge - B, 'black', 0.4], [tt.today - B, 'black', 0.6], [tt.who - B, 'black', 0.4], [tt.cta - B, 'black', 0.4]]);
   const vA = tt.vote + 0.2, vB = tt.gates - 1.1, cA = tt.toll + 0.3, cB = tt.guns - 0.7;
-  const SFX = [[tt.day + 0.1, 'drum', 0], ...[...Array(17).keys()].map((k) => [cA + k * (cB - cA) / 17 + 0.22, 'type', 0]), ...[...Array(7).keys()].map((k) => [vA + k * (vB - vA) / 7 + 0.2, 'stamp', 0]), [close[1], 'stamp', 0], [close[1] + 0.02, 'drum', 0], [boom, 'shell', 0], [boom + 0.05, 'drum', 0], [tt.today + 1.2, 'stamp', 0], [tt.cta, 'stamp', 0]];
+  const SFX = [[tt.day + 0.1, 'drum', 0], ...[...Array(14).keys()].map((k) => [cA + k * (cB - cA) / 14 + 0.22, 'type', 0]), ...[...Array(7).keys()].map((k) => [vA + k * (vB - vA) / 7 + 0.2, 'stamp', 0]), [close[1], 'stamp', 0], [close[1] + 0.02, 'drum', 0], [boom, 'shell', 0], [boom + 0.05, 'drum', 0], [tt.today + 1.2, 'stamp', 0], [tt.cta, 'stamp', 0]];
 
   document.body.classList.add('reel');
   const style = document.createElement('style'); style.textContent = CSS; document.head.appendChild(style);

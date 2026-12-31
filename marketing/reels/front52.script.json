@@ -1,7 +1,7 @@
 {
  "seconds": 55,
  "auto": true,
- "drums": ["day", ["funeral"], "cta"],
+ "drums": ["day", [], "cta"],
  "_": "Day reel Day 52 na výšku (31. 12.): jak se zavřel kanál, podle novin Den 52; dnešní padlí 106 + 75 = 181",
  "lines": [
   [0.9, "Day fifty-two. How did this war start?", "day"],
