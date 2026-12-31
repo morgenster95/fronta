@@ -1,0 +1,78 @@
+{
+ "seconds": 50.0,
+ "voice": "en-GB-RyanNeural",
+ "lines": [
+  [
+   0.9,
+   2.99,
+   "Day fifty-two. How did this war start?",
+   "day"
+  ],
+  [
+   4.14,
+   5.0,
+   "Today, Oakhaven buries Martin Hollis. Before the war, he voted no.",
+   "funeral"
+  ],
+  [
+   9.39,
+   6.02,
+   "Two countries lived off one canal. Coal and steel went one way. Grain went the other.",
+   "canal"
+  ],
+  [
+   15.66,
+   2.65,
+   "Then Concord fell deep into debt, and raised the toll.",
+   "toll"
+  ],
+  [
+   18.56,
+   3.66,
+   "The Hegemony would not pay it. It put heavy guns on the ridge.",
+   "guns"
+  ],
+  [
+   22.47,
+   3.37,
+   "Port Ember offered a table to talk. Nobody came.",
+   "table"
+  ],
+  [
+   26.09,
+   4.55,
+   "So the League voted to close the locks. It passed by a handful of votes.",
+   "vote"
+  ],
+  [
+   30.89,
+   2.97,
+   "Only for thirty days. That was the plan.",
+   "gates"
+  ],
+  [
+   34.11,
+   3.22,
+   "The Hegemony marched. Concord blew the bridges.",
+   "bridge"
+  ],
+  [
+   37.58,
+   4.32,
+   "That was Day One. Today, one hundred and eighty-one more soldiers fell.",
+   "today"
+  ],
+  [
+   42.15,
+   1.05,
+   "So who built the trap?",
+   "who"
+  ],
+  [
+   43.45,
+   3.13,
+   "Pick your side. Comment Hegemony or Concord.",
+   "cta"
+  ]
+ ]
+}
