@@ -1272,5 +1272,8 @@
   {"id": "frame-rmr7015-20261228", "cmd": "frame", "handle": "rmr7015", "kind": "field", "tier": 1},
   {"id": "frame-matt.thatoneguy-20261229", "cmd": "frame", "handle": "matt.thatoneguy", "kind": "bonds", "tier": 1},
   {"id": "support-seanlyons632-20261229", "cmd": "support", "handle": "seanlyons632", "_note": "Patreon Field Post (2026-12-29)"},
-  {"id": "dog-seanlyons632-20261229", "cmd": "dog", "handle": "seanlyons632"}
+  {"id": "dog-seanlyons632-20261229", "cmd": "dog", "handle": "seanlyons632"},
+  {"id": "support-raedwald_ck-20261231", "cmd": "support", "handle": "raedwald_ck", "_note": "Patreon Officers' Mess (2026-12-31)"},
+  {"id": "star-raedwald_ck-20261231", "cmd": "star", "handle": "raedwald_ck"},
+  {"id": "dog-raedwald_ck-20261231", "cmd": "dog", "handle": "raedwald_ck"}
 ]
