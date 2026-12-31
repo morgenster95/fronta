@@ -9,6 +9,9 @@ Stavy: **NASAZENO** (běží ve hře) · **SCHVÁLENO** (domluveno, zatím nepos
 ---
 
 
+## 2026-12-31: ruční granát ve dne přes zemi nikoho nedoletí (NASAZENO, jen texty, uživatel)
+- Dva texty lehkého zranění bez střelce (`hitLight`) mluvily o ručním granátu; nově „stray bullet“. Ruční granáty jen při nočním raidu a svazky na tank u zákopu; „rifle grenade“ (z pušky) zůstává. Počty raněných se nemění, staré zápisy zůstávají.
+
 ## 2026-12-31: „Enemies hit by …“ na kartě vojáka (NASAZENO, nápad hráče z Discordu, pokyn uživatele)
 - Karta ukazuje, koho voják v tomto životě zasáhl, kam, kdy a jak to s ním dopadlo: killed (zabil ho), still wounded, recovered, fell later (padl jindy nebo jinou rukou). Nejnovějších 6 řádků, zbytek pod „Show all“. Značky na siluetě (i u jizev) mají stejné číslo jako řádek a nikdy se nepřekryjí; jizva = kolečko, zásah nepřítele = zaměřovač (uživatel: čtverečky splývaly).
 - Ať se to neplete s vlastními ranami: jizvy mají nadpis „Scars: where X was hit“, zásahy vlastní rámeček v barvě nepřítele, siluetu nepřítele a větu „not X's own wounds“.
