@@ -402,7 +402,7 @@ export function addTankApp(state, { commentId, userId, handle, faction, text, th
   C.apps[key] = { f: faction, handle: handle ? String(handle).toLowerCase() : null };
   const s = C.apps[key].handle ? state.soldiers.find((x) => x.handle === C.apps[key].handle) : null;
   if (s && canWish(s)) s.tankWish ??= state.day; // 16. 12.: komentář = stejná žádost jako tlačítko na kartě (čekárna tankistů)
-  if (s && theme && story?.tankApplied) addEntry(s, state.day, eventEntry('tankApplied', s, state.day, theme, story, {})); // zápis „přihlásil se, čeká na rozhodnutí štábu“
+  if (s && canWish(s) && theme && story?.tankApplied) addEntry(s, state.day, eventEntry('tankApplied', s, state.day, theme, story, {})); // zápis „přihlásil se, čeká na rozhodnutí štábu“
   return true;
 }
 

@@ -1928,7 +1928,7 @@ test('tanky: posádky – 8 míst v Eisenwurmu, 2 v Alderu; los TANK má předno
   assert.ok(tanker.record.some((r) => story.tankerChosen.some((tpl) => new RegExp(tpl.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{[a-zA-Z]+\}/g, '.+?')).test(r[1]))), 'tankista má zápis o výběru');
   const left = s.soldiers.slice(0, 60).filter((x) => x.archetype !== 'tanker');
   assert.ok(left.length > 0, 'nevybraní zůstali v původní roli');
-  assert.ok(left.every((x) => x.record.some((r) => /tank/i.test(r[1])) && !x.record.some((r) => story.tankerChosen.some((tpl) => new RegExp(tpl.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{[a-zA-Z]+\}/g, '.+?')).test(r[1])))), 'nevybraní mají zápis o přihlášce, ne o výběru');
+  assert.ok(left.filter(T.canWish).every((x) => x.record.some((r) => /tank/i.test(r[1])) && !x.record.some((r) => story.tankerChosen.some((tpl) => new RegExp(tpl.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{[a-zA-Z]+\}/g, '.+?')).test(r[1])))), 'nevybraní mají zápis o přihlášce, ne o výběru'); // důstojník a pilot do losu nejdou (31. 12.)
   assert.equal(s.tankReserve, undefined, 'žádná záloha');
   // denní tah s tanky: tankisté mají zápis z tanku, ne ze zákopu, a nikdo z nich nemá zásah kulkou
   let shotAsTanker = 0;

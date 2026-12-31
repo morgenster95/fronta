@@ -173,7 +173,7 @@ export function auditPairs(state, facts, before, day, story, seen = {}) {
     let sum = 0;
     for (const h of hs) for (const x of texts.get(h) || []) {
       for (const m of x.text.replaceAll(tank, '').matchAll(/(?:gun today: |had killed |'s gun: |'s gun took |said |the enemy lost |counted |drove today: |tracks was |trench today\. |killed )(one|two|\d+)\b|\b(\d+) killed/g)) {
-        const n = NUMW[m[1]] || Number(m[1] || m[2]), total = /\d+ killed|killed \d+ today/.test(m[0]) || /All guns together|whole tank|log of|added it up|number went around/.test(x.text);
+        const n = NUMW[m[1]] || Number(m[1] || m[2]), total = /\d+ killed|killed \d+ today/.test(m[0]) || /All guns together|(?<!shook the )whole tank|log of|added it up|number went around/.test(x.text);
         ok('osádka tanku × počet zabitých'); if (n > real) add('osádka píše víc zabitých, než tank zabil', `${tank} ${real}: ${x.text}`); if (total && n !== real) add('součet tanku nesedí', `${tank} ${real}: ${x.text}`);
         if (!total) sum += n;
       }

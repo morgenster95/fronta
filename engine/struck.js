@@ -30,7 +30,8 @@ export function struckPublic(s, byH) {
       const last = !all.slice(i + 1).some((x) => x[0] === h && x[1] === first);
       return [part, d, k, h, life.name, last && life.cause?.by === s.handle ? 'k' : 'f', life.day];
     }
-    return [part, d, k, h, q.first === first ? q.name : first, q.wound?.day === d ? 'w' : 'b'];
+    const m = q.first === first && (q.marks || []).findLast((x) => x.d === d && x.by === s.handle); // jizva se může později upřesnit z deníku: obě karty musí ukázat totéž
+    return [m?.p || part, d, k, h, q.first === first ? q.name : first, q.wound?.day === d ? 'w' : 'b'];
   });
 }
 
