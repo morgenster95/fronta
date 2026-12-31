@@ -823,12 +823,12 @@ test('hlasování po frakcích: strana bez hlasů nic nepostaví (nemocnice nep�
 });
 
 test('děla mlčí do první výhry v závodě: žádné texty o ostřelování, bombardování až po výhře', () => {
-  const re = new RegExp(theme.battle.gunsWords, 'i');
+  const re = new RegExp(theme.battle.gunsWords, 'i'), T = { ...theme, extra: [] }; // ručně psaná datovaná vydání (theme.extra) patří do ostré války, kde už děla střílejí
   const s = emptyState(theme);
   enlist(s, 160, 'gs_');
   s.soldiers.forEach((x) => { x.enlisted = -10; });
   const len = new Map(s.soldiers.map((x) => [x.id, x.record.length]));
-  for (let i = 0; i < 20; i++) dailyTick(s, theme, story);
+  for (let i = 0; i < 20; i++) dailyTick(s, T, story);
   const fresh = s.soldiers.flatMap((x) => x.record.slice(len.get(x.id) ?? 0).map(([, t]) => t));
   const loud = fresh.filter((t) => re.test(t.replace(/more than shelling|shell fuses/g, ''))); // povahové rysy z minulých zim jsou v pořádku
   assert.equal(loud.length, 0, `texty s děly před výhrou: ${loud.slice(0, 3).join(' | ')}`);
@@ -838,7 +838,7 @@ test('děla mlčí do první výhry v závodě: žádné texty o ostřelování,
   assert.ok(s.battle.stats.slice(-20).some((x) => x.sides.some((a) => a.hits.bg > 0)), 'zásahy z pozadí jsou dál (kulky, granáty)');
   // po výhře: děla se ozvou (texty i bombardování)
   s.victories = [{ id: 'ridge', name: 'Verdel Ridge', faction: 0, day: s.day, hero: 'gs_0', from: s.day + 1, to: s.day + 7, barrageTo: s.day + 3, counts: [100, 60] }];
-  dailyTick(s, theme, story);
+  dailyTick(s, T, story);
   assert.ok(s.battle.stats.at(-1).sides[1].hits.shell > 0, 'bombardování po výhře');
 });
 
