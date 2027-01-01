@@ -19,6 +19,7 @@ Projdi VŽDY po řadě. Pravidla jsou v CLAUDE.md (Pravidla, Reely z cloudu), to
 ## 2. Před renderem (náhled vždy dřív)
 - Náhled lokálně (`REEL=1 npx vite --port 5187 --strictPort`, puppeteer snímky). U nového generování v PixelLabu a u dlouhého renderu nejdřív ukázat uživateli.
 - **Čísla:** každé číslo v obraze = hlas = titulky = popisek = data. Kontroluj KONCOVOU hodnotu po dopočítání, ne snímek uprostřed animace.
+- **Náklad na postavě (uživatel 1. 1., Day 53):** nekreslit v kódu pytel ani jinou věc na rameno či hlavu chodící postavy (vypadá to jako klobouk a postava to nedrží). Náklad veze povoz, nebo leží na zemi dál od postav.
 - **Počítadla (1. 1., Day 53):** konečné číslo musí stát na obraze aspoň 1 s. Skutečný hlas bývá kratší než odhad v náhledu, proto počítání spouštěj hned na začátku věty (do ~1 s dopočítat) a po renderu zkontroluj snímky po 0,5 s, že je konečná hodnota čitelná.
 - Texty: nic useknutého ani zalomeného do tří řádků (podtitulek, výzvy), titulky mimo bezpečné pásy IG (nahoře 14 %, dole 20 %), čitelný a dost jasný záběr.
 - Scény: snímek po 0,5 s; nikdo se neobjeví ani nezmizí, nikdo nestojí zkamenělý, žádní duchové (`alpha < 1`), směr střelby a plazení (Hegemonie sever, Concord jih; val k nepříteli), měřítko rekvizit 1:1.

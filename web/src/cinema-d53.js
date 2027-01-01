@@ -55,7 +55,7 @@ export async function makeD53() {
   const corps = oWalk.map((c) => { const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let y0 = c.height, x0 = c.width, x1 = 0; for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) if (d[(y * c.width + x) * 4 + 3] > 128) { y0 = Math.min(y0, y); if (y < y0 + 9) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); } } const mx = (x0 + x1) / 2;
     return recol(c, SKIN, (h, x, y) => { const k = OL.indexOf(h), r = y - y0, q = x - mx; if (k < 0) return null; if (r < 7 || (r > 11 && r < 16 && q < 0) || (r > 17 && r < 21 && q > 0) || (r > 23 && r < 26)) return OC[k]; return null; }); });
   const ship = recol(R.b_ship, { '#ffffff': '#efe0bc' });
-  const sackOn = (x, y) => { for (let j = 0; j < 7; j++) for (let i = 0; i < 13; i++) { const e = Math.hypot((i - 6) / 6.6, (j - 3) / 3.8); if (e < 1) px(e > 0.8 ? '#4d3826' : tone(WASH, 0.9 - j / 9 + (hash(i, j, 1501) - 0.5) * 0.3, i, j), x - 6 + i, y + j); } };
+  const carts = toC(await loadImage('/assets/props/cart_horse_anim.png'));
   const sky = (r, W, H, s, k = 0.05, d = 150) => { for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) px(grain(r, k + y / d, x, y, s, 50, 9, 0.35), x, y); };
   const box = (x, y, w, h, r, k, s) => { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) px(i === 0 || i === w - 1 || j === h - 1 ? '#4a3520' : grain(r, k - i / w * 0.25, x + i, y + j, s, 8, 5, 0.3), x + i, y + j); };
 
@@ -113,9 +113,10 @@ export async function makeD53() {
     if (!o.leave) { shipAt(62, t, false); sea(t, 196, QY, DW); } else { shipAt(30 + 120 * u * u + 16 * u, t, true); sea(t, 196, QY, DW); for (let k = 0; k < 16; k++) px('#f6ffe6', 30 + 120 * u * u + 16 * u - 8 - k * 5 * u + hash(k, 1, 1548) * 10, 197 + hash(k, Math.floor(t * 4), 1548) * 7, 5, 1); }
     for (let y = QY; y < QY + 6; y++) for (let x = 0; x < DW; x++) px(y < QY + 2 ? '#efe0bc' : '#9a7c52', x, y); for (const x of [40, 130, 220, 300]) { px('#14171b', x - 3, QY - 4, 8, 8); px('#5c676e', x - 2, QY - 4, 6, 2); }
     if (!o.leave) {
-      conFlag(108, 216, t); heap(66, 226, 24, 17, SALT, 1551); heap(206, 226, 22, 14, ORE, 1552); hides(146, 221);
-      const it = []; for (let n = 0; n < 4; n++) { const X = 84 + n * 46 + t * 15 - 0, Y = 234 + (n % 2) * 8, k = n % 2 ? 'd1' : 'd2', f = t * 8 + n * 2.3; it.push([Y, () => { shade(X, Y, 7, 'rgba(70,40,16,0.6)'); strip(k, f, X, Y); sackOn(X - 3, Y - 30 + (Math.floor(f) % 4 === 1 ? 1 : 0)); }]); }
-      it.push([226, () => { shade(128, 226, 7, 'rgba(70,40,16,0.6)'); at(cIdle[Math.floor(t * 3) % cIdle.length], 128, 226); }]); it.sort((a, b) => a[0] - b[0]).forEach((q) => q[1]());
+      conFlag(108, 216, t); heap(66, 226, 24, 17, SALT, 1551); heap(212, 226, 20, 14, ORE, 1552); hides(146, 221);
+      const it = []; for (let n = 0; n < 2; n++) { const X = 66 + n * 121 + t * 9, Y = 240 + n * 3, k = n % 2 ? 'd1' : 'd2', f = t * 8 + n * 2.3; it.push([Y, () => { shade(X, Y, 7, 'rgba(70,40,16,0.6)'); strip(k, f, X, Y); }]); } // dokaři jdou s prázdnýma rukama, náklad veze povoz
+      { const X = 138 + t * 9, Y = 238; it.push([Y, () => { shade(X, Y, 30, 'rgba(70,40,16,0.6)'); S.g.drawImage(carts, (Math.floor(t * 9) % 9) * 72, 0, 72, 31, Math.round(X - 36), Y - 30, 72, 31); }]); }
+      it.push([225, () => { shade(92, 225, 7, 'rgba(70,40,16,0.6)'); at(cIdle[Math.floor(t * 3) % cIdle.length], 92, 225); }]); it.sort((a, b) => a[0] - b[0]).forEach((q) => q[1]());
     } else { sunFlag(108, 216, t); heap(54, 228, 20, 14, SALT, 1551); heap(268, 230, 22, 13, ORE, 1552);
       [[76, 231], [96, 238], [121, 230], [143, 239], [166, 232], [188, 238], [212, 231], [236, 239]].forEach(([x, y], i) => { const j = Math.abs(Math.sin(t * 4.2 + i * 1.3)) * (i % 3 === 0 ? 3 : 1.2); shade(x, y, 7, 'rgba(70,40,16,0.6)'); breathe(dkN, x, y - j, t * 1.6, i); }); }
     shoot(prt, cam[0], cam[1], cam[2]); vig();
