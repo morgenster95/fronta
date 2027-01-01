@@ -23,7 +23,7 @@ export async function startDay53Reel({ cam, life }) {
   const B = 0.18, tin = tt.lock + (tt.today - tt.lock) * 0.5;
   const IDS = ['envoy', 'colony', 'revolt', 'march', 'rifles', 'note', 'well', 'cold', 'lock', 'today', 'who', 'cta'], CUT = [[0, 'open'], ...IDS.map((k) => [tt[k] - B, k]), [END, 'end']];
   const fx = transitions(CUT.slice(1, -1).map(([a, k]) => [a, 'black', k === 'today' || k === 'colony' ? 0.6 : 0.35]));
-  const SFX = [[tt.day + 0.1, 'drum', 0], ...[...Array(8).keys()].map((k) => [tt.note + 0.1 + k * 0.17, 'type', 0]), [tt.note + 1.5, 'stamp', 0], [tt.revolt, 'drum', 0], [tin, 'drum', 0], [tt.today + 1.2, 'stamp', 0], [tt.cta, 'stamp', 0]];
+  const SFX = [[tt.day + 0.1, 'drum', 0], ...[...Array(8).keys()].map((k) => [tt.note + 0.1 + k * 0.17, 'type', 0]), [tt.note + 1.5, 'stamp', 0], [tt.revolt, 'drum', 0], [tin, 'drum', 0], [tt.today + 1.0, 'stamp', 0], [tt.cta, 'stamp', 0]];
 
   document.body.classList.add('reel');
   const style = document.createElement('style'); style.textContent = CSS; document.head.appendChild(style);
@@ -72,7 +72,7 @@ export async function startDay53Reel({ cam, life }) {
     sg.clearRect(0, 0, 135, 240); if (map) for (const [x0, y0, sp, r] of FLK) { const s = r > 0.85 ? 2 : 1; sg.fillStyle = r > 0.6 ? '#e3e8ec' : '#aeb9c4'; sg.fillRect(Math.floor((x0 + Math.sin(t * 0.9 + r * 9) * 4 - t * 3 + 1350) % 135), Math.floor((y0 + t * sp) % 240), s, s); }
     const f = fx(t); paint({ ...f, black: Math.max(f.black, t > END - 0.4 ? u(t, END - 0.4, END - 0.05) : 0) }, 0);
     const show = (id, p, q) => { $(id).style.opacity = Math.min(ease(u(t, p, p + 0.4)), clamp01((q - t) / 0.3)); };
-    show('#d5-n', tt.today + 1.1, tt.who - B - 0.15); { const c = easeOut(u(t, tt.today + 1.1, tt.today + 2.6)), el = $('#d5-n'), bs = el.querySelectorAll('.p b'); el.querySelector('.a').textContent = Math.round(189 * c); bs[0].textContent = Math.round(93 * c); bs[1].textContent = Math.round(96 * c); }
+    show('#d5-n', tt.today + 0.15, tt.who - B - 0.15); { const c = easeOut(u(t, tt.today + 0.2, tt.today + 1.05)), el = $('#d5-n'), bs = el.querySelectorAll('.p b'); el.querySelector('.a').textContent = Math.round(189 * c); bs[0].textContent = Math.round(93 * c); bs[1].textContent = Math.round(96 * c); }
     show('#d5-cta', tt.cta, END - 1.3);
     const p = PL[n], pe = $('#d5-place'); pe.style.opacity = p ? Math.min(ease(u(t, p[2], p[2] + 0.3)), clamp01((p[3] - t) / 0.25)) : 0; if (p) { pe.children[0].textContent = p[0]; pe.children[1].textContent = p[1]; }
     day(t, { n: 53, sub: 'The envoy from Dhar Kesh', from: 0.05, to: tt.envoy - 0.25 });
