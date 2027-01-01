@@ -1,0 +1,84 @@
+{
+ "seconds": 48.7,
+ "voice": "en-GB-RyanNeural",
+ "lines": [
+  [
+   0.9,
+   3.61,
+   "Day fifty-three. Kharsun speaks for the first time.",
+   "day"
+  ],
+  [
+   4.76,
+   3.25,
+   "In Port Ember, the envoy from Dhar Kesh answers our questions.",
+   "envoy"
+  ],
+  [
+   8.26,
+   5.64,
+   "Two years ago, Kharsun was still a Concord colony. Salt, hides and ore went out.",
+   "colony"
+  ],
+  [
+   14.15,
+   2.85,
+   "Then the docks rose up, and the Concord soldiers sailed home.",
+   "revolt"
+  ],
+  [
+   17.25,
+   3.47,
+   "Kharsun's army still wears their old wool, patched, under a red sun.",
+   "march"
+  ],
+  [
+   20.97,
+   3.38,
+   "The Hegemony promised rifles. None have come yet.",
+   "rifles"
+  ],
+  [
+   24.6,
+   4.4,
+   "So did Dhar Kesh send the man who shot President Hale? The envoy says no.",
+   "note"
+  ],
+  [
+   29.25,
+   3.14,
+   "A republic does not hold a desert well with one clerk and a revolver.",
+   "well"
+  ],
+  [
+   32.64,
+   2.08,
+   "But he has no sympathy for Concord's capital.",
+   "cold"
+  ],
+  [
+   34.97,
+   2.67,
+   "At Lock Seven, nobody calls across the wire now.",
+   "lock"
+  ],
+  [
+   37.89,
+   2.58,
+   "Today, one hundred and eighty-nine more soldiers fell.",
+   "today"
+  ],
+  [
+   40.72,
+   1.17,
+   "Do you believe the envoy?",
+   "who"
+  ],
+  [
+   42.14,
+   3.13,
+   "Pick your side. Comment Hegemony or Concord.",
+   "cta"
+  ]
+ ]
+}
