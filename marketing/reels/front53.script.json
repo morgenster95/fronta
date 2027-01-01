@@ -1,0 +1,77 @@
+{
+ "seconds": 50,
+ "auto": true,
+ "drums": [
+  "day",
+  [],
+  "cta"
+ ],
+ "_": "Day reel Day 53 na výšku (1. 1.): vyslanec z Dhar Kesh, podle novin Den 53; dnešní padlí 93 + 96 = 189",
+ "lines": [
+  [
+   0.9,
+   "Day fifty-three. Kharsun speaks for the first time.",
+   "day"
+  ],
+  [
+   0,
+   "In Port Ember, the envoy from Dhar Kesh answers our questions.",
+   "envoy"
+  ],
+  [
+   0,
+   "Two years ago, Kharsun was still a Concord colony. Salt, hides and ore went out.",
+   "colony"
+  ],
+  [
+   0,
+   "Then the docks rose up, and the Concord soldiers sailed home.",
+   "revolt"
+  ],
+  [
+   0,
+   "Kharsun's army still wears their old wool, patched, under a red sun.",
+   "march"
+  ],
+  [
+   0,
+   "The Hegemony promised rifles. None have come yet.",
+   "rifles"
+  ],
+  [
+   0,
+   "So did Dhar Kesh send the man who shot President Hale? The envoy says no.",
+   "note"
+  ],
+  [
+   0,
+   "A republic does not hold a desert well with one clerk and a revolver.",
+   "well"
+  ],
+  [
+   0,
+   "But he has no sympathy for Concord's capital.",
+   "cold"
+  ],
+  [
+   0,
+   "At Lock Seven, nobody calls across the wire now.",
+   "lock"
+  ],
+  [
+   0,
+   "Today, one hundred and eighty-nine more soldiers fell.",
+   "today"
+  ],
+  [
+   0,
+   "Do you believe the envoy?",
+   "who"
+  ],
+  [
+   0,
+   "Pick your side. Comment Hegemony or Concord.",
+   "cta"
+  ]
+ ]
+}
