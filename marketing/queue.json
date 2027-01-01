@@ -3156,6 +3156,26 @@
       "mediaDropped": [
         "reel_front52.mp4"
       ]
+    },
+    {
+      "id": "reel-front53",
+      "type": "reel",
+      "files": [
+        "reel_front53.mp4"
+      ],
+      "publishAt": "2027-01-01T18:07:00Z",
+      "caption": "Day 53. Kharsun speaks for the first time.\n\nTwo years ago it was a Concord colony. Today its soldiers march in old Concord wool under a red sun, and its rifle racks are empty.\n\nDid Dhar Kesh send the man who shot President Hale? The envoy says no.\n\nToday 189 more soldiers fell. 2,919 are on the front now: 1,409 for the Hegemony, 1,510 for Concord.\n\nDo you believe him? Tell us what you think.\n\nNot on the front yet? Comment HEGEMONY or CONCORD and get your own soldier.\n\n#pixelart #indiegame #ww1 #strategygame #mudandiron",
+      "_note": "Day reel Day 53, schválil uživatel 1. 1. (hned)"
+    },
+    {
+      "id": "story-reel-front53",
+      "type": "story",
+      "files": [
+        "reel_front53.mp4"
+      ],
+      "caption": "",
+      "publishAt": "2027-01-01T18:17:00Z",
+      "_note": "Story k položce reel-front53 (pravidlo: ke každé novince i story). "
     }
   ]
 }
