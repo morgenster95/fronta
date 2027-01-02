@@ -1,0 +1,21 @@
+{
+ "seconds": 50,
+ "auto": true,
+ "drums": ["day", [], "cta"],
+ "_": "Day reel Day 54 na výšku (2. 1.): pušky v Barrowportu a šedá loď, podle novin Den 54; dnešní padlí 100 + 119 = 219",
+ "lines": [
+  [0.9, "Day fifty-four. Rifles on the water.", "day"],
+  [0, "In Barrowport, three Concord ships are stuck behind a chained harbor.", "barrow"],
+  [0, "They carry rifles for Zahran, Concord's ally across the sea.", "rifles"],
+  [0, "But in Dhar Kesh, a grey ship with no flag is already unloading.", "shore"],
+  [0, "Long wooden crates. And the dockers are locked outside.", "gate"],
+  [0, "In Aldermere, President Hale speaks from his bed.", "ward"],
+  [0, "I am alive, he says. Martin Hollis is not.", "typed"],
+  [0, "He opens the harbors. The rifles will sail.", "open"],
+  [0, "The Hegemony sends repaired tanks back to the front.", "hall"],
+  [0, "But Eisenwurm Four burns in no man's land.", "wreck"],
+  [0, "Today, two hundred and nineteen soldiers fell.", "today"],
+  [0, "Whose rifles will arrive first?", "who"],
+  [0, "Pick your side. Comment Hegemony or Concord.", "cta"]
+ ]
+}

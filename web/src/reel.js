@@ -396,6 +396,14 @@ export function startReel({ name, app, cam, life, map, theme, soldiers, ui, tick
       window.__reel.frame = (t) => { frame(t); if (!window.__reel.film || window.__reel.tickAll) tick(t * 1000); };
     });
   }
+  if (name === 'front54') {
+    // Day reel Day 54 na výšku (2. 1.): pušky v Barrowportu (reel-front54.js, cinema-d54.js)
+    return import('./reel-front54.js').then(async ({ startDay54Reel }) => {
+      await startDay54Reel({ cam, life });
+      const frame = window.__reel.frame;
+      window.__reel.frame = (t) => { frame(t); if (!window.__reel.film) tick(t * 1000); };
+    });
+  }
   if (name === 'front53') {
     // Day reel Day 53 na výšku (1. 1.): vyslanec z Dhar Kesh (reel-front53.js, cinema-d53.js)
     return import('./reel-front53.js').then(async ({ startDay53Reel }) => {
