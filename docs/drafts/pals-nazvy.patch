@@ -1,0 +1,154 @@
+diff --git a/web/index.html b/web/index.html
+index b71e0d9fd..fabc7d6ad 100644
+--- a/web/index.html
++++ b/web/index.html
+@@ -107,7 +107,8 @@
+         <dt>Faction</dt><dd id="card-faction"></dd>
+         <dt>Role</dt><dd id="card-role"></dd>
+         <dt>Unit</dt><dd id="card-unit"></dd>
+-        <dt id="card-squad-t" hidden>Squad</dt><dd id="card-squad" hidden></dd>
++        <dt id="card-men-t" hidden>Platoon squad</dt><dd id="card-men" hidden></dd>
++        <dt id="card-squad-t" hidden>Pals</dt><dd id="card-squad" hidden></dd>
+         <dt>Position</dt><dd id="card-sector"></dd>
+         <dt>Status</dt><dd id="card-status"></dd>
+         <dt>Enlisted</dt><dd id="card-enlisted"></dd>
+diff --git a/web/src/pals-ui.js b/web/src/pals-ui.js
+index 71a18dac4..aaa069a18 100644
+--- a/web/src/pals-ui.js
++++ b/web/src/pals-ui.js
+@@ -10,14 +10,14 @@ const live = () => LIVE;
+ // barvy polí znaku (světlá, tmavá) jako ve hře (tools/pals-emblem.py, paleta Trench-24)
+ const FIELD_COL = { bone: ['#c4b8a0', '#a39782'], steel: ['#8a9295', '#666d70'], olive: ['#6f7148', '#52543a'], rust: ['#a85a36', '#7e3b2a'], blood: ['#7e3b2a', '#5c2a22'], dusk: ['#4b4560', '#141a2c'], sand: ['#a39782', '#857a68'], khaki: ['#8c8a5c', '#6f7148'] };
+ export const badgeHtml = (e, px = 44) => { const [m, f] = (cleanEmblem(e) || defaultEmblem('x')).split('-'), [lt, dk] = FIELD_COL[f]; return `<span class="pals-badge" style="width:${px}px;height:${px}px;background:linear-gradient(${lt},${dk});"><img src="/assets/pals/icons/${m}.png" alt="${m}" style="max-width:${Math.round(px * 0.72)}px;max-height:${Math.round(px * 0.72)}px"></span>`; };
+-const pickerHtml = (cur) => { const [cm, cf] = cur.split('-'); return `<div class="pals-pick"><div class="pals-pick-top">${badgeHtml(cur, 56)}<span class="muted">Your squad badge: pick a symbol and a colour.</span></div>` +
++const pickerHtml = (cur) => { const [cm, cf] = cur.split('-'); return `<div class="pals-pick"><div class="pals-pick-top">${badgeHtml(cur, 56)}<span class="muted">Your Pals badge: pick a symbol and a color.</span></div>` +
+   `<div class="pals-grid">${EMBLEM_MOTIFS.map((m) => `<button type="button" class="pals-sym${m === cm ? ' on' : ''}" data-sym="${m}" title="${m}">${badgeHtml(`${m}-${cf}`, 34)}</button>`).join('')}</div>` +
+   `<div class="pals-cols">${EMBLEM_FIELDS.map((f) => `<button type="button" class="pals-col${f === cf ? ' on' : ''}" data-col="${f}" title="${f}" style="background:linear-gradient(${FIELD_COL[f][0]},${FIELD_COL[f][1]})"></button>`).join('')}</div></div>`; };
+ const WHY = {
+   length: 'A name needs 3 to 24 characters.', chars: 'Use letters, numbers, spaces, apostrophes and dashes.', banned: 'Pick another name.', taken: 'That name is already taken on your side.',
+-  already: 'That soldier is already in a squad.', nosoldier: 'Soldier not found.', nopals: 'That squad no longer exists.', faction: 'That soldier serves in the other army.', full: `That squad is full (${PALS.maxMembers}).`,
+-  noinvite: 'This squad is private. You need an invitation.', invited: 'Already invited.', toomany: 'Too many open invitations. Wait for answers.', notleader: 'Only the squad leader can do that.',
+-  notmember: 'That soldier is not in your squad.', notin: 'You are not in a squad.', format: 'Orders could not be read.', stale: 'Those orders are too old. Try again.', op: 'Unknown order.',
++  already: 'That soldier is already in a Pals group.', nosoldier: 'Soldier not found.', nopals: 'That Pals group no longer exists.', faction: 'That soldier serves in the other army.', full: `That Pals group is full (${PALS.maxMembers}).`,
++  noinvite: 'This Pals group is private. You need an invitation.', invited: 'Already invited.', toomany: 'Too many open invitations. Wait for answers.', notleader: 'Only the Pals leader can do that.',
++  notmember: 'That soldier is not in your Pals group.', notin: 'You are not in a Pals group.', format: 'Orders could not be read.', stale: 'Those orders are too old. Try again.', op: 'Unknown order.',
+ };
+ const MOVE = { // vstup do družstva prošel, ale přesun k veliteli ne
+   hurt: 'Your soldier is not on the line right now, so he was not moved beside the leader. When he is back, use Move next to a friend.',
+@@ -62,7 +62,7 @@ export function openPals({ s, roster, soldiers, box, esc, toast, signInAsOwner,
+     const said = [], before = wait.length;
+     wait = wait.filter((x) => {
+       const r = res.find((y) => y.n === x.n);
+-      if (r) { if (r.ok) { confirmed.push(x); said.push(MOVE[r.move] ? `You are in the squad. ${MOVE[r.move]}` : 'The front confirmed your order.'); } else said.push(`The front refused your order. ${reason(r)}`); return false; }
++      if (r) { if (r.ok) { confirmed.push(x); said.push(MOVE[r.move] ? `You are in the Pals group. ${MOVE[r.move]}` : 'The front confirmed your order.'); } else said.push(`The front refused your order. ${reason(r)}`); return false; }
+       if (Date.now() - x.at > 20 * 60 * 1000) { said.push('The front has not answered one of your orders. If nothing changed, send it again.'); return false; }
+       return true;
+     });
+@@ -83,24 +83,24 @@ export function openPals({ s, roster, soldiers, box, esc, toast, signInAsOwner,
+     if (!p) {
+       const inv = st.pals.list.filter((z) => z.faction === s.faction && activeInvites(z, st.day).includes(s.handle));
+       if (inv.length) h += '<div class="pals-sec"><b>You are invited</b></div>' + inv.map((z) => `<div class="pals-row"><span><b>${esc(z.name)}</b><small>led by ${nm(z.leader)} \u00b7 ${z.members.length}/${PALS.maxMembers}</small></span><button data-join="${esc(z.id)}">Join</button><button data-decline="${esc(z.id)}">No</button></div>`).join('');
+-      h += '<div class="pals-sec"><b>Find a squad</b></div><div class="pals-tools"><input id="pals-q" type="text" maxlength="30" placeholder="Search by name, leader or member" autocomplete="off" spellcheck="false">' +
++      h += '<div class="pals-sec"><b>Find a Pals group</b></div><div class="pals-tools"><input id="pals-q" type="text" maxlength="30" placeholder="Search by name, leader or member" autocomplete="off" spellcheck="false">' +
+         `</div><div class="pals-seg" id="pals-sort">${[['members', 'Most members'], ['new', 'Newest'], ['az', 'A to Z']].map(([k, l]) => `<button type="button" data-sort="${k}" class="${sort === k ? 'on' : ''}">${l}</button>`).join('')}</div><div id="pals-list"></div>`;
+-      h += '<div class="pals-sec"><b>Start your own</b></div><p class="muted">2 to 8 players on one side. Only a name and a shared diary tie you together: no chat, no duties.</p>' +
+-        `<div class="friend-pick"><input id="pals-name" type="text" maxlength="${PALS.maxName}" placeholder="Squad name" autocomplete="off" spellcheck="false"></div>` +
+-        `<div id="pals-pickbox">${pickerHtml(emb)}</div>` + '<label class="muted"><input id="pals-priv" type="checkbox"> Private: only invited friends can join</label><br><button id="pals-create" class="role"><b>Start a squad</b></button>';
++      h += '<div class="pals-sec"><b>Start your own</b></div><p class="muted">2 to 8 players on one side. Only a name and a shared diary tie you together: no chat, no duties. You also stay in your platoon squad.</p>' +
++        `<div class="friend-pick"><input id="pals-name" type="text" maxlength="${PALS.maxName}" placeholder="Pals name" autocomplete="off" spellcheck="false"></div>` +
++        `<div id="pals-pickbox">${pickerHtml(emb)}</div>` + '<label class="muted"><input id="pals-priv" type="checkbox"> Private: only invited friends can join</label><br><button id="pals-create" class="role"><b>Start your Pals</b></button>';
+     } else {
+       const lead = p.leader === s.handle, inv = activeInvites(p, st.day);
+       h += `<div class="pals-head">${badgeHtml(p.emblem || defaultEmblem(p.id), 52)}<p style="margin:0"><b>${esc(p.name)}</b> <span class="pals-tag">${sideName(p.faction)}</span><span class="pals-tag">${p.open ? 'open' : 'private'}</span><br><span class="muted">${p.members.length}/${PALS.maxMembers} soldiers \u00b7 since Day ${p.created}</span></p></div>`;
+       if (lead) h += editBadge ? `<div id="pals-pickbox">${pickerHtml(emb)}</div><button id="pals-badge-save">Save badge</button> <button id="pals-badge-cancel">Cancel</button>` : '<p><button id="pals-badge-edit">Change badge</button></p>';
+       const pc = FIELD_COL[(cleanEmblem(p.emblem) || defaultEmblem(p.id)).split('-')[1]][1];
+-      const tile = (m) => `<div class="pals-mate${m === s.handle ? ' me' : ''}" style="--pc:${pc}"><canvas width="32" height="32" data-sp="${esc(m)}"></canvas><div class="who"><b>${p.leader === m ? '<span class="star" title="Squad leader">\u2605</span>' : ''}${nm(m)}</b><small>@${esc(m)}</small></div><div class="act">${lead && m !== s.handle ? `<button data-kick="${esc(m)}">Send out</button>` : ''}</div></div>`;
++      const tile = (m) => `<div class="pals-mate${m === s.handle ? ' me' : ''}" style="--pc:${pc}"><canvas width="32" height="32" data-sp="${esc(m)}"></canvas><div class="who"><b>${p.leader === m ? '<span class="star" title="Pals leader">\u2605</span>' : ''}${nm(m)}</b><small>@${esc(m)}</small></div><div class="act">${lead && m !== s.handle ? `<button data-kick="${esc(m)}">Send out</button>` : ''}</div></div>`;
+       h += `<div class="pals-roster">${[...p.members].sort((a, b) => (b === p.leader) - (a === p.leader)).map(tile).join('')}${(p.members.length < PALS.maxMembers ? `<div class="pals-mate free"><span>${PALS.maxMembers - p.members.length} free places</span></div>` : '')}</div>`;
+       if (inv.length) h += `<p class="muted">Invited, waiting: ${inv.map(nm).join(', ')}</p>`;
+       if (lead) h += '<div class="pals-sec"><b>Invite a friend</b></div><div class="friend-pick"><input id="pals-inv" type="text" maxlength="31" placeholder="@friend\u2019s Instagram name" autocomplete="off" autocapitalize="off" spellcheck="false"><ul id="pals-sug" class="pals-sug" hidden></ul></div><p id="pals-invmsg" class="muted"></p>';
+       if (p.fallen?.length) h += `<div class="pals-sec"><b>Wall of the fallen</b></div><p class="muted">${p.fallen.map((f) => `${esc(f.name)} (Day ${f.day})`).join(' \u00b7 ')}</p>`;
+-      if (p.log?.length) h += '<div class="pals-sec"><b>Squad diary</b></div>' + p.log.slice(-8).reverse().map((l) => `<p class="muted" style="margin:2px 0">Day ${l[0]}: ${esc(l[1])}</p>`).join('');
++      if (p.log?.length) h += '<div class="pals-sec"><b>Pals diary</b></div>' + p.log.slice(-8).reverse().map((l) => `<p class="muted" style="margin:2px 0">Day ${l[0]}: ${esc(l[1])}</p>`).join('');
+       if (lead) h += `<div class="pals-sec"></div><div class="friend-pick"><input id="pals-rename" type="text" maxlength="${PALS.maxName}" placeholder="New name (once a week)" autocomplete="off" spellcheck="false"></div><button id="pals-rn">Rename</button> <button id="pals-toggle">${p.open ? 'Make it private' : 'Make it open'}</button> `;
+-      h += '<button id="pals-leave">Leave the squad</button>';
++      h += '<button id="pals-leave">Leave your Pals</button>';
+     }
+     if (wait.length) h += `<p class="muted"><b>Waiting for the front.</b> ${wait.length > 1 ? `${wait.length} orders are` : 'Your order is'} sent. The front usually answers in 5 to 10 minutes and this card then shows if it was confirmed. You can close the card: the answer will be here when you come back.</p>`;
+     h += '<p class="muted">' + (live() ? 'Live: orders go to the front and the map updates in 5 to 10 minutes.' : 'Preview only: nothing is sent, nothing is saved.') + '</p>';
+@@ -131,8 +131,8 @@ export function openPals({ s, roster, soldiers, box, esc, toast, signInAsOwner,
+         rows.sort(sort === 'az' ? (a, b) => a.name.localeCompare(b.name) : sort === 'new' ? (a, b) => b.created - a.created : (a, b) => b.members.length - a.members.length);
+         const shown = rows.slice(0, more);
+         list.innerHTML = shown.length ? shown.map((z) => `<div class="pals-row"><span><b>${esc(z.name)}</b><small>${z.members.length}/${PALS.maxMembers} \u00b7 led by ${nm(z.leader)} \u00b7 since Day ${z.created}</small></span>${z.members.length >= PALS.maxMembers ? '<span class="muted">full</span>' : `<button data-join="${esc(z.id)}">Join</button>`}</div>`).join('') + (rows.length > shown.length ? `<p><button id="pals-more">Show more (${rows.length - shown.length})</button></p>` : '')
+-          : `<p class="muted">${k ? 'No open squad matches that.' : 'No open squads on your side yet. Start the first one below.'}</p>`;
+-        list.querySelectorAll('[data-join]').forEach((b) => b.addEventListener('click', act(`join|${b.dataset.join}`, () => joinPals(st, s.handle, { id: b.dataset.join }), 'You joined the squad.')));
++          : `<p class="muted">${k ? 'No open Pals group matches that.' : 'No open Pals groups on your side yet. Start the first one below.'}</p>`;
++        list.querySelectorAll('[data-join]').forEach((b) => b.addEventListener('click', act(`join|${b.dataset.join}`, () => joinPals(st, s.handle, { id: b.dataset.join }), 'You joined the Pals group.')));
+         list.querySelector('#pals-more')?.addEventListener('click', () => { more += 20; paint(); });
+       };
+       paint();
+@@ -140,9 +140,9 @@ export function openPals({ s, roster, soldiers, box, esc, toast, signInAsOwner,
+       g('pals-q').addEventListener('input', (e) => { q = e.target.value; more = 20; paint(); });
+       box.querySelectorAll('[data-sort]').forEach((b) => b.addEventListener('click', () => { sort = b.dataset.sort; box.querySelectorAll('[data-sort]').forEach((x) => x.classList.toggle('on', x === b)); paint(); }));
+     }
+-    box.querySelectorAll('[data-join]').forEach((b) => { if (!list?.contains(b)) b.addEventListener('click', act(`join|${b.dataset.join}`, () => joinPals(st, s.handle, { id: b.dataset.join }), 'You joined the squad.')); });
++    box.querySelectorAll('[data-join]').forEach((b) => { if (!list?.contains(b)) b.addEventListener('click', act(`join|${b.dataset.join}`, () => joinPals(st, s.handle, { id: b.dataset.join }), 'You joined the Pals group.')); });
+     box.querySelectorAll('[data-decline]').forEach((b) => b.addEventListener('click', act(`decline|${b.dataset.decline}`, () => declinePals(st, s.handle, b.dataset.decline), 'Invitation declined.')));
+-    g('pals-create')?.addEventListener('click', () => { const n = g('pals-name').value, pv = g('pals-priv').checked; act(`create|${n}|${pv ? 'closed' : 'open'}.${emb}`, () => createPals(st, s.handle, n, { open: !pv, emblem: emb }), 'Squad started.')(); });
++    g('pals-create')?.addEventListener('click', () => { const n = g('pals-name').value, pv = g('pals-priv').checked; act(`create|${n}|${pv ? 'closed' : 'open'}.${emb}`, () => createPals(st, s.handle, n, { open: !pv, emblem: emb }), 'Pals group started.')(); });
+     const bindPick = () => {
+       const pb = g('pals-pickbox'); if (!pb) return;
+       const redraw = () => { pb.innerHTML = pickerHtml(emb); bindPick(); };
+@@ -154,10 +154,10 @@ export function openPals({ s, roster, soldiers, box, esc, toast, signInAsOwner,
+     g('pals-badge-edit')?.addEventListener('click', () => { editBadge = true; emb = p.emblem || defaultEmblem(p.id); render(); });
+     g('pals-badge-cancel')?.addEventListener('click', () => { editBadge = false; render(); });
+     g('pals-badge-save')?.addEventListener('click', () => { editBadge = false; act(`emblem|${emb}`, () => emblemPals(st, s.handle, emb), 'New badge.')(); });
+-    g('pals-leave')?.addEventListener('click', act('leave', () => leavePals(st, s.handle), 'You left the squad.'));
++    g('pals-leave')?.addEventListener('click', act('leave', () => leavePals(st, s.handle), 'You left your Pals.'));
+     box.querySelectorAll('[data-kick]').forEach((b) => b.addEventListener('click', act(`kick|${b.dataset.kick}`, () => kickPals(st, s.handle, b.dataset.kick), 'Sent out.')));
+     box.querySelectorAll('[data-lead]').forEach((b) => b.addEventListener('click', act(`lead|${b.dataset.lead}`, () => passLead(st, s.handle, b.dataset.lead), 'Command passed.')));
+-    g('pals-toggle')?.addEventListener('click', () => { const open = !p.open; act(`open|${open ? 1 : 0}`, () => setOpen(st, s.handle, open), open ? 'The squad is open.' : 'The squad is private.')(); });
++    g('pals-toggle')?.addEventListener('click', () => { const open = !p.open; act(`open|${open ? 1 : 0}`, () => setOpen(st, s.handle, open), open ? 'Your Pals group is open.' : 'Your Pals group is private.')(); });
+     g('pals-rn')?.addEventListener('click', () => { const n = g('pals-rename').value; act(`rename|${n}`, () => renamePals(st, s.handle, n), 'Renamed.')(); });
+     // pozvánka jménem: našeptávač z vojáků vlastní strany, kteří ještě nejsou v družstvu (stejný vzor jako „Move next to a friend“)
+     const inp = g('pals-inv');
+@@ -170,7 +170,7 @@ export function openPals({ s, roster, soldiers, box, esc, toast, signInAsOwner,
+         if (k.length < 2) { ul.hidden = true; return; }
+         const hits = st.soldiers.filter((x) => free(x) && x.handle.toLowerCase().includes(k)).sort((a, b) => (b.handle.toLowerCase().startsWith(k)) - (a.handle.toLowerCase().startsWith(k))).slice(0, 6);
+         for (const x of hits) { const li = document.createElement('li'); li.innerHTML = `<b>@${esc(x.handle)}</b> <span class="muted">${esc(x.name)}</span>`; li.onpointerdown = (e) => { e.preventDefault(); send(x); }; ul.appendChild(li); }
+-        if (!hits.length) { const o = st.soldiers.find((x) => x.handle?.toLowerCase() === k); msg.textContent = !o ? 'No soldier with that name. Check the spelling.' : o.handle === s.handle ? 'That is you, soldier.' : o.faction !== s.faction ? 'That soldier serves in the other army.' : 'That soldier is already in a squad.'; }
++        if (!hits.length) { const o = st.soldiers.find((x) => x.handle?.toLowerCase() === k); msg.textContent = !o ? 'No soldier with that name. Check the spelling.' : o.handle === s.handle ? 'That is you, soldier.' : o.faction !== s.faction ? 'That soldier serves in the other army.' : 'That soldier is already in a Pals group.'; }
+         ul.hidden = !hits.length;
+       });
+     }
+diff --git a/web/src/ui.js b/web/src/ui.js
+index 1c6a957f9..600adbf93 100644
+--- a/web/src/ui.js
++++ b/web/src/ui.js
+@@ -412,7 +412,7 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season
+     $('card-move').hidden = true;
+     $('card-tank').hidden = true;
+     $('card-pals').hidden = true;
+-    $('card-squad').hidden = $('card-squad-t').hidden = true; $('card-squad').innerHTML = '';
++    for (const k of ['card-squad', 'card-men']) { $(k).hidden = $(`${k}-t`).hidden = true; $(k).innerHTML = ''; }
+     $('card-pals-box').hidden = true; $('card-pals-box').innerHTML = '';
+     $('card-transfer-box').hidden = true;
+     $('card-transfer-box').innerHTML = '';
+@@ -432,12 +432,12 @@ export function initUI({ theme, roster, soldiers, tex, onSelect, onZoom, season
+     $('card-tank').textContent = tankWished(s, rec) ? '\u2715 Cancel tank request' : 'Request a tank seat';
+     $('card-unit').textContent = rec.lead ? `${rec.unit} · ${rec.lead}` : rec.unit; // 11. 12.: „leads the 2nd Squad“
+     { // 28. 12. (Discord): družstvo hráčů se znakem a rolí na kartě každého, u velitelů seznam jejich mužů
+-      const pq = theme.pals?.enabled && s.status !== 4 ? (roster.pals || []).find((z) => (z.members || []).includes(s.handle)) : null, D = $('card-squad'), men = (rec.men || []).map((h) => byHandle.get(h)).filter(Boolean);
++      const pq = theme.pals?.enabled && s.status !== 4 ? (roster.pals || []).find((z) => (z.members || []).includes(s.handle)) : null, D = $('card-squad'), M = $('card-men'), men = (rec.men || []).map((h) => byHandle.get(h)).filter(Boolean);
+       const ST = ['', 'wounded', 'missing', 'captured'];
+-      D.innerHTML = (pq ? `<span class="squad-pals">${badgeHtml(pq.emblem, 28)}<span><b>${esc(pq.name)}</b> \u00b7 ${pq.leader === s.handle ? 'Pals leader' : 'Pals member'}</span></span>` : '') +
+-        (men.length ? `<details class="squad-men"><summary>${s.rank === 3 ? 'Squad leaders under this sergeant' : s.rank === 2 ? 'Soldiers under this corporal' : 'Soldiers in the same platoon squad'} (${men.length})</summary>${men.map((o) => `<a href="?s=${encodeURIComponent(o.handle)}" data-h="${esc(o.handle)}">${esc(o.name)}</a>${o.status ? ` <span class="muted">${ST[o.status] || ''}</span>` : ''}`).join('<br>')}</details>` : '');
+-      D.hidden = $('card-squad-t').hidden = !D.innerHTML;
+-      for (const a of D.querySelectorAll('a[data-h]')) a.onclick = (e) => { e.preventDefault(); const o = byHandle.get(a.dataset.h); if (o) openSoldier(o); };
++      D.innerHTML = (pq ? `<span class="squad-pals">${badgeHtml(pq.emblem, 28)}<span><b>${esc(pq.name)}</b> \u00b7 ${pq.leader === s.handle ? 'leader' : 'member'}</span></span>` : '');
++      M.innerHTML = (men.length ? `<details class="squad-men"><summary>${s.rank === 3 ? 'Squad leaders under this sergeant' : s.rank === 2 ? 'Soldiers under this corporal' : 'Soldiers in the same squad'} (${men.length})</summary>${men.map((o) => `<a href="?s=${encodeURIComponent(o.handle)}" data-h="${esc(o.handle)}">${esc(o.name)}</a>${o.status ? ` <span class="muted">${ST[o.status] || ''}</span>` : ''}`).join('<br>')}</details>` : '');
++      D.hidden = $('card-squad-t').hidden = !D.innerHTML; M.hidden = $('card-men-t').hidden = !M.innerHTML; $('card-men-t').textContent = s.rank === 3 ? 'Platoon' : 'Platoon squad'; // 2. 1.: družstvo od hry („platoon squad“) a vlastní skupina („Pals“) zvlášť, hráči si je pletli
++      for (const a of M.querySelectorAll('a[data-h]')) a.onclick = (e) => { e.preventDefault(); const o = byHandle.get(a.dataset.h); if (o) openSoldier(o); };
+     }
+     $('card-sector').textContent = `${rec.sector} · ${theme.lines[rec.line] ?? rec.line}`;
+     $('card-enlisted').textContent = dayLabel(rec.enlisted);
