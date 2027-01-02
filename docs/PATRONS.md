@@ -30,6 +30,7 @@ Přesunuto z CLAUDE.md 9. 12. 2026. Úrovně Patreon: War Bonds 4 $ = stužka (`
 **Doplněno 29. 12.:** seanlyons632 (Zeno Seanlyons, Concord) Field Post 2026-12-29 (stužka + pes, `support` + `dog`).
 **Doplněno 31. 12.:** raedwald_ck (Casimir „Bones“ Raedwald, Concord) Officers' Mess 2026-12-31 (stužka + hvězda + pes, `support` + `star` + `dog`).
 **Doplněno 31. 12.:** vacuumtoob (Jakub „Hollow“ Vacuumtoob, Hegemonie) War Bonds 2026-12-31 (stužka, `support`).
+**Doplněno 2. 1.:** anchorman37121 (Oskar Anchorman, Concord) Officers' Mess 2027-01-02 (stužka + hvězda + pes, `support` + `star` + `dog`).
 
 **Když patron skončí:** `lapse`. **Když se vrátí:** jako nový patron (`support` / `star` / `dog`); příkaz `dog` mu sám vrátí stejného psa a rodovou pušku, pokud ji už měl. `undog` a `unstar` jen pro opravy (nic neukládají).
 

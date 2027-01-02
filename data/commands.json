@@ -1277,5 +1277,8 @@
   {"id": "star-raedwald_ck-20261231", "cmd": "star", "handle": "raedwald_ck"},
   {"id": "dog-raedwald_ck-20261231", "cmd": "dog", "handle": "raedwald_ck"},
    {"id": "backfillStruck-20261231", "cmd": "backfillStruck"},
-  { "id": "support-vacuumtoob-20261231", "cmd": "support", "handle": "vacuumtoob", "_note": "Patreon War Bonds (2026-12-31)" }
+  { "id": "support-vacuumtoob-20261231", "cmd": "support", "handle": "vacuumtoob", "_note": "Patreon War Bonds (2026-12-31)" },
+  { "id": "support-anchorman37121-20270102", "cmd": "support", "handle": "anchorman37121", "_note": "Patreon Officers' Mess (2027-01-02)" },
+  { "id": "star-anchorman37121-20270102", "cmd": "star", "handle": "anchorman37121" },
+  { "id": "dog-anchorman37121-20270102", "cmd": "dog", "handle": "anchorman37121" }
 ]
