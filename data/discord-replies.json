@@ -1,47 +1,7 @@
 [
-  {
-    "channel": "ideas",
-    "match": "Saviors names should be in Entries",
-    "text": "Added. The medic already saw the patient's name in their own diary, but the wounded soldier did not see theirs. Now the diary of the wounded soldier names the medic or stretcher bearer who treated the wound, once for each wound. Thanks for the idea!"
-  },
-  {
-    "channel": "ideas",
-    "match": "Should create a form of nemesis system",
-    "text": "Added. When a soldier is badly wounded by a shot, there is a chance the shooter becomes their nemesis (not everyone gets one, and only one at a time). A soldier with a nemesis gets a better chance to hit that enemy, and a small chance to line them up even from another sector. Taking revenge or the nemesis dying closes it with a diary entry. The nemesis shows on the soldier card next to the scars. It starts with the next morning edition. Your idea that an heir inherits the grudge from a killed soldier is not in yet."
-  },
-  {
-    "channel": "ideas",
-    "match": "once a week—perhaps in the",
-    "text": "Yes, we will do it. Once a week the Trench Gazette will list how many soldiers fill each role on both sides, which roles are thinnest compared with the enemy, and the best on the line (shots, patients treated, kills, night raids). The first one comes out with Day 42."
-  },
-  {
-    "channel": "bugs",
-    "match": "The wound description and healed wound description",
-    "text": "Thanks, found it. Wounds taken before the wound-place update had their place rolled at random when the medic or the healing entry first needed it, so a scalp graze could heal as a hand. Now the place is read from the diary entry of the hit itself, so treatment, worsening and healing entries name the same spot. Entries that are already written stay as they were (diaries are never rewritten), but every wound from the next morning edition on will match."
-  },
-  {
-    "channel": "bugs",
-    "match": "Looks to be a similar issue here",
-    "text": "Same cause as above, fixed for the next edition. Already written diary lines stay as they are."
-  },
-  {
-    "channel": "bugs",
-    "match": "The wound description and healed wound description",
-    "text": "Update: the already written diary entries are fixed too. Wherever an old healing, treatment or worsening line named a different body part than the hit, it now names the same one (324 entries, 316 soldiers, plus the scars on the card). Thanks for reporting it."
-  },
-  {
-    "channel": "bugs",
-    "match": "Looks to be a similar issue here",
-    "text": "Update: fixed in the old diary entries too, not only from now on."
-  },
-  {
-    "channel": "concord-trench",
-    "match": "what the purple wound is",
-    "text": "Purple means the wound came from a night raid. The other colors on the Scars picture: red is a shot, orange is a shell, grey is a tank, yellow is a mine."
-  },
-  {
-    "thread": "who you have shot",
-    "match": "since i main sniper",
-    "text": "It's in. Open your soldier card and look under Scars: \"Enemies hit by…\" shows who you shot, where you hit them, on which day, and what happened to them. Older hits are filled in from the diaries. Great idea, thank you!"
-  }
+ {
+  "channel": "general",
+  "match": "https://mudandiron.app/?s=wyatt_r_25&claim=1",
+  "text": "Your code only shows up after you sign in, and sign-in doesn't work inside the Instagram app. Open your link in Safari or Chrome, sign in with Google and tap Claim. Then comment the ENLIST code on Instagram. If nothing happens, post the code here and we'll claim him for you."
+ }
 ]
