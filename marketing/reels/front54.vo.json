@@ -1,0 +1,84 @@
+{
+ "seconds": 44.5,
+ "voice": "en-GB-RyanNeural",
+ "lines": [
+  [
+   0.9,
+   2.92,
+   "Day fifty-four. Rifles on the water.",
+   "day"
+  ],
+  [
+   4.07,
+   3.53,
+   "In Barrowport, three Concord ships are stuck behind a chained harbor.",
+   "barrow"
+  ],
+  [
+   7.85,
+   3.16,
+   "They carry rifles for Zahran, Concord's ally across the sea.",
+   "rifles"
+  ],
+  [
+   11.26,
+   3.04,
+   "But in Dhar Kesh, a grey ship with no flag is already unloading.",
+   "shore"
+  ],
+  [
+   14.55,
+   3.51,
+   "Long wooden crates. And the dockers are locked outside.",
+   "gate"
+  ],
+  [
+   18.31,
+   2.42,
+   "In Aldermere, President Hale speaks from his bed.",
+   "ward"
+  ],
+  [
+   20.98,
+   3.61,
+   "I am alive, he says. Martin Hollis is not.",
+   "typed"
+  ],
+  [
+   24.84,
+   3.15,
+   "He opens the harbors. The rifles will sail.",
+   "open"
+  ],
+  [
+   28.24,
+   2.33,
+   "The Hegemony sends repaired tanks back to the front.",
+   "hall"
+  ],
+  [
+   30.82,
+   2.38,
+   "But Eisenwurm Four burns in no man's land.",
+   "wreck"
+  ],
+  [
+   33.45,
+   2.33,
+   "Today, two hundred and nineteen soldiers fell.",
+   "today"
+  ],
+  [
+   36.03,
+   1.64,
+   "Whose rifles will arrive first?",
+   "who"
+  ],
+  [
+   37.92,
+   3.13,
+   "Pick your side. Comment Hegemony or Concord.",
+   "cta"
+  ]
+ ]
+}
