@@ -13,6 +13,41 @@ export function warmAuth() {
   import('firebase/auth').catch(() => {});
 }
 
+const GUIDE_ON = false; // okno s návodem: zapnout až po schválení uživatelem
+// Návod místo hlášky (2. 1.): v prohlížeči uvnitř Instagramu hráči brali zkopírovaný odkaz za kód a psali ho do komentáře.
+function showOpenInBrowser(link, param) {
+  document.getElementById('open-in-browser')?.remove();
+  const claim = param === 'claim', name = /iPhone|iPad|iPod/.test(navigator.userAgent) ? 'Safari' : 'Chrome';
+  const d = document.createElement('div');
+  d.id = 'open-in-browser';
+  d.setAttribute('role', 'dialog');
+  d.setAttribute('aria-modal', 'true');
+  d.style.cssText = 'position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(12,10,8,.86)';
+  const step = (n, h) => `<div style="display:flex;gap:12px;align-items:flex-start;margin:14px 0"><b style="flex:none;width:30px;height:30px;line-height:30px;text-align:center;background:#d9a441;color:#1b1611">${n}</b><div style="line-height:1.45">${h}</div></div>`;
+  const btn = 'display:block;width:100%;min-height:46px;margin-top:10px;font:inherit;font-weight:bold;cursor:pointer;border:2px solid #d9a441;';
+  d.innerHTML = `<div style="max-width:400px;width:100%;max-height:100%;overflow:auto;box-sizing:border-box;padding:20px;background:#1b1611;color:#eadfc4;border:3px solid #d9a441;font-size:16px">
+    <div style="font-size:21px;font-weight:bold;color:#d9a441;line-height:1.25">${claim ? 'You do not have your code yet' : 'Open this page in your browser'}</div>
+    <p style="margin:10px 0 0;line-height:1.45">Google sign-in does not work inside this app.</p>
+    ${step(1, `Tap <b>•••</b> at the top and choose <b>Open in browser</b>. Or copy the link below and paste it into <b>${name}</b>.`)}
+    ${step(2, claim ? 'Sign in with Google and tap <b>Claim</b>. Your code looks like <b>ENLIST-AB12</b>.' : 'Sign in there with Google and go on.')}
+    ${claim ? step(3, 'Comment that code on Instagram. <b>Do not comment the link.</b>') : ''}
+    <button type="button" data-copy style="${btn}background:#d9a441;color:#1b1611">Copy link</button>
+    <button type="button" data-close style="${btn}background:none;color:#eadfc4">Close</button></div>`;
+  const copy = d.querySelector('[data-copy]');
+  const copied = () => { copy.textContent = `Link copied. Paste it into ${name}`; };
+  copy.onclick = async () => {
+    try { await navigator.clipboard.writeText(link); copied(); } catch { // starší prohlížeče v aplikacích: odkaz ukázat a označit
+      let f = d.querySelector('input');
+      if (!f) { f = document.createElement('input'); f.readOnly = true; f.value = link; f.style.cssText = 'width:100%;box-sizing:border-box;margin-top:10px;padding:10px;font:inherit;background:#2b2722;color:#eadfc4;border:2px solid #6b5d45'; copy.before(f); }
+      f.focus(); f.select(); f.setSelectionRange(0, link.length);
+      if (document.execCommand?.('copy')) copied(); else copy.textContent = 'Hold the link above to copy it';
+    }
+  };
+  d.querySelector('[data-close]').onclick = () => d.remove();
+  d.onclick = (e) => { if (e.target === d) d.remove(); };
+  document.body.append(d);
+}
+
 // Přihlášení Googlem (sdílené pro převzetí i převelení). Vrací { app, user } nebo null.
 async function signIn(soldier, toast, param = 'claim') {
   const back = soldier ? `${location.origin}/?s=${encodeURIComponent(soldier.handle)}&${param}=1` : `${location.origin}/?${param}=1`;
@@ -22,6 +57,7 @@ async function signIn(soldier, toast, param = 'claim') {
   }
   // Google přihlášení v prohlížeči uvnitř Instagramu nefunguje (disallowed_useragent)
   if (IN_APP.test(navigator.userAgent)) {
+    if (GUIDE_ON) { showOpenInBrowser(back, param); return null; }
     navigator.clipboard?.writeText(back).catch(() => {});
     toast('Open this page in Safari or Chrome to sign in (tap ••• → Open in browser). Link copied: paste it in your browser, not in a comment.');
     return null;
