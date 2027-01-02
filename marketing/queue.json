@@ -3192,6 +3192,26 @@
       "mediaDropped": [
         "reel_front53.mp4"
       ]
+    },
+    {
+      "id": "reel-front54",
+      "type": "reel",
+      "files": [
+        "reel_front54.mp4"
+      ],
+      "publishAt": "2027-01-02T14:43:00Z",
+      "caption": "Day 54. Three Concord ships full of rifles are stuck in Barrowport. The harbor is chained shut.\n\nIn Dhar Kesh, a grey ship with no flag is already unloading long wooden crates. The dockers are locked outside.\n\nPresident Hale speaks from his bed: \"I am alive. Martin Hollis is not.\"\n\nToday 219 more soldiers fell. 2,920 are on the front now: 1,409 for the Hegemony, 1,511 for Concord.\n\nWhose rifles will arrive first?\n\nNot on the front yet? Comment HEGEMONY or CONCORD and get your own soldier.\n\n#pixelart #indiegame #ww1 #strategygame #mudandiron",
+      "_note": "Day reel Day 54, schválil uživatel 2. 1. (hned)"
+    },
+    {
+      "id": "story-reel-front54",
+      "type": "story",
+      "files": [
+        "reel_front54.mp4"
+      ],
+      "caption": "",
+      "publishAt": "2027-01-02T14:53:00Z",
+      "_note": "Story k položce reel-front54 (pravidlo: ke každé novince i story). "
     }
   ]
 }
